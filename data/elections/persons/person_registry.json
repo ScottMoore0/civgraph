@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173443,
+ "idHighWater": 173445,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -94573,8 +94573,8 @@
     "oireachtas:Mae-Sexton.D.2002-06-06",
     "wikidata:Q6729013"
    ],
-   "candidacies": 10,
-   "contests": 10,
+   "candidacies": 11,
+   "contests": 11,
    "firstYear": 1991,
    "lastYear": 2019,
    "bodies": [
@@ -160032,7 +160032,6 @@
     "ireland-local"
    ],
    "parties": [
-    "Fianna Fáil",
     "Independent",
     "Non party/Independent"
    ],
@@ -163614,8 +163613,8 @@
     "ei:9702"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 2009,
    "lastYear": 2020,
    "bodies": [
@@ -278847,7 +278846,7 @@
     "ireland-european"
    ],
    "parties": [
-    "Independent"
+    "Community Democrats of Ireland"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:3236)",
@@ -279170,16 +279169,15 @@
     "ei:8063"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 2011,
-   "lastYear": 2019,
+   "lastYear": 2014,
    "bodies": [
     "dail-eireann",
     "ireland-local"
    ],
    "parties": [
-    "Independent",
     "Non party/An Chomhdhail Phobail | People's Convention"
    ],
    "keyedBy": "src",
@@ -283973,7 +283971,7 @@
     "ireland-european"
    ],
    "parties": [
-    "Independent"
+    "Sinn Féin"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5019)",
@@ -305375,7 +305373,7 @@
     "ireland-european"
    ],
    "parties": [
-    "Independent"
+    "Community Democrats of Ireland"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:3242)",
@@ -311783,7 +311781,7 @@
     "ireland-european"
    ],
    "parties": [
-    "Independent",
+    "Community Democrats of Ireland",
     "Non party/Independent"
    ],
    "keyedBy": "src",
@@ -346517,10 +346515,10 @@
     "oireachtas:Fintan-A-Coogan.D.1982-12-14",
     "wikidata:Q5450970"
    ],
-   "candidacies": 15,
-   "contests": 14,
+   "candidacies": 14,
+   "contests": 13,
    "firstYear": 1967,
-   "lastYear": 2014,
+   "lastYear": 2004,
    "bodies": [
     "dail-eireann",
     "ireland-local",
@@ -372748,7 +372746,7 @@
     "ie:5246"
    ],
    "officialPersonIds": [],
-   "candidacies": 9,
+   "candidacies": 8,
    "contests": 8,
    "firstYear": 1974,
    "lastYear": 2014,
@@ -372756,8 +372754,7 @@
     "ireland-local"
    ],
    "parties": [
-    "Fianna Fáil",
-    "Independent"
+    "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:509)",
@@ -374247,15 +374244,14 @@
     "ei:814"
    ],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1991,
-   "lastYear": 2014,
+   "lastYear": 2009,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Fianna Fáil",
     "Fine Gael"
    ],
    "keyedBy": "src",
@@ -379743,16 +379739,15 @@
     "ei:739"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1999,
-   "lastYear": 2014,
+   "lastYear": 2009,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Fine Gael",
-    "Independent"
+    "Fine Gael"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:739)",
@@ -381940,7 +381935,7 @@
     "ei:10671"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
+   "candidacies": 2,
    "contests": 2,
    "firstYear": 2014,
    "lastYear": 2019,
@@ -381949,8 +381944,7 @@
    ],
    "parties": [
     "Fianna Fáil",
-    "Independent",
-    "Social Democrats"
+    "Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:10671)",
@@ -384898,14 +384892,15 @@
     "ei:5094"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1999,
-   "lastYear": 2009,
+   "lastYear": 2014,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
+    "Fianna Fáil",
     "Independent"
    ],
    "keyedBy": "src",
@@ -396331,12 +396326,10 @@
    "personId": 118663,
    "displayName": "John O'Leary",
    "aliases": [
-    "William Clune",
     "John O'Leary"
    ],
    "matchKeys": [
-    "john o leary",
-    "william clune"
+    "john o leary"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
@@ -396356,8 +396349,7 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:1101)",
-   "provisional": true,
-   "nameVariants": true
+   "provisional": true
   },
   {
    "id": "p118664",
@@ -396839,7 +396831,7 @@
     "ei:11297"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
+   "candidacies": 1,
    "contests": 1,
    "firstYear": 2019,
    "lastYear": 2019,
@@ -396847,8 +396839,7 @@
     "ireland-local"
    ],
    "parties": [
-    "Fine Gael",
-    "Irish Labour"
+    "Fine Gael"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:11297)",
@@ -406332,15 +406323,14 @@
     "ei:571"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 1,
+   "contests": 1,
    "firstYear": 2004,
-   "lastYear": 2014,
+   "lastYear": 2004,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Anti-Austerity Alliance",
     "Green"
    ],
    "keyedBy": "src",
@@ -425792,15 +425782,16 @@
     "ei:10670"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 2014,
-   "lastYear": 2014,
+   "lastYear": 2019,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Social Democrats"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:10670)",
@@ -1099844,6 +1099835,62 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:5776)",
+   "provisional": true
+  },
+  {
+   "id": "p173444",
+   "personId": 173444,
+   "displayName": "James Joseph Tallon",
+   "aliases": [
+    "James Joseph Tallon"
+   ],
+   "matchKeys": [
+    "james joseph tallon"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1968,
+   "lastYear": 1968,
+   "bodies": [
+    "dail-eireann"
+   ],
+   "parties": [
+    "Non-Party"
+   ],
+   "keyedBy": "name",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173445",
+   "personId": 173445,
+   "displayName": "Nicky Wafer",
+   "aliases": [
+    "Nicky Wafer"
+   ],
+   "matchKeys": [
+    "nicky wafer"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:18783"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2019,
+   "lastYear": 2019,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:18783)",
    "provisional": true
   },
   {

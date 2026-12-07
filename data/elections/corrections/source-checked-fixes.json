@@ -67,7 +67,11 @@
     "w42-merges-labels-2026-12-05": "A party label checked against two or more independent sources (owner approval of 5 Dec 2026, item 14): the 1991 Kildare County Council candidate ElectionsIreland.org files under the National Party, which the count report, the candidates' list, IrelandElection.com and Wikipedia give as an Independent.",
     "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922.",
     "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes.",
-    "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent."
+    "w47-euro-counts-2026-12-06": "Figures of the 1979 and 1989 European elections corrected to the Department's results volumes while their count sheets were entered (stream w47-euro-president). Each sheet's arithmetic closes at every count with the printed figure.",
+    "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes.",
+    "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume.",
+    "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
+    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\")."
   },
   "records": [
     {
@@ -68363,7 +68367,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=241&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 9428, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 9428, and 6 elected for 6 seats. Checked on 6 December 2026 against the Department's results book (pp. 314-315), which gives the electorate as 16,531 (not 16,752).",
       "category": "gap-fill",
       "operations": [
         {
@@ -68519,12 +68523,20 @@
         {
           "op": "set",
           "path": "meta.electorate",
-          "value": 16752
+          "value": 16531
         },
         {
           "op": "set",
           "path": "meta.total_poll",
           "value": 9532
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 314-315 (Arklow LEA, Wicklow County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=326",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -70361,7 +70373,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=239&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 18 candidates with first preferences summing to the valid poll of 12683, and 8 elected for 8 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 18 candidates with first preferences summing to the valid poll of 12683, and 8 elected for 8 seats. Checked on 6 December 2026 against the Department's results book (pp. 308-309), which gives Michael Sheehan's first preferences 995 (not 994); Michael Whelan's first preferences 945 (not 944); Oisin O'Connell's first preferences 905 (not 906); Larry O'Brien's first preferences 892 (not 891); Brian Wallace's first preferences 784 (not 786); Anthony Connick's first preferences 724 (not 723); Paddy Whitty's first preferences 462 (not 463); Paul Crowdle's first preferences 298 (not 300); the spoilt votes as 242 (not 238); the valid poll as 12,681 (not 12,683); a total poll (valid and spoilt votes) of 12,923 (not 12,921).",
       "category": "gap-fill",
       "operations": [
         {
@@ -70557,7 +70569,7 @@
         {
           "op": "set",
           "path": "meta.valid_poll",
-          "value": 12683
+          "value": 12681
         },
         {
           "op": "set",
@@ -70567,7 +70579,108 @@
         {
           "op": "set",
           "path": "meta.total_poll",
-          "value": 12921
+          "value": 12923
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Sheehan",
+          "set": {
+            "first_pref": 995,
+            "counts": [
+              995
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Whelan",
+          "set": {
+            "first_pref": 945,
+            "counts": [
+              945
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Oisin O'Connell",
+          "set": {
+            "first_pref": 905,
+            "counts": [
+              905
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Larry O'Brien",
+          "set": {
+            "first_pref": 892,
+            "counts": [
+              892
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Wallace",
+          "set": {
+            "first_pref": 784,
+            "counts": [
+              784
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Anthony Connick",
+          "set": {
+            "first_pref": 724,
+            "counts": [
+              724
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Paddy Whitty",
+          "set": {
+            "first_pref": 462,
+            "counts": [
+              462
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Paul Crowdle",
+          "set": {
+            "first_pref": 298,
+            "counts": [
+              298
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 242
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 308-309 (New Ross LEA, Wexford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=320",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -82974,7 +83087,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=417&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Matt Carthy was elected but Civgraph did not mark the winner as elected.",
+      "reason": "IrelandElection.com shows Matt Carthy was elected but Civgraph did not mark the winner as elected. Checked on 6 December 2026 against the Department's results book (p. 142), which gives the electorate as 11,723 (not 11,729).",
       "category": "winners",
       "operations": [
         {
@@ -82988,6 +83101,19 @@
           "op": "set",
           "path": "seats",
           "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 11723
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Heritage and Local Government",
+          "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 142 (Carrickmacross LEA, Monaghan County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=156",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83026,7 +83152,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=414&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Regina Doherty, Niamh McGowan, Maria Murphy and Noel Leonard were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Regina Doherty, Niamh McGowan, Maria Murphy and Noel Leonard were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 134-135), which gives Regina Doherty's first preferences 1,635 (not 1,636); the valid poll as 16,890 (not 16,891).",
       "category": "winners",
       "operations": [
         {
@@ -83061,6 +83187,32 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "candidate",
+          "name": "Regina Doherty",
+          "set": {
+            "first_pref": 1635,
+            "counts": [
+              1635,
+              0.77,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 16890
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Heritage and Local Government",
+          "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 134-135 (Dunshaughlin LEA, Meath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=148",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83073,7 +83225,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=192&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Alan Mitchell, Paul Connell, Victor Kiernan and Denis Glennon were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Alan Mitchell, Paul Connell, Victor Kiernan and Denis Glennon were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 120), which gives Peggy Nolan's first preferences 977 (not 978); Victor Kiernan's first preferences 545 (not 546); Seamus Butler's first preferences 539 (not 535); Paul Connell's first preferences 521 (not 526); Denis Glennon's first preferences 499 (not 498); Peter Murphy's first preferences 448 (not 447); Michael Nevin's first preferences 436 (not 435); the electorate as 9,563 (not 9,565).",
       "category": "winners",
       "operations": [
         {
@@ -83108,6 +83260,111 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "candidate",
+          "name": "Peggy Nolan",
+          "set": {
+            "first_pref": 977,
+            "counts": [
+              977,
+              1.23,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Victor Kiernan",
+          "set": {
+            "first_pref": 545,
+            "counts": [
+              545,
+              0.69,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus Butler",
+          "set": {
+            "first_pref": 539,
+            "counts": [
+              539,
+              0.67,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Paul Connell",
+          "set": {
+            "first_pref": 521,
+            "counts": [
+              521,
+              0.66,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Denis Glennon",
+          "set": {
+            "first_pref": 499,
+            "counts": [
+              499,
+              0.63,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Peter Murphy",
+          "set": {
+            "first_pref": 448,
+            "counts": [
+              448,
+              0.56,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Nevin",
+          "set": {
+            "first_pref": 436,
+            "counts": [
+              436,
+              0.55,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9563
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Heritage and Local Government",
+          "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 120 (Longford LEA, Longford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=134",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83120,7 +83377,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=204&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Suzanne Jamal, Jenny McHugh, Tommy Reilly and Shane Cassells were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Suzanne Jamal, Jenny McHugh, Tommy Reilly and Shane Cassells were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 138-139), which gives Joe Reilly's first preferences 1,610 (not 1,612); Jim Holloway's first preferences 1,352 (not 1,351); Tommy Reilly's first preferences 1,227 (not 1,225); Suzanne Jamal's first preferences 1,186 (not 1,187); Paddy Fitzsimons's first preferences 737 (not 738); the valid poll as 15,656 (not 15,657).",
       "category": "winners",
       "operations": [
         {
@@ -83155,6 +83412,86 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Reilly",
+          "set": {
+            "first_pref": 1610,
+            "counts": [
+              1610,
+              0.82,
+              9,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jim Holloway",
+          "set": {
+            "first_pref": 1352,
+            "counts": [
+              1352,
+              0.69,
+              12,
+              3
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Tommy Reilly",
+          "set": {
+            "first_pref": 1227,
+            "counts": [
+              1227,
+              0.63,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Suzanne Jamal",
+          "set": {
+            "first_pref": 1186,
+            "counts": [
+              1186,
+              0.61,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Paddy Fitzsimons",
+          "set": {
+            "first_pref": 737,
+            "counts": [
+              737,
+              0.38,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 15656
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Heritage and Local Government",
+          "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 138-139 (Navan LEA, Meath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=152",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83209,9 +83546,314 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=152&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Tony Murphy, David O'Connor, Malachy Quinn, Grainne Maguire, Brian Dennehy, Barry Martin and J P Browne were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Tony Murphy, David O'Connor, Malachy Quinn, Grainne Maguire, Brian Dennehy, Barry Martin and J P Browne were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 128-131), which gives Terry Kelleher as the candidate with 571 first preferences (not Pat Culhane, another person whose name the import put on the row); the electorate as 37,412 (not 37,451).",
       "category": "winners",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Ken Farrell",
+              "party": "Irish Labour",
+              "first_pref": 2073,
+              "final_count": 1,
+              "counts": [
+                2073,
+                1.14,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 5168
+            },
+            {
+              "name": "Malachy Quinn",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1575,
+              "final_count": 0,
+              "counts": [
+                1575,
+                0.87,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10660
+            },
+            {
+              "name": "Tony Murphy",
+              "party": "Independent",
+              "first_pref": 1404,
+              "final_count": 0,
+              "counts": [
+                1404,
+                0.77,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10661
+            },
+            {
+              "name": "David O'Connor",
+              "party": "Independent",
+              "first_pref": 1327,
+              "final_count": 0,
+              "counts": [
+                1327,
+                0.73,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 4590
+            },
+            {
+              "name": "Brian Dennehy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1130,
+              "final_count": 0,
+              "counts": [
+                1130,
+                0.62,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10662
+            },
+            {
+              "name": "Grainne Maguire",
+              "party": "Independent",
+              "first_pref": 868,
+              "final_count": 0,
+              "counts": [
+                868,
+                0.48,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 945
+            },
+            {
+              "name": "Barry Martin",
+              "party": "PBP",
+              "first_pref": 840,
+              "final_count": 0,
+              "counts": [
+                840,
+                0.46,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10663
+            },
+            {
+              "name": "J P Browne",
+              "party": "Fine Gael",
+              "first_pref": 742,
+              "final_count": 0,
+              "counts": [
+                742,
+                0.41,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10664
+            },
+            {
+              "name": "Joe O'Brien",
+              "party": "Green",
+              "first_pref": 804,
+              "final_count": 0,
+              "counts": [
+                804,
+                0.44,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10665
+            },
+            {
+              "name": "Cathal Boland",
+              "party": "Independent",
+              "first_pref": 694,
+              "final_count": 0,
+              "counts": [
+                694,
+                0.38,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 3951
+            },
+            {
+              "name": "Richard Davis",
+              "party": "Independent",
+              "first_pref": 676,
+              "final_count": 0,
+              "counts": [
+                676,
+                0.37,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10666
+            },
+            {
+              "name": "Jeanette McNamara",
+              "party": "Fine Gael",
+              "first_pref": 596,
+              "final_count": 0,
+              "counts": [
+                596,
+                0.33,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10667
+            },
+            {
+              "name": "Ciaran Byrne",
+              "party": "Irish Labour",
+              "first_pref": 595,
+              "final_count": 0,
+              "counts": [
+                595,
+                0.33,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 311
+            },
+            {
+              "name": "Terry Kelleher",
+              "party": "Anti-Austerity Alliance",
+              "first_pref": 571,
+              "final_count": 0,
+              "counts": [
+                571,
+                0.31,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9702
+            },
+            {
+              "name": "Darrell Mooney",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 467,
+              "final_count": 0,
+              "counts": [
+                467,
+                0.26,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10668
+            },
+            {
+              "name": "Tom O'Leary",
+              "party": "Fine Gael",
+              "first_pref": 450,
+              "final_count": 0,
+              "counts": [
+                450,
+                0.25,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 315
+            },
+            {
+              "name": "Frank Snowe",
+              "party": "Independent",
+              "first_pref": 363,
+              "final_count": 0,
+              "counts": [
+                363,
+                0.2,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9444
+            },
+            {
+              "name": "Denise Parker",
+              "party": "Anti-Austerity Alliance",
+              "first_pref": 309,
+              "final_count": 0,
+              "counts": [
+                309,
+                0.17,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10669
+            },
+            {
+              "name": "Garrett Mullan",
+              "party": "Independent",
+              "first_pref": 286,
+              "final_count": 0,
+              "counts": [
+                286,
+                0.16,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10670
+            },
+            {
+              "name": "Niall Keady",
+              "party": "Independent",
+              "first_pref": 167,
+              "final_count": 0,
+              "counts": [
+                167,
+                0.09,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10671
+            },
+            {
+              "name": "Peter O'Kelly",
+              "party": "Irish Labour",
+              "first_pref": 161,
+              "final_count": 0,
+              "counts": [
+                161,
+                0.09,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10672
+            },
+            {
+              "name": "Jean Fay Brady",
+              "party": "Fine Gael",
+              "first_pref": 125,
+              "final_count": 0,
+              "counts": [
+                125,
+                0.07,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10673
+            },
+            {
+              "name": "Maurice Sweeney",
+              "party": "Anti-Austerity Alliance",
+              "first_pref": 139,
+              "final_count": 0,
+              "counts": [
+                139,
+                0.08,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10674
+            }
+          ]
+        },
         {
           "op": "candidate",
           "name": "Tony Murphy",
@@ -83260,6 +83902,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 37412
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 128-131 (Balbriggan LEA, Fingal County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=140",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83342,7 +83997,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=216&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Michael Clarke, Joe Queenan, Martin Baker, Eamon Scanlon, Jerry Lundy, Paul Taylor and Dara Mulvey were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Michael Clarke, Joe Queenan, Martin Baker, Eamon Scanlon, Jerry Lundy, Paul Taylor and Dara Mulvey were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 260-261), which gives Michael Clarke's first preferences 1,499 (not 1,502); Joe Queenan's first preferences 1,117 (not 1,116); Blair Feeney's first preferences 1,068 (not 1,069); the quota as 1,682 (not 1,683); the valid poll as 15,136 (not 15,139).",
       "category": "winners",
       "operations": [
         {
@@ -83393,6 +84048,63 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Clarke",
+          "set": {
+            "first_pref": 1499,
+            "counts": [
+              1499,
+              0.89,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Queenan",
+          "set": {
+            "first_pref": 1117,
+            "counts": [
+              1117,
+              0.66,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Blair Feeney",
+          "set": {
+            "first_pref": 1068,
+            "counts": [
+              1068,
+              0.64,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1682
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 15136
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 260-261 (Ballymote Tobercurry LEA, Sligo County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=272",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83580,7 +84292,7 @@
         "url": "https://web.archive.org/web/20140617155356/http://www.clarecoco.ie/your-council/voting/council-elections/facts-and-figures/west-clare-local-election-count-2014-19802.pdf",
         "accessed": "2026-10-30"
       },
-      "reason": "Clare County Council's official count sheet shows Richard Nagle, Bill Slattery, Ian Lynch, Michael Hillery, P J Kelly, Bill Chambers and Gabriel Keating were elected but Civgraph did not mark them as elected.",
+      "reason": "Clare County Council's official count sheet shows Richard Nagle, Bill Slattery, Ian Lynch, Michael Hillery, P J Kelly, Bill Chambers and Gabriel Keating were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 80-81), which gives the spoilt votes as 215; a total poll (valid and spoilt votes) of 17,271. The book's own count sheet does not add up (the third count is 29 short of the valid poll, and one running total is misprinted), so its later counts are not used.",
       "category": "winners",
       "operations": [
         {
@@ -83631,6 +84343,16 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 215
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 17271
         }
       ],
       "additionalSources": [
@@ -83639,6 +84361,12 @@
           "publisher": "Clare County Council",
           "url": "https://web.archive.org/web/20140603181934/http://www.clarecoco.ie/your-council/news/clare-local-election-2014-results.html",
           "accessed": "2026-10-30"
+        },
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 80-81 (Clare West LEA, Clare County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=92",
+          "accessed": "2026-12-06"
         }
       ],
       "internalNote": "The contest's candidates and first preferences match the council count sheet (archived 20140617) in full, and the members this record marks elected are those the council's results page of 28 May 2014 lists. The record's operations only set elected status."
@@ -83659,6 +84387,11 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Number_Of_Seats",
+          "value": "7"
         }
       ]
     },
@@ -83671,7 +84404,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=118&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Kenneth O'Flynn, Lil O'Donnell and John Sheehan were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Kenneth O'Flynn, Lil O'Donnell and John Sheehan were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 2-3), which gives Mick Barry's label as A.A.A., Anti-Austerity Alliance (not Socialist); the electorate as 14,180 (not 14,280).",
       "category": "winners",
       "operations": [
         {
@@ -83694,6 +84427,28 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Mick Barry",
+          "set": {
+            "party": "Anti-Austerity Alliance",
+            "Party_Name": "Anti-Austerity Alliance",
+            "Party_Colour": "#e3170d"
+          }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14180
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 2-3 (Cork City North Central LEA, Cork City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=14",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83790,7 +84545,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=123&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Mary Shields, Fergal Dennehy, P J Hourican and Thomas Moloney were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Mary Shields, Fergal Dennehy, P J Hourican and Thomas Moloney were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 12-13), which gives John Buttimer's first preferences 1,750 (not 1,753); Mary Shields's first preferences 1,065 (not 1,066); Fergal Dennehy's first preferences 1,043 (not 1,042); Ger Gibbons's first preferences 329 (not 328); Barry Keane's first preferences 297 (not 298); the electorate as 14,830 (not 13,023); the valid poll as 7,556 (not 7,559).",
       "category": "winners",
       "operations": [
         {
@@ -83820,6 +84575,90 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Buttimer",
+          "set": {
+            "first_pref": 1750,
+            "counts": [
+              1750,
+              1.62,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Shields",
+          "set": {
+            "first_pref": 1065,
+            "counts": [
+              1065,
+              0.99,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Fergal Dennehy",
+          "set": {
+            "first_pref": 1043,
+            "counts": [
+              1043,
+              0.96,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Ger Gibbons",
+          "set": {
+            "first_pref": 329,
+            "counts": [
+              329,
+              0.3,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Barry Keane",
+          "set": {
+            "first_pref": 297,
+            "counts": [
+              297,
+              0.28,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14830
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 7556
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 12-13 (Cork City South West LEA, Cork City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=24",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -83964,6 +84803,11 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Number_Of_Seats",
+          "value": "7"
         }
       ]
     },
@@ -84512,9 +85356,301 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=135&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows John O'Donnell, Ciaran Brogan, James Pat McDaid, Ian McGarvey, Jimmy Kavanagh, Michael McBride, Dessie Shiels, Gerry McMonagle and Mick Quinn were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows John O'Donnell, Ciaran Brogan, James Pat McDaid, Ian McGarvey, Jimmy Kavanagh, Michael McBride, Dessie Shiels, Gerry McMonagle and Mick Quinn were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 108-111), which gives no Fintan Coogan among its 22 candidates (the imported list had a row for that name with no votes).",
       "category": "winners",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Liam Blaney",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1763,
+              "final_count": 1,
+              "counts": [
+                1763,
+                1.03,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 184
+            },
+            {
+              "name": "Ciaran Brogan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1698,
+              "final_count": 0,
+              "counts": [
+                1698,
+                0.99,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6188
+            },
+            {
+              "name": "John O'Donnell",
+              "party": "Independent",
+              "first_pref": 1692,
+              "final_count": 0,
+              "counts": [
+                1692,
+                0.98,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10179
+            },
+            {
+              "name": "Ian McGarvey",
+              "party": "Independent",
+              "first_pref": 1338,
+              "final_count": 0,
+              "counts": [
+                1338,
+                0.78,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 3436
+            },
+            {
+              "name": "James Pat McDaid",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1314,
+              "final_count": 0,
+              "counts": [
+                1314,
+                0.76,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10283
+            },
+            {
+              "name": "Gerry McMonagle",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1213,
+              "final_count": 0,
+              "counts": [
+                1213,
+                0.71,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 5695
+            },
+            {
+              "name": "Michael McBride",
+              "party": "Independent",
+              "first_pref": 1138,
+              "final_count": 0,
+              "counts": [
+                1138,
+                0.66,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6192
+            },
+            {
+              "name": "Mick Quinn",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1076,
+              "final_count": 0,
+              "counts": [
+                1076,
+                0.63,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9670
+            },
+            {
+              "name": "Dessie Shiels",
+              "party": "Independent",
+              "first_pref": 955,
+              "final_count": 0,
+              "counts": [
+                955,
+                0.56,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 8369
+            },
+            {
+              "name": "Jimmy Kavanagh",
+              "party": "Fine Gael",
+              "first_pref": 896,
+              "final_count": 0,
+              "counts": [
+                896,
+                0.52,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6475
+            },
+            {
+              "name": "Donal Cullen",
+              "party": "Independent",
+              "first_pref": 883,
+              "final_count": 0,
+              "counts": [
+                883,
+                0.51,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 5356
+            },
+            {
+              "name": "Noel McBride",
+              "party": "Fine Gael",
+              "first_pref": 828,
+              "final_count": 0,
+              "counts": [
+                828,
+                0.48,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6193
+            },
+            {
+              "name": "Pascal Blake",
+              "party": "Independent",
+              "first_pref": 648,
+              "final_count": 0,
+              "counts": [
+                648,
+                0.38,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10279
+            },
+            {
+              "name": "Charlie McClafferty",
+              "party": "Independent",
+              "first_pref": 607,
+              "final_count": 0,
+              "counts": [
+                607,
+                0.35,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6478
+            },
+            {
+              "name": "John Watson",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 480,
+              "final_count": 0,
+              "counts": [
+                480,
+                0.28,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 5694
+            },
+            {
+              "name": "Tom Crossan",
+              "party": "Letterkenny Residents",
+              "first_pref": 428,
+              "final_count": 0,
+              "counts": [
+                428,
+                0.25,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10280
+            },
+            {
+              "name": "David Fisher",
+              "party": "Independent",
+              "first_pref": 415,
+              "final_count": 0,
+              "counts": [
+                415,
+                0.24,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10281
+            },
+            {
+              "name": "Grace Boyle",
+              "party": "Fine Gael",
+              "first_pref": 413,
+              "final_count": 0,
+              "counts": [
+                413,
+                0.24,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10177
+            },
+            {
+              "name": "Christy Galligan",
+              "party": "Irish Labour",
+              "first_pref": 377,
+              "final_count": 0,
+              "counts": [
+                377,
+                0.22,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10282
+            },
+            {
+              "name": "Siobhan McLoughlin",
+              "party": "Irish Labour",
+              "first_pref": 338,
+              "final_count": 0,
+              "counts": [
+                338,
+                0.2,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9669
+            },
+            {
+              "name": "Peter Cutliffe",
+              "party": "Independent",
+              "first_pref": 218,
+              "final_count": 0,
+              "counts": [
+                218,
+                0.13,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6473
+            },
+            {
+              "name": "Billy Banda",
+              "party": "PBP",
+              "first_pref": 183,
+              "final_count": 0,
+              "counts": [
+                183,
+                0.11,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10278
+            }
+          ]
+        },
         {
           "op": "candidate",
           "name": "John O'Donnell",
@@ -84578,6 +85714,14 @@
             "status": "Elected"
           }
         }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 108-111 (Letterkenny LEA, Donegal County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=120",
+          "accessed": "2026-12-06"
+        }
       ]
     },
     {
@@ -84589,7 +85733,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=186&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Kieran O'Hanlon, Paul Keller, Michael Sheahan, Elena Secas, Marian Hurley and Jerry O'Dea were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Kieran O'Hanlon, Paul Keller, Michael Sheahan, Elena Secas, Marian Hurley and Jerry O'Dea were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 46-49), which gives the spoilt votes as 167; a total poll (valid and spoilt votes) of 12,114. The book's own count sheet does not add up (counts 11, 13 and 14 do not add up to the valid poll), so its later counts are not used.",
       "category": "winners",
       "operations": [
         {
@@ -84633,6 +85777,24 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 167
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 12114
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 46-49 (Limerick City East LEA, Limerick County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=58",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -84743,9 +85905,170 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=192&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows John Browne, Gerry Warnock, Peggy Nolan, Seamus Butler and Padraig Loughrey were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows John Browne, Gerry Warnock, Peggy Nolan, Seamus Butler and Padraig Loughrey were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 208-209): the non-party candidate with 509 first preferences is Mae Sexton (not Jerry Lodge, whose name the import put on the row), and she took the fifth seat; Michael Connellan was not elected. The book marks her as an outgoing member of the council, and Mae Sexton (person 101184) was elected for Longford in 2009. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
       "category": "winners",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "John Browne",
+              "party": "Fine Gael",
+              "first_pref": 727,
+              "final_count": 0,
+              "counts": [
+                727,
+                0.89,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10623
+            },
+            {
+              "name": "Seamus Butler",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 699,
+              "final_count": 0,
+              "counts": [
+                699,
+                0.86,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 613
+            },
+            {
+              "name": "Peggy Nolan",
+              "party": "Fine Gael",
+              "first_pref": 649,
+              "final_count": 0,
+              "counts": [
+                649,
+                0.8,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 619
+            },
+            {
+              "name": "Gerry Warnock",
+              "party": "Independent",
+              "first_pref": 625,
+              "final_count": 0,
+              "counts": [
+                625,
+                0.77,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10624
+            },
+            {
+              "name": "Padraig Loughrey",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 523,
+              "final_count": 0,
+              "counts": [
+                523,
+                0.64,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9893
+            },
+            {
+              "name": "Mae Sexton",
+              "party": "Independent",
+              "first_pref": 509,
+              "final_count": 0,
+              "counts": [
+                509,
+                0.62,
+                0
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 4059
+            },
+            {
+              "name": "Michael Connellan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 528,
+              "final_count": 0,
+              "counts": [
+                528,
+                0.65,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10625
+            },
+            {
+              "name": "Yvonne N\u00ed Mhurch\u00fa",
+              "party": "Fine Gael",
+              "first_pref": 490,
+              "final_count": 0,
+              "counts": [
+                490,
+                0.6,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10626
+            },
+            {
+              "name": "Paul Connell",
+              "party": "Independent",
+              "first_pref": 346,
+              "final_count": 0,
+              "counts": [
+                346,
+                0.42,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6349
+            },
+            {
+              "name": "Barbara Smyth",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 252,
+              "final_count": 0,
+              "counts": [
+                252,
+                0.31,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10627
+            },
+            {
+              "name": "Tony Flaherty",
+              "party": "Independent",
+              "first_pref": 247,
+              "final_count": 0,
+              "counts": [
+                247,
+                0.3,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 615
+            },
+            {
+              "name": "Martin Clyne",
+              "party": "Independent",
+              "first_pref": 113,
+              "final_count": 0,
+              "counts": [
+                113,
+                0.14,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10628
+            }
+          ]
+        },
         {
           "op": "candidate",
           "name": "John Browne",
@@ -84781,6 +86104,14 @@
             "status": "Elected"
           }
         }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 208-209 (Longford LEA, Longford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=220",
+          "accessed": "2026-12-06"
+        }
       ]
     },
     {
@@ -84792,7 +86123,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=155&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Annette Hughes, Kieran Dennison, Lorna Nolan, Mary McCamley and Edmond Lukusa were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Annette Hughes, Kieran Dennison, Lorna Nolan, Mary McCamley and Edmond Lukusa were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 138-140), which gives the electorate as 30,365 (not 30,364).",
       "category": "winners",
       "operations": [
         {
@@ -84829,6 +86160,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 30365
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 138-140 (Mulhuddart LEA, Fingal County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=150",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85004,7 +86348,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=217&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows Marie Casserly, Sin\u00e9ad Maguire, Rosaleen O'Grady, Tom MacSharry, Hubert Keaney, Seamus O'Boyle, Seamus Kilgannon and Thomas Healy were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Marie Casserly, Sin\u00e9ad Maguire, Rosaleen O'Grady, Tom MacSharry, Hubert Keaney, Seamus O'Boyle, Seamus Kilgannon and Thomas Healy were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 262-265), which gives the spoilt votes as 225; a total poll (valid and spoilt votes) of 16,970. The book's own count sheet does not add up (one transfer at the fourteenth count does not give the total printed under it), so its later counts are not used.",
       "category": "winners",
       "operations": [
         {
@@ -85062,6 +86406,24 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 225
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 16970
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 262-265 (Sligo LEA, Sligo County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=274",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85263,7 +86625,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=223&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Ronan McMahon, Fintan Warfield, Pamela Kearns, Colm Brophy and Paul Foley were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Ronan McMahon, Fintan Warfield, Pamela Kearns, Colm Brophy and Paul Foley were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 278-279), which gives the electorate as 33,961 (not 33,746).",
       "category": "winners",
       "operations": [
         {
@@ -85300,6 +86662,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 33961
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 278-279 (Templeogue Terenure LEA, South Dublin County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=290",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85312,7 +86687,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=213&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows John Keogh, Laurence Fallon and Donal Kilduff were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows John Keogh, Laurence Fallon and Donal Kilduff were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 181), which gives the electorate as 15,168 (not 50,168).",
       "category": "winners",
       "operations": [
         {
@@ -85335,6 +86710,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15168
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 181 (Athlone LEA, Roscommon)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=181",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85410,7 +86798,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=524&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Edel Corrigan, Se\u00e1n Kelly, Conor Keelan and Erin McGeehan were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Edel Corrigan, Se\u00e1n Kelly, Conor Keelan and Erin McGeehan were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 156), which gives the electorate as 20,308 (not 20,059).",
       "category": "winners",
       "operations": [
         {
@@ -85440,6 +86828,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 20308
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 156 (Dundalk Carlingford LEA, Louth)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=156",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85494,7 +86895,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=158&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Alan Cheevers, Noel Larkin, Owen Hanley and Michael J Crowe were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Alan Cheevers, Noel Larkin, Owen Hanley and Michael J Crowe were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 42-43), which gives Alan Cheevers's first preferences 960 (not 961); Mair\u00e9ad Farrell's first preferences 521 (not 522); Conor Burke's first preferences 204 (not 203); the valid poll as 7,409 (not 7,410).",
       "category": "winners",
       "operations": [
         {
@@ -85524,6 +86925,58 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Alan Cheevers",
+          "set": {
+            "first_pref": 960,
+            "counts": [
+              960,
+              0.91,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Mair\u00e9ad Farrell",
+          "set": {
+            "first_pref": 521,
+            "counts": [
+              521,
+              0.49,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Conor Burke",
+          "set": {
+            "first_pref": 204,
+            "counts": [
+              204,
+              0.19,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 7409
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, pp. 42-43 (Galway City East LEA, Galway City)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=42",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85536,9 +86989,131 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=545&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Mary Farrell, Pip Breen, Oliver Walsh and Willie Kavanagh were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Mary Farrell, Pip Breen, Oliver Walsh and Willie Kavanagh were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 215), which gives Nicky Wafer as the candidate with 475 first preferences (not Edel Gahan, another person whose name the import put on the row).",
       "category": "winners",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Pip Breen",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1297,
+              "final_count": 0,
+              "counts": [
+                1297,
+                0.91,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 11294
+            },
+            {
+              "name": "Oliver Walsh",
+              "party": "Fine Gael",
+              "first_pref": 1287,
+              "final_count": 0,
+              "counts": [
+                1287,
+                0.9,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 891
+            },
+            {
+              "name": "Mary Farrell",
+              "party": "Independent",
+              "first_pref": 1223,
+              "final_count": 0,
+              "counts": [
+                1223,
+                0.85,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 4886
+            },
+            {
+              "name": "Willie Kavanagh",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1120,
+              "final_count": 0,
+              "counts": [
+                1120,
+                0.78,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 5274
+            },
+            {
+              "name": "Edel Gahan",
+              "party": "Fine Gael",
+              "first_pref": 663,
+              "final_count": 0,
+              "counts": [
+                663,
+                0.46,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 11297
+            },
+            {
+              "name": "Peter Mernagh",
+              "party": "Renua",
+              "first_pref": 614,
+              "final_count": 0,
+              "counts": [
+                614,
+                0.43,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 11295
+            },
+            {
+              "name": "Nicky Wafer",
+              "party": "Irish Labour",
+              "first_pref": 475,
+              "final_count": 0,
+              "counts": [
+                475,
+                0.33,
+                0
+              ],
+              "status": "",
+              "sourcePersonId": "ie:18783"
+            },
+            {
+              "name": "Colette Nolan",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 427,
+              "final_count": 0,
+              "counts": [
+                427,
+                0.3,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 11296
+            },
+            {
+              "name": "Jan Van de Ven",
+              "party": "Direct Democracy Ireland",
+              "first_pref": 53,
+              "final_count": 0,
+              "counts": [
+                53,
+                0.04,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10398
+            }
+          ]
+        },
         {
           "op": "candidate",
           "name": "Mary Farrell",
@@ -85566,6 +87141,14 @@
           "set": {
             "status": "Elected"
           }
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 215 (Kilmuckridge LEA, Wexford)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=215",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85599,7 +87182,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=536&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows John Carroll and Phyll Bugler were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows John Carroll and Phyll Bugler were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 204), which gives the electorate as 13,445 (not 13,435).",
       "category": "winners",
       "operations": [
         {
@@ -85615,6 +87198,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13445
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 204 (Newport LEA, Tipperary)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=204",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85627,7 +87223,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=529&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Thomas Healy, Marie Casserly, Thomas Walsh, D\u00f3nal Gilroy and Tom Fox were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Thomas Healy, Marie Casserly, Thomas Walsh, D\u00f3nal Gilroy and Tom Fox were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 185), which gives the electorate as 16,154 (not 15,679).",
       "category": "winners",
       "operations": [
         {
@@ -85664,6 +87260,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 16154
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 185 (Sligo-Drumcliff LEA, Sligo)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=185",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -85676,7 +87285,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=409&electype=5",
         "accessed": "2026-10-18"
       },
-      "reason": "IrelandElection.com shows Michael Smyth, John Caulfield and Neil Cruise were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows Michael Smyth, John Caulfield and Neil Cruise were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (p. 163), which gives the electorate as 14,276 (not 14,083).",
       "category": "winners",
       "operations": [
         {
@@ -85699,6 +87308,19 @@
           "set": {
             "status": "Elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14276
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of Housing, Local Government and Heritage",
+          "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 163 (Swinford LEA, Mayo)",
+          "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=163",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -267575,7 +269197,7 @@
         "url": "https://web.archive.org/web/20140726044722id_/http://www.waterfordcouncil.ie/en/media/COUNCIL/Election,Count/WC,East/Printable%20A3%20Full%20Results%20Sheet%20-%20WaterfordCityEast.pdf",
         "accessed": "2026-10-30"
       },
-      "reason": "Tom Cunningham stood for Fine Gael and had 484 first preferences, and Neil White stood as a non-party candidate with 405, as the council's results sheet gives; the imported rows had the two names on each other's party and votes.",
+      "reason": "Tom Cunningham stood for Fine Gael and had 484 first preferences, and Neil White stood as a non-party candidate with 405, as the council's results sheet gives; the imported rows had the two names on each other's party and votes. Checked on 6 December 2026 against the Department's results book (pp. 54-55), which gives the electorate as 14,090 (not 19,090).",
       "category": "first-preferences",
       "operations": [
         {
@@ -267587,7 +269209,8 @@
               484,
               0.43
             ],
-            "party": "Fine Gael"
+            "party": "Fine Gael",
+            "Party_Name": "Fine Gael"
           }
         },
         {
@@ -267599,8 +269222,23 @@
               405,
               0.36
             ],
-            "party": "Independent"
+            "party": "Independent",
+            "Party_Name": "Independent",
+            "Party_Colour": "#b8b8b8"
           }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14090
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 54-55 (Waterford City East LEA, Waterford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=66",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -267620,7 +269258,10 @@
           "op": "candidate",
           "name": "Olivia O'Hanlon",
           "set": {
-            "name": "Olivia O'Sullivan"
+            "name": "Olivia O'Sullivan",
+            "Firstname": "Olivia",
+            "Surname": "O'Sullivan",
+            "candidateName": "Olivia O'Sullivan"
           }
         }
       ]
@@ -267642,6 +269283,9 @@
           "name": "William Clune",
           "set": {
             "name": "John O'Leary",
+            "candidateName": "John O'Leary",
+            "Firstname": "John",
+            "Surname": "O'Leary",
             "ei_candidate_id": 1101
           }
         },
@@ -361013,6 +362657,2427 @@
       "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
     },
     {
+      "batch": "dail-byelection-sheets-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1968-03-14/wicklow.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1969), PDF p. 60",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/19thDail_June1969_ByeElections18th_1965_1969.pdf#page=60",
+        "accessed": "2026-12-06"
+      },
+      "reason": "James Joseph Tallon (Non-Party), 191 first preferences, is on the official sheet (valid poll 26,293, quota 13,147); ElectionsIreland.org leaves him out.",
+      "category": "missing-candidates",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "James Joseph Tallon",
+            "party": "Non-Party",
+            "first_pref": 191,
+            "counts": [
+              191,
+              0.01,
+              0,
+              0
+            ],
+            "status": ""
+          },
+          "totalsOnly": true
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/leinster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, p. 9",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The quota was on file as 61,380, worked out for four seats. Leinster had three seats; the official sheet prints 76,725 on a valid poll of 306,896.",
+      "category": "quota",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 76725
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1989-06-15/dublin.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1989, pp. 4-5",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The electorate was on file as 711,416; the official sheet prints 713,183.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 713183
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1989-06-15/connaught-ulster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1989, pp. 6-7",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Three candidates' first preferences were on file against the wrong names (Brick 6,173, \u00d3 Caol\u00e1in 4,969, McPhillips 4,759). The official sheet prints \u00d3 Caol\u00e1in 6,173, McPhillips 4,969 and Brick 4,759, and its later counts follow from those figures. Dermot Guy, on file as Independent, is printed SF: Sinn F\u00e9in. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Brick",
+          "set": {
+            "counts": [
+              4759,
+              0.06
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Caoimhghin O Caolain",
+          "set": {
+            "counts": [
+              6173,
+              0.08
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Ivan P McPhillips",
+          "set": {
+            "counts": [
+              4969,
+              0.06
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dermot Guy",
+          "set": {
+            "party": "Sinn F\u00e9in",
+            "Party_Name": "Sinn F\u00e9in"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/cork-city-north-west.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, pp. 16-17 (Cork City North West LEA, Cork City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=16",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 16-17), which gives the electorate as 28,571 (not 28,751).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 28571
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/cork-city-south-central.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, pp. 18-19 (Cork City South Central LEA, Cork City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=18",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 18-19), which gives the electorate as 24,874 (not 24,408).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 24874
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/cork-city-south-east.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 21 (Cork City South East LEA, Cork City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=21",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 21), which gives no Claire Cullinane among its 12 candidates (the imported list had a row for that name with no votes).",
+      "category": "names",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Des Cahill",
+              "party": "Fine Gael",
+              "first_pref": 2275,
+              "final_count": 1,
+              "counts": [
+                2275,
+                1.01,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 9614
+            },
+            {
+              "name": "Lorna Bogue",
+              "party": "Green",
+              "first_pref": 2207,
+              "final_count": 2,
+              "counts": [
+                2207,
+                0.98,
+                2,
+                2
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10999
+            },
+            {
+              "name": "Mary Rose Desmond",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 2102,
+              "final_count": 3,
+              "counts": [
+                2102,
+                0.93,
+                6,
+                3
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10238
+            },
+            {
+              "name": "Kieran McCarthy",
+              "party": "Independent",
+              "first_pref": 1708,
+              "final_count": 4,
+              "counts": [
+                1708,
+                0.76,
+                8,
+                4
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 9616
+            },
+            {
+              "name": "Terry Shannon",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1976,
+              "final_count": 5,
+              "counts": [
+                1976,
+                0.88,
+                8,
+                5
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 153
+            },
+            {
+              "name": "Deirdre Forde",
+              "party": "Fine Gael",
+              "first_pref": 1588,
+              "final_count": 6,
+              "counts": [
+                1588,
+                0.7,
+                8,
+                6
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 87
+            },
+            {
+              "name": "Chris O'Leary",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1103,
+              "final_count": 0.49,
+              "counts": [
+                1103,
+                0.49
+              ],
+              "status": "",
+              "ei_candidate_id": 146
+            },
+            {
+              "name": "Peter Horgan",
+              "party": "Irish Labour",
+              "first_pref": 888,
+              "final_count": 0.39,
+              "counts": [
+                888,
+                0.39
+              ],
+              "status": "",
+              "ei_candidate_id": 11331
+            },
+            {
+              "name": "Joe Harris",
+              "party": "Social Democrats",
+              "first_pref": 685,
+              "final_count": 0.3,
+              "counts": [
+                685,
+                0.3
+              ],
+              "status": "",
+              "ei_candidate_id": 6132
+            },
+            {
+              "name": "Diarmaid O Cadhla",
+              "party": "Housing Rights and Reform Alliance",
+              "first_pref": 496,
+              "final_count": 0.22,
+              "counts": [
+                496,
+                0.22
+              ],
+              "status": "",
+              "ei_candidate_id": 8218
+            },
+            {
+              "name": "Anna Daly",
+              "party": "Aont\u00fa",
+              "first_pref": 498,
+              "final_count": 0.22,
+              "counts": [
+                498,
+                0.22
+              ],
+              "status": "",
+              "ei_candidate_id": 11329
+            },
+            {
+              "name": "Ed Fitzgerald",
+              "party": "Solidarity-PBP",
+              "first_pref": 255,
+              "final_count": 0.11,
+              "counts": [
+                255,
+                0.11
+              ],
+              "status": "",
+              "ei_candidate_id": 11330
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/ballyfermot-drimnagh.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 25 (Ballyfermot Drimnagh LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=25",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 25), which gives the electorate as 31,107 (not 30,798).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 31107
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/donaghmede.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 31 (Donaghmede LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=31",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 31), which gives the electorate as 29,741 (not 29,396).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 29741
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/inner-city-north.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, pp. 34-35 (Inner City North LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=34",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 34-35), which gives Eilis Ryan's label as W.P., Workers' Party (not Independent); the electorate as 28,256 (not 27,425).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Eilis Ryan",
+          "set": {
+            "party": "Workers' Party",
+            "Party_Name": "Workers' Party",
+            "Party_Colour": "#6b7280"
+          }
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 28256
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/pembroke.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 36 (Pembroke LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=36",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 36), which gives the electorate as 30,436 (not 30,023).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 30436
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/inner-city-south-east.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 37 (Inner City South East LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=37",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 37), which gives the electorate as 21,706 (not 21,351).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 21706
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/inner-city-south-west.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 39 (Inner City South West LEA, Dublin City)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=39",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 39), which gives the electorate as 22,617 (not 21,686).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 22617
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/limerick-city-east.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, pp. 50-51 (Limerick City East LEA, Limerick)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=50",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 50-51), which gives the electorate as 25,953 (not 23,374).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 25953
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/kilrush.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 75 (Kilrush LEA, Clare)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=75",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 75), which gives the electorate as 18,014 (not 18,104).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 18014
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/bantry-west-cork.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 78 (Bantry West Cork LEA, Cork County)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=78",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 78), which gives the electorate as 20,290 (not 19,797).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 20290
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/carndonagh.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 91 (Carndonagh LEA, Donegal)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=91",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 91), which gives the electorate as 14,062 (not 16,798).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14062
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/balbriggan.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 104 (Balbriggan LEA, Fingal)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=104",
+        "accessed": "2026-12-06"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "IrelandElection.com: Balbriggan 2019 local election result",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=152&electype=5",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 104), which gives Garrett Mullan as the candidate with 292 first preferences (not Niall Keady, another person whose name the import put on the row).",
+      "category": "names",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Tony Murphy",
+              "party": "Independent",
+              "first_pref": 1881,
+              "final_count": 1,
+              "counts": [
+                1881,
+                1.06,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10661
+            },
+            {
+              "name": "Joe O'Brien",
+              "party": "Green",
+              "first_pref": 1552,
+              "final_count": 2,
+              "counts": [
+                1552,
+                0.88,
+                7,
+                2
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10665
+            },
+            {
+              "name": "Grainne Maguire",
+              "party": "Independent",
+              "first_pref": 1161,
+              "final_count": 3,
+              "counts": [
+                1161,
+                0.66,
+                9,
+                3
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 945
+            },
+            {
+              "name": "Se\u00e1na O Rodaigh",
+              "party": "Irish Labour",
+              "first_pref": 1302,
+              "final_count": 4,
+              "counts": [
+                1302,
+                0.74,
+                9,
+                4
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 11782
+            },
+            {
+              "name": "Tom O'Leary",
+              "party": "Fine Gael",
+              "first_pref": 1215,
+              "final_count": 5,
+              "counts": [
+                1215,
+                0.69,
+                9,
+                5
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 315
+            },
+            {
+              "name": "Malachy Quinn",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 986,
+              "final_count": 0.56,
+              "counts": [
+                986,
+                0.56
+              ],
+              "status": "",
+              "ei_candidate_id": 10660
+            },
+            {
+              "name": "Sam O'Connor",
+              "party": "Fine Gael",
+              "first_pref": 626,
+              "final_count": 0.35,
+              "counts": [
+                626,
+                0.35
+              ],
+              "status": "",
+              "ei_candidate_id": 11783
+            },
+            {
+              "name": "Carah Daniel",
+              "party": "Socialist",
+              "first_pref": 411,
+              "final_count": 0.23,
+              "counts": [
+                411,
+                0.23
+              ],
+              "status": "",
+              "ei_candidate_id": 11784
+            },
+            {
+              "name": "Niall Keady",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 424,
+              "final_count": 0.24,
+              "counts": [
+                424,
+                0.24
+              ],
+              "status": "",
+              "ei_candidate_id": 10671
+            },
+            {
+              "name": "Oghenetano Uwhumiakpor",
+              "party": "Solidarity-PBP",
+              "first_pref": 263,
+              "final_count": 0.15,
+              "counts": [
+                263,
+                0.15
+              ],
+              "status": "",
+              "ei_candidate_id": 11964
+            },
+            {
+              "name": "Garrett Mullan",
+              "party": "Social Democrats",
+              "first_pref": 292,
+              "final_count": 0.17,
+              "counts": [
+                292,
+                0.17
+              ],
+              "status": "",
+              "ei_candidate_id": 10670
+            },
+            {
+              "name": "Okezie Emuaga",
+              "party": "Fine Gael",
+              "first_pref": 253,
+              "final_count": 0.14,
+              "counts": [
+                253,
+                0.14
+              ],
+              "status": "",
+              "ei_candidate_id": 11786
+            },
+            {
+              "name": "Martin Hughes",
+              "party": "Independent",
+              "first_pref": 237,
+              "final_count": 0.13,
+              "counts": [
+                237,
+                0.13
+              ],
+              "status": "",
+              "ei_candidate_id": 11787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/conamara-south.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 115 (Conamara South LEA, Galway County)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=115",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 115), which gives D\u00e1ith\u00ed \u00d3 Cual\u00e1in's label as F.F., Fianna F\u00e1il (not Independent); Patrick Feeney's label as Non-P., Independent (not Fianna F\u00e1il).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "D\u00e1ith\u00ed \u00d3 Cual\u00e1in",
+          "set": {
+            "party": "Fianna F\u00e1il",
+            "Party_Name": "Fianna F\u00e1il"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Feeney",
+          "set": {
+            "party": "Independent",
+            "Party_Name": "Independent",
+            "Party_Colour": "#b8b8b8"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/gort-kinvara.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 116 (Gort Kinvara LEA, Galway County)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=116",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 116), which gives the electorate as 17,335 (not 17,332).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 17335
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/celbridge.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 127 (Celbridge LEA, Kildare)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=127",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 127), which gives the electorate as 15,383 (not 15,324).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15383
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2019-05-24/graiguecullen-portarlington.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "Local Elections 2019: Results, Transfer of Votes and Statistics, p. 141 (Graiguecullen Portarlington LEA, Laois)",
+        "url": "https://opendata.housing.gov.ie/dataset/d8092fff-40f7-4bae-b9a6-297a86e7e9ea/resource/18d573f9-9e1f-4359-9185-16ca02c70419/download/local-election-results-2019.pdf#page=141",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 141), which gives the electorate as 20,451 (not 20,541).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 20451
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2014-05-23/cork-city-north-east.json",
+      "source": {
+        "publisher": "Department of the Environment, Community and Local Government",
+        "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 4-5 (Cork City North East LEA, Cork City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=16",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 4-5), which gives the electorate as 10,402 (not 10,269).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10402
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2014-05-23/clontarf.json",
+      "source": {
+        "publisher": "Department of the Environment, Community and Local Government",
+        "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 26-27 (Clontarf LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=38",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 26-27), which gives the electorate as 38,420 (not 28,420).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 38420
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2014-05-23/ballybay-clones.json",
+      "source": {
+        "publisher": "Department of the Environment, Community and Local Government",
+        "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 242-243 (Ballybay Clones LEA, Monaghan County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=254",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 242-243), which gives no Owen Bannigan among its 11 candidates (the imported list had a row for that name with no votes).",
+      "category": "names",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Seamus Coyle",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1449,
+              "final_count": 1,
+              "counts": [
+                1449,
+                1.14,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 736
+            },
+            {
+              "name": "Ciara McPhillips",
+              "party": "Fine Gael",
+              "first_pref": 1348,
+              "final_count": 2,
+              "counts": [
+                1348,
+                1.06,
+                1,
+                2
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10152
+            },
+            {
+              "name": "Cathy Bennett",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1295,
+              "final_count": 3,
+              "counts": [
+                1295,
+                1.02,
+                1,
+                3
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10497
+            },
+            {
+              "name": "Eugene Bannigan",
+              "party": "Fine Gael",
+              "first_pref": 1153,
+              "final_count": 4,
+              "counts": [
+                1153,
+                0.91,
+                5,
+                4
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10710
+            },
+            {
+              "name": "Hugh McElvaney",
+              "party": "Fine Gael",
+              "first_pref": 1075,
+              "final_count": 5,
+              "counts": [
+                1075,
+                0.85,
+                7,
+                5
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 3494
+            },
+            {
+              "name": "Pat Treanor",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1041,
+              "final_count": 6,
+              "counts": [
+                1041,
+                0.82,
+                7,
+                6
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 6387
+            },
+            {
+              "name": "Deirdre Kelly",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 499,
+              "final_count": 0.39,
+              "counts": [
+                499,
+                0.39
+              ],
+              "status": "",
+              "ei_candidate_id": 7701
+            },
+            {
+              "name": "Paul McPhillips",
+              "party": "Independent",
+              "first_pref": 584,
+              "final_count": 0.46,
+              "counts": [
+                584,
+                0.46
+              ],
+              "status": "",
+              "ei_candidate_id": 10499
+            },
+            {
+              "name": "Michael Smyth",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 398,
+              "final_count": 0.31,
+              "counts": [
+                398,
+                0.31
+              ],
+              "status": "",
+              "ei_candidate_id": 10500
+            },
+            {
+              "name": "Joseph Duffy",
+              "party": "Independent",
+              "first_pref": 27,
+              "final_count": 0.02,
+              "counts": [
+                27,
+                0.02
+              ],
+              "status": "",
+              "ei_candidate_id": 3766
+            },
+            {
+              "name": "Raimonda Leonaviciene",
+              "party": "Green",
+              "first_pref": 22,
+              "final_count": 0.02,
+              "counts": [
+                22,
+                0.02
+              ],
+              "status": "",
+              "ei_candidate_id": 10498
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2014-05-23/nenagh.json",
+      "source": {
+        "publisher": "Department of the Environment, Community and Local Government",
+        "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 288-290 (Nenagh LEA, Tipperary County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=300",
+        "accessed": "2026-12-06"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "IrelandElection.com: Nenagh 2014 local election result",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=227&electype=5",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 288-290), which gives Martin Kennedy as the candidate with 814 first preferences (not Mary Barrett, another person whose name the import put on the row); the electorate as 29,215 (not 18,817).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Joe Hannigan",
+              "party": "Independent",
+              "first_pref": 2028,
+              "final_count": 1,
+              "counts": [
+                2028,
+                1.09,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 10780
+            },
+            {
+              "name": "Seamus Morris",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 1731,
+              "final_count": 2,
+              "counts": [
+                1731,
+                0.93,
+                6,
+                2
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 5384
+            },
+            {
+              "name": "John Carroll",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1483,
+              "final_count": 3,
+              "counts": [
+                1483,
+                0.8,
+                10,
+                3
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 6971
+            },
+            {
+              "name": "Michael O'Meara",
+              "party": "Independent",
+              "first_pref": 1557,
+              "final_count": 4,
+              "counts": [
+                1557,
+                0.84,
+                11,
+                4
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 9206
+            },
+            {
+              "name": "Mattie Ryan (Coole)",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1338,
+              "final_count": 5,
+              "counts": [
+                1338,
+                0.72,
+                13,
+                5
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 5095
+            },
+            {
+              "name": "Hughie McGrath",
+              "party": "Independent",
+              "first_pref": 1081,
+              "final_count": 6,
+              "counts": [
+                1081,
+                0.58,
+                13,
+                6
+              ],
+              "status": "Made Quota",
+              "ei_candidate_id": 7831
+            },
+            {
+              "name": "Phyll Bugler",
+              "party": "Fine Gael",
+              "first_pref": 1178,
+              "final_count": 7,
+              "counts": [
+                1178,
+                0.63,
+                13,
+                7
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 5092
+            },
+            {
+              "name": "Gerard Darcy",
+              "party": "Fine Gael",
+              "first_pref": 1021,
+              "final_count": 8,
+              "counts": [
+                1021,
+                0.55,
+                13,
+                8
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 5089
+            },
+            {
+              "name": "Fiona Bonfield",
+              "party": "Irish Labour",
+              "first_pref": 973,
+              "final_count": 9,
+              "counts": [
+                973,
+                0.52,
+                13,
+                9
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 10777
+            },
+            {
+              "name": "John McGrath",
+              "party": "Independent",
+              "first_pref": 1023,
+              "final_count": 0.55,
+              "counts": [
+                1023,
+                0.55
+              ],
+              "status": "",
+              "ei_candidate_id": 419
+            },
+            {
+              "name": "Tom Berkery",
+              "party": "Fine Gael",
+              "first_pref": 953,
+              "final_count": 0.51,
+              "counts": [
+                953,
+                0.51
+              ],
+              "status": "",
+              "ei_candidate_id": 3398
+            },
+            {
+              "name": "Virginia O'Dowd",
+              "party": "Irish Labour",
+              "first_pref": 690,
+              "final_count": 0.37,
+              "counts": [
+                690,
+                0.37
+              ],
+              "status": "",
+              "ei_candidate_id": 881
+            },
+            {
+              "name": "Martin Kennedy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 814,
+              "final_count": 0.44,
+              "counts": [
+                814,
+                0.44
+              ],
+              "status": "",
+              "ei_candidate_id": 5094
+            },
+            {
+              "name": "Tom Moylan",
+              "party": "Fine Gael",
+              "first_pref": 672,
+              "final_count": 0.36,
+              "counts": [
+                672,
+                0.36
+              ],
+              "status": "",
+              "ei_candidate_id": 7325
+            },
+            {
+              "name": "Lalor McGee",
+              "party": "Irish Labour",
+              "first_pref": 550,
+              "final_count": 0.3,
+              "counts": [
+                550,
+                0.3
+              ],
+              "status": "",
+              "ei_candidate_id": 10020
+            },
+            {
+              "name": "Eamonn Spillane",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 527,
+              "final_count": 0.28,
+              "counts": [
+                527,
+                0.28
+              ],
+              "status": "",
+              "ei_candidate_id": 10781
+            },
+            {
+              "name": "Conor Delaney",
+              "party": "Fine Gael",
+              "first_pref": 409,
+              "final_count": 0.22,
+              "counts": [
+                409,
+                0.22
+              ],
+              "status": "",
+              "ei_candidate_id": 262
+            },
+            {
+              "name": "Michael Dillon",
+              "party": "Independent",
+              "first_pref": 296,
+              "final_count": 0.16,
+              "counts": [
+                296,
+                0.16
+              ],
+              "status": "",
+              "ei_candidate_id": 10779
+            },
+            {
+              "name": "Patrick Cahalan",
+              "party": "Independent",
+              "first_pref": 183,
+              "final_count": 0.1,
+              "counts": [
+                183,
+                0.1
+              ],
+              "status": "",
+              "ei_candidate_id": 10778
+            },
+            {
+              "name": "Greg Starr",
+              "party": "Irish Labour",
+              "first_pref": 117,
+              "final_count": 0.06,
+              "counts": [
+                117,
+                0.06
+              ],
+              "status": "",
+              "ei_candidate_id": 10782
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 29215
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2014-05-23/templemore-thurles.json",
+      "source": {
+        "publisher": "Department of the Environment, Community and Local Government",
+        "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 292-293 (Templemore Thurles LEA, Tipperary County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=304",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 292-293), which gives the spoilt votes as 241; a total poll (valid and spoilt votes) of 18,953. The book's own count sheet does not add up (one running total at the twelfth count is misprinted), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 241
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 18953
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/cork-south-west.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 8 (Cork South West LEA, Cork City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=22",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 8), which gives the electorate as 14,917 (not 14,907).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14917
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/waterford-east.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 30-31 (Waterford East LEA, Waterford City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=44",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 30-31), which gives the electorate as 10,294 (not 10,094).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10294
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/killarney.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 86 (Killarney LEA, Kerry County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=100",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 86), which gives the electorate as 27,916 (not 29,916).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 27916
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/tralee.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 90-91 (Tralee LEA, Kerry County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=104",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 90-91), which gives the spoilt votes as 254; a total poll (valid and spoilt votes) of 17,688. The book's own count sheet does not add up (one transfer at the fifth count does not give the total printed under it), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 254
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 17688
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/portlaoise.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 106-107 (Portlaoise LEA, Laois County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=120",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 106-107), which gives Willie Aird's first preferences 1,483 (not 1,485); Brian Stanley's first preferences 1,455 (not 1,456); Jerry Lodge's first preferences 663 (not 664); Mary Sweeney's first preferences 648 (not 646); Kathleen O'Brien's first preferences 442 (not 443); Jim O'Brien's first preferences 427 (not 428); Matthew Keegan's first preferences 413 (not 414); Liam Phelan's first preferences 397 (not 398); the quota as 1,042 (not 1,043); the valid poll as 8,334 (not 8,340).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Willie Aird",
+          "set": {
+            "first_pref": 1483,
+            "counts": [
+              1483,
+              1.42,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Stanley",
+          "set": {
+            "first_pref": 1455,
+            "counts": [
+              1455,
+              1.4,
+              1,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jerry Lodge",
+          "set": {
+            "first_pref": 663,
+            "counts": [
+              663,
+              0.64,
+              9
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Sweeney",
+          "set": {
+            "first_pref": 648,
+            "counts": [
+              648,
+              0.62,
+              9
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Kathleen O'Brien",
+          "set": {
+            "first_pref": 442,
+            "counts": [
+              442,
+              0.42,
+              11
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jim O'Brien",
+          "set": {
+            "first_pref": 427,
+            "counts": [
+              427,
+              0.41,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Matthew Keegan",
+          "set": {
+            "first_pref": 413,
+            "counts": [
+              413,
+              0.4,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Liam Phelan",
+          "set": {
+            "first_pref": 397,
+            "counts": [
+              397,
+              0.38,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1042
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 8334
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/ballymahon.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 117 (Ballymahon LEA, Longford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=131",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 117), which gives the electorate as 8,834 (not 8,836).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8834
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/drumlish.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 118 (Drumlish LEA, Longford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=132",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 118), which gives the electorate as 6,288 (not 6,289).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 6288
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/granard.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 119 (Granard LEA, Longford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=133",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 119), which gives the electorate as 5,809 (not 5,810).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 5809
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/dundalk-south.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 125 (Dundalk South LEA, Louth County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=139",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 125), which gives Jim D'Arcy's first preferences 1,918 (not 1,914); Mark Dearey's first preferences 1,447 (not 1,448); Declan Breathnach's first preferences 1,364 (not 1,366); Benedicta Attoh's first preferences 585 (not 586); Alan Grehan's first preferences 553 (not 555); Ciaran O Mathuna's first preferences 445 (not 446); the quota as 1,644 (not 1,645); the valid poll as 11,505 (not 11,508).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Jim D'Arcy",
+          "set": {
+            "first_pref": 1918,
+            "counts": [
+              1918,
+              1.16,
+              1,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Mark Dearey",
+          "set": {
+            "first_pref": 1447,
+            "counts": [
+              1447,
+              0.88,
+              5
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Declan Breathnach",
+          "set": {
+            "first_pref": 1364,
+            "counts": [
+              1364,
+              0.83,
+              9,
+              5
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Benedicta Attoh",
+          "set": {
+            "first_pref": 585,
+            "counts": [
+              585,
+              0.36,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Alan Grehan",
+          "set": {
+            "first_pref": 553,
+            "counts": [
+              553,
+              0.34,
+              10,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Ciaran O Mathuna",
+          "set": {
+            "first_pref": 445,
+            "counts": [
+              445,
+              0.27,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1644
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 11505
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/castlebar.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 128-129 (Castlebar LEA, Mayo County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=142",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 128-129), which gives Michael Kilcoyne's first preferences 2,330 (not 2,323); Henry Kenny's first preferences 1,927 (not 1,926); Cyril Burke's first preferences 1,746 (not 1,747); Frank Durcan's first preferences 1,576 (not 1,574); Eugene McCormack's first preferences 1,080 (not 1,084); Blackie K Gavin's first preferences 799 (not 804); Harry Barrett's first preferences 753 (not 765); Michael Feeney's first preferences 733 (not 737); the quota as 1,855 (not 1,857); the valid poll as 14,832 (not 14,848).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Kilcoyne",
+          "set": {
+            "first_pref": 2330,
+            "counts": [
+              2330,
+              1.25,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Henry Kenny",
+          "set": {
+            "first_pref": 1927,
+            "counts": [
+              1927,
+              1.04,
+              1,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Cyril Burke",
+          "set": {
+            "first_pref": 1746,
+            "counts": [
+              1746,
+              0.94,
+              6,
+              4
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Frank Durcan",
+          "set": {
+            "first_pref": 1576,
+            "counts": [
+              1576,
+              0.85,
+              8,
+              5
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Eugene McCormack",
+          "set": {
+            "first_pref": 1080,
+            "counts": [
+              1080,
+              0.58,
+              10
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Blackie K Gavin",
+          "set": {
+            "first_pref": 799,
+            "counts": [
+              799,
+              0.43,
+              10
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Harry Barrett",
+          "set": {
+            "first_pref": 753,
+            "counts": [
+              753,
+              0.41,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Feeney",
+          "set": {
+            "first_pref": 733,
+            "counts": [
+              733,
+              0.4,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1855
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 14832
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/birr.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 150 (Birr LEA, Offaly County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=164",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 150), which gives the electorate as 10,667 (not 10,677).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10667
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/edenderry.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 152-153 (Edenderry LEA, Offaly County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=166",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 152-153), which gives Eddie Fitzpatrick's first preferences 1,237 (not 1,236); Fergus McDonnell's first preferences 344 (not 343); the valid poll as 9,564 (not 9,562).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Eddie Fitzpatrick",
+          "set": {
+            "first_pref": 1237,
+            "counts": [
+              1237,
+              0.9,
+              8,
+              4
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Fergus McDonnell",
+          "set": {
+            "first_pref": 344,
+            "counts": [
+              344,
+              0.25,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 9564
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/ferbane.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 154 (Ferbane LEA, Offaly County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=168",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 154), which gives Sinead Moylan Ryan's first preferences 1,079 (not 1,078); Tom Rigney's first preferences 723 (not 724).",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sinead Moylan Ryan",
+          "set": {
+            "first_pref": 1079,
+            "counts": [
+              1079,
+              0.68,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Tom Rigney",
+          "set": {
+            "first_pref": 723,
+            "counts": [
+              723,
+              0.46,
+              0
+            ]
+          },
+          "totalsOnly": true
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/athlone-roscommon.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 158 (Athlone LEA, Roscommon County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=172",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 158), which gives the electorate as 10,805 (not 10,796).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10805
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/boyle.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 159 (Boyle LEA, Roscommon County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=173",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 159), which gives the electorate as 7,755 (not 7,757).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7755
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/castlerea.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 160 (Castlerea LEA, Roscommon County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=174",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 160), which gives the electorate as 12,731 (not 12,753).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12731
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/strokestown.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 162 (Strokestown LEA, Roscommon County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=176",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 162), which gives the electorate as 7,342 (not 7,349).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7342
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/ballymote.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 163 (Ballymote LEA, Sligo County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=177",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 163), which gives Gerard Mullaney's first preferences 1,438 (not 1,437); Thomas Healy's first preferences 644 (not 645).",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Gerard Mullaney",
+          "set": {
+            "first_pref": 1438,
+            "counts": [
+              1438,
+              1.22,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Healy",
+          "set": {
+            "first_pref": 644,
+            "counts": [
+              644,
+              0.55,
+              0
+            ]
+          },
+          "totalsOnly": true
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/sligo-drumcliff.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 165 (Sligo Drumcliff LEA, Sligo County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=179",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 165), which gives Joe Leonard's first preferences 1,527 (not 1,528); Veronica Cawley's first preferences 1,048 (not 1,047); Jude Devins's first preferences 843 (not 844); Patsy Barry's first preferences 707 (not 708); Seamus Kilgannon's first preferences 709 (not 708); Hubert Keaney's first preferences 640 (not 641); Arthur Gibbons's first preferences 620 (not 619); Matt Lyons's first preferences 565 (not 564).",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joe Leonard",
+          "set": {
+            "first_pref": 1527,
+            "counts": [
+              1527,
+              1.38,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Veronica Cawley",
+          "set": {
+            "first_pref": 1048,
+            "counts": [
+              1048,
+              0.95,
+              4,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jude Devins",
+          "set": {
+            "first_pref": 843,
+            "counts": [
+              843,
+              0.76,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Patsy Barry",
+          "set": {
+            "first_pref": 707,
+            "counts": [
+              707,
+              0.64,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus Kilgannon",
+          "set": {
+            "first_pref": 709,
+            "counts": [
+              709,
+              0.64,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Hubert Keaney",
+          "set": {
+            "first_pref": 640,
+            "counts": [
+              640,
+              0.58,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Arthur Gibbons",
+          "set": {
+            "first_pref": 620,
+            "counts": [
+              620,
+              0.56,
+              0
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Matt Lyons",
+          "set": {
+            "first_pref": 565,
+            "counts": [
+              565,
+              0.51,
+              6
+            ]
+          },
+          "totalsOnly": true
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/sligo-strandhill.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 166 (Sligo Strandhill LEA, Sligo County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=180",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 166), which gives the spoilt votes as 105; a total poll (valid and spoilt votes) of 8,226. The book's own count sheet does not add up (one running total at the fifth count is misprinted), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 105
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 8226
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/tipperary.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, pp. 182-183 (Tipperary LEA, Tipperary South Riding County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=196",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 182-183), which gives the spoilt votes as 150; a total poll (valid and spoilt votes) of 9,249. The book's own count sheet does not add up (one running total at the tenth count is misprinted), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 150
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 9249
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/comeragh.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 184 (Comeragh LEA, Waterford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=198",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 184), which gives Liam Brazil's first preferences 1,732 (not 1,733); Brendan Coffey's first preferences 1,429 (not 1,426); Ger Barron's first preferences 1,020 (not 1,022); John O'Leary's first preferences 748 (not 749); the valid poll as 8,248 (not 8,249).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Liam Brazil",
+          "set": {
+            "first_pref": 1732,
+            "counts": [
+              1732,
+              1.47,
+              1,
+              1
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Brendan Coffey",
+          "set": {
+            "first_pref": 1429,
+            "counts": [
+              1429,
+              1.21,
+              1,
+              2
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Ger Barron",
+          "set": {
+            "first_pref": 1020,
+            "counts": [
+              1020,
+              0.87,
+              3
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "John O'Leary",
+          "set": {
+            "first_pref": 748,
+            "counts": [
+              748,
+              0.64,
+              7,
+              6
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 8248
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/tramore.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 187 (Tramore LEA, Waterford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=201",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 187), which gives the electorate as 15,461 (not 15,451).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15461
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2009-06-05/mullingar-west.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections 2009: Results, Transfer of Votes and Statistics, Volume 1, p. 192 (Mullingar West LEA, Westmeath County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0dc64295-a186-442c-ab8f-7633675aea19/resource/7f8a0f95-7cd7-4e7d-a1a2-9758a2df8c77/download/local-election-results-2009-volume-1.pdf#page=206",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 192), which gives the electorate as 13,576 (not 13,526).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13576
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2004-06-11/wexford.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections, 2004, Volume 1, pp. 166-167 (Wexford LEA, Wexford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf#page=175",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 166-167), which gives the spoilt votes as 425; a total poll (valid and spoilt votes) of 18,599. The book's own count sheet does not add up (one transfer at the eleventh count is not printed), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 425
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 18599
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2004-06-11/callan.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections, 2004, Volume 1, p. 69 (Callan LEA, Kilkenny County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf#page=78",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 69), which gives the spoilt votes as 177, with a valid poll of 5,042 a total poll of 5,219. All three members were elected on the first count.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 177
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5219
+        }
+      ]
+    },
+    {
+      "batch": "w47-data-merge-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1970-12-02/donegal-leitrim.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 59",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=59",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The official sheet prints one count: Patrick Delap passed the quota of 14,608 on first preferences (15,485). The import had him elected at a second count.",
+      "category": "counts",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Delap",
+          "set": {
+            "counts": [
+              15485,
+              1.06,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "James White",
+          "set": {
+            "counts": [
+              12926,
+              0.88,
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
       "batch": "seanad-2016-barrett-2026-12-06",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/2016-04-25/university-of-dublin.json",
       "source": {
@@ -361038,6 +365103,116 @@
           "publisher": "Houses of the Oireachtas",
           "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
           "accessed": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/dublin.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 12-13",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Kevin Clear was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Kevin Clear",
+          "set": {
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/munster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 16-17",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Michael B Crowe was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael B Crowe",
+          "set": {
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/connaught-ulster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 20-21",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Christopher Morris was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Christopher Morris",
+          "set": {
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-president/1997-10-30/ireland.json",
+      "source": {
+        "publisher": "Presidential Returning Officer",
+        "url": "https://www.presidentialelection.ie/wp-content/uploads/2026/01/Presidential-Elections-1938-2025.pdf",
+        "title": "Toghch\u00e1in Uachtar\u00e1in / Presidential Elections 1938\u20132025, pp. 34-35",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The electorate was on file as 2,688,316. The Presidential Returning Officer prints 2,739,529, which is also the sum of the 41 constituencies, with a total poll of 1,279,688 (46.7%): 1,269,836 valid and 9,852 invalid votes. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 2739529
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 1279688
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 9852
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2739529"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1279688"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "9852"
         }
       ]
     }

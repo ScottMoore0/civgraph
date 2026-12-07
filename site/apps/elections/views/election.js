@@ -24,6 +24,7 @@ import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { areaResultsFrame, mountAreaResults } from './area-results.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
@@ -169,7 +170,7 @@ export async function render(root, route, ctx) {
       <div class="el-stats__wide"><dt>Turnout</dt><dd data-election-turnout>${electionTurnoutText(detail, results).map((t) => esc(t)).join(' · ')} · ${methodLink('turnout')}</dd></div>
       ${prevAny ? `<div class="el-stats__wide"><dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd></div>` : ''}
       <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd></div>
-      ${referendum ? '' : `<div class="el-stats__wide"><dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd></div>`}
+      ${referendum ? '' : `<div class="el-stats__wide"><dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd></div>`}
     </dl>
     ${coverageNotes}${losersNote}
     <div class="el-grid">
@@ -196,6 +197,7 @@ export async function render(root, route, ctx) {
         <tbody>${contestRows}</tbody>
       </table></div>
     </section>
+    ${areaResultsFrame(detail)}
     ${stvTransfers ? electionStvHtml(transfersOpen(route.query)) : ''}
     ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
@@ -209,6 +211,7 @@ export async function render(root, route, ctx) {
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
+  if (ctx) void mountAreaResults(root, detail, ctx);
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);

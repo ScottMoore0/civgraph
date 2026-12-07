@@ -1,0 +1,2407 @@
+{
+ "schemaVersion": 1,
+ "description": "Count sheets of the Dail bye-elections of 1952-68 that went past a first count, read by eye from the official volumes Election Results and Transfer of Votes (Dail Eireann; Stationery Office, Dublin) as scanned by the Oireachtas Library; every sheet closes by its own arithmetic. Arrays per candidate are indexed by count; null after a candidate is excluded. differsFromSourceFile lists figures where the sheet and the imported ElectionsIreland file disagree: the sheet is the official figure. singleCount lists the bye-elections whose sheet prints one count only, compared with the figures shown.",
+ "source": {
+  "publisher": "Houses of the Oireachtas",
+  "title": "Election Results and Transfer of Votes",
+  "licence": "Oireachtas (Open Data) PSI Licence (CC BY 4.0 terms)",
+  "licenceUrl": "https://www.oireachtas.ie/en/open-data/license/",
+  "volumes": {
+   "15thDail_May1954_ByeElections14thDail_1951_1954.pdf": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "16thDail_March1957_ByeElections15thDail_1954_1957.pdf": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "17thDail_October1961_ByeElections16th.pdf": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf",
+   "18thDail_April1965_ByeElections17th_1961_1965.pdf": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "19thDail_June1969_ByeElections18th_1965_1969.pdf": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/19thDail_June1969_ByeElections18th_1965_1969.pdf"
+  }
+ },
+ "method": "scripts/ingest/oireachtas/import_dail_byelection_sheets.py",
+ "counts": {
+  "contests": 26,
+  "singleCount": 11
+ },
+ "records": [
+  {
+   "date": "1952-06-26",
+   "file": "dail-eireann/1952-06-26/limerick-east.json",
+   "constituency": "Limerick East",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 53,
+   "electorate": 48730,
+   "validPoll": 38344,
+   "quota": 19173,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "John Carew",
+     "party": "Fine Gael",
+     "printedName": "CAREW, JOHN (F.G.)",
+     "counts": [
+      13130,
+      14120,
+      19749
+     ],
+     "transfers": [
+      null,
+      990,
+      5629
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Thomas Clarke",
+     "party": "Fianna Fail",
+     "printedName": "CLARKE, TOM (F.F.)",
+     "counts": [
+      15964,
+      16546,
+      17337
+     ],
+     "transfers": [
+      null,
+      582,
+      791
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Seán Hayes",
+     "party": "Labour",
+     "printedName": "HAYES, JOHN (Lab.)",
+     "counts": [
+      2785,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -2785,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "George Russell",
+     "party": "Clann na Poblachta",
+     "printedName": "RUSSELL, GEORGE E. (C.-P.)",
+     "counts": [
+      6465,
+      7523,
+      null
+     ],
+     "transfers": [
+      null,
+      1058,
+      -7523
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    155,
+    1258
+   ]
+  },
+  {
+   "date": "1952-06-26",
+   "file": "dail-eireann/1952-06-26/mayo-north.json",
+   "constituency": "Mayo North",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 56,
+   "electorate": 36165,
+   "validPoll": 24400,
+   "quota": 12201,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Phelim Calleary",
+     "party": "Fianna Fail",
+     "printedName": "CALLEARY, PHELIM A. (F.F.)",
+     "counts": [
+      11782,
+      12034,
+      12441
+     ],
+     "transfers": [
+      null,
+      252,
+      407
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Frank Devanny",
+     "party": "Clann na Talmhan",
+     "printedName": "DEVANNY, FRANK (C.-T.)",
+     "counts": [
+      2407,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -2407,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Patrick Lindsay",
+     "party": "Fine Gael",
+     "printedName": "LINDSAY, PATRICK J. (F.G.)",
+     "counts": [
+      5468,
+      6778,
+      11040
+     ],
+     "transfers": [
+      null,
+      1310,
+      4262
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Martin McGrath",
+     "party": "Clann na Poblachta",
+     "printedName": "McGRATH, MARTIN J. (C.-P.)",
+     "counts": [
+      4743,
+      5443,
+      null
+     ],
+     "transfers": [
+      null,
+      700,
+      -5443
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    145,
+    919
+   ]
+  },
+  {
+   "date": "1952-06-26",
+   "file": "dail-eireann/1952-06-26/waterford.json",
+   "constituency": "Waterford",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 54,
+   "electorate": 44797,
+   "validPoll": 34399,
+   "quota": 17200,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "John Griffin",
+     "party": "Labour",
+     "printedName": "GRIFFIN, JOHN (Lab.)",
+     "counts": [
+      7153,
+      null
+     ],
+     "transfers": [
+      null,
+      -7153
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "William Kenneally",
+     "party": "Fianna Fail",
+     "printedName": "KENNEALLY, WILLIAM (F.F.)",
+     "counts": [
+      15532,
+      17005
+     ],
+     "transfers": [
+      null,
+      1473
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Thaddeus Lynch",
+     "party": "Fine Gael",
+     "printedName": "LYNCH, THADDEUS (F.G.)",
+     "counts": [
+      11714,
+      16448
+     ],
+     "transfers": [
+      null,
+      4734
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    946
+   ]
+  },
+  {
+   "date": "1952-11-12",
+   "file": "dail-eireann/1952-11-12/dublin-north-west.json",
+   "constituency": "Dublin North West",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 49,
+   "electorate": 34481,
+   "validPoll": 21400,
+   "quota": 10701,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Thomas Byrne",
+     "party": "Non party/Independent",
+     "printedName": "BYRNE, THOMAS N. J. (Ind.)",
+     "counts": [
+      13078,
+      10701
+     ],
+     "transfers": [
+      null,
+      -2377
+     ],
+     "electedAt": 1,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Andrew Clarkin",
+     "party": "Fianna Fail",
+     "printedName": "CLARKIN, ANDREW S. (F.F.)",
+     "counts": [
+      6629,
+      7075
+     ],
+     "transfers": [
+      null,
+      446
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "The O'Rahilly",
+     "party": "Clann na Poblachta",
+     "printedName": "O'RAHILLY, MacELLISTRUM (C.-P.)",
+     "counts": [
+      1693,
+      3624
+     ],
+     "transfers": [
+      null,
+      1931
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0
+   ]
+  },
+  {
+   "date": "1953-06-18",
+   "file": "dail-eireann/1953-06-18/cork-east.json",
+   "constituency": "Cork East",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 52,
+   "electorate": 37057,
+   "validPoll": 29204,
+   "quota": 14603,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Dick Barry",
+     "party": "Fine Gael",
+     "printedName": "BARRY, RICHARD (F.G.)",
+     "counts": [
+      12479,
+      15761
+     ],
+     "transfers": [
+      null,
+      3282
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Seán Keane",
+     "party": "Labour",
+     "printedName": "KEANE, SEÁN (Lab.)",
+     "counts": [
+      4902,
+      null
+     ],
+     "transfers": [
+      null,
+      -4902
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "John W Moher",
+     "party": "Fianna Fail",
+     "printedName": "MOHER, JOHN (F.F.)",
+     "counts": [
+      11823,
+      12784
+     ],
+     "transfers": [
+      null,
+      961
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    659
+   ],
+   "differsFromSourceFile": [
+    "first preference of Dick Barry: sheet 12479, source file 12497",
+    "validPoll: sheet 29204, source file 29222",
+    "quota: sheet 14603, source file 14612"
+   ]
+  },
+  {
+   "date": "1953-06-18",
+   "file": "dail-eireann/1953-06-18/wicklow.json",
+   "constituency": "Wicklow",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 51,
+   "electorate": 37470,
+   "validPoll": 27897,
+   "quota": 13949,
+   "seats": 1,
+   "numCounts": 5,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Elizabeth Bobbett",
+     "party": "Non party/Independent",
+     "printedName": "BOBBETT, ELIZABETH (Ind.)",
+     "counts": [
+      2029,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -2029,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Paudge Brennan",
+     "party": "Fianna Fail",
+     "printedName": "BRENNAN, PAUDGE (F.F.)",
+     "counts": [
+      7788,
+      8314,
+      9261,
+      9630,
+      10852
+     ],
+     "transfers": [
+      null,
+      526,
+      947,
+      369,
+      1222
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Not Elected"
+    },
+    {
+     "name": "William Clarke",
+     "party": "Clann na Poblachta",
+     "printedName": "CLARKE, WILLIAM (C.-P.)",
+     "counts": [
+      2568,
+      2804,
+      3125,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      236,
+      321,
+      -3125,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mark Deering",
+     "party": "Fine Gael",
+     "printedName": "DEERING, MARK (F.G.)",
+     "counts": [
+      6433,
+      7382,
+      7607,
+      8833,
+      14672
+     ],
+     "transfers": [
+      null,
+      949,
+      225,
+      1226,
+      5839
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "William Lawless",
+     "party": "Non party/Independent",
+     "printedName": "LAWLESS, WILLIAM (Ind.)",
+     "counts": [
+      2164,
+      2256,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      92,
+      -2256,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "James J McCrea",
+     "party": "Labour",
+     "printedName": "McCREA, JAMES J. (Lab.)",
+     "counts": [
+      6915,
+      7020,
+      7537,
+      8792,
+      null
+     ],
+     "transfers": [
+      null,
+      105,
+      517,
+      1255,
+      -8792
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    121,
+    367,
+    642,
+    2373
+   ]
+  },
+  {
+   "date": "1954-03-03",
+   "file": "dail-eireann/1954-03-03/cork-borough.json",
+   "constituency": "Cork Borough",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 48,
+   "electorate": 63322,
+   "validPoll": 39113,
+   "quota": 19557,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Stephen Barrett",
+     "party": "Fine Gael",
+     "printedName": "BARRETT, STEPHEN D. (F.G.)",
+     "counts": [
+      17332,
+      21322
+     ],
+     "transfers": [
+      null,
+      3990
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Seán Casey",
+     "party": "Labour",
+     "printedName": "CASEY, SEÁN (Lab.)",
+     "counts": [
+      6402,
+      null
+     ],
+     "transfers": [
+      null,
+      -6402
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seamus Fitzgerald",
+     "party": "Fianna Fail",
+     "printedName": "FITZGERALD, SEAMUS (F.F.)",
+     "counts": [
+      15379,
+      16586
+     ],
+     "transfers": [
+      null,
+      1207
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    1205
+   ],
+   "differsFromSourceFile": [
+    "electorate: sheet 63322, source file 63332"
+   ]
+  },
+  {
+   "date": "1954-03-03",
+   "file": "dail-eireann/1954-03-03/louth.json",
+   "constituency": "Louth",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 50,
+   "electorate": 41975,
+   "validPoll": 30789,
+   "quota": 15395,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Joseph Campbell",
+     "party": "Sinn Féin",
+     "printedName": "CAMPBELL, JOSEPH (S.F.)",
+     "counts": [
+      1446,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1446,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "George Coburn",
+     "party": "Fine Gael",
+     "printedName": "COBURN, GEORGE (F.G.)",
+     "counts": [
+      13360,
+      13817,
+      16459
+     ],
+     "transfers": [
+      null,
+      457,
+      2642
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Roderick Connolly",
+     "party": "Labour",
+     "printedName": "CONNOLLY, RODERICK J. (Lab.)",
+     "counts": [
+      3452,
+      3952,
+      null
+     ],
+     "transfers": [
+      null,
+      500,
+      -3952
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Padraig Faulkner",
+     "party": "Fianna Fail",
+     "printedName": "FAULKNER, PADRAIG (F.F.)",
+     "counts": [
+      12531,
+      12801,
+      13432
+     ],
+     "transfers": [
+      null,
+      270,
+      631
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    219,
+    898
+   ]
+  },
+  {
+   "date": "1956-11-14",
+   "file": "dail-eireann/1956-11-14/carlow-kilkenny.json",
+   "constituency": "Carlow Kilkenny",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 53,
+   "electorate": 58216,
+   "validPoll": 41151,
+   "quota": 20576,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Herbert Devoy",
+     "party": "Labour",
+     "printedName": "DEVOY, HERBERT (Lab.)",
+     "counts": [
+      5617,
+      7438
+     ],
+     "transfers": [
+      null,
+      1821
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Thomas Fielding",
+     "party": "Fine Gael",
+     "printedName": "FIELDING, THOMAS (F.G.)",
+     "counts": [
+      11752,
+      13137
+     ],
+     "transfers": [
+      null,
+      1385
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Martin Medlar",
+     "party": "Fianna Fail",
+     "printedName": "MEDLAR, MARTIN (F.F.)",
+     "counts": [
+      23782,
+      20576
+     ],
+     "transfers": [
+      null,
+      -3206
+     ],
+     "electedAt": 1,
+     "lastCount": 2,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0
+   ]
+  },
+  {
+   "date": "1957-11-14",
+   "file": "dail-eireann/1957-11-14/dublin-north-central.json",
+   "constituency": "Dublin North Central",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 48,
+   "electorate": 26903,
+   "validPoll": 12218,
+   "quota": 6110,
+   "seats": 1,
+   "numCounts": 4,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Victor Carton",
+     "party": "Fine Gael",
+     "printedName": "CARTON, VICTOR (F.G.)",
+     "counts": [
+      2394,
+      2607,
+      2842,
+      null
+     ],
+     "transfers": [
+      null,
+      213,
+      235,
+      -2842
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán Garland",
+     "party": "Sinn Féin",
+     "printedName": "GARLAND, SEÁN (S.F.)",
+     "counts": [
+      1633,
+      1706,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      73,
+      -1706,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "John O'Byrne Cregan",
+     "party": "Fianna Fail",
+     "printedName": "O'BYRNE GREGAN, JOHN (F.F.)",
+     "counts": [
+      3353,
+      3449,
+      3686,
+      4179
+     ],
+     "transfers": [
+      null,
+      96,
+      237,
+      493
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Thomas Herlihy",
+     "party": "Labour",
+     "printedName": "HERLIHY, THOMAS (Lab.)",
+     "counts": [
+      761,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -761,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Frank Sherwin",
+     "party": "Non party/Independent",
+     "printedName": "SHERWIN, FRANK (Ind.)",
+     "counts": [
+      4077,
+      4386,
+      5127,
+      6910
+     ],
+     "transfers": [
+      null,
+      309,
+      741,
+      1783
+     ],
+     "electedAt": 4,
+     "lastCount": 4,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    70,
+    563,
+    1129
+   ]
+  },
+  {
+   "date": "1958-06-25",
+   "file": "dail-eireann/1958-06-25/dublin-south-central.json",
+   "constituency": "Dublin South Central",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 50,
+   "electorate": 51567,
+   "validPoll": 17583,
+   "quota": 8792,
+   "seats": 1,
+   "numCounts": 4,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Frank Cluskey",
+     "party": "Labour",
+     "printedName": "CLUSKEY, FRANK (Lab.)",
+     "counts": [
+      2762,
+      3352,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      590,
+      -3352,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Patrick J Cummins",
+     "party": "Fianna Fail",
+     "printedName": "CUMMINS, PATRICK J. (F.F.)",
+     "counts": [
+      6014,
+      6337,
+      7111,
+      7988
+     ],
+     "transfers": [
+      null,
+      323,
+      774,
+      877
+     ],
+     "electedAt": 4,
+     "lastCount": 4,
+     "status": "Elected"
+    },
+    {
+     "name": "Noel Hartnett",
+     "party": "National Progressive Democrat",
+     "printedName": "HARTNETT, NOEL (N.P.D.)",
+     "counts": [
+      2688,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -2688,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "John Hegarty",
+     "party": "Fine Gael",
+     "printedName": "HEGARTY, JOHN (F.G.)",
+     "counts": [
+      3089,
+      3619,
+      4386,
+      null
+     ],
+     "transfers": [
+      null,
+      530,
+      767,
+      -4386
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán MacBride",
+     "party": "Clann na Poblachta",
+     "printedName": "MacBRIDE, SEÁN (C.-P.)",
+     "counts": [
+      3030,
+      3799,
+      4925,
+      7083
+     ],
+     "transfers": [
+      null,
+      769,
+      1126,
+      2158
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    476,
+    1161,
+    2512
+   ]
+  },
+  {
+   "date": "1959-07-22",
+   "file": "dail-eireann/1959-07-22/dublin-south-west.json",
+   "constituency": "Dublin South West",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 49,
+   "electorate": 62394,
+   "validPoll": 24975,
+   "quota": 12488,
+   "seats": 1,
+   "numCounts": 4,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Joe Dowling",
+     "party": "Fianna Fail",
+     "printedName": "DOWLING, JOSEPH (F.F.)",
+     "counts": [
+      9280,
+      9449,
+      9888,
+      11343
+     ],
+     "transfers": [
+      null,
+      169,
+      439,
+      1455
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Hilda Larkin",
+     "party": "Labour",
+     "printedName": "LARKIN, HILDA (Lab.)",
+     "counts": [
+      2693,
+      2883,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      190,
+      -2883,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán MacBride",
+     "party": "Clann na Poblachta",
+     "printedName": "MacBRIDE, SEÁN (C.-P.)",
+     "counts": [
+      5138,
+      5709,
+      7035,
+      null
+     ],
+     "transfers": [
+      null,
+      571,
+      1326,
+      -7035
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tomas O Dubhghaill",
+     "party": "Sinn Féin",
+     "printedName": "Ó DUBHGHAILL, TOMÁS (S.F.)",
+     "counts": [
+      1341,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1341,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Richie Ryan",
+     "party": "Fine Gael",
+     "printedName": "RYAN, RICHIE (F.G.)",
+     "counts": [
+      6523,
+      6638,
+      7396,
+      11399
+     ],
+     "transfers": [
+      null,
+      115,
+      758,
+      4003
+     ],
+     "electedAt": 4,
+     "lastCount": 4,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    296,
+    656,
+    2233
+   ]
+  },
+  {
+   "date": "1959-07-22",
+   "file": "dail-eireann/1959-07-22/meath.json",
+   "constituency": "Meath",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 52,
+   "electorate": 37686,
+   "validPoll": 25621,
+   "quota": 12811,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Leo Collins",
+     "party": "Sinn Féin",
+     "printedName": "COLLINS, LEO (S.F.)",
+     "counts": [
+      1889,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1889,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Denis Farrelly",
+     "party": "Fine Gael",
+     "printedName": "FARRELLY, DENIS (F.G.)",
+     "counts": [
+      5751,
+      6100,
+      null
+     ],
+     "transfers": [
+      null,
+      349,
+      -6100
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Henry Johnston",
+     "party": "Fianna Fail",
+     "printedName": "JOHNSTON, HENRY MARTIN (F.F.)",
+     "counts": [
+      11063,
+      11338,
+      12475
+     ],
+     "transfers": [
+      null,
+      275,
+      1137
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "James Tully",
+     "party": "Labour",
+     "printedName": "TULLY, JAMES (Lab.)",
+     "counts": [
+      6918,
+      7593,
+      10926
+     ],
+     "transfers": [
+      null,
+      675,
+      3333
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    590,
+    2220
+   ]
+  },
+  {
+   "date": "1960-06-23",
+   "file": "dail-eireann/1960-06-23/carlow-kilkenny.json",
+   "constituency": "Carlow Kilkenny",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 51,
+   "electorate": 55848,
+   "validPoll": 38085,
+   "quota": 19043,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Desmond Governey",
+     "party": "Fine Gael",
+     "printedName": "GOVERNEY, DESMOND (F.G.)",
+     "counts": [
+      14892,
+      17426
+     ],
+     "transfers": [
+      null,
+      2534
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Seamus Pattison",
+     "party": "Labour",
+     "printedName": "PATTISON, SEAMUS (Lab.)",
+     "counts": [
+      7678,
+      null
+     ],
+     "transfers": [
+      null,
+      -7678
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Patrick J Teehan",
+     "party": "Fianna Fail",
+     "printedName": "TEEHAN, PATRICK J. (F.F.)",
+     "counts": [
+      15515,
+      17555
+     ],
+     "transfers": [
+      null,
+      2040
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    3104
+   ]
+  },
+  {
+   "date": "1963-05-30",
+   "file": "dail-eireann/1963-05-30/dublin-north-east.json",
+   "constituency": "Dublin North East",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 49,
+   "electorate": 68573,
+   "validPoll": 39285,
+   "quota": 19643,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Paddy Belton",
+     "party": "Fine Gael",
+     "printedName": "BELTON, PADDY (F.G.)",
+     "counts": [
+      16357,
+      17252,
+      21956
+     ],
+     "transfers": [
+      null,
+      895,
+      4704
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Denis Larkin",
+     "party": "Labour",
+     "printedName": "LARKIN, DENIS (Lab.)",
+     "counts": [
+      7270,
+      8071,
+      null
+     ],
+     "transfers": [
+      null,
+      801,
+      -8071
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán Loftus",
+     "party": "Non party/Independent",
+     "printedName": "LOFTUS, SEÁN D.",
+     "counts": [
+      2526,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -2526,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Stan O'Brien",
+     "party": "Fianna Fail",
+     "printedName": "O'BRIEN, STAN (F.F.)",
+     "counts": [
+      13132,
+      13652,
+      15358
+     ],
+     "transfers": [
+      null,
+      520,
+      1706
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    310,
+    1971
+   ]
+  },
+  {
+   "date": "1964-02-19",
+   "file": "dail-eireann/1964-02-19/cork-borough.json",
+   "constituency": "Cork Borough",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 48,
+   "electorate": 55076,
+   "validPoll": 38047,
+   "quota": 19024,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Sheila Galvin",
+     "party": "Fianna Fail",
+     "printedName": "GALVIN, SHEILA (F.F.)",
+     "counts": [
+      20276,
+      19024
+     ],
+     "transfers": [
+      null,
+      -1252
+     ],
+     "electedAt": 1,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Donal Hurley",
+     "party": "Labour",
+     "printedName": "HURLEY, DONAL (Lab.)",
+     "counts": [
+      6296,
+      7357
+     ],
+     "transfers": [
+      null,
+      1061
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Tadhg Manley",
+     "party": "Fine Gael",
+     "printedName": "MANLEY, TADHG (F.G.)",
+     "counts": [
+      11475,
+      11666
+     ],
+     "transfers": [
+      null,
+      191
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0
+   ]
+  },
+  {
+   "date": "1964-02-19",
+   "file": "dail-eireann/1964-02-19/kildare.json",
+   "constituency": "Kildare",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 52,
+   "electorate": 43778,
+   "validPoll": 31944,
+   "quota": 15973,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Terence Boylan",
+     "party": "Fianna Fail",
+     "printedName": "BOYLAN, TERENCE (F.F.)",
+     "counts": [
+      13905,
+      15973
+     ],
+     "transfers": [
+      null,
+      2068
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Patrick Malone",
+     "party": "Fine Gael",
+     "printedName": "MALONE, PATRICK (F.G.)",
+     "counts": [
+      9825,
+      14254
+     ],
+     "transfers": [
+      null,
+      4429
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Patrick Norton",
+     "party": "Labour",
+     "printedName": "NORTON, PATRICK (Lab.)",
+     "counts": [
+      8214,
+      null
+     ],
+     "transfers": [
+      null,
+      -8214
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    1717
+   ],
+   "differsFromSourceFile": [
+    "electorate: sheet 43778, source file 43779"
+   ]
+  },
+  {
+   "date": "1964-07-08",
+   "file": "dail-eireann/1964-07-08/roscommon.json",
+   "constituency": "Roscommon",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 53,
+   "electorate": 44635,
+   "validPoll": 34823,
+   "quota": 17412,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Joan T Burke",
+     "party": "Fine Gael",
+     "printedName": "BURKE, JOAN T. (F.G.)",
+     "counts": [
+      17308,
+      18754
+     ],
+     "transfers": [
+      null,
+      1446
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Dr Hugh Gibbons",
+     "party": "Fianna Fail",
+     "printedName": "GIBBONS, HUGH (F.F.)",
+     "counts": [
+      15107,
+      15673
+     ],
+     "transfers": [
+      null,
+      566
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Oliver Macklin",
+     "party": "Labour",
+     "printedName": "MACKLIN, OLIVER (Lab.)",
+     "counts": [
+      2056,
+      null
+     ],
+     "transfers": [
+      null,
+      -2056
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Padraig O Ceallaigh",
+     "party": "Sinn Féin",
+     "printedName": "Ó CEALLAIGH, PÁDRAIG",
+     "counts": [
+      352,
+      null
+     ],
+     "transfers": [
+      null,
+      -352
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    396
+   ]
+  },
+  {
+   "date": "1964-12-03",
+   "file": "dail-eireann/1964-12-03/galway-east.json",
+   "constituency": "Galway East",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 51,
+   "electorate": 53823,
+   "validPoll": 42029,
+   "quota": 21015,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "John F Donnellan",
+     "party": "Fine Gael",
+     "printedName": "DONNELLAN, JOHN (F.G.)",
+     "counts": [
+      20920,
+      21706
+     ],
+     "transfers": [
+      null,
+      786
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Tom Hussey",
+     "party": "Fianna Fail",
+     "printedName": "HUSSEY, THOMAS (F.F.)",
+     "counts": [
+      19612,
+      19977
+     ],
+     "transfers": [
+      null,
+      365
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Padraig O Ceallaigh",
+     "party": "Sinn Féin",
+     "printedName": "Ó CEALLAIGH, PÁDRAIG",
+     "counts": [
+      1497,
+      null
+     ],
+     "transfers": [
+      null,
+      -1497
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    346
+   ]
+  },
+  {
+   "date": "1965-03-10",
+   "file": "dail-eireann/1965-03-10/cork-mid.json",
+   "constituency": "Cork Mid",
+   "volume": "18thDail_April1965_ByeElections17th_1961_1965.pdf",
+   "pdfPage": 50,
+   "electorate": 50220,
+   "validPoll": 38078,
+   "quota": 19040,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Sylvester Cotter",
+     "party": "Non party/Independent",
+     "printedName": "COTTER, SYLVESTER P.",
+     "counts": [
+      590,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -590,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Donal Creed",
+     "party": "Fine Gael",
+     "printedName": "CREED, DONAL (F.G.)",
+     "counts": [
+      10957,
+      11105,
+      null
+     ],
+     "transfers": [
+      null,
+      148,
+      -11105
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Flor Crowley",
+     "party": "Fianna Fail",
+     "printedName": "CROWLEY, FLOR (F.F.)",
+     "counts": [
+      13779,
+      13932,
+      15093
+     ],
+     "transfers": [
+      null,
+      153,
+      1161
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Eileen Desmond",
+     "party": "Labour",
+     "printedName": "DESMOND, EILEEN (Lab.)",
+     "counts": [
+      12752,
+      12937,
+      20756
+     ],
+     "transfers": [
+      null,
+      185,
+      7819
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    104,
+    2229
+   ]
+  },
+  {
+   "date": "1966-12-07",
+   "file": "dail-eireann/1966-12-07/kerry-south.json",
+   "constituency": "Kerry South",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 56,
+   "electorate": 35832,
+   "validPoll": 27223,
+   "quota": 13612,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Michael Begley",
+     "party": "Fine Gael",
+     "printedName": "BEGLEY, MICHAEL (F.G.)",
+     "counts": [
+      9875,
+      12807
+     ],
+     "transfers": [
+      null,
+      2932
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Michael Moynihan",
+     "party": "Labour",
+     "printedName": "MOYNIHAN, MICHAEL (Lab.)",
+     "counts": [
+      4849,
+      null
+     ],
+     "transfers": [
+      null,
+      -4849
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "John O'Leary",
+     "party": "Fianna Fail",
+     "printedName": "O'LEARY, JOHN (F.F.)",
+     "counts": [
+      12499,
+      13590
+     ],
+     "transfers": [
+      null,
+      1091
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    826
+   ]
+  },
+  {
+   "date": "1966-12-07",
+   "file": "dail-eireann/1966-12-07/waterford.json",
+   "constituency": "Waterford",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 59,
+   "electorate": 36986,
+   "validPoll": 28581,
+   "quota": 14291,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Fad Browne",
+     "party": "Fianna Fail",
+     "printedName": "BROWNE, PATRICK (F.F.)",
+     "counts": [
+      12181,
+      13853
+     ],
+     "transfers": [
+      null,
+      1672
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Edward Collins",
+     "party": "Fine Gael",
+     "printedName": "COLLINS, EDWARD (F.G.)",
+     "counts": [
+      9617,
+      13178
+     ],
+     "transfers": [
+      null,
+      3561
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "John Griffin",
+     "party": "Labour",
+     "printedName": "GRIFFIN, JOHN (Lab.)",
+     "counts": [
+      6783,
+      null
+     ],
+     "transfers": [
+      null,
+      -6783
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    1550
+   ]
+  },
+  {
+   "date": "1967-11-09",
+   "file": "dail-eireann/1967-11-09/cork-borough.json",
+   "constituency": "Cork Borough",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 54,
+   "electorate": 59019,
+   "validPoll": 39126,
+   "quota": 19564,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Liam Burke",
+     "party": "Fine Gael",
+     "printedName": "BURKE, LIAM (F.G.)",
+     "counts": [
+      10272,
+      10495,
+      14586
+     ],
+     "transfers": [
+      null,
+      223,
+      4091
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Seán French",
+     "party": "Fianna Fail",
+     "printedName": "FRENCH, SEÁN (F.F.)",
+     "counts": [
+      18417,
+      18584,
+      20854
+     ],
+     "transfers": [
+      null,
+      167,
+      2270
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Patrick Kerrigan",
+     "party": "Labour",
+     "printedName": "KERRIGAN, PAT (Lab.)",
+     "counts": [
+      9622,
+      9897,
+      null
+     ],
+     "transfers": [
+      null,
+      275,
+      -9897
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Eoin O'Mahony",
+     "party": "Non party/Independent",
+     "printedName": "Ó MATHGHAMHNA, EOIN",
+     "counts": [
+      815,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -815,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    150,
+    3686
+   ]
+  },
+  {
+   "date": "1968-03-14",
+   "file": "dail-eireann/1968-03-14/clare.json",
+   "constituency": "Clare",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 55,
+   "electorate": 48182,
+   "validPoll": 32471,
+   "quota": 16236,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Sylvester Barrett",
+     "party": "Fianna Fail",
+     "printedName": "BARRETT, SYLVESTER (F.F.)",
+     "counts": [
+      19066,
+      16236
+     ],
+     "transfers": [
+      null,
+      -2830
+     ],
+     "electedAt": 1,
+     "lastCount": 2,
+     "status": "Elected"
+    },
+    {
+     "name": "Patrick Bugler",
+     "party": "Fine Gael",
+     "printedName": "BUGLER, PATRICK (F.G.)",
+     "counts": [
+      9313,
+      10407
+     ],
+     "transfers": [
+      null,
+      1094
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Jean Grace",
+     "party": "Non party/Independent",
+     "printedName": "GRACE, JEAN (Non-Party)",
+     "counts": [
+      293,
+      651
+     ],
+     "transfers": [
+      null,
+      358
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Flan Honan",
+     "party": "Labour",
+     "printedName": "HONAN, FLAN (Lab.)",
+     "counts": [
+      3799,
+      5177
+     ],
+     "transfers": [
+      null,
+      1378
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0
+   ]
+  },
+  {
+   "date": "1968-03-14",
+   "file": "dail-eireann/1968-03-14/wicklow.json",
+   "constituency": "Wicklow",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 60,
+   "electorate": 36658,
+   "validPoll": 26293,
+   "quota": 13147,
+   "seats": 1,
+   "numCounts": 5,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Seamus Costello",
+     "party": "Non Party/Independent Republican Socialist",
+     "printedName": "COSTELLO, SÉAMUS",
+     "counts": [
+      2009,
+      2024,
+      2081,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      15,
+      57,
+      -2081,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Liam Kavanagh",
+     "party": "Labour",
+     "printedName": "KAVANAGH, LIAM (Lab.)",
+     "counts": [
+      5761,
+      5796,
+      5892,
+      6797,
+      null
+     ],
+     "transfers": [
+      null,
+      35,
+      96,
+      905,
+      -6797
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Kevin McLeavey",
+     "party": "Non party/Independent",
+     "printedName": "McLEAVEY, KEVIN",
+     "counts": [
+      509,
+      526,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      17,
+      -526,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Nancy O'Neill",
+     "party": "Fianna Fail",
+     "printedName": "O'NEILL, NANCY (F.F.)",
+     "counts": [
+      9788,
+      9829,
+      9945,
+      10343,
+      12050
+     ],
+     "transfers": [
+      null,
+      41,
+      116,
+      398,
+      1707
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Not Elected"
+    },
+    {
+     "name": "James Joseph Tallon",
+     "party": "Non-Party",
+     "printedName": "TALLON, JAMES JOSEPH (Non-Party)",
+     "counts": [
+      191,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -191,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Godfrey Timmins",
+     "party": "Fine Gael",
+     "printedName": "TIMMINS, GODFREY (F.G.)",
+     "counts": [
+      8035,
+      8089,
+      8280,
+      8728,
+      12596
+     ],
+     "transfers": [
+      null,
+      54,
+      191,
+      448,
+      3868
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    29,
+    95,
+    425,
+    1647
+   ],
+   "differsFromSourceFile": [
+    "TALLON, JAMES JOSEPH (Non-Party), 191 first preferences, is not in the source file",
+    "validPoll: sheet 26293, source file 26102",
+    "quota: sheet 13147, source file 13052"
+   ]
+  },
+  {
+   "date": "1968-05-22",
+   "file": "dail-eireann/1968-05-22/limerick-east.json",
+   "constituency": "Limerick East",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 57,
+   "electorate": 46798,
+   "validPoll": 38037,
+   "quota": 19019,
+   "seats": 1,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Michael B Crowe",
+     "party": "Non party/Independent",
+     "printedName": "CROWE, MICK B.",
+     "counts": [
+      1209,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1209,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Lipper",
+     "party": "Labour",
+     "printedName": "LIPPER, MICK (Lab.)",
+     "counts": [
+      10151,
+      10760,
+      17520
+     ],
+     "transfers": [
+      null,
+      609,
+      6760
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "James O'Higgins",
+     "party": "Fine Gael",
+     "printedName": "O'HIGGINS, JAMES FRANCIS (F.G.)",
+     "counts": [
+      10039,
+      10335,
+      null
+     ],
+     "transfers": [
+      null,
+      296,
+      -10335
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Des O'Malley",
+     "party": "Fianna Fail",
+     "printedName": "O'MALLEY, DESMOND (F.F.)",
+     "counts": [
+      16638,
+      16828,
+      18447
+     ],
+     "transfers": [
+      null,
+      190,
+      1619
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    114,
+    2070
+   ]
+  }
+ ],
+ "singleCount": [
+  {
+   "file": "dail-eireann/1953-08-21/galway-south.json",
+   "volume": "15thDail_May1954_ByeElections14thDail_1951_1954.pdf",
+   "pdfPage": 55
+  },
+  {
+   "file": "dail-eireann/1955-12-13/limerick-west.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 56
+  },
+  {
+   "file": "dail-eireann/1956-02-29/kerry-north.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 55
+  },
+  {
+   "file": "dail-eireann/1956-04-30/dublin-north-east.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 51
+  },
+  {
+   "file": "dail-eireann/1956-04-30/leix-offaly.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 54
+  },
+  {
+   "file": "dail-eireann/1956-08-02/cork-borough.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 50
+  },
+  {
+   "file": "dail-eireann/1956-11-14/dublin-south-west.json",
+   "volume": "16thDail_March1957_ByeElections15thDail_1954_1957.pdf",
+   "pdfPage": 52
+  },
+  {
+   "file": "dail-eireann/1958-05-30/galway-south.json",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 54
+  },
+  {
+   "file": "dail-eireann/1959-07-22/clare.json",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 53
+  },
+  {
+   "file": "dail-eireann/1961-03-01/sligo-leitrim.json",
+   "volume": "17thDail_October1961_ByeElections16th.pdf",
+   "pdfPage": 55
+  },
+  {
+   "file": "dail-eireann/1967-11-09/limerick-west.json",
+   "volume": "19thDail_June1969_ByeElections18th_1965_1969.pdf",
+   "pdfPage": 58
+  }
+ ]
+}

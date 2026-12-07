@@ -21,6 +21,7 @@
     "census/opendatani-records": { "proved": "odni-harvest, from the Open Data NI catalogue harvest of 13 Nov 2026 (harvest-opendatani-catalogue.mjs, 2 package_search GETs, 1,124 datasets; kept outside the repository); 1 file identical (50 records)" },
     "census/nisra-files-enrich": { "proved": "pubs-followups, from the NISRA publication-files crawl of 13 Nov 2026 (crawl-nisra-publication-files.mjs, 73 GETs for the 73 publications added on nisra-pubs; kept outside the repository); 1 file identical (sources-012.json)" },
     "census/opendatani-ia-enrich": { "proved": "w19-refactor-tail, from the nine per-item mirror manifests rebuilt from the gate's own Internet Archive links (2,055 Open Data NI files, each found in its item's file list: archive.org metadata, 9 GETs) with those links taken out of the working tree's gate first; 2 shards identical (2,061 links added)" },
+    "dhlgh-local/counts": { "proved": "w47-roi-locals, the step's command run twice over the four downloaded books, the sidecars set aside between; 644 files identical" },
     "datagovie/catalogue-records": { "proved": "odni-harvest, from the data.gov.ie catalogue harvest of 13 Nov 2026 (harvest-datagovie-catalogue.mjs, 23 package_search GETs, 22,963 datasets; kept outside the repository); 1 file identical (341 records)" },
     "dobih/assets": { "proved": "rf-ingest (79 files)" },
     "facts/elliott-flackes": { "proved": "rf9-ingest, from a copy of the extraction (elliott-flackes-1999/extract-full/facts.jsonl, E:); 13 files identical" },
@@ -82,11 +83,13 @@
     "walker/stamp-wikipedia-person-ids": { "proved": "rf-ingest" },
     "wikipedia/stv-workbook": { "proved": "w19-refactor-tail, from a copy of the extracted STV spreadsheets (the main checkout's _tmp_xls2rar_extract/xls: asby, conv, euro, lgov; 17,216 result and 103,177 transfer rows) given after -- with --output in an untracked folder; 1 file identical, once the workbook's created/modified stamps and zip dates are read from time.time() (save_workbook_at_clock)" },
     "walker/wikipedia-constituency-boxes": { "proved": "refactor-ingest-api, offline from a copy of the 166 cached constituency articles and their redirects (the article list rebuilt from the committed output)" },
+    "oireachtas/dail-byelection-sheets": { "proved": "w47-dail-electorates, offline from the transcripts, the outputs removed first; 27 files identical" },
     "oireachtas/dail-count-sheets": { "proved": "w38-land-heavy, offline from the OCR page cache tmp/oireachtas-dail-ocr/ (all nine volumes); 2 files identical" },
     "oireachtas/dail-official-counts": { "proved": "w37-land-cheap, offline from the volume files its MANIFEST.tsv lists and a records build from before the batch, dail-official-crosscheck.json set aside first; 2 files identical" },
     "electionsireland/count-sidecars": { "proved": "w37-land-cheap, offline from the saved ElectionsIreland count pages and their urls.tsv, the 17 sidecars of w33-ark-ei-data set aside first; 17 files identical" },
     "electionsireland/seanad-fills": { "proved": "w37-land-cheap, offline from the saved ElectionsIreland Seanad panel pages, the ei-seanad-2026-11-29 batch taken out of source-checked-fixes.json first; 1 file identical" },
     "electionsireland/candidate-ids": { "proved": "refactor-ingest-api, offline from a copy of the page cache (3,225 of 3,228 result pages cached; the 3 missing failed alike in both runs); 35 files identical" },
+    "dhlgh/european-count-sheets": { "proved": "w47-euro-president, from the transcription in the repository, the 22 sidecars set aside first; 22 files identical" },
     "logainm/names": { "proved": "offline, on a made-up cache (tests/intake/offline-replay.test.mjs); no real cache exists until the owner has an API key" }
   }
 }

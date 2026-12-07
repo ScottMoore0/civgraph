@@ -212,7 +212,7 @@ function reviewNote(page) {
 
 /**
  * The open data section of an election's page (owner decision O-A, 29 Nov 2026): where its
- * results are downloaded under CC BY 4.0 (the Elections app's data page, which lists its files)
+ * results are downloaded under CC BY 4.0 or CC BY-SA 4.0 (the Elections app's data page, which lists its files)
  * and read through the API. Referendums are not in the release.
  * @param {ElectionPage['election']} election
  */
@@ -223,7 +223,7 @@ export function openDataSection(election) {
     id: 'data',
     title: 'Data',
     body: html`<ul class="cg-list">
-      <li>${link(`/elections/data/?key=${key}`, 'Download these results (CSV and JSON, CC BY 4.0)')}</li>
+      <li>${link(`/elections/data/?key=${key}`, 'Download these results (CSV and JSON)')}</li>
       <li>${link(`/api/v1/elections?view=open-data&key=${key}`, 'The same results from the API')}</li>
       <li>${link('/elections/data/', 'Every election: downloads and API')}</li>
     </ul>`,

@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { averageNumbers, buildCandidateDelta as modelBuildCandidateDelta, buildCouncilSummary, candidateDeltaAreaKey as modelCandidateDeltaAreaKey, candidateDeltaLookupKey as modelCandidateDeltaLookupKey, candidateDeltasEligible as modelCandidateDeltasEligible, candidateFirstPrefPct as modelCandidateFirstPrefPct, candidateFirstPrefValue as modelCandidateFirstPrefValue, isCouncilAggregateResult as modelIsCouncilAggregateResult, isForumResult as modelIsForumResult, isLocalGovernmentElection as modelIsLocalGovernmentElection, isPluralityElection as modelIsPluralityElection, isPluralityResult as modelIsPluralityResult, isReferendumElection as modelIsReferendumElection, isSingleSeatFptpResult as modelIsSingleSeatFptpResult, numberOrZero, previousResultsForCouncil as modelPreviousResultsForCouncil, referendumOutcomeRows as modelReferendumOutcomeRows, referendumStats as modelReferendumStats, sumNumbers, withCandidateDeltas as modelWithCandidateDeltas, withCouncilDeltas as modelWithCouncilDeltas, withLocalPartyDeltas as modelWithLocalPartyDeltas, withPartyDeltas as modelWithPartyDeltas } from './results-model.mjs';
+import { averageNumbers, buildCandidateDelta as modelBuildCandidateDelta, buildCouncilSummary, candidateDeltaAreaKey as modelCandidateDeltaAreaKey, candidateDeltaLookupKey as modelCandidateDeltaLookupKey, candidateDeltasEligible as modelCandidateDeltasEligible, candidateFirstPrefPct as modelCandidateFirstPrefPct, candidateFirstPrefValue as modelCandidateFirstPrefValue, isCouncilAggregateResult as modelIsCouncilAggregateResult, isForumResult as modelIsForumResult, isLocalGovernmentElection as modelIsLocalGovernmentElection, isPluralityElection as modelIsPluralityElection, isPluralityResult as modelIsPluralityResult, isReferendumElection as modelIsReferendumElection, isSingleSeatFptpResult as modelIsSingleSeatFptpResult, numberOrZero, previousResultsForCouncil as modelPreviousResultsForCouncil, referendumOutcomeRows as modelReferendumOutcomeRows, referendumStats as modelReferendumStats, pollOfResults, sumNumbers, withCandidateDeltas as modelWithCandidateDeltas, withCouncilDeltas as modelWithCouncilDeltas, withLocalPartyDeltas as modelWithLocalPartyDeltas, withPartyDeltas as modelWithPartyDeltas } from './results-model.mjs';
 import { councilFeatureAliases, normalizeName, resultKeys } from './result-match.mjs';
 import { formatNumber, formatPercent, formatSignedPercent } from './pane-format.mjs';
 import { buildPartySummary } from '../../../core/src/election-domain.mjs';
@@ -282,6 +282,7 @@ export class ResultsModelMethods {
     const leadingParty = row?.leadingParty || partyRows[0]?.party || '';
     const colour = this.mainPanePartyColour(leadingParty, row?.colour || partyRows[0]?.colour || '');
     // A council's results drawn as one contest.
+    const poll = pollOfResults(memberResults);
     return /** @type {BundleResult} */ (/** @type {unknown} */ ({
       aggregateType: this.localBodyCount() > 1 ? 'council' : 'district',
       constituency: councilName,
@@ -301,9 +302,9 @@ export class ResultsModelMethods {
       seatsWon: row?.seats ?? partyRows.reduce((sum, item) => sum + numberOrZero(item.seats), 0),
       seatsTotal: row?.seats ?? memberResults.reduce((sum, result) => sum + numberOrZero(result.seatsTotal ?? result.seatsWon), 0),
       validPoll: row?.validPoll ?? sumNumbers(memberResults, 'validPoll'),
-      totalPoll: sumNumbers(memberResults, 'totalPoll'),
-      electorate: row?.electorate ?? sumNumbers(memberResults, 'electorate'),
-      spoiled: sumNumbers(memberResults, 'spoiled'),
+      totalPoll: poll.totalPoll,
+      electorate: poll.electorate,
+      spoiled: poll.spoiled,
       turnoutPct: row?.turnoutPct ?? averageNumbers(memberResults, 'turnoutPct'),
       deas: row?.deas ?? memberResults.length,
       previous: row?.previous || null,

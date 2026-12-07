@@ -9,6 +9,7 @@ import {
   partyColour,
   summarizeResult
 } from './election-domain.mjs';
+import { pollOfResults } from './election-poll.mjs';
 import { seatsWonBy } from './election-seat-sums.mjs';
 
 /**
@@ -333,8 +334,9 @@ export function averageNumbers(results, key) {
  */
 function buildElectionTotals(results, partySummary) {
   const validPoll = sumNumbers(results, 'validPoll');
-  const totalPoll = sumNumbers(results, 'totalPoll');
-  const electorate = sumNumbers(results, 'electorate');
+  const poll = pollOfResults(results);
+  const totalPoll = poll.totalPoll ?? 0;
+  const electorate = poll.electorate ?? 0;
   const totalSeats = partySummary.reduce((sum, row) => sum + numberOrZero(row.seats), 0);
   return {
     constituencies: results.length,

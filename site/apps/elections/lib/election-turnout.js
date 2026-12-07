@@ -59,13 +59,13 @@ export function electionTurnoutText(detail, results) {
   // The 1996 Forum's regional pool repeats the constituencies' poll: counted once.
   const pools = new Set((detail.resultEntries || []).filter((e) => e.resultKind === 'regional-list').map((e) => e.resultName));
   const rows = results.filter((r) => !(r.featureName && pools.has(r.featureName)));
-  const polled = rows.filter((r) => summaryPollStatus(r) !== 'unopposed');
   const own = rows.map((r) => rowTurnout(r, detail.votingSystem)?.pct ?? null).filter((v) => v !== null);
   if (!own.length) return [T.none];
   const range = own.length > 1 ? [fill(T.range, { low: fmtPct(Math.min(...own)), high: fmtPct(Math.max(...own)) })] : [];
   // The Seanad: each elector of the panels votes in all five, and the universities' graduates are other electors.
   const separate = rows.some((r) => pagesOnlyContest(detail.bodySlug, r.constituency));
-  const sum = electionTurnout(polled.map((r) => ({
+  const sum = electionTurnout(rows.map((r) => ({
+    status: summaryPollStatus(r),
     electorate: r.electorate, totalPoll: r.totalPoll, validPoll: summaryLosersMissing(r) ? null : r.validPoll,
     oneVote: paperIsOneVote({ seats: r.seatsTotal, votingSystem: detail.votingSystem }, votingSystemsWithTransfers),
   })));
@@ -73,7 +73,7 @@ export function electionTurnoutText(detail, results) {
     const o = sum.overall;
     return [
       fill(o.basis === 'total-poll' ? T.total : T.valid, { pct: fmtPct(o.pct), votes: fmtInt(o.votes), electorate: fmtInt(o.electorate) }),
-      ...(polled.length < rows.length ? [fill(T.contested, { n: fmtInt(polled.length), total: fmtInt(rows.length) })] : []),
+      ...(sum.of < rows.length ? [fill(T.contested, { n: fmtInt(sum.of), total: fmtInt(rows.length) })] : []),
       ...range,
     ];
   }

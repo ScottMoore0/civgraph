@@ -770,7 +770,7 @@ parliamentary constituencies ¦ ¦
 @elections.lookup.contests {n} contests ¦ ¦
 @elections.lookup.crumb Elections ¦ ¦
 @elections.data.title Data and API ¦ ¦
-@elections.data.lead Civgraph's election results, free to reuse under the Creative Commons Attribution 4.0 licence: every election as CSV and JSON, the whole set in bulk, and the same records from the API. ¦ ¦
+@elections.data.lead Civgraph's election results: every election as CSV and JSON, the whole set in bulk, and the same records from the API. Most are free to reuse under the Creative Commons Attribution 4.0 licence, the rest under Attribution-ShareAlike 4.0; every file says which. ¦ ¦
 @elections.data.crumb Elections ¦ ¦
 @elections.data.licence Licence ¦ ¦
 @elections.data.credit Credit ¦ ¦
@@ -790,7 +790,7 @@ parliamentary constituencies ¦ ¦
 @elections.data.files Files ¦ ¦
 @elections.data.counts counts ¦ ¦
 @elections.data.share_alike_head Share-alike files ¦ ¦
-@elections.data.share_alike_lead Contests whose only sources are share-alike, such as Wikipedia, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike. ¦ ¦
+@elections.data.share_alike_lead Contests whose only sources are share-alike, whose figures are taken from the Irish Department of Housing's open data, or whose counts are taken from Wikipedia are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike. ¦ ¦
 @elections.data.share_alike_sources Share-alike sources ¦ ¦
 @elections.data.share_alike_total {n} contests ¦ ¦
 @elections.data.share_alike_short CC BY-SA ¦ ¦
@@ -812,7 +812,7 @@ parliamentary constituencies ¦ ¦
 @elections.data.pick Show ¦ ¦
 @elections.data.tab Data and API ¦ ¦
 @elections.data.election_label Data ¦ ¦
-@elections.data.election_files CSV and JSON (CC BY 4.0) ¦ ¦
+@elections.data.election_files CSV and JSON ¦ ¦
 @elections.data.api_link API ¦ ¦
 @elections.lookup.home_link Look up a place: postcode, townland or electoral division ¦ ¦
 
@@ -931,6 +931,27 @@ parliamentary constituencies ¦ ¦
 
 @elections.seat_change.hands_unknown Civgraph holds no boundary map for one of the two elections, so it cannot say the contests are the same areas: seats are compared only in total. ¦ ¦
 @elections.seat_change.contest_unknown Civgraph holds no boundary map for one of the two elections, so it cannot say this is the same area: no change is given. ¦ ¦
+
+# The results by area on a presidential election's page (site/apps/elections/lib/area-results.js).
+@elections.area_results.heading Results by {area} ¦ ¦
+@elections.area_results.lead The national vote broken down by where it was counted. Each figure is part of the one national result. ¦ ¦
+@elections.area_results.show Show ¦ ¦
+@elections.area_results.first_preferences First preferences ¦ ¦
+@elections.area_results.first_share First preferences, share of the valid poll (%) ¦ ¦
+@elections.area_results.count Votes at count {n} ¦ ¦
+@elections.area_results.electorate Electorate ¦ ¦
+@elections.area_results.total_poll Total poll ¦ ¦
+@elections.area_results.turnout Turnout (%) ¦ ¦
+@elections.area_results.spoilt Spoilt votes ¦ ¦
+@elections.area_results.valid_poll Valid poll ¦ ¦
+@elections.area_results.non_transferable Non-transferable ¦ ¦
+@elections.area_results.candidate_count {name} (count {n}) ¦ ¦
+@elections.area_results.candidate_share {name} (count 1 share %) ¦ ¦
+@elections.area_results.total All areas ¦ ¦
+@elections.area_results.download Download every count (CSV) ¦ ¦
+@elections.area_results.map On the map ¦ ¦
+@elections.area_results.source Source ¦ ¦
+@elections.area_results.failed The results by area could not be loaded. ¦ ¦
 
 # Polls and projections (owner decision O-C, 29 Nov 2026; not public): site/apps/elections/lib/polls.js. {date}, {polls}, {pollsters}, {election}, {done}, {runs} and {n} are filled in.
 @elections.polls.figures_from.pollster_report the pollster’s report ¦ ¦

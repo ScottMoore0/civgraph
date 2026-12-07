@@ -173,6 +173,8 @@ export const electionLiterature = (/** @type {string} */ key) => getJson({ view:
   .then((j) => /** @type {ElectionCitationsAnswer} */ (j).literature || []);
 /** One election's provenance shard (status and primary source per contest). @returns {Promise<ProvenanceAnswer>} */
 export const electionProvenance = (/** @type {string} */ key) => /** @type {Promise<ProvenanceAnswer>} */ (getJson({ view: 'provenance', key }));
+/** A national contest's results by area (view=areas): the presidential elections by constituency. */
+export const areaResults = (/** @type {string} */ key) => /** @type {Promise<import('./area-results.js').AreaResults>} */ (getJson({ view: 'areas', key }));
 /**
  * One election's bundle without its count groups (format=bundle&lite=1, the bundle variant of v1):
  * every contest with its candidates, their first preferences, whether elected and their totals at

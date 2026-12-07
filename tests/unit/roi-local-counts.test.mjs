@@ -32,11 +32,23 @@ const sidecars = existsSync(COUNTS)
   ? readdirSync(COUNTS).flatMap((date) => readdirSync(path.join(COUNTS, date)).map((file) => ({ date, file, data: readJson(path.join(COUNTS, date, file)) })))
   : [];
 
-test('RLC-01 every 2024 area has a count file', () => {
-  const areas = readdirSync(path.join(ROOT, SOURCE, '2024-06-07')).filter((file) => file !== '_index.json');
-  const have = new Set(sidecars.filter((s) => s.date === '2024-06-07').map((s) => s.file));
-  assert.equal(areas.length, 166);
-  assert.deepEqual(areas.filter((file) => !have.has(file)), []);
+// Areas with no count file: the book's own count sheet does not add up (reasons: LEFT_OUT in
+// scripts/ingest/dhlgh-local/build_counts.py).
+const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string[] }>} */ ({
+  '2024-06-07': { areas: 166, without: [] },
+  '2019-05-24': { areas: 166, without: ['tallaght-south.json'] },
+  '2014-05-23': { areas: 137, without: ['clare-west.json', 'limerick-city-east.json', 'sligo.json', 'templemore-thurles.json'] },
+  '2009-06-05': { areas: 171, without: ['sligo-strandhill.json', 'tipperary.json', 'tralee.json'] },
+  '2004-06-11': { areas: 180, without: ['wexford.json'] },
+});
+
+test('RLC-01 every area from 2004 to 2024 has a count file, but for the sheets that do not close', () => {
+  for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
+    const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
+    const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));
+    assert.equal(files.length, areas, date);
+    assert.deepEqual(files.filter((file) => !have.has(file)), without, date);
+  }
 });
 
 test('RLC-02 each count file is one of the area files and names the book', () => {

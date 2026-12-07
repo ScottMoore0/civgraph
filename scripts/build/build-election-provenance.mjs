@@ -90,6 +90,17 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
+// Count sidecars the election manifest lays over a body's contests, read from an official results
+// book: each names the book and page its counts and poll figures are taken from. A sidecar from
+// anywhere else (the European counts of 1999-2009 and 2024 are ElectionsIreland.org's) is not a book.
+const COUNT_BOOKS = { 'ireland-local': path.join('data', 'elections', 'roi-local-counts'), 'ireland-european': path.join('data', 'elections', 'europe-counts') };
+const COUNT_BOOK_HOST = 'opendata.housing.gov.ie';
+// The Dail count files whose counts are a Wikipedia table's: the article is cited for them, and their
+// licence follows it (open-data-terms.json bindsCounts; owner approval of 7 Dec 2026). A count file
+// replaced by one from an official source names that source, and the citation goes with the old file.
+const WIKIPEDIA_COUNTS = { body: 'dail-eireann', root: path.join('data', 'elections', 'dail-wikipedia-counts'), host: 'en.wikipedia.org' };
+/** @param {string | null | undefined} url a citation's address without its page */
+const bookOf = (url) => String(url || '').replace(/#.*$/, '');
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
 // source ledger's 'used-with-credit' entries. Every citation of one names the compiler.
 const SOURCE_LEDGER = path.join('data', 'database', 'source-ledger.json');
@@ -143,7 +154,7 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ status?: string, sourceFile?: string, source?: { title?: string }, proposedValue: number, currentValue: number, electorate: number,
  *   resolvedBy?: { author?: string, title?: string, year?: number | string, locator?: string }, field?: string, candidate?: string, page?: unknown,
  *   walkerCode?: string, imported?: string, gallagher?: GallagherFigures, site?: { validVotes?: number, electorate?: unknown }, decision?: string,
- *   heldAgrees?: boolean }} CorrectionRecord
+ *   heldAgrees?: boolean, volume?: string, held?: number, totalPoll?: number, spoilt?: number, note?: string }} CorrectionRecord
  */
 /** @typedef {{ validVotes?: number, electorate: number }} GallagherFigures */
 /** @typedef {{ records?: CorrectionRecord[], provenance?: { source?: { title?: string } }, source?: { title?: string } }} CorrectionsFile */
@@ -459,8 +470,27 @@ function bibliographyLayer() {
   const OIREACHTAS_SHEETS = path.join('data', 'elections', 'oireachtas-dail-count-sheets.json');
   if (existsSync(OIREACHTAS_SHEETS)) {
     for (const r of /** @type {{ records?: { file: string, pdfPage: number, method?: string }[] }} */ (readJson(OIREACHTAS_SHEETS)).records ?? []) {
-      oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+      oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'eye' ? ', the whole sheet by eye,' : r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
     }
+  }
+
+  // The bye-election sheets of the 1954-69 volumes, read by eye (import_dail_byelection_sheets.py).
+  const OIREACHTAS_BYES = path.join('data', 'elections', 'oireachtas-dail-byelection-sheets.json');
+  if (existsSync(OIREACHTAS_BYES)) {
+    /** @type {{ records: { file: string, pdfPage: number }[], singleCount: { file: string, pdfPage: number }[] }} */
+    const byes = readJson(OIREACHTAS_BYES);
+    for (const r of byes.records) oireachtasChecked.set(r.file, `every count read by eye from the volume (PDF page ${r.pdfPage}) and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+    for (const r of byes.singleCount) oireachtasChecked.set(r.file, `first preferences read from the volume (PDF page ${r.pdfPage}), which prints one count only, and agreed with ours`);
+  }
+  // The Dail electorates of 1948-89 (the official volumes, and Walker for 1948 and 1951).
+  for (const r of corrections('dail-electorates-1948-89.json')?.records ?? []) {
+    const volume = (doc.volumes ?? []).find((v) => v.id === r.volume);
+    const n = (/** @type {unknown} */ v) => Number(v).toLocaleString('en-GB');
+    const page = `(${String(r.volume).startsWith('walker') ? 'p.' : 'PDF page'} ${r.page})`;
+    const poll = r.totalPoll ? `; total votes ${n(r.totalPoll)} and invalid votes ${n(r.spoilt)} taken from it` : '';
+    const what = r.status === 'kept' ? `this volume gives an electorate of ${n(r.electorate)} ${page}; the figure shown is ElectionsIreland's`
+      : `electorate ${n(r.electorate)} ${r.status === 'agrees' ? 'agrees with' : 'taken from'} this volume ${page}${r.status === 'replace' ? `; imported as ${n(r.held)}` : ''}${poll}`;
+    note(r.sourceFile, volume?.title, r.note ? `${what}. ${r.note.replace(/\.$/, '')}` : what);
   }
 
   /**
@@ -663,6 +693,63 @@ function webCheckLayer() {
 }
 
 /**
+ * import: contest path -> the results book its counts and poll figures are taken from.
+ * @returns {Map<string, Source>}
+ */
+function countBooksLayer() {
+  /** @type {Map<string, Source>} */
+  const map = new Map();
+  for (const [body, root] of Object.entries(COUNT_BOOKS)) {
+    for (const date of existsSync(root) ? readdirSync(root) : []) {
+      for (const name of readdirSync(path.join(root, date))) {
+        const book = /** @type {{ source: string, pageTitle: string, pageUrl: string, pages: string, sectionTitle?: string }} */ (readJson(path.join(root, date, name)));
+        if (hostOf(book.pageUrl) !== COUNT_BOOK_HOST) continue;
+        map.set(`${body}/${date}/${name}`, {
+          title: `${book.pageTitle}, ${book.pages}${book.sectionTitle ? ` (${book.sectionTitle})` : ''}`,
+          publisher: book.source,
+          url: book.pageUrl,
+          archiveUrl: null,
+          host: hostOf(book.pageUrl),
+          kind: 'official',
+          origin: 'import',
+          basis: 'transcribed',
+          scope: 'this contest',
+          checked: true,
+          check: 'every count read from this book and checked by its own arithmetic; the counts shown are taken from it',
+          match: null,
+          document: null,
+          supplies: ['every count', 'electorate, valid poll, spoilt votes and quota'],
+        });
+      }
+    }
+  }
+  const { body, root, host } = WIKIPEDIA_COUNTS;
+  for (const date of readdirSync(root).filter((d) => /^\d{4}-/.test(d))) {
+    for (const name of readdirSync(path.join(root, date))) {
+      const table = /** @type {{ source: string, pageTitle: string, pageUrl: string }} */ (readJson(path.join(root, date, name)));
+      if (hostOf(table.pageUrl) !== host) continue;
+      map.set(`${body}/${date}/${name}`, {
+        title: table.pageTitle,
+        publisher: table.source,
+        url: table.pageUrl,
+        archiveUrl: null,
+        host,
+        kind: null,
+        origin: 'import',
+        basis: 'transcribed',
+        scope: 'this contest',
+        checked: false,
+        check: 'the counts shown are taken from this article; not checked against an official count sheet',
+        match: null,
+        document: null,
+        supplies: ['every count'],
+      });
+    }
+  }
+  return map;
+}
+
+/**
  * correction: contest path -> the sources its source-checked corrections name.
  * @returns {Map<string, Source[]>}
  */
@@ -743,6 +830,7 @@ function build() {
   const [articleFor, articleStats] = wikipediaArticleLayer();
   const hop = hopLayer();
   const corrections = correctionsLayer();
+  const countBooks = countBooksLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
@@ -801,7 +889,17 @@ function build() {
         locator: src.note ? String(src.note).split(';')[0]?.trim() || null : null,
       });
     }
-    for (const s of webChecked.get(c.file) ?? []) if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
+    const book = countBooks.get(c.file);
+    if (book) {
+      // A correction from the same page is the same citation: it adds what it corrected.
+      const also = (corrections.get(c.file) ?? []).find((s) => s.url === book.url)?.supplies ?? [];
+      sources.push({ ...book, supplies: [...new Set([...(book.supplies ?? []), ...also])] });
+    }
+    for (const s of webChecked.get(c.file) ?? []) {
+      // A comparison with the very book the counts are taken from says nothing more.
+      if (book && bookOf(s.url) === bookOf(book.url)) continue;
+      if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
+    }
     for (const s of corrections.get(c.file) ?? []) {
       if (!sources.some((p) => (p.url && p.url === s.url) || (!p.url && !s.url && p.title === s.title))) sources.push(s);
     }

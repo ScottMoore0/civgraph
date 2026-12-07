@@ -96,6 +96,14 @@ h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); }
 .el-map-filter { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); }
 .el-map-filter legend { padding: 0 var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .el-map-filter input { width: 7rem; }
+/* Results by area (views/area-results.js): the area's name stays in view while the figures scroll. */
+.el-areas__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.el-areas__tools label, .el-areas__tools select { max-width: 100%; }
+.el-areas th:first-child { position: sticky; left: 0; z-index: 1; }
+.el-areas thead th:first-child { z-index: 3; }
+.el-areas :is(tbody, tfoot) th { background: var(--surface); }
+.el-areas tbody tr:hover > th { background: linear-gradient(var(--table-hover), var(--table-hover)), var(--surface); }
+.el-areas tfoot { font-weight: var(--weight-semibold); }
 .el-map-key { margin-top: var(--space-2); }
 .el-sort { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }
 th[aria-sort="ascending"] .el-sort::after { content: " \2191"; }

@@ -2,6 +2,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
+import { withCompletePoll } from '@civgraph/core/election-poll.mjs';
 import { fixText } from '../../lib/manifest-name-key.mjs';
 import { canonicalElectionTitle, isPartyInternalBody } from '../../lib/election-names.mjs';
 import { bracketedResultFile, seatTypeResultFile } from '../../lib/election-result-files.mjs';
@@ -221,6 +222,11 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
   // Neither reads localBody, the one field whose type differs (null outside the councils).
   const summed = isPartyInternalBody(entry) ? [] : ElectionDomain.buildPartySummary(inPapers?.results ?? /** @type {ContestResult[]} */ (results));
   const partySummary = inPapers?.mixed ? summed.map((row) => ({ ...row, share: null })) : summed;
+  // An election's poll figures too, by the app's turnout rule (a referendum's and a party's own
+  // ballot's totals are the source's).
+  const pollTotals = electionMetadata.contestType === 'election' && !isPartyInternalBody(entry)
+    ? withCompletePoll(mainLikePartySummary.totals, /** @type {Array<Record<string, unknown>>} */ (/** @type {unknown} */ (results)))
+    : mainLikePartySummary.totals;
   const entityIndex = ElectionDomain.buildEntityIndex(/** @type {ContestResult[]} */ (results));
   return {
     schemaVersion: 1,
@@ -262,7 +268,8 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     partySummary,
     // The map pane's overall table reads this: the corrected table, as every other view has it.
     mainLikePartySummary: isPartyInternalBody(entry) ? mainLikePartySummary.rows : partySummary,
-    mainLikeTotals: inPapers ? { ...mainLikePartySummary.totals, validPoll: inPapers.validPoll } : mainLikePartySummary.totals,
+    // The panels' electors vote in all five, so their polls and electorates are not added up.
+    mainLikeTotals: inPapers ? { ...pollTotals, validPoll: inPapers.validPoll, totalPoll: null, totalElectorate: null } : pollTotals,
     mainLikeCandidateSummary: mainLikeCandidateSummary.rows,
     mainLikeCandidateTotals: mainLikeCandidateSummary.totals,
     entityIndex,

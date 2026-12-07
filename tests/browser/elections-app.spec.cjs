@@ -138,16 +138,17 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ of the \d+ local electoral areas that voted in this election\./);
     await page.goto('/elections/ireland-local-1942-08-19/');
     await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ local electoral areas\. How many areas voted in this election is not on file\./);
-    // STV contests with a poll but no stage-by-stage count (Dáil 1997).
-    await page.goto('/elections/dail-eireann-1997-06-06/');
+    // STV contests with a poll but no stage-by-stage count (Dáil 1992; until
+    // w47-data-merge, 6 Dec 2026, this was 1997, which now has its counts).
+    await page.goto('/elections/dail-eireann-1992-11-25/');
     await expect(page.locator('[data-limit="stages"]')).toContainText(/^\d+ of the \d+ contests with a poll ha(s|ve) no stage-by-stage count/);
     await shot(page, '14-coverage-stages');
     // The Seanad's panels: votes not recorded.
     await page.goto('/elections/seanad-eireann-1938-04-27/');
     await expect(page.locator('[data-limit="coverage-votes"]')).toContainText(/Votes are not recorded for \d+ of the \d+ contests/);
-    // A European Parliament contest whose sources give the order of election, not the counts: the
-    // sheet's own note says so, and the first-preferences note is not added beside it.
-    await page.goto('/elections/ireland-european-1979-06-07/connaught-ulster/');
+    // A contest whose sources give the count at which each was elected, not the counts (the Kerry
+    // South by-election of 1944; before its counts were filed, Connaught-Ulster 1979): the sheet's own note says so, and the first-preferences note is not added beside it.
+    await page.goto('/elections/dail-eireann-1944-11-10/kerry-south/');
     await expect(page.locator('#el-view')).toContainText('so no transfers are shown');
     await expect(page.locator('[data-limit="first-prefs-only"]')).toHaveCount(0);
     // An STV contest whose source gives one count only, with no candidate at the quota: first

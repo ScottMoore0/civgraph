@@ -27,6 +27,7 @@ import {
   resolvePartyColour
 } from '../../../core/src/election-domain.mjs';
 import { averageNumbers, sumNumbers } from '../../../core/src/election-view-model.mjs';
+import { pollOfResults } from '../../../core/src/election-poll.mjs';
 import { mainPanePartyColour, partyColour } from './palette.mjs';
 
 /** @typedef {import('../../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -69,7 +70,7 @@ import { mainPanePartyColour, partyColour } from './palette.mjs';
  *   deas: number,
  *   seats: number,
  *   validPoll: number,
- *   electorate: number,
+ *   areas: ElectionResult[],
  *   partySeats: Map<unknown, number>,
  *   partyVotes: Map<unknown, number>,
  *   partyColours: Map<unknown, unknown>
@@ -81,7 +82,7 @@ import { mainPanePartyColour, partyColour } from './palette.mjs';
  */
 /** @typedef {ElectionResult & { nonTransferable?: ResultRow[] }} StvResult */
 
-export { averageNumbers, sumNumbers };
+export { averageNumbers, pollOfResults, sumNumbers };
 
 // arch-ok R6: the spellings a plurality system is matched by in an entry's text (ids and words alike), not the registry's list
 const PLURALITY_SYSTEMS = ['fptp', 'first past the post', 'first past post', 'block vote', 'block-vote'];
@@ -611,7 +612,7 @@ export function buildCouncilSummary(results = []) {
         deas: 0,
         seats: 0,
         validPoll: 0,
-        electorate: 0,
+        areas: [],
         partySeats: new Map(),
         partyVotes: new Map(),
         partyColours: new Map()
@@ -621,7 +622,7 @@ export function buildCouncilSummary(results = []) {
     row.deas += 1;
     row.seats += Number(result.seatsWon ?? result.seatsTotal ?? 0) || 0;
     row.validPoll += Number(result.validPoll || result.totalVotes || 0) || 0;
-    row.electorate += Number(result.electorate || 0) || 0;
+    row.areas.push(result);
     for (const candidate of result.candidates || []) {
       const party = candidate.party || NO_LABEL;
       row.partyVotes.set(party, (row.partyVotes.get(party) || 0) + (Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0));
@@ -629,16 +630,19 @@ export function buildCouncilSummary(results = []) {
       if (candidate.elected) row.partySeats.set(party, (row.partySeats.get(party) || 0) + 1);
     }
   }
-  return [...councils.values()].map((row) => {
+  return [...councils.values()].map(({ areas, ...row }) => {
+    // The areas that went to a poll; none where one of them has no electorate on file.
+    const electorate = pollOfResults(areas).electorate;
     const leading = [...row.partySeats.entries()].sort((a, b) => b[1] - a[1] || (row.partyVotes.get(b[0]) || 0) - (row.partyVotes.get(a[0]) || 0))[0]
       || [...row.partyVotes.entries()].sort((a, b) => b[1] - a[1])[0]
       || ['', 0];
     return {
       ...row,
+      electorate,
       leadingParty: leading[0],
       colour: row.partyColours.get(leading[0]) || partyColour(leading[0]),
       share: row.validPoll ? (row.partyVotes.get(leading[0]) || 0) / row.validPoll * 100 : null,
-      turnoutPct: row.electorate ? row.validPoll / row.electorate * 100 : null
+      turnoutPct: electorate ? row.validPoll / electorate * 100 : null
     };
   }).sort((a, b) => String(a.council).localeCompare(String(b.council)));
 }

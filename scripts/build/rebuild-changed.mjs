@@ -40,6 +40,8 @@
  *   node scripts/build/rebuild-changed.mjs --landing    a lander's rebuild (after the merges): builds a
  *                                                       data-only change in a worktree too, and runs
  *                                                       records:check's reversed-order copy
+ *   node scripts/build/rebuild-changed.mjs --help       print the options and stop
+ * Any other argument is refused and nothing runs (6 Dec 2026: --help started a real rebuild).
  *
  * Streams (docs/streams.md): in a linked worktree a data-only change (DATA_ONLY: data and
  * docs, no code) is not rebuilt: the plan says "data-only change: run check:stream; the lander
@@ -295,14 +297,43 @@ function gateReason(step, full) {
   return prior === personsInputsHash() ? '' : (prior ? 'election data changed since the last re-stamp' : 'no record of a re-stamp from these files');
 }
 
+export const USAGE = `npm run rebuild -- [options]    rebuild and check what changed since the last publish
+  --since REF    changes since a commit (HEAD: uncommitted only)
+  --full         the data chain whatever changed, every gate open
+  --plan         print the plan and stop
+  --no-browser   skip the Playwright tests
+  --landing      a lander's rebuild, after the merges
+  --help, -h     print this and stop`;
+
+/**
+ * The command line. An argument it does not know is an error: nothing may run on a mistyped flag.
+ * @param {string[]} args
+ * @returns {{ help: boolean, since: string | null, planOnly: boolean, full: boolean, noBrowser: boolean, landing: boolean, error: string }}
+ */
+export function parseRebuildArgs(args) {
+  const out = { help: false, since: /** @type {string | null} */ (null), planOnly: false, full: false, noBrowser: false, landing: false, error: '' };
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = /** @type {string} */ (args[i]);
+    if (arg === '--help' || arg === '-h') out.help = true;
+    else if (arg === '--plan') out.planOnly = true;
+    else if (arg === '--full') out.full = true;
+    else if (arg === '--no-browser') out.noBrowser = true;
+    else if (arg === '--landing') out.landing = true;
+    else if (arg === '--since') {
+      const ref = args[i + 1];
+      if (!ref || ref.startsWith('-')) return { ...out, error: '--since needs a commit' };
+      out.since = ref;
+      i += 1;
+    } else return { ...out, error: `unknown argument: ${arg}` };
+  }
+  return out;
+}
+
 /** @param {string[]} args */
 function main(args) {
-  const sinceIndex = args.indexOf('--since');
-  const since = sinceIndex >= 0 ? args[sinceIndex + 1] || null : null;
-  const planOnly = args.includes('--plan');
-  const full = args.includes('--full');
-  const noBrowser = args.includes('--no-browser');
-  const landing = args.includes('--landing');
+  const { help, since, planOnly, full, noBrowser, landing, error } = parseRebuildArgs(args);
+  if (help) { console.log(USAGE); return 0; }
+  if (error) { console.error(`${error}; nothing was run.\n${USAGE}`); return 2; }
   const stream = isLinkedWorktree(REPO_ROOT) && !landing && !full;
 
   const base = baseFor(since);
