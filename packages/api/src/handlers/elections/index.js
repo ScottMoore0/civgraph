@@ -27,6 +27,9 @@
  *                                 Dail constituency): per area, each candidate's figure at every count,
  *                                 the candidates named by their one national candidacy; areas [] when
  *                                 the election has none
+ *   view=outgoing&key=<key|slug>  a general election's sitting members who lost their seats, and those
+ *                                 who did not stand, for the bodies it can be worked out for
+ *                                 (outgoing.js); held false, with empty lists, for any other
  *   view=area-index               every place contests were held (a contest slug within a body):
  *                                 its name, how many contests and their first and last years
  *   view=open-data[&key=<key|slug>]
@@ -59,6 +62,7 @@ import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-
 import { ELECTIONS, ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { lookupView } from './lookup.js';
 import { openDataView } from './open-data.js';
+import { outgoingAnswer } from './outgoing.js';
 
 // Bump whenever the RESPONSE SHAPE changes, not just when the data does: it is part of the
 // cache key. elections-8: the records tables; ORDER BY on every list; the views above.
@@ -351,6 +355,10 @@ async function handleView(db, view, url) {
         ? /** @type {Array<{ id: unknown, name: unknown, party: unknown, personId: unknown, personSlug?: unknown, colour?: unknown }>} */ (await db.all(ELECTIONS_API.contestCandidates, [row.key, 0]))
         : [];
       return json(areaResultsAnswer(row, modes, national));
+    }
+    case 'outgoing': {
+      const answer = await outgoingAnswer(db, await electionKeyFor(db, key));
+      return answer ? json(answer) : json({ error: 'election not found' }, 404);
     }
     case 'area-index': return json({ schemaVersion: 1, areas: await db.all(ELECTIONS_API.areaIndex) });
     case 'area-history': {

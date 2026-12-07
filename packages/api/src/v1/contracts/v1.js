@@ -210,6 +210,12 @@ const LIB_LIBRARY = { id: str, name: str, short: str, library: str, catalogueUrl
 /** @param {string} name @param {Record<string, string>} when @param {string} summary @param {JsonSchemaObject | undefined} schema @returns {Variant} */
 const v = (name, when, summary, schema) => ({ name, when, summary, schema });
 
+const OUTGOING_FIELDS = { name: str, personId: strOrNull, personSlug: strOrNull, party: strOrNull, colour: strOrNull, contest: str, contestSlug: str, byElection: strOrNull };
+/** A sitting member of view=outgoing: contest is the seat held, byElection the date of the by-election they came in at. */
+const OUTGOING_MEMBER = obj(OUTGOING_FIELDS);
+/** One who stood and lost: stoodIn is where. */
+const OUTGOING_LOST = obj({ ...OUTGOING_FIELDS, stoodIn: obj({ contest: str, slug: str }) });
+
 /** @type {Readonly<Record<string, Contract>>} */
 export const CONTRACTS = Object.freeze({
   elections: {
@@ -222,6 +228,8 @@ export const CONTRACTS = Object.freeze({
       v('provenance', { view: 'provenance' }, 'Where each contest\'s figures came from', obj({ schemaVersion: num, key: str, contests: dict(object) })),
       v('areas', { view: 'areas' }, 'A national contest\'s results by area (the presidential elections by Dáil constituency): per area, each candidate\'s figure at every count, the candidates named by their one national candidacy; areas is empty when the election has none',
         obj({ key: str, title: either('string', 'null'), areaLabel: either('string', 'null'), areas: arr(obj({ name: str, slug: str, matched: bool, validPoll: either('number', 'null'), candidates: arr(obj({ id: str, firstPrefs: either('number', 'null'), counts: arr() })) })) })),
+      v('outgoing', { view: 'outgoing' }, 'A general election\'s sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name',
+        obj({ key: str, held: bool, previous: either('string', 'null'), sitting: num, lost: arr(OUTGOING_LOST), notStanding: arr(OUTGOING_MEMBER), unknown: arr(obj({ contest: str })), unsure: arr(str) })),
       v('list', { view: 'list' }, 'The Browse list of elections, or a page of it',
         obj({ schemaVersion: num, total: num, items: arr(obj({ slug: str, title: str, date: str, body: str, kind: str, interactiveUrl: str }, ['slug', 'title'])) })),
       v('detail', { view: 'detail' }, 'One election\'s Browse detail', obj({ schemaVersion: num, item: ELECTION_DETAIL })),

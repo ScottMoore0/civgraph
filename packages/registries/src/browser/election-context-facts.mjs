@@ -11,6 +11,11 @@ import electionContext from './election-context.mjs';
 
 /** Bodies whose constituencies are compared by name when the boundaries changed. @type {string[]} */
 export const sameNameComparison = electionContext.sameNameComparison;
+/**
+ * Where the sitting members who lost or did not stand are given, and where the page says why not.
+ * @type {{ bodies: Array<{ body: string, from: string, vacancies: string, elsewhere?: string, except?: string[] }>, notHeld: Array<{ body: string, from: string, reason: string }> }}
+ */
+export const sittingMembers = electionContext.sittingMembers;
 /** @type {Designation[]} */
 export const designations = electionContext.designations;
 /** @type {Government[]} */

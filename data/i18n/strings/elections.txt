@@ -816,6 +816,25 @@ parliamentary constituencies ¦ ¦
 @elections.data.api_link API ¦ ¦
 @elections.lookup.home_link Look up a place: postcode, townland or electoral division ¦ ¦
 
+# Sitting members who lost or did not stand (owner's approval C15, 7 Dec 2026; lib/outgoing.js). {date} is a date, {names} a list of seats or people.
+@elections.outgoing.heading Sitting members who lost or did not stand ¦ ¦
+@elections.outgoing.lead Sitting members are those elected at the previous general election ({date}) and at by-elections since. Members recorded as having died or given up the seat before this election are left out. ¦ ¦
+@elections.outgoing.lost Stood and lost ({n}) ¦ ¦
+@elections.outgoing.lost_none No sitting member who stood lost. ¦ ¦
+@elections.outgoing.not_standing Did not stand ({n}) ¦ ¦
+@elections.outgoing.not_standing_none Every sitting member stood. ¦ ¦
+@elections.outgoing.meaning “Did not stand” means not a candidate anywhere in this election. The records do not say why. ¦ ¦
+@elections.outgoing.stood_in member for {seat}, stood in {contest} ¦ ¦
+@elections.outgoing.by_election elected at the by-election of {date} ¦ ¦
+@elections.outgoing.vacancies For this body a death or resignation near the end of a term, with no by-election after it, is not always on file. Some members listed as not standing may have died or left before the election. ¦ ¦
+@elections.outgoing.great_britain Contests in Great Britain are not on file, so a member who stood there is listed as not standing. ¦ ¦
+@elections.outgoing.unknown Not worked out, because the records do not say who held each seat: {names}. ¦ ¦
+@elections.outgoing.unsure Not listed, because a candidate with a similar name may be the same person: {names}. ¦ ¦
+@elections.outgoing.no_co_options The sitting members who lost or did not stand are not listed here: members who came in by co-option between elections are not on file. ¦ ¦
+@elections.outgoing.no_replacements The sitting members who lost or did not stand are not listed here: members who replaced others between elections are not on file. ¦ ¦
+@elections.outgoing.no_nominees The sitting members who lost or did not stand are not listed here: members who were nominated rather than elected are not on file. ¦ ¦
+@elections.outgoing.failed These lists could not be loaded. Reload the page to try again. ¦ ¦
+
 # Seat change and designations (benchmark improvement 1, approved 29 Nov 2026; lib/seat-change.js). {previous} is an election's title, {party} and {from} party names, {n} a number, {names} a list.
 @elections.seat_change.bar_title Change in seats by party since {previous} ¦ ¦
 @elections.seat_change.bar_caption Seats gained and lost by each party since the previous general election. ¦ ¦

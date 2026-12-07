@@ -173,6 +173,8 @@ export const electionLiterature = (/** @type {string} */ key) => getJson({ view:
   .then((j) => /** @type {ElectionCitationsAnswer} */ (j).literature || []);
 /** One election's provenance shard (status and primary source per contest). @returns {Promise<ProvenanceAnswer>} */
 export const electionProvenance = (/** @type {string} */ key) => /** @type {Promise<ProvenanceAnswer>} */ (getJson({ view: 'provenance', key }));
+/** A general election's sitting members who lost, and those who did not stand (view=outgoing). @returns {Promise<OutgoingAnswer>} */
+export const electionOutgoing = (/** @type {string} */ key) => /** @type {Promise<OutgoingAnswer>} */ (getJson({ view: 'outgoing', key }));
 /** A national contest's results by area (view=areas): the presidential elections by constituency. */
 export const areaResults = (/** @type {string} */ key) => /** @type {Promise<import('./area-results.js').AreaResults>} */ (getJson({ view: 'areas', key }));
 /**
@@ -219,6 +221,7 @@ export const embedLicences = () => appFile('/apps/elections/embed/licences.json'
 /**
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsAreaIndexAnswer} AreaIndexAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsAreaHistoryAnswer} AreaHistoryAnswer
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsOutgoingAnswer} OutgoingAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsListAnswer} PersonsListAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsRecordAnswer} PersonRecordAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsCandidaciesAnswer} PersonCandidaciesAnswer

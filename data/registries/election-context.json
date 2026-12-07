@@ -1,7 +1,1085 @@
 {
  "schemaVersion": 1,
- "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `sameNameComparison`, the bodies whose constituencies are compared with those of the same name when the boundaries changed (the Dáil; owner, 6 Dec 2026), always labelled so and never a notional result. Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
+ "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `sameNameComparison`, the bodies whose constituencies are compared with those of the same name when the boundaries changed (the Dáil; owner, 6 Dec 2026), always labelled so and never a notional result; `sittingMembers`, the bodies whose election pages list the sitting members who lost their seats or did not stand (C15, 7 Dec 2026), those that say why it is not given, and the members who left a seat that was still empty at the next general election, each sourced (the Dáil's were compared with Wikipedia's lists of changes on 7 Dec 2026). Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
  "sameNameComparison": ["dail-eireann"],
+ "sittingMembers": {
+  "bodies": [
+   {
+    "body": "dail-eireann",
+    "from": "1922-06-16",
+    "vacancies": "known"
+   },
+   {
+    "body": "house-of-commons-of-the-united-kingdom",
+    "from": "1886-07-01",
+    "vacancies": "partly",
+    "except": [
+     "house-of-commons-of-the-united-kingdom__1922-11-15"
+    ],
+    "elsewhere": "great-britain"
+   },
+   {
+    "body": "parliament-of-northern-ireland",
+    "from": "1925-04-03",
+    "vacancies": "partly"
+   }
+  ],
+  "notHeld": [
+   {
+    "body": "northern-ireland-assembly",
+    "from": "2003-11-26",
+    "reason": "co-options"
+   },
+   {
+    "body": "local-government",
+    "from": "1977-05-18",
+    "reason": "co-options"
+   },
+   {
+    "body": "ireland-local",
+    "from": "1945-01-01",
+    "reason": "co-options"
+   },
+   {
+    "body": "european-parliament",
+    "from": "1984-06-14",
+    "reason": "replacements"
+   },
+   {
+    "body": "ireland-european",
+    "from": "1984-06-14",
+    "reason": "replacements"
+   },
+   {
+    "body": "seanad-eireann",
+    "from": "1925-01-01",
+    "reason": "nominees"
+   }
+  ],
+  "departures": [
+   {
+    "body": "dail-eireann",
+    "personId": "103273",
+    "name": "Frank J Lawless",
+    "left": "1922-04-16",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Frank J. Lawless, member of the 2nd Dáil to 1922-04-16",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Frank-J-Lawless.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103423",
+    "name": "Joseph P McGuinness",
+    "left": "1922-05-31",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Joseph McGuinness, member of the 2nd Dáil to 1922-05-31",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Joseph-McGuinness.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101817",
+    "name": "Cathal Brugha",
+    "left": "1922-09-09",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Cathal Brugha, member of the 3rd Dáil to 1922-09-09",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Cathal-Brugha.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101891",
+    "name": "Harry Boland",
+    "left": "1922-09-09",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Harry Boland, member of the 3rd Dáil to 1922-09-09",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Harry-Boland.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "102255",
+    "name": "Michael Collins",
+    "left": "1922-09-09",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Michael Collins, member of the 3rd Dáil to 1922-09-09",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Michael-Collins.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "105038",
+    "name": "Arthur Griffith",
+    "left": "1922-09-09",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Arthur Griffith, member of the 3rd Dáil to 1922-09-09",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Arthur-Griffith.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103329",
+    "name": "James Devins",
+    "left": "1922-09-20",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James Devins, member of the 3rd Dáil to 1922-09-20",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-Devins.D.1921-08-16",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103688",
+    "name": "Sean Hales",
+    "left": "1922-12-07",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Seán Hales, member of the 3rd Dáil to 1922-12-07",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Seán-Hales.D.1921-08-16",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101963",
+    "name": "Joseph MacDonagh",
+    "left": "1922-12-25",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Joseph Michael MacDonagh, member of the 3rd Dáil to 1922-12-25",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Joseph-Michael-MacDonagh.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101974",
+    "name": "Laurence Ginnell",
+    "left": "1923-04-17",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Laurence Ginnell, member of the 3rd Dáil to 1923-04-17",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Laurence-Ginnell.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103267",
+    "name": "Francis Ferran",
+    "left": "1923-06-10",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Francis Patrick Ferran, member of the 3rd Dáil to 1923-06-10",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Francis-Patrick-Ferran.D.1921-08-16",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "113015",
+    "name": "John McGuinness",
+    "left": "1926-02-18",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: John McGuinness, member of the 4th Dáil to 1926-02-18",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/John-McGuinness.D.1923-09-19",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109498",
+    "name": "James Ledden",
+    "left": "1927-01-19",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James Ledden, member of the 4th Dáil to 1927-01-19",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-Ledden.D.1923-09-19",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "110438",
+    "name": "Peter de Loughry",
+    "left": "1931-10-23",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Peter De Loughry, member of the 6th Dáil to 1931-10-23",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Peter-De-Loughry.S.1922-12-06",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "110927",
+    "name": "William Aird",
+    "left": "1931-10-31",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: William Patrick Aird, member of the 6th Dáil to 1931-10-31",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/William-Patrick-Aird.D.1927-10-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112146",
+    "name": "John Daly",
+    "left": "1932-03-09",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: John Daly, member of the 7th Dáil to 1932-03-09",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/John-Daly.D.1923-09-19",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103138",
+    "name": "Captain William Redmond",
+    "left": "1932-04-01",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: William Archer Redmond, member of the 7th Dáil to 1932-04-01",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/William-Archer-Redmond.D.1923-09-19",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "113200",
+    "name": "Thomas Finlay",
+    "left": "1932-09-28",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Thomas A. Finlay Snr., member of the 7th Dáil to 1932-09-28",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Thomas-A-Finlay-Snr.D.1930-12-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101879",
+    "name": "Frank Carney",
+    "left": "1932-10-19",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Frank Carney, member of the 7th Dáil to 1932-10-19",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Frank-Carney.D.1927-06-23",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109453",
+    "name": "James Burke",
+    "left": "1936-09-10",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James Michael Burke, member of the 8th Dáil to 1936-09-10",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-Michael-Burke.D.1933-02-08",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112174",
+    "name": "James Geoghegan",
+    "left": "1936-12-23",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1937-02-03: Deputy's Appointment to Judiciary",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-02-03/29/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103342",
+    "name": "James Morrisroe",
+    "left": "1937-01-01",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James Morrisroe, member of the 8th Dáil to 1937-01-01",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-Morrisroe.D.1933-02-08",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101867",
+    "name": "Eamonn Rice",
+    "left": "1937-11-07",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Edward Rice, member of the 9th Dáil to 1937-11-07",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Edward-Rice.D.1932-09-03",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112682",
+    "name": "Denis Gorey",
+    "left": "1940-02-20",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Denis John Gorey, member of the 10th Dáil to 1940-02-20",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Denis-John-Gorey.D.1922-09-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100508",
+    "name": "Seamus Moore",
+    "left": "1940-06-14",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Séamus Moore, member of the 10th Dáil to 1940-06-14",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Séamus-Moore.D.1927-06-23",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112780",
+    "name": "Brook Brasier",
+    "left": "1940-08-31",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Brooke W. Brasier, member of the 10th Dáil to 1940-08-31",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Brooke-W-Brasier.D.1932-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100469",
+    "name": "John Munnelly",
+    "left": "1941-10-18",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: John Munnelly, member of the 10th Dáil to 1941-10-18",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/John-Munnelly.D.1937-07-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101284",
+    "name": "Thomas Dowdall",
+    "left": "1942-04-07",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Thomas Patrick Dowdall, member of the 10th Dáil to 1942-04-07",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Thomas-Patrick-Dowdall.D.1932-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100520",
+    "name": "Thomas Kelly",
+    "left": "1942-04-20",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Thomas Kelly, member of the 10th Dáil to 1942-04-20",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Thomas-Kelly.D.1919-01-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100136",
+    "name": "Frank Carty",
+    "left": "1942-09-10",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Frank Joseph Carty, member of the 10th Dáil to 1942-09-10",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Frank-Joseph-Carty.D.1921-08-16",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100690",
+    "name": "Hugo Flinn",
+    "left": "1943-01-28",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Hugh Victor Flinn, member of the 10th Dáil to 1943-01-28",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Hugh-Victor-Flinn.D.1927-10-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101145",
+    "name": "Jeremiah Hurley",
+    "left": "1943-02-02",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1943-02-03: Death of Two Deputies",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-02-03/50/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100735",
+    "name": "Martin Ryan",
+    "left": "1943-07-22",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1943-10-20: Death of a Deputy",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-10-20/54/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101138",
+    "name": "James Hughes",
+    "left": "1948-01-01",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James Hughes, member of the 12th Dáil to 1948-01-01",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-Hughes.D.1938-06-30",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100144",
+    "name": "Martin Roddy",
+    "left": "1948-01-08",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Martin Roddy, member of the 12th Dáil to 1948-01-08",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Martin-Roddy.D.1925-03-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100201",
+    "name": "Joseph Mongan",
+    "left": "1951-03-12",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Joseph William Mongan, member of the 13th Dáil to 1951-03-12",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Joseph-William-Mongan.D.1927-10-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100788",
+    "name": "Sir John Esmonde",
+    "left": "1951-05-01",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1951-05-01: Resignation of Deputy",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-05-01/37/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112667",
+    "name": "Thomas Derrig",
+    "left": "1956-11-19",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Thomas Derrig, member of the 15th Dáil to 1956-11-19",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Thomas-Derrig.D.1921-08-16",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100041",
+    "name": "Denis Allen",
+    "left": "1961-03-29",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Denis Allen, member of the 16th Dáil to 1961-03-29",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Denis-Allen.D.1927-10-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100089",
+    "name": "Francis Humphreys",
+    "left": "1961-04-19",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Dr. Francis Humphreys, member of the 16th Dáil to 1961-04-19",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Dr-Francis-Humphreys.D.1932-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "78445",
+    "name": "Michael Kennedy",
+    "left": "1965-02-14",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Michael J. Kennedy, member of the 17th Dáil to 1965-02-14",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Michael-J-Kennedy.D.1927-06-23",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109489",
+    "name": "James J Kennedy",
+    "left": "1968-09-13",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: James J. Kennedy, member of the 18th Dáil to 1968-09-13",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/James-J-Kennedy.D.1965-04-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109080",
+    "name": "Donal Davern",
+    "left": "1968-11-02",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Donal Davern, member of the 18th Dáil to 1968-11-02",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Donal-Davern.D.1965-04-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112142",
+    "name": "Patrick Hogan",
+    "left": "1969-01-24",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Patrick Hogan, member of the 18th Dáil to 1969-01-24",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Patrick-Hogan.D.1923-09-19",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "111072",
+    "name": "Patrick Hogan",
+    "left": "1972-10-05",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Patrick Hogan, member of the 19th Dáil to 1972-10-05",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Patrick-Hogan.D.1961-10-11",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103222",
+    "name": "Dr Paddy Hillery",
+    "left": "1973-01-06",
+    "citations": [
+     {
+      "kind": "book",
+      "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 283 (European Commissioner from 1973)",
+      "publisher": "Blackstaff Press",
+      "url": null,
+      "page": "283"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109065",
+    "name": "Dick Burke",
+    "left": "1977-01-25",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1977-01-25: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-01-25/34/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "113246",
+    "name": "Declan Costello",
+    "left": "1977-05-19",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1977-05-19: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-05-19/23/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103525",
+    "name": "Michael O'Kennedy",
+    "left": "1981-01-27",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1981-01-27: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-01-27/25/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "127836",
+    "name": "Kieran Doherty",
+    "left": "1981-08-02",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Kieran Doherty, member of the 22nd Dáil to 1981-08-02",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Kieran-Doherty.D.1981-06-30",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "110970",
+    "name": "William Loughnane",
+    "left": "1982-10-18",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1982-10-27: Death of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-10-27/23/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "134673",
+    "name": "Cathal Coughlan",
+    "left": "1986-06-21",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Cathal Coughlan, member of the 24th Dáil to 1986-06-21",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Cathal-Coughlan.D.1983-05-13",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103637",
+    "name": "Ray MacSharry",
+    "left": "1989-01-25",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 1989-01-25: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-01-25/16/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "112791",
+    "name": "Frank Cluskey",
+    "left": "1989-05-07",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Frank Cluskey, member of the 25th Dáil to 1989-05-07",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Frank-Cluskey.D.1965-04-21",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "109313",
+    "name": "George Lee",
+    "left": "2010-02-08",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 2010-02-09: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/2010-02-09/6/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "25096",
+    "name": "Martin Cullen",
+    "left": "2010-03-24",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 2010-03-24: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/2010-03-24/2/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101861",
+    "name": "Dr Jim McDaid",
+    "left": "2010-11-02",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 2010-11-02: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/2010-11-02/2/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "108792",
+    "name": "Brian Walsh",
+    "left": "2016-01-14",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 2016-01-14: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/2016-01-14/28/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "103182",
+    "name": "Dara Murphy",
+    "left": "2019-12-03",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Dáil Éireann debate, 2019-12-04: Resignation of Member",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://www.oireachtas.ie/en/debates/debate/dail/2019-12-04/2/"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100306",
+    "name": "Kathleen Funchion",
+    "left": "2024-07-15",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Kathleen Funchion, member of the 33rd Dáil to 2024-07-15",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Kathleen-Funchion.D.2016-10-03",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "100744",
+    "name": "Michael McNamara",
+    "left": "2024-07-15",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Michael McNamara, member of the 33rd Dáil to 2024-07-15",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Michael-McNamara.D.2011-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101068",
+    "name": "Aodhán Ó Ríordáin",
+    "left": "2024-07-15",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Aodhán Ó Ríordáin, member of the 33rd Dáil to 2024-07-15",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Aodhán-Ó-Ríordáin.D.2011-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101072",
+    "name": "Barry Cowen",
+    "left": "2024-07-15",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Barry Cowen, member of the 33rd Dáil to 2024-07-15",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Barry-Cowen.D.2011-03-09",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "dail-eireann",
+    "personId": "101152",
+    "name": "Joe Carey",
+    "left": "2024-08-26",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas, members: Joe Carey, member of the 33rd Dáil to 2024-08-26",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/member/id/Joe-Carey.D.2007-06-14",
+      "accessed": "2026-08-08"
+     }
+    ]
+   },
+   {
+    "body": "house-of-commons-of-the-united-kingdom",
+    "personId": "106237",
+    "name": "Philip Clarke",
+    "left": "1955-10-25",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "House of Commons debate, 25 October 1955: Election Petition Trials (Northern Ireland)",
+      "publisher": "UK Parliament",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1955/oct/25/election-petition-trials-northern-ireland",
+      "accessed": "2026-12-07"
+     }
+    ]
+   },
+   {
+    "body": "house-of-commons-of-the-united-kingdom",
+    "personId": "22224",
+    "name": "Iris Robinson",
+    "left": "2010-01-13",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: Mrs Iris Robinson, member for Strangford to 13 January 2010 (resignation)",
+      "publisher": "UK Parliament",
+      "url": "https://members.parliament.uk/member/1456/career",
+      "accessed": "2026-12-07"
+     }
+    ]
+   },
+   {
+    "body": "parliament-of-northern-ireland",
+    "personId": "105038",
+    "name": "Arthur Griffith",
+    "left": "1922-08-12",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "Wikidata, Q342765: date of death",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q342765",
+      "accessed": "2026-10-23"
+     }
+    ]
+   },
+   {
+    "body": "parliament-of-northern-ireland",
+    "personId": "102255",
+    "name": "Michael Collins",
+    "left": "1922-08-22",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "Wikidata, Q173196: date of death",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q173196",
+      "accessed": "2026-10-23"
+     }
+    ]
+   },
+   {
+    "body": "parliament-of-northern-ireland",
+    "personId": "103920",
+    "name": "Eamonn Donnelly",
+    "left": "1944-12-29",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "Wikidata, Q5325516: date of death",
+      "publisher": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q5325516",
+      "accessed": "2026-10-23"
+     }
+    ]
+   }
+  ]
+ },
  "designations": [
   {
    "body": "northern-ireland-assembly",

@@ -98,6 +98,47 @@ export interface ElectionsAreasAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/elections (view=outgoing): A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name */
+export interface ElectionsOutgoingAnswer {
+  key: string;
+  held: boolean;
+  previous: string | null;
+  sitting: number;
+  lost: Array<{
+    name: string;
+    personId: string | null;
+    personSlug: string | null;
+    party: string | null;
+    colour: string | null;
+    contest: string;
+    contestSlug: string;
+    byElection: string | null;
+    stoodIn: {
+      contest: string;
+      slug: string;
+      [key: string]: unknown;
+    };
+    [key: string]: unknown;
+  }>;
+  notStanding: Array<{
+    name: string;
+    personId: string | null;
+    personSlug: string | null;
+    party: string | null;
+    colour: string | null;
+    contest: string;
+    contestSlug: string;
+    byElection: string | null;
+    [key: string]: unknown;
+  }>;
+  unknown: {
+    contest: string;
+    [key: string]: unknown;
+  }[];
+  unsure: string[];
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/elections (view=list): The Browse list of elections, or a page of it */
 export interface ElectionsListAnswer {
   schemaVersion: number;
@@ -2311,6 +2352,7 @@ export interface V1Routes {
       summary: ElectionsSummaryAnswer;
       provenance: ElectionsProvenanceAnswer;
       areas: ElectionsAreasAnswer;
+      outgoing: ElectionsOutgoingAnswer;
       list: ElectionsListAnswer;
       detail: ElectionsDetailAnswer;
       contests: ElectionsContestsAnswer;

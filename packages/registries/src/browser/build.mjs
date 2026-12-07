@@ -63,7 +63,7 @@ import { browserColours } from '../colours.mjs';
 import { browserCatalogueKinds } from '../catalogue-kinds.mjs';
 import { browserSourceKinds } from '../source-kinds.mjs';
 import { browserProviders } from '../providers.mjs';
-import { browserElectionContext } from '../election-context.mjs';
+import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
 
 /** @typedef {import('../statuses.mjs').StatusMachineFields} StatusMachineFields */
 
@@ -165,7 +165,9 @@ export function browserSlices(root = REPO_ROOT) {
     'providers.json': browserProviders(loadRegistry('providers', { root })),
     'source-kinds.json': browserSourceKinds(loadRegistry('source-kinds', { root })),
     // The Elections app's facts beside the results: designations, governments, result volumes, leaflets.
-    'election-context.json': browserElectionContext(loadRegistry('election-context', { root }))
+    'election-context.json': browserElectionContext(loadRegistry('election-context', { root })),
+    // Read by the elections API alone (view=outgoing).
+    'sitting-members.json': browserSittingMembers(loadRegistry('election-context', { root }))
   };
 }
 

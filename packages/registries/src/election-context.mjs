@@ -32,6 +32,10 @@ export function checkElectionContext(registry) {
   }
   const volumes = registry.resultVolumes.map((v) => v.election);
   for (const key of new Set(volumes)) if (volumes.filter((v) => v === key).length > 1) errors.push(`resultVolumes: election ${key} is given twice`);
+  for (const d of registry.sittingMembers.departures) {
+    const twice = registry.sittingMembers.departures.filter((x) => x.body === d.body && x.personId === d.personId && x.left === d.left).length > 1;
+    if (twice) errors.push(`sittingMembers.departures: ${d.name} (${d.personId}) leaves ${d.body} twice on ${d.left}`);
+  }
   return errors;
 }
 
@@ -43,8 +47,23 @@ export function checkElectionContext(registry) {
 export function browserElectionContext(registry) {
   return {
     sameNameComparison: [...registry.sameNameComparison],
+    sittingMembers: { bodies: structuredClone(registry.sittingMembers.bodies), notHeld: structuredClone(registry.sittingMembers.notHeld) },
     designations: structuredClone(registry.designations),
     governments: structuredClone(registry.governments),
     resultVolumes: Object.fromEntries(registry.resultVolumes.map(({ election, title, publisher, url }) => [election, { title, publisher, url }])),
+  };
+}
+
+/**
+ * What the elections API works the sitting members out from (view=outgoing): the bodies it is given
+ * for, and each body's departures as [person id, date]. Apart from the page's slice, which does not
+ * need them.
+ * @param {ElectionContextRegistry} registry
+ */
+export function browserSittingMembers(registry) {
+  const { bodies, departures } = registry.sittingMembers;
+  return {
+    bodies: structuredClone(bodies),
+    departures: Object.fromEntries([...new Set(departures.map((d) => d.body))].map((body) => [body, departures.filter((d) => d.body === body).map((d) => [d.personId, d.left])])),
   };
 }

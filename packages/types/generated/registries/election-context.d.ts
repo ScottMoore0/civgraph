@@ -8,6 +8,31 @@ export interface ElectionContextRegistry {
   description: string;
   /** Bodies whose constituencies are compared with those of the same name at the previous general election when the boundaries changed. */
   sameNameComparison: string[];
+  /** Where the Elections app lists the sitting members who lost their seats or did not stand (packages/core/src/outgoing-members.mjs works them out). */
+  sittingMembers: {
+    /** The bodies it is given for, from a general election on. vacancies: whether every member who left a seat that was then not filled before the next general election is in `departures` (known), or only those whose date is held (partly). elsewhere: the body has seats whose contests Civgraph does not hold. */
+    bodies: Array<{
+      body: Slug;
+      from: Date;
+      vacancies: "known" | "partly";
+      elsewhere?: "great-britain";
+      except?: ElectionKey[];
+    }>;
+    /** The bodies whose election pages say why it is not given: members came in between elections other than at by-elections, and those are not on file. */
+    notHeld: Array<{
+      body: Slug;
+      from: Date;
+      reason: "co-options" | "replacements" | "nominees";
+    }>;
+    /** Members who left a seat that was still empty at the next general election, or whom a by-election's own record does not name: the person, and a date they were no longer a member by. */
+    departures: {
+      body: Slug;
+      personId: string;
+      name: string;
+      left: Date;
+      citations: Citations;
+    }[];
+  };
   /** The blocks members of a body designate themselves into, from a date (none before it). */
   designations: {
     body: Slug;
