@@ -718,6 +718,48 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
 }
 
 /**
+ * Two candidates of one printed name and party in one contest, told apart. A count row with no
+ * Candidate_Id is known by its name and party, so Belfast's two R. Dicksons of 1923 (St George's,
+ * both O.U., both elected) became one candidate and the seat left over went to the best-placed
+ * loser; Coleraine's two Robert Hunters of 1929 likewise. Where a name and party stand twice at
+ * the same count, every row of that name is given the Candidate_Id it would have had, and the
+ * second man's (in the order printed at each count) ends "#2". The first keeps the key the person
+ * registry already knows; the second's is new, so he is a person of his own.
+ *
+ * The manifest build calls it on the file as read, before anything keys a row by name. Rows with
+ * a Candidate_Id or person_id are left alone, and a contest with no such pair is returned as it is.
+ * @template {RawResult | null | undefined} R
+ * @param {R} raw
+ * @returns {R}
+ */
+export function withNamesakeIds(raw) {
+  const cg = raw?.Constituency?.countGroup;
+  if (!raw || !Array.isArray(cg)) return raw;
+  /** @type {Map<string, number>} name and party at one count -> rows seen there */
+  const atCount = new Map();
+  /** @type {Set<string>} */
+  const shared = new Set();
+  const keyed = cg.map((row) => {
+    if (!row || String(row['Candidate_Id'] || '').trim() || row['person_id']) return null;
+    const name = candidateDisplayName(row);
+    const party = normalizeParty(row['Party_Name']);
+    const key = `${name}|${party}`;
+    if (!name || isNonTransferableRow(row, key, name, party)) return null;
+    const slot = `${parseNumber(row['Count_Number']) || 1}\u0000${key}`;
+    const nth = (atCount.get(slot) || 0) + 1;
+    atCount.set(slot, nth);
+    if (nth > 1) shared.add(key);
+    return { key, nth };
+  });
+  if (!shared.size) return raw;
+  const countGroup = cg.map((row, i) => {
+    const k = keyed[i];
+    return k && shared.has(k.key) ? { ...row, Candidate_Id: k.nth > 1 ? `${k.key}#${k.nth}` : k.key } : row;
+  });
+  return { ...raw, Constituency: { ...raw.Constituency, countGroup } };
+}
+
+/**
  * A scraper payload (`{ candidates, meta }`) rewritten as a count-group results file
  * (`{ Constituency: { countInfo, countGroup } }`), one first-count row per candidate; any other
  * payload is returned as it is. The payload gives first preferences and the count each candidate

@@ -30,3 +30,30 @@ test('PIW-02 the pairs the sources tell apart are two people', () => {
 test('PIW-03 the Pottinger candidate of 1954 is Thomas R. Gildea, on the id he was published under', () => {
   assert.equal(byId.get(149542)?.displayName, 'Thomas R. Gildea');
 });
+
+// The splits approved on 7 Dec 2026: the published id stays with the person who keeps most of its record.
+test('PIW-04 each split leaves two people, the published id on the larger record', () => {
+  const holder = (key) => people.filter((p) => [...p.sourceIds, ...p.sourcePersonIds].includes(key)).map((p) => p.personId);
+  const one = (key) => {
+    const ids = holder(key);
+    assert.equal(ids.length, 1, `${key}: ${ids}`);
+    return ids[0];
+  };
+  for (const [kept, keptKey, splitKey] of [
+    [104556, '1637782', 'R. Dickson|UUP'], // Moore's Place / Sandy Row
+    [100217, 'ei:1887', 'ei:9056'], // Thomas T Burke TD / Thomas Burke, Clann na Talmhan
+    [103788, 'ei:2108', 'William Walsh||Mayo South 1943 Kiltimagh'],
+  ]) {
+    assert.equal(one(keptKey), kept, keptKey);
+    assert.notEqual(one(splitKey), kept, splitKey);
+  }
+  assert.ok(byId.get(100217)?.officialPersonIds.includes('oireachtas:Thomas-T-Burke.D.1937-07-21'));
+  assert.notEqual(one('Joseph Gallagher||Omagh Urban West Ward'), 135258);
+  assert.notEqual(one('Pat Gallagher||Glenties 1985 Fine Gael'), 138267);
+});
+
+test('PIW-05 the rows moved to their own man: James Gibson of Downpatrick and Joseph McCullough of Newtownards', () => {
+  assert.ok(byId.get(169821)?.sourceIds.includes('J. Gibson|UUP|Downpatrick UDC Downpatrick'));
+  assert.equal(byId.get(139875)?.lastYear, 1964);
+  assert.equal(redirects.get(148088), 139875);
+});

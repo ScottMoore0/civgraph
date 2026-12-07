@@ -50,7 +50,9 @@ const ADDED = [
   ['business', 'Business', true],
   ['catholic-representative', 'Catholic Representative', true],
   ['democratic-nationalist', 'Democratic Nationalist', true],
-  ['workers-candidate', "Workers' candidate", true]
+  ['workers-candidate', "Workers' candidate", true],
+  ['peoples-party', "People's Party", true], // w48-councils-fix, owner approval of 7 Dec 2026
+  ['united-loyalist-unionist', 'United Loyalist Unionist', true]
 ];
 
 test('each new label is a reviewed registry entry, not folded into another party, with its colour', () => {

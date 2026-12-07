@@ -114,7 +114,7 @@ def party_key(p):
 def scan():
     # A row label-blanked-identity-keys.csv lists is read with the key it declares, which outranks
     # its ElectionsIreland or IrelandElection id (build_person_registry_v2.declared_identity).
-    from build_person_registry_v2 import declared_identity, label_blanked_identity_keys
+    from build_person_registry_v2 import declared_identity, declared_row, label_blanked_identity_keys
     blanked = label_blanked_identity_keys()
     rows, councils = [], {}
 
@@ -138,7 +138,7 @@ def scan():
                     continue
                 cons = str(r.get('constituency') or '')
                 src = str(c.get('sourcePersonId') or '').strip()
-                bk = (d.get('key'), cons, c.get('name') or '')
+                bk = declared_row(blanked, d.get('key'), cons, c)
                 if bk in blanked:
                     src = declared_identity(blanked[bk], '', src)[1]
                 rows.append({'key': d.get('key'), 'body': body, 'date': str(d.get('date') or ''),

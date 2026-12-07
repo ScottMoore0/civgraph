@@ -7,6 +7,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear } from '
 import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
+import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -459,7 +460,7 @@ export function applyGazetteElectionExtras(parents, contests) {
  * @param {BrowseElection[]} contests
  */
 export function applyRoundCompleteness(parents, contests) {
-  const rounds = readJson('data/elections/round-completeness.json', { rounds: {} }).rounds || {};
+  const rounds = readRoundCompleteness(ROOT);
   const seen = new Set();
   for (const parent of parents) {
     const text = rounds[/** @type {string} */ (parent.key)]?.text;   // an election record has its key

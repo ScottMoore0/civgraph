@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3014,
-  "reviewed": 1243
+  "filled": 3013,
+  "reviewed": 1245
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -8177,6 +8177,12 @@
       "ward": "ballyclare"
      }
     ]
+   },
+   "W. H. Beggs": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139666,
+    "evidence": []
    },
    "W. Holmes": {
     "first": "William",
@@ -16838,33 +16844,6 @@
     ]
    }
   },
-  "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/st-georges.json": {
-   "R. Dickson": {
-    "first": "Robert",
-    "rule": "same-person-forename",
-    "personId": 104556,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1924-01-15/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1924,
-      "ward": "st george s"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1925-01-15/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1925,
-      "ward": "st george s"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1925-08-31/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1925,
-      "ward": "st george s"
-     }
-    ]
-   }
-  },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/victoria.json": {
    "D. Thompson": {
     "first": "David",
@@ -24462,12 +24441,6 @@
     "personId": 142040,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1929-01-15/coleraine.json",
-      "name": "Robert Hunter",
-      "year": 1929,
-      "ward": "coleraine"
-     },
-     {
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1926-01-15/coleraine.json",
       "name": "Robert Hunter",
       "year": 1926,
@@ -30894,7 +30867,7 @@
    "J. Gibson": {
     "first": "James",
     "rule": "reviewed-newspaper",
-    "personId": 106558,
+    "personId": 169821,
     "evidence": []
    },
    "J. Rea": {
@@ -58666,7 +58639,7 @@
    "J. M'Cullough": {
     "first": "Joseph",
     "rule": "reviewed-newspaper",
-    "personId": 139163,
+    "personId": 139875,
     "evidence": []
    }
   },
@@ -61505,6 +61478,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. Gallagher": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 173452,
+    "evidence": []
    },
    "P. Starrs": {
     "first": "Patrick",

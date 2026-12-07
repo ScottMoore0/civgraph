@@ -72,7 +72,7 @@ function round(body, date) {
 /** [body, date, contest, candidate, party (blank: kept as printed only), printed, citation in source.title, url] */
 const FILLED = [
   ['down-county-council', '1924-06-05', 'Gilford', 'James Blane', 'UUP', 'official Unionist', 'Belfast News-Letter, 29 March 1924, p. 4', 'https://irishnewsarchive.com/?a=d&d=BNL19240329.1.4'],
-  ['down-county-council', '1924-06-05', 'Gilford', 'Robert Getgood', '', 'Labour', 'Belfast News-Letter, 24 May 1924, p. 8', 'https://irishnewsarchive.com/?a=d&d=BNL19240524.1.8'],
+  ['down-county-council', '1924-06-05', 'Gilford', 'Robert Getgood', 'NI Labour', 'Labour', 'Belfast News-Letter, 24 May 1924, p. 8', 'https://irishnewsarchive.com/?a=d&d=BNL19240524.1.8'],
   ['strabane-urban-district-council', '1926', 'West Ward', 'Michael Furey', 'Nationalist Party', 'N.', '', ''],
   ['belfast-county-borough-council', '1929-01-15', 'Falls', "J. M'Mahon", 'Nationalist Party', 'N.', '', ''],
   ['ballymena-borough-council', '1932-01-15', 'Harryville Ward', 'George H. Billis', "Ratepayers' Association", "Ratepayers' Association", '', ''],
@@ -88,6 +88,10 @@ const FILLED = [
 // H. Golding (Newry 1967), Joseph Annett (South Down RD 1930) and D. M'Clure (Magherafelt RD 1933)
 // were held here until w42-ni-pairs confirmed their same-seat joins (owner's research rule, 5 Dec 2026).
 const NOT_FILLED = [
+  ['belfast-county-borough-council', '1949-11-17', 'William David Purdy', 'printed Labour; Irish Labour stood that year: owner, 7 Dec 2026'],
+  ['belfast-county-borough-council', '1968-10-16', 'William Gunning', 'printed Labour; Republican Labour stood that year: owner, 7 Dec 2026'],
+  ['ballymena-borough-council', '1936-05-15', 'Thomas Wilson', 'a joint slate, kept as printed: owner, 7 Dec 2026'],
+  ['lisburn-borough-council', '1961-05-17', 'Hugh G. Bass', 'Chamber of Commerce not printed against each candidate: owner, 7 Dec 2026'],
 // Daniel Finegan (Jonesborough 1908) was held here too; the owner decided on 6 Dec 2026 "Yes, file as
 // Nationalist" (printed "N.", Irish News, 29 April 1908, p. 6), keeping his identity key 'Daniel Finegan|'.
   ['newry-no-2-rural-district-council', '1908-05-27', 'James Lockhart', 'held: the 1908-20 member is of Derrywilligan, the 1899-1902 one of Alderside (w41-ni-merges, w42-ni-pairs)']

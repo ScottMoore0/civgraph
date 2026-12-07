@@ -44,6 +44,7 @@ import { printedLabelText } from '@civgraph/map/printed-labels.mjs';
 import { qualifiedAreaKeys } from '@civgraph/map/election/area-join.mjs';
 import { ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { readRoundCompleteness } from '../lib/round-completeness.mjs';
 import { councilType } from '@civgraph/registries/councils.mjs';
 import { missingRoundReason, siteRoundStatus } from '@civgraph/registries/statuses.mjs';
 import { statusMachines } from '@civgraph/registries/status-machines.mjs';
@@ -61,7 +62,6 @@ import { statusMachines } from '@civgraph/registries/status-machines.mjs';
  *   excluded?: unknown, heldAreas?: string[]
  * }} StatusRow
  */
-/** A data/elections/round-completeness.json entry. @typedef {{ text?: string, complete?: boolean }} Completeness */
 /** A boundary layer's feature (data/elections/ni-local/layer-features.json): its label, key, tiles' id, county and district. @typedef {{ label: string, key?: string, id?: string, county?: string, district?: string }} LayerFeature */
 /** A boundary layer's features, and the property the tiles' feature id is in. @typedef {{ labelProperty?: string, keyProps?: unknown, idProperty?: string, features: LayerFeature[] }} Layer */
 /** A feature with the key a contest is matched on. @typedef {LayerFeature & { matchKey: string }} GroupedFeature */
@@ -440,10 +440,7 @@ function main() {
   const manifest = readJson(ELECTION_MANIFEST);
   /** @type {{ importedAt?: string, authorities?: Record<string, { county?: string }>, rounds?: StatusRow[] }} */
   const status = readJson('data/elections/ni-local/round-status.json');
-  /** @type {Record<string, Completeness>} */
-  const roundCompleteness = fs.existsSync(path.join(ROOT, 'data/elections/round-completeness.json'))
-    ? readJson('data/elections/round-completeness.json').rounds || {}
-    : {};
+  const roundCompleteness = readRoundCompleteness(ROOT);
   /** @type {Record<string, Layer>} */
   const allLayerFeatures = readJson('data/elections/ni-local/layer-features.json').layers;
   const mapsRaw = readJson('data/database/maps.json');
