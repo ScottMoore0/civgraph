@@ -78,4 +78,6 @@ test('PIW-07 the seven records that article joined are two people each, the publ
     assert.ok(!byId.get(kept)?.sourceIds.includes(splitKey), `${kept}: ${splitKey}`);
     assert.ok(people.some((p) => p.sourceIds.includes(splitKey)), splitKey);
   }
+  // The Ball of 1858 is the former member for Carlow, who has his own record.
+  assert.equal(byId.get(125373)?.lastYear, 1858);
 });

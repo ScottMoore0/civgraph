@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173464,
+ "idHighWater": 173463,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1053,
-  "sameNameLeftSplit": 3037
+  "sameNameLeftSplit": 3036
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -532423,8 +532423,7 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:John Thomas Ball)",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": true
   },
   {
    "id": "p123926",
@@ -558815,10 +558814,10 @@
    "officialPersonIds": [
     "wikidata:Q957519"
    ],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1852,
-   "lastYear": 1857,
+   "lastYear": 1858,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
@@ -558828,8 +558827,7 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:John Ball (naturalist))",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": true
   },
   {
    "id": "p125374",
@@ -1099565,36 +1099563,6 @@
   {
    "id": "p173460",
    "personId": 173460,
-   "displayName": "John Ball",
-   "aliases": [
-    "John Ball"
-   ],
-   "matchKeys": [
-    "john ball"
-   ],
-   "sourceIds": [
-    "John Ball|Whig"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1858,
-   "lastYear": 1858,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [
-    "Whig"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p173461",
-   "personId": 173461,
    "displayName": "John Falls",
    "aliases": [
     "John Falls"
@@ -1099622,8 +1099590,8 @@
    "provisional": true
   },
   {
-   "id": "p173462",
-   "personId": 173462,
+   "id": "p173461",
+   "personId": 173461,
    "displayName": "John Rea",
    "aliases": [
     "John Rea"
@@ -1099652,8 +1099620,8 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p173463",
-   "personId": 173463,
+   "id": "p173462",
+   "personId": 173462,
    "displayName": "John Taaffe",
    "aliases": [
     "John Taaffe"
@@ -1099681,8 +1099649,8 @@
    "provisional": true
   },
   {
-   "id": "p173464",
-   "personId": 173464,
+   "id": "p173463",
+   "personId": 173463,
    "displayName": "William McMechan",
    "aliases": [
     "William McMechan"
