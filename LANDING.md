@@ -5,7 +5,7 @@ Branch `w48-site`, cut from main 7d4a6e7b61. Report: `D:\civgraph-intake\wave48-
 ## What lands
 1. Raster map layers over-zoom their deepest tiles (`packages/map/src/renderer/layer-kinds/raster.mjs`); the two six-inch editions' `maxNativeZoom` is 15. No R2 change.
 2. Elections faults: the 1918 results map, the 1918 party and contest names, hyphens in the tables, and no share of the electorate where a paper carried several votes.
-3. "Sitting members who lost or did not stand" on general election pages (`/_api/elections?view=outgoing`, also in v1).
+3. "Sitting members who lost or did not stand" on general election pages (`/_api/elections?view=outgoing`, also in v1). The Northern Ireland Assembly elections of 2003 to 2022 have it too, from the `replacements` of the election-context registry (the official membership before each dissolution).
 4. Gender: no site change.
 
 ## At landing
@@ -14,7 +14,7 @@ Branch `w48-site`, cut from main 7d4a6e7b61. Report: `D:\civgraph-intake\wave48-
 - The Elections app's extracts are rebuilt by the same command (the party of those 57 rows).
 
 ## Architecture rules
-- Rules touched: R1 (no new served package file: the served registry slice gains a section; the departures are in `sitting-members.*`, read by the API alone), R4 and R5 (`lib/api.js` `electionOutgoing`; named queries `outgoing*`; contract variant `outgoing` with its fields listed), R6 (which bodies, and the dated departures, are in the election-context registry with a schema), R8 (stale check after the read), R9 (`cg-*` parts and tokens; layout-only CSS), R10 (17 strings), R11, R12.
+- Rules touched: R1 (no new served package file: the served registry slice gains a section; the departures are in `sitting-members.*`, read by the API alone), R4 and R5 (`lib/api.js` `electionOutgoing`; named queries `outgoing*`; contract variant `outgoing` with its fields listed), R6 (which bodies, and the dated departures, are in the election-context registry with a schema), R8 (stale check after the read), R9 (`cg-*` parts and tokens; layout-only CSS), R10 (19 strings), R11, R12.
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
 - R2 no copies: yes

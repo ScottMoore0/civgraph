@@ -313,7 +313,7 @@ export default {
  },
  "replacements": {
   "northern-ireland-assembly__2003-11-26": {
-   "asOf": "2003-04-28",
+   "asOf": "2003-04-27",
    "left": [
     "74783",
     "58368",
