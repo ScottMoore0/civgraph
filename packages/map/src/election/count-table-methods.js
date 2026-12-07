@@ -359,7 +359,7 @@ export class CountTableMethods {
     const prevSpoiled = previousFigure(prev['spoiled']);
     const prevTotalPoll = previousFigure(prev['totalPoll']);
     const prevElectorate = previousFigure(prev['electorate']);
-    const before = turnoutFigures({ electorate: prevElectorate, totalPoll: prevTotalPoll, validPoll: prevValidPoll, spoiled: prevSpoiled, papersAreVotes: papersAreVotes([previousContest]) });
+    const before = turnoutFigures({ electorate: prevElectorate, totalPoll: prevTotalPoll, validPoll: prevValidPoll, spoiled: prevSpoiled, papersAreVotes: papersAreVotes([previousContest && prev]) });
     /**
      * @param {string} label
      * @param {number | null} value

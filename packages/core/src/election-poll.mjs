@@ -28,12 +28,13 @@ const oneVote = (result) => paperIsOneVote({ seats: Number(result?.['seatsTotal'
 
 /**
  * Whether the valid votes of these contests count ballot papers, so can be set against the
- * electorate: no polled contest gave a paper several votes (a block-vote council, a two-member seat).
+ * electorate: no polled contest is known to have given a paper several votes (a block-vote council, a
+ * two-member seat).
  * @param {Array<ContestRecord | null | undefined>} results
  * @returns {boolean}
  */
 export function papersAreVotes(results) {
-  return results.every((r) => oneVote(r) || contestPollStatus(r) === 'unopposed');
+  return results.every((r) => !r?.['votingSystem'] || oneVote(r) || contestPollStatus(r) === 'unopposed');
 }
 
 /**

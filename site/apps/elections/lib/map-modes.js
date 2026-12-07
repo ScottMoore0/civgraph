@@ -155,12 +155,12 @@ export function bundleAreas(bundle) {
     const cast = pos(r.totalPoll);
     const spoilt = spoiltGiven ?? (cast !== null && valid !== null && cast > valid ? cast - valid : null);
     // A university seat has a place on the main map (a circle), but no boundary.
-    const matched = r.matched !== false && !r.syntheticNonGeographic;
+    const matched = r.matched !== false && !r['syntheticNonGeographic'];
     const feature = matched && r.featureName ? String(r.featureName).toUpperCase() : null;
     return {
       name: String(r.constituency || r.matchName || r.featureName || ''),
       feature,
-      parts: feature ? (/** @type {unknown[] | undefined} */ (r.featureNames) || []).map((n) => String(n).toUpperCase()).filter((n) => n !== feature) : [],
+      parts: feature ? (/** @type {unknown[] | undefined} */ (r['featureNames']) || []).map((n) => String(n).toUpperCase()).filter((n) => n !== feature) : [],
       seats: pos(r.seatsTotal) || 1,
       system: String(r['votingSystem'] || bundle?.votingSystem || ''),
       poll: contestPollStatus(/** @type {Parameters<typeof contestPollStatus>[0]} */ (r)),

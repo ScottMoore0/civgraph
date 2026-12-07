@@ -85,7 +85,7 @@ function table(name) {
 
 /** The by-election tracker's table, or null. @returns {Promise<ByElectionsTable | null>} */
 export const byElectionsTable = () => /** @type {Promise<ByElectionsTable | null>} */ (table('byelections'))
-  .then((t) => (t ? { ...t, rows: t.rows.map((r) => ({ ...r, area: contestNames[r.area] || r.area })) } : t));
+  .then((t) => (t ? { ...t, rows: t.rows.map((r) => ({ ...r, area: (r.area && contestNames[r.area]) || r.area })) } : t));
 /** Council control's table, or null. @returns {Promise<ControlTable | null>} */
 export const controlTable = () => /** @type {Promise<ControlTable | null>} */ (table('control'));
 

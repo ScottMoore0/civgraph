@@ -76,6 +76,9 @@ test('a label no record names is its own party, slugged as Browse slugs it', () 
 test('the registry\'s narrowed aliases apply by body and date', () => {
   assert.equal(resolve('Republican', { body: 'dail-eireann', date: '1923-08-27' }).id, 'sinn-fein');
   assert.notEqual(resolve('Republican', { body: 'dail-eireann', date: '1933-01-24' }).id, 'sinn-fein');
+  // December 1918: the Irish Parliamentary Party under both its labels; not Northern Ireland's Nationalists.
+  assert.equal(resolve('Nationalist Party', { body: 'dail-eireann', date: '1918-12-14' }).id, 'irish-parliamentary');
+  assert.equal(resolve('Nationalist Party', { body: 'house-of-commons-of-the-united-kingdom', date: '1922-11-15' }).id, 'nationalist-party');
   assert.notEqual(resolve('Republican').id, 'sinn-fein');
 });
 
