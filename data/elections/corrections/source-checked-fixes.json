@@ -362770,7 +362770,8 @@
           "op": "candidate",
           "name": "Dermot Guy",
           "set": {
-            "party": "Sinn F\u00e9in"
+            "party": "Sinn F\u00e9in",
+            "Party_Name": "Sinn F\u00e9in"
           }
         }
       ]
@@ -365121,7 +365122,8 @@
           "op": "candidate",
           "name": "Kevin Clear",
           "set": {
-            "party": "Community Democrats of Ireland"
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
           }
         }
       ]
@@ -365142,7 +365144,8 @@
           "op": "candidate",
           "name": "Michael B Crowe",
           "set": {
-            "party": "Community Democrats of Ireland"
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
           }
         }
       ]
@@ -365163,7 +365166,8 @@
           "op": "candidate",
           "name": "Christopher Morris",
           "set": {
-            "party": "Community Democrats of Ireland"
+            "party": "Community Democrats of Ireland",
+            "Party_Name": "Community Democrats of Ireland"
           }
         }
       ]
@@ -365194,6 +365198,21 @@
           "op": "set",
           "path": "meta.spoiled",
           "value": 9852
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2739529"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1279688"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "9852"
         }
       ]
     }
