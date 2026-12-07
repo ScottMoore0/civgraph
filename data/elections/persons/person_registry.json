@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173457,
+ "idHighWater": 173464,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1053,
-  "sameNameLeftSplit": 3032
+  "sameNameLeftSplit": 3037
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -525685,24 +525685,19 @@
    "personId": 123452,
    "displayName": "Robert Seeds",
    "aliases": [
-    "Robert Seeds",
-    "John Rea"
+    "Robert Seeds"
    ],
    "matchKeys": [
-    "john rea",
     "robert seeds"
    ],
    "sourceIds": [
-    "John Rea|Ind. Conservative",
     "Robert Seeds|Ind. Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Belfast (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1874,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1878,
    "lastYear": 1885,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -525710,10 +525705,9 @@
    "parties": [
     "Ind. Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Belfast (UK Parliament constituency))",
-   "provisional": true,
-   "nameVariants": true
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p123453",
@@ -532429,7 +532423,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:John Thomas Ball)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p123926",
@@ -536278,7 +536273,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p124070",
@@ -537702,36 +537698,30 @@
    "personId": 124122,
    "displayName": "Peter Tait",
    "aliases": [
-    "Peter Tait",
-    "John Ball"
+    "Peter Tait"
    ],
    "matchKeys": [
-    "john ball",
     "peter tait"
    ],
    "sourceIds": [
-    "John Ball|Whig",
     "Peter Tait|Liberal-Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Limerick City (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1858,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1868,
    "lastYear": 1868,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Liberal-Conservative",
-    "Whig"
+    "Liberal-Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Limerick City (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "nameVariants": true
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p124123",
@@ -537982,38 +537972,32 @@
   {
    "id": "p124133",
    "personId": 124133,
-   "displayName": "Hugh Brabazon Higgins",
+   "displayName": "John Humphreys",
    "aliases": [
-    "Hugh Brabazon Higgins",
     "John Humphreys"
    ],
    "matchKeys": [
-    "hugh brabazon higgins",
     "john humphreys"
    ],
    "sourceIds": [
-    "Hugh Brabazon Higgins|Whig",
     "John Humphreys|Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Tyrone (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1837,
-   "lastYear": 1852,
+   "lastYear": 1839,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Conservative",
-    "Whig"
+    "Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Tyrone (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "nameVariants": true
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p124135",
@@ -540810,36 +540794,29 @@
    "personId": 124267,
    "displayName": "Charles Kane O'Hara",
    "aliases": [
-    "Charles Kane O'Hara",
-    "John Taaffe"
+    "Charles Kane O'Hara"
    ],
    "matchKeys": [
-    "charles kane o hara",
-    "john taaffe"
+    "charles kane o hara"
    ],
    "sourceIds": [
-    "Charles Kane O'Hara|Conservative",
-    "John Taaffe|Whig"
+    "Charles Kane O'Hara|Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:County Sligo (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1852,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1883,
    "lastYear": 1883,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Conservative",
-    "Whig"
+    "Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:County Sligo (UK Parliament constituency))",
-   "provisional": true,
-   "nameVariants": true
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p124268",
@@ -540955,9 +540932,7 @@
    "sourceIds": [
     "Edmund O'Flaherty|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Dungarvan (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -540969,8 +540944,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Dungarvan (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -541021,9 +540996,7 @@
    "sourceIds": [
     "Henry Hutchinson Hamilton O'Hara|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Antrim (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -541035,8 +541008,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Antrim (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -541925,9 +541898,7 @@
    "sourceIds": [
     "Abraham Pearson Longbottom|Home Rule"
    ],
-   "sourcePersonIds": [
-    "wikipedia:County Waterford (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -541939,8 +541910,8 @@
    "parties": [
     "Home Rule"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:County Waterford (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -542616,9 +542587,7 @@
    "sourceIds": [
     "Arthur Edward Valette Ponsonby|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Carlow (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -542630,8 +542599,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Carlow (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -543546,36 +543515,29 @@
    "personId": 124408,
    "displayName": "Charles Marmaduke Middleton",
    "aliases": [
-    "Charles Marmaduke Middleton",
-    "Francis Brodigan"
+    "Charles Marmaduke Middleton"
    ],
    "matchKeys": [
-    "charles marmaduke middleton",
-    "francis brodigan"
+    "charles marmaduke middleton"
    ],
    "sourceIds": [
-    "Charles Marmaduke Middleton|Liberal-Conservative",
-    "Francis Brodigan|Independent Irish"
+    "Charles Marmaduke Middleton|Liberal-Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Drogheda (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1857,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1859,
    "lastYear": 1859,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Independent Irish",
     "Liberal-Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Drogheda (UK Parliament constituency))",
-   "provisional": true,
-   "nameVariants": true
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p124409",
@@ -544875,9 +544837,7 @@
    "sourceIds": [
     "Edward Bagwell Purefoy|Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Clonmel (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -544889,8 +544849,8 @@
    "parties": [
     "Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Clonmel (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -545192,9 +545152,7 @@
    "sourceIds": [
     "Edward Westby Nunn|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:County Wexford (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -545206,8 +545164,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:County Wexford (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -545409,9 +545367,7 @@
    "sourceIds": [
     "Francis Harvey Devereux|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Kilkenny City (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -545423,8 +545379,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Kilkenny City (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -545690,9 +545646,7 @@
    "sourceIds": [
     "Michael Birchmans Shipsey|Independent All-for-Ireland League"
    ],
-   "sourcePersonIds": [
-    "wikipedia:West Cork (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -545704,8 +545658,8 @@
    "parties": [
     "Independent All-for-Ireland League"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:West Cork (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -546662,9 +546616,7 @@
    "sourceIds": [
     "George Slator|Liberal-Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Longford (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -546676,8 +546628,8 @@
    "parties": [
     "Liberal-Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Longford (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -547313,9 +547265,7 @@
    "sourceIds": [
     "Henry Meredyth|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Meath (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -547327,8 +547277,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Meath (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -547592,9 +547542,7 @@
    "sourceIds": [
     "Hercules Ellis|Tenant Rights"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Cavan (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -547606,8 +547554,8 @@
    "parties": [
     "Tenant Rights"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Cavan (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -547654,9 +547602,7 @@
    "sourceIds": [
     "Hill Falconer Morgan|Home Rule"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Kildare (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -547668,8 +547614,8 @@
    "parties": [
     "Home Rule"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Kildare (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -549686,24 +549632,19 @@
    "personId": 124742,
    "displayName": "William Holmes",
    "aliases": [
-    "William Holmes",
-    "John Falls"
+    "William Holmes"
    ],
    "matchKeys": [
-    "john falls",
     "william holmes"
    ],
    "sourceIds": [
-    "John Falls|Whig",
     "William Holmes|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Dungannon (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1841,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1852,
    "lastYear": 1852,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -549711,10 +549652,9 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Dungannon (UK Parliament constituency))",
-   "provisional": true,
-   "nameVariants": true
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p124744",
@@ -552436,9 +552376,7 @@
    "sourceIds": [
     "Michael Ryan|Tenant Right League"
    ],
-   "sourcePersonIds": [
-    "wikipedia:County Limerick (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -552450,8 +552388,8 @@
    "parties": [
     "Tenant Right League"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:County Limerick (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -552745,9 +552683,7 @@
    "sourceIds": [
     "Patrick Francis Campbell-Johnston|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Donegal (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -552759,8 +552695,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Donegal (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -553082,9 +553018,7 @@
    "sourceIds": [
     "Peter Edward Gill|Independent Liberal"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Tipperary (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 2,
    "contests": 2,
@@ -553096,8 +553030,8 @@
    "parties": [
     "Independent Liberal"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Tipperary (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -553247,7 +553181,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p124922",
@@ -553979,9 +553914,7 @@
    "sourceIds": [
     "Robert Barbour|Independent Liberal"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Lisburn (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -553993,8 +553926,8 @@
    "parties": [
     "Independent Liberal"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Lisburn (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -555664,9 +555597,7 @@
    "sourceIds": [
     "St John Thomas Blacker|Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Armagh (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -555678,8 +555609,8 @@
    "parties": [
     "Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Armagh (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -556321,9 +556252,7 @@
    "sourceIds": [
     "Thomas Hosea Guinness|Irish Conservative"
    ],
-   "sourcePersonIds": [
-    "wikipedia:County Dublin (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -556335,8 +556264,8 @@
    "parties": [
     "Irish Conservative"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:County Dublin (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -556439,9 +556368,7 @@
    "sourceIds": [
     "Thomas Norton|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Athlone (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -556453,8 +556380,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Athlone (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -556982,36 +556909,29 @@
    "personId": 125099,
    "displayName": "Warren Hastings Leslie Frith",
    "aliases": [
-    "Warren Hastings Leslie Frith",
-    "William McMechan"
+    "Warren Hastings Leslie Frith"
    ],
    "matchKeys": [
-    "warren hastings leslie frith",
-    "william mcmechan"
+    "warren hastings leslie frith"
    ],
    "sourceIds": [
-    "Warren Hastings Leslie Frith|Whig",
-    "William McMechan|Liberal"
+    "Warren Hastings Leslie Frith|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Carrickfergus (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 1,
+   "contests": 1,
    "firstYear": 1852,
-   "lastYear": 1859,
+   "lastYear": 1852,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Liberal",
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Carrickfergus (UK Parliament constituency))",
-   "provisional": true,
-   "nameVariants": true
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p125100",
@@ -557375,9 +557295,7 @@
    "sourceIds": [
     "William D Barnett|Liberal"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Portarlington (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -557389,8 +557307,8 @@
    "parties": [
     "Liberal"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Portarlington (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -558910,7 +558828,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:John Ball (naturalist))",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p125374",
@@ -573700,9 +573619,7 @@
    "sourceIds": [
     "William Arnett Gowing|Home Rule"
    ],
-   "sourcePersonIds": [
-    "wikipedia:King's County (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -573714,8 +573631,8 @@
    "parties": [
     "Home Rule"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:King's County (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -576786,7 +576703,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p127089",
@@ -577528,9 +577446,7 @@
    "sourceIds": [
     "Richard Monck|Whig"
    ],
-   "sourcePersonIds": [
-    "wikipedia:Wicklow (UK Parliament constituency)"
-   ],
+   "sourcePersonIds": [],
    "officialPersonIds": [],
    "candidacies": 1,
    "contests": 1,
@@ -577542,8 +577458,8 @@
    "parties": [
     "Whig"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Wicklow (UK Parliament constituency))",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
   },
   {
@@ -985378,7 +985294,8 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p150640",
@@ -1099585,6 +1099502,213 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:9056)",
    "provisional": true
+  },
+  {
+   "id": "p173458",
+   "personId": 173458,
+   "displayName": "Francis Brodigan",
+   "aliases": [
+    "Francis Brodigan"
+   ],
+   "matchKeys": [
+    "francis brodigan"
+   ],
+   "sourceIds": [
+    "Francis Brodigan|Independent Irish"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1857,
+   "lastYear": 1857,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Independent Irish"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173459",
+   "personId": 173459,
+   "displayName": "Hugh Brabazon Higgins",
+   "aliases": [
+    "Hugh Brabazon Higgins"
+   ],
+   "matchKeys": [
+    "hugh brabazon higgins"
+   ],
+   "sourceIds": [
+    "Hugh Brabazon Higgins|Whig"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1852,
+   "lastYear": 1852,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Whig"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173460",
+   "personId": 173460,
+   "displayName": "John Ball",
+   "aliases": [
+    "John Ball"
+   ],
+   "matchKeys": [
+    "john ball"
+   ],
+   "sourceIds": [
+    "John Ball|Whig"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1858,
+   "lastYear": 1858,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Whig"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173461",
+   "personId": 173461,
+   "displayName": "John Falls",
+   "aliases": [
+    "John Falls"
+   ],
+   "matchKeys": [
+    "john falls"
+   ],
+   "sourceIds": [
+    "John Falls|Whig"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1841,
+   "lastYear": 1841,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Whig"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173462",
+   "personId": 173462,
+   "displayName": "John Rea",
+   "aliases": [
+    "John Rea"
+   ],
+   "matchKeys": [
+    "john rea"
+   ],
+   "sourceIds": [
+    "John Rea|Ind. Conservative"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1874,
+   "lastYear": 1874,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Ind. Conservative"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173463",
+   "personId": 173463,
+   "displayName": "John Taaffe",
+   "aliases": [
+    "John Taaffe"
+   ],
+   "matchKeys": [
+    "john taaffe"
+   ],
+   "sourceIds": [
+    "John Taaffe|Whig"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1852,
+   "lastYear": 1852,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Whig"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173464",
+   "personId": 173464,
+   "displayName": "William McMechan",
+   "aliases": [
+    "William McMechan"
+   ],
+   "matchKeys": [
+    "william mcmechan"
+   ],
+   "sourceIds": [
+    "William McMechan|Liberal"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1859,
+   "lastYear": 1859,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Liberal"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",

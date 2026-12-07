@@ -57,3 +57,25 @@ test('PIW-05 the rows moved to their own man: James Gibson of Downpatrick and Jo
   assert.equal(byId.get(139875)?.lastYear, 1964);
   assert.equal(redirects.get(148088), 139875);
 });
+
+// A constituency's Wikipedia article is not a person: as a source person id it joined every defeated
+// candidate of the seat whose link led back to it (stamp_wikipedia_person_ids.py now skips it).
+test('PIW-06 no person is keyed on an article about a constituency', () => {
+  assert.deepEqual(people.flatMap((p) => p.sourcePersonIds.filter((s) => /^wikipedia:.*constituency\)$/.test(s))), []);
+});
+
+test('PIW-07 the seven records that article joined are two people each, the published id on the record it kept', () => {
+  for (const [kept, keptKey, splitKey] of [
+    [123452, 'Robert Seeds|Ind. Conservative', 'John Rea|Ind. Conservative'],
+    [124122, 'Peter Tait|Liberal-Conservative', 'John Ball|Whig'],
+    [124133, 'John Humphreys|Conservative', 'Hugh Brabazon Higgins|Whig'],
+    [124267, "Charles Kane O'Hara|Conservative", 'John Taaffe|Whig'],
+    [124408, 'Charles Marmaduke Middleton|Liberal-Conservative', 'Francis Brodigan|Independent Irish'],
+    [124742, 'William Holmes|Whig', 'John Falls|Whig'],
+    [125099, 'Warren Hastings Leslie Frith|Whig', 'William McMechan|Liberal'],
+  ]) {
+    assert.ok(byId.get(kept)?.sourceIds.includes(keptKey), `${kept}: ${keptKey}`);
+    assert.ok(!byId.get(kept)?.sourceIds.includes(splitKey), `${kept}: ${splitKey}`);
+    assert.ok(people.some((p) => p.sourceIds.includes(splitKey)), splitKey);
+  }
+});
