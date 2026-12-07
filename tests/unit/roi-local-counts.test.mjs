@@ -41,7 +41,7 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   '2009-06-05': { areas: 171, without: ['sligo-strandhill.json', 'tipperary.json', 'tralee.json'] },
   '2004-06-11': { areas: 180, without: ['wexford.json'] },
   // Castleconnell's pages are blank in the Department's file; Kilbeggan was not contested.
-  '1999-06-10': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
+  '1999-06-11': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
   // Granard was not contested.
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'mallow.json'] },
   '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },

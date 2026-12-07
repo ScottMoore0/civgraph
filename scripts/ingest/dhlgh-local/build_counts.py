@@ -43,7 +43,7 @@ BOOKS = {
     '2004': {'date': '2004-06-11', 'offset': 9, 'pdf': '2004/local-election-results-2004-volume-1.pdf',
              'publisher': 'Department of the Environment, Heritage and Local Government', 'title': 'Local Elections, 2004, Volume 1',
              'url': PORTAL + 'b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf'},
-    '1999': {'date': '1999-06-10', 'offset': 10, 'pdf': '1999/1999-volume-1.pdf',
+    '1999': {'date': '1999-06-11', 'offset': 10, 'pdf': '1999/1999-volume-1.pdf',
              'publisher': 'Department of the Environment and Local Government', 'title': 'Local Elections, 1999, Volume 1',
              'url': PORTAL + '0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf'},
 }
