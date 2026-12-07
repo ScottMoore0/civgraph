@@ -84,6 +84,8 @@ def record(file: str, sheet: dict) -> dict:
             reason.append(f"ElectionsIreland.org gives {c['name']} {c['eiFirstPreference']} first preferences; the certificate gives {c['totals'][0] // (1000 if panel else 1)}.")
         if c.get('identity'):
             reason.append(f"{c['printed']} is {c['name']}: {c['identity']}.")
+    if sheet.get('note'):
+        reason.append(sheet['note'])
     out = {'batch': BATCH, 'sourceFile': file, 'category': 'gap-fill', 'source': {**sheet['source'], 'kind': 'official'}, 'reason': ' '.join(reason), 'operations': ops}
     if sheet.get('electionsIreland'):
         out['additionalSources'] = [{'title': f"ElectionsIreland.org: Seanad {sheet['election'][:4]}, {sheet['contest']}",
