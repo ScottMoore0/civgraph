@@ -67,6 +67,13 @@
       "summary": "A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name"
     },
     {
+      "name": "elected-gender",
+      "when": {
+        "view": "elected-gender"
+      },
+      "summary": "How many of those elected at a general election are women (F), men (M) or of another value a source gives, with the kinds of source. Given only where every person elected has a sourced gender, and not for elections women were barred from; held is false for any other"
+    },
+    {
       "name": "list",
       "when": {
         "view": "list"
@@ -235,6 +242,9 @@
     },
     {
       "$ref": "#/$defs/outgoing"
+    },
+    {
+      "$ref": "#/$defs/elected-gender"
     },
     {
       "$ref": "#/$defs/list"
@@ -813,6 +823,52 @@
         "notStanding",
         "unknown",
         "unsure"
+      ]
+    },
+    "elected-gender": {
+      "description": "How many of those elected at a general election are women (F), men (M) or of another value a source gives, with the kinds of source. Given only where every person elected has a sourced gender, and not for elections women were barred from; held is false for any other",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "held": {
+          "type": "boolean"
+        },
+        "members": {
+          "type": "number"
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "gender": {
+                "type": "string"
+              },
+              "members": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "gender",
+              "members"
+            ]
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "held",
+        "members",
+        "counts",
+        "sources"
       ]
     },
     "list": {

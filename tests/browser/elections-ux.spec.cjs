@@ -219,7 +219,7 @@ test.describe('Civgraph Elections: the sitting members who lost or did not stand
     ['northern-ireland-assembly-2022-05-05', 9, 11, 'Paul Rankin'],
     ['northern-ireland-assembly-2017-03-02', 19, 7, 'Martin McGuinness'],
     ['northern-ireland-assembly-2016-05-05', 15, 16, 'Peter Robinson'],
-    ['northern-ireland-assembly-2011-05-05', 7, 17, 'Simpson Gibson'],
+    ['northern-ireland-assembly-2011-05-05', 8, 17, 'Simpson Gibson'],
   ]) {
     test(`${key}: ${lost} lost and ${not} did not stand`, async ({ page }) => {
       await page.goto(`/elections/${key}/`);
@@ -230,13 +230,13 @@ test.describe('Civgraph Elections: the sitting members who lost or did not stand
     });
   }
 
-  test('the Assembly of 2011: the date of the membership, who came in between elections, and who is not listed', async ({ page }) => {
+  test('the Assembly of 2011: the date of the membership, and who came in between elections', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await page.goto('/elections/northern-ireland-assembly-2011-05-05/');
     await expect(lists(page)).toContainText('in office on 23 Mar 2011', SLOW);
     await expect(names(page, 'not-standing').filter({ hasText: 'Simpson Gibson' })).toContainText('came in between elections');
-    await expect(lists(page)).toContainText('may be the same person: Pól Callaghan.');
+    await expect(names(page, 'lost').filter({ hasText: 'Pól Callaghan' })).toContainText('came in between elections');
     const axe = await new AxeBuilder({ page }).include('[data-outgoing]').analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
@@ -262,6 +262,48 @@ test.describe('Civgraph Elections: the sitting members who lost or did not stand
       expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       if (process.env.ELECTIONS_SHOTS) await lists(page).screenshot({ path: path.join(process.env.ELECTIONS_SHOTS, `outgoing-${width}-${scheme}.png`) });
+    });
+  }
+});
+
+test.describe('Civgraph Elections: gender of those elected', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+  const section = (page) => page.locator('[data-elected-gender]');
+
+  // Published counts, checked 7 Dec 2026.
+  for (const [key, women, men, share] of [
+    ['dail-eireann-2024-11-29', 44, 130, '25.3%'], ['dail-eireann-2020-02-08', 36, 124, '22.5%'],
+    ['northern-ireland-assembly-2022-05-05', 32, 58, '35.6%'], ['northern-ireland-assembly-2017-03-02', 27, 63, '30.0%'],
+    ['house-of-commons-of-the-united-kingdom-2024-07-04', 5, 13, '27.8%'],
+  ]) {
+    test(`${key}: ${women} women and ${men} men`, async ({ page }) => {
+      await page.goto(`/elections/${key}/`);
+      await expect(section(page).locator('tbody tr').nth(0)).toHaveText(new RegExp(`^Women\\s*${women}\\s*${share}$`), SLOW);
+      await expect(section(page).locator('tbody tr').nth(1)).toContainText(`Men${men}`);
+      await expect(section(page)).toContainText(`the ${women + men} people elected at this election`);
+    });
+  }
+
+  for (const key of ['dail-eireann-1957-03-05', 'house-of-commons-of-the-united-kingdom-1910-12-03', 'ireland-president-2025-10-24', 'dail-eireann-2021-07-08']) {
+    test(`${key}: no figures`, async ({ page }) => {
+      await page.goto(`/elections/${key}/`);
+      await rendered(page);
+      await page.waitForLoadState('networkidle');
+      await expect(section(page).locator('tbody tr')).toHaveCount(0);
+      await expect(page.locator('#el-gender:visible')).toHaveCount(0);
+    });
+  }
+
+  for (const [width, scheme] of [[375, 'dark'], [375, 'light'], [1280, 'dark'], [1280, 'light']]) {
+    test(`at ${width} px in ${scheme}: no accessibility fault and no sideways scroll`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
+      await expect(section(page)).toBeVisible(SLOW);
+      const axe = await new AxeBuilder({ page }).include('[data-elected-gender]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+      if (process.env.ELECTIONS_SHOTS) await section(page).screenshot({ path: path.join(process.env.ELECTIONS_SHOTS, `gender-${width}-${scheme}.png`) });
     });
   }
 });

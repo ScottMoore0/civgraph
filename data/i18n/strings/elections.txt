@@ -837,6 +837,23 @@ parliamentary constituencies ¦ ¦
 @elections.outgoing.no_nominees The sitting members who lost or did not stand are not listed here: members who were nominated rather than elected are not on file. ¦ ¦
 @elections.outgoing.failed These lists could not be loaded. Reload the page to try again. ¦ ¦
 
+# Gender of those elected (owner's approval, 7 Dec 2026; lib/elected-gender.js). {n} is a number; the sources are listed after the last line of the note.
+@elections.elected_gender.heading Gender of those elected ¦ ¦
+@elections.elected_gender.gender Gender ¦ ¦
+@elections.elected_gender.members Elected ¦ ¦
+@elections.elected_gender.share Share ¦ ¦
+@elections.elected_gender.women Women ¦ ¦
+@elections.elected_gender.men Men ¦ ¦
+@elections.elected_gender.covers This covers the {n} people elected at this election. Members who were nominated, or who came in later, are not counted. ¦ ¦
+@elections.elected_gender.sources Gender is as the sources give it, never worked out from a first name. Sources: ¦ ¦
+@elections.elected_gender.ukparliament UK Parliament Members API ¦ ¦
+@elections.elected_gender.niassembly Northern Ireland Assembly member list (Mr, Mrs, Ms) ¦ ¦
+@elections.elected_gender.official_results the official results ¦ ¦
+@elections.elected_gender.democracyclub Democracy Club ¦ ¦
+@elections.elected_gender.wikidata Wikidata ¦ ¦
+@elections.elected_gender.printed_title titles printed in election returns ¦ ¦
+@elections.elected_gender.statute the law, for members who had stood when women could not be elected ¦ ¦
+
 # Seat change and designations (benchmark improvement 1, approved 29 Nov 2026; lib/seat-change.js). {previous} is an election's title, {party} and {from} party names, {n} a number, {names} a list.
 @elections.seat_change.bar_title Change in seats by party since {previous} ¦ ¦
 @elections.seat_change.bar_caption Seats gained and lost by each party since the previous general election. ¦ ¦

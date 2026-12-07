@@ -142,6 +142,20 @@ export interface ElectionsOutgoingAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/elections (view=elected-gender): How many of those elected at a general election are women (F), men (M) or of another value a source gives, with the kinds of source. Given only where every person elected has a sourced gender, and not for elections women were barred from; held is false for any other */
+export interface ElectionsElectedGenderAnswer {
+  key: string;
+  held: boolean;
+  members: number;
+  counts: {
+    gender: string;
+    members: number;
+    [key: string]: unknown;
+  }[];
+  sources: string[];
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/elections (view=list): The Browse list of elections, or a page of it */
 export interface ElectionsListAnswer {
   schemaVersion: number;
@@ -2356,6 +2370,7 @@ export interface V1Routes {
       provenance: ElectionsProvenanceAnswer;
       areas: ElectionsAreasAnswer;
       outgoing: ElectionsOutgoingAnswer;
+      "elected-gender": ElectionsElectedGenderAnswer;
       list: ElectionsListAnswer;
       detail: ElectionsDetailAnswer;
       contests: ElectionsContestsAnswer;

@@ -322,12 +322,14 @@ export default {
    "joined": [
     {
      "officialId": "109",
+     "personId": "65416",
      "name": "Annie Courtney",
      "party": "Social Democratic and Labour Party",
      "seat": "Foyle"
     },
     {
      "officialId": "111",
+     "personId": "26884",
      "name": "Michael Coyle",
      "party": "Social Democratic and Labour Party",
      "seat": "East Londonderry"
@@ -352,6 +354,7 @@ export default {
    "joined": [
     {
      "officialId": "166",
+     "personId": "46362",
      "name": "Marietta Farrell",
      "party": "Social Democratic and Labour Party",
      "seat": "Lagan Valley"
@@ -414,6 +417,7 @@ export default {
     },
     {
      "officialId": "277",
+     "personId": "26240",
      "name": "Pól Callaghan",
      "party": "Social Democratic and Labour Party",
      "seat": "Foyle"

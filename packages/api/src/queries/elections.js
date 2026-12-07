@@ -107,6 +107,14 @@ export const ELECTIONS_API = Object.freeze({
        json_extract(candidacies.meta, '$.sourcePersonId') AS sourceId, json_extract(candidacies.meta, '$.officialPersonIds') AS officialIds
      FROM json_each(?1) w CROSS JOIN candidacies ON candidacies.election_key = w.value
      ORDER BY candidacies.election_key, candidacies.contest_seq, candidacies.ord`,
+  /** [electionKey] -> { key, date, title, counted: a general election to a body, not a placeholder } (view=elected-gender) */
+  genderElection: `SELECT key, date, display_title AS title, (kind = 'general' AND contest_type = 'election' AND COALESCE(placeholder, 0) = 0) AS counted FROM ${T.elections} WHERE key = ?1`,
+  /** [electionKey] -> each contest's seats */
+  genderSeats: 'SELECT seq, seats_total AS seats FROM contests WHERE election_key = ?1',
+  /** [electionKey] -> those elected (a seat with no poll has its member marked unopposed), with the person record's gender and its sources */
+  genderElected: `SELECT c.contest_seq AS contest, c.person_id AS personId, json_extract(p.card, '$.gender') AS gender, json_extract(p.card, '$.genderSource') AS source
+     FROM candidacies c LEFT JOIN person_cards p ON p.id = c.person_id
+     WHERE c.election_key = ?1 AND (c.elected = 1 OR c.unopposed = 1 OR lower(c.status) LIKE '%unopposed%')`,
   /** [ids JSON] -> { id, slug } of those persons, the first card of each last */
   outgoingPersons: 'SELECT p.id, p.slug FROM json_each(?1) w CROSS JOIN person_cards p ON p.id = w.value ORDER BY p.ord DESC',
   /** [keyOrSlug] -> { key }: the key first, then the slug */

@@ -167,7 +167,10 @@ export function browserSlices(root = REPO_ROOT) {
     // The Elections app's facts beside the results: designations, governments, result volumes, leaflets.
     'election-context.json': browserElectionContext(loadRegistry('election-context', { root })),
     // Read by the elections API alone (view=outgoing).
-    'sitting-members.json': browserSittingMembers(loadRegistry('election-context', { root }))
+    'sitting-members.json': browserSittingMembers(loadRegistry('election-context', { root })),
+    // The laws that barred women from being elected, read by the elections API alone (view=elected-gender).
+    'gender-statutes.json': /** @type {{ statutes: Array<{ electionKey: string, electionTitle?: string, notTitle?: string, before: string }> }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'facts', 'gender-rules.json'), 'utf8')))
+      .statutes.map(({ electionKey, electionTitle, notTitle, before }) => ({ electionKey, ...(electionTitle ? { electionTitle } : {}), ...(notTitle ? { notTitle } : {}), before }))
   };
 }
 
