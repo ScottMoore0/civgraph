@@ -1,9 +1,9 @@
 {
  "schemaVersion": 1,
- "description": "Reviewed decisions on the pre-1973 Northern Ireland council candidates' names that the forename fills held for review (data/elections/ni-local/name-review.csv; review of 29 Nov 2026, owner-approved). Each decision is keyed by contest file and the name as read (candidateName). 'resolved': the forename the evidence settles, applied to the cleaned name only, by scripts/ingest/ni-local/build-forename-fills.mjs (reviewed-same-ward-record: a written-out forename of the surname in the same council and ward or division within fifteen years, under another person record, with no rival of the surname there; reviewed-same-person: the same person record writes it out, in the same council or one whose area takes in the place; reviewed-newspaper: a newspaper report of the time names the candidate in full, or, with a note saying so, names the same person record's candidacy in the same council and ward within fifteen years, with no rival of the surname and initial there (wave 43); reviewed-directory: the Belfast and Ulster Directory's list of the council's members, in an edition one to three years after the poll, names the only member of that surname and initial in full (wave 43, 6 Dec 2026)). 'kept': the printed form stays (kept-woman-title: a woman's title is never filled; kept-as-printed: the evidence goes no further). Citations name the source, date and page and say what it states, paraphrased; nothing is quoted. The name as printed and candidateName are never changed, and no person id is changed: a resolution that would join two person records is listed for the owner, not made.",
+ "description": "Reviewed decisions on the pre-1973 Northern Ireland council candidates' names that the forename fills held for review (data/elections/ni-local/name-review.csv; review of 29 Nov 2026, owner-approved). Each decision is keyed by contest file and the name as read (candidateName). 'resolved': the forename the evidence settles, applied to the cleaned name only, by scripts/ingest/ni-local/build-forename-fills.mjs (reviewed-same-ward-record: a written-out forename of the surname in the same council and ward or division within fifteen years, under another person record, with no rival of the surname there; reviewed-same-person: the same person record writes it out, in the same council or one whose area takes in the place; reviewed-newspaper: a newspaper report of the time names the candidate in full, or, with a note saying so, names the same person record's candidacy in the same council and ward within fifteen years, with no rival of the surname and initial there (wave 43); reviewed-directory: the Belfast and Ulster Directory's list of the council's members, in an edition one to three years after the poll, names the only member of that surname and initial in full (wave 43, 6 Dec 2026)). The directory rule and the carrying of a forename to the same person record's other candidacies are standing rules, and a pet form printed alone (Jack, Paddy, Sam) is never filled (owner, 7 Dec 2026). 'kept': the printed form stays (kept-woman-title: a woman's title is never filled; kept-as-printed: the evidence goes no further). Citations name the source, date and page and say what it states, paraphrased; nothing is quoted. The name as printed and candidateName are never changed, and no person id is changed: a resolution that would join two person records is listed for the owner, not made.",
  "counts": {
-  "resolved": 1238,
-  "kept": 139
+  "resolved": 1239,
+  "kept": 138
  },
  "decisions": {
   "data/elections-source/data/elections/antrim-county-council/1936-06-04/dunmurry.json": {
@@ -2160,15 +2160,20 @@
     ]
    },
    "W. H. Beggs": {
-    "decision": "kept",
-    "rule": "kept-as-printed",
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
     "confidence": "high",
+    "first": "William",
     "citations": [
      {
-      "source": "Civgraph contest ballyclare-urban-district-council/1946-09-18/ballyclare.json (from Larne Times, 19 September 1946, p. 6)",
-      "states": "W. Beggs (elected, 235) and W. H. Beggs (not elected, 207) both stood in this contest: two men; the written-out William Beggs (138888) is W. Beggs (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill William withdrawn)"
+      "source": "Larne Times (British Newspaper Archive)",
+      "date": "1946-09-05",
+      "page": "p. 5",
+      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001532/19460905/078/0005",
+      "states": "lists the ten candidates for Ballyclare Urban Council and names both William Beggs and William Hugh Beggs"
      }
-    ]
+    ],
+    "note": "owner ruling of 7 Dec 2026, replacing the kept-as-printed decision of 29 Nov 2026, which had no such source"
    },
    "W. Holmes": {
     "decision": "resolved",
