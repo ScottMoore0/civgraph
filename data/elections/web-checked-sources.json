@@ -7432,8 +7432,14 @@
    "compared": [
     "electorate"
    ],
-   "disagreements": [],
-   "check": "Compared electorate (1 figure(s)) against this page: partly agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 5574,
+     "source": 5706
+    }
+   ],
+   "check": "Compared electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 5,574, this page 5,706."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -7448,8 +7454,14 @@
    "compared": [
     "electorate"
    ],
-   "disagreements": [],
-   "check": "Compared electorate (1 figure(s)) against this page: partly agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 5574,
+     "source": 5706
+    }
+   ],
+   "check": "Compared electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 5,574, this page 5,706."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -10039,8 +10051,14 @@
    "compared": [
     "electorate"
    ],
-   "disagreements": [],
-   "check": "Compared electorate (1 figure(s)) against this page: partly agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 4791,
+     "source": 4766
+    }
+   ],
+   "check": "Compared electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 4,791, this page 4,766."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -10062,7 +10080,7 @@
      "source": 4766
     }
    ],
-   "check": "Compared electorate (1 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 4,791, this page 4,766."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -10073,14 +10091,20 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "candidates",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, candidates, elected (3 figure(s)) against this page: what Civgraph holds agrees; Civgraph holds only part of this result. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 15832,
+     "source": 15823
+    }
+   ],
+   "check": "Compared electorate, candidates, elected against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 15,832, this page 15,823."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -10091,14 +10115,20 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "candidates",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, candidates, elected (3 figure(s)) against this page: what Civgraph holds agrees; Civgraph holds only part of this result."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 15832,
+     "source": 15823
+    }
+   ],
+   "check": "Compared electorate, candidates, elected against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 15,832, this page 15,823."
   },
   {
    "batch": "roi-local-browser-2026-10-13",

@@ -42,9 +42,11 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   '2004-06-11': { areas: 180, without: ['wexford.json'] },
   // Castleconnell's pages are blank in the Department's file; Kilbeggan was not contested.
   '1999-06-10': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
+  // Granard was not contested; Longford waits for the owner (who was elected).
+  '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'longford.json', 'mallow.json'] },
 });
 
-test('RLC-01 every area from 1999 to 2024 has a count file, but for the sheets that do not close', () => {
+test('RLC-01 every area from 1991 to 2024 has a count file, but for the sheets that do not close', () => {
   for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));
@@ -65,9 +67,11 @@ test('RLC-02 each count file is one of the area files and names the book', () =>
 });
 
 test('RLC-03 every count adds up to the valid poll, and the poll figures agree', () => {
-  for (const { file, data } of sidecars) {
+  for (const { date, file, data } of sidecars) {
     const { valid_poll: valid, total_poll: total, spoiled, quota, seats } = data.meta;
-    assert.equal(total, valid + spoiled, `${file}: total poll`);
+    // The books before 1999 print no spoilt votes for an area.
+    if (date >= '1999') assert.equal(total, valid + spoiled, `${file}: total poll`);
+    else assert.deepEqual([total, spoiled], [undefined, undefined], `${file}: spoilt votes`);
     assert.equal(quota, Math.floor(valid / (seats + 1)) + 1, `${file}: Droop quota`);
     assert.equal(data.nonTransferable.length, data.numCounts, `${file}: non-transferable per count`);
     for (let k = 0; k < data.numCounts; k += 1) {

@@ -217,6 +217,8 @@ def match(sheets, contests):
 
 def elected_order(sheet):
     """printed rows of the members elected, in the order the book lists them"""
+    if 'order' in sheet:
+        return sheet['order'], None
     elected = [i for i in range(sheet['n']) if sheet['green'][i]]
     words = {i: [norm(part) for part in printed(sheet['names'][i])] for i in elected}
     # two columns of names read down the first, then down the second
@@ -300,7 +302,9 @@ def sidecar(sheet, book):
         'constituency': contest['constituency'],
         'numCounts': counts,
         'note': f"Every count from the {book['publisher']}, {book['title']}, {pages} ({area} LEA).",
-        'meta': {'electorate': meta['electorate'], 'total_poll': meta['valid_poll'] + meta['spoiled'], 'spoiled': meta['spoiled'],
+        # the books before 1999 do not print the spoilt votes of an area
+        'meta': {'electorate': meta['electorate'],
+                 **({'total_poll': meta['valid_poll'] + meta['spoiled'], 'spoiled': meta['spoiled']} if 'spoiled' in meta else {}),
                  'valid_poll': meta['valid_poll'], 'quota': meta['quota'], 'seats': meta['seats']},
         'countDescriptions': [re.sub('^Transfer Of', 'Transfer of', sheet['desc'][k]).replace('And Result', 'and Result') for k in range(2, counts + 1)],
         'nonTransferable': totals[n][1:],
