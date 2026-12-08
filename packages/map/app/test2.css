@@ -1186,12 +1186,15 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-map-legend__choices {
-  margin: 0 0 4px;
+  margin: 0;
 }
 
+/* One line: the box stays small. The title above and a screen reader have the rest. */
 .test2-map-legend__choices summary {
+  overflow: hidden;
   cursor: pointer;
-  padding: 2px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .test2-map-legend__choices[open] summary {

@@ -36,7 +36,8 @@ export function chosenStatistic(c, s) {
   const items = itemsOf(s);
   const picked = items.find((m) => m.id === c.selected.get(s.id)) || items.find((m) => c.isLoaded(m.id));
   if (picked) return picked.id;
-  const hits = new Set(c.hitFor(s)?.members || []);
+  // A search with a year in it.
+  const hits = new Set(/\d{4}/.test(c.query) ? c.hitFor(s)?.members || [] : []);
   const named = hits.size && hits.size < items.length ? items.filter((m) => hits.has(m.id)) : items;
   return String(startingStatistic(named, areasOf(c, s), c.statisticPlace)?.id);
 }

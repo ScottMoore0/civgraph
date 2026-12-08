@@ -1,0 +1,91 @@
+// A statistic's card: its choices (packages/map/src/views/statistic-choices.mjs), and its areas in
+// order on its Details page (statistic-ranks.mjs).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { choiceSummary, nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '../../packages/map/src/views/statistic-choices.mjs';
+import { censusExplorerUrl, statisticRanks } from '../../packages/map/src/statistic-ranks.mjs';
+
+const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
+const item = (id, ...at) => ({ id, at });
+const ITEMS = [
+  item('ni21-council', 0, '2021', 0, 0), item('ni21-ward', 0, '2021', 3, 0, 'Estimate'), item('ni21-small', 0, '2021', 4, 0), item('ni01-council', 0, '2001', 1, 0),
+  item('ni-change', 0, '2011–2021', 0, 1), item('roi22-county', 1, '2022', 2, 0), item('roi16-ward', 1, '2016', 3, 0)
+];
+
+test('a card opens on the newest figures by council or county, in the place last chosen', () => {
+  assert.equal(startingStatistic(ITEMS, AREAS).id, 'ni21-council');
+  assert.equal(startingStatistic(ITEMS, AREAS, 1).id, 'roi22-county');
+  // A place the card does not have falls back to the first.
+  assert.equal(startingStatistic(ITEMS, AREAS, 2).id, 'ni21-council');
+});
+
+test('a choice leads to the nearest statistic there is, and a place the card lacks is disabled', () => {
+  assert.equal(nearestStatistic(ITEMS, AREAS, { place: 0, when: '2001', change: 0, area: 4 }).id, 'ni01-council');
+  assert.equal(nearestStatistic(ITEMS, AREAS, { place: 1, when: '2016', change: 0, area: 2 }).id, 'roi16-ward');
+  const choices = statisticChoices(ITEMS, AREAS, 'ni21-ward');
+  assert.deepEqual(choices.places.map((p) => p.id), ['ni21-ward', 'roi22-county', '']);
+  assert.deepEqual(choices.years.map((y) => [y.label, y.id]), [['2021', 'ni21-ward'], ['2001', 'ni01-council'], ['Change 2011–2021', 'ni-change']]);
+  assert.deepEqual(choices.areas.map((a) => a.label), ['Council', 'Ward', 'Small area']);
+  assert.deepEqual([choices.note, choices.official], ['Estimate', 'Wards 2014']);
+  assert.equal(choiceSummary(choices), 'Northern Ireland · 2021 · Ward');
+  const html = statisticChoicesHtml(choices, 'Homes');
+  assert.match(html, /<option value="" disabled>All Ireland/);
+  assert.match(html, /<optgroup label="Change between years">/);
+  assert.equal(statisticChoices(ITEMS, AREAS, 'gone'), null);
+});
+
+test('every choice of every card in the catalogue leads to a statistic of that card', () => {
+  const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const { areas } = doc.subjects.find((s) => s.id === 'census-statistics');
+  const cards = doc.series.filter((s) => s.members[0]?.at);
+  assert.ok(cards.length > 100);
+  for (const card of cards) {
+    const ids = new Set(card.members.map((m) => m.id));
+    const reached = new Set();
+    for (const { id } of card.members) {
+      const c = statisticChoices(card.members, areas, id);
+      for (const list of [c.places, c.years, c.areas]) {
+        assert.equal(list.filter((o) => o.id === id).length, 1, `${id}: one option is the statistic itself`);
+        for (const o of list) if (o.id) { assert.ok(ids.has(o.id)); if (o.id !== id) reached.add(o.id); }
+      }
+      assert.equal(new Set(c.areas.map((a) => a.label)).size, c.areas.length, `${id}: two areas with one name`);
+    }
+    // Every statistic can be reached from another of its card.
+    if (ids.size > 1) assert.deepEqual([...ids].filter((id) => !reached.has(id)), [], card.id);
+  }
+});
+
+test('Show replaces every other statistic, a change replaces its own, Compare keeps the last', () => {
+  assert.deepEqual(statisticsToRemove(['a', 'b'], 'c'), ['a', 'b']);
+  assert.deepEqual(statisticsToRemove(['a', 'b'], 'c', { from: 'a' }), ['a']);
+  assert.deepEqual(statisticsToRemove(['a', 'b'], 'c', { compare: true }), ['a']);
+  assert.deepEqual(statisticsToRemove(['a'], 'c', { compare: true }), []);
+});
+
+const entry = (change = {}) => ({ id: 's', csv: 'f.csv', geography: 'g', joinKey: 'Code', csvKeyColumn: 'Code', valueColumn: 'Homes_pct', denominator: { column: 'Total', label: 'homes' }, unit: 'percent', areaType: 'County', tableColumns: [], ...change });
+const row = (Code, Geography, Homes, Total) => ({ Code, Geography, Homes: String(Homes), Total: String(Total), Homes_pct: String((100 * Homes) / Total) });
+
+test('areas counted together are one area, in the order and in the overall figure', () => {
+  const ranks = statisticRanks(entry(), new Map([['f.csv', [row('ANTRIM', 'Antrim, Down and Belfast together', 50, 100), row('DOWN', 'Antrim, Down and Belfast together', 50, 100), row('CORK', 'Cork', 30, 300)]]]));
+  assert.deepEqual(ranks.all.map((a) => a.name), ['Antrim, Down and Belfast together', 'Cork']);
+  assert.equal(ranks.overall, '20.0%');
+});
+
+test('over twenty areas give the first and last ten; no overall figure where it cannot be added up', () => {
+  const rows = Array.from({ length: 30 }, (_, i) => row(`c${i}`, `Area ${i}`, i, 100));
+  const ranks = (change, list = rows) => statisticRanks(entry(change), new Map([['f.csv', list]]));
+  assert.deepEqual([ranks().all.length, ranks().highest[0].name, ranks().lowest.at(-1).name, ranks().lowest.length], [0, 'Area 29', 'Area 0', 10]);
+  assert.ok(ranks().overall);
+  assert.equal(ranks({ estimate: true }).overall, '');
+  assert.equal(ranks({ areaType: 'Settlement 2015' }).overall, '');
+  assert.equal(ranks({ unit: 'rate' }).overall, '');
+  assert.equal(ranks({}, [...rows, { ...row('x', 'X', 1, 2), Total: '' }]).overall, '');
+});
+
+test('the Census Explorer is linked from the census figures it has tables for', () => {
+  const census = { theme: 'travel', jurisdiction: 'ni', provider: 'NISRA', year: 2021, source: { title: 'NISRA Census 2021' } };
+  assert.equal(censusExplorerUrl(census), '/pages/census-explorer#tab=tables&top=transport&y=2021');
+  assert.equal(censusExplorerUrl({ ...census, jurisdiction: 'roi', provider: 'CSO', year: 2016 }), '/pages/census-explorer#tab=roi&rt=transport&ry=2016');
+  for (const other of [{ year: 2014 }, { theme: 'crime' }, { jurisdiction: 'ireland' }, { source: { title: 'Mid-year estimates' } }]) assert.equal(censusExplorerUrl({ ...census, ...other }), '');
+});

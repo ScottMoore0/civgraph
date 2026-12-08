@@ -82,8 +82,11 @@ test.describe('census statistic overlays', () => {
         };
       });
       expect(worst, `${theme} ${size.width}`).toBeGreaterThanOrEqual(4.5);
-      expect(box[0]).toBeLessThanOrEqual(190);
-      expect(box[1]).toBeLessThanOrEqual(200);
+      // On a phone a tap on the legend opens the place, year and area choices with it (owner, 8 Dec
+      // 2026): it takes less than half the screen.
+      const phone = size.width < 768;
+      expect(box[0]).toBeLessThanOrEqual(phone ? 280 : 190);
+      expect(box[1]).toBeLessThanOrEqual(phone ? size.height / 2 : 200);
       await page.goto('about:blank');
     }
   });
@@ -98,8 +101,11 @@ test.describe('census statistic overlays', () => {
     await page.locator('[data-cn-tab="statistics"]').click();
     await page.locator('[data-cn-shelf="statistics-age"]').click();
     const row = page.locator('[data-cn-series="census-statistics-median-age"]');
-    await row.locator('[data-cn-act="details"]').click();
-    await expect(page.locator('#catalogueDetailView')).toContainText('Small Area 2011');
+    await row.locator('[data-cn-expand]').click();
+    expect(fetched).toEqual([]);
+    await row.locator('[data-cn-act="statistic-more"]').click();
+    await page.getByRole('menuitem', { name: 'Details' }).click();
+    await expect(page.locator('#catalogueDetailView')).toContainText('LGD 2014');
     // One small file of them (packages/core/src/statistic-files.mjs), never the whole list.
     expect(fetched).toHaveLength(1);
     expect(fetched[0]).toMatch(/^\/data\/database\/statistics\/\d{3}\.json$/);

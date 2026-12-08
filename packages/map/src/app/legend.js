@@ -104,10 +104,13 @@ export class LegendMethods {
     // The same markup again changes nothing, so an opened note stays open.
     if (holder.dataset['html'] !== body) {
       // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
-      const held = holder.contains(document.activeElement) ? /** @type {HTMLElement} */ (document.activeElement).dataset['statisticChoice'] : '';
+      const active = /** @type {HTMLElement | null} */ (holder.contains(document.activeElement) ? document.activeElement : null);
+      const held = active?.dataset['statisticChoice'];
+      const subject = /** @type {HTMLElement | null | undefined} */ (active?.closest('[data-legend-choices]'))?.dataset['legendChoices'];
       holder.innerHTML = body;
       holder.dataset['html'] = body;
-      if (held) /** @type {HTMLElement | null} */ (holder.querySelector(`[data-statistic-choice="${held}"]`))?.focus({ preventScroll: true });
+      const boxes = /** @type {NodeListOf<HTMLElement>} */ (holder.querySelectorAll('[data-legend-choices]'));
+      if (held) /** @type {HTMLElement | null | undefined} */ ([...boxes].find((box) => box.dataset['legendChoices'] === subject)?.querySelector(`[data-statistic-choice="${held}"]`))?.focus({ preventScroll: true });
       this.bindMapImageExport(legend);
     }
     // With the parties in the strip, the box names the election only when it still keys it.

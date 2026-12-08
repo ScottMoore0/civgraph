@@ -1644,14 +1644,14 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
   // The mechanism, with a description given to two maps of a row: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.
-  const several = census.find((x) => x.members.filter((m) => !m.of).length > 1) || catalogue.series.find((x) => x.id === 'counties-counties');
+  const several = catalogue.series.find((x) => x.id === 'counties-counties');
   const [a, b] = several.members.filter((m) => !m.of);
   await page.evaluate(([ida, idb]) => {
     const c = window.uiController._catalogueNext;
     const texts = { [ida]: 'First test description.', [idb]: 'Second test description.' };
     c.mapDescription = (id) => texts[id] || '';
   }, [a.id, b.id]);
-  if (!several.id.startsWith('census-statistics-')) await pane(page).locator('[data-cn-tab="boundaries"]').click();
+  await pane(page).locator('[data-cn-tab="boundaries"]').click();
   const r = row(page, several.id);
   await r.scrollIntoViewIfNeeded();
   await r.locator('[data-cn-expand]').click();
