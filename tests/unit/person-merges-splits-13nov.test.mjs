@@ -71,7 +71,7 @@ test('PMS-06 John Beirne of Roscommon is one man, over the Snr/Jnr and two-Oirea
   const e = byId.get(100298);
   assert.ok(e.sourcePersonIds.includes('ei:4933') && e.sourcePersonIds.includes('ei:2114'));
   assert.equal(e.firstYear, 1943);
-  assert.equal(e.candidacies, 7);
+  assert.equal(e.candidacies, 9); // with Boyle 1945 and 1950 (w49-people)
   assert.ok(!byId.has(111146));
   assert.equal(redirect.get(111146), 100298);
   const row = confirmed.find(([keep, drop]) => keep === '100298' && drop === '111146');

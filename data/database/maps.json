@@ -10966,7 +10966,7 @@
           "label": "Ulster",
           "description": "District electoral divisions and county-borough wards in Ulster on census day, 2 Apr 1911 (939, as the 1911 census): Phelim Birch's 1912 Ulster map with four Enniskillen-area DEDs from Paddy Matthews's 1911 file",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v3.fgb"
           },
           "useLOD": false,
           "labelProperty": "name"
@@ -11061,12 +11061,12 @@
         },
         {
           "label": "Ulster DEDs/Wards 2 Apr 1911, census day (Phelim Birch and Paddy Matthews, corrected 2026)",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
           "label": "Ulster DED lookup 1911 with census figures (CSV)",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v2.csv",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v3.csv",
           "type": "CSV"
         },
         {
@@ -11075,12 +11075,16 @@
           "type": "FlatGeobuf"
         }
       ],
-      "changeNote": "Ulster corrected 1 Nov 2026 against the 1911 census (Table VI of each Ulster county volume). Paddy Matthews's Ulster 1911 file (957 features) showed later ward subdivisions of Bangor (5), Larne (5), Newtownards (5), Dungannon (3) and Omagh (3), split Ballymoney into urban and rural, had a Lambeg DED cut from Derryaghy, lacked Aghory, and named the Belfast and Londonderry county-borough wards bare (FALLS, EAST); the 1911 census has one DED for each of those towns, Aghory as a DED, Belfast's 15 wards and Londonderry No. 1-5 Urban. The Ulster layer is now Phelim Birch's 1912 Ulster map, which matches the census one for one, with Cuilcagh and Gortahurk (Fermanagh) and Killinagh and Esky (Cavan) taken from Paddy Matthews's file, because the Local Government Board order of 29 Apr 1912 altered them after the census (their printed 1911 areas match his shapes). 939 features: Antrim 119, Belfast 15, Armagh 69, Cavan 93, Donegal 147, Down 120, Fermanagh 89, Londonderry 77, Londonderry county borough 5, Monaghan 70, Tyrone 135. Each carries its 1911 name as printed, Table VII number, county district, union, and census acreage and population. Paddy Matthews's original file stays downloadable. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census).",
+      "changeNote": "Ulster corrected 1 Nov 2026 against the 1911 census (Table VI of each Ulster county volume). Paddy Matthews's Ulster 1911 file (957 features) showed later ward subdivisions of Bangor (5), Larne (5), Newtownards (5), Dungannon (3) and Omagh (3), split Ballymoney into urban and rural, had a Lambeg DED cut from Derryaghy, lacked Aghory, and named the Belfast and Londonderry county-borough wards bare (FALLS, EAST); the 1911 census has one DED for each of those towns, Aghory as a DED, Belfast's 15 wards and Londonderry No. 1-5 Urban. The Ulster layer is now Phelim Birch's 1912 Ulster map, which matches the census one for one, with Cuilcagh and Gortahurk (Fermanagh) and Killinagh and Esky (Cavan) taken from Paddy Matthews's file, because the Local Government Board order of 29 Apr 1912 altered them after the census (their printed 1911 areas match his shapes). 939 features: Antrim 119, Belfast 15, Armagh 69, Cavan 93, Donegal 147, Down 120, Fermanagh 89, Londonderry 77, Londonderry county borough 5, Monaghan 70, Tyrone 135. Each carries its 1911 name as printed, Table VII number, county district, union, and census acreage and population. Paddy Matthews's original file stays downloadable. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census). At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "Census of Ireland 1911, Area, houses and population, Ulster county volumes, Table VI",
           "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
           "note": "DEDs and wards of each county district with their Table VII numbers, areas and populations; the basis of the Ulster correction."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -11151,7 +11155,7 @@
           "label": "Ulster 1912",
           "cloneOf": "eds-ulster-1912",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -11190,7 +11194,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1912",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -11246,6 +11250,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -11305,7 +11313,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1914",
@@ -11374,7 +11382,7 @@
           "label": "Ulster 1913",
           "cloneOf": "eds-ulster-1913",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -11414,7 +11422,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1913",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -11470,6 +11478,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -11507,7 +11519,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1915",
@@ -11576,7 +11588,7 @@
           "label": "Ulster 1914",
           "cloneOf": "eds-ulster-1914",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -11616,7 +11628,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1914",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -11665,6 +11677,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -11702,7 +11718,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1915-04-01",
@@ -11771,7 +11787,7 @@
           "label": "Ulster 1915",
           "cloneOf": "eds-ulster-1915",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -11810,7 +11826,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1915",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -11870,6 +11886,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -11882,7 +11902,7 @@
           -5.426788
         ]
       ],
-      "changeNote": "Portrush UD extended (1 Apr 1915): part of County Londonderry (Coleraine RD; population 269 in 1911) transferred to County Antrim, and part of Ballymoney RD to Portrush UD (LGB (Ireland) Provisional Order Confirmation (No. 3) Act 1914; Census 1926). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Portrush UD extended (1 Apr 1915): part of County Londonderry (Coleraine RD; population 269 in 1911) transferred to County Antrim, and part of Ballymoney RD to Portrush UD (LGB (Ireland) Provisional Order Confirmation (No. 3) Act 1914; Census 1926). Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1916-01-26",
@@ -11951,7 +11971,7 @@
           "label": "Ulster 1916",
           "cloneOf": "eds-ulster-1916",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -11990,7 +12010,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1916",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -12054,6 +12074,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -12079,7 +12103,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Portstewart DED divided into Portstewart Urban and Portstewart Rural when Portstewart Urban District was formed out of Coleraine RD on 1 Apr 1916 (1926 Census, General Report, p. 42), by the Local Government Board order made on 26 Jan 1916. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The source notes were updated by Phelim Birch on 4 Nov 2026 to add the 1911 census report for County Mayo as a source."
+      "changeNote": "Portstewart DED divided into Portstewart Urban and Portstewart Rural when Portstewart Urban District was formed out of Coleraine RD on 1 Apr 1916 (1926 Census, General Report, p. 42), by the Local Government Board order made on 26 Jan 1916. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The source notes were updated by Phelim Birch on 4 Nov 2026 to add the 1911 census report for County Mayo as a source. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1919-01-01",
@@ -12148,7 +12172,7 @@
           "label": "Ulster (= 1916 boundaries)",
           "cloneOf": "eds-ulster-1916",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -12187,7 +12211,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1916",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -12237,6 +12261,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -12266,7 +12294,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1919-04-01",
@@ -12335,7 +12363,7 @@
           "label": "Ulster (= 1916 boundaries)",
           "cloneOf": "eds-ulster-1916",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -12374,7 +12402,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1916",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -12446,6 +12474,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -12458,7 +12490,7 @@
           -5.426788
         ]
       ],
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-1921-03-21",
@@ -12527,7 +12559,7 @@
           "label": "Ulster 1921",
           "cloneOf": "eds-ulster-1921-nine-county",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v2.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v3.fgb"
           },
           "style": {
             "color": "#8B4513",
@@ -12566,7 +12598,7 @@
         },
         {
           "label": "Ulster DEDs/Wards 1921",
-          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v2.fgb",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v3.fgb",
           "type": "FlatGeobuf"
         },
         {
@@ -12623,6 +12655,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "bounds": [
@@ -12648,7 +12684,7 @@
         }
       ],
       "boundaryOrdersSource": "Local Government Board for Ireland orders (Dublin Gazette), transcribed by Phelim Birch",
-      "changeNote": "Ballycastle DED divided into Ballycastle Urban and Ballycastle Rural when Ballycastle Urban District was formed out of Ballycastle RD on 1 Apr 1921 (1926 Census, General Report, p. 42), by the Local Government Board order made on 21 Mar 1921. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural."
+      "changeNote": "Ballycastle DED divided into Ballycastle Urban and Ballycastle Rural when Ballycastle Urban District was formed out of Ballycastle RD on 1 Apr 1921 (1926 Census, General Report, p. 42), by the Local Government Board order made on 21 Mar 1921. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census."
     },
     {
       "id": "eds-roi-1921-05-03",
@@ -20184,7 +20220,11 @@
       "keywords": [
         "ded",
         "electoral",
-        "divisions"
+        "divisions",
+        "1926",
+        "census",
+        "district electoral division",
+        "northern ireland"
       ],
       "references": [
         {
@@ -20203,6 +20243,46 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: County of Antrim",
+          "note": "Larne Urban District 599a 2r 33p: Central D.E.D. 35a 0r 20p, Curran D.E.D. 174a 1r 39p; the townland of Curran and Drumaliss is divided between the D.E.D.s of Curran, Townparks and Kilwaughter."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Inner Lighthouse at the tip of the East Twin to a boundary post on the railway at Tillysburn; Edition 3 (1902) and Edition 4 (1920-21) show the same line. The pre-1958 Belfast line in the lough east of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse; Editions 3 and 4 (1901-02) show the same line. The pre-1958 Belfast line in the lough west of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+          "note": "S.R.&O. 1957 No. 189 (County Borough of Belfast) and No. 188 (County Down): Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854, made 29 Aug 1957, in force 1 Mar 1958, extending Belfast at Sydenham into Belfast Lough."
+        },
+        {
+          "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+          "note": "Notice of Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854 (Armagh, Down and the County Borough of Belfast), in force 1 Apr 1959; the Belfast order is dated 9 Feb 1959."
+        },
+        {
+          "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+          "note": "The Belfast Boundary Survey order of 9 Feb 1959 (in force 1 Apr 1959)."
+        },
+        {
+          "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+          "note": "The area added to Belfast by the 1959 order \"consists of reclaimed lands at Sydenham\"."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+          "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
+          "note": "P. vi: 701 district electoral divisions."
         }
       ],
       "files": {
@@ -20213,7 +20293,7 @@
         "color": "#D2691E",
         "weight": 2
       },
-      "changeNote": "Whitehead Urban DED created and Island Magee South and Templecorran re-formed (24 Jun 1925), as the 1930 map draws them. Not drawn for this date: this edition shows the 1 Apr 1930 DED map (Paddy Matthews) unchanged. The Census of 1937 records no DED change between 24 Jun 1925 and 1 Apr 1930 other than the Newry North/South urban DED transfer of 22 Aug 1929, and the 1930 map does not draw that transfer or the small roadway exchange between Warrenpoint UD and Newry No. 1 RD of 1 Apr 1930, so it stands for the divisions of this date; any change the Census does not record would not be shown. At Larne harbour the shore and the urban district boundary are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. Central D.E.D. ends at the shore and no longer takes in the harbour mud. Curran D.E.D. ends at the boundary marked \"U.D. Bdy\"; the quay and station beyond it are in Kilwaughter, outside the town. Central is 38 acres (63 before; 1926 Census 35a 0r 20p) and Curran 177 (175 before; census 174a 1r 39p)."
+      "changeNote": "These are also the divisions of the 1926 Census, which counts 701 (Topographical Index p. vi). Whitehead Urban DED created and Island Magee South and Templecorran re-formed (24 Jun 1925), as the 1930 map draws them. Not drawn for this date: this edition shows the 1 Apr 1930 DED map (Paddy Matthews) unchanged. The Census of 1937 records no DED change between 24 Jun 1925 and 1 Apr 1930 other than the Newry North/South urban DED transfer of 22 Aug 1929, and the 1930 map does not draw that transfer or the small roadway exchange between Warrenpoint UD and Newry No. 1 RD of 1 Apr 1930, so it stands for the divisions of this date; any change the Census does not record would not be shown. At Larne harbour the shore and the urban district boundary are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. Central D.E.D. ends at the shore and no longer takes in the harbour mud. Curran D.E.D. ends at the boundary marked \"U.D. Bdy\"; the quay and station beyond it are in Kilwaughter, outside the town. Central is 38 acres (63 before; 1926 Census 35a 0r 20p) and Curran 177 (175 before; census 174a 1r 39p). The 1926 Census divides the townland of Curran and Drumaliss between Curran, Townparks and Kilwaughter. Newcastle UD is one DED (Newcastle) with a North and a South Ward, as the 1926 Census lists it. Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it; the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water."
     },
     {
       "id": "ded-1925-04-01",
@@ -25665,7 +25745,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1911_census_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -25679,7 +25759,7 @@
       ],
       "labelProperty": "name",
       "date": 1911,
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census).",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census). At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -25712,6 +25792,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -25855,7 +25939,6 @@
       "name": "Northern Ireland DEDs 1926",
       "slug": "deds-ni-1926",
       "category": "electoral-divisions",
-      "featured": true,
       "downloads": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/NorthernIrelandDEDs1926_v2.fgb"
       },
@@ -25920,7 +26003,10 @@
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
         }
-      ]
+      ],
+      "hidden": true,
+      "retired": true,
+      "replacedBy": "ded-1925-06-24"
     },
     {
       "id": "eds-connacht-2019",
@@ -26452,7 +26538,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1912_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26469,7 +26555,7 @@
       "labelProperty": "ENGLISH",
       "date": 1912,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards edition of 29 Apr 1912.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26502,6 +26588,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -26519,7 +26609,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1913_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26536,7 +26626,7 @@
       "labelProperty": "ENGLISH",
       "date": 1913,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards edition of 18 Mar 1913.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26569,6 +26659,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -26586,7 +26680,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1914_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26603,7 +26697,7 @@
       "labelProperty": "ENGLISH",
       "date": 1914,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards edition of 8 Sep 1914.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26636,6 +26730,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -26653,7 +26751,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1915_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26670,7 +26768,7 @@
       "labelProperty": "ENGLISH",
       "date": 1915,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards edition of 1 Apr 1915.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26703,6 +26801,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -26720,7 +26822,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1916_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26737,7 +26839,7 @@
       "labelProperty": "ENGLISH",
       "date": 1916,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards editions of 26 Jan 1916, 1 Jan 1919, ~20 Jan 1919.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. The English county names (COUNTY), which had been overwritten with the Irish ones, were restored at the same time. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26770,6 +26872,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -26787,7 +26893,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v2.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Wards_DEDs_Ulster_1921_v3.fgb"
       },
       "style": {
         "color": "#8B4513",
@@ -26805,7 +26911,7 @@
       "labelProperty": "ENGLISH",
       "date": 1921,
       "description": "Ulster component used by the pre-partition District Electoral Divisions/Wards edition of 21 Mar 1921.",
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural.",
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 854 acres north of it on the County Down side now drawn in Victoria Ward (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Duncairn Ward were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. Bangor Urban corrected by Phelim Birch on 7 Nov 2026: it is now drawn with the boundary it had from 1904 to 1924 (932 acres; the 1911 census gives 912 acres), not the smaller pre-1904 one; the 81 acres added came from Bangor Rural. At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
       "references": [
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
@@ -26838,6 +26944,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ]
     },
@@ -58341,7 +58451,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) by grouping Civgraph's 1926 DED map by Paddy Matthews (CC BY-SA 4.0); lough areas from DAERA WFD lake water bodies (OGL). Census of Population of Northern Ireland 1926 and 1937 figures: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) by grouping Civgraph's DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); lough areas from DAERA WFD lake water bodies (OGL). Census of Population of Northern Ireland 1926 and 1937 figures: Crown copyright expired.",
       "downloads": [
         {
           "label": "Poor Law Unions 1 Apr 1924 (FlatGeobuf)",
@@ -58998,7 +59108,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) from the 1926 DED map by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) from the DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
       "downloads": [
         {
           "label": "Towns under the Towns Improvement Act 1 Apr 1925 (FlatGeobuf)",
@@ -59093,7 +59203,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) from the 1926 DED map by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) from the DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
       "downloads": [
         {
           "label": "Towns under the Towns Improvement Act 1 Apr 1927 (FlatGeobuf)",
@@ -59188,7 +59298,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) from the 1926 DED map by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) from the DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
       "downloads": [
         {
           "label": "Towns under the Towns Improvement Act 1 Aug 1934 (FlatGeobuf)",
@@ -59283,7 +59393,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) from the 1926 DED map by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) from the DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
       "downloads": [
         {
           "label": "Towns under the Towns Improvement Act 1 Apr 1937 (FlatGeobuf)",
@@ -59378,7 +59488,7 @@
       ],
       "licence": "CC-BY-SA-4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "licenceNote": "Built for Civgraph (Scott Moore) from the 1926 DED map by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
+      "licenceNote": "Built for Civgraph (Scott Moore) from the DED map of 24 Jun 1925 by Paddy Matthews (CC BY-SA 4.0); Kilkeel from OSNI Largescale Townlands (OGL). Census of Population of Northern Ireland 1926-1966: Crown copyright expired.",
       "downloads": [
         {
           "label": "Towns under the Towns Improvement Act 1959 (FlatGeobuf)",

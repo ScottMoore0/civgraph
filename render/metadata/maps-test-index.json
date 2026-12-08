@@ -19945,131 +19945,6 @@
       "featureIdMode": "unique"
     },
     {
-      "id": "deds-ni-1926-vector",
-      "sourceMapId": "deds-ni-1926",
-      "name": "Northern Ireland DEDs 1926",
-      "category": "Electoral Divisions",
-      "group": "Built Environment",
-      "provider": [
-        "Paddy Matthews"
-      ],
-      "date": 1926,
-      "dateAdded": null,
-      "dateEffective": null,
-      "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/deds-ni-1926.fgb with GDAL MVT output.",
-      "sourceType": "pmtiles",
-      "geometryType": "polygon",
-      "renderer": "maplibre",
-      "status": "converted",
-      "bounds": [
-        [
-          54.0227248,
-          -8.1779384
-        ],
-        [
-          55.3129847,
-          -5.4267884
-        ]
-      ],
-      "minzoom": 0,
-      "maxzoom": 12,
-      "sourceLayer": "deds_ni_1926",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-      "tiles": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-      "tilesFallback": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-      "tilePackage": {
-        "serving": "cdn",
-        "localPath": "render/pmtiles/generated/deds-ni-1926-vector.pmtiles"
-      },
-      "metadataUrl": "/render/tiles/generated/deds-ni-1926/metadata.json",
-      "style": {
-        "color": "#D2691E",
-        "fillColor": "#D2691E",
-        "fillOpacity": 0.18,
-        "weight": 2
-      },
-      "labelProperty": "ED_NAME",
-      "labelPropertyFallbacks": [
-        "COUNTY"
-      ],
-      "labelMinZoom": 0,
-      "labelMaxZoom": null,
-      "labelStyle": {
-        "color": "#D2691E",
-        "hoverColor": "#ff7a1a",
-        "selectedColor": "#111827",
-        "haloColor": "#ffffff",
-        "haloWidth": 1.2,
-        "haloBlur": 0,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "maxWidth": 14,
-        "lineHeight": 1.25
-      },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/deds-ni-1926.fgb",
-      "sourceDatasetLayer": "NorthernIrelandDEDs1926.__mean_tmp__",
-      "numericProperties": [
-        "OBJECTID",
-        "AREA_SQ_KM",
-        "PERIM_KM",
-        "CENTROID_X",
-        "CENTROID_Y",
-        "CO_ID",
-        "Shape_Leng",
-        "Shape.area",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "categoricalProperties": [
-        "ED_NAME",
-        "PROVINCE",
-        "COUNTY",
-        "CSO_ID",
-        "CSO_P_NAME",
-        "CSO_COUNTY"
-      ],
-      "popupProperties": [
-        "ED_NAME",
-        "OBJECTID",
-        "ED_ID",
-        "PROVINCE",
-        "COUNTY",
-        "CSO_ID",
-        "CSO_P_NAME",
-        "CSO_I_NAME",
-        "CSO_COUNTY",
-        "LAU2_ID"
-      ],
-      "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/deds-ni-1926.fgb",
-        "bytes": 9436914,
-        "files": 759,
-        "pbfFiles": 758,
-        "maxTileBytes": 189131
-      },
-      "keywords": [
-        "DED",
-        "district electoral division",
-        "1926",
-        "census",
-        "northern ireland",
-        "Northern Ireland DEDs 1926",
-        "Electoral Divisions",
-        "Built Environment",
-        "maplibre",
-        "vector tiles"
-      ],
-      "detailUrl": "/render/metadata/layer-details-test2/deds-ni-1926-vector.json"
-    },
-    {
       "id": "designated-aonb-vector",
       "sourceMapId": "designated-aonb",
       "name": "Areas of Outstanding Natural Beauty (AONB)",
@@ -53990,12 +53865,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1911",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1911/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1911-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1911/metadata.json",
       "style": {
@@ -54025,7 +53900,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1911.fgb",
       "sourceDatasetLayer": "wards_deds_ulster_1911",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1911-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1911-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1911-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "census_acres",
         "census_population",
@@ -122278,12 +122153,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1912",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1912/metadata.json",
       "style": {
@@ -122316,7 +122191,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1912.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1912",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1912-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -122395,12 +122270,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1913",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1913/metadata.json",
       "style": {
@@ -122433,7 +122308,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1913.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1913",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1913-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -122512,12 +122387,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1914",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1914/metadata.json",
       "style": {
@@ -122550,7 +122425,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1914.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1914",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1914-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -122629,12 +122504,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1915",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1915/metadata.json",
       "style": {
@@ -122667,7 +122542,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1915.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1915",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1915-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -122746,12 +122621,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1916",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1916/metadata.json",
       "style": {
@@ -122784,7 +122659,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1916.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1916",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1916-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -122863,12 +122738,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1921_nine_county",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1921-nine-county/metadata.json",
       "style": {
@@ -122901,7 +122776,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-nine-county.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1921",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1921-nine-county-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -123510,12 +123385,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1912",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1912/metadata.json",
       "style": {
@@ -123548,7 +123423,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1912.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1912",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1912-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -124040,12 +123915,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1913",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1913/metadata.json",
       "style": {
@@ -124078,7 +123953,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1913.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1913",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1913-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -124571,12 +124446,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1914",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1914/metadata.json",
       "style": {
@@ -124609,7 +124484,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1914.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1914",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1914-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -125099,12 +124974,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1915",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1915/metadata.json",
       "style": {
@@ -125137,7 +125012,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1915.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1915",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1915-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -125626,12 +125501,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1916",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1916/metadata.json",
       "style": {
@@ -125664,7 +125539,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1916.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1916",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1916-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -126147,12 +126022,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1916",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1916/metadata.json",
       "style": {
@@ -126185,7 +126060,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1916.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1916",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1916-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -126668,12 +126543,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1916",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1916/metadata.json",
       "style": {
@@ -126706,7 +126581,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1916.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1916",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1916-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -127191,12 +127066,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_ulster_1921_nine_county",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-ulster-1921-nine-county/metadata.json",
       "style": {
@@ -127229,7 +127104,7 @@
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-nine-county.fgb",
       "sourceDatasetLayer": "Wards_DEDs_Ulster_1921",
       "featureIndexUrl": "/render/metadata/feature-indexes/eds-ulster-1921-nine-county-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "civ_fid"
       ],
@@ -141186,7 +141061,11 @@
         "Electoral Areas",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "1926",
+        "census",
+        "district electoral division",
+        "northern ireland"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/ded-1925-06-24-alias.json",
       "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/ded-1925-06-24-alias.json",
@@ -144628,8 +144507,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 921,
+  "publicMapCount": 920,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1344
+  "detailLayerCount": 1343
 }

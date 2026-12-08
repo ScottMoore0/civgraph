@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T01:04:06.455Z",
+  "generatedAt": "2026-12-08T13:52:34.280Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2468,28 +2468,13 @@
         "id": "elections-and-representation",
         "name": "Elections & Representation",
         "totals": {
-          "known": 221,
-          "complete": 130,
+          "known": 220,
+          "complete": 129,
           "partial": 88,
           "notDrawn": 3,
           "versions": 15
         },
         "series": [
-          {
-            "id": "electoral-divisions-district-electoral-divisions",
-            "name": "District Electoral Divisions",
-            "scope": "Northern Ireland",
-            "shelf": "elections-and-representation",
-            "years": [
-              1921,
-              1969
-            ],
-            "known": 58,
-            "complete": 13,
-            "partial": 45,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "electoral-divisions-county-electoral-divisions",
             "name": "County Electoral Divisions",
@@ -2502,6 +2487,21 @@
             "known": 57,
             "complete": 15,
             "partial": 42,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "electoral-divisions-district-electoral-divisions",
+            "name": "District Electoral Divisions",
+            "scope": "Northern Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              1921,
+              1969
+            ],
+            "known": 57,
+            "complete": 12,
+            "partial": 45,
             "notDrawn": 0,
             "versions": 0
           },

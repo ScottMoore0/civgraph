@@ -150,7 +150,8 @@ test('a bare Labour in a Northern Ireland contest is read by place and date', ()
   assert.equal(readAs('armagh-urban-district-council', '1946-09-18', { party: 'Labour', printed: 'do.' }), 'NI Labour');
   assert.equal(readAs('armagh-county-council', '1949-06-02', { party: 'Labour', printed: 'Irish Labour' }), 'Irish Labour');
   assert.equal(readAs('warrenpoint-urban-district-council', '1955-05-18', { party: 'Labour', printed: 'E.L.' }), 'Irish Labour');
-  assert.equal(readAs('newry-no-2-rural-district-council', '1952-06-05', { first: 'Patrick', surname: 'McEnteggart', party: 'Labour' }), 'Irish Labour');
+  assert.equal(readAs('newry-no-2-rural-district-council', '1952-06-05', { first: 'Patrick', surname: 'McEnteggart', party: 'Labour', printed: 'Lab.' }), 'Irish Labour');
+  assert.equal(readAs('newry-no-2-rural-district-council', '1952-06-05', { first: 'Thomas', surname: 'Regan', party: 'Labour', printed: 'Lab.' }), 'Irish Labour');
   assert.equal(readAs('lurgan-borough-council', '1949-06-15', { party: 'Labour', printed: 'L' }), 'Local Labour');
   assert.equal(readAs('armagh-urban-district-council', '1961-05-17', { party: 'Labour', printed: 'Independent Trade Unionist' }), 'Independent Labour');
   // A reading already given (Newry 1946's NI Labour) is left alone.

@@ -40328,319 +40328,6 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1930-04-01-vector-2026-12-07.labels.geojson"
     },
     {
-      "id": "deds-ni-1926-vector",
-      "sourceMapId": "deds-ni-1926",
-      "name": "Northern Ireland DEDs 1926",
-      "category": "Electoral Divisions",
-      "group": "Built Environment",
-      "date": 1926,
-      "dateAdded": null,
-      "dateEffective": null,
-      "provider": [
-        "Paddy Matthews"
-      ],
-      "description": "",
-      "renderer": "maplibre",
-      "sourceType": "pmtiles",
-      "geometryType": "polygon",
-      "tiles": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-      "metadataUrl": "/render/tiles/generated/deds-ni-1926/metadata.json",
-      "sourceLayer": "deds_ni_1926",
-      "promoteId": "OBJECTID",
-      "minzoom": 0,
-      "maxzoom": 12,
-      "bounds": [
-        [
-          54.0227248,
-          -8.1779384
-        ],
-        [
-          55.3129847,
-          -5.4267884
-        ]
-      ],
-      "style": {
-        "color": "#D2691E",
-        "fillColor": "#D2691E",
-        "fillOpacity": 0.18,
-        "weight": 2
-      },
-      "references": [
-        {
-          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
-          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: County of Antrim",
-          "note": "Larne Urban District 599a 2r 33p: Central D.E.D. 35a 0r 20p, Curran D.E.D. 174a 1r 39p; the townland of Curran and Drumaliss is divided between the D.E.D.s of Curran, Townparks and Kilwaughter."
-        },
-        {
-          "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
-          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Inner Lighthouse at the tip of the East Twin to a boundary post on the railway at Tillysburn; Edition 3 (1902) and Edition 4 (1920-21) show the same line. The pre-1958 Belfast line in the lough east of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
-        },
-        {
-          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
-          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse; Editions 3 and 4 (1901-02) show the same line. The pre-1958 Belfast line in the lough west of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
-        },
-        {
-          "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
-          "note": "S.R.&O. 1957 No. 189 (County Borough of Belfast) and No. 188 (County Down): Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854, made 29 Aug 1957, in force 1 Mar 1958, extending Belfast at Sydenham into Belfast Lough."
-        },
-        {
-          "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
-          "note": "Notice of Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854 (Armagh, Down and the County Borough of Belfast), in force 1 Apr 1959; the Belfast order is dated 9 Feb 1959."
-        },
-        {
-          "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
-          "note": "The Belfast Boundary Survey order of 9 Feb 1959 (in force 1 Apr 1959)."
-        },
-        {
-          "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
-          "note": "The area added to Belfast by the 1959 order \"consists of reclaimed lands at Sydenham\"."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
-          "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
-        }
-      ],
-      "sourceDownloads": [
-        {
-          "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/deds-ni-1926.fgb"
-        }
-      ],
-      "sourceCredits": [
-        "Paddy Matthews"
-      ],
-      "keywords": [
-        "DED",
-        "district electoral division",
-        "1926",
-        "census",
-        "northern ireland",
-        "Northern Ireland DEDs 1926",
-        "Electoral Divisions",
-        "Built Environment",
-        "maplibre",
-        "vector tiles"
-      ],
-      "labelProperty": "ED_NAME",
-      "labelPropertyFallbacks": [
-        "COUNTY"
-      ],
-      "labelMinZoom": 0,
-      "labelMaxZoom": null,
-      "labelStyle": {
-        "color": "#D2691E",
-        "hoverColor": "#ff7a1a",
-        "selectedColor": "#111827",
-        "haloColor": "#ffffff",
-        "haloWidth": 1.2,
-        "haloBlur": 0,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "maxWidth": 14,
-        "lineHeight": 1.25
-      },
-      "sourceFile": "render/source-cache/vector-intake/deds-ni-1926.fgb",
-      "sourceDatasetLayer": "NorthernIrelandDEDs1926.__mean_tmp__",
-      "idProperty": "OBJECTID",
-      "popupProperties": [
-        "ED_NAME",
-        "OBJECTID",
-        "ED_ID",
-        "PROVINCE",
-        "COUNTY",
-        "CSO_ID",
-        "CSO_P_NAME",
-        "CSO_I_NAME",
-        "CSO_COUNTY",
-        "LAU2_ID"
-      ],
-      "numericProperties": [
-        "OBJECTID",
-        "AREA_SQ_KM",
-        "PERIM_KM",
-        "CENTROID_X",
-        "CENTROID_Y",
-        "CO_ID",
-        "Shape_Leng",
-        "Shape.area",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "categoricalProperties": [
-        "ED_NAME",
-        "PROVINCE",
-        "COUNTY",
-        "CSO_ID",
-        "CSO_P_NAME",
-        "CSO_COUNTY"
-      ],
-      "categoricalValues": {
-        "ED_NAME": [
-          "BELLEEK",
-          "BENBURB",
-          "BERNAGH",
-          "CAMLY",
-          "CLADY",
-          "CLARE",
-          "CLAY",
-          "CLOUGH",
-          "CROSS",
-          "DORSY",
-          "DRUM",
-          "DRUMCREE",
-          "DRUMGATH",
-          "DUNDRUM",
-          "FOFANNY",
-          "FORKILL",
-          "GLEN",
-          "GLENANNE",
-          "GLENAUL",
-          "GLENAVY",
-          "GRANGE",
-          "HOCKLEY",
-          "KERNAN",
-          "KILLOUGH",
-          "KILLYMAN",
-          "KILMORE",
-          "LOUGHANS",
-          "MAGHERA",
-          "MAYO",
-          "MOIRA",
-          "MOUNTJOY",
-          "MOY"
-        ],
-        "PROVINCE": [
-          "ULSTER",
-          "Ulster"
-        ],
-        "COUNTY": [
-          "ANTRIM",
-          "ARMAGH",
-          "DOWN",
-          "TYRONE",
-          "FERMANAGH",
-          "LONDONDERRY"
-        ],
-        "CSO_ID": [
-          "35021",
-          "35129",
-          "35139",
-          "35141",
-          "36012",
-          "36013",
-          "36014",
-          "36015",
-          "36016",
-          "36017",
-          "36018",
-          "36019",
-          "36021",
-          "36023",
-          "36024",
-          "36025",
-          "36026",
-          "36027",
-          "36028",
-          "36029",
-          "36030",
-          "36032",
-          "36033",
-          "36034",
-          "36035",
-          "36039",
-          "36041",
-          "36045",
-          "36046",
-          "36047",
-          "36049",
-          "36050"
-        ],
-        "CSO_P_NAME": [
-          "Belleek",
-          "Benburb",
-          "Bernagh",
-          "Camly",
-          "Clady",
-          "Clare",
-          "Clay",
-          "Clough",
-          "Cross",
-          "Dorsy",
-          "Drum",
-          "Drumcree",
-          "Drumgath",
-          "Dundrum",
-          "Fofanny",
-          "Forkill",
-          "Glen",
-          "Glenanne",
-          "Glenaul",
-          "Glenavy",
-          "Grange",
-          "Hockley",
-          "Kernan",
-          "Killough",
-          "Killyman",
-          "Kilmore",
-          "Loughans",
-          "Maghera",
-          "Mayo",
-          "Moira",
-          "Mountjoy",
-          "Moy"
-        ],
-        "CSO_COUNTY": [
-          "ANTRIM",
-          "ARMAGH",
-          "BELFAST",
-          "DOWN",
-          "TYRONE",
-          "ULSTER",
-          "FERMANAGH",
-          "LONDONDERRY",
-          "LONDONDERRY CITY"
-        ]
-      },
-      "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/deds-ni-1926.fgb with GDAL MVT output.",
-      "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/deds-ni-1926.fgb",
-        "bytes": 9436914,
-        "files": 759,
-        "pbfFiles": 758,
-        "maxTileBytes": 189131
-      },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-      "tilesFallback": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-      "tilePackage": {
-        "preferred": true,
-        "localPath": "render/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-        "url": "/render/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-        "bytes": 5596497,
-        "maxGithubBytes": 99614720,
-        "generatedAt": "2026-12-08T00:01:01.903Z",
-        "fallback": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-        "sourceSha256": "b43529764e7da94807eac263c97e6a957f229f04f19e4f4b8b5ac9a6007c19dc",
-        "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-12-08T00:41:23.738Z"
-      }
-    },
-    {
       "id": "designated-aonb-vector",
       "sourceMapId": "designated-aonb",
       "name": "Areas of Outstanding Natural Beauty (AONB)",
@@ -112614,6 +112301,10 @@
           "label": "Census of Ireland 1911, Area, houses and population, Ulster county volumes, Table VI",
           "url": "https://www.cso.ie/en/census/censusvolumes1926to1991/historicalreports/census19011911andotherhistoricaldata/",
           "note": "DEDs and wards of each county district with their Table VII numbers, areas and populations; the basis of the Ulster correction."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -112907,27 +112598,27 @@
         "pbfFiles": 1162,
         "maxTileBytes": 230374
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
-        "bytes": 7997167,
+        "localPath": "render/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
+        "bytes": 7996793,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-07T18:08:06.988Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1911/{z}/{x}/{y}.pbf",
-        "sourceSha256": "06b0de538ee9228e35ffb97f610c6b558f868ea309cf8c5543d0ca298218ddd7",
+        "sourceSha256": "ddd8083271330adf022de2f91aa13b57dc2b26b17ecbc1db95cfb9679b1d1054",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-07T18:36:14.398Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1911-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1911-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1921-vector",
@@ -248248,6 +247939,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -248427,24 +248122,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "bytes": 7238622,
+        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "bytes": 7238263,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
-        "sourceSha256": "fa14f182c1cc2032b6dac2fcae247eb58a37eb183bb23e427c544457fed5a8c7",
+        "sourceSha256": "5fb9e33d9e3dd0760a746a8d2473a854747eb0dc4ec5be43383db065b366219a",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1913-vector",
@@ -248516,6 +248211,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -248695,24 +248394,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "bytes": 7242198,
+        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "bytes": 7241836,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
-        "sourceSha256": "b90764b21c4a33a6eaf8d12a0fa10db8327897719e240c4a233ebf8fd52581fd",
+        "sourceSha256": "94ad568d2f10a137b1fcc4e673058e727f96fdd1e514033019886c91ee5163e4",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1914-vector",
@@ -248784,6 +248483,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -248963,24 +248666,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "bytes": 7247294,
+        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "bytes": 7246938,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
-        "sourceSha256": "11c7efd210b5210bcfa1256171c4119ee585bfcb0e9956b04ef05876af8483dd",
+        "sourceSha256": "5b54c422e5b79d9854f614e64bb81df89039ab9a03e0f5e858bf303285cd6580",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1915-vector",
@@ -249052,6 +248755,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -249231,24 +248938,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "bytes": 7248119,
+        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "bytes": 7247763,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d273b52bc0503fc1b832304bd4470d9178a7500318e630662d3a05484190f9ad",
+        "sourceSha256": "7c65353cb052aac14a8e190b7d26604077fd785d803f0e0da2646e4679b13386",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1916-vector",
@@ -249320,6 +249027,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -249499,24 +249210,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "bytes": 7251578,
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "bytes": 7251237,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
-        "sourceSha256": "64ed4c02513c21bb86ad8fe8b3c1e760b05eef7c4476f88a39457d228e4fc0ca",
+        "sourceSha256": "f65dc65ea36057f9073230e5b4bc7598eb179475dc60d1a850768b5fa5690ae7",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-ulster-1921-nine-county-vector",
@@ -249588,6 +249299,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -249768,24 +249483,24 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "bytes": 7271892,
+        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "bytes": 7271541,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
-        "sourceSha256": "3c224c7180f467151a44ba273ecd1083efe656e30efd5bfc564ff8aaa1665ad4",
+        "sourceSha256": "b2d5babc3afe3203594605db826b258626d368e474f9662d4aae724a5300e06a",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1912-connacht-alias",
@@ -250998,6 +250713,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -251186,29 +250905,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "bytes": 7238622,
+        "localPath": "render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "bytes": 7238263,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1912/{z}/{x}/{y}.pbf",
-        "sourceSha256": "fa14f182c1cc2032b6dac2fcae247eb58a37eb183bb23e427c544457fed5a8c7",
+        "sourceSha256": "5fb9e33d9e3dd0760a746a8d2473a854747eb0dc4ec5be43383db065b366219a",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1912",
       "cloneOf": "eds-ulster-1912",
       "aliasTargetLayerId": "eds-ulster-1912-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1912-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1914-connacht-alias",
@@ -252163,6 +251882,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -252352,29 +252075,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "bytes": 7242198,
+        "localPath": "render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "bytes": 7241836,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1913/{z}/{x}/{y}.pbf",
-        "sourceSha256": "b90764b21c4a33a6eaf8d12a0fa10db8327897719e240c4a233ebf8fd52581fd",
+        "sourceSha256": "94ad568d2f10a137b1fcc4e673058e727f96fdd1e514033019886c91ee5163e4",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1913",
       "cloneOf": "eds-ulster-1913",
       "aliasTargetLayerId": "eds-ulster-1913-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1913-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1915-connacht-alias",
@@ -253321,6 +253044,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -253510,29 +253237,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "bytes": 7247294,
+        "localPath": "render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "bytes": 7246938,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1914/{z}/{x}/{y}.pbf",
-        "sourceSha256": "11c7efd210b5210bcfa1256171c4119ee585bfcb0e9956b04ef05876af8483dd",
+        "sourceSha256": "5b54c422e5b79d9854f614e64bb81df89039ab9a03e0f5e858bf303285cd6580",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1914",
       "cloneOf": "eds-ulster-1914",
       "aliasTargetLayerId": "eds-ulster-1914-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1914-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1915-04-01-connacht-alias",
@@ -254500,6 +254227,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -254688,29 +254419,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "bytes": 7248119,
+        "localPath": "render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "bytes": 7247763,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1915/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d273b52bc0503fc1b832304bd4470d9178a7500318e630662d3a05484190f9ad",
+        "sourceSha256": "7c65353cb052aac14a8e190b7d26604077fd785d803f0e0da2646e4679b13386",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1915",
       "cloneOf": "eds-ulster-1915",
       "aliasTargetLayerId": "eds-ulster-1915-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1915-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1916-01-26-connacht-alias",
@@ -255694,6 +255425,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -255882,29 +255617,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "bytes": 7251578,
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "bytes": 7251237,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
-        "sourceSha256": "64ed4c02513c21bb86ad8fe8b3c1e760b05eef7c4476f88a39457d228e4fc0ca",
+        "sourceSha256": "f65dc65ea36057f9073230e5b4bc7598eb179475dc60d1a850768b5fa5690ae7",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1916",
       "cloneOf": "eds-ulster-1916",
       "aliasTargetLayerId": "eds-ulster-1916-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1919-01-01-connacht-alias",
@@ -256848,6 +256583,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -257037,29 +256776,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "bytes": 7251578,
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "bytes": 7251237,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
-        "sourceSha256": "64ed4c02513c21bb86ad8fe8b3c1e760b05eef7c4476f88a39457d228e4fc0ca",
+        "sourceSha256": "f65dc65ea36057f9073230e5b4bc7598eb179475dc60d1a850768b5fa5690ae7",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1916",
       "cloneOf": "eds-ulster-1916",
       "aliasTargetLayerId": "eds-ulster-1916-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1919-04-01-connacht-alias",
@@ -258070,6 +257809,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -258259,29 +258002,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "bytes": 7251578,
+        "localPath": "render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "bytes": 7251237,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1916/{z}/{x}/{y}.pbf",
-        "sourceSha256": "64ed4c02513c21bb86ad8fe8b3c1e760b05eef7c4476f88a39457d228e4fc0ca",
+        "sourceSha256": "f65dc65ea36057f9073230e5b4bc7598eb179475dc60d1a850768b5fa5690ae7",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1916",
       "cloneOf": "eds-ulster-1916",
       "aliasTargetLayerId": "eds-ulster-1916-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-1921-03-21-connacht-alias",
@@ -259254,6 +258997,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -259443,29 +259190,29 @@
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
       "featureIndexIdFromFid": true,
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "url": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "bytes": 7271892,
+        "localPath": "render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "bytes": 7271541,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-13T15:53:29.228Z",
+        "generatedAt": "2026-12-08T13:31:10.022Z",
         "fallback": "/render/tiles/generated/eds-ulster-1921-nine-county/{z}/{x}/{y}.pbf",
-        "sourceSha256": "3c224c7180f467151a44ba273ecd1083efe656e30efd5bfc564ff8aaa1665ad4",
+        "sourceSha256": "b2d5babc3afe3203594605db826b258626d368e474f9662d4aae724a5300e06a",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-13T15:55:07.637Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-08T13:36:50.146Z"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
       "aliasOf": "eds-ulster-1921-nine-county",
       "cloneOf": "eds-ulster-1921-nine-county",
       "aliasTargetLayerId": "eds-ulster-1921-nine-county-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-nine-county-vector-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-roi-1921-05-03-connacht-alias",
@@ -290735,6 +290482,46 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: County of Antrim",
+          "note": "Larne Urban District 599a 2r 33p: Central D.E.D. 35a 0r 20p, Curran D.E.D. 174a 1r 39p; the townland of Curran and Drumaliss is divided between the D.E.D.s of Curran, Townparks and Kilwaughter."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
+          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Inner Lighthouse at the tip of the East Twin to a boundary post on the railway at Tillysburn; Edition 3 (1902) and Edition 4 (1920-21) show the same line. The pre-1958 Belfast line in the lough east of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 57, Edition 5 (revised 1931)",
+          "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse; Editions 3 and 4 (1901-02) show the same line. The pre-1958 Belfast line in the lough west of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Belfast Gazette, issue 1889, 6 September 1957, pp. 243-244",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1889/page/243",
+          "note": "S.R.&O. 1957 No. 189 (County Borough of Belfast) and No. 188 (County Down): Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854, made 29 Aug 1957, in force 1 Mar 1958, extending Belfast at Sydenham into Belfast Lough."
+        },
+        {
+          "label": "Belfast Gazette, issue 1965, 20 February 1959, p. 66",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1965/page/66",
+          "note": "Notice of Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854 (Armagh, Down and the County Borough of Belfast), in force 1 Apr 1959; the Belfast order is dated 9 Feb 1959."
+        },
+        {
+          "label": "Belfast Gazette, issue 1979, 29 May 1959, p. 185",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/185",
+          "note": "The Belfast Boundary Survey order of 9 Feb 1959 (in force 1 Apr 1959)."
+        },
+        {
+          "label": "Belfast Gazette, issue 2070, 24 February 1961, p. 58",
+          "url": "https://www.thegazette.co.uk/Belfast/issue/2070/page/58",
+          "note": "The area added to Belfast by the 1959 order \"consists of reclaimed lands at Sydenham\"."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
+          "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
+          "note": "P. vi: 701 district electoral divisions."
         }
       ],
       "sourceDownloads": [
@@ -290754,7 +290541,11 @@
         "Electoral Areas",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "1926",
+        "census",
+        "district electoral division",
+        "northern ireland"
       ],
       "labelProperty": "ED_NAME",
       "labelPropertyFallbacks": [
@@ -297706,5 +297497,5 @@
       }
     }
   ],
-  "publicMapCount": 921
+  "publicMapCount": 920
 }

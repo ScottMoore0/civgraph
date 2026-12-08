@@ -100,7 +100,7 @@ test('legend-view renders an election key, a statistic and the other maps', asyn
   assert.match(html, /data-approximate-legend/);
   assert.match(html, /data-map-image-export="election-dil-ireann-2024-11-29"/);
   assert.equal(legendSummaryText(LEGEND_SAMPLE.election, LEGEND_SAMPLE.statistics), 'Legend: Winner');
-  assert.equal(legendSummaryText(null, LEGEND_SAMPLE.statistics.slice(0, 1)), 'Legend: Population, 1911');
+  assert.equal(legendSummaryText(null, LEGEND_SAMPLE.statistics.slice(0, 1)), 'Population, 1911');
   assert.equal(legendShellHtml(false).includes(' open'), false);
   assert.equal(legendInk('#ffffff'), legendInk('#fefefe'));
   assert.notEqual(legendInk('#000000'), legendInk('#ffffff'));

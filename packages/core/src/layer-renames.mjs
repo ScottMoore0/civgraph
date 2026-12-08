@@ -145,5 +145,9 @@ export const LEGACY_LAYER_ID_PREFIXES = [
   ['ded-1938-05-16', 'ded-1938-05-15'],
   ['county-ed-1938-05-16', 'county-ed-1938-05-15'],
   ['admin-areas-1939-05-23-alias-test', 'admin-areas-1939-05-23-vector-test'],
-  ['county-ed-1957-04-01-vector-test', 'counties-ireland-1957-vector-test']
+  ['county-ed-1957-04-01-vector-test', 'counties-ireland-1957-vector-test'],
+  // The NI DEDs of 1926 were the map of 24 Jun 1925 again, shape for shape, and went on 8 Dec 2026
+  // (owner). The layer's row comes before the map's, which is a prefix of it.
+  ['deds-ni-1926-vector', 'ded-1925-06-24-alias'],
+  ['deds-ni-1926', 'ded-1925-06-24']
 ];

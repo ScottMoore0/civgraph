@@ -2656,8 +2656,8 @@ test('loads converted child layers for main catalogue composite parents', async 
     [-10.618624, 51.419897],
     [-5.432784, 55.435141]
   ]);
-  // eds-1926 is the Free State's EDs only since 2026-10-09: the NI DEDs of 1926 (deds-ni-1926)
-  // are a map of their own, in the NI DED series.
+  // eds-1926 is the Free State's EDs only since 2026-10-09: Northern Ireland's divisions of 1926 (ded-1925-06-24)
+  // are in the NI DED series.
   expect(result.afterEds.calls).toEqual([
     'eds-connacht-1926',
     'eds-leinster-1926',

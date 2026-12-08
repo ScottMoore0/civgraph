@@ -166,15 +166,16 @@ test('the 37 staged rows read their label, keep the printed one, are cited and k
   }
 });
 
-test('Gallagher and Barry keep the results-day label and spelling, with a note giving the other', () => {
+test('Gallagher keeps the results-day label; Barry is Irish Labour (owner approval of 8 Dec 2026); each note gives the other label', () => {
   const tyrone = readJson('data/elections-source/data/elections/tyrone-county-council/1967-06-01/strabane.json');
   const gallagher = tyrone.Constituency.countGroup.find((/** @type {any} */ r) => r.candidateName === 'John Gallagher');
   assert.equal(gallagher.Party_As_Printed, 'N.D.P.');
   assert.ok(tyrone.note.includes("'J. Gallagher, Nat.'") && tyrone.note.includes('Ulster Herald, 20 May 1967, p. 14'));
   const warrenpoint = readJson('data/elections-source/data/elections/warrenpoint-urban-district-council/1949-05-18/west-ward.json');
   const barry = warrenpoint.Constituency.countGroup.find((/** @type {any} */ r) => r.candidateName === 'P. Barry');
-  assert.equal(barry.Party_As_Printed, 'Ind. Lab.');
-  assert.equal(barry.Party_Name, 'Independent Labour');
+  assert.equal(barry.Party_As_Printed, 'I.L.P.');
+  assert.equal(barry.Party_Name, 'Irish Labour');
+  assert.ok(warrenpoint.note.includes("prints 'Ind. Lab.'"));
   assert.ok(warrenpoint.note.includes("'Patrick Berry ...'") && warrenpoint.note.includes('5 May 1949, p. 5'));
 });
 

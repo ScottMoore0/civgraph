@@ -11,6 +11,7 @@ import { referenceOccupations, referenceOffices, referenceRelatives } from '../.
 import { loadWikidataPersons, personNotes, personWikidata } from '../../lib/wikidata-persons.mjs';
 import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../../lib/person-gender.mjs';
 import { recordPortrait } from '../../lib/person-portraits.mjs';
+import { personReferenceNames } from '../../lib/person-reference-names.mjs';
 import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../../lib/person-address-ledger.mjs';
 import { isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
@@ -505,13 +506,9 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   // not in the files; a Commons seat gives way to History of Parliament's seat list.
   // Formal names official notices print where Civgraph shows a familiar or shorter one ("John
   // Beattie" for Jack Beattie), each cited (scripts/ingest/gazette-spn/build_reference_names.py). Listed on
-  // the record and searched as knownAliases; the display name is not changed.
+  // the record and searched as knownAliases; the display name is not changed. A familiar name a
+  // newspaper prints (Harry McKnight) is listed as another name only (person-reference-names.mjs).
   const referenceNamesDoc = readJson('data/elections/persons/reference-names.json', { sources: {}, people: {} });
-  const formalNamesOf = (/** @type {string} */ personId) => /** @type {{ name: string, citations?: { citation: string, url?: string }[] }[]} */ (referenceNamesDoc.people?.[personId] || []).map((entry) => ({
-    name: entry.name,
-    source: (entry.citations || []).map((c) => c.citation).join('; '),
-    url: entry.citations?.[0]?.url || null,
-  }));
   const referenceOfficeDoc = readJson('data/elections/persons/reference-offices.json', { people: {} });
   const referenceRelationDoc = readJson('data/elections/persons/reference-relations.json', { people: {} });
   // Occupations as a reference work gives them (How Ireland Voted 2020, Appendix B), each cited.
@@ -689,7 +686,6 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const relatives = referenceRelatives(referenceRelationDoc, person.id, relativeLookup, missingRelatives);
     const occupations = referenceOccupations(referenceOccupationDoc, person.id);
     if (occupations.length) withOccupation += 1;
-    const formalNames = formalNamesOf(person.id);
     const gender = personGender({ ...person, officialIds, genderRows }, official, careerGapYears >= 40);
     // A note the crosswalk holds on this person (who the record is, why a date differs), shown
     // on the person's page only.
@@ -769,7 +765,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(registeredLife?.died && !hop.length && !official.life?.died && !referenceDate(person.id, 'died')?.preferred ? { died: registeredLife.died, ...registeredLifeSource(registeredLife, 'died') } : {}),
       ...(relatives.length ? { relatives } : {}),
       ...(occupations.length ? { occupations } : {}),
-      ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
+      ...personReferenceNames(referenceNamesDoc.people?.[person.id]),
       ...(notes.length ? { notes } : {}),
       ...gender,
     };

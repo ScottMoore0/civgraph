@@ -44,7 +44,7 @@ import { CATALOGUE_TAB, followSeriesRedirect } from './route-state.mjs';
 import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
-import { statisticCsvs } from '../census-overlay.mjs';
+import { statisticCsvs } from '../public-map.mjs';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
@@ -1328,6 +1328,9 @@ export class CatalogueNext {
       const to = followSeriesRedirect(this.data?.seriesRedirects, id, (x) => Boolean(this.seriesById?.has(x)));
       return to ? ['series', to, ...rest].join('/') : 'maps';
     }
+    // A link to a map since taken out of its row opens the map that replaced it there.
+    const gone = view === 'series' && rest[0] ? this.data?.mapLinks?.[rest[0]] : null;
+    if (gone?.map && gone.series === id) return `series/${id}/${gone.map}`;
     if (view === 'subject' && !this.subjectById?.has(id)) return 'maps';
     return route;
   }

@@ -820,9 +820,9 @@ export function browsePageHandler(type) {
     const slug = decodePath(url.pathname.slice(prefix.length)).replace(/\/+$/, '').trim();
     if (!slug && isEntityType(type)) return entityListResponse(context, url, type);
     if (!slug) return Response.redirect(`${url.origin}/browse/#/${type}`, 302);
-    // A retired entity slug (packages/core/src/entity-slug-aliases.js) answers 301 to the page it
+    // A retired entity, map or source slug (packages/core/src/entity-slug-aliases.js) answers 301 to the page it
     // became: /browse/publishers/opendatani is /browse/publishers/open-data-ni.
-    const renamed = isEntityType(type) ? resolveEntitySlugAlias(type, slug) : slug;
+    const renamed = resolveEntitySlugAlias(type, slug);
     if (renamed !== slug) return Response.redirect(`${url.origin}/browse/${type}/${encodeURIComponent(renamed)}${url.search}`, 301);
     // A retired person id (the 1996 Forum's party lists, which were never people; owner, 4 Dec
     // 2026) answers 301 with its party's page, or the Forum election (core retired-person-ids.mjs).
