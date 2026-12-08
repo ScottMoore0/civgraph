@@ -40,6 +40,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TEMPLATE_PAGES, isTemplate } from '../lib/page-templates.mjs';
+import { STATISTIC_FILES } from '@civgraph/core/statistic-files.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT_DIR = 'dist';
@@ -79,6 +80,8 @@ export const GENERATED_FILES = [
   // GENERATED_PATTERNS, so a new language needs no change here.
   'assets/i18n/en.json', 'assets/i18n/languages.json', 'assets/i18n/place-name-fields.json',
   'data/i18n/review/coverage.json',
+  // The statistics as the map fetches them (scripts/build/data-entries.mjs).
+  ...STATISTIC_FILES,
 ];
 
 /**

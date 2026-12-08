@@ -65,6 +65,8 @@ export interface CatalogueRowMember extends CatalogueMember {
 /** A row of the catalogue: a series of maps, its editions as chips. */
 export interface CatalogueRow extends CatalogueSeries {
   kind: string;
+  /** The countries of a statistic counted in more than one, for the Country filter. */
+  scopes?: string[];
   /** The derived-from lines of the row's maps, each once. */
   derivedFrom?: string[];
   /** A row whose maps have different makers: each maker's group, in the row's order (rowCreditLine). */
@@ -85,6 +87,8 @@ export interface CatalogueSubject {
   name: string;
   kind?: string;
   series: string[];
+  /** The headings its rows sit under in a section of its own (Statistics). */
+  themes?: Array<{ id: string; name: string; series: string[] }>;
 }
 
 /** A shelf of a section: its subjects, and the rows it sends to the end. */

@@ -26,7 +26,7 @@ import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 import { CATALOGUE_CONTESTS_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
-import { icon, SHELF_LOOK, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS } from './icons.js';
+import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
@@ -899,7 +899,7 @@ export class CatalogueNext {
   seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
     if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
-    if (f.scope && s.scope !== f.scope) return false;
+    if (f.scope && s.scope !== f.scope && !s.scopes?.includes(f.scope)) return false;
     if (!ignoreProviders && !passesProviders(this.providersOf(s), f.providers)) return false;
     if (!ignoreSection && s.kind !== KIND_OF_SECTION[this.section]) return false;
     if (!ignoreYears && this.yearRange('maps').narrowed && !s.members.some((m) => this.editionInYears(m.id))) return false;
@@ -908,11 +908,18 @@ export class CatalogueNext {
     return true;
   }
 
+  /** The theme a statistic's row sits under, as a shelf of the Statistics section. */
+  /** @param {CatalogueRow} s @returns {{ id: string, name: string, flat: true } | undefined} */
+  themeOf(s) {
+    const theme = this.subjectById?.get(s.subject)?.themes?.find((t) => t.series.includes(s.id));
+    return theme && { id: themeShelfId(theme.id), name: theme.name, flat: true };
+  }
+
   /** The shelf a series sits on in the open section (Boundaries merges four into Environment). */
   /** @param {CatalogueRow} s */
   shelfIn(s) {
     for (const [id, m] of Object.entries(MERGED_SHELVES[this.section] || {})) if (m.shelves.includes(s.shelf)) return id;
-    return s.shelf;
+    return this.themeOf(s)?.id || s.shelf;
   }
 
   /** @returns {VisibleShelf[]} */
@@ -945,6 +952,14 @@ export class CatalogueNext {
       const at = shelves.indexOf(/** @type {(typeof parts)[number]} */ (parts[0]));
       shelves = shelves.filter((x) => !parts.includes(x));
       shelves.splice(at, 0, merged);
+    }
+    // The Statistics section has a shelf for each theme.
+    if (this.section === 'statistics') {
+      shelves = shelves.flatMap((x) => x.subjects.flatMap(({ sub, series }) => (sub.themes || [{ id: sub.id, name: sub.name, series: sub.series }]).map((t) => {
+        const own = series.filter((s) => t.series.includes(s.id));
+        const best = Math.max(0, ...own.map(score));
+        return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true }, subjects: [{ sub, series: own, best }], count: own.length, best };
+      }))).filter((x) => x.count);
     }
     if (this.query) shelves = shelves.filter((x) => x.count).sort((a, b) => b.best - a.best);
     return shelves;
@@ -1857,7 +1872,7 @@ export class CatalogueNext {
     /** @type {ContentsSection[]} */
     const out = [];
     for (const { sh, subjects, count } of this.visibleShelves()) {
-      const [look, col] = SHELF_LOOK[sh.id] || ['map', MAP_COLOURS.catalogueFallback];
+      const [look, col] = shelfLook(sh.id) || ['map', MAP_COLOURS.catalogueFallback];
       const ic = SHELF_ICON_IN[this.section]?.[sh.id] || look;
       out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: 1, icon: ic, colour: col });
       if (!sh.flat && subjects.length > 1 && !FLAT_SECTIONS.has(this.section)) for (const { sub, series } of subjects) out.push({ id: `cn-subject-${sub.id}`, label: sub.name, count: series.length, level: 2 });
@@ -2288,7 +2303,7 @@ export class CatalogueNext {
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(id)));
     if (!s) return null;
     const section = sectionOfKind(s.kind);
-    const shelf = this.shelfById?.get(s.shelf);
+    const shelf = this.themeOf(s) || this.shelfById?.get(s.shelf);
     const r = this.rec(id);
     return {
       title: mapTitle(s, id),

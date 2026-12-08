@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /**
  * Join the statistics' part files (data/database/data-entries/*.json) into
- * data/database/data-entries.json, the one file their readers load.
+ * data/database/data-entries.json, the one file the builds load, and write the files the map
+ * fetches them from (packages/core/src/statistic-files.mjs; not committed).
  *
  *   node scripts/build/data-entries.mjs            write it       (npm run build:data-entries)
  *   node scripts/build/data-entries.mjs --check    fail if it is not what the parts give (npm run check:data-entries)
  *
  * Either way the parts must be valid (packages/registries/src/data-entries.mjs and its schema).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
+import { STATISTIC_FILES, STATISTIC_FILES_DIR, statisticFile } from '@civgraph/core/statistic-files.mjs';
 import { databaseFileErrors } from '@civgraph/registries/database.mjs';
 import { JOINED_FILE, joinParts, readParts } from '@civgraph/registries/data-entries.mjs';
 
@@ -33,5 +35,9 @@ if (process.argv.includes('--check')) {
   console.log(`data-entries: current (${summary})`);
 } else {
   if (!current) writeFileSync(file, text);
+  const entries = parts.flatMap((p) => p.dataEntries);
+  mkdirSync(path.join(REPO_ROOT, STATISTIC_FILES_DIR), { recursive: true });
+  for (const name of STATISTIC_FILES) writeFileSync(path.join(REPO_ROOT, name), `${JSON.stringify({ dataEntries: entries.filter((e) => statisticFile(e.id) === name) })}
+`);
   console.log(`data-entries: ${current ? 'unchanged' : 'written'} (${summary})`);
 }
