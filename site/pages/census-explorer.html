@@ -673,6 +673,8 @@
       function check() { cue.classList.toggle('show', wrap.scrollWidth > wrap.clientWidth + 4); }
       check(); window.addEventListener('resize', check);
     }
+    // The statistics card of each topic, on the Maps page.
+    var MAP_CARDS = { population_by_area: 'usual-resident-population', religion: 'religion-catholic', age_structure: 'age-65-plus', ethnicity: 'minority-ethnic', housing_tenure: 'owner-occupied-households', economic_activity: 'in-employment', qualifications: 'no-qualifications', country_of_birth: 'born-in-northern-ireland', car_availability: 'households-with-no-car-or-van', travel_to_work: 'drive-to-work', irish_language: 'some-ability-in-irish', health_disability: 'day-to-day-activities-limited', household_composition: 'one-person-households' };
     function conceptDetail(c) {
       var grid = el('div', { class: 'detail-grid' });
       var tables = el('div', {}, [el('h4', { text: 'Tables, 2001 to 2021' })]);
@@ -711,6 +713,7 @@
         grid.appendChild(ch);
       }
       var wrap = el('div', {}, [grid]);
+      if (MAP_CARDS[c.id]) wrap.appendChild(el('p', {}, [el('a', { href: '/maps/#cat=series/census-statistics-' + MAP_CARDS[c.id], text: 'Show on a map' })]));
       if (c.comparabilityNotes) wrap.appendChild(el('p', { class: 'notes', text: 'Comparability: ' + c.comparabilityNotes.replace(/no_religion/g, 'no religion').replace(/not_stated/g, 'not stated').replace(/ Need to create harmonised column\./, '') }));
       return wrap;
     }

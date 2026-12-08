@@ -65,7 +65,7 @@ import { isLinkedWorktree } from '../dev/worktree/lib.mjs';
 export const GENERATED = [
   /^site\/app\/build\//, /^site\/(maps\/(classic\/)?)?index\.html$/,
   /^site\/agent\//, /^data\/catalogue\/(catalogue|places|people)\.json$/, /^data\/browse\//, /^data\/graph\//,
-  /^data\/database\/(corpus-index|election-provenance|site-stats|status)\.json$/, /^data\/database\/election-provenance-parts\//,
+  /^data\/database\/(corpus-index|data-entries|election-provenance|site-stats|status)\.json$/, /^data\/database\/election-provenance-parts\//,
   /^data\/database\/[a-z-]+-d1-import\.sql$/, /^data\/database\/elections-schema\.sql$/,
   /^data\/elections\/published-graph-ids\.json$/, /^data\/elections\/persons\/published-person-addresses\.json$/,
   /^data\/timeline-changes\//,
@@ -204,6 +204,7 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
         after: 'the election source and the person registry (rewrites committed files; never without --withhold-unmappable)',
       });
     }
+    add({ id: 'data-entries', cmd: 'node', args: ['scripts/build/data-entries.mjs'], after: "the statistics' part files (Browse, the catalogue and the map read the joined file)" });
     // Boundary changes between consecutive timeline editions; incremental (seconds when nothing changed).
     add({ id: 'timeline-changes', cmd: 'python', args: ['scripts/build/timeline-changes.py'], after: 'the timeline editions and their sources' });
     add({ id: 'records', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'every records input (its transforms: the election manifest, summaries, person stamps, provenance, Browse, party profiles, office pages, the graph)' });

@@ -47,7 +47,9 @@ const loaded = (page) => page.evaluate(() => window.__civgraphTest2.app.getLoade
 // Shelves start closed; most tests work inside them, so they start with every shelf open
 // (as a reader who had opened them this session) unless a test asks for the default.
 const ELECTION_SHELVES = ['dail', 'westminster', 'ni-devolved', 'ni-local', 'irish-local', 'pre-partition-local', 'european', 'referendum', 'presidential'];
-const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`)];
+// Every shelf's id, and every theme's: the Statistics section has a shelf for each (icons.js themeShelfId).
+const STATISTIC_THEMES = catalogue.subjects.find((s) => s.id === 'census-statistics').themes;
+const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_THEMES.map((t) => `statistics-${t.id}`)];
 const generals = catalogue.elections.filter((e) => e.kind !== 'by-election');
 // An election the election-bodies registry also lists under a second body has a row on that body's
 // shelf too (groups.alsoListed: the 1918 election on the Dáil and Westminster shelves).
@@ -641,14 +643,19 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   // Boundaries gathers its environment rows on one shelf; the key explains the chip dots.
   await expect(pane(page).locator('.cn-shelf__name', { hasText: /^Environment$/ })).toHaveCount(1);
   await expect(pane(page).locator('.cn-key')).toContainText('Incomplete');
-  // Historic lists its rows straight, as Statistics does.
+  // Historic lists its rows straight.
   await pane(page).locator('[data-cn-tab="historic"]').click();
   await expect(pane(page).locator('.cn-shelf__head, .cn-subject__head')).toHaveCount(0);
   await expect(pane(page).locator('.cn-row').first()).toBeVisible();
   // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
-  await expect(row(page, 'roads-and-traffic-psni-road-traffic-collisions')).toHaveCount(1);
+  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions keep theirs.
+  await expect(pane(page).locator('.cn-shelf__name')).toHaveText([...STATISTIC_THEMES.map((t) => t.name), 'Transport']);
+  const collisions = row(page, 'roads-and-traffic-psni-road-traffic-collisions');
+  await expect(collisions).toHaveCount(0);
+  await pane(page).locator('[data-cn-shelf="transport"]').click();
+  await expect(collisions).toBeVisible();
   // From there, a link to Provinces goes to Boundaries with its shelf and row open.
   await page.evaluate(() => { location.hash = 'cat=series/counties-provinces'; });
   await expect(pane(page).locator('[data-cn-tab="boundaries"]')).toHaveAttribute('aria-current', 'true');
@@ -1219,7 +1226,7 @@ test('N42 the Details page: its actions, and no Style, Data File or Keywords', a
   const fgb = emptyFlatGeobuf({ COUNTY: 'Stand-in' });
   await page.route('https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-ireland-vector-test.pmtiles*', (r) => fulfillBytes(r, archive));
   await page.route('https://data.civgraph.net/data/maps/baronies-parishes/Counties_Ireland.fgb*', (r) => fulfillBytes(r, fgb));
-  await page.route('https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson*', (r) => r.fulfill({ contentType: 'application/geo+json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' }));
+  await page.route('https://data.civgraph.net/data/maps/labels/counties-ireland-vector*.labels.geojson*', (r) => r.fulfill({ contentType: 'application/geo+json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' }));
   // A stand-in's response has no server address; one from the network has.
   const answered = [];
   page.on('response', (response) => {
@@ -1552,7 +1559,7 @@ const mapsIn = (s) => s.members.length + (s.local?.length || 0);
 test('N52 the Details page\'s Section line ends with the row\'s name when the row holds several maps, and only then', async ({ page }) => {
   const counties = catalogue.series.find((s) => s.id === 'counties-counties');
   const shelf = catalogue.shelves.find((s) => s.id === counties.shelf);
-  const single = catalogue.series.find((s) => s.id === 'census-statistics-median-age');
+  const single = catalogue.series.find((s) => s.subject === 'census-statistics' && mapsIn(s) === 1);
   expect(mapsIn(counties)).toBeGreaterThan(1);
   expect(mapsIn(single)).toBe(1);
   await open(page);
@@ -1562,7 +1569,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText('Statistics');
+  await expect(trail).toHaveText(`Statistics › ${STATISTIC_THEMES.find((t) => t.series.includes(single.id)).name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {
@@ -1633,18 +1640,17 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   for (const s of census.slice(0, 20)) expect(await description(s.members[0].id)).toBe('');
   const one = row(page, census.find((x) => x.members.length === 1).id);
   await one.scrollIntoViewIfNeeded();
-  await one.locator('[data-cn-expand]').click();
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
   // The mechanism, with a description given to two maps of a row: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.
-  const several = census.find((x) => x.members.filter((m) => !m.of).length > 1) || catalogue.series.find((x) => x.id === 'counties-counties');
+  const several = catalogue.series.find((x) => x.id === 'counties-counties');
   const [a, b] = several.members.filter((m) => !m.of);
   await page.evaluate(([ida, idb]) => {
     const c = window.uiController._catalogueNext;
     const texts = { [ida]: 'First test description.', [idb]: 'Second test description.' };
     c.mapDescription = (id) => texts[id] || '';
   }, [a.id, b.id]);
-  if (!several.id.startsWith('census-statistics-')) await pane(page).locator('[data-cn-tab="boundaries"]').click();
+  await pane(page).locator('[data-cn-tab="boundaries"]').click();
   const r = row(page, several.id);
   await r.scrollIntoViewIfNeeded();
   await r.locator('[data-cn-expand]').click();

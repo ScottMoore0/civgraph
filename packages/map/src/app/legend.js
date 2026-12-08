@@ -1,5 +1,5 @@
 /**
- * The map legend: the election key, layer swatches, statistics and the approximate-stretch entries of
+ * The map legend: the election key, the strips of parties and statistics under the map, layer swatches and the approximate-stretch entries of
  * reconstructed editions (packages/map/src/renderer/approximate-segments.js). The markup is
  * packages/map/src/views/legend-view.mjs's; these methods gather its parts from the app.
  *
@@ -16,9 +16,16 @@ const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ..
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
-/** @typedef {import('./map-app').MapApp & LegendMethods} LegendApp */
-/** @typedef {import('../views/legend-view.mjs').CensusLegend} CensusLegend */
+/** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip }} LegendApp */
+/** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
 /** @typedef {import('../views/legend-view.mjs').ApproximateLegend} ApproximateLegend */
+
+/** @param {LegendApp} app */
+async function drawStatisticStrip(app) {
+  const { StatisticStrip } = await import('./statistic-strip.js');
+  app.statisticStrip ||= new StatisticStrip(app);
+  app.statisticStrip.update();
+}
 
 export class LegendMethods {
   /**
@@ -40,6 +47,8 @@ export class LegendMethods {
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.mapController?.getCensusOverlayLegend?.(id))
       .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s));
+    // Their strip under the map (statistic-strip.js), loaded with the first statistic.
+    if (statistics.length || this.statisticStrip) drawStatisticStrip(this);
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))
@@ -58,8 +67,8 @@ export class LegendMethods {
     const strip = election && elections ? elections.partyStripModel?.(electionMapId) || null : null;
     this.updatePartyStrip(strip);
     let legend = document.getElementById('test2MapLegend');
-    const body = (election || showLayers || statistics.length || approximate.length)
-      ? legendBodyHtml({ election, statistics, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
+    const body = (election || showLayers || approximate.length)
+      ? legendBodyHtml({ election, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
       : '';
     if (!body) {
       legend?.remove();
@@ -78,11 +87,16 @@ export class LegendMethods {
       containMapOverlay(legend);
       host.appendChild(legend);
     }
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body')).innerHTML = body;
-    this.bindMapImageExport(legend);
+    const holder = /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body'));
+    // The same markup again changes nothing, so an opened note stays open.
+    if (holder.dataset['html'] !== body) {
+      holder.innerHTML = body;
+      holder.dataset['html'] = body;
+      this.bindMapImageExport(legend);
+    }
     // With the parties in the strip, the box names the election only when it still keys it.
     const boxElection = election && (!strip || electionKeptInBox(election)) ? election : null;
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection, statistics);
+    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection);
   }
 
   /**

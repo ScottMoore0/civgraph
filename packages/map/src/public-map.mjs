@@ -118,21 +118,31 @@ export function statisticGeographyIds(publicMapList) {
 /**
  * A census statistic (data/database/data-entries.json) is drawn on its geography's layer
  * (packages/map/src/census-overlay.mjs), so it is public exactly when it is not hidden, has its figures,
- * and the boundary map it is drawn on is public. Statistics are listed in Browse beside the
+ * and the boundary map it is drawn on is public (each one, for a statistic on several: `parts`). Statistics are listed in Browse beside the
  * maps but are not maps: the public MAP total (the homepage figure) does not include them.
  *
- * @param {{ id?: string, hidden?: boolean, csv?: string, geography?: string } | null | undefined} entry  data entry
+ * @param {{ id?: string, hidden?: boolean, csv?: string, geography?: string, parts?: { geography: string }[] } | null | undefined} entry  data entry
  * @param {(id: string) => boolean} isPublicMapId
  */
 export function isPublicStatistic(entry, isPublicMapId) {
   if (!entry || !entry.id || entry.hidden || !entry.csv || !entry.geography) return false;
-  return Boolean(isPublicMapId(entry.geography));
+  return (entry.parts || [{ geography: entry.geography }]).every((part) => isPublicMapId(part.geography));
+}
+
+/**
+ * Where a statistic's figures are: its CSV files, each once (its parts may have their own).
+ * @param {{ csv?: string, parts?: { csv?: string }[] }} entry
+ * @returns {string[]}
+ */
+export function statisticCsvs(entry) {
+  const files = (entry.parts?.length ? entry.parts : [entry]).map((part) => part.csv || entry.csv || '');
+  return [...new Set(files.filter(Boolean))].map((file) => file.replace(/^\/+/, ''));
 }
 
 /**
  * The catalogue pane's document (data/catalogue/catalogue.json, scripts/build/catalogue/build-catalogue.mjs)
  * as far as the map figures read it.
- * @typedef {{ series?: Array<{ members?: Array<{ id?: string }>, local?: Array<{ id?: string }>, todo?: Array<{ id?: string }> }> }} CatalogueDocument
+ * @typedef {{ maps?: Record<string, { kind?: string }>, series?: Array<{ members?: Array<{ id?: string }>, local?: Array<{ id?: string }>, todo?: Array<{ id?: string }> }> }} CatalogueDocument
  */
 
 /**
@@ -141,19 +151,36 @@ export function isPublicStatistic(entry, isPublicMapId) {
  * (`local`) -- each once. This is the site's map figure (owner, 11 Nov 2026): the homepage and
  * About said 909 by the rule above while the catalogue's sections added up to 820, because 139
  * of those maps are listed there as still to be added and 42 are kept out by the catalogue's
- * review, while the sections also hold maps the rule does not count (the census statistics, the
- * 3D terrain and the point clouds). The sections' own counts (packages/map/src/catalogue/index.js tabCounts)
- * add up to this same number.
+ * review, while the sections also hold maps the rule does not count (the 3D terrain and the point
+ * clouds). The sections' own counts (packages/map/src/catalogue/index.js tabCounts),
+ * add up to this number and the statistics.
  *
  * scripts/build/build-site-stats.mjs computes the figure with this, and check:site-figures holds
  * every page that states it to that.
+ *
+ * The statistics (the maps of kind 'statistic') are counted apart since 8 Dec 2026 (owner):
+ * a statistic is drawn on a map and is not one, and there are twice as many of them.
  * @param {CatalogueDocument | null | undefined} catalogue
  * @returns {Set<string>}
  */
 export function catalogueMapIds(catalogue) {
+  return shownIds(catalogue, (id) => catalogue?.maps?.[id]?.kind !== 'statistic');
+}
+
+/**
+ * The statistics the catalogue shows: the site's other figure, beside its maps.
+ * @param {CatalogueDocument | null | undefined} catalogue
+ * @returns {Set<string>}
+ */
+export function catalogueStatisticIds(catalogue) {
+  return shownIds(catalogue, (id) => catalogue?.maps?.[id]?.kind === 'statistic');
+}
+
+/** @param {CatalogueDocument | null | undefined} catalogue @param {(id: string) => boolean} wanted @returns {Set<string>} */
+function shownIds(catalogue, wanted) {
   const ids = new Set();
   for (const series of catalogue?.series || []) {
-    for (const map of [...(series.members || []), ...(series.local || [])]) if (map?.id) ids.add(map.id);
+    for (const map of [...(series.members || []), ...(series.local || [])]) if (map?.id && wanted(map.id)) ids.add(map.id);
   }
   return ids;
 }

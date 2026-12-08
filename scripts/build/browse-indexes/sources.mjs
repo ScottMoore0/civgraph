@@ -1,6 +1,7 @@
 // Stage: books, data entries, maps, elections and external sources -> Browse source records.
 import { normalizeLinks } from '../../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../../lib/source-availability.mjs';
+import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
@@ -133,14 +134,18 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       browseUrl: `/browse/sources/${encodeURIComponent(slugify(id))}`
     }));
   }
+  // A census statistic has one page, among the maps (owner, 8 Dec 2026); its old source address
+  // redirects there (core statistic-source-slug.mjs). Only one without that page (hidden) is here.
+  const statisticPages = new Set(maps.filter((map) => map.type === 'data-entry').map((map) => map.id));
   for (const entry of normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries)) {
+    if (statisticPages.has(entry.id)) continue;
     const id = `table:${entry.id || entry.slug || slugify(entry.title || entry.name)}`;
     sources.push(compactObject({
       id,
       slug: slugify(id),
       type: 'table',
       title: cleanText(entry.title || entry.name || id),
-      subtitle: compactJoin([entry.year, entry.provider, entry.category]),
+      subtitle: compactJoin([entry.year, normalizeArray(entry.provider).join(', '), entry.category]),
       category: entry.category || 'Tables',
       date: entry.date || entry.year || null,
       provider: normalizeArray(entry.provider || entry.providers),
@@ -148,7 +153,7 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       thumbnail: thumbnailForCandidates(thumbnailIds, [entry.layerId, entry.mapId, entry.sourceMapId, entry.geography, entry.id], entry.title || entry.name || id, 'table'),
       license: entry.source?.licence?.short || entry.source?.licence?.name || null,
       references: normalizeReferences(entry.references || entry.sources || entry.source),
-      downloads: normalizeLinks([entry.downloads, entry.sourceDownload, entry.file, entry.files, entry.csv ? `${CDN_BASE}/${String(entry.csv).replace(/^\/+/, '')}` : null].filter(Boolean)),
+      downloads: normalizeLinks([entry.downloads, entry.sourceDownload, entry.file, entry.files, ...statisticCsvs(entry).map((file) => `${CDN_BASE}/${file}`)].filter(Boolean)),
       browseUrl: `/browse/sources/${encodeURIComponent(slugify(id))}`
     }));
   }

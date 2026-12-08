@@ -72,6 +72,8 @@ try {
     geography: e['geography'],
     valueColumn: e['valueColumn'],
     joinKey: e['joinKey'],
+    // A statistic on a grouped map: its boundary maps, each with the join it does not share.
+    parts: /** @type {{ csv?: string }[] | undefined} */ (e['parts'])?.map((part) => ({ ...part, ...(part.csv ? { csv: `${SITE.dataOrigin}/${part.csv}` } : {}) })),
     // The tables are on the data host, as the map app reads them (cdnUrl); civgraph.net answers 404 (site QA 12 Nov).
     csv: e['csv'] ? `${SITE.dataOrigin}/${e['csv']}` : undefined,
     source: e['source'] || undefined,

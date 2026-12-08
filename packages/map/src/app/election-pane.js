@@ -114,9 +114,8 @@ export class ElectionPaneMethods {
       const timelineHeight = timeline && !timeline.classList.contains('hidden')
         ? timeline.getBoundingClientRect().height
         : 0;
-      // The party strip above the timeline (legend.js updatePartyStrip) comes out of the map too.
-      const strip = document.getElementById('electionPartyStrip');
-      const stripHeight = strip ? strip.getBoundingClientRect().height : 0;
+      // The strips above the timeline (legend.js: the parties, the statistics) come out of the map too.
+      const stripHeight = [...document.querySelectorAll('.pane--map > .test2-party-strip')].reduce((sum, strip) => sum + strip.getBoundingClientRect().height, 0);
       return Math.max(minPaneHeight, window.innerHeight - header - mapMin - timelineHeight - stripHeight - 6);
     };
     const isPhoneLayout = () => Boolean(window.matchMedia?.('(max-width: 768px)')?.matches);

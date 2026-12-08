@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/config/node';
-import { catalogueMapIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
+import { catalogueMapIds, catalogueStatisticIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
 
 const read = (rel) => JSON.parse(readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
 
@@ -15,8 +15,10 @@ test('the stamped map figure is the catalogue\'s, and its sections add up to it'
   const catalogue = read('data/catalogue/catalogue.json');
   const stats = read('data/database/site-stats.json').stats;
   const sections = catalogue.series.reduce((n, s) => n + s.members.length + (s.local?.length || 0), 0);
-  assert.equal(catalogueMapIds(catalogue).size, sections, 'a map is listed in two places, so the sections count it twice');
-  assert.equal(stats.publicMaps, sections, 'data/database/site-stats.json: run node scripts/build/build-site-stats.mjs');
+  assert.equal(catalogueMapIds(catalogue).size + catalogueStatisticIds(catalogue).size, sections, 'a map is listed in two places, so the sections count it twice');
+  assert.equal(stats.publicMaps, catalogueMapIds(catalogue).size, 'data/database/site-stats.json: run node scripts/build/build-site-stats.mjs');
+  // The statistics are counted apart from the maps (owner, 8 Dec 2026).
+  assert.equal(stats.statistics, catalogueStatisticIds(catalogue).size);
   assert.equal(stats.mapsToBeAdded, catalogueToBeAddedIds(catalogue).size);
 });
 
@@ -24,9 +26,11 @@ test('catalogueMapIds and catalogueToBeAddedIds', () => {
   const catalogue = { series: [
     { members: [{ id: 'a' }, { id: 'b' }], local: [{ id: 'c' }], todo: [{ id: 'd' }, { id: 'a' }] },
     { members: [{ id: 'e' }], todo: [{ id: 'd' }] },
+    { members: [{ id: 's' }] },
     {},
-  ] };
+  ], maps: { s: { kind: 'statistic' } } };
   assert.deepEqual([...catalogueMapIds(catalogue)], ['a', 'b', 'c', 'e']);
   assert.deepEqual([...catalogueToBeAddedIds(catalogue)], ['d']);
+  assert.deepEqual([...catalogueStatisticIds(catalogue)], ['s']);
   assert.equal(catalogueMapIds(null).size, 0);
 });

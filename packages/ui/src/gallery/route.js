@@ -327,10 +327,10 @@ const MAP_FRAME = {
 
 /** The map legend as app.updateMapLegend (packages/map/src/app/legend.js) writes it: the shell, then its body and summary. */
 function mapLegendMarkup() {
-  const { election, statistics } = LEGEND_SAMPLE;
+  const { election } = LEGEND_SAMPLE;
   const shell = legendShellHtml(true)
     .replace('<div class="test2-map-legend__body"></div>', `<div class="test2-map-legend__body">${legendBodyHtml(LEGEND_SAMPLE)}</div>`)
-    .replace('<span>Legend</span>', `<span>${escapeHtml(legendSummaryText(election, statistics))}</span>`);
+    .replace('<span>Legend</span>', `<span>${escapeHtml(legendSummaryText(election))}</span>`);
   return `<section class="test2-map-legend" aria-label="Map legend">${shell}</section>`;
 }
 

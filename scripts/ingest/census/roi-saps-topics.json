@@ -1,0 +1,1992 @@
+[
+ {
+  "key": "population",
+  "theme": "population",
+  "label": "Population present on census night",
+  "column": "Population",
+  "unit": "count",
+  "num": {
+   "2011": [
+    "T1_1AGETT"
+   ],
+   "2016": [
+    "T1_1AGETT"
+   ],
+   "2022": [
+    "T1_1AGETT"
+   ]
+  },
+  "den": null,
+  "denLabel": null,
+  "table": "T1_1",
+  "topic": "population-present",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ],
+  "changeTopic": "population-present-change",
+  "changeLabel": "Change in population present on census night"
+ },
+ {
+  "key": "population-density",
+  "theme": "population",
+  "label": "Population density per km²",
+  "column": "PeoplePerSqKm",
+  "unit": "density",
+  "num": {
+   "2011": [
+    "T1_1AGETT"
+   ],
+   "2016": [
+    "T1_1AGETT"
+   ],
+   "2022": [
+    "T1_1AGETT"
+   ]
+  },
+  "den": "area",
+  "denLabel": "km²",
+  "table": "T1_1",
+  "note": "People present on census night, divided by the area of the boundary map."
+ },
+ {
+  "key": "female-share",
+  "theme": "population",
+  "label": "Female population share",
+  "column": "Female",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T1_1AGETF"
+   ],
+   "2016": [
+    "T1_1AGETF"
+   ],
+   "2022": [
+    "T1_1AGETF"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T1_1",
+  "topic": "female-share",
+  "note": "Of people present on census night."
+ },
+ {
+  "key": "age-0-14",
+  "theme": "age",
+  "label": "Aged under 15",
+  "column": "Under15",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T1_1AGE0T",
+    "T1_1AGE1T",
+    "T1_1AGE2T",
+    "T1_1AGE3T",
+    "T1_1AGE4T",
+    "T1_1AGE5T",
+    "T1_1AGE6T",
+    "T1_1AGE7T",
+    "T1_1AGE8T",
+    "T1_1AGE9T",
+    "T1_1AGE10T",
+    "T1_1AGE11T",
+    "T1_1AGE12T",
+    "T1_1AGE13T",
+    "T1_1AGE14T"
+   ],
+   "2016": [
+    "T1_1AGE0T",
+    "T1_1AGE1T",
+    "T1_1AGE2T",
+    "T1_1AGE3T",
+    "T1_1AGE4T",
+    "T1_1AGE5T",
+    "T1_1AGE6T",
+    "T1_1AGE7T",
+    "T1_1AGE8T",
+    "T1_1AGE9T",
+    "T1_1AGE10T",
+    "T1_1AGE11T",
+    "T1_1AGE12T",
+    "T1_1AGE13T",
+    "T1_1AGE14T"
+   ],
+   "2022": [
+    "T1_1AGE0T",
+    "T1_1AGE1T",
+    "T1_1AGE2T",
+    "T1_1AGE3T",
+    "T1_1AGE4T",
+    "T1_1AGE5T",
+    "T1_1AGE6T",
+    "T1_1AGE7T",
+    "T1_1AGE8T",
+    "T1_1AGE9T",
+    "T1_1AGE10T",
+    "T1_1AGE11T",
+    "T1_1AGE12T",
+    "T1_1AGE13T",
+    "T1_1AGE14T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T1_1",
+  "note": "Of people present on census night.",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "age-15-24",
+  "theme": "age",
+  "label": "Aged 15–24",
+  "column": "Aged15To24",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T1_1AGE15T",
+    "T1_1AGE16T",
+    "T1_1AGE17T",
+    "T1_1AGE18T",
+    "T1_1AGE19T",
+    "T1_1AGE20_24T"
+   ],
+   "2016": [
+    "T1_1AGE15T",
+    "T1_1AGE16T",
+    "T1_1AGE17T",
+    "T1_1AGE18T",
+    "T1_1AGE19T",
+    "T1_1AGE20_24T"
+   ],
+   "2022": [
+    "T1_1AGE15T",
+    "T1_1AGE16T",
+    "T1_1AGE17T",
+    "T1_1AGE18T",
+    "T1_1AGE19T",
+    "T1_1AGE20_24T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T1_1",
+  "note": "Of people present on census night."
+ },
+ {
+  "key": "age-65-plus",
+  "theme": "age",
+  "label": "Aged 65 and over",
+  "column": "Aged65AndOver",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T1_1AGE65_69T",
+    "T1_1AGE70_74T",
+    "T1_1AGE75_79T",
+    "T1_1AGE80_84T",
+    "T1_1AGEGE_85T"
+   ],
+   "2016": [
+    "T1_1AGE65_69T",
+    "T1_1AGE70_74T",
+    "T1_1AGE75_79T",
+    "T1_1AGE80_84T",
+    "T1_1AGEGE_85T"
+   ],
+   "2022": [
+    "T1_1AGE65_69T",
+    "T1_1AGE70_74T",
+    "T1_1AGE75_79T",
+    "T1_1AGE80_84T",
+    "T1_1AGEGE_85T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T1_1",
+  "note": "Of people present on census night.",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "households",
+  "theme": "households",
+  "label": "Private households",
+  "column": "PrivateHouseholds",
+  "unit": "count",
+  "num": {
+   "2011": [
+    "T5_2_TH"
+   ],
+   "2016": [
+    "T5_2_TH"
+   ],
+   "2022": [
+    "T5_2_TH"
+   ]
+  },
+  "den": null,
+  "denLabel": null,
+  "table": "T5_2"
+ },
+ {
+  "key": "household-size",
+  "theme": "households",
+  "label": "Average household size",
+  "column": "PeoplePerHousehold",
+  "unit": "ratio",
+  "num": {
+   "2011": [
+    "T5_2_TP"
+   ],
+   "2016": [
+    "T5_2_TP"
+   ],
+   "2022": [
+    "T5_2_TP"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T5_2_TH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T5_2_TH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T5_2_TH"
+    ]
+   }
+  },
+  "denLabel": "private households",
+  "table": "T5_2",
+  "topic": "household-size",
+  "note": "People present on census night in private households."
+ },
+ {
+  "key": "one-person-households",
+  "theme": "households",
+  "label": "One-person households",
+  "column": "OnePersonHouseholds",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T5_2_1PH"
+   ],
+   "2016": [
+    "T5_2_1PH"
+   ],
+   "2022": [
+    "T5_2_1PH"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T5_2_TH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T5_2_TH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T5_2_TH"
+    ]
+   }
+  },
+  "denLabel": "private households",
+  "table": "T5_2",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "one-parent-families",
+  "theme": "households",
+  "label": "One-parent families, of families with children",
+  "column": "OneParentFamilies",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T4_3FTLM",
+    "T4_3FTLF"
+   ],
+   "2016": [
+    "T4_3FOPMCT",
+    "T4_3FOPFCT"
+   ],
+   "2022": [
+    "T4_3FOPMCT",
+    "T4_3FOPFCT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T4_3FTC",
+     "T4_3FTLM",
+     "T4_3FTLF"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T4_3FCCT",
+     "T4_3FOPMCT",
+     "T4_3FOPFCT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T4_3FCCT",
+     "T4_3FOPMCT",
+     "T4_3FOPFCT"
+    ]
+   }
+  },
+  "denLabel": "families with children of any age",
+  "table": "T4_3",
+  "note": "Children of any age living with their parents."
+ },
+ {
+  "key": "no-internet",
+  "theme": "households",
+  "label": "Households with no internet access",
+  "column": "NoInternet",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T15_3_N"
+   ],
+   "2016": [
+    "T15_3_N"
+   ],
+   "2022": [
+    "T15_2_NO"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T15_3_T"
+    ],
+    "notStated": [
+     "T15_3_NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T15_3_T"
+    ],
+    "notStated": [
+     "T15_3_NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T15_2_T"
+    ],
+    "notStated": [
+     "T15_2_NS"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": {
+   "2011": "T15_3",
+   "2016": "T15_3",
+   "2022": "T15_2"
+  },
+  "changed2022": {
+   "label": "Households with no internet connection",
+   "note": "Asked differently before 2022."
+  }
+ },
+ {
+  "key": "home-owned",
+  "theme": "housing",
+  "label": "Homes owned outright or with a mortgage",
+  "column": "Owned",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T6_3_OOMH",
+    "T6_3_OCNMH"
+   ],
+   "2016": [
+    "T6_3_OMLH",
+    "T6_3_OOH"
+   ],
+   "2022": [
+    "T6_3_OMLH",
+    "T6_3_OOH"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": "T6_3",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "home-rented-private",
+  "theme": "housing",
+  "label": "Homes rented from a private landlord",
+  "column": "PrivateRented",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T6_3_RPLH"
+   ],
+   "2016": [
+    "T6_3_RPLH"
+   ],
+   "2022": [
+    "T6_3_RPLH"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": "T6_3",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "home-rented-social",
+  "theme": "housing",
+  "label": "Homes rented from a council or housing body",
+  "column": "SocialRented",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T6_3_RLAH",
+    "T6_3_RVBH"
+   ],
+   "2016": [
+    "T6_3_RLAH",
+    "T6_3_RVCHBH"
+   ],
+   "2022": [
+    "T6_3_RLAH",
+    "T6_3_RVCHBH"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_3_TH"
+    ],
+    "notStated": [
+     "T6_3_NSH"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": "T6_3",
+  "note": "Local authority, voluntary and co-operative landlords."
+ },
+ {
+  "key": "flats",
+  "theme": "housing",
+  "label": "Households in a flat, apartment or bedsit",
+  "column": "Flats",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T6_1_FA_H",
+    "T6_1_BS_H"
+   ],
+   "2016": [
+    "T6_1_FA_H",
+    "T6_1_BS_H"
+   ],
+   "2022": [
+    "T6_1_FA_H",
+    "T6_1_BS_H"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T6_1_TH"
+    ],
+    "notStated": [
+     "T6_1_NS_H"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T6_1_TH"
+    ],
+    "notStated": [
+     "T6_1_NS_H"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_1_TH"
+    ]
+   }
+  },
+  "denLabel": "private households",
+  "table": "T6_1"
+ },
+ {
+  "key": "built-before-1919",
+  "theme": "housing",
+  "label": "Homes built before 1919",
+  "column": "BuiltBefore1919",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T6_2_PRE19H"
+   ],
+   "2016": [
+    "T6_2_PRE19H"
+   ],
+   "2022": [
+    "T6_2_PRE19H"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T6_2_TH"
+    ],
+    "notStated": [
+     "T6_2_NSH"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T6_2_TH"
+    ],
+    "notStated": [
+     "T6_2_NSH"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_2_TH"
+    ],
+    "notStated": [
+     "T6_2_NSH"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": "T6_2"
+ },
+ {
+  "key": "vacant-dwellings",
+  "theme": "housing",
+  "label": "Vacant homes (not holiday homes)",
+  "column": "Vacant",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T6_8_OVD"
+   ],
+   "2022": [
+    "T6_8_OVD"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T6_8_T"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_8_T"
+    ]
+   }
+  },
+  "denLabel": "permanent dwellings",
+  "table": "T6_8",
+  "note": "Recorded by census staff on census night. Homes whose residents were away are not counted as vacant."
+ },
+ {
+  "key": "holiday-homes",
+  "theme": "housing",
+  "label": "Empty holiday homes",
+  "column": "HolidayHomes",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T6_8_UHH"
+   ],
+   "2022": [
+    "T6_8_UHH"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T6_8_T"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T6_8_T"
+    ]
+   }
+  },
+  "denLabel": "permanent dwellings",
+  "table": "T6_8",
+  "note": "Holiday homes with nobody in them on census night."
+ },
+ {
+  "key": "born-outside-ireland-uk",
+  "theme": "birthplace",
+  "label": "Born outside Ireland and the UK",
+  "column": "BornOutsideIrelandUK",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_1PLBP",
+    "T2_1LTBP",
+    "T2_1EUBP",
+    "T2_1RWBP"
+   ],
+   "2016": [
+    "T2_1PLBP",
+    "T2_1LTBP",
+    "T2_1EUBP",
+    "T2_1RWBP"
+   ],
+   "2022": [
+    "T2_1PLBP",
+    "T2_1INBP",
+    "T2_1EUBP",
+    "T2_1RWBP"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_1TBP"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_1",
+  "topic": "born-outside-ireland-uk",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "born-in-uk",
+  "theme": "birthplace",
+  "label": "Born in the UK, including Northern Ireland",
+  "column": "BornInUK",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_1UKBP"
+   ],
+   "2016": [
+    "T2_1UKBP"
+   ],
+   "2022": [
+    "T2_1UKBP"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_1TBP"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_1"
+ },
+ {
+  "key": "non-irish",
+  "theme": "identity",
+  "label": "Nationality not Irish",
+  "column": "NotIrish",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_1UKN",
+    "T2_1PLN",
+    "T2_1LTN",
+    "T2_1EUN",
+    "T2_1RWN"
+   ],
+   "2016": [
+    "T2_1UKN",
+    "T2_1PLN",
+    "T2_1LTN",
+    "T2_1EUN",
+    "T2_1RWN"
+   ],
+   "2022": [
+    "T2_1UKC",
+    "T2_1PLC",
+    "T2_1INC",
+    "T2_1EUC",
+    "T2_1RWC"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_1TN"
+    ],
+    "notStated": [
+     "T2_1NSN"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_1TN"
+    ],
+    "notStated": [
+     "T2_1NSN"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_1TC"
+    ],
+    "notStated": [
+     "T2_1NSC"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_1",
+  "note": "People with Irish and another nationality count as Irish.",
+  "changed2022": {
+   "label": "Citizenship not Irish",
+   "note": "People with Irish and another citizenship count as Irish. Before 2022 the question was about nationality."
+  }
+ },
+ {
+  "key": "white-irish",
+  "theme": "ethnicity",
+  "label": "White Irish",
+  "column": "WhiteIrish",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_2WI"
+   ],
+   "2016": [
+    "T2_2WI"
+   ],
+   "2022": [
+    "T2_2WI"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_2",
+  "changed2022": {
+   "label": "White Irish (2022 question)",
+   "note": "The question and its list of groups changed in 2022."
+  }
+ },
+ {
+  "key": "irish-traveller",
+  "theme": "ethnicity",
+  "label": "Irish Traveller",
+  "column": "IrishTraveller",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_2WIT"
+   ],
+   "2016": [
+    "T2_2WIT"
+   ],
+   "2022": [
+    "T2_2WIT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_2",
+  "changed2022": {
+   "label": "Irish Traveller (2022 question)",
+   "note": "The question and its list of groups changed in 2022."
+  }
+ },
+ {
+  "key": "black",
+  "theme": "ethnicity",
+  "label": "Black or Black Irish",
+  "column": "Black",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_2BBI"
+   ],
+   "2016": [
+    "T2_2BBI"
+   ],
+   "2022": [
+    "T2_2BBI"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_2",
+  "changed2022": {
+   "label": "Black or Black Irish (2022 question)",
+   "note": "The question and its list of groups changed in 2022."
+  }
+ },
+ {
+  "key": "asian",
+  "theme": "ethnicity",
+  "label": "Asian or Asian Irish",
+  "column": "Asian",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_2AAI"
+   ],
+   "2016": [
+    "T2_2AAI"
+   ],
+   "2022": [
+    "T2_2AAI"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_2T"
+    ],
+    "notStated": [
+     "T2_2NS"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_2",
+  "changed2022": {
+   "label": "Asian or Asian Irish (2022 question)",
+   "note": "The question and its list of groups changed in 2022."
+  }
+ },
+ {
+  "key": "catholic",
+  "theme": "religion",
+  "label": "Catholic",
+  "column": "Catholic",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_4CA"
+   ],
+   "2016": [
+    "T2_4CA"
+   ],
+   "2022": [
+    "T2_4CA"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T2_4",
+  "changed2022": {
+   "label": "Catholic (2022 question)",
+   "note": "The question changed in 2022 to “What is your religion, if any?”, with “No religion” first."
+  },
+  "change": [
+   "2011–2016"
+  ]
+ },
+ {
+  "key": "no-religion",
+  "theme": "religion",
+  "label": "No religion",
+  "column": "NoReligion",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_4NR"
+   ],
+   "2016": [
+    "T2_4NR"
+   ],
+   "2022": [
+    "T2_4NR"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_4T"
+    ],
+    "notStated": [
+     "T2_4NS"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T2_4",
+  "changed2022": {
+   "label": "No religion (2022 question)",
+   "note": "The question changed in 2022 to “What is your religion, if any?”, with “No religion” first."
+  },
+  "change": [
+   "2011–2016"
+  ]
+ },
+ {
+  "key": "irish-speakers",
+  "theme": "language",
+  "label": "Can speak Irish",
+  "column": "IrishSpeakers",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T3_1YES"
+   ],
+   "2016": [
+    "T3_1YES"
+   ],
+   "2022": [
+    "T3_1YES"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T3_1T"
+    ],
+    "notStated": [
+     "T3_1NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T3_1T"
+    ],
+    "notStated": [
+     "T3_1NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T3_1T"
+    ],
+    "notStated": [
+     "T3_1NS"
+    ]
+   }
+  },
+  "denLabel": "people aged 3 and over",
+  "table": "T3_1",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "irish-daily",
+  "theme": "language",
+  "label": "Speak Irish daily outside education",
+  "column": "IrishDaily",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T3_2DIDOT",
+    "T3_2DOEST"
+   ],
+   "2022": [
+    "T3_2DIDOT",
+    "T3_2DOEST"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T3_1T"
+    ],
+    "notStated": [
+     "T3_1NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T3_1T"
+    ],
+    "notStated": [
+     "T3_1NS"
+    ]
+   }
+  },
+  "denLabel": "people aged 3 and over",
+  "table": "T3_2"
+ },
+ {
+  "key": "other-language-home",
+  "theme": "language",
+  "label": "Speak a language other than English or Irish at home",
+  "column": "OtherLanguage",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T2_5T"
+   ],
+   "2016": [
+    "T2_5T"
+   ],
+   "2022": [
+    "T2_5T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T2_1TBP"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T2_1TBP"
+    ]
+   }
+  },
+  "denLabel": "usual residents in the State on census night",
+  "table": "T2_5"
+ },
+ {
+  "key": "good-health",
+  "theme": "health",
+  "label": "Good or very good health",
+  "column": "GoodHealth",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T12_3VGT",
+    "T12_3GT"
+   ],
+   "2016": [
+    "T12_3_VGT",
+    "T12_3_GT"
+   ],
+   "2022": [
+    "T12_3_VGT",
+    "T12_3_GT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T12_3TT"
+    ],
+    "notStated": [
+     "T12_3NST"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T12_3_TT"
+    ],
+    "notStated": [
+     "T12_3_NST"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T12_3_TT"
+    ],
+    "notStated": [
+     "T12_3_NST"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T12_3",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "disability",
+  "theme": "health",
+  "label": "With a disability",
+  "column": "Disability",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T12_1AGET"
+   ],
+   "2016": [
+    "T12_1_T"
+   ],
+   "2022": [
+    "T12_1_T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T12_1",
+  "note": "The table does not give the number who did not answer.",
+  "changed2022": {
+   "label": "With a disability, to any extent",
+   "note": "Long-lasting conditions and difficulties “to some extent” are counted from 2022, so earlier censuses cannot be compared. The table does not give the number who did not answer."
+  }
+ },
+ {
+  "key": "carers",
+  "theme": "health",
+  "label": "Give regular unpaid care",
+  "column": "Carers",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T12_2TM",
+    "T12_2TF"
+   ],
+   "2016": [
+    "T12_2_T"
+   ],
+   "2022": [
+    "T12_2_T"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T1_1AGETT"
+    ]
+   }
+  },
+  "denLabel": "people present on census night",
+  "table": "T12_2",
+  "note": "The table does not give the number who did not answer.",
+  "changed2022": {
+   "label": "Give regular unpaid care or support",
+   "note": "The question was widened in 2022, so earlier censuses cannot be compared. The table does not give the number who did not answer."
+  }
+ },
+ {
+  "key": "primary-education",
+  "theme": "education",
+  "label": "No more than primary education",
+  "column": "PrimaryOrLess",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T10_4_NFT",
+    "T10_4_PT"
+   ],
+   "2016": [
+    "T10_4_NFT",
+    "T10_4_PT"
+   ],
+   "2022": [
+    "T10_4_NFT",
+    "T10_4_PT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   }
+  },
+  "denLabel": "people aged 15 and over who have finished education",
+  "table": "T10_4"
+ },
+ {
+  "key": "degree",
+  "theme": "education",
+  "label": "Honours degree or higher",
+  "column": "Degree",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T10_4_HDPQT",
+    "T10_4_PDT",
+    "T10_4_DT"
+   ],
+   "2016": [
+    "T10_4_HDPQT",
+    "T10_4_PDT",
+    "T10_4_DT"
+   ],
+   "2022": [
+    "T10_4_HDPQT",
+    "T10_4_PDT",
+    "T10_4_DT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T10_4_TT"
+    ],
+    "notStated": [
+     "T10_4_NST"
+    ]
+   }
+  },
+  "denLabel": "people aged 15 and over who have finished education",
+  "table": "T10_4",
+  "note": "Includes professional qualifications of honours degree level.",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ]
+ },
+ {
+  "key": "at-work",
+  "theme": "work",
+  "label": "At work, of people aged 15 and over",
+  "column": "AtWork",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T8_1_WT"
+   ],
+   "2016": [
+    "T8_1_WT"
+   ],
+   "2022": [
+    "T8_1_WT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T8_1_TT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T8_1_TT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T8_1_TT"
+    ]
+   }
+  },
+  "denLabel": "people aged 15 and over",
+  "table": "T8_1",
+  "note": "How people described their own situation."
+ },
+ {
+  "key": "unemployed",
+  "theme": "work",
+  "label": "Unemployed, of the labour force",
+  "column": "Unemployed",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T8_1_LFFJT",
+    "T8_1_ULGUPJT"
+   ],
+   "2016": [
+    "T8_1_LFFJT",
+    "T8_1_ULGUPJT"
+   ],
+   "2022": [
+    "T8_1_LFFJT",
+    "T8_1_STUT",
+    "T8_1_LTUT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T8_1_WT",
+     "T8_1_LFFJT",
+     "T8_1_ULGUPJT"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T8_1_WT",
+     "T8_1_LFFJT",
+     "T8_1_ULGUPJT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T8_1_WT",
+     "T8_1_LFFJT",
+     "T8_1_STUT",
+     "T8_1_LTUT"
+    ]
+   }
+  },
+  "denLabel": "people at work, unemployed or looking for a first job",
+  "table": "T8_1",
+  "note": "How people described their own situation, not the official unemployment rate."
+ },
+ {
+  "key": "farming",
+  "theme": "work",
+  "label": "Work in farming, forestry or fishing",
+  "column": "Farming",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T14_1_AFFM",
+    "T14_1_AFFF"
+   ],
+   "2016": [
+    "T14_1_AFFT"
+   ],
+   "2022": [
+    "T14_1_AFFT"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T14_1_TM",
+     "T14_1_TF"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T14_1_TT"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T14_1_TT"
+    ]
+   }
+  },
+  "denLabel": "people at work",
+  "table": "T14_1"
+ },
+ {
+  "key": "commute-car",
+  "theme": "travel",
+  "label": "Go to work by car",
+  "column": "CarToWork",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T11_1_CDW",
+    "T11_1_CPW"
+   ],
+   "2022": [
+    "T11_1_CDW",
+    "T11_1_CPW"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   }
+  },
+  "denLabel": "people at work",
+  "table": "T11_1",
+  "note": "Drivers and passengers; vans not counted."
+ },
+ {
+  "key": "commute-public-transport",
+  "theme": "travel",
+  "label": "Go to work by bus or train",
+  "column": "BusOrTrainToWork",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T11_1_BUW",
+    "T11_1_TDLW"
+   ],
+   "2022": [
+    "T11_1_BUW",
+    "T11_1_TDLW"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   }
+  },
+  "denLabel": "people at work",
+  "table": "T11_1",
+  "note": "Includes coaches, the DART and Luas."
+ },
+ {
+  "key": "commute-walk-cycle",
+  "theme": "travel",
+  "label": "Walk or cycle to work",
+  "column": "WalkOrCycleToWork",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T11_1_FW",
+    "T11_1_BIW"
+   ],
+   "2022": [
+    "T11_1_FW",
+    "T11_1_BIW"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   }
+  },
+  "denLabel": "people at work",
+  "table": "T11_1"
+ },
+ {
+  "key": "work-from-home",
+  "theme": "travel",
+  "label": "Work mainly at or from home",
+  "column": "WorkMainlyFromHome",
+  "unit": "percent",
+  "num": {
+   "2016": [
+    "T11_1_WMFHW"
+   ],
+   "2022": [
+    "T11_1_WMFHW"
+   ]
+  },
+  "den": {
+   "2016": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T11_1_TW"
+    ],
+    "notStated": [
+     "T11_1_NSW"
+    ]
+   }
+  },
+  "denLabel": "people at work",
+  "table": "T11_1"
+ },
+ {
+  "key": "long-journey",
+  "theme": "travel",
+  "label": "Journey of an hour or more to work or education",
+  "column": "JourneyHourOrMore",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T11_3_D5",
+    "T11_3_D6"
+   ],
+   "2016": [
+    "T11_3_D5",
+    "T11_3_D6"
+   ],
+   "2022": [
+    "T11_3_D5",
+    "T11_3_D6"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T11_3_T"
+    ],
+    "notStated": [
+     "T11_3_NS"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T11_3_T"
+    ],
+    "notStated": [
+     "T11_3_NS"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T11_3_T"
+    ],
+    "notStated": [
+     "T11_3_NS"
+    ]
+   }
+  },
+  "denLabel": "people aged 5 and over who travel to work, school or college",
+  "table": "T11_3"
+ },
+ {
+  "key": "no-car",
+  "theme": "travel",
+  "label": "Households with no car or van",
+  "column": "NoCar",
+  "unit": "percent",
+  "num": {
+   "2011": [
+    "T15_1_NC"
+   ],
+   "2016": [
+    "T15_1_NC"
+   ],
+   "2022": [
+    "T15_1_NC"
+   ]
+  },
+  "den": {
+   "2011": {
+    "of": [
+     "T15_1_NC",
+     "T15_1_1C",
+     "T15_1_2C",
+     "T15_1_3C",
+     "T15_1_GE4C"
+    ]
+   },
+   "2016": {
+    "of": [
+     "T15_1_NC",
+     "T15_1_1C",
+     "T15_1_2C",
+     "T15_1_3C",
+     "T15_1_GE4C"
+    ]
+   },
+   "2022": {
+    "of": [
+     "T15_1_NC",
+     "T15_1_1C",
+     "T15_1_2C",
+     "T15_1_3C",
+     "T15_1_GE4C"
+    ]
+   }
+  },
+  "denLabel": "permanent private households",
+  "table": "T15_1",
+  "topic": "no-car",
+  "change": [
+   "2011–2016",
+   "2016–2022"
+  ],
+  "answered": true
+ }
+]

@@ -329,19 +329,42 @@ class UIController {
      * catalogueNextRequested() -- on the test site only, until it is approved. Loaded on demand,
      * so the live pane carries none of its code.
      */
+    /** The rebuilt catalogue, made once however many ask: each listens to the page's history. @this {UIControllerThis} */
+    async _catalogueNextReady() {
+        if (this._catalogueNext) return;
+        this._catalogueNextLoading = this._catalogueNextLoading || import('./catalogue/index.js')
+            .then(({ CatalogueNext }) => { this._catalogueNext = new CatalogueNext(this); });
+        await this._catalogueNextLoading;
+    }
+
     /** @param {HtmlElementRoot} container @param {{ query?: string }} [options] @this {UIControllerThis} */
     async _renderCatalogueNext(container, options = {}) {
-        if (!this._catalogueNext) {
-            // One instance however many renders ask at once: each listens to the page's history.
-            this._catalogueNextLoading = this._catalogueNextLoading || import('./catalogue/index.js')
-                .then(({ CatalogueNext }) => { this._catalogueNext = new CatalogueNext(this); });
-            await this._catalogueNextLoading;
-        }
+        await this._catalogueNextReady();
         container.classList.remove('catalogue-flat-view--search', 'catalogue-flat-view--book-viewer');
         // Made by the import above.
         await /** @type {import('./catalogue/index.js').CatalogueNext} */ (this._catalogueNext).render(container, options);
         container.dataset['rendered'] = 'next';
         return true;
+    }
+
+    /** A statistic's subject and choices, once the catalogue has loaded, for the strip under the map. @param {string} id @this {UIControllerThis} */
+    statisticCard(id) { return this._catalogueNext?.statisticCard(id) || null; }
+
+    /** Another place, year or area, chosen in the strip. @param {string} id @param {string} from @this {UIControllerThis} */
+    changeStatistic(id, from) { return this._catalogueNext?.changeStatistic(id, from); }
+
+    /** The strip's menu for a statistic. @param {HTMLElement} anchor @param {string} id @param {import('./catalogue/statistics.js').StripActions} strip @this {UIControllerThis} */
+    async openStatisticMenu(anchor, id, strip) {
+        await this.loadStatisticCards();
+        // A phone that has not opened the catalogue yet: the menu and the compare bar are the catalogue's.
+        if (!this._catalogueNext?.root) await this.renderFlatView();
+        this._catalogueNext?.openStatisticMenu(anchor, id, strip);
+    }
+
+    /** Load the catalogue for the strip's choices, without drawing it. @this {UIControllerThis} */
+    async loadStatisticCards() {
+        await this._catalogueNextReady();
+        await this._catalogueNext?.load().catch(() => {});
     }
 
     /** The rebuilt catalogue's current view, for the page address (app.updateURLState). @this {UIControllerThis} */

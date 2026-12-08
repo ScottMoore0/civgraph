@@ -12,8 +12,13 @@
  *                        whose tiles do not carry the CSV's key at all (wards-1972: the
  *                        CSV is keyed by W72_ID, the tiles carry civ_fid)
  *
- * The figures are put into classes (equal steps across entry.domain, or log steps when
- * entry.logarithmic), and each class takes a colour from entry.ramp. The map is coloured
+ *
+ * A statistic on a grouped map (eds-2022: four provinces) lists the group's maps in entry.parts,
+ * one item a boundary map; a part takes the entry's csv and join unless it has its own
+ * (overlayParts). The parts are loaded and taken off together, under one set of classes.
+ *
+ * The figures are put into classes (statistic-classes.mjs: entry.breaks, or round limits fitted to
+ * the figures), and each class takes a colour from entry.ramp. The map is coloured
  * with one MapLibre `match` expression from the joined key to its class colour, so the
  * colouring holds at every zoom and on every tile as it arrives, with no per-feature state.
  *
@@ -23,6 +28,7 @@
 import { CENSUS_NO_DATA_FILL, CENSUS_RAMPS, MAP_COLOURS } from './views/colours.mjs';
 
 import { siteNumber } from '../../core/src/format.js';
+import { roundTo, statisticClasses } from './statistic-classes.mjs';
 
 /** @typedef {{ name: string, short: string, url: string }} Licence */
 
@@ -50,17 +56,34 @@ import { siteNumber } from '../../core/src/format.js';
  *   classLabels?: string[],
  *   licence?: string | Licence,
  *   source?: { licence?: string | Licence, title?: string, url?: string },
- *   joinCrosswalk?: string
+ *   joinCrosswalk?: string,
+ *   parts?: OverlayPart[],
+ *   breaks?: number[],
+ *   legendNote?: string,
+ *   noFigureNote?: string,
+ *   topic?: string,
+ *   topicLabel?: string,
+ *   theme?: string,
+ *   year?: number,
+ *   period?: string,
+ *   areaType?: string,
+ *   jurisdiction?: 'ni' | 'roi' | 'ireland',
+ *   table?: string,
+ *   unit?: 'percent' | 'count' | 'density' | 'ratio' | 'index' | 'years' | 'pounds' | 'euro' | 'rate' | 'change',
+ *   estimate?: boolean,
+ *   provider?: string | string[]
  * }} CensusEntry
  */
+/** A boundary map a statistic is drawn on, and how its figures join to it. @typedef {{ geography: string, joinKey?: string, csv?: string, csvKeyColumn?: string, joinCrosswalk?: string }} OverlayPart */
 
 /**
  * One row of a statistic's CSV (parseCsv), by column name.
  * @typedef {Record<string, unknown>} CsvRow
  */
 /**
- * One class of the overlay's legend: values from min (inclusive) to max (exclusive).
- * @typedef {{ min: number, max: number, colour: string, label: string }} OverlayClass
+ * One class of the overlay's legend: values from min (inclusive) to max (exclusive), once
+ * rounded to `decimals` places, the precision its label shows.
+ * @typedef {{ min: number, max: number, decimals: number, colour: string, label: string, from?: string }} OverlayClass
  */
 /** @typedef {ReturnType<typeof joinRows>} JoinedRows */
 
@@ -151,31 +174,6 @@ export function toNumber(raw) {
 /** @param {unknown} column */
 export function isPercentColumn(column) {
   return /(_pct$|percent|%)/i.test(String(column || ''));
-}
-
-/**
- * Round a class break to a figure a reader can take in: 2 significant figures, or whole.
- * @param {number} value
- * @param {number} step
- */
-function niceBreak(value, step) {
-  if (!Number.isFinite(value)) return value;
-  if (value === 0) return 0;
-  const mag = 10 ** Math.floor(Math.log10(Math.abs(step || value)));
-  const unit = Math.abs(step || value) / mag < 2.5 ? mag / 10 : mag / 2;
-  return Number((Math.round(value / unit) * unit).toPrecision(12));
-}
-
-/** @param {number[]} values */
-function decimalsFor(values) {
-  let d = 0;
-  for (const v of values) {
-    if (!Number.isFinite(v)) continue;
-    const s = String(Number(v.toPrecision(12)));
-    const dot = s.indexOf('.');
-    if (dot >= 0) d = Math.max(d, s.length - dot - 1);
-  }
-  return Math.min(d, 3);
 }
 
 /**
@@ -286,71 +284,101 @@ export function columnLabel(column) {
   return pct ? `${words} (%)` : words;
 }
 
+/** Whether a statistic's figures are percentages. @param {CensusEntry | null | undefined} entry */
+export function isPercentEntry(entry) {
+  return entry?.unit === 'percent' || isPercentColumn(entry?.valueColumn);
+}
+
+/** The ramp for figures either side of zero. */
+const CHANGE_RAMP = 'change';
+
+/** Ramps whose middle colour means the middle of entry.domain, so a class is coloured by its value, in classes of this size. */
+const VALUE_RAMPS = new Map([['protestant-catholic', 10]]);
+
 /**
- * The classes a statistic is drawn in. Equal steps across entry.domain (log steps when
- * entry.logarithmic); an integer scale of up to 12 values (a decile) is one class a value.
- * The first and last classes are open: a figure outside the domain falls into them.
+ * The classes a statistic is drawn in: one a value for a decile or a named scale; else
+ * entry.breaks, or round limits fitted to the figures (statistic-classes.mjs). With no figures
+ * given, the limits are fitted to an even spread over entry.domain.
  * @param {CensusEntry | null | undefined} entry
+ * @param {number[]} [figures]
  * @returns {OverlayClass[]}
  */
-export function overlayClasses(entry) {
+export function overlayClasses(entry, figures = []) {
   const [lo, hi] = /** @type {[number, number]} */ ((Array.isArray(entry?.domain) ? entry.domain : [0, 1]).map(Number));
   const ramp = entry?.ramp || 'viridis';
-  const percent = isPercentColumn(entry?.valueColumn);
   const span = hi - lo;
   // entry.classLabels names the values of a categorical scale (Pobal's eight HP categories):
   // one class a value, labelled "1 Extremely disadvantaged (below -30)".
   const named = Array.isArray(entry?.classLabels) ? entry.classLabels : null;
-  if (Number.isInteger(lo) && Number.isInteger(hi) && span > 0 && span <= 11 && (named || /decile|quintile|band|class/i.test(entry?.valueColumn || ''))) {
-    const n = span + 1;
-    return /** @type {{ min: number; max: number; colour: string; label: string; }[]} */ (Array.from({ length: n }, (_, i) => ({
-      min: lo + i - 0.5,
-      max: lo + i + 0.5,
-      colour: rampSample(ramp, n === 1 ? 0 : i / (n - 1)),
+  if (Number.isInteger(lo) && Number.isInteger(hi) && span > 0 && span <= 11 && (named || (!entry?.breaks && /(decile|quintile|band|category)$/i.test(entry?.valueColumn || '') && figures.every(Number.isInteger)))) {
+    return Array.from({ length: span + 1 }, (_, i) => ({
+      min: lo + i,
+      max: lo + i + 1,
+      decimals: 0,
+      colour: /** @type {string} */ (rampSample(ramp, i / span)),
       label: named?.[i] ? `${lo + i} ${named[i]}` : String(lo + i)
-    })));
+    }));
   }
-  const n = Math.max(2, Math.min(10, Number(entry?.classCount) || (lo === 0 && hi === 100 ? 10 : 6)));
-  const log = Boolean(entry?.logarithmic) && lo > 0 && hi > 0;
-  const raw = Array.from({ length: n + 1 }, (_, i) => (log
-    ? Math.exp(Math.log(lo) + ((Math.log(hi) - Math.log(lo)) * i) / n)
-    : lo + (span * i) / n));
-  const edges = raw.map((v, i) => {
-    if (i === 0 || i === n) return v;
-    const step = log ? v * 0.25 : span / n;
-    return niceBreak(v, step);
+  const values = figures.length ? figures : Array.from({ length: 101 }, (_, i) => (entry?.logarithmic && lo > 0 ? lo * (hi / lo) ** (i / 100) : lo + (span * i) / 100));
+  const percent = isPercentEntry(entry);
+  const classes = statisticClasses(values, {
+    breaks: entry?.breaks,
+    form: percent ? 'percent' : entry?.unit === 'pounds' || entry?.unit === 'euro' ? entry.unit : 'plain',
+    whole: entry?.unit === 'count' || (!percent && figures.length > 0 && figures.every(Number.isInteger)),
+    signed: entry?.unit === 'change',
+    skewed: Boolean(entry?.logarithmic),
+    most: entry?.classCount,
+    step: VALUE_RAMPS.get(ramp)
   });
-  const decimals = decimalsFor(edges.slice(1, -1));
-  /** @param {number} v */
-  const fmt = (v) => formatNumber(v, { decimals, percent });
-  return /** @type {{ min: number; max: number; colour: string; label: string; }[]} */ (Array.from({ length: n }, (_, i) => {
-    const min = i === 0 ? -Infinity : edges[i];
-    const max = i === n - 1 ? Infinity : edges[i + 1];
-    let label;
-    if (i === 0) label = `Under ${fmt(/** @type {number} */ (edges[1]))}`;
-    else if (i === n - 1) label = `${fmt(/** @type {number} */ (edges[i]))} and over`;
-    else label = `${fmt(/** @type {number} */ (edges[i]))} to under ${fmt(/** @type {number} */ (edges[i + 1]))}`;
-    return { min, max, colour: rampSample(ramp, i / (n - 1)), label };
-  }));
+  const furthest = Math.max(2, ...classes.map((cls) => Math.abs(cls.side || 0)));
+  return classes.map(({ min, max, decimals, label, from, side }, i) => {
+    // A value ramp: by where the class lies in the domain. Either side of zero: by how many
+    // classes from zero. Otherwise: low to high.
+    const at = VALUE_RAMPS.has(ramp) ? ((Math.max(min, lo) + Math.min(max, hi)) / 2 - lo) / span
+      : side !== null ? 0.5 + side / furthest / 2
+        : classes.length === 1 ? 0.5 : i / (classes.length - 1);
+    const colour = /** @type {string} */ (rampSample(side !== null && !VALUE_RAMPS.has(ramp) ? CHANGE_RAMP : ramp, at));
+    return { min, max, decimals, colour, label, from };
+  });
 }
 
 /**
+ * The class a figure is in, or -1 when it is no figure.
  * @param {OverlayClass[]} classes
  * @param {unknown} value
  */
 export function classIndexFor(classes, value) {
   const n = toNumber(value);
   if (!Number.isFinite(n) || !classes.length) return -1;
-  for (let i = 0; i < classes.length; i += 1) {
-    if (n >= /** @type {OverlayClass} */ (classes[i]).min && n < /** @type {OverlayClass} */ (classes[i]).max) return i;
-  }
-  return n < /** @type {OverlayClass} */ (classes[0]).min ? 0 : classes.length - 1;
+  const rounded = roundTo(n, /** @type {OverlayClass} */ (classes[0]).decimals);
+  const i = classes.findIndex((cls) => rounded < cls.max);
+  return i < 0 ? classes.length - 1 : i;
+}
+
+/**
+ * The boundary maps a statistic is drawn on, each with its whole join: entry.parts, or the entry's
+ * own geography.
+ * @param {CensusEntry} entry
+ * @returns {Array<{ geography: string, joinKey: string, csv: string, csvKeyColumn: string, joinCrosswalk: string }>}
+ */
+export function overlayParts(entry) {
+  const parts = entry.parts?.length ? entry.parts : [{ geography: entry.geography }];
+  return parts.map((part) => {
+    const joinKey = part.joinKey || entry.joinKey;
+    return {
+      geography: part.geography,
+      joinKey,
+      csv: part.csv || entry.csv || '',
+      csvKeyColumn: part.csvKeyColumn || entry.csvKeyColumn || joinKey,
+      joinCrosswalk: part.joinCrosswalk || entry.joinCrosswalk || ''
+    };
+  });
 }
 
 /**
  * Join a statistic's rows to its tiles. Returns the tile property to match on and, per row,
- * the tile value it is drawn under. `crosswalk` is the parsed entry.joinCrosswalk, if any.
- * @param {CensusEntry} entry
+ * the tile value it is drawn under. `crosswalk` is the parsed joinCrosswalk, if any.
+ * @param {{ joinKey: string, csvKeyColumn?: string }} entry  the entry, or one of its parts (overlayParts)
  * @param {CsvRow[]} rows
  * @param {{ tileKey?: string, map?: { [key: string]: unknown } } | null} [crosswalk]
  */
@@ -372,12 +400,24 @@ export function joinRows(entry, rows, crosswalk = null) {
 }
 
 /**
+ * Every area's figure, once: parts that share a CSV share its rows.
+ * @param {CensusEntry} entry
+ * @param {JoinedRows[]} joins  one a part
+ * @returns {number[]}
+ */
+export function overlayFigures(entry, joins) {
+  /** @type {Set<CsvRow>} */
+  const rows = new Set(joins.flatMap((joined) => [...joined.byTileValue.values()]));
+  return [...rows].map((row) => toNumber(row[entry.valueColumn])).filter(Number.isFinite);
+}
+
+/**
  * One MapLibre fill-color expression: the tile's key -> its class colour, else no fill.
  * @param {CensusEntry} entry
  * @param {JoinedRows} joined
- * @param {OverlayClass[]} [classes]
+ * @param {OverlayClass[]} classes
  */
-export function fillColorExpression(entry, joined, classes = overlayClasses(entry)) {
+export function fillColorExpression(entry, joined, classes) {
   const groups = classes.map(() => /** @type {string[]} */ ([]));
   for (const [tileValue, row] of joined.byTileValue) {
     const i = classIndexFor(classes, row[entry.valueColumn]);
@@ -390,18 +430,51 @@ export function fillColorExpression(entry, joined, classes = overlayClasses(entr
   return expr;
 }
 
+/** "Households with no car or van, 2021": a statistic's short name, without its areas.
+ * @param {CensusEntry} entry */
+export function statisticTitle(entry) {
+  const when = entry.year || entry.period;
+  return entry.topicLabel ? `${entry.topicLabel}${when ? `, ${when}` : ''}` : entry.name || entry.id;
+}
+
+const POINTS = /^Percentage points\.\s*/;
+
+/** What the figures count, where the ranges do not say ("people per hectare", "1 = most deprived"),
+ * from the bracket that ends the value's label; '' when there is none.
+ * @param {CensusEntry} entry */
+export function statisticUnit(entry) {
+  // A change's unit may open its note instead ("Percentage points. Shared ownership is not included.").
+  if (POINTS.test(entry.legendNote || '')) return 'percentage points';
+  const unit = /\(([^()]+)\)$/.exec(entry.valueLabel || columnLabel(entry.valueColumn))?.[1] || '';
+  return unit === '%' ? '' : unit;
+}
+
+/** The unit as the strip under the map says it, beside limits with no % ("%", "people", "per 1,000").
+ * @param {CensusEntry} entry */
+export function statisticUnitShort(entry) {
+  const unit = statisticUnit(entry);
+  if (unit) return unit === 'percentage points' ? '% points' : /^[£€]$/.test(unit) ? '' : unit.replace(/^people per/, 'per');
+  if (isPercentEntry(entry)) return '%';
+  if (entry.unit === 'count') return /household/.test(entry.topic || '') ? 'households' : 'people';
+  if (entry.unit === 'ratio' || /household-size|class-size/.test(entry.topic || '')) return /class/.test(entry.topic || '') ? 'pupils' : 'people';
+  if (entry.unit === 'years') return 'years';
+  return /\bper (?:[\d,]+|km²|hectare)/.exec(`${entry.valueLabel || ''} ${entry.topicLabel || ''}`)?.[0] || '';
+}
+
+/** What a reader needs to know not to misread the map. @param {{ legendNote?: string, noFigureNote?: string }} entry @returns {string[]} */
+export function statisticNotes(entry) {
+  // The unit a note opens with is on the legend itself (statisticUnit, or the % of the ranges).
+  return [entry.legendNote?.replace(POINTS, '').replace(/^Per cent\.\s*/, ''), entry.noFigureNote].filter((note) => typeof note === 'string' && note !== '').map(String);
+}
+
 /**
  * How many areas fall in each class, for the legend.
- * @param {CensusEntry} entry
- * @param {JoinedRows} joined
- * @param {OverlayClass[]} [classes]
+ * @param {number[]} figures  overlayFigures
+ * @param {OverlayClass[]} classes
  */
-export function classCounts(entry, joined, classes = overlayClasses(entry)) {
+export function classCounts(figures, classes) {
   const counts = classes.map(() => 0);
-  for (const row of joined.byTileValue.values()) {
-    const i = classIndexFor(classes, row[entry.valueColumn]);
-    if (i >= 0) /** @type {number} */ (counts[i]) += 1;
-  }
+  for (const figure of figures) /** @type {number} */ (counts[classIndexFor(classes, figure)]) += 1;
   return counts;
 }
 
@@ -433,7 +506,7 @@ export function statisticFor(entry, row) {
   if (!entry || !row) return null;
   const valueColumn = entry.valueColumn;
   const value = toNumber(row[valueColumn]);
-  const percent = isPercentColumn(valueColumn);
+  const percent = isPercentEntry(entry);
   const denominator = entry.denominator || null;
   const numeratorColumn = entry.numeratorColumn
     || (percent && valueColumn.replace(/_pct$/i, '') in row ? valueColumn.replace(/_pct$/i, '') : null);
@@ -459,7 +532,7 @@ export function statisticFor(entry, row) {
     valueColumn,
     valueLabel: entry.valueLabel || columnLabel(valueColumn),
     value: Number.isFinite(value) ? value : null,
-    valueText: formatCell(valueColumn, row[valueColumn]),
+    valueText: Number.isFinite(value) ? formatNumber(value, { percent }) : formatCell(valueColumn, row[valueColumn]),
     numeratorLabel: numeratorColumn ? columnLabel(numeratorColumn) : null,
     numeratorText: Number.isFinite(numeratorValue) ? formatNumber(numeratorValue) : null,
     denominatorLabel: denominator?.label || null,
@@ -470,30 +543,51 @@ export function statisticFor(entry, row) {
 }
 
 /**
- * The runtime layer a statistic is drawn as: its geography's tiles under the statistic's own id.
+ * The id one part of a statistic is loaded under, as a member of the statistic's group.
+ * @param {string} entryId
+ * @param {string} geography
+ */
+export const overlayPartId = (entryId, geography) => `${entryId}${PART_MARK}${geography}`;
+
+/**
+ * The statistic and boundary map of a part's id (overlayPartId), or null for any other id.
+ * @param {string} id
+ */
+export function parseOverlayPartId(id) {
+  const at = id.indexOf(PART_MARK);
+  return at > 0 ? { entryId: id.slice(0, at), geography: id.slice(at + PART_MARK.length) } : null;
+}
+
+/**
+ * The runtime layer a statistic, or one of its parts, is drawn as: the boundary map's tiles under
+ * its own id.
  * @param {CensusEntry} entry
  * @param {import('../../types/index.js').LayerEntry} geographyLayer
+ * @param {{ id?: string, geography?: string }} [part]  the part's id and boundary map
  */
-export function overlayRuntimeLayer(entry, geographyLayer) {
+export function overlayRuntimeLayer(entry, geographyLayer, { id = entry.id, geography = entry.geography } = {}) {
   return {
     ...geographyLayer,
-    id: `${entry.id}-census-overlay`,
+    id: `${id}-census-overlay`,
     sourceMapId: entry.id,
     name: entry.name,
     description: entry.description,
     category: entry.category || geographyLayer.category,
     loadable: true,
     censusOverlay: entry,
-    geographyId: entry.geography,
+    geographyId: geography,
     style: { ...(geographyLayer.style || {}), color: MAP_COLOURS.censusOutline, weight: 0.6, fillColor: MAP_COLOURS.censusFill, fillOpacity: 0.8 },
     // Districts, wards and towns keep their names. Thousands of Small Areas, Data Zones and
     // Super Data Zones are labelled by code ("N00001508") or by a zone name, which buries the
     // colours a reader came for; their names are in the details on a click.
-    labelProperty: UNLABELLED_GEOGRAPHIES.has(entry.geography) ? null : geographyLayer.labelProperty,
+    labelProperty: UNLABELLED_GEOGRAPHIES.has(geography) ? null : geographyLayer.labelProperty,
     duplicateFeatureIds: geographyLayer['duplicateFeatureIds']
   };
 }
 
-const UNLABELLED_GEOGRAPHIES = new Set(['sa-2011', 'dz-2021', 'sdz-2021', 'oa-2001', 'soa-2011']);
+/** Stands between a statistic's id and its part's boundary map; no published id holds a colon. */
+const PART_MARK = '::';
+
+const UNLABELLED_GEOGRAPHIES = new Set(['sa-2011', 'dz-2021', 'sdz-2021', 'oa-2001', 'soa-2011', 'roi-small-areas-2011', 'roi-small-areas-2022']);
 
 export const OVERLAY_FILL_OPACITY = 0.8;

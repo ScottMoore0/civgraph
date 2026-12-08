@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { ENTITY_SLUG_ALIASES, resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
+import { statisticOfSourceSlug } from '@civgraph/core/statistic-source-slug.mjs';
 import { movedPath } from '@civgraph/api/handlers/data-browse.js';
 import { retiredSourceRedirect } from '@civgraph/api/handlers/sources/index.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
@@ -316,6 +317,14 @@ test('a retired entity slug answers 301 to the page it became, with or without s
     assert.equal(resolveEntitySlugAlias(type, from), to);
     assert.notEqual(from, to);
   }
+});
+
+test('a census statistic\'s old source page answers 301 with its one page', async () => {
+  // Statistics had a second page among the sources until 8 Dec 2026 (owner).
+  assert.equal(statisticOfSourceSlug('table-data-2021-unemployed-ward'), 'data-2021-unemployed-ward');
+  assert.equal(statisticOfSourceSlug('map-source-ward-1984'), null);
+  const res = await get('sources', 'table-data-2021-unemployed-ward?x=1');
+  assert.deepEqual([res.status, res.headers.get('Location')], [301, 'https://civgraph.net/browse/maps/data-2021-unemployed-ward?x=1']);
 });
 
 test('a place slug published with its layer id’s old "-test" spelling answers 301 to its new slug (launch decision D6)', async () => {

@@ -10,7 +10,8 @@
  * tests/unit/map-app-host.test.mjs holds every member to the app: a field must be assigned in the
  * constructor, a method defined by app.js or a method module. Members join as modules do.
  */
-import type { CensusLegend, LegendModel } from '../views/legend-view.mjs';
+import type { LegendModel } from '../views/legend-view.mjs';
+import type { CensusLegend } from '../views/statistic-strip.mjs';
 import type { TimelineChangeView } from '../views/timeline-view.mjs';
 import type { TimelineAnimationState, TimelineItem as PlaybackItem } from './timeline/playback.mjs';
 
@@ -397,7 +398,7 @@ export interface MapApp {
   /** layers.js */
   waitForMapOutcome(mapId: string): Promise<import('../../app/settle.js').SettleOutcome | 'failed'>;
   /** layers.js */
-  reportMapLoadFailure(mapId: string, error: unknown): void;
+  reportMapLoadFailure(mapId: string, error: unknown, how?: { replace?: string[] }): void;
   /** layers.js */
   unloadMapNow(mapId: string): void;
   /** layers.js */
@@ -414,6 +415,8 @@ export interface MapApp {
   unloadActiveElectionForLayer(mapId: string): boolean;
   /** entity-bridge.js */
   openElectionEntityDetailInCatalogue(kind: string | undefined, key: string | undefined, options?: { label?: string | undefined; fromHistory?: boolean; focus?: boolean }): Promise<boolean>;
+  /** sources.js */
+  openMapDetails(mapId: string): void;
   /** sources.js */
   bindActiveLayerSourceButtons(): void;
   /** sources.js */
@@ -438,6 +441,8 @@ export interface MapApp {
   isTimelineAnimationLayer(mapId: string | null | undefined): boolean;
   /** timeline/changes.js */
   updateEditionRoles(): void;
+  /** the statistics another is taking the place of, while it loads (ui-wiring.js onMapLoad) */
+  mapsBeingReplaced: string[];
   /** legend.js */
   updateMapLegend(): void;
   updatePartyStrip(model: import('../views/party-strip-view.mjs').PartyStripModel | null): void;

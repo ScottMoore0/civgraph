@@ -38,7 +38,7 @@ export const CATALOGUE_CSS = `
 
 /* Section bar: the current pane's, reused (.catalogue-flat__sections); counts and Tables added. */
 /* The five sections and the filter button share one line at every width (owner, 28 Nov 2026): side
-   by side with their counts on a pane over 660px, icon over name below that, names smaller below 330px;
+   by side with their counts on a pane over 690px, icon over name below that, names smaller below 330px;
    the counts go below 430px. Only a pane narrower still scrolls the row, the filter pinned at its end. */
 .cn-tabs.catalogue-flat__sections { margin: 8px 0 6px; display: flex; flex-wrap: nowrap; gap: 4px; overflow: visible; }
 .cn-tabs .cn-tab { flex: 1 1 auto; white-space: nowrap; justify-content: center; gap: 5px; padding: 6px 7px; }
@@ -54,7 +54,7 @@ export const CATALOGUE_CSS = `
   box-shadow: 0 0 0 2px var(--cn-raised); font-variant-numeric: tabular-nums; }
 /* A phone or a narrow pane: all five sections on one row, icon over the section's name. A pane too
    narrow even for that scrolls the row sideways rather than squeeze a label. */
-@container (max-width: 660px) {
+@container (max-width: 690px) {
   .cn-tabs.catalogue-flat__sections { overflow-x: auto; scrollbar-width: none; gap: 3px; margin: 4px 0; padding: 3px; }
   .cn-tabs.catalogue-flat__sections::-webkit-scrollbar { display: none; }
   .cn-tabs .cn-tab.catalogue-flat__section-tab { flex: 1 0 auto; flex-direction: column; gap: 3px; min-height: 42px; padding: 4px 3px; font-size: 11px; }
@@ -260,6 +260,35 @@ export const CATALOGUE_CSS = `
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
 /* One-click add for a single map */
+.cn .cn-stat { grid-template-columns: 4px minmax(0, 1fr) auto; align-items: center; min-height: 34px; padding: 1px 4px 1px 0; box-sizing: border-box; }
+.cn .cn-stat > .cn-row__stripe { grid-row: 1; margin: -1px 0; }
+.cn .cn-stat > .cn-row__text { display: flex; grid-column: 2; gap: 0 8px; }
+.cn .cn-stat .cn-row__name { display: inline; padding: 0; font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.cn .cn-stat .cn-row__meta { display: inline; line-height: 1.2; }
+.cn .cn-stat > .cn-row__end { grid-column: 3; grid-row: 1; margin: 0; flex-wrap: nowrap; }
+.cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn { min-height: 28px; height: 28px; }
+.cn .cn-stat .cn-iconbtn { width: 28px; border-color: transparent; }
+.cn .cn-shelf--compact { margin-bottom: 4px; }
+.cn-shelf--compact .cn-shelf__toggle { min-height: 34px; padding: 2px 6px; font-size: 15px; }
+.cn-shelf--compact .cn-shelf__icon { width: 24px; height: 24px; border-radius: 6px; }
+.cn-shelf--compact .cn-shelf__icon .cn-icon { width: 16px; height: 16px; }
+.cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
+.cn .cn-picks .cn-chip { flex: none; min-height: 28px; padding: 3px 10px; }
+/* A finger's size, on a phone and on any touch screen. */
+@media (max-width: 768px), (pointer: coarse) {
+  .cn .cn-stat { min-height: 44px; padding-block: 0; }
+  .cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn, .cn .cn-picks .cn-chip { min-height: 44px; height: 44px; }
+  .cn .cn-stat .cn-iconbtn { width: 44px; }
+  .cn .cn-stat > .cn-row__end { gap: 0; }
+  .cn .cn-stat .cn-add { border-color: transparent; background-clip: padding-box; }
+  .cn-shelf--compact .cn-shelf__toggle { min-height: 44px; }
+}
+.cn-compare-host { position: absolute; top: 10px; left: 56px; right: 56px; z-index: 6; }
+.cn-compare-host .cn-compare { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+.cn-compare-host .cn-compare > strong { display: none; }
+.cn-compare-host .cn-compare > div { grid-column: 1 / -1; }
+.cn-compare-host .cn-compare input { min-height: 44px; }
+.cn-compare-host .cn-compare .cn-btn { min-height: 44px; justify-content: center; }
 .cn-add { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 9px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .cn-add:hover { border-color: var(--c, var(--cn-muted)); background: color-mix(in srgb, var(--c, #888) 10%, var(--cn-surface)); }

@@ -177,6 +177,9 @@
 /data/database/data-entries.json
   Cache-Control: public, max-age=0, must-revalidate
 
+/data/database/statistics/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /data/database/books.json
   Cache-Control: public, max-age=0, must-revalidate
 

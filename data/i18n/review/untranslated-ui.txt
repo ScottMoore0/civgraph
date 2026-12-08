@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 228, prose 108, code 101, part 105, later 0.
+# Counts: interface 0, data 227, prose 108, code 101, part 105, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -441,7 +441,7 @@ prose	pages	site/pages/about.html	Some boundaries do not change between reviews.
 prose	pages	site/pages/about.html	Some of those tools exist today. The longer aim is that the whole linked record can be queried and analysed by anyone, and that any practically possible tool can be built on it.
 code	browse	site/browse/data.js	Source detail {x} was not found in {x}
 part	browse	site/browse/elections.js	Source: {x}.
-part	app	packages/map/src/views/legend-view.mjs,packages/map/src/ui/feature-info.js	Source: {x}{x}{x}
+part	app	packages/map/src/ui/feature-info.js	Source: {x}{x}{x}
 data	app	packages/map/src/ui/flat-view-render.js	South Dublin County Council - Open Data
 data	pages	site/pages/about.html	Spatial NI
 data	browse	site/browse/votes.js	Staon
@@ -538,7 +538,6 @@ data	catalogue	packages/map/src/catalogue/search.js	Westminster House of Commons
 prose	pages	site/pages/about.html	What is left gets drawn in QGIS against the scan, following streets, fences, field boundaries and rail lines, which is what the original surveyors used too.
 prose	search	site/apps/qub-catalogue/views.js	Where QUB Library’s catalogue placed this record in November 2026: not live availability. QUB Library’s own catalogue says where it is now.
 prose	words	site/apps/words/index.html	Who is included at Westminster.
-data	browse	site/browse/party.js	Wikidata
 part	browse	site/browse/party.js	Wikidata {x}
 data	browse	site/browse/party.js	Wikipedia
 part	app	packages/map/src/app/messages.js	with {x} highlighted

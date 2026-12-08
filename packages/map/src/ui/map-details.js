@@ -13,12 +13,39 @@ import { catalogueNextRequested } from '../catalogue/flag.js';
 import { ownDescription } from '../catalogue/row-model.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { cdnUrl } from '../cdn-url.js';
+import { licenceFor, overlayParts, parseCsv } from '../census-overlay.mjs';
+import { canRank, censusExplorerUrl, statisticRanks } from '../statistic-ranks.mjs';
+import { statisticCsvs } from '../public-map.mjs';
+import { statisticFactsHtml, statisticRanksBoxHtml, statisticRanksHtml } from '../views/statistic-details.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../ui-controller-types.d.ts').MapFeature} MapFeature */
 /** @typedef {import('../ui-controller-types.d.ts').MapRecord} MapRecord */
 /** @typedef {import('../ui-controller-types.d.ts').ViewElement} ViewElement */
 /** @typedef {import('../ui-controller-types.d.ts').MapVariantView} MapVariantView */
+/**
+ * A statistic's highest and lowest areas and its overall figure, when the reader opens them.
+ * @param {HTMLElement} box @param {import('../census-overlay.mjs').CensusEntry} statistic
+ */
+async function fillStatisticRanks(box, statistic) {
+    const body = /** @type {HTMLElement} */ (box.querySelector('[data-statistic-ranks-body]'));
+    if (body.dataset['filled']) return;
+    body.dataset['filled'] = 'true';
+    try {
+        const tables = await Promise.all([...new Set(overlayParts(statistic).map((part) => part.csv))].map(async (csv) => {
+            const response = await fetch(cdnUrl(csv));
+            if (!response.ok) throw new Error(`${csv}: ${response.status}`);
+            return /** @type {const} */ ([csv, parseCsv(await response.text()).rows]);
+        }));
+        body.innerHTML = statisticRanksHtml(statisticRanks(statistic, new Map(tables)));
+    } catch {
+        // Closing and opening it tries again.
+        delete body.dataset['filled'];
+        body.innerHTML = '<p>The figures could not be loaded. Close this and open it again to retry.</p>';
+    }
+}
+
 /** @typedef {import('../table-column-menu.mjs').TableColumnKind} ColumnKind how a table column sorts: inferColumnKind's answer, an entity table column's `kind` (defined once, in table-column-menu.mjs) */
 
 export class MapDetailsMethods {
@@ -77,6 +104,7 @@ export class MapDetailsMethods {
         // ("Ireland" under "Townlands": Phelim Birch's review, owner-approved 20 Nov 2026). The
         // classic pane, a map in no row, and a page drawn before the catalogue has loaded (it is
         // drawn again then) keep the map's own record.
+        const drawnCatalogue = nextCatalogue && this._catalogueNext?.data ? this._catalogueNext : null;
         const names = nextCatalogue ? this._catalogueNext?.detailNames?.(map.id) || null : null;
         const title = names?.title || map.name;
         const color = names?.colour || map.style?.color || MAP_COLOURS.swatch;
@@ -176,6 +204,16 @@ export class MapDetailsMethods {
                 </div>`;
         }
 
+        const statistic = map.isDataEntry ? /** @type {import('../census-overlay.mjs').CensusEntry} */ (/** @type {unknown} */ (map)) : null;
+        const statisticHtml = statistic ? statisticFactsHtml(statistic, {
+            // The parts of one grouped map share its page, so it is named once.
+            boundaries: [...new Set(overlayParts(statistic).map(({ geography }) => dataService.detailPageId(geography) || geography))].map((id) => ({ id, name: this.catalogueMapName(dataService.getMapById(id)) || id })),
+            licence: licenceFor(statistic),
+            notes: [statistic.legendNote, statistic.noFigureNote].flatMap((note) => note || []),
+            explorer: censusExplorerUrl(statistic),
+            files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
+        }) : '';
+
         detailView.innerHTML = `
             <button class="catalogue-detail__back" id="catalogueBackLink">Back to Catalogue</button>
 
@@ -189,7 +227,7 @@ export class MapDetailsMethods {
 
             ${descriptionHtml}
 
-            ${nextCatalogue && this._catalogueNext?.detailActionsHtml ? this._catalogueNext.detailActionsHtml(map.id) : this.renderMapActionStrip(map, {
+            ${drawnCatalogue?.detailActionsHtml ? drawnCatalogue.detailActionsHtml(map.id) : this.renderMapActionStrip(map, {
             isLoaded,
             isVisible: this.onCheckMapVisible ? this.onCheckMapVisible(map.id) : isLoaded,
             buttonSize: 'sm',
@@ -210,6 +248,7 @@ export class MapDetailsMethods {
                     <span class="catalogue-detail__meta-label">Category</span>
                     <span class="catalogue-detail__meta-value">${this.escapeHtml(categoryName)}</span>
                 </div>` : ''}
+                ${statisticHtml}
                 ${map.slug && !nextCatalogue ? `
                 <div class="catalogue-detail__meta-row">
                     <span class="catalogue-detail__meta-label">Slug</span>
@@ -233,10 +272,11 @@ export class MapDetailsMethods {
                 <div class="catalogue-detail__references">${referencesHtml}</div>
             </div>` : ''}
 
+            ${statistic && canRank(statistic) ? statisticRanksBoxHtml() : ''}
             ${variantsHtml}
             ${membersHtml}
 
-            <div class="catalogue-detail__attr-table" id="catalogueAttrTable">
+            ${statistic ? '' : `<div class="catalogue-detail__attr-table" id="catalogueAttrTable">
                 <div class="catalogue-detail__attr-table-header" id="catalogueAttrTableHeader">
                     <span class="catalogue-detail__attr-table-title">Feature Attributes</span>
                     <span class="catalogue-detail__attr-table-toggle">&#9660;</span>
@@ -244,7 +284,7 @@ export class MapDetailsMethods {
                 <div class="catalogue-detail__attr-table-body" id="catalogueAttrTableBody">
                     <div class="catalogue-detail__attr-loading">Loading attributes...</div>
                 </div>
-            </div>
+            </div>`}
         `;
 
         // Add event listeners
@@ -253,11 +293,20 @@ export class MapDetailsMethods {
             backLink.addEventListener('click', () => this.showCatalogueListView());
         }
 
-        if (nextCatalogue && this._catalogueNext?.bindDetailActions) this._catalogueNext.bindDetailActions(/** @type {HTMLElement | null} */ (detailView.querySelector('[data-cn-detail-actions]')));
+        if (drawnCatalogue?.bindDetailActions) drawnCatalogue.bindDetailActions(/** @type {HTMLElement | null} */ (detailView.querySelector('[data-cn-detail-actions]')));
         else this.bindMapActionStrip(detailView, map, { activeClassTarget: detailView, variantsHost: detailView });
 
         // The variants and members listed are the map's parts, which have no pages of their own
         // (data-service.js detailPageId): they are listed, not linked.
+
+        // A statistic's boundary maps open their own pages.
+        detailView.querySelectorAll('[data-statistic-boundary]').forEach((a) => a.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['statisticBoundary']));
+        }));
+
+        const ranks = /** @type {HTMLDetailsElement | null} */ (detailView.querySelector('[data-statistic-ranks]'));
+        if (ranks && statistic) ranks.addEventListener('toggle', () => { if (ranks.open) fillStatisticRanks(ranks, statistic); });
 
         // Attribute table toggle
         const attrTableHeader = document.getElementById('catalogueAttrTableHeader');

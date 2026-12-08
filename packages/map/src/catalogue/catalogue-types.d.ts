@@ -38,6 +38,8 @@ export interface CatalogueAbout {
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */
 export interface CatalogueMapRec extends CatalogueMapRecord {
+  /** "statistic" for a statistic drawn on a boundary map. */
+  kind?: string;
   provider?: string[];
   /** "Derived from ...": the maps a layer built for Civgraph was made from (packages/core/src/credits.mjs). */
   derivedFrom?: string[];
@@ -58,11 +60,17 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
 /** An edition, version or council map of a row. */
 export interface CatalogueRowMember extends CatalogueMember {
   version?: string;
+  /** A statistic's place, year and area among its card's choices. */
+  at?: import('../views/statistic-choices.mjs').StatisticAt;
 }
 
 /** A row of the catalogue: a series of maps, its editions as chips. */
 export interface CatalogueRow extends CatalogueSeries {
   kind: string;
+  /** The countries of a statistic counted in more than one, for the Country filter. */
+  scopes?: string[];
+  /** A statistic's card in the quick picks: its name there. */
+  pick?: string;
   /** The derived-from lines of the row's maps, each once. */
   derivedFrom?: string[];
   /** A row whose maps have different makers: each maker's group, in the row's order (rowCreditLine). */
@@ -83,6 +91,10 @@ export interface CatalogueSubject {
   name: string;
   kind?: string;
   series: string[];
+  /** The headings its rows sit under in a section of its own (Statistics). */
+  themes?: Array<{ id: string; name: string; series: string[] }>;
+  /** The area types its statistics are by. */
+  areas?: import('../views/statistic-choices.mjs').StatisticArea[];
 }
 
 /** A shelf of a section: its subjects, and the rows it sends to the end. */
@@ -172,6 +184,7 @@ export interface SourceDownload {
 
 /** What the catalogue calls on the UI controller: each member optional, as it is called. */
 export interface CatalogueUi {
+  isMobile?: boolean;
   booksData?: unknown;
   _catalogueSearchQuery?: string;
   ensureThumbnailManifest?(): Promise<unknown>;
@@ -202,7 +215,7 @@ export interface CatalogueUi {
   onCheckMapLoaded?: ((mapId: string) => unknown) | null;
   onCheckMapVisible?: ((mapId: string) => unknown) | null;
   onCheckElectionLoaded?: ((body: string, date: string) => unknown) | null;
-  onMapLoad?: ((mapId: string) => unknown) | null;
+  onMapLoad?: ((mapId: string, options?: { replace?: string[] }) => unknown) | null;
   onMapUnload?: ((mapId: string) => unknown) | null;
   onMapToggle?: ((mapId: string) => unknown) | null;
   onLoadElection?: ((body: string, date: string) => unknown) | null;
@@ -220,6 +233,7 @@ export interface CatalogueMapView {
 
 /** What the catalogue reads of the map app (window.__civgraphTest2.app), each part optional. */
 export interface CatalogueApp {
+  updateMapLegend?: () => void;
   searchQuery?: string;
   workerSearchQuery?: string;
   workerSearchResultIds?: unknown;

@@ -56,7 +56,7 @@ body.app-shell .app-main {
   --timeline-row-height: 58px;
   /* 30% of the window by default (38% until 2026-10-18): at 1280x800 the results took the map
      from 736px tall to 374px, and elections looked small. The reader can drag it taller. */
-  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - 6px)));
+  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - var(--statistic-strip-height, 0px) - 6px)));
 }
 
 .pane--map {
@@ -1048,22 +1048,6 @@ body.test2-election-pane-resizing * {
 .test2-map-legend__export:focus-visible {
   outline: 2px solid var(--color-focus, var(--raw-2563eb));
   outline-offset: 2px;
-}
-
-/* Census statistics: one block per statistic, its classes, then its source and licence. */
-.test2-map-legend__statistic + .test2-map-legend__statistic {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px solid var(--color-border-light, var(--raw-7f7f7f-a250));
-}
-
-.test2-map-legend__list--classes .test2-map-legend__swatch {
-  min-width: 22px;
-  height: 14px;
-}
-
-.test2-map-legend__source a {
-  color: inherit;
 }
 
 /* A statistic's labels are long ("Multiple Deprivation Measure decile (1 = most deprived)"):
@@ -4317,6 +4301,20 @@ body.test2-election-collapsed .election-pane__peek {
 #catalogueDetailView .catalogue-detail__meta-label {
   flex: none;
 }
+
+#catalogueDetailView .catalogue-detail__note {
+  display: block;
+}
+
+/* A statistic's highest and lowest areas, closed until asked for. */
+.catalogue-detail__ranks > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: var(--weight-semibold); }
+.catalogue-detail__ranks > summary::after { content: "▾"; margin-inline-start: auto; }
+.catalogue-detail__ranks[open] > summary::after { content: "▴"; }
+.catalogue-detail__ranks h4 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); }
+.catalogue-detail__ranks ol { margin: 0; padding: 0; list-style: none; }
+.catalogue-detail__ranks li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-1) 0; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.catalogue-detail__ranks li > span { min-width: 0; overflow-wrap: anywhere; }
+.catalogue-detail__overall { margin: var(--space-2) 0; }
 
 #catalogueDetailView .catalogue-detail__meta-value {
   min-width: 0;

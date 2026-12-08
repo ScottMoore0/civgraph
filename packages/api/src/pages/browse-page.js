@@ -75,6 +75,7 @@ import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
 import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
+import { statisticOfSourceSlug } from '@civgraph/core/statistic-source-slug.mjs';
 import { retiredPersonTarget } from '@civgraph/core/retired-person-ids.mjs';
 import { SITE, binding } from '@civgraph/config';
 import { asStore } from '@civgraph/storage/d1.js';
@@ -893,6 +894,10 @@ export function browsePageHandler(type) {
     if (found && found.slug && found.slug !== slug && found.slug.toLowerCase() !== slug.toLowerCase()) {
       return Response.redirect(`${url.origin}/browse/${type}/${encodeURIComponent(found.slug)}${url.search}`, 301);
     }
+
+    // A census statistic's old source page: the statistic's one page (owner, 8 Dec 2026).
+    const statistic = found === null && type === 'sources' ? statisticOfSourceSlug(slug) : null;
+    if (statistic) return Response.redirect(`${url.origin}/browse/maps/${encodeURIComponent(statistic)}${url.search}`, 301);
 
     // The server-rendered page, when the flag asks for it and the record was found. A miss
     // or an outage falls through to the Browse shell below, as without the flag.

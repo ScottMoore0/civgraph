@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-08T14:44:44.061Z",
   "description": "Headline site figures, computed once from their sources so no page hard-codes them. See scripts/build/build-site-stats.mjs for what each one counts.",
   "stats": {
-    "publicMaps": 800,
+    "publicMaps": 715,
     "electionContests": 22807,
     "candidacies": 87167,
     "people": 38590,
@@ -11,6 +11,7 @@
     "cataloguedSources": 40214,
     "elections": 2754,
     "mapsToBeAdded": 188,
+    "statistics": 1682,
     "catalogueEntries": 1134,
     "renderedLayers": 1342,
     "proniRecords": 1538177,
@@ -26,6 +27,7 @@
     "cataloguedSources": "catalogued sources",
     "elections": "elections",
     "mapsToBeAdded": "maps to be added",
+    "statistics": "statistics",
     "catalogueEntries": "catalogue entries",
     "renderedLayers": "rendered layers",
     "proniRecords": "PRONI records",
@@ -34,6 +36,7 @@
   },
   "provenance": {
     "publicMaps": "data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)",
+    "statistics": "data/catalogue/catalogue.json :: maps of kind 'statistic' (src/public-map.mjs catalogueStatisticIds)",
     "mapsToBeAdded": "data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)",
     "electionContests": "tmp/records/elections/*.json :: count of results[] across 2754 elections",
     "candidacies": "tmp/records/elections/*.json :: total results[].candidates[] entries",

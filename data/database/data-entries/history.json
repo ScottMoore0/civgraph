@@ -1,0 +1,1897 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1841-population-county",
+   "type": "data-entry",
+   "name": "Population 1841 (by county)",
+   "slug": "ireland-1841-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1841",
+   "valueLabel": "Population 1841",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1841"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 1841,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1851-population-county",
+   "type": "data-entry",
+   "name": "Population 1851 (by county)",
+   "slug": "ireland-1851-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1851",
+   "valueLabel": "Population 1851",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1851"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1851"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 1851,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1911-population-county",
+   "type": "data-entry",
+   "name": "Population 1911 (by county)",
+   "slug": "ireland-1911-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1911",
+   "valueLabel": "Population 1911",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 1911,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1926-population-county",
+   "type": "data-entry",
+   "name": "Population 1926 (by county)",
+   "slug": "ireland-1926-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1926",
+   "valueLabel": "Population 1926",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 1926,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1961-population-county",
+   "type": "data-entry",
+   "name": "Population 1961 (by county)",
+   "slug": "ireland-1961-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1961",
+   "valueLabel": "Population 1961",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1961"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 1961,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-2022-population-county",
+   "type": "data-entry",
+   "name": "Population 2021/2022 (by county)",
+   "slug": "ireland-2022-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_2022",
+   "valueLabel": "Population 2021/2022",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2022"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "year": 2022,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  },
+  {
+   "id": "ireland-1841-1851-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1841 to 1851 (by county)",
+   "slug": "ireland-1841-1851-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_1851_pct",
+   "valueLabel": "Change 1841 to 1851 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841",
+    "Population_1851",
+    "Change_1841_1851_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1841",
+    "1851",
+    "famine"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1841–1851",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1851-1911-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1851 to 1911 (by county)",
+   "slug": "ireland-1851-1911-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1851_1911_pct",
+   "valueLabel": "Change 1851 to 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1851",
+    "Population_1911",
+    "Change_1851_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1851",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1851–1911",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Boundaries moved under the Local Government (Ireland) Act 1898, and the figures are not adjusted. On the 1911 boundaries the 1891 population is 5% higher in Westmeath, 4% in Wicklow and 3% in Carlow, 4% lower in Armagh and Sligo and 3% in Waterford; ten other counties differ by under 2% and thirteen not at all. Dublin, Antrim and Down could not be compared."
+  },
+  {
+   "id": "ireland-1911-1926-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1911 to 1926 (by county)",
+   "slug": "ireland-1911-1926-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1911_1926_pct",
+   "valueLabel": "Change 1911 to 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911",
+    "Population_1926",
+    "Change_1911_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1911",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1911–1926",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1926-1961-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1926 to 1961 (by county)",
+   "slug": "ireland-1926-1961-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1926_1961_pct",
+   "valueLabel": "Change 1926 to 1961 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926",
+    "Population_1961",
+    "Change_1926_1961_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1926",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1926–1961",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1961-2022-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1961 to 2021/2022 (by county)",
+   "slug": "ireland-1961-2022-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1961_2022_pct",
+   "valueLabel": "Change 1961 to 2021/2022 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1961",
+    "Population_2022",
+    "Change_1961_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1961",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1961–2022",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time. Boundary changes since 1961 are not adjusted for. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  },
+  {
+   "id": "ireland-1841-2022-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1841 to 2021/2022 (by county)",
+   "slug": "ireland-1841-2022-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_2022_pct",
+   "valueLabel": "Change 1841 to 2021/2022 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841",
+    "Population_2022",
+    "Change_1841_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1841",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": ["CSO", "NISRA", "Registrar General for Northern Ireland"],
+   "period": "1841–2022",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Boundaries moved under the Local Government (Ireland) Act 1898, and the figures are not adjusted. On the 1911 boundaries the 1891 population is 5% higher in Westmeath, 4% in Wicklow and 3% in Carlow, 4% lower in Armagh and Sligo and 3% in Waterford; ten other counties differ by under 2% and thirteen not at all. Dublin, Antrim and Down could not be compared. Later boundary changes are not adjusted for either. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  },
+  {
+   "id": "ireland-1891-1911-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1891 to 1911 (by District Electoral Division)",
+   "slug": "ireland-1891-1911-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1891_1911_pct",
+   "valueLabel": "Change 1891 to 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1891",
+    "Population_1901",
+    "Population_1911",
+    "Change_1891_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "1891",
+    "1911",
+    "ded",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, area, houses and population (HCA04)",
+    "url": "https://data.cso.ie/table/HCA04",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "table": "HCA04",
+   "period": "1891–1911",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "The 1891 populations are those the CSO table gives for the divisions of 1911. Where a boundary moved between the two censuses, the figure may not be fully adjusted. City wards and some towns, 90 divisions, have no 1891 figure and are blank."
+  },
+  {
+   "id": "ireland-1911-population-density-ded",
+   "type": "data-entry",
+   "name": "Population density 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-population-density-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_per_km2",
+   "valueLabel": "People per km²",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1911",
+    "Acres",
+    "People_per_km2"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population density",
+    "1911",
+    "ded",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, area, houses and population (HCA04)",
+    "url": "https://data.cso.ie/table/HCA04",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "table": "HCA04",
+   "year": 1911,
+   "topic": "population-density-historic",
+   "topicLabel": "Population density per km² (early censuses)",
+   "theme": "population",
+   "unit": "density",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    45000
+   ],
+   "breaks": [
+    15,
+    25,
+    35,
+    50,
+    100,
+    1000,
+    10000
+   ],
+   "legendNote": "By the area the census gives. Eighteen divisions in seven towns have none and are blank: Ballymena, Banbridge, Dungarvan, Kilkenny, Mullingar, Strabane and Wexford."
+  },
+  {
+   "id": "ireland-1911-roman-catholics-historic-ded",
+   "type": "data-entry",
+   "name": "Roman Catholics 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-roman-catholics-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Catholic",
+    "Population_1911",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "ded",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA09)",
+    "url": "https://data.cso.ie/table/HCA09",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1911,
+   "table": "HCA09",
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ireland-1911-church-of-ireland-historic-ded",
+   "type": "data-entry",
+   "name": "Church of Ireland 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-church-of-ireland-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "ChurchOfIreland",
+    "Population_1911",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "ded",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA09)",
+    "url": "https://data.cso.ie/table/HCA09",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1911,
+   "table": "HCA09",
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   },
+   "legendNote": "The census calls them Protestant Episcopalians."
+  },
+  {
+   "id": "ireland-1911-presbyterians-historic-ded",
+   "type": "data-entry",
+   "name": "Presbyterians 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-presbyterians-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Presbyterian",
+    "Population_1911",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "ded",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA09)",
+    "url": "https://data.cso.ie/table/HCA09",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "year": 1911,
+   "table": "HCA09",
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   }
+  },
+  {
+   "id": "ireland-1911-cannot-read-or-write-ded",
+   "type": "data-entry",
+   "name": "People who could not read or write 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-cannot-read-or-write-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Cannot_read_or_write_pct",
+   "valueLabel": "Cannot read or write (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Cannot_read_or_write",
+    "Aged_9_and_over",
+    "Cannot_read_or_write_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "illiteracy",
+    "literacy",
+    "education",
+    "1911",
+    "ded",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion and literacy (HCA09)",
+    "url": "https://data.cso.ie/table/HCA09",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "table": "HCA09",
+   "year": 1911,
+   "topic": "cannot-read-or-write",
+   "topicLabel": "People who cannot read or write",
+   "theme": "education",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    62
+   ],
+   "breaks": [
+    4,
+    6,
+    8,
+    10,
+    15,
+    25
+   ],
+   "numeratorColumn": "Cannot_read_or_write",
+   "denominator": {
+    "column": "Aged_9_and_over",
+    "label": "people aged 9 and over"
+   }
+  },
+  {
+   "id": "ireland-1911-one-room-homes-ded",
+   "type": "data-entry",
+   "name": "People living in one-room homes 1911 (by District Electoral Division)",
+   "slug": "ireland-1911-one-room-homes-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "People_in_one_room_homes_pct",
+   "valueLabel": "In one-room homes (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "One_room_homes",
+    "People_in_one_room_homes",
+    "Population_1911",
+    "People_in_one_room_homes_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "tenements",
+    "overcrowding",
+    "1911",
+    "ded",
+    "all-island"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, tenements of one room by occupants (HCA13)",
+    "url": "https://data.cso.ie/table/HCA13",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1911",
+   "csv": "data/census/derived/ireland-1911-ded.csv",
+   "joinKey": "civ_fid",
+   "areaType": "DED 1911",
+   "jurisdiction": "ireland",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1911",
+     "csvKeyColumn": "fid_connacht"
+    },
+    {
+     "geography": "eds-1911-leinster",
+     "csvKeyColumn": "fid_leinster"
+    },
+    {
+     "geography": "eds-munster-1911",
+     "csvKeyColumn": "fid_munster"
+    },
+    {
+     "geography": "eds-ulster-1911",
+     "csvKeyColumn": "fid_ulster"
+    }
+   ],
+   "table": "HCA13",
+   "year": 1911,
+   "topic": "one-room-homes",
+   "topicLabel": "People living in one-room homes",
+   "theme": "housing",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    41
+   ],
+   "breaks": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    15
+   ],
+   "numeratorColumn": "People_in_one_room_homes",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   },
+   "estimate": true,
+   "legendNote": "Estimated from the number of one-room tenements by occupants, counting \"12 or more\" as 12, as the CSO does."
+  },
+  {
+   "id": "roi-1911-1926-population-change-ded",
+   "type": "data-entry",
+   "name": "Population change 1911 to 1926 (by District Electoral Division)",
+   "slug": "roi-1911-1926-population-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1911_1926_pct",
+   "valueLabel": "Change 1911 to 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Population_1911",
+    "Population_1926",
+    "Change_1911_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "ded",
+    "1911",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, population (HCA25)",
+    "url": "https://data.cso.ie/table/HCA25",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "period": "1911–1926",
+   "table": "HCA25",
+   "topic": "population-present-change",
+   "topicLabel": "Change in population present on census night",
+   "theme": "population",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -50,
+    250
+   ],
+   "breaks": [
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30
+   ],
+   "legendNote": "The 1911 populations are those the CSO table gives for the divisions of 1926; where boundaries moved they were refigured. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1926-roman-catholics-historic-ded",
+   "type": "data-entry",
+   "name": "Roman Catholics 1926 (by District Electoral Division)",
+   "slug": "roi-1926-roman-catholics-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Catholic_pct",
+   "valueLabel": "Roman Catholics (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Catholic",
+    "Population_1926",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "roman catholics",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA29)",
+    "url": "https://data.cso.ie/table/HCA29",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA29",
+   "topic": "roman-catholics-historic",
+   "topicLabel": "Roman Catholics (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    95,
+    99
+   ],
+   "numeratorColumn": "Catholic",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1926-church-of-ireland-historic-ded",
+   "type": "data-entry",
+   "name": "Church of Ireland 1926 (by District Electoral Division)",
+   "slug": "roi-1926-church-of-ireland-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "ChurchOfIreland_pct",
+   "valueLabel": "Church of Ireland (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "ChurchOfIreland",
+    "Population_1926",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "church of ireland",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA29)",
+    "url": "https://data.cso.ie/table/HCA29",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA29",
+   "topic": "church-of-ireland-historic",
+   "topicLabel": "Church of Ireland (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    20,
+    30,
+    50
+   ],
+   "numeratorColumn": "ChurchOfIreland",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "legendNote": "The census calls them Protestant Episcopalians. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1926-presbyterians-historic-ded",
+   "type": "data-entry",
+   "name": "Presbyterians 1926 (by District Electoral Division)",
+   "slug": "roi-1926-presbyterians-historic-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Presbyterian_pct",
+   "valueLabel": "Presbyterians (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Presbyterian",
+    "Population_1926",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "religion",
+    "presbyterians",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, religion (HCA29)",
+    "url": "https://data.cso.ie/table/HCA29",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "year": 1926,
+   "table": "HCA29",
+   "topic": "presbyterians-historic",
+   "topicLabel": "Presbyterians (early censuses)",
+   "theme": "religion",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Presbyterian",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1911-irish-speakers-ded",
+   "type": "data-entry",
+   "name": "Irish speakers 1911 (by District Electoral Division of 1926)",
+   "slug": "roi-1911-irish-speakers-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_1911_pct",
+   "valueLabel": "Irish speakers 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_1911",
+    "Population_1911",
+    "Irish_speakers_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, Irish speakers (HCA32); population (HCA25)",
+    "url": "https://data.cso.ie/table/HCA32",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "theme": "language",
+   "table": "HCA32; HCA25",
+   "year": 1911,
+   "topic": "irish-speakers-historic",
+   "topicLabel": "Irish speakers (early censuses)",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Irish_speakers_1911",
+   "denominator": {
+    "column": "Population_1911",
+    "label": "people"
+   },
+   "legendNote": "On the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1926-irish-speakers-ded",
+   "type": "data-entry",
+   "name": "Irish speakers 1926 (by District Electoral Division of 1926)",
+   "slug": "roi-1926-irish-speakers-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_1926_pct",
+   "valueLabel": "Irish speakers 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_1926",
+    "Population_1926",
+    "Irish_speakers_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, Irish speakers (HCA32); population (HCA25)",
+    "url": "https://data.cso.ie/table/HCA32",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "theme": "language",
+   "table": "HCA32; HCA25",
+   "year": 1926,
+   "topic": "irish-speakers-historic",
+   "topicLabel": "Irish speakers (early censuses)",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Irish_speakers_1926",
+   "denominator": {
+    "column": "Population_1926",
+    "label": "people"
+   },
+   "legendNote": "Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  },
+  {
+   "id": "roi-1911-1926-irish-speakers-change-ded",
+   "type": "data-entry",
+   "name": "Change in Irish speakers 1911 to 1926 (by District Electoral Division)",
+   "slug": "roi-1911-1926-irish-speakers-change-ded",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Irish_speakers_change_points",
+   "valueLabel": "Change 1911 to 1926 (percentage points)",
+   "logarithmic": false,
+   "tableColumns": [
+    "District",
+    "County",
+    "Irish_speakers_1911_pct",
+    "Irish_speakers_1926_pct",
+    "Irish_speakers_change_points"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "gaeltacht",
+    "ded",
+    "1911",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Historical Censuses of Population, Irish speakers (HCA32); population (HCA25)",
+    "url": "https://data.cso.ie/table/HCA32",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "eds-1926",
+   "csv": "data/census/derived/roi-1926-ded.csv",
+   "joinKey": "CSO_ID",
+   "areaType": "DED 1926",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "parts": [
+    {
+     "geography": "eds-connacht-1926"
+    },
+    {
+     "geography": "eds-leinster-1926"
+    },
+    {
+     "geography": "eds-munster-1926"
+    },
+    {
+     "geography": "eds-ulster-1926"
+    }
+   ],
+   "theme": "language",
+   "table": "HCA32; HCA25",
+   "period": "1911–1926",
+   "topic": "irish-speakers-historic-change",
+   "topicLabel": "Change in Irish speakers (early censuses)",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -41,
+    35
+   ],
+   "breaks": [
+    -20,
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "legendNote": "Both years on the boundaries of 1926. Twelve divisions whose boundaries had moved have no 1911 figure and are blank. Howth Urban and Rural are shown as one area, and so are Blackrock and Douglas in Cork."
+  }
+ ]
+}

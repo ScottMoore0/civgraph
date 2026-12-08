@@ -130,11 +130,11 @@ export class LayerMethods {
     return Promise.race([settle, failed]).finally(() => clearInterval(timer));
   }
 
-  /** Tell the reader a layer did not load, with a Retry that tries the same layer again. @this {LayerApp} @param {string} mapId @param {unknown} error */
-  reportMapLoadFailure(mapId, error) {
+  /** Tell the reader a layer did not load, with a Retry that tries the same layer again. @this {LayerApp} @param {string} mapId @param {unknown} error @param {{ replace?: string[] }} [how] onMapLoad's */
+  reportMapLoadFailure(mapId, error, how) {
     this.showMapError(error, {
       retry: async () => {
-        await uiController.onMapLoad(mapId);
+        await uiController.onMapLoad(mapId, how);
         this.syncCatalogueMapState();
       },
     });
@@ -149,6 +149,7 @@ export class LayerMethods {
     // A map drawn: its features may carry election results, so the election catalogue is
     // fetched now if it has not been (warmElectionCatalogueWhenWanted).
     this.scheduleElectionCatalogueWarm();
+    if (!dataService.getMapById(mapId)) await dataService.ensureStatistics(mapId);
     const mapConfig = /** @type {LayerMapConfig | undefined} */ (dataService.getMapById(mapId));
     if (mapConfig?.isGroup && compositeChildIds(mapConfig).length) {
       const childIds = compositeChildIds(mapConfig);

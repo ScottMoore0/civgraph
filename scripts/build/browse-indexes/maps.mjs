@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { normalizeFiles, normalizeLinks } from '../../lib/browse-links.mjs';
 import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../../lib/map-licence.mjs';
+import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { ROOT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, collectYears, formatDateRange, geographyLabel, compactJoin, compactObject, slugify, interactiveLayerUrl, sortByTitle } from './records.mjs';
@@ -112,7 +113,7 @@ export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInf
     const id = entry.id || entry.slug || slugify(entry.name || entry.title);
     // The statistics CSVs live on the data bucket, not in the Pages build (data/census/ is
     // gitignored), so a bare path would link to a 404 on civgraph.net.
-    const csvUrl = entry.csv ? `${CDN_BASE}/${String(entry.csv).replace(/^\/+/, '')}` : null;
+    const csvUrls = statisticCsvs(entry).map((file) => `${CDN_BASE}/${file}`);
     const licence = entry.source?.licence || null;
     // "Drawn on Wards 2012", not the bare id "wards-2012".
     const geographyName = (mapsData.maps || []).find((map) => map.id === entry.geography)?.name || entry.geography;
@@ -121,7 +122,7 @@ export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInf
       slug: slugify(id),
       type: 'data-entry',
       title: cleanText(entry.name || entry.title || id),
-      subtitle: compactJoin([entry.year, entry.region, geographyName ? `Drawn on ${geographyName}` : null]),
+      subtitle: compactJoin([entry.year || entry.period, entry.region, geographyName ? `Drawn on ${geographyName}` : null]),
       categoryId: entry.category || 'data-entry',
       category: entry.categoryName || (String(entry.category || '').startsWith('data-') ? 'Census statistics' : entry.category) || 'Tables and data',
       group: entry.group || 'Tables and data',
@@ -140,12 +141,12 @@ export function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInf
       licence: licenceDisplay(licence?.short || licence?.name, licence?.url),
       licenceBasis: licence?.short || licence?.name ? 'own' : null,
       thumbnail: thumbnailForCandidates(thumbnailIds, [entry.layerId, entry.mapId, entry.sourceMapId, entry.geography, id], entry.name || entry.title || id, 'table'),
-      sourceFiles: normalizeFiles([entry.files, entry.file, entry.sourceFile, csvUrl].filter(Boolean)),
+      sourceFiles: normalizeFiles([entry.files, entry.file, entry.sourceFile, ...csvUrls].filter(Boolean)),
       references: [
         ...normalizeReferences(entry.references || entry.sources || entry.source),
         ...(licence?.url ? [{ label: `Licence: ${licence.name || licence.short}`, url: licence.url }] : [])
       ],
-      downloads: normalizeLinks([entry.downloads, entry.download, entry.sourceDownload, entry.file, entry.files, csvUrl].filter(Boolean)),
+      downloads: normalizeLinks([entry.downloads, entry.download, entry.sourceDownload, entry.file, entry.files, ...csvUrls].filter(Boolean)),
       interactiveUrl: interactiveLayerUrl(entry.layerId || entry.mapId || entry.sourceMapId || id),
       browseUrl: `/browse/maps/${encodeURIComponent(id)}`
     });

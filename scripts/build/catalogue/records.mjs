@@ -35,7 +35,7 @@ export function loadRecords(root = process.cwd()) {
     if (records.has(id)) continue;
     records.set(id, { ...l, id, origin: 'layer', partOf: l.variantOf || undefined });
   }
-  for (const e of dataEntries) if (!records.has(e.id)) records.set(e.id, { ...e, origin: 'data' });
+  for (const e of dataEntries) if (!records.has(e.id)) records.set(e.id, { ...e, date: String(e.year || e.period), origin: 'data' });
 
   // Parts named by their parent (maps.json `variants`) are parts whatever their own record says.
   for (const m of maps) {
