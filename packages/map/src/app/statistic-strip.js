@@ -187,7 +187,7 @@ export class StatisticStrip {
     });
     let strip = document.getElementById('statisticStrip');
     const pair = uiController.comparison?.() || null;
-    const key = app.mapKey || { layers: [], approximate: [] };
+    const key = app.mapKey;
     // Two boundary maps compared and no other: the compare line has their outlines.
     const inPair = pair && key.layers.every((layer) => layer.id === pair.a || layer.id === pair.b);
     const mapKey = mapKeyHtml({ layers: inPair ? [] : key.layers, approximate: key.approximate });
@@ -287,7 +287,7 @@ export class StatisticStrip {
         fold: this.open && strip.offsetWidth < ONE_LINE ? () => this.fold(true) : null,
       });
       if (statisticKey) this.openKey(statisticKey, button);
-      if (button.hasAttribute('data-approximate-legend')) this.popUp(approximateNotesHtml(this.app.mapKey?.approximate || []), 'Approximate boundary', button);
+      if (button.hasAttribute('data-approximate-legend')) this.popUp(approximateNotesHtml(this.app.mapKey.approximate), 'Approximate boundary', button);
     });
     // Its height follows its width and what it says; the map and the results pane follow it.
     let height = 0;

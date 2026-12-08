@@ -218,7 +218,7 @@ export interface MapApp {
   /** map id -> 'older' or 'newer', for two editions of one series on the map (updateEditionRoles). */
   editionRoles: Map<string, string>;
   /** The boundary maps the strip under the map keys (legend.js). */
-  mapKey?: import('../views/map-key.mjs').MapKey;
+  mapKey: import('../views/map-key.mjs').MapKey;
   /** The boundary-change index's pairs, by "<from map>__<to map>" (timeline/changes.js); null until loaded. */
   timelineChangeIndex: Record<string, TimelineChangeIndexEntry> | null;
   /** Pair files fetched, by URL (timeline/changes.js). */
