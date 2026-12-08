@@ -1,6 +1,6 @@
 # LANDING: w48-larne-1926
 
-Branch `w48-larne-1926`, cut from main 473df64a39. Report: `D:\civgraph-intake\wave48-2026-12-07eports\w48-larne-1926.md`.
+Branch `w48-larne-1926`, cut from main 473df64a39. Report: `D:\civgraph-intake\wave48-2026-12-07\reports\w48-larne-1926.md`.
 Owner approval, 7 Dec 2026: use the line traced from the OSNI sheet ("line 3") on the 1926 DED map, the 1924-30 DED maps and the 1 Apr 1930 district map, under new file names.
 
 ## What lands
