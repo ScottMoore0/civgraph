@@ -282,7 +282,7 @@ def observations():
     # its ElectionsIreland or IrelandElection id (build_person_registry_v2.declared_identity): the
     # crosswalk must not pair the Mayo TD Ó Móráin with the Galway councillor through Castlebar rows
     # that still carry the councillor's IrelandElection id.
-    from build_person_registry_v2 import declared_identity, label_blanked_identity_keys
+    from build_person_registry_v2 import declared_identity, declared_row, label_blanked_identity_keys
     blanked = label_blanked_identity_keys()
     obs = collections.defaultdict(list)
     for f in sorted(glob.glob(os.path.join(META, '*.json'))):
@@ -296,7 +296,7 @@ def observations():
                 if pid is None:
                     continue
                 src = str(c.get('sourcePersonId') or '').strip()
-                bk = (key, str(r.get('constituency') or ''), c.get('name') or '')
+                bk = declared_row(blanked, key, r.get('constituency'), c)
                 if bk in blanked:
                     src = declared_identity(blanked[bk], '', src)[1]
                 obs[pid].append({'key': key, 'body': body, 'con': con, 'council': str(r.get('localBody') or '').strip(),

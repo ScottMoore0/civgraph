@@ -220,6 +220,16 @@ def label_blanked_identity_keys():
     return out
 
 
+def declared_row(keys, election, constituency, candidate):
+    """The row of label-blanked-identity-keys.csv that lists this candidacy: its name, or, where two
+    candidates of one name stood in one contest, the name and the first preferences
+    ("William Walsh #398": the two Labour men of Mayo South in 1943 share ElectionsIreland's id
+    2108). The votes hold when a count sheet renumbers the candidates."""
+    name, votes = candidate.get('name') or '', candidate.get('firstPrefs')
+    k = (election, str(constituency or ''), name)
+    return k if k in keys or not votes else (*k[:2], f'{name} #{votes}')
+
+
 SOURCE_PERSON = re.compile(r'^(ei|ie):\d+$')
 
 
@@ -316,7 +326,7 @@ def scan():
                     continue
                 cid = str(c.get('id') or '').strip()
                 src = str(c.get('sourcePersonId') or '').strip()
-                bk = (d.get('key'), str(r.get('constituency') or ''), c.get('name') or '')
+                bk = declared_row(blanked, d.get('key'), r.get('constituency'), c)
                 if bk in blanked:
                     cid, src = declared_identity(blanked[bk], cid, src)
                     blanked_used.add(bk)

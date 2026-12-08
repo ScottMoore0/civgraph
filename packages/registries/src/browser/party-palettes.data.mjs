@@ -554,6 +554,14 @@ export default {
    "#cc5a1e"
   ],
   [
+   "peoples party",
+   "#c2557a"
+  ],
+  [
+   "united loyalist unionist",
+   "#e08a1e"
+  ],
+  [
    "solidarity–people before profit",
    "#8e2420"
   ],
@@ -985,6 +993,10 @@ export default {
    "#57b845"
   ],
   [
+   "peoples-party",
+   "#c2557a"
+  ],
+  [
    "progressive",
    "#20b2aa"
   ],
@@ -1123,6 +1135,10 @@ export default {
   [
    "united-loyalist-coalition",
    "#ffd700"
+  ],
+  [
+   "united-loyalist-unionist",
+   "#e08a1e"
   ],
   [
    "united-unionist-coalition",

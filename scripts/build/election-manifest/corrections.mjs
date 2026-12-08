@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
 import { createPartyLabelInterpreter } from '../../lib/party-label-interpretations.mjs';
+import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { restoreStageFractions } from '../../lib/stage-fractions.mjs';
 import { subPanelIndex } from '../../lib/candidate-sub-panels.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -37,9 +38,7 @@ const NI_LOCAL_VALID_POLL_CORRECTIONS = path.join(ROOT, 'data', 'elections', 'co
 // elected (often only the contested ones): one line each, "Results for 3 of 22 district electoral
 // divisions. ...", shown at the head of the map panel's results so a partial round is not read as
 // the whole result. Browse shows the same line (build-browse-indexes.mjs).
-const ROUND_COMPLETENESS = path.join(ROOT, 'data', 'elections', 'round-completeness.json');
-/** @type {Record<string, { text?: string }>} */
-export const roundCompleteness = existsSync(ROUND_COMPLETENESS) ? readJson(ROUND_COMPLETENESS).rounds || {} : {};
+export const roundCompleteness = readRoundCompleteness(ROOT);
 /** @type {{ aliases?: Record<string, Record<string, string>> }} */
 const electionSourceAliasDoc = existsSync(ELECTION_SOURCE_ALIASES) ? readJson(ELECTION_SOURCE_ALIASES) : { aliases: {} };
 /** @type {{ records?: Array<{ electionKey: string, constituency: string, validPoll: number, spoilt?: number | null, electorate?: number | null }> }} */

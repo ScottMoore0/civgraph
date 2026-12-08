@@ -41,6 +41,10 @@ SUFFIX = {'jnr.': 'Jnr', 'jnr': 'Jnr', 'snr.': 'Snr', 'snr': 'Snr'}
 # candidate Patrick McKenna to the article on the Farmers' Party TD of 1923-27, which says nothing
 # of an earlier career; no source ties the two (c10-merge-leads, 12 Nov 2026).
 NOT_THE_ARTICLE = {'Patrick McKenna (Irish politician)'}
+# Nor is an article on a constituency a person. A box links some defeated candidates to a redirect
+# that leads back to the constituency's own article, and as an id it joined every such candidate of
+# the seat: nine records each held two men (w48-identities, 7 Dec 2026).
+CONSTITUENCY_ARTICLE = '(UK Parliament constituency)'
 
 
 def seat(name):
@@ -145,7 +149,7 @@ def stamp_file(path, date, by_seat, stats, write):
         if not c.get('person'):
             stats['rows whose box name has no article'] += 1
             continue
-        if c['person'] in NOT_THE_ARTICLE:
+        if c['person'] in NOT_THE_ARTICLE or c['person'].endswith(CONSTITUENCY_ARTICLE):
             stats['rows whose box links an article about someone else'] += 1
             continue
         spid = 'wikipedia:' + c['person']
