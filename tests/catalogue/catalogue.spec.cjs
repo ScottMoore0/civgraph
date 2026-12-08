@@ -777,7 +777,9 @@ test('N04 two editions can be compared, chosen in turn from the row\'s Compare',
   await controls.locator('[data-compare-flip]').click();
   await expect(controls.locator('[data-compare-fade]')).toHaveValue('100');
   await controls.locator('[data-compare-end]').click();
-  await expect(page.locator('#statisticStrip')).toHaveCount(0);
+  // Both are still on the map: their key takes the compare line's place.
+  await expect(controls).toHaveCount(0);
+  await expect(page.locator('#statisticStrip .map-key__map')).toHaveCount(2);
   expect(await named()).toEqual([false, false]);
 });
 
