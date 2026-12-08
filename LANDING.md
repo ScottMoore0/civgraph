@@ -1,13 +1,13 @@
 # LANDING: w50-stats-roi
 
-Branch `w50-stats-roi`, from main 10a17506f5, with `w50-stats-ui` 4a93dda920 merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-roi.md`.
+Branch `w50-stats-roi`, from main 10a17506f5, with `w50-stats-ui` c0f3b1ec7f (and main 3f63a52b2e) merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-roi.md`.
 
 ## What lands
 - `data/database/data-entries/roi.json`: 560 entries (500 for one census, 60 change maps), 67 topic slugs.
 - `scripts/ingest/census/build_roi_saps.py`, with its topics, its published figures and its report (`roi-saps-*.json`).
 - `scripts/ingest/census/build_roi_lea_cso_2022.py` and the map it makes, `roi-lea-cso-2022`: a variant of `roi-lea-2019` in `maps.json`, with its layer, feature index and label record.
 - `catalogue.source.json`: `roi-lea-cso-2022` is in `hidden`, so it is not in the Maps list. Nothing was added to `signedOff`.
-- `roi-census-maps.test.mjs`. `catalogue-row-model.test.mjs` counts one more hidden part (28 linked, 23 followed).
+- `roi-census-maps.test.mjs`. `catalogue-row-model.test.mjs` counts one more hidden part (29 linked, 24 followed).
 
 ## Order
 1. **Owner's yes** to the uploads, the new map and the 560 statistics (see the report).
@@ -16,8 +16,8 @@ Branch `w50-stats-roi`, from main 10a17506f5, with `w50-stats-ui` 4a93dda920 mer
 4. After step 3 the catalogue check refuses the 560 statistics until each has a `signedOff` entry. Add those only on the owner's word.
 
 ## Checks
-`npm run check:stream` **fails**. Every remaining failure is also on `w50-stats-ui` 4a93dda920 without this branch (its CHECKS.md, strict configs, import maps, interface text and `check:dir-names`). Run it again once that branch is finished.
-Passing here: `check:architecture`, `check:boundaries`, `check:database-schemas`, `check:vector-promote-id`, the catalogue check (before the parts are joined), and this branch's tests. The part file also passes the joint rules with `existing`, `ni`, `beyond` and `history` as they stood on 8 Dec.
+`npm run check:stream` **fails on unit tests**: 2,743 pass, 9 fail. The static checks pass. The same 9 fail on `w50-stats-ui` c0f3b1ec7f without this branch: 4 import maps, 2 on interface text, 2 on the language build, and main's "every retired contest slug is gone from the sitemap". Run it again once that branch is finished.
+Also passing: `check:vector-promote-id`, the catalogue check (before the parts are joined), and this branch's tests. The part file also passes the joint rules with `existing`, `ni`, `beyond` and `history` as they stood on 8 Dec.
 Not done: the maps have not been looked at in a browser, because their files are not on R2.
 
 ## Architecture rules
