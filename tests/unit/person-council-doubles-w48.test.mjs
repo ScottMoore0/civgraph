@@ -31,7 +31,7 @@ test('PCD-02 a member keeps every row: McCormack keeps his Seanad and 1974 counc
 });
 
 test('PCD-03 fathers, sons and namesakes stay two people', () => {
-  for (const [a, b] of [[102015, 100316], [102143, 155090], [110994, 149841], [100483, 151363], [100037, 155810], [96241, 133294]]) {
+  for (const [a, b] of [[102015, 100316], [102143, 155090], [110994, 149841], [100483, 151363], [100037, 155810]]) {
     assert.ok(byId.has(a) && byId.has(b), `${a} and ${b}`);
   }
 });

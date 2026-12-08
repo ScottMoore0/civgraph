@@ -54,6 +54,7 @@ SOURCES = {
                         'licence': 'Open Government Licence v3.0 (Crown copyright)'},
     'ie-local-results-2024': {'title': 'Local Elections 2024: Results, Transfer of Votes and Statistics',
                               'publisher': 'Department of Housing, Local Government and Heritage'},
+    'larne-times': {'title': 'Larne Times', 'publisher': 'Larne Times (via the British Newspaper Archive)'},
 }
 # Names other official results print for a person Civgraph shows by another form (owner-approved
 # shortlist row E5, 13 Nov 2026): the results book prints Séimi Ó Dubhthaigh as "Duffy, Jimmy".
@@ -63,6 +64,11 @@ OTHER = [
      'Statistics, pp. 110-111 (Glenties LEA)',
      'https://opendata.housing.gov.ie/dataset/70055dc1-1f18-43ac-8501-f9e8ceb1eabf/resource/'
      '2100b4ff-b957-4b3b-9ff8-58cbf9c6e7a3/download/2024-local-election-results.pdf#page=110'),
+]
+# Familiar names a newspaper prints for a person Civgraph shows by the formal one (owner approval of
+# 8 Dec 2026, w49-labels): listed as another name, not as a formal one (person-reference-names.mjs).
+FAMILIAR = [
+    ('149184', 'Harry McKnight', 'William McKnight', 'larne-times', 'Larne Times, 16 April 1964, p. 1', None),
 ]
 
 TITLES = re.compile(r"^(?:(?:Mr|Mrs|Airs|Miss|Dr|Rev|Sir|Major|Captain|Capt|Colonel|Col|Lieutenant|Lieut|Lt|Professor|Prof|"
@@ -176,6 +182,9 @@ def main():
         add(found, merged_into(pid), formal, shown, citation, url)
     for pid, name, shown, source, citation, url in OTHER:
         add(found, merged_into(pid), name, shown, citation, url, source)
+    for pid, name, shown, source, citation, url in FAMILIAR:
+        add(found, merged_into(pid), name, shown, citation, url, source)
+        found[str(merged_into(pid))][name]['familiar'] = True
     doc = {
         'schemaVersion': 1,
         'description': ('Formal names printed for people in official notices, where Civgraph shows a familiar or '

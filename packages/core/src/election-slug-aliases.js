@@ -905,6 +905,9 @@ export const RETIRED_CONTEST_SLUGS = [
   ['omagh-rural-district-council-1961-06-01-bencran', 'omagh-rural-district-council-1961-06-01-bancran'],
   ['omagh-rural-district-council-1964-06-04-bencran', 'omagh-rural-district-council-1964-06-04-bancran'],
   ['omagh-rural-district-council-1967-06-01-bencran', 'omagh-rural-district-council-1967-06-01-bancran'],
+  // Armagh County Council 1967 'Killyman', the Portadown News's local name, is the Drumcree county
+  // division (w49-labels, 8 Dec 2026; owner approval of 8 Dec 2026).
+  ['armagh-county-council-1967-06-01-killyman', 'armagh-county-council-1967-06-01-drumcree'],
 ];
 
 /** An election's source record is this prefix and the election's or contest's slug. */

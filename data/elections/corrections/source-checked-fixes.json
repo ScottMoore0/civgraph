@@ -76,7 +76,8 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
+    "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only."
   },
   "records": [
     {
@@ -277279,32 +277280,6 @@
     },
     {
       "batch": "ina-newspapers-2026-11-01",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/celbridge.json",
-      "source": {
-        "title": "Leinster Leader, 16 June 1979, p. 7",
-        "publisher": "Irish Newspaper Archives",
-        "url": "https://irishnewsarchive.com/?a=d&d=LLD19790616.1.7",
-        "accessed": "2026-11-01"
-      },
-      "additionalSources": [
-        {
-          "title": "Leinster Leader, 23 June 1979, p. 12",
-          "publisher": "Irish Newspaper Archives",
-          "url": "https://irishnewsarchive.com/?a=d&d=LLD19790623.1.12",
-          "accessed": "2026-11-01"
-        }
-      ],
-      "reason": "Emmet Stagg (Labour) was filed as elected for Celbridge; the Leinster Leader's full result and its statutory list of members place him in the Clane electoral area (now filled from the same page), so he is removed here. There was no Celbridge electoral area in 1979: the Leinster Leader of 16 June 1979 (p. 7) prints Kildare County Council's count in four electoral areas only, Athy (4 seats), Clane (7), Kildare (5) and Naas (5), and the Returning Officer's statutory notice of the 21 members elected (23 June 1979, p. 12) lists the same four areas. Celbridge is an electoral area on file from 1985; this file, filed under it from ElectionsIreland's 1979 list, holds no contest and is not indexed.",
-      "category": "constituency",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": []
-        }
-      ]
-    },
-    {
-      "batch": "ina-newspapers-2026-11-01",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/buncrana.json",
       "source": {
         "title": "Donegal Democrat, 15 June 1979, p. 14",
@@ -278303,7 +278278,7 @@
           "totalsOnly": true
         }
       ],
-      "sourceNote": "Only the first count and the counts of election and elimination are printed. The first preferences sum to 12,439; the valid poll of 12,436 is stated as 'after recount'. Emmet Stagg (Lab.) was elected here, not in Celbridge (see the verifier's note on ireland-local/1979-06-07/celbridge.json). Whether members elected on the 8th-14th counts reached the quota is not stated.",
+      "sourceNote": "Only the first count and the counts of election and elimination are printed. The first preferences sum to 12,439; the valid poll of 12,436 is stated as 'after recount'. Emmet Stagg (Lab.) was elected here; ElectionsIreland.org lists him under Celbridge, which was not an electoral area in 1979. Whether members elected on the 8th-14th counts reached the quota is not stated.",
       "additionalSources": [
         {
           "publisher": "Department of the Environment",
@@ -357098,16 +357073,17 @@
       ]
     },
     {
-      "batch": "ei-seanad-2026-11-29",
+      "batch": "seanad-certificates-2026-12-07",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/national-university-of-ireland.json",
       "category": "gap-fill",
       "source": {
-        "title": "ElectionsIreland.org: Seanad 1993, National University of Ireland",
-        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
-        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=189",
-        "accessed": "2026-11-29"
+        "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), pp. 8 and 37",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
       },
-      "reason": "Held with the 3 members elected only; the 12 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "reason": "Held from the Houses of the Oireachtas member list with the 3 members elected; all 14 counts and the 12 other candidates are from the official result volume, where every count adds up to the valid poll and the same 3 are elected. It prints no parties: the other candidates' are ElectionsIreland.org's.",
       "operations": [
         {
           "op": "set",
@@ -357120,249 +357096,1929 @@
           "value": "34842"
         },
         {
-          "op": "candidate",
-          "name": "Feargal Quinn",
-          "set": {
-            "Candidate_First_Pref_Votes": "5433",
-            "Total_Votes": "5433",
-            "Occurred_On_Count": "12"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "8711"
         },
         {
-          "op": "candidate",
-          "name": "Joe O'Toole",
-          "set": {
-            "Candidate_First_Pref_Votes": "6073",
-            "Total_Votes": "6073",
-            "Occurred_On_Count": "12"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "81240"
         },
         {
-          "op": "candidate",
-          "name": "J. J. Lee",
-          "set": {
-            "Candidate_First_Pref_Votes": "3638",
-            "Total_Votes": "3638",
-            "Occurred_On_Count": "14"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "32"
         },
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "4",
-            "Count_Number": "1",
-            "Firstname": "Brendan",
-            "Surname": "Ryan",
-            "candidateName": "Brendan Ryan",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "4346",
-            "Transfers": "",
-            "Total_Votes": "4346",
-            "Status": "",
-            "Occurred_On_Count": "14",
-            "source_person_id": "ei:3855"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "34874"
         },
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "5",
-            "Count_Number": "1",
-            "Firstname": "William",
-            "Surname": "Binchy",
-            "candidateName": "William Binchy",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "4321",
-            "Transfers": "",
-            "Total_Votes": "4321",
-            "Status": "",
-            "Occurred_On_Count": "11",
-            "source_person_id": "ei:4156"
-          }
-        },
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "",
+              "Total_Votes": "6073",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "18",
+              "Total_Votes": "6091",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "3",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "33",
+              "Total_Votes": "6124",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "4",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "30",
+              "Total_Votes": "6154",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "5",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "16",
+              "Total_Votes": "6170",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "6",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "41",
+              "Total_Votes": "6211",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "7",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "78",
+              "Total_Votes": "6289",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "8",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "104",
+              "Total_Votes": "6393",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "9",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "194",
+              "Total_Votes": "6587",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "10",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "1353",
+              "Total_Votes": "7940",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "11",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "414",
+              "Total_Votes": "8354",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "12",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "689",
+              "Total_Votes": "9043",
+              "Status": "Elected",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "13",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "0",
+              "Total_Votes": "9043",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "14",
+              "Firstname": "Joe",
+              "Surname": "O'Toole",
+              "candidateName": "Joe O'Toole",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "6073",
+              "Transfers": "-332",
+              "Total_Votes": "8711",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20459"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "",
+              "Total_Votes": "5433",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "57",
+              "Total_Votes": "5490",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "3",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "50",
+              "Total_Votes": "5540",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "4",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "73",
+              "Total_Votes": "5613",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "5",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "61",
+              "Total_Votes": "5674",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "6",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "115",
+              "Total_Votes": "5789",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "7",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "102",
+              "Total_Votes": "5891",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "8",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "251",
+              "Total_Votes": "6142",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "9",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "718",
+              "Total_Votes": "6860",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "10",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "340",
+              "Total_Votes": "7200",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "11",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "1085",
+              "Total_Votes": "8285",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "12",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "1897",
+              "Total_Votes": "10182",
+              "Status": "Elected",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "13",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "-1471",
+              "Total_Votes": "8711",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "14",
+              "Firstname": "Feargal",
+              "Surname": "Quinn",
+              "candidateName": "Feargal Quinn",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "5433",
+              "Transfers": "0",
+              "Total_Votes": "8711",
+              "Status": "",
+              "Occurred_On_Count": "12",
+              "source_person_id": "ie:20467"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "",
+              "Total_Votes": "4346",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "2",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "39",
+              "Total_Votes": "4385",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "3",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "21",
+              "Total_Votes": "4406",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "4",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "64",
+              "Total_Votes": "4470",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "5",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "50",
+              "Total_Votes": "4520",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "6",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "148",
+              "Total_Votes": "4668",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "7",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "96",
+              "Total_Votes": "4764",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "8",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "140",
+              "Total_Votes": "4904",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "9",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "323",
+              "Total_Votes": "5227",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "10",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "460",
+              "Total_Votes": "5687",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "11",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "657",
+              "Total_Votes": "6344",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "12",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "731",
+              "Total_Votes": "7075",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "13",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "423",
+              "Total_Votes": "7498",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "14",
+              "Firstname": "Brendan",
+              "Surname": "Ryan",
+              "candidateName": "Brendan Ryan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4346",
+              "Transfers": "197",
+              "Total_Votes": "7695",
+              "Status": "Excluded",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ei:3855"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "",
+              "Total_Votes": "4321",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "2",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "13",
+              "Total_Votes": "4334",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "3",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "24",
+              "Total_Votes": "4358",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "4",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "20",
+              "Total_Votes": "4378",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "5",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "26",
+              "Total_Votes": "4404",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "6",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "5",
+              "Total_Votes": "4409",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "7",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "47",
+              "Total_Votes": "4456",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "8",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "122",
+              "Total_Votes": "4578",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "9",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "279",
+              "Total_Votes": "4857",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "10",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "259",
+              "Total_Votes": "5116",
+              "Status": "",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "11",
+              "Firstname": "William",
+              "Surname": "Binchy",
+              "candidateName": "William Binchy",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "4321",
+              "Transfers": "235",
+              "Total_Votes": "5351",
+              "Status": "Excluded",
+              "Occurred_On_Count": "11",
+              "source_person_id": "ei:4156"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "",
+              "Total_Votes": "3638",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "2",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "27",
+              "Total_Votes": "3665",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "3",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "17",
+              "Total_Votes": "3682",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "4",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "12",
+              "Total_Votes": "3694",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "5",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "118",
+              "Total_Votes": "3812",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "6",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "60",
+              "Total_Votes": "3872",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "7",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "83",
+              "Total_Votes": "3955",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "8",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "138",
+              "Total_Votes": "4093",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "9",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "308",
+              "Total_Votes": "4401",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "10",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "379",
+              "Total_Votes": "4780",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "11",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "753",
+              "Total_Votes": "5533",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "12",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "1358",
+              "Total_Votes": "6891",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "13",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "697",
+              "Total_Votes": "7588",
+              "Status": "",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "14",
+              "Firstname": "J.",
+              "Surname": "J. Lee",
+              "candidateName": "J. J. Lee",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3638",
+              "Transfers": "135",
+              "Total_Votes": "7723",
+              "Status": "Elected",
+              "Occurred_On_Count": "14",
+              "source_person_id": "ie:20466"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "1",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "",
+              "Total_Votes": "2900",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "2",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "8",
+              "Total_Votes": "2908",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "3",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "25",
+              "Total_Votes": "2933",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "4",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "28",
+              "Total_Votes": "2961",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "5",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "12",
+              "Total_Votes": "2973",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "6",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "27",
+              "Total_Votes": "3000",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "7",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "60",
+              "Total_Votes": "3060",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "8",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "83",
+              "Total_Votes": "3143",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "9",
+              "Firstname": "Tommy",
+              "Surname": "Francis",
+              "candidateName": "Tommy Francis",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2900",
+              "Transfers": "130",
+              "Total_Votes": "3273",
+              "Status": "Excluded",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:3858"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "1",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "",
+              "Total_Votes": "2517",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "2",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "41",
+              "Total_Votes": "2558",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "3",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "17",
+              "Total_Votes": "2575",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "4",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "38",
+              "Total_Votes": "2613",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "5",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "39",
+              "Total_Votes": "2652",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "6",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "142",
+              "Total_Votes": "2794",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "7",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "61",
+              "Total_Votes": "2855",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "8",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "212",
+              "Total_Votes": "3067",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "9",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "223",
+              "Total_Votes": "3290",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "10",
+              "Firstname": "Anthony",
+              "Surname": "Clare",
+              "candidateName": "Anthony Clare",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2517",
+              "Transfers": "205",
+              "Total_Votes": "3495",
+              "Status": "Excluded",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4157"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "1",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "",
+              "Total_Votes": "2063",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "2",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "7",
+              "Total_Votes": "2070",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "3",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "66",
+              "Total_Votes": "2136",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "4",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "17",
+              "Total_Votes": "2153",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "5",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "17",
+              "Total_Votes": "2170",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "6",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "27",
+              "Total_Votes": "2197",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "7",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "26",
+              "Total_Votes": "2223",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "8",
+              "Firstname": "Paul",
+              "Surname": "McNulty",
+              "candidateName": "Paul McNulty",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "2063",
+              "Transfers": "110",
+              "Total_Votes": "2333",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:3857"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "1",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "",
+              "Total_Votes": "953",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "2",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "11",
+              "Total_Votes": "964",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "3",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "15",
+              "Total_Votes": "979",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "4",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "11",
+              "Total_Votes": "990",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "5",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "10",
+              "Total_Votes": "1000",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "6",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "31",
+              "Total_Votes": "1031",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "7",
+              "Firstname": "Joyce",
+              "Surname": "Andrews",
+              "candidateName": "Joyce Andrews",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "953",
+              "Transfers": "199",
+              "Total_Votes": "1230",
+              "Status": "Excluded",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4158"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "1",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "",
+              "Total_Votes": "698",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "2",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "7",
+              "Total_Votes": "705",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "3",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "4",
+              "Total_Votes": "709",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "4",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "39",
+              "Total_Votes": "748",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "5",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "18",
+              "Total_Votes": "766",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "6",
+              "Firstname": "Anne",
+              "Surname": "Colgan",
+              "candidateName": "Anne Colgan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "698",
+              "Transfers": "28",
+              "Total_Votes": "794",
+              "Status": "Excluded",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:4159"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "1",
+              "Firstname": "Gerard",
+              "Surname": "Waters",
+              "candidateName": "Gerard Waters",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "596",
+              "Transfers": "",
+              "Total_Votes": "596",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4160"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "2",
+              "Firstname": "Gerard",
+              "Surname": "Waters",
+              "candidateName": "Gerard Waters",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "596",
+              "Transfers": "17",
+              "Total_Votes": "613",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4160"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "3",
+              "Firstname": "Gerard",
+              "Surname": "Waters",
+              "candidateName": "Gerard Waters",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "596",
+              "Transfers": "11",
+              "Total_Votes": "624",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4160"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "4",
+              "Firstname": "Gerard",
+              "Surname": "Waters",
+              "candidateName": "Gerard Waters",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "596",
+              "Transfers": "23",
+              "Total_Votes": "647",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4160"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "5",
+              "Firstname": "Gerard",
+              "Surname": "Waters",
+              "candidateName": "Gerard Waters",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "596",
+              "Transfers": "6",
+              "Total_Votes": "653",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4160"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Heffron",
+              "candidateName": "James Heffron",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "369",
+              "Transfers": "",
+              "Total_Votes": "369",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4161"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "2",
+              "Firstname": "James",
+              "Surname": "Heffron",
+              "candidateName": "James Heffron",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "369",
+              "Transfers": "9",
+              "Total_Votes": "378",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4161"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "3",
+              "Firstname": "James",
+              "Surname": "Heffron",
+              "candidateName": "James Heffron",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "369",
+              "Transfers": "4",
+              "Total_Votes": "382",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4161"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "4",
+              "Firstname": "James",
+              "Surname": "Heffron",
+              "candidateName": "James Heffron",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "369",
+              "Transfers": "5",
+              "Total_Votes": "387",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4161"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "1",
+              "Firstname": "Brendan",
+              "Surname": "Price",
+              "candidateName": "Brendan Price",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "351",
+              "Transfers": "",
+              "Total_Votes": "351",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:3860"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "2",
+              "Firstname": "Brendan",
+              "Surname": "Price",
+              "candidateName": "Brendan Price",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "351",
+              "Transfers": "12",
+              "Total_Votes": "363",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:3860"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "3",
+              "Firstname": "Brendan",
+              "Surname": "Price",
+              "candidateName": "Brendan Price",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "351",
+              "Transfers": "9",
+              "Total_Votes": "372",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:3860"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "1",
+              "Firstname": "Benedict",
+              "Surname": "Reid",
+              "candidateName": "Benedict Reid",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "305",
+              "Transfers": "",
+              "Total_Votes": "305",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4162"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "2",
+              "Firstname": "Benedict",
+              "Surname": "Reid",
+              "candidateName": "Benedict Reid",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "305",
+              "Transfers": "5",
+              "Total_Votes": "310",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4162"
+            },
+            {
+              "Candidate_Id": "15",
+              "Count_Number": "1",
+              "Firstname": "Dr Bill",
+              "Surname": "Tormey",
+              "candidateName": "Dr Bill Tormey",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "279",
+              "Transfers": "",
+              "Total_Votes": "279",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3633"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "8",
+              "Total_Votes": "8",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "3",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "14",
+              "Total_Votes": "22",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "4",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "12",
+              "Total_Votes": "34",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "5",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "14",
+              "Total_Votes": "48",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "6",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "29",
+              "Total_Votes": "77",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "7",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "42",
+              "Total_Votes": "119",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "8",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "70",
+              "Total_Votes": "189",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "9",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "158",
+              "Total_Votes": "347",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "10",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "277",
+              "Total_Votes": "624",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "11",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "351",
+              "Total_Votes": "975",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "12",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "676",
+              "Total_Votes": "1651",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "13",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "351",
+              "Total_Votes": "2002",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "14",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "0",
+              "Total_Votes": "2002",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ],
+      "additionalSources": [
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "6",
-            "Count_Number": "1",
-            "Firstname": "Anthony",
-            "Surname": "Clare",
-            "candidateName": "Anthony Clare",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "2517",
-            "Transfers": "",
-            "Total_Votes": "2517",
-            "Status": "",
-            "Occurred_On_Count": "10",
-            "source_person_id": "ei:4157"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "7",
-            "Count_Number": "1",
-            "Firstname": "Tommy",
-            "Surname": "Francis",
-            "candidateName": "Tommy Francis",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "2900",
-            "Transfers": "",
-            "Total_Votes": "2900",
-            "Status": "",
-            "Occurred_On_Count": "9",
-            "source_person_id": "ei:3858"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "8",
-            "Count_Number": "1",
-            "Firstname": "Paul",
-            "Surname": "McNulty",
-            "candidateName": "Paul McNulty",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "2063",
-            "Transfers": "",
-            "Total_Votes": "2063",
-            "Status": "",
-            "Occurred_On_Count": "8",
-            "source_person_id": "ei:3857"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "9",
-            "Count_Number": "1",
-            "Firstname": "Joyce",
-            "Surname": "Andrews",
-            "candidateName": "Joyce Andrews",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "953",
-            "Transfers": "",
-            "Total_Votes": "953",
-            "Status": "",
-            "Occurred_On_Count": "7",
-            "source_person_id": "ei:4158"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "10",
-            "Count_Number": "1",
-            "Firstname": "Anne",
-            "Surname": "Colgan",
-            "candidateName": "Anne Colgan",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "698",
-            "Transfers": "",
-            "Total_Votes": "698",
-            "Status": "",
-            "Occurred_On_Count": "6",
-            "source_person_id": "ei:4159"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "11",
-            "Count_Number": "1",
-            "Firstname": "Gerard",
-            "Surname": "Waters",
-            "candidateName": "Gerard Waters",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "596",
-            "Transfers": "",
-            "Total_Votes": "596",
-            "Status": "",
-            "Occurred_On_Count": "5",
-            "source_person_id": "ei:4160"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "12",
-            "Count_Number": "1",
-            "Firstname": "James",
-            "Surname": "Heffron",
-            "candidateName": "James Heffron",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "369",
-            "Transfers": "",
-            "Total_Votes": "369",
-            "Status": "",
-            "Occurred_On_Count": "4",
-            "source_person_id": "ei:4161"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "13",
-            "Count_Number": "1",
-            "Firstname": "Brendan",
-            "Surname": "Price",
-            "candidateName": "Brendan Price",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "351",
-            "Transfers": "",
-            "Total_Votes": "351",
-            "Status": "",
-            "Occurred_On_Count": "3",
-            "source_person_id": "ei:3860"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "14",
-            "Count_Number": "1",
-            "Firstname": "Benedict",
-            "Surname": "Reid",
-            "candidateName": "Benedict Reid",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "305",
-            "Transfers": "",
-            "Total_Votes": "305",
-            "Status": "",
-            "Occurred_On_Count": "2",
-            "source_person_id": "ei:4162"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "15",
-            "Count_Number": "1",
-            "Firstname": "Dr Bill",
-            "Surname": "Tormey",
-            "candidateName": "Dr Bill Tormey",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "279",
-            "Transfers": "",
-            "Total_Votes": "279",
-            "Status": "",
-            "Occurred_On_Count": "1",
-            "source_person_id": "ei:3633"
-          }
+          "title": "ElectionsIreland.org: Seanad 1993, National University of Ireland",
+          "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+          "url": "https://electionsireland.org/result.cfm?election=1993S&cons=189",
+          "accessed": "2026-11-29"
         }
       ]
     },
     {
-      "batch": "ei-seanad-2026-11-29",
+      "batch": "seanad-certificates-2026-12-07",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/university-of-dublin.json",
       "category": "gap-fill",
       "source": {
-        "title": "ElectionsIreland.org: Seanad 1993, University of Dublin",
-        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
-        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=225",
-        "accessed": "2026-11-29"
+        "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), pp. 8 and 38",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
       },
-      "reason": "Held with the 3 members elected only; the 11 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "reason": "Held from the Houses of the Oireachtas member list with the 3 members elected; all 10 counts and the 11 other candidates are from the official result volume, where every count adds up to the valid poll and the same 3 are elected. It prints no parties: the other candidates' are ElectionsIreland.org's.",
       "operations": [
         {
           "op": "set",
@@ -357375,218 +359031,1485 @@
           "value": "11472"
         },
         {
-          "op": "candidate",
-          "name": "David Norris",
-          "set": {
-            "Candidate_First_Pref_Votes": "3569",
-            "Total_Votes": "3569",
-            "Occurred_On_Count": "1"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "2869"
         },
         {
-          "op": "candidate",
-          "name": "Shane Ross",
-          "set": {
-            "Candidate_First_Pref_Votes": "2672",
-            "Total_Votes": "2672",
-            "Occurred_On_Count": "4"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "22549"
         },
         {
-          "op": "candidate",
-          "name": "Mary Henry",
-          "set": {
-            "Candidate_First_Pref_Votes": "1980",
-            "Total_Votes": "1980",
-            "Occurred_On_Count": "10"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "7"
         },
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "4",
-            "Count_Number": "1",
-            "Firstname": "James",
-            "Surname": "Rickard",
-            "candidateName": "James Rickard",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "1006",
-            "Transfers": "",
-            "Total_Votes": "1006",
-            "Status": "",
-            "Occurred_On_Count": "10",
-            "source_person_id": "ei:4165"
-          }
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "11479"
         },
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "5",
-            "Count_Number": "1",
-            "Firstname": "Claire",
-            "Surname": "Wheeler",
-            "candidateName": "Claire Wheeler",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "505",
-            "Transfers": "",
-            "Total_Votes": "505",
-            "Status": "",
-            "Occurred_On_Count": "10",
-            "source_person_id": "ei:266"
-          }
-        },
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "",
+              "Total_Votes": "3569",
+              "Status": "Elected",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "2",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "-700",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "3",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "4",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "5",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "6",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "7",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "8",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "9",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "10",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "3569",
+              "Transfers": "0",
+              "Total_Votes": "2869",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "",
+              "Total_Votes": "2672",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "164",
+              "Total_Votes": "2836",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "3",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "24",
+              "Total_Votes": "2860",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "4",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "12",
+              "Total_Votes": "2872",
+              "Status": "Elected",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "5",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "6",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "7",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "8",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "9",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "10",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "2672",
+              "Transfers": "0",
+              "Total_Votes": "2872",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "",
+              "Total_Votes": "1980",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "182",
+              "Total_Votes": "2162",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "3",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "12",
+              "Total_Votes": "2174",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "4",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "19",
+              "Total_Votes": "2193",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "5",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "35",
+              "Total_Votes": "2228",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "6",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "30",
+              "Total_Votes": "2258",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "7",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "100",
+              "Total_Votes": "2358",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "8",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "72",
+              "Total_Votes": "2430",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "9",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "154",
+              "Total_Votes": "2584",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "10",
+              "Firstname": "Mary",
+              "Surname": "Henry",
+              "candidateName": "Mary Henry",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1980",
+              "Transfers": "229",
+              "Total_Votes": "2813",
+              "Status": "Elected",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ie:16212"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "",
+              "Total_Votes": "1006",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "2",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "94",
+              "Total_Votes": "1100",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "3",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "7",
+              "Total_Votes": "1107",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "4",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "22",
+              "Total_Votes": "1129",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "5",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "33",
+              "Total_Votes": "1162",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "6",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "60",
+              "Total_Votes": "1222",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "7",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "27",
+              "Total_Votes": "1249",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "8",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "63",
+              "Total_Votes": "1312",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "9",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "73",
+              "Total_Votes": "1385",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "10",
+              "Firstname": "James",
+              "Surname": "Rickard",
+              "candidateName": "James Rickard",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "1006",
+              "Transfers": "130",
+              "Total_Votes": "1515",
+              "Status": "Excluded",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:4165"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "",
+              "Total_Votes": "505",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "2",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "41",
+              "Total_Votes": "546",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "3",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "11",
+              "Total_Votes": "557",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "4",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "13",
+              "Total_Votes": "570",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "5",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "14",
+              "Total_Votes": "584",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "6",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "38",
+              "Total_Votes": "622",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "7",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "29",
+              "Total_Votes": "651",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "8",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "32",
+              "Total_Votes": "683",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "9",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "70",
+              "Total_Votes": "753",
+              "Status": "",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "10",
+              "Firstname": "Claire",
+              "Surname": "Wheeler",
+              "candidateName": "Claire Wheeler",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "505",
+              "Transfers": "127",
+              "Total_Votes": "880",
+              "Status": "Excluded",
+              "Occurred_On_Count": "10",
+              "source_person_id": "ei:266"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "1",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "",
+              "Total_Votes": "360",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "2",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "88",
+              "Total_Votes": "448",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "3",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "13",
+              "Total_Votes": "461",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "4",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "9",
+              "Total_Votes": "470",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "5",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "21",
+              "Total_Votes": "491",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "6",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "48",
+              "Total_Votes": "539",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "7",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "48",
+              "Total_Votes": "587",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "8",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "52",
+              "Total_Votes": "639",
+              "Status": "",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "9",
+              "Firstname": "Alan",
+              "Surname": "Stanford",
+              "candidateName": "Alan Stanford",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "360",
+              "Transfers": "92",
+              "Total_Votes": "731",
+              "Status": "Excluded",
+              "Occurred_On_Count": "9",
+              "source_person_id": "ei:4166"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "1",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "",
+              "Total_Votes": "291",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "2",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "34",
+              "Total_Votes": "325",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "3",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "7",
+              "Total_Votes": "332",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "4",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "7",
+              "Total_Votes": "339",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "5",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "19",
+              "Total_Votes": "358",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "6",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "32",
+              "Total_Votes": "390",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "7",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "32",
+              "Total_Votes": "422",
+              "Status": "",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "8",
+              "Firstname": "Virginia",
+              "Surname": "Hogan",
+              "candidateName": "Virginia Hogan",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "291",
+              "Transfers": "62",
+              "Total_Votes": "484",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "source_person_id": "ei:4167"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "1",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "",
+              "Total_Votes": "257",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "2",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "11",
+              "Total_Votes": "268",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "3",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "3",
+              "Total_Votes": "271",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "4",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "21",
+              "Total_Votes": "292",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "5",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "8",
+              "Total_Votes": "300",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "6",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "25",
+              "Total_Votes": "325",
+              "Status": "",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "7",
+              "Firstname": "David",
+              "Surname": "Martin",
+              "candidateName": "David Martin",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "257",
+              "Transfers": "28",
+              "Total_Votes": "353",
+              "Status": "Excluded",
+              "Occurred_On_Count": "7",
+              "source_person_id": "ei:4168"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "1",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "",
+              "Total_Votes": "251",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "2",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "23",
+              "Total_Votes": "274",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "3",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "13",
+              "Total_Votes": "287",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "4",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "2",
+              "Total_Votes": "289",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "5",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "12",
+              "Total_Votes": "301",
+              "Status": "",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "6",
+              "Firstname": "John",
+              "Surname": "Dillon",
+              "candidateName": "John Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "251",
+              "Transfers": "16",
+              "Total_Votes": "317",
+              "Status": "Excluded",
+              "Occurred_On_Count": "6",
+              "source_person_id": "ei:6730"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "1",
+              "Firstname": "Erick",
+              "Surname": "Dillon",
+              "candidateName": "Erick Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "225",
+              "Transfers": "",
+              "Total_Votes": "225",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4169"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "2",
+              "Firstname": "Erick",
+              "Surname": "Dillon",
+              "candidateName": "Erick Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "225",
+              "Transfers": "34",
+              "Total_Votes": "259",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4169"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "3",
+              "Firstname": "Erick",
+              "Surname": "Dillon",
+              "candidateName": "Erick Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "225",
+              "Transfers": "4",
+              "Total_Votes": "263",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4169"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "4",
+              "Firstname": "Erick",
+              "Surname": "Dillon",
+              "candidateName": "Erick Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "225",
+              "Transfers": "5",
+              "Total_Votes": "268",
+              "Status": "",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4169"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "5",
+              "Firstname": "Erick",
+              "Surname": "Dillon",
+              "candidateName": "Erick Dillon",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "225",
+              "Transfers": "7",
+              "Total_Votes": "275",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "source_person_id": "ei:4169"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "1",
+              "Firstname": "Prabhu",
+              "Surname": "Kulkarni",
+              "candidateName": "Prabhu Kulkarni",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "129",
+              "Transfers": "",
+              "Total_Votes": "129",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4170"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "2",
+              "Firstname": "Prabhu",
+              "Surname": "Kulkarni",
+              "candidateName": "Prabhu Kulkarni",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "129",
+              "Transfers": "13",
+              "Total_Votes": "142",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4170"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "3",
+              "Firstname": "Prabhu",
+              "Surname": "Kulkarni",
+              "candidateName": "Prabhu Kulkarni",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "129",
+              "Transfers": "10",
+              "Total_Votes": "152",
+              "Status": "",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4170"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "4",
+              "Firstname": "Prabhu",
+              "Surname": "Kulkarni",
+              "candidateName": "Prabhu Kulkarni",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "129",
+              "Transfers": "9",
+              "Total_Votes": "161",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "source_person_id": "ei:4170"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "1",
+              "Firstname": "Frederick",
+              "Surname": "O'Connell",
+              "candidateName": "Frederick O'Connell",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "118",
+              "Transfers": "",
+              "Total_Votes": "118",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:4171"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "2",
+              "Firstname": "Frederick",
+              "Surname": "O'Connell",
+              "candidateName": "Frederick O'Connell",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "118",
+              "Transfers": "8",
+              "Total_Votes": "126",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:4171"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "3",
+              "Firstname": "Frederick",
+              "Surname": "O'Connell",
+              "candidateName": "Frederick O'Connell",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "118",
+              "Transfers": "7",
+              "Total_Votes": "133",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ei:4171"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "1",
+              "Firstname": "Florence",
+              "Surname": "O'Donoghue",
+              "candidateName": "Florence O'Donoghue",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "81",
+              "Transfers": "",
+              "Total_Votes": "81",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4172"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "2",
+              "Firstname": "Florence",
+              "Surname": "O'Donoghue",
+              "candidateName": "Florence O'Donoghue",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "81",
+              "Transfers": "5",
+              "Total_Votes": "86",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4172"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "1",
+              "Firstname": "Peter",
+              "Surname": "Cooke",
+              "candidateName": "Peter Cooke",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "28",
+              "Transfers": "",
+              "Total_Votes": "28",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4173"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "2",
+              "Firstname": "Peter",
+              "Surname": "Cooke",
+              "candidateName": "Peter Cooke",
+              "Party_Name": "Non party/Independent",
+              "Candidate_First_Pref_Votes": "28",
+              "Transfers": "3",
+              "Total_Votes": "31",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ei:4173"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "3",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "6",
+              "Total_Votes": "6",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "4",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "14",
+              "Total_Votes": "20",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "5",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "12",
+              "Total_Votes": "32",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "6",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "26",
+              "Total_Votes": "58",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "7",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "53",
+              "Total_Votes": "111",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "8",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "72",
+              "Total_Votes": "183",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "9",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "95",
+              "Total_Votes": "278",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "10",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "245",
+              "Total_Votes": "523",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ],
+      "additionalSources": [
         {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "6",
-            "Count_Number": "1",
-            "Firstname": "Alan",
-            "Surname": "Stanford",
-            "candidateName": "Alan Stanford",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "360",
-            "Transfers": "",
-            "Total_Votes": "360",
-            "Status": "",
-            "Occurred_On_Count": "9",
-            "source_person_id": "ei:4166"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "7",
-            "Count_Number": "1",
-            "Firstname": "Virginia",
-            "Surname": "Hogan",
-            "candidateName": "Virginia Hogan",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "291",
-            "Transfers": "",
-            "Total_Votes": "291",
-            "Status": "",
-            "Occurred_On_Count": "8",
-            "source_person_id": "ei:4167"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "8",
-            "Count_Number": "1",
-            "Firstname": "David",
-            "Surname": "Martin",
-            "candidateName": "David Martin",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "257",
-            "Transfers": "",
-            "Total_Votes": "257",
-            "Status": "",
-            "Occurred_On_Count": "7",
-            "source_person_id": "ei:4168"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "9",
-            "Count_Number": "1",
-            "Firstname": "John",
-            "Surname": "Dillon",
-            "candidateName": "John Dillon",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "251",
-            "Transfers": "",
-            "Total_Votes": "251",
-            "Status": "",
-            "Occurred_On_Count": "6",
-            "source_person_id": "ei:6730"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "10",
-            "Count_Number": "1",
-            "Firstname": "Erick",
-            "Surname": "Dillon",
-            "candidateName": "Erick Dillon",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "225",
-            "Transfers": "",
-            "Total_Votes": "225",
-            "Status": "",
-            "Occurred_On_Count": "5",
-            "source_person_id": "ei:4169"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "11",
-            "Count_Number": "1",
-            "Firstname": "Prabhu",
-            "Surname": "Kulkarni",
-            "candidateName": "Prabhu Kulkarni",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "129",
-            "Transfers": "",
-            "Total_Votes": "129",
-            "Status": "",
-            "Occurred_On_Count": "4",
-            "source_person_id": "ei:4170"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "12",
-            "Count_Number": "1",
-            "Firstname": "Frederick",
-            "Surname": "O'Connell",
-            "candidateName": "Frederick O'Connell",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "118",
-            "Transfers": "",
-            "Total_Votes": "118",
-            "Status": "",
-            "Occurred_On_Count": "3",
-            "source_person_id": "ei:4171"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "13",
-            "Count_Number": "1",
-            "Firstname": "Florence",
-            "Surname": "O'Donoghue",
-            "candidateName": "Florence O'Donoghue",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "81",
-            "Transfers": "",
-            "Total_Votes": "81",
-            "Status": "",
-            "Occurred_On_Count": "2",
-            "source_person_id": "ei:4172"
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "Candidate_Id": "14",
-            "Count_Number": "1",
-            "Firstname": "Peter",
-            "Surname": "Cooke",
-            "candidateName": "Peter Cooke",
-            "Party_Name": "Non party/Independent",
-            "Candidate_First_Pref_Votes": "28",
-            "Transfers": "",
-            "Total_Votes": "28",
-            "Status": "",
-            "Occurred_On_Count": "2",
-            "source_person_id": "ei:4173"
-          }
+          "title": "ElectionsIreland.org: Seanad 1993, University of Dublin",
+          "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+          "url": "https://electionsireland.org/result.cfm?election=1993S&cons=225",
+          "accessed": "2026-11-29"
         }
       ]
     },
@@ -370525,6 +373448,11 @@
           "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 960 valid papers make a valid poll of 960,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
         },
         {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "965 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."
+        },
+        {
           "op": "replaceCountRows",
           "rows": [
             {
@@ -372687,6 +375615,13 @@
       ],
       "additionalSources": [
         {
+          "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+          "accessed": "2026-12-08",
+          "kind": "official"
+        },
+        {
           "title": "ElectionsIreland.org: Seanad 1993, Administrative Panel",
           "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
           "url": "https://electionsireland.org/result.cfm?election=1993S&cons=1",
@@ -372726,6 +375661,11 @@
           "op": "set",
           "path": "countSourceNote",
           "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 958 valid papers make a valid poll of 958,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "965 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."
         },
         {
           "op": "replaceCountRows",
@@ -378755,6 +381695,13 @@
       ],
       "additionalSources": [
         {
+          "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+          "accessed": "2026-12-08",
+          "kind": "official"
+        },
+        {
           "title": "ElectionsIreland.org: Seanad 1993, Industrial and Commercial Panel",
           "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
           "url": "https://electionsireland.org/result.cfm?election=1993S&cons=132",
@@ -378794,6 +381741,11 @@
           "op": "set",
           "path": "countSourceNote",
           "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 959 valid papers make a valid poll of 959,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "965 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."
         },
         {
           "op": "replaceCountRows",
@@ -384497,6 +387449,13 @@
       ],
       "additionalSources": [
         {
+          "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+          "accessed": "2026-12-08",
+          "kind": "official"
+        },
+        {
           "title": "ElectionsIreland.org: Seanad 1993, Labour Panel",
           "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
           "url": "https://electionsireland.org/result.cfm?election=1993S&cons=149",
@@ -384536,6 +387495,11 @@
           "op": "set",
           "path": "countSourceNote",
           "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 961 valid papers make a valid poll of 961,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "965 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."
         },
         {
           "op": "replaceCountRows",
@@ -388664,6 +391628,13 @@
         }
       ],
       "additionalSources": [
+        {
+          "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+          "accessed": "2026-12-08",
+          "kind": "official"
+        },
         {
           "title": "ElectionsIreland.org: Seanad 1993, Cultural and Educational Panel",
           "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
@@ -414910,6 +417881,11 @@
           "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 959 valid papers make a valid poll of 959,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
         },
         {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "965 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."
+        },
+        {
           "op": "replaceCountRows",
           "rows": [
             {
@@ -420724,6 +423700,13 @@
         }
       ],
       "additionalSources": [
+        {
+          "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+          "accessed": "2026-12-08",
+          "kind": "official"
+        },
         {
           "title": "ElectionsIreland.org: Seanad 1993, Agricultural Panel",
           "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
@@ -446729,6 +449712,635 @@
       ]
     },
     {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1979-12-11/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL018132: Seanad Bye-Election 1979: Certificate of the Result of the Poll for the Constituency of the University of Dublin",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20210603084022/https://opac.oireachtas.ie/AWData/Library3/Library2/DL018132.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 3 counts and the 4 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. D. P. B. Norris is David Norris: University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris. S. P. N. Ross is Shane Ross: University of Dublin senator from 1981, when the certificate names him in full, Shane Peter Nathaniel Ross. The certificate prints 11 December 1979 as the date of the Minister's order for the by-election. That can't be right: the poll was in progress in November, and the result was in the Belfast Telegraph of 12 December 1979 (p. 15).",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "5246"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "2624"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "8686"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "103"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "",
+              "Total_Votes": "1841",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "334",
+              "Total_Votes": "2175",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "3",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "615",
+              "Total_Votes": "2790",
+              "Status": "Elected",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "",
+              "Total_Votes": "1625",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "2",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "152",
+              "Total_Votes": "1777",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "3",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "493",
+              "Total_Votes": "2270",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "T. N. F.",
+              "Surname": "Murtagh",
+              "candidateName": "T. N. F. Murtagh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1033",
+              "Transfers": "",
+              "Total_Votes": "1033",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "T. N. F.",
+              "Surname": "Murtagh",
+              "candidateName": "T. N. F. Murtagh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1033",
+              "Transfers": "192",
+              "Total_Votes": "1225",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "659",
+              "Transfers": "",
+              "Total_Votes": "659",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "O.",
+              "Surname": "Quinn",
+              "candidateName": "O. Quinn",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "88",
+              "Transfers": "",
+              "Total_Votes": "88",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "69",
+              "Total_Votes": "69",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "3",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "117",
+              "Total_Votes": "186",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1960-05-13/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL013021: Seanad Bye-Election, 1960: Certificate of the Result of the Poll for the Constituency of the University of Dublin (13 May 1960)",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20220410072256/http://opac.oireachtas.ie/AWData/Library3/Library2/DL013021.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 2 counts and the 3 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. J. N. Ross is John N. Ross: elected for the University of Dublin at the next election, in 1961, under the same two initials.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "3480"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "1741"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "William",
+              "Surname": "J. E. Jessop",
+              "candidateName": "William J. E. Jessop",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1736",
+              "Transfers": "",
+              "Total_Votes": "1736",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "William",
+              "Surname": "J. E. Jessop",
+              "candidateName": "William J. E. Jessop",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1736",
+              "Transfers": "92",
+              "Total_Votes": "1828",
+              "Status": "Elected",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "John N.",
+              "Surname": "Ross",
+              "candidateName": "John N. Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1281",
+              "Transfers": "",
+              "Total_Votes": "1281",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20419"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "2",
+              "Firstname": "John N.",
+              "Surname": "Ross",
+              "candidateName": "John N. Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1281",
+              "Transfers": "62",
+              "Total_Votes": "1343",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20419"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "C.",
+              "Surname": "Lloyd",
+              "candidateName": "C. Lloyd",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "271",
+              "Transfers": "",
+              "Total_Votes": "271",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "C.",
+              "Surname": "Lloyd",
+              "candidateName": "C. Lloyd",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "271",
+              "Transfers": "27",
+              "Total_Votes": "298",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "E.",
+              "Surname": "O'Mahony",
+              "candidateName": "E. O'Mahony",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "192",
+              "Transfers": "",
+              "Total_Votes": "192",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "11",
+              "Total_Votes": "11",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1988-12-19/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL039112: Seanad General Election, August 1989, and Bye-Election to 1987-89 Seanad (Dublin: Stationery Office), p. 68 of the scan",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160304003733/https://opac.oireachtas.ie/AWData/Library3/Library2/DL039112.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 17 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. Niamh Breathnach is Niamh Bhreathnach: the Labour candidate, of Dublin, with 25 votes (Irish Independent, 20 December 1988, p. 11). John A. (Tony) Bromell is Tony Bromell: he sat on Limerick Corporation from 1967 to 1985 and was mayor in 1982-83 (Irish Independent, 20 December 1988, p. 11). Desmond Andrew McCarthy is Desmond McCarthy: the official volume of 1997 has the same full name for this panel. Michael Antoin Martin is Miche\u00e1l Martin: the Corkman seeking the Fianna F\u00e1il nomination (Irish Independent, 11 November 1988, p. 3, as Miceal Martin; Sunday Independent, 13 November 1988, p. 9, as Michael Martin). Candidates whose name is the one on file: Michael Howard, the Fine Gael candidate from Clare, with 68 votes (Irish Independent, 20 December 1988, p. 11); Olga Bennett, a Dublin Corporation councillor since June 1985, nominated by the Society of the Irish Motor Industry (Irish Independent, 7 December 1988, p. 23); Mary Hanafin, a councillor, of Dublin South-East, seeking the Fianna F\u00e1il nomination (Sunday Independent, 13 November 1988, p. 9); she stood there for the D\u00e1il in 1989; Jack Bourke, a councillor and former mayor of Limerick, seeking the Fianna F\u00e1il nomination (Sunday Independent, 13 November 1988, p. 9).",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "216000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 216 valid papers make a valid poll of 216,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Tony",
+              "Surname": "Bromell",
+              "candidateName": "Tony Bromell",
+              "Party_Name": "Fianna F\u00e1il",
+              "Candidate_First_Pref_Votes": "113000",
+              "Transfers": "",
+              "Total_Votes": "113000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:11675"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "1",
+              "Firstname": "Michael",
+              "Surname": "Howard",
+              "candidateName": "Michael Howard",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "68000",
+              "Transfers": "",
+              "Total_Votes": "68000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:6736"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "Niamh",
+              "Surname": "Bhreathnach",
+              "candidateName": "Niamh Bhreathnach",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "25000",
+              "Transfers": "",
+              "Total_Votes": "25000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:278"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "1",
+              "Firstname": "Mary",
+              "Surname": "Hanafin",
+              "candidateName": "Mary Hanafin",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "3000",
+              "Transfers": "",
+              "Total_Votes": "3000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3798"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Olga",
+              "Surname": "Bennett",
+              "candidateName": "Olga Bennett",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3664"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "Jack",
+              "Surname": "Bourke",
+              "candidateName": "Jack Bourke",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:583"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "1",
+              "Firstname": "Jim",
+              "Surname": "Doolan",
+              "candidateName": "Jim Doolan",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "1",
+              "Firstname": "Elizabeth",
+              "Surname": "Lydon",
+              "candidateName": "Elizabeth Lydon",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "15",
+              "Count_Number": "1",
+              "Firstname": "Louis J.",
+              "Surname": "Maguire",
+              "candidateName": "Louis J. Maguire",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "17",
+              "Count_Number": "1",
+              "Firstname": "Ambr\u00f3s Breand\u00e1n",
+              "Surname": "O'Tighearnaigh",
+              "candidateName": "Ambr\u00f3s Breand\u00e1n O'Tighearnaigh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "18",
+              "Count_Number": "1",
+              "Firstname": "Colette Anne",
+              "Surname": "Rooney",
+              "candidateName": "Colette Anne Rooney",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Seamus",
+              "Surname": "Cleere",
+              "candidateName": "Seamus Cleere",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "1",
+              "Firstname": "Donal J.",
+              "Surname": "Counihan",
+              "candidateName": "Donal J. Counihan",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "1",
+              "Firstname": "Ted",
+              "Surname": "Fitzgerald",
+              "candidateName": "Ted Fitzgerald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "1",
+              "Firstname": "Desmond",
+              "Surname": "McCarthy",
+              "candidateName": "Desmond McCarthy",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:4417"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "1",
+              "Firstname": "Ed",
+              "Surname": "McDonald",
+              "candidateName": "Ed McDonald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:1483"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "1",
+              "Firstname": "Paul Bernard",
+              "Surname": "McNulty",
+              "candidateName": "Paul Bernard McNulty",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "16",
+              "Count_Number": "1",
+              "Firstname": "Miche\u00e1l",
+              "Surname": "Martin",
+              "candidateName": "Miche\u00e1l Martin",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3923"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "batch": "w48-ni-1967-2026-12-07",
       "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/belfast-area-g.json",
       "source": {
@@ -447739,6 +451351,564 @@
           "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
         }
       ]
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-1.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (East & North Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=355&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Connacht Sentinel, 12 June 1979, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CSL19790612.1.8",
+          "accessed": "2026-12-08"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 15 candidates with their parties and first preferences, which add up to its valid poll of 5,800, and the 5 elected; IrelandElection.com has the same first preferences and every count. The Connacht Sentinel's figures for the fifth and sixth counts, where seen, agree. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael D. Higgins",
+              "party": "Irish Labour",
+              "first_pref": 930,
+              "counts": [
+                930
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1799"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 431,
+              "counts": [
+                431
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Michael Leahy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 693,
+              "counts": [
+                693
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9530"
+            },
+            {
+              "name": "Brendan Holland",
+              "party": "Independent",
+              "first_pref": 415,
+              "counts": [
+                415
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9500"
+            },
+            {
+              "name": "Bridie O'Flaherty",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 524,
+              "counts": [
+                524
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9472"
+            },
+            {
+              "name": "John F. King",
+              "party": "Independent",
+              "first_pref": 378,
+              "counts": [
+                378
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9478"
+            },
+            {
+              "name": "Noel Heaney",
+              "party": "Independent",
+              "first_pref": 405,
+              "counts": [
+                405
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9531"
+            },
+            {
+              "name": "Anna McHugh",
+              "party": "Fine Gael",
+              "first_pref": 279,
+              "counts": [
+                279
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9532"
+            },
+            {
+              "name": "Sheila Jordan",
+              "party": "Independent",
+              "first_pref": 356,
+              "counts": [
+                356
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9511"
+            },
+            {
+              "name": "Henry O'Connor",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 339,
+              "counts": [
+                339
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9516"
+            },
+            {
+              "name": "Paschal Walsh",
+              "party": "Fine Gael",
+              "first_pref": 270,
+              "counts": [
+                270
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9552"
+            },
+            {
+              "name": "Billy Dillon",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 247,
+              "counts": [
+                247
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9533"
+            },
+            {
+              "name": "Thomas Tierney",
+              "party": "Independent",
+              "first_pref": 240,
+              "counts": [
+                240
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1854"
+            },
+            {
+              "name": "Joe Fox",
+              "party": "Fine Gael",
+              "first_pref": 157,
+              "counts": [
+                157
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21397"
+            },
+            {
+              "name": "Peter Kenny",
+              "party": "Irish Labour",
+              "first_pref": 136,
+              "counts": [
+                136
+              ],
+              "status": "",
+              "sourcePersonId": "ie:13884"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5863
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 63
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5800
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 967
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 1 was the East and North Wards. Fintan Coogan was also elected in the West Ward (Galway No. 2) and chose this seat."
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-2.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (West Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=352&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Irish Press, 9 June 1979, p. 5",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19790609.1.5",
+          "accessed": "2026-12-08"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 11 candidates with their parties and first preferences, which add up to its valid poll of 4,465, and the 4 elected; IrelandElection.com has the same first preferences and every count. The Irish Press's first preferences, where seen, agree. It prints a total poll of 4,492 with 37 spoilt votes; 4,465 valid and 37 spoilt make 4,502, the figure that brings the three areas to the borough's official 13,521 votes and 113 invalid. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael \u00d3 hUiginn",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 705,
+              "counts": [
+                705
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10087"
+            },
+            {
+              "name": "Thomas Browne",
+              "party": "Independent",
+              "first_pref": 570,
+              "counts": [
+                570
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9543"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 565,
+              "counts": [
+                565
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Mary Byrne",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 602,
+              "counts": [
+                602
+              ],
+              "status": "Elected"
+            },
+            {
+              "name": "P\u00e1draig Conneely",
+              "party": "Fine Gael",
+              "first_pref": 443,
+              "counts": [
+                443
+              ],
+              "status": "",
+              "sourcePersonId": "ie:4916"
+            },
+            {
+              "name": "Joe Murray",
+              "party": "Irish Labour",
+              "first_pref": 388,
+              "counts": [
+                388
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9544"
+            },
+            {
+              "name": "Tony Coffey",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 306,
+              "counts": [
+                306
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1841"
+            },
+            {
+              "name": "Jimmy Horan",
+              "party": "Independent",
+              "first_pref": 229,
+              "counts": [
+                229
+              ],
+              "status": "",
+              "sourcePersonId": "ie:20829"
+            },
+            {
+              "name": "Martin O'Connell",
+              "party": "Fine Gael",
+              "first_pref": 249,
+              "counts": [
+                249
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9546"
+            },
+            {
+              "name": "Mairead Mullan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 226,
+              "counts": [
+                226
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9547"
+            },
+            {
+              "name": "Mary Keogh",
+              "party": "Independent",
+              "first_pref": 182,
+              "counts": [
+                182
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9548"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 4502
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 37
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 4465
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 894
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 2 was the West Ward. Fintan Coogan was also elected in the East and North Wards (Galway No. 1) and chose that seat, which left this one for the council to fill."
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-3.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (South Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=353&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 11 candidates with their parties and first preferences, which add up to its valid poll of 3,143, and the 3 elected; IrelandElection.com has the same first preferences and every count. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Gerry Molloy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 534,
+              "counts": [
+                534
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9536"
+            },
+            {
+              "name": "Claude Toft",
+              "party": "Independent",
+              "first_pref": 431,
+              "counts": [
+                431
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9502"
+            },
+            {
+              "name": "Pat McNamara",
+              "party": "Fine Gael",
+              "first_pref": 343,
+              "counts": [
+                343
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9514"
+            },
+            {
+              "name": "Walter Regan",
+              "party": "Independent",
+              "first_pref": 417,
+              "counts": [
+                417
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9537"
+            },
+            {
+              "name": "Mary Bennett",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 388,
+              "counts": [
+                388
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9538"
+            },
+            {
+              "name": "Tom Monaghan",
+              "party": "Fine Gael",
+              "first_pref": 262,
+              "counts": [
+                262
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9539"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 221,
+              "counts": [
+                221
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Martin Connolly",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 220,
+              "counts": [
+                220
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9540"
+            },
+            {
+              "name": "Jimmy Brick",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 151,
+              "counts": [
+                151
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9519"
+            },
+            {
+              "name": "Mary Rodgers",
+              "party": "Irish Labour",
+              "first_pref": 133,
+              "counts": [
+                133
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9541"
+            },
+            {
+              "name": "Gerry Jordan",
+              "party": "Independent",
+              "first_pref": 43,
+              "counts": [
+                43
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9542"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 3156
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 13
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 3143
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 786
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 3 was the South Ward (Salthill and the Claddagh)."
     }
   ]
 }
