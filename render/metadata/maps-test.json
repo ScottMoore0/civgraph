@@ -22160,7 +22160,8 @@
       "tiles": "/render/tiles/generated/counties-ireland/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/counties-ireland/metadata.json",
       "sourceLayer": "counties_ireland",
-      "promoteId": "OBJECTID",
+      "promoteId": "COUNTY",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -22286,7 +22287,7 @@
       },
       "sourceFile": "render/source-cache/vector-intake/counties-ireland.fgb",
       "sourceDatasetLayer": "counties-ireland",
-      "idProperty": "OBJECTID",
+      "idProperty": "COUNTY",
       "popupProperties": [
         "COUNTY",
         "OBJECTID",
@@ -22556,8 +22557,7 @@
         "r2Key": "data/maps/test/pmtiles/generated/counties-ireland-vector-test.pmtiles",
         "localUrl": "/render/pmtiles/generated/counties-ireland-vector-test.pmtiles",
         "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
-      },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson"
+      }
     },
     {
       "id": "counties-ni-1915-vector",
@@ -40562,7 +40562,8 @@
       "tiles": "/render/tiles/generated/designated-assi/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/designated-assi/metadata.json",
       "sourceLayer": "designated_assi",
-      "promoteId": "OBJECTID",
+      "promoteId": "REFERENCE",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -40631,7 +40632,7 @@
       },
       "sourceFile": "render/source-cache/vector-intake/designated-assi.fgb",
       "sourceDatasetLayer": "designated-assi",
-      "idProperty": "OBJECTID",
+      "idProperty": "REFERENCE",
       "popupProperties": [
         "NAME",
         "OBJECTID",

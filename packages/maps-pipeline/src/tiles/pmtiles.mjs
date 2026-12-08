@@ -15,6 +15,8 @@ import { getTileProfile } from './tile-profiles.mjs';
 import { isPrimaryKey } from '@civgraph/core/primary-feature-keys.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { typesWithBehaviour } from '@civgraph/registries/layers.mjs';
+import { describeClashes, idClashes } from '../area-ids.mjs';
+import { readAreaRows } from './area-rows.mjs';
 
 // The layers drawn from vector tiles (the layer-types registry's vectorTiles types: mvt, pmtiles).
 const VECTOR_TILE_TYPES = typesWithBehaviour(loadRegistry('layers'), 'vectorTiles');
@@ -114,6 +116,15 @@ for (const layer of layers) {
   }
   if (!EXECUTE) {
     skipped.push(row(layer, 'report-only', { output: relative(outputPath), sourceFile: layer.sourceFile }));
+    continue;
+  }
+
+  const clashes = promotedIdClashes(layer, sourcePath);
+  if (clashes.length) {
+    // Not `failed`, which would take the layer's present archive away from it.
+    skipped.push(row(layer, 'promoted-id-clash', { sourceFile: layer.sourceFile, clashes: describeClashes(clashes) }));
+    console.error(`  ${layer.id}: not built. One ${layer.promoteId} covers different areas (${describeClashes(clashes)}). See packages/maps-pipeline/src/tiles/area-id-source.mjs.`);
+    process.exitCode = 1;
     continue;
   }
 
@@ -896,6 +907,21 @@ function resolveSourceLayerName(sourcePath) {
   } catch {
     return null;
   }
+}
+
+/**
+ * The promoted ids of a polygon layer that cover areas of different names (../area-ids.mjs): the
+ * map would label, highlight and measure those areas as one.
+ * @param {Layer} layer
+ * @param {string} sourcePath
+ */
+function promotedIdClashes(layer, sourcePath) {
+  const { promoteId, labelProperty } = layer;
+  if (!/polygon/i.test(String(layer.geometryType || '')) || !promoteId || promoteId === 'civ_fid' || !labelProperty) return [];
+  const fields = readSourceFields(sourcePath);
+  const layerName = resolveSourceLayerName(sourcePath);
+  if (!layerName || !fields.includes(promoteId) || !fields.includes(labelProperty)) return [];
+  return idClashes(readAreaRows(sourcePath, layerName, { id: promoteId, name: labelProperty }));
 }
 
 // GDAL's MVT/PMTiles writer does not emit a usable per-feature id, so a polygon

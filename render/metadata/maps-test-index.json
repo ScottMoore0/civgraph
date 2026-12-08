@@ -11884,11 +11884,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
+      "promoteId": "COUNTY",
+      "idProperty": "COUNTY",
+      "spatialIdProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/counties-ireland.fgb",
       "sourceDatasetLayer": "counties-ireland",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "CENTROID_X",
@@ -20130,8 +20130,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
+      "promoteId": "REFERENCE",
+      "idProperty": "REFERENCE",
+      "spatialIdProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/designated-assi.fgb",
       "sourceDatasetLayer": "designated-assi",
       "numericProperties": [
