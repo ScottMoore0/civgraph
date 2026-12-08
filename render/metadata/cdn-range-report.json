@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T00:41:23.738Z",
+  "generatedAt": "2026-12-08T11:03:19.051Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,20 +10,11 @@
   },
   "scopedRun": {
     "ids": [
-      "deds-ni-1926-vector",
-      "ded-1924-04-01-vector",
-      "ded-1924-06-20-vector",
-      "ded-1925-04-01-vector",
-      "ded-1925-06-24-alias",
-      "ded-1930-04-01-vector",
-      "county-ed-1924-04-01-vector",
-      "county-ed-1924-06-20-vector",
-      "admin-areas-1921-05-03-vector",
-      "admin-areas-1924-06-01-vector",
-      "admin-areas-1928-01-23-vector",
-      "admin-areas-1930-04-01-vector"
+      "ded-1921-05-03-vector",
+      "county-ed-1921-05-03-vector",
+      "county-ed-1911-vector"
     ],
-    "checked": 12
+    "checked": 3
   },
   "results": [
     {
@@ -1585,17 +1576,17 @@
     },
     {
       "layerId": "ded-1921-05-03-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1921-05-03-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1921-05-03-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5454801",
+      "contentRange": "bytes 0-15/5454455",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:38.977Z"
+      "checkedAt": "2026-12-08T11:03:18.061Z"
     },
     {
       "layerId": "ded-1930-04-01-vector",
@@ -10709,16 +10700,17 @@
     },
     {
       "layerId": "county-ed-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/14712962",
+      "contentRange": "bytes 0-15/14712418",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T11:03:18.473Z"
     },
     {
       "layerId": "townlands-cities-and-islands-vector",
@@ -12263,16 +12255,17 @@
     },
     {
       "layerId": "county-ed-1921-05-03-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1921-05-03-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1921-05-03-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2666173",
+      "contentRange": "bytes 0-15/2665652",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T11:03:18.810Z"
     },
     {
       "layerId": "nuts-2-2016-2021-vector",

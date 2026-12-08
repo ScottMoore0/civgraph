@@ -1,15 +1,16 @@
 """
-Draw Larne harbour as it was on the union, district and county files of 1899-1929 made from older DED maps.
+Draw Larne harbour as it was on the 1921 DED file and the older files that share its coast.
 
-The poor law unions, rural and urban districts, dispensary districts and administrative counties were
-dissolved from DED maps whose coast at Larne is the modern port, the same coast that
-NorthernIrelandDEDs1926.fgb had. This step draws no line: it takes the one the owner approved on
+The DEDs of 3 May 1921, the county electoral divisions of 1911 and 1921, and the poor law unions, rural
+and urban districts, dispensary districts and administrative counties of 1899-1929 have the modern port
+at Larne, the same coast that NorthernIrelandDEDs1926.fgb had. This step draws no line: it takes the one the owner approved on
 7 Dec 2026 from ni_larne_harbour.py's output (NI_DEDs_1930_v2.fgb) and gives it to these files.
 
 Whatever the old town had beyond the new shore is cut away, and the quay strip is made whole. The quay
 was outside the urban district, in Kilwaughter DED: the 1911 census counts the "persons on board
-shipping in Larne Harbour" in that DED's part of Curran and Drumaliss. So Larne Rural District takes
-the strip, and Larne Urban District loses it.
+shipping in Larne Harbour" in that DED's part of Curran and Drumaliss. So Kilwaughter DED and Larne
+Rural District take the strip, and Larne DED and Larne Urban District lose it. (In 1911 and 1921 one
+county electoral division, Larne, held both.)
 
 Only Larne's rows change (Antrim's in the county file), with the fields computed from their area.
 Each old value must be reproduced from the old shape before the new one is written.
@@ -17,26 +18,33 @@ Each old value must be reproduced from the old shape before the new one is writt
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
+import pandas
 import pyogrio
 import shapely
 from pyproj import Transformer
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import transform, unary_union
 
-from ni_deds_newcastle_merge import ED, ROOT, TO_IG
+from ni_deds_newcastle_merge import CACHE, ED, ROOT, TO_IG
 from ni_larne_harbour import ACRE, BOUNDARY, KILWAUGHTER, LG, QUAY, TO_WGS, TOWN, area, lonlat, rewrite, verify
 
 HEALTH = ROOT / 'data' / 'maps' / 'health'
 NAMES = {
+    ED: ['NI_DEDs_1921', 'County_Electoral_Divisions_1911', 'NI_County_Electoral_Divisions_1921-05-03'],
     LG: ['Poor_Law_Unions_1901', 'Poor_Law_Unions_1911', 'Poor_Law_Unions_1921',
          'Poor_Law_Unions_NI_1921-04-01', 'Poor_Law_Unions_NI_1924-04-01',
          'Poor_Law_Union_Parts_1901', 'Poor_Law_Union_Parts_1911', 'Poor_Law_Union_Parts_1921',
          'Rural_Urban_Districts_1901', 'Rural_Urban_Districts_1911', 'Administrative_Counties_1899'],
     HEALTH: ['Dispensary_Districts_NI_1921-04-01', 'Dispensary_Districts_NI_1924-04-01', 'Dispensary_Districts_NI_1929-01-01'],
 }
+# The files a map is drawn from -> the tile source's map id.
+# Before building ded-1921-05-03's tiles, run repair-label-text.mjs on its source (one Irish name).
+TILE_SOURCES = {'NI_DEDs_1921': 'ded-1921-05-03', 'County_Electoral_Divisions_1911': 'county-ed-1911',
+                'NI_County_Electoral_Divisions_1921-05-03': 'county-ed-1921-05-03'}
 # These files share the old coast to within a few millimetres; the cut reaches this far past it.
 REACH = 0.05
 # The files measure area on ITM, the NI ones (those with land_area_km2) on the European equal-area grid.
@@ -62,6 +70,11 @@ def solid_parts(geom, cut) -> MultiPolygon:
 
 def larne_kind(row) -> str | None:
     """What a row is at Larne: 'all' for an area holding both town and quay, else 'town' or 'rural'."""
+    if 'ED_NAME' in row:
+        if row['COUNTY'] != 'ANTRIM':
+            return None
+        # Only the county division files have Shape.area.
+        return {'LARNE': 'all' if 'Shape.area' in row else 'town', 'KILWAUGHTER': 'rural'}.get(row['ED_NAME'])
     if 'map_acres' in row:
         return 'all' if row['name'] == 'Antrim' else None
     if 'type' in row:
@@ -81,6 +94,11 @@ def new_shape(geom, kind: str, cut, strip) -> MultiPolygon:
 
 def fields(row, before, after) -> dict:
     """The fields computed from area, for the new shape; refuses a file whose old values it can't reproduce."""
+    if 'ED_NAME' in row:
+        # The DED and county division files leave their area fields empty at Larne.
+        if not all(pandas.isna(row[k]) for k in ('AREA_SQ_KM', 'Shape.area') if k in row):
+            raise SystemExit(f"{row['ED_NAME']} has an area")
+        return {}
     grid = LAEA if 'land_area_km2' in row else ITM
     old_m2, new_m2 = (transform(grid.transform, g).area for g in (before, after))
 
@@ -134,10 +152,13 @@ def main() -> int:
                     if not shapely.is_valid(geom):
                         raise SystemExit(f'{name} row {i}: the new shape is not valid')
                     changes[i] = (geom, fields(row, row.geometry, geom))
-            if len(changes) != (2 if 'Rural_Urban' in name else 1):
+            if len(changes) != (2 if 'Rural_Urban' in name or 'DEDs' in name else 1):
                 raise SystemExit(f'{name}: {len(changes)} rows at Larne')
             rewrite(src, out, changes)
             verify(before, pyogrio.read_dataframe(out), changes)
+            if name in TILE_SOURCES:
+                CACHE.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(out, CACHE / f'{TILE_SOURCES[name]}.fgb')
             print(f'{out.name}: {len(before)} rows; ' + '; '.join(
                 f'row {i} {area(before.geometry[i]) / ACRE:,.2f} -> {area(g) / ACRE:,.2f} acres, '
                 f'{len(before.geometry[i].geoms)} -> {len(g.geoms)} parts, {f}' for i, (g, f) in changes.items()))
