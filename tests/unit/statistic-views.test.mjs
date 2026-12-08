@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { statisticFactsHtml } from '@civgraph/map/views/statistic-details.mjs';
-import { statisticFlag, statisticKeyHtml, statisticStripHtml } from '@civgraph/map/views/statistic-strip.mjs';
+import { shortLimits, statisticFlag, statisticKeyHtml, statisticStripHtml } from '@civgraph/map/views/statistic-strip.mjs';
 
 const stat = {
   id: 's', name: 'Homes with no car (Census 2021, by Ward)', title: 'Homes with no car, 2021', credit: 'NISRA', notes: ['Moved from wards by population.'], estimate: true, noFigure: true,
@@ -18,6 +18,15 @@ test('the strip prints each limit once, at its join, and keeps the exact ranges'
   assert.equal(two.match(/data-behind/g).length, 1);
   assert.equal(two.match(/data-statistic-unfold/g).length, 2);
   assert.equal(two.match(/>Estimate</g).length, 1);
+});
+
+test('long limits are written in thousands on the bar, unless one would lose a digit', () => {
+  const short = (...limits) => shortLimits(limits.map((from) => ({ colour: '#fff', from, label: from, count: 1 }))).map((cls) => cls.from);
+  assert.deepEqual(short('', '7,500', '50,000', '1,250,000'), ['', '7.5k', '50k', '1.25m']);
+  assert.deepEqual(short('', '−10,000', '0', '+10,000'), ['', '−10k', '0', '+10k']);
+  assert.deepEqual(short('', '£140,000', '£200,000'), ['', '£140k', '£200k']);
+  assert.deepEqual(short('', '12,345', '50,000'), ['', '12,345', '50,000']);
+  assert.deepEqual(short('', '500', '2,500'), ['', '500', '2,500']);
 });
 
 test('a change marks its zero, and classes that are not limits are named in full', () => {

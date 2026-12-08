@@ -130,6 +130,15 @@ for (const [width, use] of Object.entries(SIZES)) {
   });
 }
 
+test('every colour of a statistic with long limits fits a small phone', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/maps/#layers=data-2021-population-lgd');
+  const scale = strip(page).locator('.test2-statistic-strip__scale');
+  await expect(scale).toBeVisible({ timeout: 60000 });
+  expect(await scale.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});
+
 test('the list and the strip by keyboard', async ({ page }) => {
   test.setTimeout(180000);
   await page.goto('/maps/');

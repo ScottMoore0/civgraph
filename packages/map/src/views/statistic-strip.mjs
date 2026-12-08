@@ -57,9 +57,28 @@ export function statisticFlag(stat) {
   return words.map((word, i) => (i ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1))).join(', ') || (note ? 'Note' : '');
 }
 
+/**
+ * The limits as the bar writes them: long ones in thousands ("50k", "1.5m"), so every colour fits a
+ * phone's width; as they are if any would lose a digit. The key has them in full.
+ * @param {KeyClass[]} classes
+ * @returns {KeyClass[]}
+ */
+export function shortLimits(classes) {
+  if (Math.max(...classes.map((cls) => cls.from?.length || 0)) < 6) return classes;
+  const short = classes.map((cls) => {
+    const [, sign = '', digits = ''] = /^([+−-]?[£€]?)(\d[\d,]*)$/.exec(cls.from || '') || [];
+    const n = Number(digits.replace(/,/g, ''));
+    if (!cls.from || n < 1000) return cls;
+    const [size, letter] = n >= 1e6 ? [1e6, 'm'] : [1000, 'k'];
+    return { ...cls, from: Number.isInteger((n / size) * 100) ? `${sign}${n / size}${letter}` : '' };
+  });
+  return short.some((cls, i) => !cls.from && classes[i]?.from) ? classes : short;
+}
+
 /** The classes as one bar, each limit at the join it belongs to. @param {CensusLegend} stat */
-function barHtml({ classes, noFigure }) {
-  // Wide enough for the longest limit: a narrow strip scrolls the bar, the text is never shrunk.
+function barHtml({ classes: all, noFigure }) {
+  const classes = shortLimits(all);
+  // Wide enough for the longest limit: a bar too wide for its strip scrolls, the text is never shrunk.
   const longest = Math.max(1, ...classes.map((cls) => (cls.from ?? cls.label).length));
   const areas = (/** @type {number} */ n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
   return `<div class="test2-statistic-strip__scale" tabindex="0" role="group" aria-label="Colours">`
