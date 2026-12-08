@@ -578,6 +578,14 @@ def spread(values, change=False):
     return [tidy(float(f'{lo:.2g}')), tidy(float(f'{hi:.2g}')) if hi > lo else tidy(lo + 1)]
 
 
+def published_density(inputs):
+    """{ED: people per km²} of PxStat table F1011."""
+    cube = inputs.cube('F1011')
+    areas = list(cube['dimension'][cube['id'][2]]['category']['label'].values())
+    at = list(cube['dimension']['STATISTIC']['category']['label'].values()).index('Population density (persons per sq km)')
+    return pd.Series(cube['value'][at * len(areas):(at + 1) * len(areas)], areas, dtype=float)
+
+
 def add_inputs(ap):
     ap.add_argument('--reports', default='D:/cso-historical-reports')
     ap.add_argument('--pxstat', default='E:/from-D/cso-pxstat')
@@ -621,6 +629,18 @@ def main():
                     differs.append([topic['key'], gap])
         if (year, area) in DRAWN:
             report['tables'][f'{year} {area}'] = {'areas': len(source), 'people': people, 'drawnOn': DRAWN[(year, area)][0], 'differsFromCountyTable': differs}
+
+    figures = json.loads((HERE / 'roi-saps-published.json').read_text(encoding='utf-8'))['figures']
+    by_key = {t['key']: t for t in topics}
+    for key, year, place, count, table in figures:
+        frame = data[(year, 'county')]
+        rows = frame if place == 'State' else frame[[council_key(n) == council_key(place) for n in frame.Name]]
+        got = int(rows[by_key[key]['num'][year]].to_numpy().sum())
+        assert got == count, (key, year, place, got, table, count)
+    eds = data[('2022', 'ed')].set_index('Name')
+    apart = ((eds.T1_1AGETT / eds.km2).round(1) - published_density(inputs)).dropna().abs()
+    assert len(apart) == 3420 and apart.max() < 0.11, 'ED densities differ from PxStat F1011'
+    report['publishedFiguresMatched'] = len(figures)
 
     files, entries, made = {}, [], {}
     for year in reversed(YEARS):
