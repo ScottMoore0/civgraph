@@ -470,10 +470,9 @@ test.describe('scrolling a pane over the map scrolls the pane, not the map', () 
     await page.waitForFunction((z) => Math.abs(window.__civgraphTest2.mapController.map.getZoom() - z) > 0.05, before, { timeout: 10000 });
   });
 
-  test('the legend over the map is a pane of its own too', async ({ page }) => {
+  test('two editions are keyed under the map, and the list over it is a pane of its own', async ({ page }) => {
     await openWardsPanel(page);
-    const legend = page.locator('#test2MapLegend');
-    if (await legend.count()) await expect(legend).toHaveAttribute('data-map-overlay', '');
+    await expect(page.locator('#test2MapLegend')).toHaveCount(0);
     await expect(page.locator('#timelineChangesPanel')).toHaveAttribute('data-map-overlay', '');
     const styles = await page.locator('#timelineChangesPanel').evaluate((el) => {
       const style = getComputedStyle(el);

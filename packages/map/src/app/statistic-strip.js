@@ -1,11 +1,12 @@
 /**
  * The statistic strip under the map (markup: views/statistic-strip.mjs; owner, 8 Dec 2026): drawn,
- * measured and listened to here, with the controls of two maps compared (views/compare-controls.mjs).
- * Loaded, with its styles, when the first statistic is put on the map or the first two maps are
- * compared (legend.js), so a map without either pays nothing for it.
+ * measured and listened to here, with the boundary maps' key (views/map-key.mjs) and the controls of
+ * two maps compared (views/compare-controls.mjs). Loaded, with its styles, when the first of them is
+ * wanted (legend.js), so a single boundary map pays nothing for it.
  */
 import uiController from '../ui-controller.js';
 import { compareControlsHtml } from '../views/compare-controls.mjs';
+import { approximateNotesHtml, mapKeyHtml } from '../views/map-key.mjs';
 import { statisticKeyHtml, statisticStripHtml } from '../views/statistic-strip.mjs';
 
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
@@ -95,6 +96,14 @@ const STYLES = `
   .test2-statistic-strip__more { grid-column: 4; }
   .test2-statistic-strip__unfold { display: none; }
 }
+/* The boundary maps: one line, scrolled sideways where it is too long. */
+.map-key { display: flex; align-items: center; gap: 14px; min-height: 28px; padding: 0 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; font-size: 12px; white-space: nowrap; }
+.map-key:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.test2-statistic-strip__item + .map-key { border-top: 1px solid var(--border); }
+.map-key__series { display: inline-flex; flex: none; align-items: center; gap: 10px; }
+.map-key__map { display: inline-flex; flex: none; align-items: center; gap: 5px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+button.map-key__map { min-height: 28px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.test2-statistic-strip .test2-map-legend__swatch--line { box-sizing: border-box; flex: none; min-width: 18px; height: 12px; border-width: 2px; }
 /* Two maps compared: a line of its own, or the end of the two statistics' lines where they are wide. */
 .compare-controls { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 0 4px; font-size: 12px; }
 .test2-statistic-strip__items:not(:empty) + .compare-controls { border-top: 1px solid var(--border); }
@@ -103,13 +112,19 @@ const STYLES = `
 .compare-controls__icon { width: 16px; height: 16px; }
 .compare-controls input { flex: 0 1 240px; min-width: 72px; height: 32px; margin: 0; accent-color: var(--focus-ring); cursor: pointer; }
 .compare-controls input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.compare-controls__name .test2-map-legend__swatch--line { margin-right: 5px; vertical-align: -2px; }
+.compare-controls__series { display: none; margin-right: 8px; }
 .compare-controls__name { flex: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container statistic-strip (min-width: 560px) {
+  .compare-controls__series { display: block; }
+}
 @media (max-width: 768px), (pointer: coarse) {
   .compare-controls button { width: 44px; height: 44px; }
+  button.map-key__map { min-height: 44px; }
   .compare-controls input { height: 44px; }
 }
 @container statistic-strip (min-width: ${ONE_LINE}px) {
-  .test2-statistic-strip__items:not(:empty):has(+ .compare-controls) {
+  .test2-statistic-strip__items:has([data-census-legend] + [data-census-legend]):has(+ .compare-controls) {
     padding-right: 101px;
     /* The colours keep their room: long names wrap. */
     & .test2-statistic-strip__item { grid-template-columns: minmax(70px, max-content) auto minmax(0, 1fr) auto; column-gap: 6px; }
@@ -119,7 +134,7 @@ const STYLES = `
     & .test2-statistic-strip__none { width: min-content; font-size: 11px; line-height: 12px; }
     & .test2-statistic-strip__none i { flex: none; }
   }
-  .test2-statistic-strip__items:not(:empty) + .compare-controls {
+  .test2-statistic-strip__items:has([data-census-legend] + [data-census-legend]) + .compare-controls {
     position: absolute;
     inset: 0 0 0 auto;
     display: grid;
@@ -131,7 +146,8 @@ const STYLES = `
     border-top: 0;
     border-left: 1px solid var(--border);
     & input { grid-column: 1 / -1; grid-row: 1; width: 100%; }
-    & .compare-controls__name { display: none; }
+    & .compare-controls__name,
+    & .compare-controls__series { display: none; }
   }
 }
 /* Its key and notes, over the map above the strip (the top layer: nothing clips it). */
@@ -171,8 +187,12 @@ export class StatisticStrip {
     });
     let strip = document.getElementById('statisticStrip');
     const pair = uiController.comparison?.() || null;
+    const key = app.mapKey || { layers: [], approximate: [] };
+    // Two boundary maps compared and no other: the compare line has their outlines.
+    const inPair = pair && key.layers.every((layer) => layer.id === pair.a || layer.id === pair.b);
+    const mapKey = mapKeyHtml({ layers: inPair ? [] : key.layers, approximate: key.approximate });
     if (!statistics.length) this.open = false;
-    if (!statistics.length && !pair) {
+    if (!statistics.length && !pair && !mapKey) {
       if (!strip) return;
       strip.remove();
       document.body.style.removeProperty('--statistic-strip-height');
@@ -191,9 +211,9 @@ export class StatisticStrip {
       strip = this.makeStrip();
       parent.insertBefore(strip, document.getElementById('electionPartyStrip') || (timeline && timeline.parentElement === parent ? timeline : null));
     }
-    this.drawCompare(strip, pair);
+    this.drawCompare(strip, pair, key.layers);
     const items = /** @type {HTMLElement} */ (strip.firstElementChild);
-    const html = statisticStripHtml(statistics, { folded: election && !this.open });
+    const html = statisticStripHtml(statistics, { folded: election && !this.open }) + mapKey;
     this.statistics = statistics;
     if (items.dataset['html'] === html) return;
     // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
@@ -208,8 +228,8 @@ export class StatisticStrip {
     }
   }
 
-  /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair */
-  drawCompare(strip, pair) {
+  /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair @param {import('../views/map-key.mjs').KeyLayer[]} layers */
+  drawCompare(strip, pair, layers) {
     let controls = /** @type {HTMLElement | null} */ (strip.querySelector('.compare-controls'));
     if (!pair) {
       const held = controls?.contains(document.activeElement);
@@ -224,7 +244,7 @@ export class StatisticStrip {
       controls.setAttribute('aria-label', 'Compare two maps');
       strip.appendChild(controls);
     }
-    const html = compareControlsHtml(pair);
+    const html = compareControlsHtml(pair, layers);
     const drawn = controls.dataset['html'] === html;
     if (!drawn) {
       controls.innerHTML = html;
@@ -267,6 +287,7 @@ export class StatisticStrip {
         fold: this.open && strip.offsetWidth < ONE_LINE ? () => this.fold(true) : null,
       });
       if (statisticKey) this.openKey(statisticKey, button);
+      if (button.hasAttribute('data-approximate-legend')) this.popUp(approximateNotesHtml(this.app.mapKey?.approximate || []), 'Approximate boundary', button);
     });
     // Its height follows its width and what it says; the map and the results pane follow it.
     let height = 0;
@@ -290,18 +311,22 @@ export class StatisticStrip {
 
   /** A statistic's exact ranges and notes, over the map. @param {string} id @param {HTMLElement} [anchor] */
   openKey(id, anchor) {
-    const strip = document.getElementById('statisticStrip');
     const statistic = this.statistics.find((s) => s.id === id);
-    if (!strip || !statistic) return;
-    const key = document.createElement('div');
     // A browser without popovers has the same facts on the Details page.
-    if (!key.showPopover) { this.app.openMapDetails(id); return; }
+    if (statistic && !this.popUp(statisticKeyHtml(statistic), `${statistic.title}: key and notes`, anchor)) this.app.openMapDetails(id);
+  }
+
+  /** A small panel over the map, above the strip; false where the browser has none. @param {string} html @param {string} label @param {HTMLElement} [anchor] */
+  popUp(html, label, anchor) {
+    const strip = document.getElementById('statisticStrip');
+    const key = document.createElement('div');
+    if (!strip || !key.showPopover) return false;
     key.className = 'test2-statistic-key';
     key.popover = 'auto';
     key.tabIndex = -1;
     key.setAttribute('role', 'dialog');
-    key.setAttribute('aria-label', `${statistic.title}: key and notes`);
-    key.innerHTML = statisticKeyHtml(statistic);
+    key.setAttribute('aria-label', label);
+    key.innerHTML = html;
     const at = strip.getBoundingClientRect();
     key.style.left = `${at.left + 8}px`;
     key.style.bottom = `${window.innerHeight - at.top + 6}px`;
@@ -313,5 +338,6 @@ export class StatisticStrip {
     document.body.appendChild(key);
     key.showPopover();
     key.focus({ preventScroll: true });
+    return true;
   }
 }

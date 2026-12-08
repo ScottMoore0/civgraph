@@ -87,21 +87,27 @@ test('a method module in the type check types `this` on every method', () => {
   }
 });
 
-test('legend-view renders an election key and the other maps', async () => {
+test('legend-view renders an election key, and map-key the boundary maps', async () => {
   const { legendBodyHtml, legendSummaryText, legendShellHtml, legendInk } = await import('@civgraph/map/views/legend-view.mjs');
-  const { LEGEND_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
+  const { LEGEND_SAMPLE, MAP_KEY_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
+  const { mapKeyHtml } = await import('@civgraph/map/views/map-key.mjs');
   const html = legendBodyHtml(LEGEND_SAMPLE);
   assert.match(html, /^<p class="test2-map-legend__heading">Constituencies coloured by winner<\/p>/);
   assert.match(html, /<span class="test2-map-legend__abbr">\(FF\)<\/span><\/span><span class="test2-map-legend__count">12<\/span>/);
   assert.match(html, /<p class="test2-map-legend__note">and 1 more<\/p>/, 'fourteen rows at most');
-  assert.match(html, /<p class="test2-map-legend__heading">Other maps<\/p>/);
-  assert.match(html, /\(older edition, grey dashed\)/);
-  assert.match(html, /data-approximate-legend/);
   assert.match(html, /data-map-image-export="election-dil-ireann-2024-11-29"/);
   assert.equal(legendSummaryText(LEGEND_SAMPLE.election), 'Legend: Winner');
   assert.equal(legendShellHtml(false).includes(' open'), false);
   assert.equal(legendInk('#ffffff'), legendInk('#fefefe'));
   assert.notEqual(legendInk('#000000'), legendInk('#ffffff'));
   // Nothing on the map: nothing to say.
-  assert.equal(legendBodyHtml({ election: null, layers: [], showLayers: false, approximate: [], electionMapId: null }), '');
+  assert.equal(legendBodyHtml({ election: null, electionMapId: null }), '');
+  assert.equal(mapKeyHtml({ layers: [], approximate: [] }), '');
+  const key = mapKeyHtml(MAP_KEY_SAMPLE);
+  assert.equal(key.match(/<b>Townlands<\/b>/g)?.length, 1, 'a series is named once');
+  assert.match(key, /<span>1911<\/span> <span class="visually-hidden">\(older edition, grey dashed\)/);
+  assert.match(key, /data-approximate-legend/);
+  assert.match(mapKeyHtml({ layers: MAP_KEY_SAMPLE.layers.map((layer) => ({ ...layer, name: layer.name.replace(',', '') })), approximate: [] }), /<b>Townlands<\/b>/, 'named without the comma before the catalogue loads');
+  // Maps of two series keep their full names.
+  assert.match(mapKeyHtml({ layers: MAP_KEY_SAMPLE.layers.map((layer, i) => ({ ...layer, name: `Series ${i}, 1900` })), approximate: [] }), /<span>Series 0, 1900<\/span>/);
 });

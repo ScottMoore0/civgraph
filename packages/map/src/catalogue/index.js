@@ -2387,7 +2387,7 @@ export class CatalogueNext {
     const { a, b, value, focus } = pair;
     const [aLabel, bLabel] = [this.compareLabel(a, b), this.compareLabel(b, a)];
     const [aShort, bShort] = Cards.shortPair(this, a, b) || [aLabel, bLabel];
-    return { aLabel, bLabel, aShort, bShort, value, focus, fade: (to) => this.setFade(to), end: () => this.endCompare() };
+    return { a, b, aLabel, bLabel, aShort, bShort, value, focus, fade: (to) => this.setFade(to), end: () => this.endCompare() };
   }
 
   /** @param {number} value 0 for the first map alone, 100 for the second in full */

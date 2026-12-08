@@ -55,9 +55,11 @@ test('an edition with approximate stretches draws them dotted and names them in 
     const map = window.__civgraphTest2.app.mapController.map;
     return map.isSourceLoaded(`${lid}-approx-source`) && map.querySourceFeatures(`${lid}-approx-source`).length > 0;
   }, testId, { timeout: 30000 });
-  const legend = page.locator('#test2MapLegend');
-  await expect(legend).toContainText('Approximate boundary');
-  await expect(legend).toContainText('Some lines on this map are approximate');
+  // Named in the strip under the map; its note opens over the map.
+  const key = page.locator('#statisticStrip [data-approximate-legend]');
+  await expect(key).toContainText('Approximate boundary');
+  await key.click();
+  await expect(page.getByRole('dialog', { name: 'Approximate boundary' })).toContainText('Some lines on this map are approximate');
 });
 
 test('an edition without approximate stretches draws no dotted layer', async ({ page }) => {

@@ -19,7 +19,7 @@ import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
 /** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip }} LegendApp */
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
-/** @typedef {import('../views/legend-view.mjs').ApproximateLegend} ApproximateLegend */
+/** @typedef {import('../views/map-key.mjs').ApproximateKey} ApproximateLegend */
 
 /** @param {LegendApp} app */
 async function drawStatisticStrip(app) {
@@ -34,7 +34,8 @@ export class LegendMethods {
    * a container inside the results pane's secondary views, so the map itself had no key: not
    * for the winner fills, not for the seat dots, and FF and SF are both greens. It now sits on
    * the map, open on a desktop and folded to a "Legend" button on a phone. Boundary maps are
-   * listed by their colours when there is more than one to tell apart, or beside an election.
+   * named by their colours in the strip under the map when there is more than one to tell apart,
+   * or beside an election.
    * @this {LegendApp}
    */
   updateMapLegend() {
@@ -48,8 +49,6 @@ export class LegendMethods {
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.mapController?.getCensusOverlayLegend?.(id))
       .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s));
-    // Their strip under the map (statistic-strip.js), loaded with the first statistic or comparison.
-    if (statistics.length || this.statisticStrip || uiController.comparison?.()) drawStatisticStrip(this);
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))
@@ -62,15 +61,16 @@ export class LegendMethods {
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.approximateSegmentsLegend(id))
       .filter(/** @returns {entry is ApproximateLegend} */ (entry) => Boolean(entry));
+    // Keyed in the strip under the map (statistic-strip.js), loaded with the first of them or comparison.
+    /** @type {import('./map-app').MapApp} */ (this).mapKey = { layers: showLayers ? layers : [], approximate };
+    if (statistics.length || showLayers || approximate.length || this.statisticStrip || uiController.comparison?.()) drawStatisticStrip(this);
     // The election's parties are a strip of chips above the timeline (party-strip-view.mjs); the
     // box over the map keeps what is not a party list.
     const electionMapId = election && elections ? elections.getActiveElectionStyleSourceMapId?.() || null : null;
     const strip = election && elections ? elections.partyStripModel?.(electionMapId) || null : null;
     this.updatePartyStrip(strip);
     let legend = document.getElementById('test2MapLegend');
-    const body = (election || showLayers || approximate.length)
-      ? legendBodyHtml({ election, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
-      : '';
+    const body = election ? legendBodyHtml({ election, electionMapId, partyStrip: Boolean(strip) }) : '';
     if (!body) {
       legend?.remove();
       return;

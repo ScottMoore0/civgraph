@@ -12,7 +12,7 @@ const roi = (/** @type {string} */ party) => /** @type {string} */ ((partyPalett
 
 /**
  * The legend (packages/map/src/views/legend-view.mjs legendBodyHtml): an election's winners with 15
- * rows (so "and 1 more" shows), two editions of one series and an approximate stretch.
+ * rows (so "and 1 more" shows).
  * @type {import('./legend-view.mjs').LegendParts}
  */
 export const LEGEND_SAMPLE = {
@@ -34,13 +34,20 @@ export const LEGEND_SAMPLE = {
     seats: true,
     bars: false,
   },
+  electionMapId: 'election-dil-ireann-2024-11-29',
+};
+
+/**
+ * The boundary maps' key (packages/map/src/views/map-key.mjs mapKeyHtml): two editions of one series
+ * and an approximate stretch.
+ * @type {import('./map-key.mjs').MapKey}
+ */
+export const MAP_KEY_SAMPLE = {
   layers: [
     { id: 'townlands-1911', name: 'Townlands, 1911', colour: MAP_COLOURS.layerLine, role: 'older' },
     { id: 'townlands-2020', name: 'Townlands, 2020', colour: MAP_COLOURS.layerLine, role: 'newer' },
   ],
-  showLayers: true,
   approximate: [{ name: 'Townlands, 1911', colour: MAP_COLOURS.olderEdition, note: 'Traced from the six-inch sheets; some stretches are approximate.' }],
-  electionMapId: 'election-dil-ireann-2024-11-29',
 };
 
 /**
