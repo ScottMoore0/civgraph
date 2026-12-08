@@ -56,7 +56,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
 
   for (const constituency of entry.constituencies || []) {
     const resultPath = electionSourceAliasFile(key, constituency, dateDir) || findResultFile(dateDir, constituency);
-    const rawResult = resultPath ? fillReplacedImport(resultPath, readJson(resultPath)) : null;
+    const rawResult = resultPath ? ElectionDomain.withNamesakeIds(fillReplacedImport(resultPath, readJson(resultPath))) : null;
     const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
     const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
     const enrichedRawResult = applyPrintedNames(entry, resultPath, applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
@@ -136,7 +136,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
   if (entry.constituencies.length === 0 && dirExists) {
     for (const file of readdirSync(dateDir).filter((name) => name.endsWith('.json') && name !== '_index.json')) {
       const resultPath = path.join(dateDir, file);
-      const rawResult = fillReplacedImport(resultPath, readJson(resultPath));
+      const rawResult = ElectionDomain.withNamesakeIds(fillReplacedImport(resultPath, readJson(resultPath)));
       const constituency = file.replace(/\.json$/, '');
       const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
       const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);

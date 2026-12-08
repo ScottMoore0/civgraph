@@ -119,3 +119,15 @@ test('PDK-04 the crosswalk builder never writes a pair the papers rejected, even
   ].join('\n'));
   if (out) assert.deepEqual(out, [['ie:2117', 'ei:1338']]);
 });
+
+test('PDK-05 "name #votes" lists one of two same-name candidates of a contest, and not the other', (t) => {
+  const out = runPython(t, [
+    PRELUDE,
+    'from build_person_registry_v2 import declared_row as d',
+    "k = {('e', 'Mayo South', 'William Walsh #398'): 'x', ('e', 'Clare', 'A B'): 'y'}",
+    'print(json.dumps([d(k, e, c, {"name": n, "firstPrefs": v}) in k for e, c, n, v in [',
+    "  ('e', 'Mayo South', 'William Walsh', 398), ('e', 'Mayo South', 'William Walsh', 669),",
+    "  ('e', 'Mayo South', 'William Walsh', None), ('e', 'Clare', 'A B', 5), ('e', 'Clare', 'A B', None)]]))",
+  ].join('\n'));
+  if (out) assert.deepEqual(out, [true, false, false, true, true]);
+});

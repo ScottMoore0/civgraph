@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
+import { readRoundCompleteness } from '../../scripts/lib/round-completeness.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
@@ -53,7 +54,7 @@ test('RG-04 contribution: the table is the queue\'s rule (contributions.mjs, sub
 
 test('RG-03 election round: every published round\'s site status is the registry rule\'s', () => {
   const status = readJson('data/elections/ni-local/round-status.json');
-  const completeness = readJson('data/elections/round-completeness.json').rounds || {};
+  const completeness = readRoundCompleteness(REPO_ROOT);
   assert.deepEqual([...new Set(status.rounds.map((r) => r.work).filter(Boolean))].sort(), [...registry.machines['election-round'].vocabularies.work.values].sort());
   assert.deepEqual([...new Set(status.rounds.map((r) => r.calendar))].sort(), [...registry.machines['election-round'].vocabularies.calendar.values].sort());
   const byYear = new Map();

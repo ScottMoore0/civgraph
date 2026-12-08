@@ -39,7 +39,7 @@ import os, re, sys, json, glob, argparse, collections, unicodedata
 
 from generated_json import dump_generated_json
 import person_lifespans
-from build_person_registry_v2 import council_area, declared_identity, label_blanked_identity_keys, check_label_blanked_used
+from build_person_registry_v2 import council_area, declared_identity, declared_row, label_blanked_identity_keys, check_label_blanked_used
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -188,7 +188,7 @@ def main():
         """(candidacy id, source person id) as the registry groups the row: a listed row's declared
         key outranks its ElectionsIreland or IrelandElection id (declared_identity)."""
         cid, spid = str(c.get('id') or '').strip(), str(c.get('sourcePersonId') or '').strip()
-        k = (doc2.get('key'), str(constituency or ''), c.get('name') or '')
+        k = declared_row(blanked, doc2.get('key'), constituency, c)
         if k in blanked:
             cur['used'].add(k)
             return declared_identity(blanked[k], cid, spid)

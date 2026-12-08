@@ -36,7 +36,6 @@ const DIRECTORY_FILES = [
   'gilford-town-commissioners/1949-05-18/gilford.json',
   'holywood-urban-district-council/1949-05-18/holywood.json',
   'holywood-urban-district-council/1961-05-17/holywood.json',
-  'kilkeel-urban-district-council/1961-05-17/kilkeel.json',
 ];
 
 test('source kinds: every label Browse showed is unchanged, and a directory shows as one', () => {

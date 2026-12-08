@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3017,
-  "reviewed": 1238
+  "filled": 3012,
+  "reviewed": 1246
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -8178,6 +8178,12 @@
      }
     ]
    },
+   "W. H. Beggs": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139666,
+    "evidence": []
+   },
    "W. Holmes": {
     "first": "William",
     "rule": "reviewed-newspaper",
@@ -15989,28 +15995,9 @@
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/dock.json": {
    "G. Fitt": {
     "first": "Gerard",
-    "rule": "same-person-forename",
-    "personId": 134171,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1964-05-20/dock.json",
-      "name": "Gerard Fitt",
-      "year": 1964,
-      "ward": "dock"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1961-05-17/dock.json",
-      "name": "Gerard Fitt",
-      "year": 1961,
-      "ward": "dock"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/dock.json",
-      "name": "Gerard Fitt",
-      "year": 1958,
-      "ward": "dock"
-     }
-    ]
+    "rule": "reviewed-newspaper",
+    "personId": 62512,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/duncairn.json": {
@@ -16838,33 +16825,6 @@
     ]
    }
   },
-  "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/st-georges.json": {
-   "R. Dickson": {
-    "first": "Robert",
-    "rule": "same-person-forename",
-    "personId": 104556,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1924-01-15/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1924,
-      "ward": "st george s"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1925-01-15/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1925,
-      "ward": "st george s"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1925-08-31/st-georges.json",
-      "name": "Robert Dickson",
-      "year": 1925,
-      "ward": "st george s"
-     }
-    ]
-   }
-  },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/victoria.json": {
    "D. Thompson": {
     "first": "David",
@@ -17394,6 +17354,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/smithfield.json": {
+   "Dr. P. Gregory": {
+    "first": "Padraic",
+    "rule": "reviewed-newspaper",
+    "personId": 140630,
+    "evidence": []
+   },
    "T. Watson": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -19093,7 +19059,7 @@
    "W. Kennedy": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 134462,
+    "personId": 103841,
     "evidence": []
    }
   },
@@ -19845,7 +19811,7 @@
    "W. Kennedy": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 134462,
+    "personId": 103841,
     "evidence": []
    },
    "W. Stevenson": {
@@ -20188,6 +20154,12 @@
     "first": "Richard",
     "rule": "reviewed-newspaper",
     "personId": 134362,
+    "evidence": []
+   },
+   "S. Stewart": {
+    "first": "Sarah",
+    "rule": "reviewed-newspaper",
+    "personId": 134377,
     "evidence": []
    },
    "W. Christie": {
@@ -24449,12 +24421,6 @@
     "rule": "same-person-forename",
     "personId": 142040,
     "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1929-01-15/coleraine.json",
-      "name": "Robert Hunter",
-      "year": 1929,
-      "ward": "coleraine"
-     },
      {
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1926-01-15/coleraine.json",
       "name": "Robert Hunter",
@@ -30882,7 +30848,7 @@
    "J. Gibson": {
     "first": "James",
     "rule": "reviewed-newspaper",
-    "personId": 106558,
+    "personId": 169821,
     "evidence": []
    },
    "J. Rea": {
@@ -33549,7 +33515,7 @@
    "J. F. Stewart": {
     "first": "Joseph",
     "rule": "same-person-forename",
-    "personId": 138865,
+    "personId": 103894,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1932-01-15/west-ward.json",
@@ -33604,7 +33570,7 @@
    "J. F. Stewart": {
     "first": "Joseph",
     "rule": "same-person-forename",
-    "personId": 138865,
+    "personId": 103894,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1932-01-15/west-ward.json",
@@ -33809,26 +33775,20 @@
    },
    "J. F. Stewart": {
     "first": "Joseph",
-    "rule": "same-person-forename",
-    "personId": 138865,
+    "rule": "reviewed-same-person",
+    "personId": 103894,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json",
       "name": "Joseph F. Stewart",
       "year": 1939,
-      "ward": "west ward"
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1936-05-15/west-ward.json",
-      "name": "Joseph F. Stewart",
-      "year": 1936,
-      "ward": "west ward"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json",
       "name": "Joseph F. Stewart",
       "year": 1958,
-      "ward": "west ward"
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json"
      }
     ]
    },
@@ -34087,26 +34047,20 @@
    },
    "J. F. Stewart": {
     "first": "Joseph",
-    "rule": "same-person-forename",
-    "personId": 138865,
+    "rule": "reviewed-same-person",
+    "personId": 103894,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json",
-      "name": "Joseph F. Stewart",
-      "year": 1958,
-      "ward": "west ward"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json",
       "name": "Joseph F. Stewart",
       "year": 1939,
-      "ward": "west ward"
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1936-05-15/west-ward.json",
       "name": "Joseph F. Stewart",
-      "year": 1936,
-      "ward": "west ward"
+      "year": 1958,
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json"
      }
     ]
    },
@@ -34346,20 +34300,20 @@
    },
    "J. F. Stewart": {
     "first": "Joseph",
-    "rule": "same-person-forename",
-    "personId": 138865,
+    "rule": "reviewed-same-person",
+    "personId": 103894,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json",
-      "name": "Joseph F. Stewart",
-      "year": 1958,
-      "ward": "west ward"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json",
       "name": "Joseph F. Stewart",
       "year": 1939,
-      "ward": "west ward"
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/west-ward.json"
+     },
+     {
+      "name": "Joseph F. Stewart",
+      "year": 1958,
+      "ward": "west ward",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json"
      }
     ]
    },
@@ -35318,7 +35272,7 @@
    "W. E. Johnston": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 142603,
+    "personId": 139104,
     "evidence": []
    },
    "W. Egbert Trimble": {
@@ -35852,7 +35806,7 @@
    "C. E. Patterson": {
     "first": "Charles",
     "rule": "reviewed-newspaper",
-    "personId": 140416,
+    "personId": 139268,
     "evidence": []
    },
    "G. Crawford": {
@@ -41487,7 +41441,7 @@
    "G. M'Veigh": {
     "first": "George",
     "rule": "reviewed-newspaper",
-    "personId": 157299,
+    "personId": 139147,
     "evidence": []
    }
   },
@@ -44653,7 +44607,7 @@
    "S. N. Kyle": {
     "first": "Samuel",
     "rule": "reviewed-newspaper",
-    "personId": 142271,
+    "personId": 142270,
     "evidence": []
    },
    "W. Alcorn": {
@@ -58666,7 +58620,7 @@
    "J. M'Cullough": {
     "first": "Joseph",
     "rule": "reviewed-newspaper",
-    "personId": 139163,
+    "personId": 139875,
     "evidence": []
    }
   },
@@ -61505,6 +61459,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. Gallagher": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 173452,
+    "evidence": []
    },
    "P. Starrs": {
     "first": "Patrick",
@@ -69951,7 +69911,7 @@
    "J. F. Stewart": {
     "first": "Joseph",
     "rule": "same-person-forename",
-    "personId": 138865,
+    "personId": 103894,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1949-06-02/donaghmore.json",
@@ -69960,15 +69920,15 @@
       "ward": "donaghmore"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1961-06-01/donaghmore.json",
-      "name": "Joseph Francis Stewart",
-      "year": 1961,
+      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1955-06-02/donaghmore.json",
+      "name": "Joseph F. Stewart",
+      "year": 1955,
       "ward": "donaghmore"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1939-05-31/donaghmore.json",
+      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1958-06-05/donaghmore.json",
       "name": "Joseph F. Stewart",
-      "year": 1939,
+      "year": 1958,
       "ward": "donaghmore"
      }
     ]
@@ -72731,7 +72691,7 @@
    "W. M'Farlane": {
     "first": "William",
     "rule": "reviewed-newspaper",
-    "personId": 138921,
+    "personId": 138896,
     "evidence": []
    }
   },
