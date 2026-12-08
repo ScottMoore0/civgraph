@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T11:03:19.051Z",
+  "generatedAt": "2026-12-08T13:36:50.146Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,11 +10,15 @@
   },
   "scopedRun": {
     "ids": [
-      "ded-1921-05-03-vector",
-      "county-ed-1921-05-03-vector",
-      "county-ed-1911-vector"
+      "eds-ulster-1911-vector",
+      "eds-ulster-1912-vector",
+      "eds-ulster-1913-vector",
+      "eds-ulster-1914-vector",
+      "eds-ulster-1915-vector",
+      "eds-ulster-1916-vector",
+      "eds-ulster-1921-nine-county-vector"
     ],
-    "checked": 3
+    "checked": 7
   },
   "results": [
     {
@@ -1615,20 +1619,6 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-11-22T22:23:48.028Z"
-    },
-    {
-      "layerId": "deds-ni-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
-      "ok": true,
-      "status": 206,
-      "bodyBytes": 16,
-      "acceptRanges": "bytes",
-      "contentLength": "16",
-      "contentRange": "bytes 0-15/5596497",
-      "accessControlAllowOrigin": "https://civgraph.net",
-      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-08T00:41:22.327Z"
     },
     {
       "layerId": "designated-aonb-vector",
@@ -4192,16 +4182,17 @@
     },
     {
       "layerId": "eds-ulster-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7997167",
+      "contentRange": "bytes 0-15/7996793",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T13:36:48.332Z"
     },
     {
       "layerId": "eds-ulster-1921-vector",
@@ -10835,87 +10826,87 @@
     },
     {
       "layerId": "eds-ulster-1912-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7238622",
+      "contentRange": "bytes 0-15/7238263",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.226Z"
+      "checkedAt": "2026-12-08T13:36:48.634Z"
     },
     {
       "layerId": "eds-ulster-1913-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7242198",
+      "contentRange": "bytes 0-15/7241836",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.318Z"
+      "checkedAt": "2026-12-08T13:36:48.950Z"
     },
     {
       "layerId": "eds-ulster-1914-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7247294",
+      "contentRange": "bytes 0-15/7246938",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.481Z"
+      "checkedAt": "2026-12-08T13:36:49.133Z"
     },
     {
       "layerId": "eds-ulster-1915-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7248119",
+      "contentRange": "bytes 0-15/7247763",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.589Z"
+      "checkedAt": "2026-12-08T13:36:49.459Z"
     },
     {
       "layerId": "eds-ulster-1916-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7251578",
+      "contentRange": "bytes 0-15/7251237",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.754Z"
+      "checkedAt": "2026-12-08T13:36:49.652Z"
     },
     {
       "layerId": "eds-ulster-1921-nine-county-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7271892",
+      "contentRange": "bytes 0-15/7271541",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-13T15:55:39.851Z"
+      "checkedAt": "2026-12-08T13:36:49.857Z"
     },
     {
       "layerId": "admin-areas-1946-06-11-vector",

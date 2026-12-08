@@ -23,10 +23,18 @@ const LARNE = [
 ];
 // The files ni_larne_harbour_districts.py rewrites: those a map is drawn from, with that map; the rest under data/maps/.
 /** @type {Array<[file: string, mapId: string]>} */
-const LARNE_1921 = [
+const LARNE_TILED = [
   [`${ED}/NI_DEDs_1921_v2.fgb`, 'ded-1921-05-03'],
   [`${ED}/County_Electoral_Divisions_1911_v2.fgb`, 'county-ed-1911'],
   [`${ED}/NI_County_Electoral_Divisions_1921-05-03_v2.fgb`, 'county-ed-1921-05-03'],
+  ['data/maps/parliamentary/StormontConstituencies1929_v2.fgb', 'stormont-1929'],
+  [`${ED}/Wards_DEDs_Ulster_1911_census_v3.fgb`, 'eds-ulster-1911'],
+  [`${ED}/Wards_DEDs_Ulster_1912_v3.fgb`, 'eds-ulster-1912'],
+  [`${ED}/Wards_DEDs_Ulster_1913_v3.fgb`, 'eds-ulster-1913'],
+  [`${ED}/Wards_DEDs_Ulster_1914_v3.fgb`, 'eds-ulster-1914'],
+  [`${ED}/Wards_DEDs_Ulster_1915_v3.fgb`, 'eds-ulster-1915'],
+  [`${ED}/Wards_DEDs_Ulster_1916_v3.fgb`, 'eds-ulster-1916'],
+  [`${ED}/Wards_DEDs_Ulster_1921_v3.fgb`, 'eds-ulster-1921-nine-county'],
 ];
 const LARNE_DISTRICTS = [
   ...['Unions_1901', 'Unions_1911', 'Unions_1921', 'Unions_NI_1921-04-01', 'Unions_NI_1924-04-01', 'Union_Parts_1901', 'Union_Parts_1911', 'Union_Parts_1921']
@@ -41,7 +49,7 @@ export default definePlugin({
   kinds: ['maps'],
   personalData: { contains: false, handling: 'none' },
   sources: [
-    { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (deds-ni-1926, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
+    { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (ded-1925-06-24, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
     { id: 'belfast-gazette-128', title: 'Belfast Gazette issue 128, 7 Dec 1923, pp. 536-540 (county electoral division orders)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/128', rights: 'OGL', licence: 'Open Government Licence' },
     { id: 'census-ni-1926', title: 'Census of Northern Ireland 1926, Topographical Index and General Report', publisher: 'HMSO Belfast', rights: 'facts-with-citation' },
   ],
@@ -62,8 +70,14 @@ export default definePlugin({
     'larne-harbour-districts': {
       title: 'Give the 1921 DED file, the 1911 and 1921 county divisions, and the union, district and administrative county files of 1899-1929 the same Larne harbour',
       argv: ['python', 'scripts/ingest/tailte-osi/ni_larne_harbour_districts.py', '--src-dir', '{input:srcDir}'],
-      outputs: [...LARNE_1921.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]), ...LARNE_DISTRICTS.map((name) => `data/maps/${name}_v2.fgb`)],
+      outputs: [...LARNE_TILED.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]), ...LARNE_DISTRICTS.map((name) => `data/maps/${name}_v2.fgb`)],
       needs: [`${ED}/NI_DEDs_1930_v2.fgb`],
+    },
+    'county-eds-1911-ids': {
+      title: 'Give the 122 county electoral divisions of 1911 without an id one of their own',
+      argv: ['python', 'scripts/ingest/tailte-osi/county_eds_1911_ids.py', '--src-dir', '{input:srcDir}'],
+      outputs: [`${ED}/County_Electoral_Divisions_1911_v3.fgb`, `${CACHE}/county-ed-1911.fgb`],
+      needs: [`${ED}/County_Electoral_Divisions_1911_v2.fgb`],
     },
     'county-eds-1924': {
       title: 'Draw the county electoral divisions of the December 1923 schemes from the 1930 DEDs',
