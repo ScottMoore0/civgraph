@@ -85,7 +85,7 @@ def find_region(gray, pad_frac=0.02):
     # LEFT MARGIN IS GENEROUS ON PURPOSE. The heading words ("PERSONS NOMINATED") are
     # centred over the notice, but the SURNAME column starts well to their left, so a
     # margin sized to the heading cuts the surnames off -- which is exactly what happened
-    # on the 1953 South Down notice: every candidate read as ", Joseph, 57 Dominic Street"
+    # on the 1953 South Down notice: every candidate read as ", Joseph, <house and street>"
     # with no name. Over-including a neighbouring column costs nothing when a human is
     # reading; losing the surname column costs the whole notice.
     left = max(0, min(lefts) - int(width * LEFT_MARGIN))

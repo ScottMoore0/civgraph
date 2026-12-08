@@ -44,7 +44,7 @@ test('every other part of the key is as before', () => {
   const samples = [
     'Dublin North (Central)', 'Ballyfermot–Drimnagh', 'Mid-Ulster', 'Fermanagh & South Tyrone',
     'Belfast West Constituency', 'Seán Ó Fearghaíl', 'Ãrd Mhacha', 'J. S. Johnston', 'Lisburn_Central',
-    'Lurgan (councillors)', 'David Patterson (Lake St)', '  Wm.   G.  Gordon ', null, undefined, 42,
+    'Lurgan (councillors)', 'A. Example (Sample St)', '  Wm.   G.  Gordon ', null, undefined, 42,
   ];
   for (const value of samples) assert.equal(manifestNameKey(value), before(value), String(value));
 });

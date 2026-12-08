@@ -2,8 +2,10 @@
 // addresses are never published, and this repository is public; w49-people, 8 Dec 2026). The test
 // catches a house number with a street name after it ("<number> <Name> Street"). A street or a house
 // name on its own it leaves alone: wards, divisions and hotels read the same way. A failure prints
-// the file, the row and the column, never the text.
+// the file, the row and the column, never the text. The notes and printed names of the council
+// results (data/elections-source), which the site shows, are held to the same pattern (PEA-03).
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parseCsv } from '../../packages/loader/src/ingest-registries.mjs';
@@ -36,3 +38,22 @@ for (const [file, columns] of Object.entries(FILES)) {
     assert.deepEqual(found, [], `${file}: replace the address with wording such as "same address in both notices"`);
   });
 }
+
+test('PEA-03 council results: no house number and street in a note, a check or a printed name', (t) => {
+  // git grep reads the 23,000 files quickly; it lists every line of these fields that has a
+  // street word, and the pattern then looks at the text.
+  const fields = '"(note|check|correctionNote|sourceNote|Name_As_Printed)": ';
+  const res = spawnSync('git', ['grep', '-nE', `${fields}.*[0-9][A-Za-z]?,? .*(${STREET})`, '--', 'data/elections-source/data/elections/*-council*'], {
+    cwd: new URL('../..', import.meta.url), encoding: 'utf8', maxBuffer: 1 << 29,
+  });
+  if (res.error || (res.status ?? 2) > 1) {
+    t.skip(`git grep did not run (${res.error?.message || res.stderr.slice(0, 200)})`);
+    return;
+  }
+  const found = [];
+  for (const line of res.stdout.split(/\r?\n/)) {
+    const at = /^([^:]+):(\d+):\s*"(\w+)": (.*)$/.exec(line);
+    if (at && HOUSE_AND_STREET.test(at[4])) found.push(`${at[1]}:${at[2]} ${at[3]}`);
+  }
+  assert.deepEqual(found, [], 'leave the address out of the note, or write "..." for it in a quotation');
+});
