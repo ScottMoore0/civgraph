@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only.",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only. Stream w48-small-data (7 Dec 2026, owner approval): Mayo 1846 was removed, because its 1,551 is the 1847 register's and no 1846 figure was found (Dod's Parliamentary Companion for 1847 repeats the 1841 register's 1,064); four boroughs of 1830-31 whose figure the History of Parliament's estimate differs from say so (differsFrom: the page and its estimate of the number qualified to vote). Same stream, same day (owner approval): the 26 county records of the 1831 general election were removed, because the House of Commons return of freeholders registered up to 1 May 1831 gives those electorates (source-checked-fixes.json), and Dublin University's 92 for that election, which shows none. The same return replaced the records of three by-elections (Meath and Wexford 1831, Tipperary 1832), and Galway Borough's 2,052 for April 1831 was removed (it is County Galway's 1830 count; the note gives the History of Parliament's estimate). That leaves 25 records with alsoIn and three with differsFrom.",
  "records": [
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/north-antrim.json",
@@ -3682,18 +3682,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-03-02/mayo.json",
-   "election": "house-of-commons-of-the-united-kingdom__1846-03-02",
-   "constituency": "Mayo",
-   "electorate": 1551,
-   "turnoutPct": 57.6,
-   "source": {
-    "title": "Mayo (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Mayo_(UK_Parliament_constituency)",
-    "revid": 1353522508
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-01-29/dublin-city.json",
    "election": "house-of-commons-of-the-united-kingdom__1842-01-29",
    "constituency": "Dublin City",
@@ -3703,22 +3691,6 @@
     "title": "Dublin City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Dublin_City_(UK_Parliament_constituency)",
     "revid": 1379528091
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-08-08/county-tipperary.json",
-   "election": "house-of-commons-of-the-united-kingdom__1832-08-08",
-   "constituency": "County Tipperary",
-   "electorate": 2900,
-   "source": {
-    "title": "Tipperary (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Tipperary_(UK_Parliament_constituency)",
-    "revid": 1379057724
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Tipperary",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-tipperary",
-    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3738,22 +3710,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-27/county-wexford.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-09-27",
-   "constituency": "County Wexford",
-   "electorate": 1066,
-   "source": {
-    "title": "County Wexford (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Wexford_(UK_Parliament_constituency)",
-    "revid": 1370638461
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wexford",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wexford",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-25/armagh-city.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-08-25",
    "constituency": "Armagh City",
@@ -3767,23 +3723,6 @@
     "title": "The History of Parliament: the House of Commons 1820-1832, Armagh",
     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/armagh",
     "figure": "number qualified to vote"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-11/county-meath.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-08-11",
-   "constituency": "County Meath",
-   "electorate": 977,
-   "turnoutPct": 47,
-   "source": {
-    "title": "Meath (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Meath_(UK_Parliament_constituency)",
-    "revid": 1379529889
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Meath",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-meath",
-    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3879,201 +3818,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/cavan.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Cavan",
-   "electorate": 1325,
-   "source": {
-    "title": "Cavan (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Cavan_(UK_Parliament_constituency)",
-    "revid": 1328918842
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Cavan",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-cavan",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/clare.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Clare",
-   "electorate": 1514,
-   "source": {
-    "title": "Clare (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Clare_(UK_Parliament_constituency)",
-    "revid": 1353519934
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-carlow.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Carlow",
-   "electorate": 530,
-   "source": {
-    "title": "County Carlow (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Carlow_(UK_Parliament_constituency)",
-    "revid": 1363503662
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Carlow",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-carlow",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-cork.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Cork",
-   "electorate": 3178,
-   "source": {
-    "title": "County Cork (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Cork_(UK_Parliament_constituency)",
-    "revid": 1365708217
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-dublin.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Dublin",
-   "electorate": 1649,
-   "source": {
-    "title": "County Dublin (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Dublin_(UK_Parliament_constituency)",
-    "revid": 1307628931
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Dublin",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-dublin",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-galway.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Galway",
-   "electorate": 2052,
-   "source": {
-    "title": "County Galway (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Galway_(UK_Parliament_constituency)",
-    "revid": 1327619555
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Galway",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-galway",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-kilkenny.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Kilkenny",
-   "electorate": 1139,
-   "source": {
-    "title": "County Kilkenny (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Kilkenny_(UK_Parliament_constituency)",
-    "revid": 1332240807
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-londonderry.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Londonderry",
-   "electorate": 878,
-   "source": {
-    "title": "Londonderry (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Londonderry_(UK_Parliament_constituency)",
-    "revid": 1368233241
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-longford.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Longford",
-   "electorate": 367,
-   "source": {
-    "title": "Longford (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Longford_(UK_Parliament_constituency)",
-    "revid": 1370856316
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Longford",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-longford",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-sligo.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Sligo",
-   "electorate": 600,
-   "source": {
-    "title": "County Sligo (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Sligo_(UK_Parliament_constituency)",
-    "revid": 1370638424
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-waterford.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Waterford",
-   "electorate": 1210,
-   "source": {
-    "title": "County Waterford (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Waterford_(UK_Parliament_constituency)",
-    "revid": 1379677693
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Waterford",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-waterford",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-wexford.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Wexford",
-   "electorate": 1066,
-   "source": {
-    "title": "County Wexford (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Wexford_(UK_Parliament_constituency)",
-    "revid": 1370638461
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wexford",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wexford",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/down.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Down",
-   "electorate": 1990,
-   "source": {
-    "title": "Down (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Down_(UK_Parliament_constituency)",
-    "revid": 1376822773
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Down",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-down",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/dublin-university.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Dublin University",
-   "electorate": 92,
-   "turnoutPct": 87,
-   "source": {
-    "title": "Dublin University (constituency)",
-    "url": "https://en.wikipedia.org/wiki/Dublin_University_(constituency)",
-    "revid": 1363506366
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/dungannon.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
    "constituency": "Dungannon",
@@ -4122,87 +3866,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/fermanagh.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Fermanagh",
-   "electorate": 1232,
-   "source": {
-    "title": "Fermanagh (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Fermanagh_(UK_Parliament_constituency)",
-    "revid": 1331009734
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/galway-borough.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Galway Borough",
-   "electorate": 2052,
-   "source": {
-    "title": "Galway Borough",
-    "url": "https://en.wikipedia.org/wiki/Galway_Borough",
-    "revid": 1327619893
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/kerry.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Kerry",
-   "electorate": 936,
-   "source": {
-    "title": "Kerry (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Kerry_(UK_Parliament_constituency)",
-    "revid": 1353520979
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/kildare.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Kildare",
-   "electorate": 496,
-   "source": {
-    "title": "Kildare (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Kildare_(UK_Parliament_constituency)",
-    "revid": 1353521002
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Kildare",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-kildare",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/king-s-county.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "King's County",
-   "electorate": 1139,
-   "source": {
-    "title": "King's County (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/King's_County_(UK_Parliament_constituency)",
-    "revid": 1363455318
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, King's County",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/kings-county",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/leitrim.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Leitrim",
-   "electorate": 602,
-   "source": {
-    "title": "Leitrim (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Leitrim_(UK_Parliament_constituency)",
-    "revid": 1353521021
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Leitrim",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-leitrim",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/limerick-city.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
    "constituency": "Limerick City",
@@ -4239,76 +3902,11 @@
     "title": "Londonderry City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Londonderry_City_(UK_Parliament_constituency)",
     "revid": 1373582857
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/mayo.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Mayo",
-   "electorate": 1055,
-   "source": {
-    "title": "Mayo (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Mayo_(UK_Parliament_constituency)",
-    "revid": 1353522508
    },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Mayo",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-mayo",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/meath.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Meath",
-   "electorate": 977,
-   "source": {
-    "title": "Meath (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Meath_(UK_Parliament_constituency)",
-    "revid": 1379529889
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Meath",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-meath",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/monaghan.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Monaghan",
-   "electorate": 1148,
-   "source": {
-    "title": "Monaghan (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Monaghan_(UK_Parliament_constituency)",
-    "revid": 1330261078
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/queen-s-county.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Queen's County",
-   "electorate": 1184,
-   "source": {
-    "title": "Queen's County (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Queen's_County_(UK_Parliament_constituency)",
-    "revid": 1333117290
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Queen's Co.",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/queens-co",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/roscommon.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Roscommon",
-   "electorate": 729,
-   "source": {
-    "title": "Roscommon (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Roscommon_(UK_Parliament_constituency)",
-    "revid": 1373554777
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Londonderry",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/londonderry",
+    "figure": "about 450"
    }
   },
   {
@@ -4328,22 +3926,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/tipperary.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Tipperary",
-   "electorate": 2900,
-   "source": {
-    "title": "Tipperary (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Tipperary_(UK_Parliament_constituency)",
-    "revid": 1379057724
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Tipperary",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-tipperary",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/tralee.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
    "constituency": "Tralee",
@@ -4360,22 +3942,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/westmeath.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Westmeath",
-   "electorate": 641,
-   "source": {
-    "title": "Westmeath (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Westmeath_(UK_Parliament_constituency)",
-    "revid": 1353524357
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Westmeath",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-westmeath",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/wexford.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
    "constituency": "Wexford",
@@ -4384,22 +3950,11 @@
     "title": "Wexford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Wexford_(UK_Parliament_constituency)",
     "revid": 1372151689
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/wicklow.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Wicklow",
-   "electorate": 785,
-   "source": {
-    "title": "Wicklow (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Wicklow_(UK_Parliament_constituency)",
-    "revid": 1329970268
    },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wicklow",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wicklow",
-    "figure": "registered freeholders in 1830"
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Wexford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/wexford",
+    "figure": "about 150, rising to 483 by 1831"
    }
   },
   {
@@ -4508,6 +4063,11 @@
     "title": "Drogheda (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Drogheda_(UK_Parliament_constituency)",
     "revid": 1329961282
+   },
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Drogheda",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/drogheda",
+    "figure": "about 650, rising to 936 in 1831"
    }
   },
   {

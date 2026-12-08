@@ -7,7 +7,6 @@ import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
 import { ELECTION_BODIES, ELECTION_TYPES, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
 import { normalizeName, slugify, parseNumber, compactObject } from './records.mjs';
-/** @typedef {import('./types.mjs').SourceRow} SourceRow */
 /** @typedef {import('./types.mjs').ContestResult} ContestResult */
 /** @typedef {import('./types.mjs').ResultCandidate} ResultCandidate */
 /** @typedef {import('./types.mjs').RawResult} RawResult */
@@ -193,6 +192,11 @@ export function contestNotes(raw) {
     return m ? `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}` : String(iso || '');
   };
   // The filter keeps the pairs whose text is a non-empty string.
+  const electorate = Number(raw.Constituency?.countInfo?.['Total_Electorate']);
+  const electorateSourced = raw.electorateSource && electorate
+    ? `${electorate.toLocaleString('en-GB')}: ${raw.electorateSource.replace(/,\s*(\d{4})/, ' in $1')}`
+    : null;
+  const noteFigure = raw.electorateNote?.match(/about [\d,]+/)?.[0];
   return /** @type {Array<[string, string]>} */ ([
     ['Cause', raw.cause],
     // Walker's dates are dates of return from 1818 (before that, the day polling began).
@@ -200,11 +204,9 @@ export function contestNotes(raw) {
     // A seat's own date in an 1832-1880 general election (Walker overlay): date of return, or polling day.
     [raw.dateNote?.label || 'Date', raw.dateNote ? `${day(raw.dateNote.date)} (Walker, p. ${raw.dateNote.page})` : null],
     ['Note', raw.note && raw.note !== 'Returned unopposed.' ? raw.note : null],
-    ['Electorate', raw.electorateNote
-      || (raw.electorateSource && Number(raw.Constituency?.countInfo?.['Total_Electorate'])
-        // The test above read a number from this countInfo.
-        ? `${Number(/** @type {{ countInfo: SourceRow }} */ (raw.Constituency).countInfo['Total_Electorate']).toLocaleString('en-GB')}: ${raw.electorateSource.replace(/,\s*(\d{4})/, ' in $1')}`
-        : null)],
+    // The shown figure's source, then the file's own note, unless the source already gives the
+    // note's figure (the History of Parliament's "about 2,100" for Galway Borough in 1831).
+    ['Electorate', [electorateSourced, noteFigure && electorateSourced?.includes(noteFigure) ? null : raw.electorateNote].filter(Boolean).join('. ')],
     ['Right of election', raw.franchise],
     // What the contest's area was, where the map draws it from another layer (Belfast 1920).
     ['Boundaries', raw.boundaryNote],
