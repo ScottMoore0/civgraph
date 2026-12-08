@@ -38,6 +38,8 @@ export interface CatalogueAbout {
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */
 export interface CatalogueMapRec extends CatalogueMapRecord {
+  /** "statistic" for a statistic drawn on a boundary map. */
+  kind?: string;
   provider?: string[];
   /** "Derived from ...": the maps a layer built for Civgraph was made from (packages/core/src/credits.mjs). */
   derivedFrom?: string[];

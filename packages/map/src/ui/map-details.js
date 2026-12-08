@@ -13,6 +13,9 @@ import { catalogueNextRequested } from '../catalogue/flag.js';
 import { ownDescription } from '../catalogue/row-model.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { cdnUrl } from '../cdn-url.js';
+import { licenceFor, overlayParts, statisticCsvs, statisticNotes } from '../census-overlay.mjs';
+import { statisticFactsHtml } from '../views/statistic-details.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../ui-controller-types.d.ts').MapFeature} MapFeature */
@@ -176,6 +179,14 @@ export class MapDetailsMethods {
                 </div>`;
         }
 
+        const statistic = map.isDataEntry ? /** @type {import('../census-overlay.mjs').CensusEntry} */ (/** @type {unknown} */ (map)) : null;
+        const statisticHtml = statistic ? statisticFactsHtml(statistic, {
+            boundaries: overlayParts(statistic).map(({ geography }) => ({ id: geography, name: this.catalogueMapName(dataService.getMapById(geography)) || geography })),
+            licence: licenceFor(statistic),
+            notes: statisticNotes(statistic),
+            files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
+        }) : '';
+
         detailView.innerHTML = `
             <button class="catalogue-detail__back" id="catalogueBackLink">Back to Catalogue</button>
 
@@ -210,6 +221,7 @@ export class MapDetailsMethods {
                     <span class="catalogue-detail__meta-label">Category</span>
                     <span class="catalogue-detail__meta-value">${this.escapeHtml(categoryName)}</span>
                 </div>` : ''}
+                ${statisticHtml}
                 ${map.slug && !nextCatalogue ? `
                 <div class="catalogue-detail__meta-row">
                     <span class="catalogue-detail__meta-label">Slug</span>
@@ -236,7 +248,7 @@ export class MapDetailsMethods {
             ${variantsHtml}
             ${membersHtml}
 
-            <div class="catalogue-detail__attr-table" id="catalogueAttrTable">
+            ${statistic ? '' : `<div class="catalogue-detail__attr-table" id="catalogueAttrTable">
                 <div class="catalogue-detail__attr-table-header" id="catalogueAttrTableHeader">
                     <span class="catalogue-detail__attr-table-title">Feature Attributes</span>
                     <span class="catalogue-detail__attr-table-toggle">&#9660;</span>
@@ -244,7 +256,7 @@ export class MapDetailsMethods {
                 <div class="catalogue-detail__attr-table-body" id="catalogueAttrTableBody">
                     <div class="catalogue-detail__attr-loading">Loading attributes...</div>
                 </div>
-            </div>
+            </div>`}
         `;
 
         // Add event listeners
@@ -258,6 +270,12 @@ export class MapDetailsMethods {
 
         // The variants and members listed are the map's parts, which have no pages of their own
         // (data-service.js detailPageId): they are listed, not linked.
+
+        // A statistic's boundary maps open their own pages.
+        detailView.querySelectorAll('[data-statistic-boundary]').forEach((a) => a.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['statisticBoundary']));
+        }));
 
         // Attribute table toggle
         const attrTableHeader = document.getElementById('catalogueAttrTableHeader');

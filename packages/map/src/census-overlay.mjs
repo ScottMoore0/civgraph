@@ -70,7 +70,8 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   jurisdiction?: 'ni' | 'roi' | 'ireland',
  *   table?: string,
  *   unit?: 'percent' | 'count' | 'density' | 'ratio' | 'index' | 'years' | 'pounds' | 'euro' | 'rate' | 'change',
- *   estimate?: boolean
+ *   estimate?: boolean,
+ *   provider?: string | string[]
  * }} CensusEntry
  */
 /** A boundary map a statistic is drawn on, and how its figures join to it. @typedef {{ geography: string, joinKey?: string, csv?: string, csvKeyColumn?: string, joinCrosswalk?: string }} OverlayPart */
@@ -437,6 +438,26 @@ export function fillColorExpression(entry, joined, classes) {
   if (expr.length === 2) return NO_DATA_FILL;
   expr.push(NO_DATA_FILL);
   return expr;
+}
+
+/** "Households with no car or van, 2021": a statistic's short name, without its areas.
+ * @param {CensusEntry} entry */
+export function statisticTitle(entry) {
+  const when = entry.year || entry.period;
+  return entry.topicLabel ? `${entry.topicLabel}${when ? `, ${when}` : ''}` : entry.name || entry.id;
+}
+
+/** What the figures count, where the ranges do not say ("people per hectare", "1 = most deprived"),
+ * from the bracket that ends the value's label; '' when there is none.
+ * @param {CensusEntry} entry */
+export function statisticUnit(entry) {
+  const unit = /\(([^()]+)\)$/.exec(entry.valueLabel || columnLabel(entry.valueColumn))?.[1] || '';
+  return unit === '%' ? '' : unit;
+}
+
+/** What a reader needs to know not to misread the map. @param {{ legendNote?: string, noFigureNote?: string }} entry @returns {string[]} */
+export function statisticNotes(entry) {
+  return [entry.legendNote, entry.noFigureNote].filter((note) => typeof note === 'string' && note !== '').map(String);
 }
 
 /**

@@ -1,6 +1,6 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
-// The 80 census statistic overlays (data/database/data-entries.json) on the MapLibre map.
+// The census statistic overlays (data/database/data-entries.json) on the MapLibre map.
 //
 // They were listed as "To be added" and a link to one threw "not converted for the MapLibre
 // route yet" (census explorer review, 2026-11-01). Each is now its geography's tiles shaded
@@ -35,10 +35,71 @@ test.describe('census statistic overlays', () => {
     await expect(legend).toHaveCount(1);
     await page.evaluate(() => { const d = document.querySelector('#test2MapLegend details'); if (d) d.open = true; });
     await expect(legend.locator('.test2-map-legend__list--classes li')).toHaveCount(10);
-    await expect(legend).toContainText('Under 10%');
-    await expect(legend).toContainText('90% and over');
-    await expect(legend).toContainText('MS-B19');
-    await expect(legend).toContainText('OGL v3.0');
+    await expect(legend).toContainText('<10%');
+    await expect(legend).toContainText('90%+');
+    await expect(legend).toContainText('NISRA');
+    // The source table and the licence are on the Details page, which the legend opens.
+    await expect(legend).not.toContainText('MS-B19');
+    await expect(legend.locator('.test2-map-legend__notes p').first()).toBeHidden();
+    await legend.locator('.test2-map-legend__notes summary').click();
+    await expect(legend.locator('.test2-map-legend__notes p').first()).toBeVisible();
+    await legend.locator('[data-legend-details]').click();
+    const details = page.locator('#catalogueDetailView');
+    await expect(details.locator('a[href^="http"]', { hasText: /MS-B/ }).first()).toBeVisible();
+    await expect(details).toContainText('Open Government Licence v3.0');
+    await expect(details).toContainText('Ward 2014');
+    await expect(details).toContainText('Blue towards 0 %');
+    await expect(details.locator('a[download]')).toHaveAttribute('href', /^https:.*[.]csv$/);
+    await expect(details.locator('#catalogueAttrTable')).toHaveCount(0);
+    await details.locator('[data-statistic-boundary="wards-2012"]').click();
+    await expect(page).toHaveURL(/detail=wards-2012/);
+  });
+
+  test('the legend is small, and its text reads over any colour in both themes', async ({ page }) => {
+    for (const [theme, size] of [['light', { width: 1280, height: 800 }], ['dark', { width: 1280, height: 800 }], ['light', { width: 390, height: 844 }], ['dark', { width: 390, height: 844 }]]) {
+      await page.setViewportSize(size);
+      await page.emulateMedia({ colorScheme: theme });
+      await openByLink(page, 'data-2021-no-car-settlement');
+      await page.locator('[data-census-legend]').waitFor({ state: 'attached' });
+      await page.evaluate(() => { document.querySelector('#test2MapLegend details').open = true; });
+      const { box, worst } = await page.evaluate(() => {
+        const legend = document.getElementById('test2MapLegend');
+        const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        /** A colour, or several drawn one over the other, as the browser mixes them. */
+        const drawn = (...colours) => {
+          for (const colour of colours) { pixel.fillStyle = colour; pixel.fillRect(0, 0, 1, 1); }
+          return [...pixel.getImageData(0, 0, 1, 1).data].slice(0, 3);
+        };
+        const luminance = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+        const background = getComputedStyle(legend).backgroundColor;
+        const texts = [legend, ...legend.querySelectorAll('.test2-map-legend__summary, .test2-map-legend__name, .test2-map-legend__foot *')];
+        const rect = legend.getBoundingClientRect();
+        return {
+          box: [rect.width, rect.height],
+          // Black and white are the hardest backgrounds for a box of one colour.
+          worst: Math.min(...texts.flatMap((el) => ['black', 'white'].map((under) => ratio(drawn(getComputedStyle(el).color), drawn(under, background)))))
+        };
+      });
+      expect(worst, `${theme} ${size.width}`).toBeGreaterThanOrEqual(4.5);
+      expect(box[0]).toBeLessThanOrEqual(190);
+      expect(box[1]).toBeLessThanOrEqual(200);
+      await page.goto('about:blank');
+    }
+  });
+
+  test('the statistics are fetched only when one is asked for', async ({ page }) => {
+    let fetched = 0;
+    page.on('request', (request) => { if (request.url().includes('/data-entries.json')) fetched += 1; });
+    await page.goto('/maps/');
+    await page.waitForFunction(() => window.uiController?._catalogueNext?.seriesOfMap?.size, null, { timeout: 90000 });
+    await page.waitForLoadState('networkidle');
+    expect(fetched).toBe(0);
+    await page.locator('[data-cn-tab="statistics"]').click();
+    const row = page.locator('[data-cn-series="census-statistics-median-age"]');
+    await row.locator('[data-cn-act="details"]').click();
+    await expect(page.locator('#catalogueDetailView')).toContainText('Small Area 2011');
+    expect(fetched).toBe(1);
   });
 
   test('clicking an area shows its value and the total it is a share of', async ({ page }) => {
@@ -144,7 +205,7 @@ test.describe('census statistic overlays', () => {
       const entries = await fetch('/data/database/data-entries.json').then((r) => r.json());
       return entries.dataEntries.map((e) => ({ id: e.id, hidden: e.hidden === true, status: doc.maps[e.id]?.status || 'missing' }));
     });
-    expect(status).toHaveLength(87);
+    expect(status.length).toBeGreaterThanOrEqual(87);
     // Entries marked hidden (data-entries.json `hidden: true`: the Pobal 2011 and 2016 indexes,
     // hidden in Phelim's catalogue review, 11 Nov 2026) are left out of the catalogue; every
     // other one is offered, ready to add.

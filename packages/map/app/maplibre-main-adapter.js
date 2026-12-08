@@ -20,7 +20,10 @@ import {
   overlayRuntimeLayer,
   parseCsv,
   parseOverlayPartId,
-  statisticFor
+  statisticFor,
+  statisticNotes,
+  statisticTitle,
+  statisticUnit
 } from '../src/census-overlay.mjs';
 import layerTypes from '../../registries/src/browser/layer-types.mjs';
 import { escapeHtml } from '../../core/src/html.js';
@@ -72,7 +75,7 @@ import { escapeHtml } from '../../core/src/html.js';
 
 /** A feature's key in a partly loaded layer (normalizeFeatureId): a number when it reads as one. @typedef {string | number} FeatureKey */
 
-/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], areaCount: number, licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression> }} CensusOverlayState */
+/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], areaCount: number, noFigure: boolean, licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression> }} CensusOverlayState */
 
 /** The stroke and fill opacities set from the layer panel (the Leaflet-era setStyle). @typedef {{ setStyle(style?: { opacity?: unknown, fillOpacity?: unknown }): void }} OpacityStyleTarget */
 /** The raster opacity set from the layer panel (the Leaflet-era group.eachLayer). @typedef {{ eachLayer(callback: (layer: { setOpacity(opacity: unknown): void }) => void): void }} OpacityGroupTarget */
@@ -1886,7 +1889,9 @@ export class Test2MapLibreMainAdapter {
     const classes = overlayClasses(entry, figures);
     const counts = classCounts(figures, classes);
     const licence = licenceFor(entry);
-    return joins.map(({ rows, joined }) => ({ entry, rows, joined, classes, counts, areaCount: figures.length, licence, fillColor: fillColorExpression(entry, joined, classes) }));
+    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
+    const noFigure = Boolean(entry.noFigureNote) || areas > figures.length;
+    return joins.map(({ rows, joined }) => ({ entry, rows, joined, classes, counts, areaCount: figures.length, noFigure, licence, fillColor: fillColorExpression(entry, joined, classes) }));
   }
 
   /**
@@ -1908,13 +1913,18 @@ export class Test2MapLibreMainAdapter {
   getCensusOverlayLegend(mainId) {
     const overlay = this.getLayerState(mainId)?.censusOverlay;
     if (!overlay) return null;
+    const { entry } = overlay;
     return {
       id: mainId,
-      // Every statistic of data-entries.json has a name.
-      entry: /** @type {CensusEntry & { name: string }} */ (overlay.entry),
+      name: entry.name || entry.id,
+      title: statisticTitle(entry),
+      unit: statisticUnit(entry),
+      credit: [entry.provider || []].flat().join(', '),
+      notes: statisticNotes(entry),
+      estimate: Boolean(entry.estimate),
       classes: overlay.classes.map((cls, i) => ({ ...cls, count: overlay.counts[i] || 0 })),
       areaCount: overlay.areaCount,
-      licence: overlay.licence
+      noFigure: overlay.noFigure
     };
   }
 

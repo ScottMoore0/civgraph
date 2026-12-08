@@ -1015,8 +1015,95 @@ body.test2-election-pane-resizing * {
   height: 14px;
 }
 
-.test2-map-legend__source a {
+.test2-map-legend__unit {
+  margin: 0 0 2px;
+}
+
+/* Who published it, its Details page and its notes: one line, the opened notes under it. */
+.test2-map-legend__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-top: 3px;
+}
+
+.test2-map-legend__link,
+.test2-map-legend__notes summary {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
+  font: inherit;
+  line-height: 24px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.test2-map-legend__credit {
+  align-self: center;
+}
+
+.test2-map-legend__link:focus-visible,
+.test2-map-legend__notes summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.test2-map-legend__notes summary {
+  width: max-content;
+  list-style: none;
+}
+
+.test2-map-legend__notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.test2-map-legend__notes[open] {
+  flex-basis: 100%;
+}
+
+.test2-map-legend__notes p {
+  margin: 0 0 4px;
+}
+
+/* Statistics with no election: a small box the map shows through. At 76% its text keeps a contrast
+   of 4.5 to 1 or more over any colour, light or dark (tests/browser/census-overlays.spec.cjs
+   measures it), so every text in it takes the full text colour. */
+.test2-map-legend.test2-map-legend--small {
+  --color-text-muted: var(--color-text, var(--raw-111827));
+  max-width: min(184px, calc(100% - 24px));
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-surface, var(--raw-ffffff)) 76%, transparent);
+  /* Place names under the box blur, so they don't read as part of it. */
+  backdrop-filter: blur(3px);
+  box-shadow: none;
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.test2-map-legend--small .test2-map-legend__summary {
+  padding: 4px 7px;
+}
+
+.test2-map-legend--small .test2-map-legend__body {
+  padding: 0 7px 1px;
+}
+
+.test2-map-legend--small .test2-map-legend__list li {
+  padding: 1px 0;
+}
+
+.test2-map-legend--small .test2-map-legend__list--classes .test2-map-legend__swatch {
+  min-width: 18px;
+  height: 12px;
+}
+
+@media (prefers-contrast: more) {
+  .test2-map-legend.test2-map-legend--small {
+    background: var(--color-surface, var(--raw-ffffff));
+    border-color: currentColor;
+  }
 }
 
 /* A statistic's labels are long ("Multiple Deprivation Measure decile (1 = most deprived)"):
@@ -4269,6 +4356,10 @@ body.test2-election-collapsed .election-pane__peek {
 
 #catalogueDetailView .catalogue-detail__meta-label {
   flex: none;
+}
+
+#catalogueDetailView .catalogue-detail__note {
+  display: block;
 }
 
 #catalogueDetailView .catalogue-detail__meta-value {

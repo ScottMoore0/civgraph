@@ -117,6 +117,8 @@ class DataService {
     this.books = null;
     /** @type {GeographiesDocument | null} */
     this.geographies = null;
+    /** The fetch of the statistics, once asked for (ensureStatistics). @type {Promise<void> | null} */
+    this.statisticsLoad = null;
     this.baseUrl = '';
     /** @type {MapFuseIndex | null} */
     this.fuse = null;
@@ -162,21 +164,14 @@ class DataService {
       loadBooks = true,
       loadGeographies = true
     } = options || {};
-    // dataEntries was split out of maps.json (~70 KB / 70 entries) so the
-    // critical-path JSON parse is smaller. Both files fetch in parallel
-    // over HTTP/2; data-entries.json parse happens off the main maps
-    // parse so it doesn't extend init latency.
-    const [mapsData, dataEntriesData, booksData, geographiesData] = await Promise.all([
+    // The statistics (data-entries.json) are fetched when one is first asked for: ensureStatistics.
+    const [mapsData, booksData, geographiesData] = await Promise.all([
       this.loadCatalogue(),
-      /** @type {Promise<{ dataEntries?: CatalogueDataEntry[] } | null>} */ (this.loadJson('data/database/data-entries.json')),
       /** @type {Promise<BooksDocument | null>} */ (loadBooks ? this.loadJson('data/database/books.json') : Promise.resolve(null)),
       /** @type {Promise<GeographiesDocument | null>} */ (loadGeographies ? this.loadJson('data/database/geographies.json') : Promise.resolve(null))
     ]);
 
     this.maps = mapsData;
-    if (dataEntriesData?.dataEntries) {
-      this.maps.dataEntries = dataEntriesData.dataEntries;
-    }
     this.books = booksData || this.books || { categories: [], books: [] };
     this.geographies = geographiesData || this.geographies || { geographyTypes: [], hierarchies: {} };
     this.buildMapClassIndex();
@@ -186,6 +181,23 @@ class DataService {
 
     debugLog(`[DataService] Loaded ${this.maps.maps.length} maps, ${this.books.books.length} books`);
     return this;
+  }
+
+  /**
+   * Fetch the statistics if an id is one the maps do not have, so it may be a statistic's. A failed
+   * fetch is tried again at the next call; the id then reads as unknown meanwhile.
+   * @param {...(string | null | undefined)} ids
+   * @returns {Promise<void>}
+   */
+  async ensureStatistics(...ids) {
+    if (this.maps?.dataEntries || !ids.some((id) => id && !id.startsWith('election-') && !this.getMapById(id))) return;
+    this.statisticsLoad ||= this.loadJson('data/database/data-entries.json').then((doc) => {
+      /** @type {CatalogueDocument} */ (this.maps).dataEntries = /** @type {{ dataEntries?: CatalogueDataEntry[] } | null} */ (doc)?.dataEntries || [];
+    }).catch((error) => {
+      this.statisticsLoad = null;
+      console.warn('[DataService] The statistics could not be loaded', error);
+    });
+    await this.statisticsLoad;
   }
 
   /** @returns {Promise<BooksDocument>} */
