@@ -201,6 +201,8 @@ test('projections under STV: the transfer model counts candidates, and only wher
   assert.equal(stvModel(table, { key: 'weak__2022-05-05', bodySlug: 'weak' }), null, 'a body whose test did not beat quotas');
   assert.equal(stvModel(table, { key: 'body__1998-06-25', bodySlug: 'body' }), null, 'no weights for the election');
   assert.equal(stvModel(null, { key: 'body__2022-05-05', bodySlug: 'body' }), null, 'no table');
+  const seanad = { ...table, bodies: { 'seanad-eireann': /** @type {typeof table.bodies.body} */ (table.bodies.body) }, elections: { 'seanad-eireann__2020-03-30': weights } };
+  assert.equal(stvModel(/** @type {any} */ (seanad), { key: 'seanad-eireann__2020-03-30', bodySlug: 'seanad-eireann' }), null, 'a body with contests out of the tools (pagesOnly)');
   // One contest, three seats: a wins its second seat on transfers; quotas alone give it to c.
   const rows = [['A', 'a', 2700, 1], ['A', 'a', 1300, 1], ['B', 'b', 2600, 1], ['C', 'c', 2000, 0], ['D', 'd', 1400, 0]]
     .map(([party, id, votes, seats]) => ({ area: 'X', party: String(party), party_id: String(id), candidate: `${party}${votes}`, votes: Number(votes), seats: Number(seats) }));

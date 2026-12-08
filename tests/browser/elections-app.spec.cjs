@@ -348,7 +348,9 @@ test.describe('Civgraph Elections', () => {
       const table = page.locator('table.el-seat-test');
       await expect(table).toBeVisible({ timeout: 60000 });
       await expect(table.locator('tbody tr[data-body="northern-ireland-assembly"] td').last()).toHaveText('yes');
-      await expect(table.locator('tbody tr[data-body="seanad-eireann"] td').last()).toHaveText('no');
+      // A body whose test did not beat quotas says no; the Seanad, its panels out of the tools, is not listed.
+      await expect(table.locator('tbody tr[data-body="ireland-president"] td').last()).toHaveText('no');
+      await expect(table.locator('tbody tr[data-body="seanad-eireann"]')).toHaveCount(0);
       await page.goto('/elections/swing/?e=seanad-eireann-2020-03-30');
       await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('the transfer model is used only for bodies where', { timeout: 60000 });
     });
