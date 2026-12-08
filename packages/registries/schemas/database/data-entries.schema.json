@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Statistics drawn on boundary maps: a part file (data/database/data-entries/<part>.json) and the file joined from them (data/database/data-entries.json)",
+  "type": "object",
+  "required": ["dataEntries"],
+  "additionalProperties": false,
+  "properties": {
+    "dataEntries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "entry": {
+      "type": "object",
+      "required": ["id", "type", "name", "slug", "category", "description", "geography", "csv", "joinKey", "valueColumn", "ramp", "domain", "tableColumns", "keywords", "source", "topic", "topicLabel", "theme", "areaType", "jurisdiction", "provider", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "type": { "const": "data-entry" },
+        "name": { "$ref": "#/$defs/text" },
+        "slug": { "$ref": "#/$defs/slug" },
+        "category": { "$ref": "#/$defs/text" },
+        "description": { "const": "", "description": "No written descriptions (owner's rule)." },
+        "geography": { "$ref": "#/$defs/text", "description": "The boundary map the figures are drawn on (a maps.json id or a variant's)." },
+        "csv": { "type": "string", "pattern": "^data/[^ ]+[.]csv$" },
+        "joinKey": { "$ref": "#/$defs/text" },
+        "csvKeyColumn": { "$ref": "#/$defs/text" },
+        "joinCrosswalk": { "$ref": "#/$defs/text" },
+        "valueColumn": { "$ref": "#/$defs/text" },
+        "valueLabel": { "$ref": "#/$defs/text" },
+        "numeratorColumn": { "$ref": "#/$defs/text" },
+        "denominator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "column": { "$ref": "#/$defs/text" }, "label": { "$ref": "#/$defs/text" } }
+        },
+        "areaNameColumn": { "$ref": "#/$defs/text" },
+        "tableColumns": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "ramp": { "$ref": "#/$defs/text" },
+        "domain": { "type": "array", "minItems": 2, "items": { "type": "number" } },
+        "logarithmic": { "type": "boolean" },
+        "classCount": { "type": "integer", "minimum": 2, "maximum": 10 },
+        "classLabels": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "breaks": { "type": "array", "minItems": 1, "items": { "type": "number" }, "description": "The limits between the classes, rising: [10, 20] gives <10, 10-19.9 and 20+." },
+        "keywords": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "source": {
+          "type": "object",
+          "required": ["title", "licence"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "$ref": "#/$defs/text" },
+            "url": { "type": "string", "pattern": "^(https?://[^ ]+)?$" },
+            "licence": {
+              "type": "object",
+              "required": ["name", "short", "url"],
+              "additionalProperties": false,
+              "properties": { "name": { "$ref": "#/$defs/text" }, "short": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https?://[^ ]+$" } }
+            }
+          }
+        },
+        "references": { "type": "array", "items": { "type": "object" } },
+        "legendNote": { "$ref": "#/$defs/text" },
+        "noFigureNote": { "$ref": "#/$defs/text" },
+        "date": { "$ref": "#/$defs/text" },
+        "hidden": { "type": "boolean" },
+        "topic": { "$ref": "#/$defs/slug", "description": "Shared across years, areas and jurisdictions only where the question and its definition match." },
+        "topicLabel": { "$ref": "#/$defs/text" },
+        "theme": { "$ref": "#/$defs/slug" },
+        "year": { "type": "integer", "minimum": 1821, "maximum": 2100 },
+        "period": { "type": "string", "pattern": "^[0-9]{4}–[0-9]{4}$" },
+        "areaType": { "$ref": "#/$defs/text" },
+        "jurisdiction": { "enum": ["ni", "roi"] },
+        "provider": { "$ref": "#/$defs/text" },
+        "table": { "$ref": "#/$defs/text" },
+        "unit": { "enum": ["percent", "count", "density", "ratio", "index", "years", "pounds", "euro", "rate", "change"] },
+        "estimate": { "type": "boolean" }
+      }
+    }
+  }
+}

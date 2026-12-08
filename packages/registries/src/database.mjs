@@ -1,7 +1,8 @@
 /**
  * Schemas for the source and provider files of data/database/ (REG-6): the providers the
  * catalogue credits, the external sources, the raw source documents, the reference works and the
- * approved-publication sources (an index and its shards). Each file keeps its place and content;
+ * approved-publication sources (an index and its shards), and the part files of the statistics
+ * (data-entries.mjs). Each file keeps its place and content;
  * this adds what it must look like (packages/registries/schemas/database/<name>.schema.json, in the
  * subset packages/registries/src/validate.mjs checks) and the rules a schema cannot state.
  *
@@ -13,6 +14,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { entryErrors, joinedErrors, partFiles, readParts } from './data-entries.mjs';
 import { validateAgainstSchema } from './validate.mjs';
 
 /** @typedef {import('./validate.mjs').Schema} Schema */
@@ -153,6 +155,15 @@ export const DATABASE_FILES = {
     schema: 'packages/registries/schemas/database/approved-publication-sources-shard.schema.json',
     files: (root) => readdirSync(path.join(root, APPROVED_SHARDS)).filter((f) => f.endsWith('.json')).sort().map((f) => `${APPROVED_SHARDS}/${f}`),
     check: (data, file) => repeatedIds(data, 'items', file)
+  },
+  'data-entries': {
+    schema: 'packages/registries/schemas/database/data-entries.schema.json',
+    files: partFiles,
+    // The rules between parts are read once, with the first part.
+    check: (data, file, root) => [
+      ...itemsOf(data, 'dataEntries').flatMap((entry) => entryErrors(/** @type {import('./data-entries.mjs').DataEntry} */ (entry))),
+      ...(file === partFiles(root)[0] ? joinedErrors(readParts(root).flatMap((part) => part.dataEntries)) : [])
+    ].map((error) => `${file}: ${error}`)
   }
 };
 

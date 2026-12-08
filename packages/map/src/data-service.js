@@ -19,7 +19,7 @@ import { MONTH_NAMES } from '../../core/src/format.js';
  *   name: string,
  *   slug: string,
  *   category: string,
- *   provider?: string[],
+ *   provider?: string,
  *   references?: unknown[],
  *   hidden?: boolean,
  *   [key: string]: unknown
@@ -28,7 +28,7 @@ import { MONTH_NAMES } from '../../core/src/format.js';
 
 /**
  * A census statistic as getMapById answers it (dataEntryAsMap): flagged, with a publisher and references.
- * @typedef {CatalogueDataEntry & { isDataEntry: true, provider: string[], references: unknown[] }} DataEntryMap
+ * @typedef {Omit<CatalogueDataEntry, 'provider'> & { isDataEntry: true, provider: string[], references: unknown[] }} DataEntryMap
  */
 
 /** Anything getMapById answers: a map of the catalogue (a variant merged with its parent included) or a statistic. @typedef {MapEntry | DataEntryMap} CatalogueMap */
@@ -91,16 +91,13 @@ import { MONTH_NAMES } from '../../core/src/format.js';
 function dataEntryAsMap(entry) {
   const source = entry.source || {};
   const licence = licenceFor(entry);
-  const publisher = /\bNISRA\b/.test(source.title || '') ? 'NISRA'
-    : /Registrar General Northern Ireland/i.test(source.title || '') ? 'Registrar General for Northern Ireland'
-      : /\bCSO\b/.test(source.title || '') ? 'CSO' : null;
   const references = source.title || source.url
     ? [{ label: source.title || source.url, url: source.url || null, note: licence ? `Licence: ${licence.name}` : null }]
     : [];
   return {
     ...entry,
     isDataEntry: true,
-    provider: entry.provider || (publisher ? [publisher] : []),
+    provider: entry.provider ? [entry.provider] : [],
     references: entry.references || references
   };
 }
