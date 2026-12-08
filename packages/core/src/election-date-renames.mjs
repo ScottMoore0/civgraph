@@ -29,6 +29,9 @@ export const RENAMED_ELECTION_DATES = [
   // The Republic's local elections of 1999 were filed under 10 June, the day Northern Ireland
   // voted in the European election; the Republic voted on 11 June (owner approval, 7 Dec 2026).
   ['ireland-local', '1999-06-10', '1999-06-11', 'local-authorities-of-ireland'],
+  // The local government referendum was held with them (Local Elections, 1999, Volume 1, p. vii;
+  // owner approval, 8 Dec 2026). A referendum's date carries its topic.
+  ['ireland-referendum', '1999-06-10-recognition-for-local-government', '1999-06-11-recognition-for-local-government', 'referendum-ireland'],
 ];
 
 /**
