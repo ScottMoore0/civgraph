@@ -1,16 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:14:34.152Z",
+  "generatedAt": "2026-12-08T21:18:49.777Z",
   "totals": {
     "warnings": 0,
-    "errors": 0,
+    "errors": 3,
     "notes": 3
   },
   "notes": [
     "227 duplicate local PMTiles archive path(s) are superseded by explicit clone aliases and are intentionally excluded from the CDN manifest.",
-    "820 PMTiles layer(s) retain local directory fallbacks for development only; production fallback is disabled by runtime guard.",
+    "821 PMTiles layer(s) retain local directory fallbacks for development only; production fallback is disabled by runtime guard.",
     "roi-counties-2011 quarantine has been superseded by the resolved PMTiles/CDN layer built from the valid FlatGeobuf source."
   ],
   "warnings": [],
-  "errors": []
+  "errors": [
+    "roi-lea-cso-2022-vector: missing tilePackage.byteRangeVerifiedAt",
+    "roi-lea-cso-2022-vector: missing successful CDN range verification report row",
+    "CDN range report verified 923/924 active PMTiles layers"
+  ]
 }
