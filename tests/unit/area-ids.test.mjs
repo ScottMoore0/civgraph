@@ -1,7 +1,7 @@
 // One id, one area (packages/maps-pipeline/src/area-ids.mjs, 8 Dec 2026). Counties of Ireland was
 // joined from two files that both numbered from 1, so "Armagh" was written over Kildare.
 //
-//   node --test tests/unit/area-ids.test.mjs
+//   node --test area-ids.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
