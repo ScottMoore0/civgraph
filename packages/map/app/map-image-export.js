@@ -555,7 +555,7 @@ function selectionMatcher(selection, labelProperty) {
   const name = nameText ? String(nameText).trim().toLowerCase() : '';
   // Row ids (OBJECTID, FID, civ_fid) and measured floats (areas, lengths, elevations) differ
   // between a tile and its source for the same feature, so they neither confirm nor refute.
-  const ignored = /^(civ_fid|fid|ogc_fid|objectid(_\d+)?|gid|uid|id|shape_{1,2}(area|length|leng)|st_area\(shape\)|st_length\(shape\)|area|perimeter|election|constituency|winning party|winner|leading party|leading candidate|leading votes|vote share|turnout|majority|majority share|seats won|seats|quota|electorate|valid poll|(min|max|mean)elev_(m|ft))$/i;
+  const ignored = /^(civ_fid|area_id|fid|ogc_fid|objectid(_\d+)?|gid|uid|id|shape_{1,2}(area|length|leng)|st_area\(shape\)|st_length\(shape\)|area|perimeter|election|constituency|winning party|winner|leading party|leading candidate|leading votes|vote share|turnout|majority|majority share|seats won|seats|quota|electorate|valid poll|(min|max|mean)elev_(m|ft))$/i;
   const entries = Object.entries(props).filter(([key, value]) => !ignored.test(key)
     && value !== null && value !== undefined && value !== '' && typeof value !== 'object'
     && !(typeof value === 'number' && !Number.isInteger(value)));
