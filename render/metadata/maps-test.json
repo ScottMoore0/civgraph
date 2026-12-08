@@ -15844,7 +15844,7 @@
       "tiles": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/civil-parishes-v3/metadata.json",
       "sourceLayer": "civil_parishes",
-      "promoteId": "id",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -15924,9 +15924,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "data/maps/baronies-parishes/Civil_Parishes_Ireland_v2.fgb",
-      "sourceDatasetLayer": "Civil_Parishes_Ireland_v2",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -15940,21 +15940,21 @@
       ],
       "status": "converted-alias",
       "notes": "Civil Parishes of Ireland reuses the converted geometry from Civil Parishes of Ireland.",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "bytes": 19407418,
+        "localPath": "render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "bytes": 20021901,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "sourceSha256": "5388fdee11e69a31de8c2e787fbaa929ae006b58f714d8a6d942716cd6f1d246"
       },
       "sourceCredits": [
         "OSM",
@@ -15975,7 +15975,8 @@
         "cloneOf": "civil-parishes-by-province",
         "aliasOf": "civil-parishes-by-province",
         "targetLayerId": "civil-parishes-vector"
-      }
+      },
+      "spatialIdProperty": "id"
     },
     {
       "id": "civil-parishes-connacht-vector",
@@ -15997,7 +15998,8 @@
       "tiles": "/render/tiles/generated/civil-parishes-connacht/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/civil-parishes-connacht/metadata.json",
       "sourceLayer": "civil_parishes_connacht",
-      "promoteId": "id",
+      "promoteId": "area_id",
+      "spatialIdProperty": "id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -16065,9 +16067,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/civil-parishes-connacht.fgb",
-      "sourceDatasetLayer": "civil-parishes-connacht",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-connacht-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-connacht-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "name_en",
         "id",
@@ -16172,24 +16174,23 @@
         "pbfFiles": 947,
         "maxTileBytes": 76783
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/civil-parishes-connacht/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
-        "bytes": 3354596,
+        "localPath": "render/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
+        "bytes": 3406243,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-30T14:09:35.222Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/generated/civil-parishes-connacht/{z}/{x}/{y}.pbf",
-        "sourceSha256": "7d41aed8725da25b11a1b81a50040bcba961d139565accf9bc4eff622b9f9df7",
+        "sourceSha256": "41342e1249e5646a9bc86864d3b99798c83116c1ef53061d1c79c7fda729588c",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-30T14:33:05.280Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-connacht-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-connacht-vector-area-ids-2026-12-08.labels.geojson"
     },
     {
       "id": "civil-parishes-leinster-vector",
@@ -16627,7 +16628,8 @@
       "tiles": "/render/tiles/generated/civil-parishes-ulster/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/civil-parishes-ulster/metadata.json",
       "sourceLayer": "civil_parishes_ulster",
-      "promoteId": "id",
+      "promoteId": "area_id",
+      "spatialIdProperty": "id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -16695,9 +16697,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/civil-parishes-ulster.fgb",
-      "sourceDatasetLayer": "civil-parishes-ulster",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-ulster-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-ulster-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "name_en",
         "id",
@@ -16802,21 +16804,21 @@
         "pbfFiles": 1161,
         "maxTileBytes": 129761
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/civil-parishes-ulster/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
-        "bytes": 5019739,
+        "localPath": "render/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
+        "bytes": 5138082,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/generated/civil-parishes-ulster/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
+        "sourceSha256": "ff184c2742acc73d9c5003c900f5e151187f466497a9acb37ca04f87721fe80c"
       }
     },
     {
@@ -16831,7 +16833,8 @@
       "tiles": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/civil-parishes-v3/metadata.json",
       "sourceLayer": "civil_parishes",
-      "promoteId": "id",
+      "promoteId": "area_id",
+      "spatialIdProperty": "id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -16904,9 +16907,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "data/maps/baronies-parishes/Civil_Parishes_Ireland_v2.fgb",
-      "sourceDatasetLayer": "Civil_Parishes_Ireland_v2",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -16920,21 +16923,21 @@
       ],
       "status": "pilot",
       "notes": "Generated from data/maps/baronies-parishes/Civil_Parishes_Ireland_v2.fgb with GDAL MVT output. The v3 tile pyramid keeps high tile limits and uses moderate low-zoom geometry simplification for smoother interaction.",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "bytes": 19407418,
+        "localPath": "render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "bytes": 20021901,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/civil-parishes-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
+        "sourceSha256": "5388fdee11e69a31de8c2e787fbaa929ae006b58f714d8a6d942716cd6f1d246"
       },
       "sourceCredits": [
         "Tailte Éireann",
@@ -22160,7 +22163,8 @@
       "tiles": "/render/tiles/generated/counties-ireland/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/counties-ireland/metadata.json",
       "sourceLayer": "counties_ireland",
-      "promoteId": "OBJECTID",
+      "promoteId": "COUNTY",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -22286,7 +22290,7 @@
       },
       "sourceFile": "render/source-cache/vector-intake/counties-ireland.fgb",
       "sourceDatasetLayer": "counties-ireland",
-      "idProperty": "OBJECTID",
+      "idProperty": "COUNTY",
       "popupProperties": [
         "COUNTY",
         "OBJECTID",
@@ -22557,7 +22561,7 @@
         "localUrl": "/render/pmtiles/generated/counties-ireland-vector-test.pmtiles",
         "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector-area-ids-2026-12-08.labels.geojson"
     },
     {
       "id": "counties-ni-1915-vector",
@@ -40562,7 +40566,8 @@
       "tiles": "/render/tiles/generated/designated-assi/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/designated-assi/metadata.json",
       "sourceLayer": "designated_assi",
-      "promoteId": "OBJECTID",
+      "promoteId": "REFERENCE",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -40631,7 +40636,7 @@
       },
       "sourceFile": "render/source-cache/vector-intake/designated-assi.fgb",
       "sourceDatasetLayer": "designated-assi",
-      "idProperty": "OBJECTID",
+      "idProperty": "REFERENCE",
       "popupProperties": [
         "NAME",
         "OBJECTID",
@@ -84397,7 +84402,8 @@
       "tiles": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/eds-leinster-1926/metadata.json",
       "sourceLayer": "eds_leinster_1926",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -84457,9 +84463,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926.fgb",
-      "sourceDatasetLayer": "eds-leinster-1926",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-leinster-1926-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "OBJECTID",
         "ED_ID",
@@ -84721,23 +84727,23 @@
         "pbfFiles": 947,
         "maxTileBytes": 302276
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
-        "bytes": 6960671,
+        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+        "bytes": 7207206,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+        "sourceSha256": "fb5569fc50248ace4baa9d2d8b0310e12d7530c2cea7d7bbbe2e10ae5df66884"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-area-ids-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-leinster-1931-vector",
@@ -89811,7 +89817,8 @@
       "tiles": "/render/tiles/generated/eds-munster-1911/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/eds-munster-1911/metadata.json",
       "sourceLayer": "eds_munster_1911",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -89878,9 +89885,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1911.fgb",
-      "sourceDatasetLayer": "eds-munster-1911",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1911-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-munster-1911-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "ED_NAME",
         "OBJECTID",
@@ -90154,24 +90161,23 @@
         "pbfFiles": 1191,
         "maxTileBytes": 258616
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-munster-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
-        "bytes": 9096566,
+        "localPath": "render/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
+        "bytes": 9248227,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T12:38:25.821Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/generated/eds-munster-1911/{z}/{x}/{y}.pbf",
-        "sourceSha256": "c46d8ac673c4b4b7f5c63e639d25a71a7f663b04f2db98776cfa13effad1f704",
+        "sourceSha256": "9cacf8f382b44303e2886fc2a7ab128c23f60fafd163f118435ac8a3616f6496",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T12:38:55.626Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1911-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1911-vector-area-ids-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-munster-1921-vector",
@@ -90414,7 +90420,8 @@
       "tiles": "/render/tiles/generated/eds-munster-1926/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/eds-munster-1926/metadata.json",
       "sourceLayer": "eds_munster_1926",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
+      "spatialIdProperty": "OBJECTID",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -90474,9 +90481,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1926.fgb",
-      "sourceDatasetLayer": "eds-munster-1926",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-munster-1926-area-ids-2026-12-08",
+      "idProperty": "area_id",
       "popupProperties": [
         "OBJECTID",
         "ED_ID",
@@ -90750,23 +90757,23 @@
         "pbfFiles": 1191,
         "maxTileBytes": 258588
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-munster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
-        "bytes": 8976570,
+        "localPath": "render/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+        "url": "/render/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+        "bytes": 9249537,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-08T15:08:00.000Z",
         "fallback": "/render/tiles/generated/eds-munster-1926/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+        "sourceSha256": "ba8aad549d22ab2a0d09089882bf7271c211d1a29ecc8cf0d048b0593c5b939c"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1926-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1926-vector-area-ids-2026-12-08.labels.geojson"
     },
     {
       "id": "eds-munster-1944-vector",
