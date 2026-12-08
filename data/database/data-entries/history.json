@@ -1,0 +1,746 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1841-population-county",
+   "type": "data-entry",
+   "name": "Population 1841 (by county)",
+   "slug": "ireland-1841-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1841",
+   "valueLabel": "Population 1841",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1841"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 1841,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1851-population-county",
+   "type": "data-entry",
+   "name": "Population 1851 (by county)",
+   "slug": "ireland-1851-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1851",
+   "valueLabel": "Population 1851",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1851"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1851"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 1851,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1911-population-county",
+   "type": "data-entry",
+   "name": "Population 1911 (by county)",
+   "slug": "ireland-1911-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1911",
+   "valueLabel": "Population 1911",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 1911,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1926-population-county",
+   "type": "data-entry",
+   "name": "Population 1926 (by county)",
+   "slug": "ireland-1926-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1926",
+   "valueLabel": "Population 1926",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 1926,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1961-population-county",
+   "type": "data-entry",
+   "name": "Population 1961 (by county)",
+   "slug": "ireland-1961-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_1961",
+   "valueLabel": "Population 1961",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1961"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 1961,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-2022-population-county",
+   "type": "data-entry",
+   "name": "Population 2021/2022 (by county)",
+   "slug": "ireland-2022-population-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Population_2022",
+   "valueLabel": "Population 2021/2022",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2022"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population",
+    "county",
+    "all-island",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "year": 2022,
+   "topic": "county-population",
+   "topicLabel": "Population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    25000,
+    1500000
+   ],
+   "breaks": [
+    50000,
+    100000,
+    150000,
+    200000,
+    300000,
+    500000
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  },
+  {
+   "id": "ireland-1841-1851-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1841 to 1851 (by county)",
+   "slug": "ireland-1841-1851-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_1851_pct",
+   "valueLabel": "Change 1841 to 1851 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841",
+    "Population_1851",
+    "Change_1841_1851_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1841",
+    "1851",
+    "famine"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1841–1851",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1851-1911-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1851 to 1911 (by county)",
+   "slug": "ireland-1851-1911-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1851_1911_pct",
+   "valueLabel": "Change 1851 to 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1851",
+    "Population_1911",
+    "Change_1851_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1851",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1851–1911",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Boundaries moved under the Local Government (Ireland) Act 1898, and the figures are not adjusted. On the 1911 boundaries the 1891 population is 5% higher in Westmeath, 4% in Wicklow and 3% in Carlow, 4% lower in Armagh and Sligo and 3% in Waterford; ten other counties differ by under 2% and thirteen not at all. Dublin, Antrim and Down could not be compared."
+  },
+  {
+   "id": "ireland-1911-1926-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1911 to 1926 (by county)",
+   "slug": "ireland-1911-1926-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1911_1926_pct",
+   "valueLabel": "Change 1911 to 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1911",
+    "Population_1926",
+    "Change_1911_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1911",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1911–1926",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1926-1961-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1926 to 1961 (by county)",
+   "slug": "ireland-1926-1961-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1926_1961_pct",
+   "valueLabel": "Change 1926 to 1961 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1926",
+    "Population_1961",
+    "Change_1926_1961_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1926",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2 (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1926–1961",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1961-2022-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1961 to 2021/2022 (by county)",
+   "slug": "ireland-1961-2022-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1961_2022_pct",
+   "valueLabel": "Change 1961 to 2021/2022 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1961",
+    "Population_2022",
+    "Change_1961_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1961",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1961–2022",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time. Boundary changes since 1961 are not adjusted for. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  },
+  {
+   "id": "ireland-1841-2022-population-change-county",
+   "type": "data-entry",
+   "name": "Population change 1841 to 2021/2022 (by county)",
+   "slug": "ireland-1841-2022-population-change-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Change_1841_2022_pct",
+   "valueLabel": "Change 1841 to 2021/2022 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_1841",
+    "Population_2022",
+    "Change_1841_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "population change",
+    "county",
+    "all-island",
+    "1841",
+    "2021/2022"
+   ],
+   "source": {
+    "title": "CSO, Population at Each Census (F1001); Census of Population 1971, Northern Ireland, county reports, Table 2; NISRA, Census 2021, people by county (Northern Ireland figures: Open Government Licence v3.0)",
+    "url": "https://data.cso.ie/table/F1001",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/island-county-population-1841-2022.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "population",
+   "provider": "CSO, NISRA and the Registrar General for Northern Ireland",
+   "period": "1841–2022",
+   "topic": "county-population-change",
+   "topicLabel": "Change in the population of counties",
+   "table": "F1001; 1971 Table 2; COUNTY_NI",
+   "unit": "change",
+   "ramp": "change",
+   "domain": [
+    -80,
+    300
+   ],
+   "breaks": [
+    -50,
+    -30,
+    -20,
+    -10,
+    0,
+    10,
+    30,
+    100
+   ],
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Boundaries moved under the Local Government (Ireland) Act 1898, and the figures are not adjusted. On the 1911 boundaries the 1891 population is 5% higher in Westmeath, 4% in Wicklow and 3% in Carlow, 4% lower in Armagh and Sligo and 3% in Waterford; ten other counties differ by under 2% and thirteen not at all. Dublin, Antrim and Down could not be compared. Later boundary changes are not adjusted for either. Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; the Republic's is people present on census night in 2022.",
+   "estimate": true
+  }
+ ]
+}

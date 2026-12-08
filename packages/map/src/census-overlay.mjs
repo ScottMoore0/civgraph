@@ -67,7 +67,7 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   year?: number,
  *   period?: string,
  *   areaType?: string,
- *   jurisdiction?: 'ni' | 'roi',
+ *   jurisdiction?: 'ni' | 'roi' | 'ireland',
  *   table?: string,
  *   unit?: 'percent' | 'count' | 'density' | 'ratio' | 'index' | 'years' | 'pounds' | 'euro' | 'rate' | 'change',
  *   estimate?: boolean

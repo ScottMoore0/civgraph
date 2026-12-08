@@ -87,7 +87,7 @@
         "year": { "type": "integer", "minimum": 1821, "maximum": 2100 },
         "period": { "type": "string", "pattern": "^[0-9]{4}–[0-9]{4}$" },
         "areaType": { "$ref": "#/$defs/text" },
-        "jurisdiction": { "enum": ["ni", "roi"] },
+        "jurisdiction": { "enum": ["ni", "roi", "ireland"] },
         "provider": { "$ref": "#/$defs/text" },
         "table": { "$ref": "#/$defs/text" },
         "unit": { "enum": ["percent", "count", "density", "ratio", "index", "years", "pounds", "euro", "rate", "change"] },
