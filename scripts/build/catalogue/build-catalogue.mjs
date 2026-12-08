@@ -366,7 +366,9 @@ function addMap(id) {
   if (licenceOf(m)) rec.licence = licenceOf(m);
   if (m.files?.fgb || (m.origin === 'layer' && m.sourceDownloads?.length)) rec.download = true;
   if (m.origin === 'data') rec.kind = 'statistic';
-  if (m.keywords?.length) rec.keywords = m.keywords.slice(0, 12);
+  // The statistics are many and the pane loads them all, so theirs leave out what it does not read:
+  // keywords (search uses the names) and, below, the unit of a feature count they do not have.
+  if (m.keywords?.length && m.origin !== 'data') rec.keywords = m.keywords.slice(0, 12);
   // The colour the layer is drawn in, so the catalogue can show it (census statistics are drawn
   // on the viridis ramp; its middle stands for it).
   const color = m.style?.color || m.style?.fillColor || (m.origin === 'data' ? '#21918c' : '');
@@ -525,7 +527,7 @@ for (const s of source.series) {
   for (const m of members) m.label = formatDatesInText(m.label);
   // A row's own note on one of its maps (why 2001 Wards sit with the census areas).
   for (const [id, note] of Object.entries(s.notes || {})) if (out.maps[id]) out.maps[id].note = note;
-  for (const m of members) if (!/** @type {MapOut} */ (out.maps[m.id]).unit) /** @type {MapOut} */ (out.maps[m.id]).unit = unitFor(s, m.id, m.label);
+  for (const m of members) if (!/** @type {MapOut} */ (out.maps[m.id]).unit && /** @type {MapOut} */ (out.maps[m.id]).kind !== 'statistic') /** @type {MapOut} */ (out.maps[m.id]).unit = unitFor(s, m.id, m.label);
   /** @type {SeriesOut} */
   const entry = {
     id: s.id,

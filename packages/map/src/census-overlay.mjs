@@ -67,7 +67,7 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   year?: number,
  *   period?: string,
  *   areaType?: string,
- *   jurisdiction?: 'ni' | 'roi',
+ *   jurisdiction?: 'ni' | 'roi' | 'ireland',
  *   table?: string,
  *   unit?: 'percent' | 'count' | 'density' | 'ratio' | 'index' | 'years' | 'pounds' | 'euro' | 'rate' | 'change',
  *   estimate?: boolean,
@@ -310,7 +310,7 @@ export function overlayClasses(entry, figures = []) {
   // entry.classLabels names the values of a categorical scale (Pobal's eight HP categories):
   // one class a value, labelled "1 Extremely disadvantaged (below -30)".
   const named = Array.isArray(entry?.classLabels) ? entry.classLabels : null;
-  if (Number.isInteger(lo) && Number.isInteger(hi) && span > 0 && span <= 11 && (named || /decile|quintile|band|class/i.test(entry?.valueColumn || ''))) {
+  if (Number.isInteger(lo) && Number.isInteger(hi) && span > 0 && span <= 11 && (named || (!entry?.breaks && /(decile|quintile|band|category)$/i.test(entry?.valueColumn || '') && figures.every(Number.isInteger)))) {
     return Array.from({ length: span + 1 }, (_, i) => ({
       min: lo + i,
       max: lo + i + 1,

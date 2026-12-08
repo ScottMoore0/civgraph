@@ -24,17 +24,17 @@ const themeRank = (theme) => (THEMES.includes(theme) ? THEMES.indexOf(theme) : T
 const AREA_ORDER = [/^(Country|State)/, /^(Region|NUTS|ITL)/, /^(County|LGD|Local Authority|City)/, /Constituenc|Assembly Area/, /^(DEA|LEA|Local Electoral)/, /^Ward/, /^Settlement/, /^(Electoral Division|DED)/, /^Super Output/, /^Super Data Zone/, /^Data Zone/, /^Small Area/, /^Output Area/];
 /** @param {string} areaType */
 const areaRank = (areaType) => {
-  const i = AREA_ORDER.findIndex((pattern) => pattern.test(areaType));
+  const i = AREA_ORDER.findIndex((pattern) => pattern.test(areaType.replace(/^CSO /, '')));
   return i < 0 ? AREA_ORDER.length : i;
 };
 
-const SCOPES = new Map([['ni', 'Northern Ireland'], ['roi', 'Republic of Ireland']]);
-const SHORT = new Map([['ni', 'NI'], ['roi', 'ROI']]);
+const SCOPES = new Map([['ni', 'Northern Ireland'], ['roi', 'Republic of Ireland'], ['ireland', 'Ireland']]);
+const SHORT = new Map([['ni', 'NI'], ['roi', 'ROI'], ['ireland', 'Ireland']]);
 
 /** "2021", "1971–1981". @param {Statistic} e */
 const when = (e) => String(e.year || e.period || '');
 
-/** The Republic after Northern Ireland, the latest first, larger areas first.
+/** The island, Northern Ireland, the Republic; the latest first, larger areas first.
  * @param {Statistic} a @param {Statistic} b */
 const inRowOrder = (a, b) => a.jurisdiction.localeCompare(b.jurisdiction)
   || when(b).slice(-4).localeCompare(when(a).slice(-4))

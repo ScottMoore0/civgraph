@@ -462,11 +462,13 @@ export class CatalogueNext {
       // The first chip's top: there is one, as the row has more than fit.
       /** @param {HTMLElement} el */
       const wraps = (el) => el.offsetTop > /** @type {number} */ (top) + 2;
+      // The chips a long row has not drawn (view-maps.js chipsHtml) count as hidden ones.
+      const undrawn = Number(more.dataset['cnUndrawn']) || 0;
       const firstWrapped = items.findIndex(wraps);
-      if (firstWrapped < 0) return;
-      let shown = firstWrapped;
+      if (firstWrapped < 0 && !undrawn) return;
+      let shown = firstWrapped < 0 ? items.length : firstWrapped;
       items.slice(shown).forEach((el) => { setHidden(el, true); });
-      const label = () => { more.textContent = `+${items.length - shown} more`; };
+      const label = () => { more.textContent = `+${items.length + undrawn - shown} more`; };
       setHidden(more, false);
       label();
       // "+N more" sits on the first line too: give it room by hiding chips from the end.
@@ -475,7 +477,7 @@ export class CatalogueNext {
         setHidden(/** @type {HTMLElement} */ (items[shown]), true);
         label();
       }
-      more.setAttribute('aria-label', `Show ${items.length - shown} more`);
+      more.setAttribute('aria-label', `Show ${items.length + undrawn - shown} more`);
     });
   }
 

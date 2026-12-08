@@ -33,6 +33,9 @@ test('a decile is one class a value, labelled 1 to 10', () => {
   const classes = overlayClasses(byId('nimdm-2017-mdm-decile-sa'));
   assert.deepEqual(classes.map((c) => c.label), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
   assert.equal(classIndexFor(classes, 7), 6);
+  // An average is not a scale of whole values, whatever its column is called.
+  const size = overlayClasses({ id: 'x', geography: 'x', joinKey: 'x', valueColumn: 'ClassSize', domain: [20, 27], breaks: [22, 24] }, [21.5, 23.1, 26]);
+  assert.deepEqual(size.map((c) => c.label), ['<22', '22–23.9', '24+']);
 });
 
 test('a percentage of 0 to 100 is ten classes of ten points', () => {

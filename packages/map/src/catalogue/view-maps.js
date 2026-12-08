@@ -363,6 +363,9 @@ function addButtonHtml(s, m) {
   return `<button type="button" class="cn-add" data-cn-toggle="${esc(m.id)}" data-series="${esc(s.id)}" aria-pressed="false" aria-label="${esc(name)}: on the map" style="--c:${col};--on:${inkOn(col)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>`;
 }
 
+/** The most chips a closed strip of statistics draws. */
+const STATISTIC_CHIPS = 8;
+
 /** A series' council maps that a search or "What's here?" found: they show on the row; the rest
  * wait in the opened row.
  * @param {CatalogueNext} c @param {CatalogueRow} s @param {RowHit} hit */
@@ -400,19 +403,22 @@ function chipsHtml(c, s, editions, hit) {
   // "+N more", which turns into "Hide" once the full set is showing.
   const items = stripOf(c, s, editions, hit);
   const expandedChips = c.moreChips.has(s.id);
+  // A topic's row can hold thirty maps and the Statistics tab two hundred rows: only the chips that
+  // could be on the first line are drawn until "+N more" is pressed, which draws the row again.
+  const undrawn = s.kind === 'Statistics' && !expandedChips && !showTodo ? Math.max(0, items.length - STATISTIC_CHIPS) : 0;
   const dimByPeriod = Boolean(c.searchPeriod && hits.size);
   /** @param {CatalogueRowMember} m */
   const chip = (m) => {
     const html = chipHtml(c, s, m, { hit: hits.has(m.id) && (c.query || c.here), out: !c.editionInYears(m.id) || (dimByPeriod && !hits.has(m.id)) });
     return c.rec(m.id).status === 'placeholder' ? html : itemHtml(c, html, m.id, `${s.name}, ${m.label}`, { part: true });
   };
-  return items.map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
+  return items.slice(0, items.length - undrawn).map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
     + localHitsOf(c, s, hit).map(chip).join('')
     // With the maps to be added showing, every chip shows: nothing to fold away.
     + (showTodo ? ''
       : expandedChips
         ? `<button type="button" class="cn-chip cn-chip--more" data-cn-fewer="${esc(s.id)}" aria-expanded="true" aria-label="Hide the extra maps of ${esc(s.name)}">Hide</button>`
-        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" aria-expanded="false" hidden>+0 more</button>`)
+        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" data-cn-undrawn="${undrawn}" aria-expanded="false" hidden>+0 more</button>`)
     // "Show N to be added" always sits to the right of "+N more" (Phelim Birch, 25 Nov 2026).
     + (todo.length ? `<button type="button" class="cn-chip cn-chip--todo-toggle" data-cn-todo="${esc(s.id)}" aria-pressed="${showTodo}">${icon(showTodo ? 'x' : 'plus')}${showTodo ? 'Hide' : 'Show'} ${todo.length} to be added</button>` : '');
 }
