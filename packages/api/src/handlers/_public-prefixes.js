@@ -19,6 +19,7 @@ export const PUBLIC_PREFIXES = [
   "data/documents/electoral-divisions/",
   "data/downloads/",
   "data/elections-app/",
+  "data/elections-open-data/",
   "data/maps/",
   "data/nisra-files/",
   "data/nisra-portal/",

@@ -136,5 +136,6 @@ landing.
 - R8 cleanup beyond listeners (maps, workers, timers): yes/no
 - R10 text keyed: yes/no
 - R12 logic pure and tested: yes/no
+- New sources recorded in the holdings list: yes, or none used
 - Prototype deferrals (R14): none, or each rule with its follow-up
 ```

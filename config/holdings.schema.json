@@ -1,0 +1,134 @@
+{
+ "title": "Civgraph holdings: the private master list of sources (sources.json)",
+ "description": "One row per source, or per dataset where a source's parts differ. The list itself is private and is never committed; only this shape is. Write \"unknown\" where something has not been established.",
+ "type": "object",
+ "required": ["schemaVersion", "asOf", "staleAfterDays", "roots", "folders", "sources"],
+ "additionalProperties": false,
+ "properties": {
+  "schemaVersion": { "const": 1 },
+  "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+  "description": { "type": "string" },
+  "staleAfterDays": { "type": "integer", "minimum": 1 },
+  "copyTo": { "type": "string" },
+  "ledger": { "type": "object" },
+  "roots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["path", "files", "ignore"],
+    "additionalProperties": false,
+    "properties": {
+     "path": { "type": "string" },
+     "files": { "type": "boolean" },
+     "ignore": { "type": "array", "items": { "type": "string" } }
+    }
+   }
+  },
+  "folders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["path", "class", "note"],
+    "additionalProperties": false,
+    "properties": {
+     "path": { "type": "string" },
+     "class": { "enum": ["work", "build", "backup", "tooling", "personal", "off-limits"] },
+     "note": { "type": "string" },
+     "bytes": { "type": ["integer", "null"] },
+     "files": { "type": ["integer", "null"] }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["id", "name", "category", "publisher", "url", "rights", "locations", "hosting", "secondCopy", "replaceable", "completeness", "stage", "upkeep"],
+    "additionalProperties": false,
+    "properties": {
+     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+     "name": { "type": "string", "pattern": "\\S" },
+     "category": { "type": "string", "pattern": "\\S" },
+     "publisher": { "type": "string", "pattern": "\\S" },
+     "url": { "type": ["string", "null"] },
+     "rights": {
+      "type": "object",
+      "required": ["class", "terms", "decisions"],
+      "additionalProperties": false,
+      "properties": {
+       "class": { "enum": ["public", "facts-only", "never-public", "personal", "unknown"] },
+       "terms": { "type": "string", "pattern": "\\S" },
+       "licence": { "type": "string" },
+       "decisions": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": ["date", "text"],
+         "additionalProperties": false,
+         "properties": { "date": { "type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2}|unknown)$" }, "text": { "type": "string", "pattern": "\\S" } }
+        }
+       }
+      }
+     },
+     "locations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": ["store", "path", "files", "bytes", "measured", "role"],
+       "additionalProperties": false,
+       "properties": {
+        "store": { "enum": ["C", "D", "E", "F", "google-drive", "r2", "github", "internet-archive", "d1"] },
+        "path": { "type": "string", "pattern": "\\S" },
+        "files": { "type": ["integer", "null"] },
+        "bytes": { "type": ["integer", "null"] },
+        "measured": { "type": ["string", "null"] },
+        "role": { "enum": ["original", "copy", "part", "derived"] },
+        "note": { "type": "string" }
+       }
+      }
+     },
+     "hosting": { "enum": ["hosted", "linked", "private", "unknown"] },
+     "secondCopy": { "enum": ["yes", "part", "no", "unknown", "not-held"] },
+     "replaceable": { "enum": ["yes", "part", "no", "unknown", "not-held"] },
+     "completeness": {
+      "type": "object",
+      "required": ["held", "exists", "gaps"],
+      "additionalProperties": false,
+      "properties": {
+       "held": { "type": "string", "pattern": "\\S" },
+       "exists": { "type": "string", "pattern": "\\S" },
+       "gaps": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "stage": {
+      "type": "object",
+      "required": ["reached", "extracted", "live", "amounts", "scripts", "feeds"],
+      "additionalProperties": false,
+      "properties": {
+       "reached": { "enum": ["not-held", "raw", "extracted", "cleaned", "checked", "live", "unknown"] },
+       "extracted": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
+       "live": { "enum": ["none", "part", "all", "unknown", "not-applicable"] },
+       "amounts": { "type": "string", "pattern": "\\S" },
+       "scripts": { "type": "array", "items": { "type": "string" } },
+       "feeds": { "type": "array", "items": { "type": "string" } }
+      }
+     },
+     "upkeep": {
+      "type": "object",
+      "required": ["lastChecked", "how", "nextStep"],
+      "additionalProperties": false,
+      "properties": {
+       "lastChecked": { "type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2}|unknown)$" },
+       "how": { "type": "string", "pattern": "\\S" },
+       "nextStep": { "type": "string", "pattern": "\\S" }
+      }
+     },
+     "notes": { "type": "string" },
+     "coveredBy": { "type": "string" },
+     "public": { "type": "object" }
+    }
+   }
+  }
+ }
+}
