@@ -1,5 +1,5 @@
 """The Seanad counts read from the returning officers' certificates
-(data/elections/seanad-certificates.json, 1973 to 1993), written as source-checked fixes (batch
+and the official result volumes (data/elections/seanad-certificates.json, 1973 to 1997), written as source-checked fixes (batch
 seanad-certificates-2026-12-07) over the winners-only contest files. A contest is written only when
 every count adds up to the valid poll, the quota is the Droop quota and the elected are exactly the
 members already held. It takes the place of ElectionsIreland.org's first preferences
@@ -19,8 +19,8 @@ REPO = Path(__file__).resolve().parents[3]
 FIXES = REPO / 'data' / 'elections' / 'corrections' / 'source-checked-fixes.json'
 BATCH = 'seanad-certificates-2026-12-07'
 REPLACES = {BATCH, 'ei-seanad-2026-11-29'}
-DESCRIPTION = ("Seanad general elections of 1973 to 1993: full counts from the returning officers' certificates of the result of the poll, "
-               'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): the five panels of 1993, every '
+DESCRIPTION = ("Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, "
+               'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every '
                'contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.')
 
 
@@ -75,14 +75,15 @@ def record(file: str, sheet: dict) -> dict:
             ops.append({'op': 'set', 'path': 'electorateNote', 'value':
                         f"{sheet['electorate']:,} electors: the members of the incoming Dáil, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."})
     ops.append({'op': 'replaceCountRows', 'rows': count_rows(sheet, held)})
-    volume = panel and sheet['election'] == '1989-10-01'
+    volume = 'Stationery Office' in sheet['source']['title']
+    counts = len(sheet['nonTransferable'])
     others = len(sheet['candidates']) - len(elected)
-    reason = [f"Held from the Houses of the Oireachtas member list with the {len(elected)} members elected; all {len(sheet['nonTransferable'])} counts and the {others} other "
-              f"candidates are from {'the official result volume' if volume else "the returning officer's certificate"}, where every count adds up to the valid poll and the same {len(elected)} are elected."]
+    reason = [f"Held from the Houses of the Oireachtas member list with the {len(elected)} member{'s' * (len(elected) > 1)} elected; {f'all {counts} counts' if counts > 1 else 'the one count'} and the {others} other "
+              f"candidate{'s are' if others > 1 else ' are'} from {'the official result volume' if volume else "the returning officer's certificate"}, where every count adds up to the valid poll and the same {len(elected)} {'are' if len(elected) > 1 else 'is'} elected."]
     if sheet.get('electionsIreland'):
         reason.append("It prints no parties: the other candidates' are ElectionsIreland.org's.")
     else:
-        reason.append('It prints no parties, so the other candidates have none.')
+        reason.append('It prints no parties, so the other candidates have none.' if others > 1 else 'It prints no parties, so the other candidate has none.')
     for c in sheet['candidates']:
         if c.get('eiFirstPreference') is not None:
             reason.append(f"ElectionsIreland.org gives {c['name']} {c['eiFirstPreference']} first preferences; the certificate gives {c['totals'][0] // (1000 if panel else 1)}.")
@@ -95,7 +96,7 @@ def record(file: str, sheet: dict) -> dict:
         out['additionalSources'] = [{**sheet['alsoSource'], 'kind': 'official'}]
     if sheet.get('electionsIreland'):
         out.setdefault('additionalSources', []).append({'title': f"ElectionsIreland.org: Seanad {sheet['election'][:4]}, {sheet['contest']}",
-                                     'publisher': 'ElectionsIreland.org (Christopher Took and Seán Donnelly)', 'url': sheet['electionsIreland'], 'accessed': '2026-12-07'})
+                                     'publisher': 'ElectionsIreland.org (Christopher Took and Seán Donnelly)', 'url': sheet['electionsIreland'], 'accessed': sheet.get('electionsIrelandAccessed', '2026-12-07')})
     return out
 
 
