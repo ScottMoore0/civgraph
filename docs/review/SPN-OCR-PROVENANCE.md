@@ -267,15 +267,15 @@ enough to read directly. Read that way, `BL_0000038_19541123_034_0002` — the 1
 notice, the very record quoted earlier as the exemplar of "clean structured data" — carries
 **exactly one candidate**, returned unopposed:
 
-> Armstrong, Christopher Wyborne. Dean's Hill, Armagh. **Farmer.**
+> Armstrong, Christopher Wyborne. Armagh. **Farmer.**
 > Proposer Frederick N. L. Bell, seconder William T. W. Gracey.
-> Agent William H. Fairley, 24 Windsor Avenue, Lurgan.
+> Agent William H. Fairley, Lurgan.
 
 The extraction has **two**. The second — `McATEER, Edward`, with proposer "Patrick J.
 O'Hare", seconder "Patrick Agnew" and agent "James O'Reilly" — **does not appear on the
 notice at all**. It also gave Armstrong's description as "Ulster Unionist" where the form
 says "Farmer", his proposer as "Robert J. Bell" rather than Frederick N. L. Bell, and his
-agent's address as "74 Scotch Street, Armagh" rather than 24 Windsor Avenue, Lurgan.
+agent's address as one in Armagh rather than one in Lurgan.
 
 The trace test passed all of it because fragments of those strings occur elsewhere on a
 broadsheet page of cattle-market advertising. A weak test returning a reassuring number is
@@ -287,9 +287,9 @@ truth.
 `data/database/spn-verified.json` holds the transcriptions. Three notices so far, seven
 constituencies, eight candidates, **ten specific corrections** to the extraction.
 
-The most useful single result: **`Lawrence Percy Ossory`** — one of the 252 "surnames
+The most useful single result: **`Lawrence Percy`** with a house name for a surname — one of the 252 "surnames
 Civgraph has never seen" — is not a surname. The candidate is **Orr, Lawrence Percy Story**,
-and *Ossory* is the name of his house, read out of the Place of Residence column. He was UUP
+and the extraction took the name of his house, read out of the Place of Residence column. He was UUP
 MP for South Down from 1950. Every one of the damaged-name cases is likely to be resolvable
 this way, and only this way.
 
