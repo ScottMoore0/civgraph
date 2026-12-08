@@ -2,7 +2,7 @@
 /**
  * The join keys the published boundary tiles carry, for the areas the statistics beyond the census
  * are drawn on. Writes scripts/ingest/statistics/area-keys.json, {map id: {joinKey, areas: {key: name}}},
- * which build_beyond.py and tests/unit/statistics-beyond.test.mjs check every CSV against.
+ * which build_beyond.py and statistics-beyond.test.mjs check every CSV against.
  *
  *   node scripts/ingest/statistics/read-area-keys.mjs
  */

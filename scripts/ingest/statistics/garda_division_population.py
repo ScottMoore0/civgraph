@@ -81,7 +81,7 @@ def main():
         'smallAreas': len(new), 'smallAreasWithoutFigure': missing, 'smallAreasPlacedByNearest': outside, 'laytownSubDistrict2022': moved,
         'divisions': {name: {'population2022': totals[name], 'population2024Areas': since2024[name], 'method2011': check[name], 'published2011': published[name]} for name in sorted(totals)},
     }
-    (HERE / 'garda-division-population.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n', encoding='utf8')
+    (HERE / 'garda-division-population.json').write_text(json.dumps(result, indent=1, ensure_ascii=False) + '\n', encoding='utf8', newline=chr(10))
     worst = max(result['divisions'].items(), key=lambda kv: abs(kv[1]['method2011'] / kv[1]['published2011'] - 1))
     print(f"2022 total {sum(totals.values()):,} of {int(state):,}; worst 2011 difference {worst}")
 
