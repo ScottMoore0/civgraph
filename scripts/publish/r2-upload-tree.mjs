@@ -248,4 +248,6 @@ async function runPool(items, worker, n) {
     const stats = await runPool(files, uploadOne, CONCURRENCY);
     const secs = ((Date.now() - stats.start) / 1000).toFixed(1);
     console.log(`\nDone in ${secs}s — uploaded=${stats.uploaded} skipped=${stats.skipped} errors=${stats.errors}`);
+    // A failed file fails the run, so a caller never goes on to upload an index that names it.
+    if (stats.errors) process.exitCode = 1;
 })();
