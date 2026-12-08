@@ -953,13 +953,16 @@ export class CatalogueNext {
       shelves = shelves.filter((x) => !parts.includes(x));
       shelves.splice(at, 0, merged);
     }
-    // The Statistics section has a shelf for each theme.
+    // The Statistics section has a shelf for each theme; a statistic of another subject keeps its own shelf.
     if (this.section === 'statistics') {
-      shelves = shelves.flatMap((x) => x.subjects.flatMap(({ sub, series }) => (sub.themes || [{ id: sub.id, name: sub.name, series: sub.series }]).map((t) => {
-        const own = series.filter((s) => t.series.includes(s.id));
-        const best = Math.max(0, ...own.map(score));
-        return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true }, subjects: [{ sub, series: own, best }], count: own.length, best };
-      }))).filter((x) => x.count);
+      shelves = shelves.flatMap((x) => {
+        const themed = x.subjects.flatMap(({ sub, series }) => (sub.themes || []).map((t) => {
+          const own = series.filter((s) => t.series.includes(s.id));
+          const best = Math.max(0, ...own.map(score));
+          return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true }, subjects: [{ sub, series: own, best }], count: own.length, best };
+        })).filter((t) => t.count);
+        return themed.length ? themed : [x];
+      });
     }
     if (this.query) shelves = shelves.filter((x) => x.count).sort((a, b) => b.best - a.best);
     return shelves;
