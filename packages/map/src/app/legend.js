@@ -14,9 +14,10 @@ import { partyStripHtml } from '../views/party-strip-view.mjs';
 // clouds (the layer-types registry's rasterSource and threeD types).
 const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ...layerTypes.behaviour.threeD]);
 import { MAP_COLOURS } from '../views/colours.mjs';
+import uiController from '../ui-controller.js';
 import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
-/** @typedef {import('./map-app').MapApp & LegendMethods} LegendApp */
+/** @typedef {import('./map-app').MapApp & LegendMethods & { legendChoicesOpen?: Map<string, boolean> | undefined }} LegendApp */
 /** @typedef {import('../views/legend-view.mjs').CensusLegend} CensusLegend */
 /** @typedef {import('../views/legend-view.mjs').ApproximateLegend} ApproximateLegend */
 
@@ -39,7 +40,9 @@ export class LegendMethods {
     const statistics = this.getLoadedLayerIds()
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.mapController?.getCensusOverlayLegend?.(id))
-      .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s));
+      .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s))
+      // Its place, year and area, as its card has them; open on a phone, where the key is opened by a tap, unless two are compared.
+      .map((s, _i, all) => { const card = uiController.statisticCard?.(s.id); return { ...s, card: card ? { ...card, open: this.legendChoicesOpen?.get(card.name) ?? (this.isPhoneLayout() && all.length === 1) } : null }; });
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))
@@ -78,7 +81,19 @@ export class LegendMethods {
       legend.addEventListener('click', (event) => {
         const id = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('[data-legend-details]'))?.dataset['legendDetails'];
         if (id) this.openMapDetails(id);
+        // The reader opened or closed a statistic's choices: kept as the key is drawn again.
+        const box = /** @type {HTMLDetailsElement | null} */ (/** @type {Element} */ (event.target).closest('[data-legend-choices] > summary')?.parentElement);
+        if (box) (this.legendChoicesOpen ||= new Map()).set(String(box.dataset['legendChoices']), !box.open);
       });
+      legend.addEventListener('change', (event) => {
+        const choice = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (event.target).closest('[data-statistic-choice]'));
+        if (choice) uiController.changeStatistic?.(choice.value, String(choice.dataset['from']));
+      });
+      // Toggle does not bubble. The choices need the catalogue, which a phone may not have loaded.
+      legend.addEventListener('toggle', (event) => {
+        const box = /** @type {HTMLDetailsElement} */ (event.target);
+        if (box.parentElement === legend && box.open) uiController.loadStatisticCards?.().then(() => this.updateMapLegend());
+      }, true);
       // A long key scrolls itself, not the map.
       containMapOverlay(legend);
       host.appendChild(legend);
@@ -88,8 +103,11 @@ export class LegendMethods {
     const holder = /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body'));
     // The same markup again changes nothing, so an opened note stays open.
     if (holder.dataset['html'] !== body) {
+      // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
+      const held = holder.contains(document.activeElement) ? /** @type {HTMLElement} */ (document.activeElement).dataset['statisticChoice'] : '';
       holder.innerHTML = body;
       holder.dataset['html'] = body;
+      if (held) /** @type {HTMLElement | null} */ (holder.querySelector(`[data-statistic-choice="${held}"]`))?.focus({ preventScroll: true });
       this.bindMapImageExport(legend);
     }
     // With the parties in the strip, the box names the election only when it still keys it.

@@ -953,6 +953,958 @@
       "recorded-crime"
      ]
     }
+   ],
+   "cards": [
+    {
+     "topic": "population",
+     "name": "Population",
+     "with": [
+      "population-present",
+      "county-population",
+      "island-population"
+     ],
+     "words": [
+      "people",
+      "residents",
+      "inhabitants",
+      "how many people"
+     ],
+     "pick": "Population"
+    },
+    {
+     "topic": "population-density",
+     "name": "Population density",
+     "with": [
+      "roi-population-density",
+      "population-density-historic",
+      "island-population-density"
+     ],
+     "words": [
+      "people per square kilometre",
+      "crowded"
+     ]
+    },
+    {
+     "topic": "estimated-population",
+     "name": "Estimated population",
+     "with": [
+      "estimated-population-april"
+     ],
+     "words": [
+      "mid-year"
+     ]
+    },
+    {
+     "topic": "estimated-aged-65-plus",
+     "words": [
+      "elderly",
+      "pensioners",
+      "older people"
+     ]
+    },
+    {
+     "topic": "female-share",
+     "words": [
+      "women",
+      "men",
+      "sex",
+      "gender"
+     ]
+    },
+    {
+     "topic": "median-age",
+     "words": [
+      "average age"
+     ]
+    },
+    {
+     "topic": "age-0-14",
+     "name": "Children under 15",
+     "with": [
+      "roi-age-0-14"
+     ],
+     "words": [
+      "kids",
+      "young people",
+      "aged 0-14"
+     ]
+    },
+    {
+     "topic": "age-10-19",
+     "words": [
+      "teenagers"
+     ]
+    },
+    {
+     "topic": "roi-age-15-24",
+     "words": [
+      "young people",
+      "youth"
+     ]
+    },
+    {
+     "topic": "age-65-plus",
+     "name": "Aged 65 and over",
+     "with": [
+      "roi-age-65-plus"
+     ],
+     "words": [
+      "elderly",
+      "pensioners",
+      "older people",
+      "retired"
+     ]
+    },
+    {
+     "topic": "births-registered-rate",
+     "name": "Births per 1,000 people",
+     "with": [
+      "births-occurring-rate"
+     ],
+     "words": [
+      "babies",
+      "birth rate"
+     ]
+    },
+    {
+     "topic": "death-rate-standardised",
+     "name": "Death rate, standardised for age",
+     "with": [
+      "death-rate-standardised-lea"
+     ],
+     "words": [
+      "mortality",
+      "deaths"
+     ]
+    },
+    {
+     "topic": "under-75-death-rate",
+     "words": [
+      "mortality",
+      "premature death"
+     ]
+    },
+    {
+     "topic": "households",
+     "name": "Households",
+     "with": [
+      "roi-households"
+     ],
+     "words": [
+      "homes",
+      "families"
+     ]
+    },
+    {
+     "topic": "household-size",
+     "words": [
+      "people per home",
+      "family size"
+     ]
+    },
+    {
+     "topic": "one-person-households",
+     "name": "One-person households",
+     "with": [
+      "roi-one-person-households"
+     ],
+     "words": [
+      "living alone",
+      "single"
+     ]
+    },
+    {
+     "topic": "lone-parent-households",
+     "name": "Lone parents",
+     "with": [
+      "roi-one-parent-families"
+     ],
+     "words": [
+      "single parents",
+      "one-parent families"
+     ]
+    },
+    {
+     "topic": "roi-no-internet",
+     "words": [
+      "broadband",
+      "online"
+     ]
+    },
+    {
+     "topic": "owner-occupied",
+     "name": "Homes owned",
+     "with": [
+      "roi-home-owned",
+      "island-home-owned"
+     ],
+     "words": [
+      "home ownership",
+      "mortgage",
+      "owner-occupied",
+      "tenure"
+     ]
+    },
+    {
+     "topic": "private-rented",
+     "name": "Homes rented privately",
+     "with": [
+      "roi-home-rented-private",
+      "island-home-rented-private"
+     ],
+     "words": [
+      "renting",
+      "landlord",
+      "tenants",
+      "tenure"
+     ]
+    },
+    {
+     "topic": "social-rented",
+     "name": "Social housing",
+     "with": [
+      "roi-home-rented-social",
+      "island-home-rented-social"
+     ],
+     "words": [
+      "council house",
+      "housing executive",
+      "renting",
+      "tenure"
+     ]
+    },
+    {
+     "topic": "roi-flats",
+     "words": [
+      "apartments"
+     ]
+    },
+    {
+     "topic": "detached-houses",
+     "words": [
+      "bungalows"
+     ]
+    },
+    {
+     "topic": "no-usual-residents",
+     "words": [
+      "empty homes",
+      "vacant",
+      "second homes",
+      "holiday homes"
+     ]
+    },
+    {
+     "topic": "roi-vacant-dwellings",
+     "words": [
+      "empty homes"
+     ]
+    },
+    {
+     "topic": "roi-holiday-homes",
+     "words": [
+      "second homes"
+     ]
+    },
+    {
+     "topic": "roi-built-before-1919",
+     "words": [
+      "old houses"
+     ]
+    },
+    {
+     "topic": "oil-heating",
+     "words": [
+      "central heating",
+      "fuel"
+     ]
+    },
+    {
+     "topic": "house-price-standardised",
+     "words": [
+      "house prices",
+      "property prices"
+     ]
+    },
+    {
+     "topic": "median-sale-price",
+     "name": "Median house price",
+     "with": [
+      "median-price-paid"
+     ],
+     "words": [
+      "house prices",
+      "property prices",
+      "cost of a house"
+     ]
+    },
+    {
+     "topic": "one-room-homes",
+     "words": [
+      "overcrowding",
+      "tenements"
+     ]
+    },
+    {
+     "topic": "born-outside-ireland-uk",
+     "words": [
+      "immigrants",
+      "immigration",
+      "foreign",
+      "migrants"
+     ]
+    },
+    {
+     "topic": "roi-non-irish",
+     "words": [
+      "immigrants",
+      "immigration",
+      "foreign"
+     ]
+    },
+    {
+     "topic": "born-in-gb",
+     "words": [
+      "english",
+      "scottish",
+      "welsh",
+      "england",
+      "scotland",
+      "wales"
+     ]
+    },
+    {
+     "topic": "british-only",
+     "words": [
+      "nationality"
+     ]
+    },
+    {
+     "topic": "irish-only",
+     "words": [
+      "nationality"
+     ]
+    },
+    {
+     "topic": "northern-irish-only",
+     "words": [
+      "nationality"
+     ]
+    },
+    {
+     "topic": "minority-ethnic",
+     "words": [
+      "ethnicity",
+      "race"
+     ]
+    },
+    {
+     "topic": "roi-white-irish",
+     "words": [
+      "ethnicity",
+      "race"
+     ]
+    },
+    {
+     "topic": "island-white",
+     "words": [
+      "ethnicity",
+      "race"
+     ]
+    },
+    {
+     "topic": "roi-black",
+     "name": "Ethnic group: Black",
+     "with": [
+      "island-black"
+     ],
+     "words": [
+      "ethnicity",
+      "race",
+      "african"
+     ]
+    },
+    {
+     "topic": "roi-asian",
+     "name": "Ethnic group: Asian",
+     "with": [
+      "island-asian"
+     ],
+     "words": [
+      "ethnicity",
+      "race",
+      "indian",
+      "chinese"
+     ]
+    },
+    {
+     "topic": "religion-catholic",
+     "name": "Religion: Catholic",
+     "with": [
+      "roi-catholic",
+      "roman-catholics-historic",
+      "island-catholic"
+     ],
+     "words": [
+      "roman catholic",
+      "denomination",
+      "church"
+     ],
+     "pick": "Religion"
+    },
+    {
+     "topic": "religion-presbyterian",
+     "with": [
+      "presbyterians-historic"
+     ],
+     "words": [
+      "protestant",
+      "denomination",
+      "church"
+     ]
+    },
+    {
+     "topic": "religion-church-of-ireland",
+     "with": [
+      "church-of-ireland-historic"
+     ],
+     "words": [
+      "protestant",
+      "anglican",
+      "denomination",
+      "church"
+     ]
+    },
+    {
+     "topic": "no-religion",
+     "name": "No religion",
+     "with": [
+      "roi-no-religion",
+      "island-no-religion"
+     ],
+     "words": [
+      "atheist",
+      "secular",
+      "none"
+     ]
+    },
+    {
+     "topic": "catholic-background",
+     "words": [
+      "nationalist",
+      "brought up in",
+      "religion"
+     ]
+    },
+    {
+     "topic": "protestant-background",
+     "words": [
+      "unionist",
+      "brought up in",
+      "religion"
+     ]
+    },
+    {
+     "topic": "irish-knowledge",
+     "name": "Irish language",
+     "with": [
+      "roi-irish-speakers",
+      "irish-speakers-historic"
+     ],
+     "words": [
+      "irish speakers",
+      "gaelic",
+      "gaeilge",
+      "speak irish",
+      "some ability in irish"
+     ],
+     "pick": "Irish speakers"
+    },
+    {
+     "topic": "roi-irish-daily",
+     "words": [
+      "gaeltacht",
+      "gaeilge",
+      "irish speakers"
+     ]
+    },
+    {
+     "topic": "ulster-scots-knowledge",
+     "words": [
+      "ullans",
+      "scots"
+     ]
+    },
+    {
+     "topic": "main-language-not-english",
+     "words": [
+      "polish",
+      "foreign language"
+     ]
+    },
+    {
+     "topic": "roi-other-language-home",
+     "words": [
+      "polish",
+      "foreign language"
+     ]
+    },
+    {
+     "topic": "good-health",
+     "name": "Good or very good health",
+     "with": [
+      "roi-good-health",
+      "island-good-health"
+     ],
+     "words": [
+      "healthy",
+      "wellbeing"
+     ]
+    },
+    {
+     "topic": "limiting-condition",
+     "name": "Disability and long-term illness",
+     "with": [
+      "limiting-long-term-illness",
+      "roi-disability"
+     ],
+     "words": [
+      "disabled",
+      "sick",
+      "limited activities"
+     ]
+    },
+    {
+     "topic": "unpaid-care",
+     "name": "Unpaid carers",
+     "with": [
+      "roi-carers"
+     ],
+     "words": [
+      "caring",
+      "carer"
+     ]
+    },
+    {
+     "topic": "mood-anxiety-prescribing",
+     "words": [
+      "mental health",
+      "depression",
+      "antidepressants"
+     ]
+    },
+    {
+     "topic": "alcohol-admissions",
+     "words": [
+      "drinking",
+      "drink"
+     ]
+    },
+    {
+     "topic": "emergency-department-attendance",
+     "words": [
+      "a and e",
+      "accident and emergency"
+     ]
+    },
+    {
+     "topic": "no-quals",
+     "words": [
+      "education",
+      "left school"
+     ]
+    },
+    {
+     "topic": "level-4-plus",
+     "name": "Level 4 or higher qualifications",
+     "words": [
+      "degree",
+      "university",
+      "graduates",
+      "education"
+     ]
+    },
+    {
+     "topic": "roi-degree",
+     "words": [
+      "university",
+      "graduates",
+      "education"
+     ]
+    },
+    {
+     "topic": "cannot-read-or-write",
+     "words": [
+      "illiteracy",
+      "literacy"
+     ]
+    },
+    {
+     "topic": "primary-through-irish",
+     "words": [
+      "gaelscoil",
+      "gaelscoileanna"
+     ]
+    },
+    {
+     "topic": "in-employment",
+     "name": "In work",
+     "with": [
+      "roi-at-work"
+     ],
+     "words": [
+      "jobs",
+      "employed",
+      "working",
+      "employment"
+     ]
+    },
+    {
+     "topic": "unemployed",
+     "name": "Unemployed",
+     "with": [
+      "roi-unemployed"
+     ],
+     "words": [
+      "jobless",
+      "out of work",
+      "dole",
+      "unemployment"
+     ]
+    },
+    {
+     "topic": "farming",
+     "name": "Work in farming, forestry or fishing",
+     "with": [
+      "roi-farming"
+     ],
+     "words": [
+      "farmers",
+      "agriculture"
+     ]
+    },
+    {
+     "topic": "nssec-higher",
+     "words": [
+      "social class",
+      "middle class",
+      "managers",
+      "professionals"
+     ]
+    },
+    {
+     "topic": "no-car",
+     "name": "No car or van",
+     "words": [
+      "cars",
+      "car ownership",
+      "without a car"
+     ],
+     "pick": "No car"
+    },
+    {
+     "topic": "drive-to-work",
+     "name": "Go to work by car",
+     "with": [
+      "roi-commute-car"
+     ],
+     "words": [
+      "commute",
+      "commuting",
+      "drive",
+      "driving"
+     ]
+    },
+    {
+     "topic": "public-transport-to-work",
+     "name": "Go to work by bus or train",
+     "with": [
+      "roi-commute-public-transport"
+     ],
+     "words": [
+      "commute",
+      "commuting",
+      "public transport"
+     ]
+    },
+    {
+     "topic": "walk-cycle-to-work",
+     "name": "Walk or cycle to work",
+     "with": [
+      "roi-commute-walk-cycle"
+     ],
+     "words": [
+      "commute",
+      "commuting",
+      "bike",
+      "cycling"
+     ]
+    },
+    {
+     "topic": "work-from-home",
+     "name": "Work from home",
+     "with": [
+      "roi-work-from-home"
+     ],
+     "words": [
+      "remote working",
+      "homeworking"
+     ]
+    },
+    {
+     "topic": "roi-long-journey",
+     "words": [
+      "commute",
+      "commuting"
+     ]
+    },
+    {
+     "topic": "multiple-deprivation-decile",
+     "words": [
+      "poverty",
+      "deprived",
+      "poor",
+      "nimdm"
+     ]
+    },
+    {
+     "topic": "claimant-count",
+     "words": [
+      "dole",
+      "benefits",
+      "unemployment"
+     ]
+    },
+    {
+     "topic": "live-register",
+     "words": [
+      "dole",
+      "benefits",
+      "unemployment"
+     ]
+    },
+    {
+     "topic": "universal-credit",
+     "words": [
+      "benefits",
+      "welfare"
+     ]
+    },
+    {
+     "topic": "personal-independence-payment",
+     "words": [
+      "pip",
+      "benefits",
+      "disability"
+     ]
+    },
+    {
+     "topic": "attendance-allowance",
+     "words": [
+      "benefits"
+     ]
+    },
+    {
+     "topic": "working-age-welfare-households",
+     "words": [
+      "benefits",
+      "poverty"
+     ]
+    }
+   ],
+   "areas": [
+    {
+     "type": "NUTS 3 region",
+     "name": "Region",
+     "official": "NUTS 3 regions",
+     "size": 0
+    },
+    {
+     "type": "Garda division",
+     "name": "Garda division",
+     "official": "Garda Síochána divisions",
+     "size": 1
+    },
+    {
+     "type": "County",
+     "name": "County",
+     "official": "Counties",
+     "size": 1
+    },
+    {
+     "type": "County or city 2008",
+     "name": "County or city",
+     "official": "Administrative counties and cities of 2008",
+     "size": 1
+    },
+    {
+     "type": "County or city 2014",
+     "name": "County or city",
+     "official": "Administrative counties and cities of 2014",
+     "size": 1
+    },
+    {
+     "type": "County or city 2019",
+     "name": "County or city",
+     "official": "Administrative counties and cities of 2019",
+     "size": 1
+    },
+    {
+     "type": "County or city and LGD",
+     "name": "County, city or council",
+     "official": "Counties and cities, and Local Government Districts",
+     "size": 1
+    },
+    {
+     "type": "LGD 2014",
+     "name": "Council",
+     "official": "Local Government Districts 2014",
+     "size": 1
+    },
+    {
+     "type": "LGD 1993",
+     "name": "Council before 2015",
+     "official": "Local Government Districts 1993",
+     "size": 1
+    },
+    {
+     "type": "DEA 2014",
+     "name": "Electoral area",
+     "official": "District Electoral Areas 2014",
+     "size": 2
+    },
+    {
+     "type": "LEA and DEA",
+     "name": "Electoral area",
+     "official": "Local Electoral Areas and District Electoral Areas",
+     "size": 2
+    },
+    {
+     "type": "Local Electoral Area 2008",
+     "name": "Electoral area",
+     "official": "Local Electoral Areas 2008",
+     "size": 2
+    },
+    {
+     "type": "Local Electoral Area 2014",
+     "name": "Electoral area",
+     "official": "Local Electoral Areas 2014",
+     "size": 2
+    },
+    {
+     "type": "Local Electoral Area 2019",
+     "name": "Electoral area",
+     "official": "Local Electoral Areas 2019",
+     "size": 2
+    },
+    {
+     "type": "CSO Local Electoral Area 2022",
+     "name": "Electoral area",
+     "official": "CSO Local Electoral Areas 2022",
+     "size": 2
+    },
+    {
+     "type": "Ward 2014",
+     "name": "Ward",
+     "official": "Wards 2014",
+     "size": 3
+    },
+    {
+     "type": "Ward 1993",
+     "name": "Ward before 2015",
+     "official": "Wards 1993",
+     "size": 3
+    },
+    {
+     "type": "Ward 1972",
+     "name": "Ward before 1985",
+     "official": "Wards 1972",
+     "size": 3
+    },
+    {
+     "type": "Electoral Division 2011",
+     "name": "Electoral division",
+     "official": "Electoral Divisions 2011",
+     "size": 3
+    },
+    {
+     "type": "CSO Electoral Division 2022",
+     "name": "Electoral division",
+     "official": "CSO Electoral Divisions 2022",
+     "size": 3
+    },
+    {
+     "type": "DED 1911",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1911",
+     "size": 3
+    },
+    {
+     "type": "DED 1926",
+     "name": "Electoral division",
+     "official": "District Electoral Divisions 1926",
+     "size": 3
+    },
+    {
+     "type": "Settlement 2015",
+     "name": "Town or village",
+     "official": "Settlements 2015",
+     "size": 3
+    },
+    {
+     "type": "Super Output Area 2011",
+     "name": "Neighbourhood, about 2,000 people",
+     "official": "Super Output Areas 2011",
+     "size": 4
+    },
+    {
+     "type": "Super Data Zone 2021",
+     "name": "Neighbourhood, about 2,200 people",
+     "official": "Super Data Zones 2021",
+     "size": 4
+    },
+    {
+     "type": "Data Zone 2021",
+     "name": "Small area, about 200 homes",
+     "official": "Data Zones 2021",
+     "size": 5
+    },
+    {
+     "type": "Small Area 2011",
+     "name": "Small area, about 150 homes",
+     "official": "Small Areas 2011",
+     "size": 5
+    },
+    {
+     "type": "Output Area 2001",
+     "name": "Small area, about 125 homes",
+     "official": "Output Areas 2001",
+     "size": 5
+    },
+    {
+     "type": "CSO Small Area 2011",
+     "name": "Small area, about 100 homes",
+     "official": "CSO Small Areas 2011",
+     "size": 5
+    },
+    {
+     "type": "CSO Small Area 2022",
+     "name": "Small area, about 100 homes",
+     "official": "CSO Small Areas 2022",
+     "size": 5
+    },
+    {
+     "type": "Small Area",
+     "name": "Small area, about 100 to 150 homes",
+     "official": "CSO Small Areas and NISRA Small Areas 2011",
+     "size": 5
+    },
+    {
+     "type": "Small Area and Data Zone",
+     "name": "Small area, about 100 to 200 homes",
+     "official": "CSO Small Areas 2022 and NISRA Data Zones 2021",
+     "size": 5
+    }
    ]
   },
   {

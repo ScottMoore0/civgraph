@@ -397,7 +397,7 @@ export interface MapApp {
   /** layers.js */
   waitForMapOutcome(mapId: string): Promise<import('../../app/settle.js').SettleOutcome | 'failed'>;
   /** layers.js */
-  reportMapLoadFailure(mapId: string, error: unknown): void;
+  reportMapLoadFailure(mapId: string, error: unknown, how?: { replace?: string[] }): void;
   /** layers.js */
   unloadMapNow(mapId: string): void;
   /** layers.js */

@@ -95,6 +95,8 @@ export class MobileLayoutMethods {
     if (!this.isPhoneLayout()) return;
     if (uiController.currentStateId !== 'info-full') return;
     uiController.setSplitState('map-full');
+    // The map is seen first: its key opens by a tap.
+    document.querySelector('#test2MapLegend > details')?.removeAttribute('open');
     this.updateMobilePaneToggleState();
     setTimeout(() => this.mapController?.invalidateSize?.(), 250);
     // No "<map> is on the map" note (owner, 1 Nov 2026): the map itself shows what changed, and

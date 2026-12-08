@@ -97,7 +97,8 @@ export class UiWiringMethods {
       this.updateURLState();
     };
 
-    uiController.onMapLoad = async (mapId) => {
+    // replace: the maps this one takes the place of (a statistic for another), in the same step.
+    uiController.onMapLoad = async (mapId, { replace = [] } = {}) => {
       await this.stopTimelineAnimation({ restoreOriginal: false });
       this.hideMapError();
       const navMark = this.navIndex;
@@ -107,10 +108,11 @@ export class UiWiringMethods {
         // (Phelim Birch, 27 Nov 2026: "Loading a map shouldn't automatically zoom to it").
         await this.loadMap(mapId, { fit: false });
         this.mapController.tiltInPlace?.(mapId);
+        for (const id of replace) this.unloadMapNow(id);
       } catch (error) {
         this.navigationPush.clear();
         this.undoNavigationSince(navMark);
-        this.reportMapLoadFailure(mapId, error);
+        this.reportMapLoadFailure(mapId, error, { replace });
         throw error;
       }
       this.syncCatalogueMapState();
@@ -136,13 +138,15 @@ export class UiWiringMethods {
       if (failure && this.isMapLoaded(mapId)) {
         this.mapController.unloadLayer(mapId);
         this.settleOutcomes?.delete(mapId);
+        // What it replaced is put back.
+        for (const id of replace) await this.loadMap(id, { fit: false }).catch(() => {});
         this.syncCatalogueMapState();
         this.updateActiveLayers();
         this.updateURLState();
         this.undoNavigationSince(navMark);
         const error = /** @type {Error & { code?: string }} */ (new Error(`${this.mapLabel(mapId)} could not be loaded: ${navigator.onLine === false ? 'you appear to be offline' : 'its map data did not arrive'}.`));
         error.code = 'layer-data-failed';
-        this.reportMapLoadFailure(mapId, error);
+        this.reportMapLoadFailure(mapId, error, { replace });
         throw error;
       }
       this.announce(`${this.mapLabel(mapId)} loaded`);

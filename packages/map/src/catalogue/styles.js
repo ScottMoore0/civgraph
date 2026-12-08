@@ -260,6 +260,23 @@ export const CATALOGUE_CSS = `
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
 /* One-click add for a single map */
+.cn .cn-card { grid-template-columns: 4px minmax(0, 1fr); }
+.cn-card .cn-card__title { grid-column: 2; min-height: 44px; align-items: center; }
+.cn-card__on { display: none; color: var(--cn-link); font-weight: 600; }
+.cn-row--on .cn-card__on { display: inline; }
+.cn .cn-card > .cn-card__panel { grid-column: 2; margin-left: 0; }
+.cn-card__note { margin: 0; color: var(--cn-muted); font-size: 13px; }
+.cn-card__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cn-card__acts .cn-btn { min-height: 44px; padding: 6px 14px; }
+.cn-card__acts .cn-btn:first-child { flex: 1 1 auto; justify-content: center; }
+.cn-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 4px 10px; }
+.cn .cn-picks .cn-chip { min-height: 44px; padding: 6px 10px; border-radius: 999px; }
+.cn-compare-host { position: absolute; top: 10px; left: 56px; right: 56px; z-index: 6; }
+.cn-compare-host .cn-compare { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+.cn-compare-host .cn-compare > strong { display: none; }
+.cn-compare-host .cn-compare > div { grid-column: 1 / -1; }
+.cn-compare-host .cn-compare input { min-height: 44px; }
+.cn-compare-host .cn-compare .cn-btn { min-height: 44px; justify-content: center; }
 .cn-add { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 9px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .cn-add:hover { border-color: var(--c, var(--cn-muted)); background: color-mix(in srgb, var(--c, #888) 10%, var(--cn-surface)); }

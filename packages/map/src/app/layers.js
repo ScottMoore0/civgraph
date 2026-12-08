@@ -130,11 +130,11 @@ export class LayerMethods {
     return Promise.race([settle, failed]).finally(() => clearInterval(timer));
   }
 
-  /** Tell the reader a layer did not load, with a Retry that tries the same layer again. @this {LayerApp} @param {string} mapId @param {unknown} error */
-  reportMapLoadFailure(mapId, error) {
+  /** Tell the reader a layer did not load, with a Retry that tries the same layer again. @this {LayerApp} @param {string} mapId @param {unknown} error @param {{ replace?: string[] }} [how] onMapLoad's */
+  reportMapLoadFailure(mapId, error, how) {
     this.showMapError(error, {
       retry: async () => {
-        await uiController.onMapLoad(mapId);
+        await uiController.onMapLoad(mapId, how);
         this.syncCatalogueMapState();
       },
     });

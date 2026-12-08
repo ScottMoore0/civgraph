@@ -6,6 +6,7 @@
  */
 import { escapeHtml } from '../../../core/src/html.js';
 import { MAP_COLOURS } from './colours.mjs';
+import { choiceSummary, statisticChoicesHtml } from './statistic-choices.mjs';
 
 /**
  * A party (or candidate) row of an election's key: its colour, the abbreviation in the swatch, the
@@ -44,6 +45,8 @@ import { MAP_COLOURS } from './colours.mjs';
  * @property {boolean} [estimate]
  * @property {{ colour: string, label: string, count: number }[]} classes
  * @property {number} [areaCount]
+ * @property {{ choices: import('./statistic-choices.mjs').StatisticChoices, name: string, open: boolean } | null} [card] the
+ *   place, year and area it is shown for, once the catalogue has loaded
  * @property {boolean} [noFigure] some areas have no figure, and are outlined, not shaded
  */
 /** @typedef {{ id: string, name: string, colour: string, role: string | null }} LegendLayer */
@@ -126,10 +129,11 @@ export function legendBodyHtml({ election, statistics, layers, showLayers, appro
  * @param {boolean} titled
  * @returns {string}
  */
-function statisticKeyHtml({ id, name, title, unit, credit, notes = [], estimate, classes, noFigure }, titled) {
+function statisticKeyHtml({ id, name, title, unit, credit, notes = [], estimate, classes, noFigure, card }, titled) {
   const areas = (/** @type {number} */ n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
   return `<div class="test2-map-legend__statistic" data-census-legend="${esc(id)}">`
     + (titled ? `<p class="test2-map-legend__heading">${esc(title)}</p>` : '')
+    + (card ? `<details class="test2-map-legend__choices" data-legend-choices="${esc(card.name)}"${card.open ? ' open' : ''}><summary aria-label="Change the place, year or area: ${esc(choiceSummary(card.choices))}">${esc(choiceSummary(card.choices))}</summary>${statisticChoicesHtml(card.choices, card.name)}</details>` : '')
     + (unit ? `<p class="test2-map-legend__unit">${esc(unit)}</p>` : '')
     + `<ul class="test2-map-legend__list test2-map-legend__list--classes">${classes.map((cls) => `<li title="${areas(cls.count)}"><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span></li>`).join('')}`
     + (noFigure ? `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>` : '')

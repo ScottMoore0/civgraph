@@ -65,7 +65,7 @@ import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs'
 
 const ROOT = process.cwd();
 const read = (/** @type {string} */ p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
-/** @type {Array<{ id: string, topic?: string }>} */
+/** @type {import('../../build/catalogue/statistics.mjs').Statistic[]} */
 const statistics = read('data/database/data-entries.json').dataEntries;
 /** @type {CatalogueSource} */
 const source = withStatistics(read('data/catalogue/catalogue.source.json'), statistics);

@@ -36,6 +36,7 @@ import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
 import { decadeDomain, binCounts, indexOf, updateSlider, stepYear } from './slider.js';
 import * as MapsView from './view-maps.js';
+import * as Cards from './statistics.js';
 import * as ElectionsView from './view-elections.js';
 import { BODY_GROUPS, groupOfBody, shelvesOf } from './view-elections.js';
 import { electionLoadIdentity } from '../election-groups.mjs';
@@ -230,6 +231,8 @@ export class CatalogueNext {
     this.expanded = new Set();
     /** @type {Map<string, string>} each row's chosen edition */
     this.selected = new Map();
+    /** @type {number | null} the place last chosen on a statistic's card, which the next card opens on */
+    this.statisticPlace = null;
     /** @type {Set<string>} rows whose list of maps has its open map closed (none opened beneath it) */
     this.closedMaps = new Set();
     /** @type {string | null} */
@@ -353,6 +356,8 @@ export class CatalogueNext {
         this.allMapYears = span2(editionYears);
         this.allElectionYears = span2(this.data.elections.map((e) => yearOf(e.date)));
         this.electionBins = decadeDomain(this.data.elections.map((e) => yearOf(e.date)));
+        // The legend of a statistic already on the map gets its choices.
+        if (Cards.statisticsOnMap(this).length) app()?.updateMapLegend?.();
         this.applyRoute(this.resolveRoute(initialCatalogueRoute()) || this.routeFromLocation() || 'maps');
       })();
     }
@@ -411,7 +416,11 @@ export class CatalogueNext {
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.root.addEventListener('keydown', (e) => this.onKeyDown(e));
     this.root.addEventListener('input', (e) => this.onInput(e));
-    this.root.addEventListener('change', (e) => this.onYearTyped(e));
+    this.root.addEventListener('change', (e) => {
+      const choice = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (e.target).closest('[data-statistic-choice]'));
+      if (choice) Cards.changeStatistic(this, choice.value, String(choice.dataset['from']));
+      else this.onYearTyped(e);
+    });
     // Thumbnail hover previews and the reused search and book buttons are handled by the
     // current pane's delegates on the container.
     this.ui.bindFlatViewDelegates?.(container);
@@ -462,13 +471,11 @@ export class CatalogueNext {
       // The first chip's top: there is one, as the row has more than fit.
       /** @param {HTMLElement} el */
       const wraps = (el) => el.offsetTop > /** @type {number} */ (top) + 2;
-      // The chips a long row has not drawn (view-maps.js chipsHtml) count as hidden ones.
-      const undrawn = Number(more.dataset['cnUndrawn']) || 0;
       const firstWrapped = items.findIndex(wraps);
-      if (firstWrapped < 0 && !undrawn) return;
-      let shown = firstWrapped < 0 ? items.length : firstWrapped;
+      if (firstWrapped < 0) return;
+      let shown = firstWrapped;
       items.slice(shown).forEach((el) => { setHidden(el, true); });
-      const label = () => { more.textContent = `+${items.length + undrawn - shown} more`; };
+      const label = () => { more.textContent = `+${items.length - shown} more`; };
       setHidden(more, false);
       label();
       // "+N more" sits on the first line too: give it room by hiding chips from the end.
@@ -477,7 +484,7 @@ export class CatalogueNext {
         setHidden(/** @type {HTMLElement} */ (items[shown]), true);
         label();
       }
-      more.setAttribute('aria-label', `Show ${items.length + undrawn - shown} more`);
+      more.setAttribute('aria-label', `Show ${items.length - shown} more`);
     });
   }
 
@@ -753,6 +760,7 @@ export class CatalogueNext {
 
   /** @param {CatalogueRow} s */
   selectedMember(s) {
+    if (Cards.isCard(s)) return /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members.find((m) => m.id === Cards.chosenStatistic(this, s)));
     const id = this.selected.get(s.id);
     return s.members.find((m) => m.id === id) || s.members.find((m) => this.isLoaded(m.id)) || s.members.find((m) => this.rec(m.id).status !== 'placeholder') || /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
   }
@@ -1523,7 +1531,10 @@ export class CatalogueNext {
     el.scrollIntoView({ block: 'start' });
     // The section tabs stick to the top of the pane: start the row just below them, not under them.
     const s = this.scroller || this.findScroller();
-    const under = (this.tabsEl?.getBoundingClientRect().bottom || 0) + 8 - el.getBoundingClientRect().top;
+    // So does the heading a statistic's card is under.
+    const head = el.closest('.cn-block')?.querySelector('.cn-block__head--sticky') || el.closest('.cn-shelf')?.querySelector('.cn-shelf__head');
+    const stuck = head && !head.contains(el) && el !== head.parentElement ? head.getBoundingClientRect().bottom : 0;
+    const under = Math.max(this.tabsEl?.getBoundingClientRect().bottom || 0, stuck) + 8 - el.getBoundingClientRect().top;
     if (s && under > 0) s.scrollTop -= under;
     /** @type {HTMLElement | null} */ (el.querySelector('[data-cn-expand]'))?.focus({ preventScroll: true });
   }
@@ -1744,6 +1755,10 @@ export class CatalogueNext {
         /** @type {HtmlScope | null | undefined} */ (this.resultsEl)?.querySelector(`[data-cn-act="toggle-all"][data-what="${el.dataset['what']}"]`)?.focus({ preventScroll: true });
         break;
       }
+      case 'statistic-show': Cards.showStatistic(this, id); break;
+      case 'statistic-compare': Cards.showStatistic(this, id, { compare: true }); break;
+      case 'statistic-remove': this.toggleMap(id, el); break;
+      case 'statistic-more': Cards.openMore(this, el, id); break;
       case 'pick-here': this.startPick(); break;
       case 'cancel-pick': this.stopPick(); break;
       case 'close-here': this.here = null; this.draw(); this.replaceRoute(); break;
@@ -1763,6 +1778,8 @@ export class CatalogueNext {
     } else {
       this.expanded.add(id);
       this.focusSeries = id;
+      // A card opened by hand opens on the place last chosen.
+      if (Cards.isCard(this.seriesById.get(id))) this.selected.delete(id);
     }
     this.rerenderRow(id, { focus: 'title' });
     this.replaceRoute();
@@ -2098,6 +2115,12 @@ export class CatalogueNext {
     const b = this.boundsOf(id);
     if (b) controller?.fitToBounds?.(b, { smooth: true });
   }
+  /** The legend's choices for a statistic (ui-controller.js). @param {string} id */
+  statisticCard(id) { return Cards.legendChoices(this, id); }
+  /** @param {string} id @param {string} from */
+  changeStatistic(id, from) { return Cards.changeStatistic(this, id, from); }
+  /** @returns {string[]} the maps on the map */
+  loadedIds() { return app()?.getLoadedLayerIds?.() || []; }
   /** @param {string} id */
   details(id) { this.ui.showCatalogueDetailView?.(id, true); }
 
@@ -2346,15 +2369,36 @@ export class CatalogueNext {
     if (!this.isLoaded(a)) await this.ui.onMapLoad?.(a);
     if (this.isLoaded(b)) await this.ui.onMapUnload?.(b);
     await this.ui.onMapLoad?.(b);
-    this.compare = { a, b, aLabel: this.labelOf(a), bLabel: this.labelOf(b), value: 50 };
-    this.setFade(50);
-    this.drawCompare();
+    this.compareLoaded(a, b);
     this.syncState();
     /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (this.compareEl).querySelector('[data-cn-fade]'))?.focus({ preventScroll: true });
   }
 
+  /** Fade between two maps that are on the map, the second over the first. @param {string} a @param {string} b */
+  compareLoaded(a, b) {
+    // Two shaded maps half faded mix their colours: the second starts in full, and the slider goes back to the first.
+    const value = this.rec(b).kind === 'statistic' ? 100 : 50;
+    this.compare = { a, b, aLabel: this.compareLabel(a, b), bLabel: this.compareLabel(b, a), value };
+    this.setFade(value);
+    this.drawCompare();
+  }
+
+  /** A map's name beside another's: its own within a row, the row's too across rows. @param {string} id @param {string} other */
+  compareLabel(id, other) {
+    return this.seriesOfMap.get(id) === this.seriesOfMap.get(other) ? this.labelOf(id) : this.mapLabel(id) || this.labelOf(id);
+  }
+
   drawCompare() {
     if (!this.compareEl) return;
+    // A phone shows the map or the catalogue, not both: the bar goes with the map.
+    const onMap = Boolean(this.compare && this.ui.isMobile);
+    const host = onMap ? document.querySelector('.pane--map') : this.root;
+    if (host && this.compareEl.parentElement !== host) {
+      host.appendChild(this.compareEl);
+      this.compareEl.classList.toggle('cn', onMap);
+      this.compareEl.classList.toggle('cn-compare-host', onMap);
+      this.compareEl.onclick = onMap ? (e) => this.onClick(e) : null;
+    }
     if (!this.compare) { this.compareEl.innerHTML = ''; return; }
     const { aLabel, bLabel, value } = this.compare;
     this.compareEl.innerHTML = `<div class="cn-compare" role="group" aria-label="Compare two maps">
@@ -2456,6 +2500,9 @@ export class CatalogueNext {
   /** Reflect what is on the map: called after every load, unload and visibility change. */
   syncState() {
     if (!this.root || !this.data) return;
+    // A comparison ends when a statistic in it leaves the map.
+    if (this.compare && !this.busy.size && [this.compare.a, this.compare.b].some((id) => this.rec(id).kind === 'statistic' && !this.isLoaded(id))) this.endCompare();
+    Cards.syncCards(this);
     // A chip keeps its row's colour on and off the map: maps take their colours by load order,
     // which the loaded-layers panel shows (Phelim Birch, 20 Nov 2026).
     /** @type {NodeListOf<DataTarget>} */ (this.root.querySelectorAll('[data-cn-toggle]')).forEach((btn) => {

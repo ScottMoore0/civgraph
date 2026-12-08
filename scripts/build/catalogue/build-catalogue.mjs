@@ -54,7 +54,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
-/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[] }} SourceSubject */
+/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[], cards?: import('./statistics.mjs').Card[], areas?: import('./statistics.mjs').Area[] }} SourceSubject */
 /**
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
@@ -62,7 +62,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   toBeAdded?: string[], local?: string[], undated?: boolean, variantOf?: Record<string, string>,
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
- *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string
+ *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string,
+ *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string
  * }} SourceSeries
  */
 /**
@@ -83,7 +84,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   counties?: Labelled[], unit?: string
  * }} MapOut
  */
-/** @typedef {{ id: string, label: string, of?: string, version?: string }} Member */
+/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt }} Member */
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
@@ -91,7 +92,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[],
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown
+ *   description?: string, about?: unknown, pick?: string
  * }} SeriesOut
  */
 /**
@@ -522,6 +523,11 @@ for (const s of source.series) {
   for (const m of members) if (s.versionLabels?.[m.id]) m.version = /** @type {string} */ (s.versionLabels[m.id]);
   // A label the curator gives (catalogue.source.json `labels`) wins over a derived one.
   for (const m of members) if (s.labels?.[m.id]) m.label = /** @type {string} */ (s.labels[m.id]);
+  // Where a statistic sits among its card's choices (statistics.mjs).
+  for (const m of members) {
+    const at = s.at?.[m.id];
+    if (at) m.at = at;
+  }
   // Dates in labels follow the site's one form, "1 Apr 1969" (packages/core/src/date-format.mjs), whether they
   // came from a map's name ("01 April 1969") or a curator's label ("04/10/1920").
   for (const m of members) m.label = formatDatesInText(m.label);
@@ -538,6 +544,7 @@ for (const s of source.series) {
     scope: s.scope || '',
     // A topic counted both north and south, whichever country is asked for.
     ...(s.scopes ? { scopes: s.scopes } : {}),
+    ...(s.pick ? { pick: s.pick } : {}),
     arrangement: s.arrangement,
     kind: kindOf(s, recs),
     members,
@@ -868,7 +875,7 @@ const catalogue = {
   schemaVersion: 1,
   about: 'Built by scripts/build/catalogue/build-catalogue.mjs from data/catalogue/catalogue.source.json; do not edit.',
   shelves: source.shelves,
-  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}) })),
+  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}), ...(s.areas ? { areas: s.areas.map((a) => [a.name, a.official, a.size]) } : {}) })),
   series: seriesOut,
   maps: out.maps,
   elections: electionsOut,

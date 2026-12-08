@@ -1153,6 +1153,78 @@ body.test2-election-pane-resizing * {
   }
 }
 
+/* A statistic's place, year and area: on its catalogue card and in the legend
+   (views/statistic-choices.mjs). */
+.stat-choices {
+  display: grid;
+  gap: 6px;
+}
+
+.stat-choices__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-choices__label {
+  color: var(--color-text-muted, var(--raw-4b5563));
+  font-size: 13px;
+}
+
+.stat-choices__select {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border-radius: 8px;
+  background: var(--color-surface, var(--raw-ffffff));
+  color: var(--color-text, var(--raw-111827));
+  font: inherit;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+
+.test2-map-legend__choices {
+  margin: 0 0 4px;
+}
+
+.test2-map-legend__choices summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.test2-map-legend__choices[open] summary {
+  margin-bottom: 4px;
+}
+
+/* Being changed, the box is as wide as its menus need. */
+.test2-map-legend.test2-map-legend--small:has(> details[open] .test2-map-legend__choices[open]) {
+  width: min(280px, calc(100% - 24px));
+  max-width: none;
+  background: var(--color-surface, var(--raw-ffffff));
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  /* 16px text, or an iPhone zooms the page to the menu. */
+  .stat-choices__select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .test2-map-legend__choices summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .test2-map-legend--small .test2-map-legend__summary {
+    min-height: 44px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+}
+
 /* A statistic's labels are long ("Multiple Deprivation Measure decile (1 = most deprived)"):
    they wrap, and the figure keeps its room. */
 #featureInfo .feature-info__statistic .feature-info__metric-label {
@@ -4408,6 +4480,16 @@ body.test2-election-collapsed .election-pane__peek {
 #catalogueDetailView .catalogue-detail__note {
   display: block;
 }
+
+/* A statistic's highest and lowest areas, closed until asked for. */
+.catalogue-detail__ranks > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: var(--weight-semibold); }
+.catalogue-detail__ranks > summary::after { content: "▾"; margin-inline-start: auto; }
+.catalogue-detail__ranks[open] > summary::after { content: "▴"; }
+.catalogue-detail__ranks h4 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-sm); }
+.catalogue-detail__ranks ol { margin: 0; padding: 0; list-style: none; }
+.catalogue-detail__ranks li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-1) 0; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.catalogue-detail__ranks li > span { min-width: 0; overflow-wrap: anywhere; }
+.catalogue-detail__overall { margin: var(--space-2) 0; }
 
 #catalogueDetailView .catalogue-detail__meta-value {
   min-width: 0;

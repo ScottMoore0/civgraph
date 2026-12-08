@@ -25,7 +25,7 @@ export interface CatalogueHistoryEntry {
 /** The map app's callbacks: set by packages/map/src/app/ui-wiring.js before init(). */
 export interface UiCallbacks {
   onSplitChange: (stateId: string) => void;
-  onMapLoad: (mapId: string) => Promise<unknown>;
+  onMapLoad: (mapId: string, options?: { replace?: string[] }) => Promise<unknown>;
   onMapUnload: (mapId: string) => Promise<unknown>;
   onMapToggle: (mapId: string) => void;
   onCheckMapLoaded: (mapId: string) => boolean;

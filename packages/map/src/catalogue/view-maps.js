@@ -5,6 +5,7 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
+import { cardHtml, cardPanelHtml, isCard, picksHtml } from './statistics.js';
 import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
@@ -163,7 +164,7 @@ function countLine(c, shown) {
   const filtered = c.activeFilterCount('maps');
   if (c.query) return shown.series ? `${plural(shown.series, 'series', 'series')} match “${esc(c.query)}”${filtered ? ' with these filters' : ''}.` : '';
   const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
-  const base = `${plural(all.series, 'series', 'series')}, ${plural(all.maps, c.section === 'statistics' ? 'statistic' : 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
+  const base = `${c.section === 'statistics' ? plural(all.series, 'subject') : plural(all.series, 'series', 'series')}, ${plural(all.maps, c.section === 'statistics' ? 'statistic' : 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
   if (!filtered) return base;
   const f = c.filters;
   const { from, to } = c.yearRange('maps');
@@ -192,8 +193,9 @@ export function resultsHtml(c) {
     ? `<p class="cn-summary cn-summary--elections"><button type="button" class="cn-btn" data-cn-tab="elections">${icon('vote')}<span>${plural(elections, 'election')} match “${esc(c.query)}”</span></button></p>`
     : '';
   // The key to the chip dots sits beside the count (owner, 28 Nov 2026).
-  const head = summary ? `<div class="cn-summary-row"><p class="cn-summary cn-summary--count" role="status">${summary}</p>${total ? keyHtml() : ''}</div>` : '';
+  const head = summary ? `<div class="cn-summary-row"><p class="cn-summary cn-summary--count" role="status">${summary}</p>${total && c.section !== 'statistics' ? keyHtml() : ''}</div>` : '';
   return `${toElections}<div data-cn-extras>${c.query ? extrasHtml(c) : ''}</div>
+    ${c.section === 'statistics' ? picksHtml(c) : ''}
     ${head}
     ${empty}
     ${shelves.map((x) => shelfHtml(c, x, shelves.length === 1)).join('')}`;
@@ -226,7 +228,7 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   // The statistics are many, so a closed theme's rows are drawn when it is opened (toggleShelf).
   return `<section class="cn-shelf" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
     <h3 class="cn-shelf__head" id="cn-shelf-h-${esc(sh.id)}"><button type="button" class="cn-shelf__toggle" data-cn-shelf="${esc(sh.id)}" aria-expanded="${open}">
-      <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
+      <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${c.section === 'statistics' ? siteNumber(count) : plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
     <div class="cn-shelf__body"${open ? '' : ' hidden'}>
       ${!open && c.section === 'statistics' ? '' : sh.flat ? flatHtml(c, subjects, sh) : subjects.map((x) => subjectHtml(c, x, subjects.length > 1)).join('')}
     </div>
@@ -261,6 +263,7 @@ function subjectHtml(c, { sub, series }, heading = true) {
  * @param {RowHit} [hit]
  */
 export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
+  if (isCard(s)) return cardHtml(c, s);
   const editions = rowEditions(s);
   const todo = s.todo || [];
   const local = s.local || [];
@@ -283,18 +286,16 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const allTodo = !drawable || s.members.every((m) => c.rec(m.id).status === 'placeholder');
   if (allTodo) meta.push('<span class="cn-badge cn-badge--todo">To be added</span>');
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
-  // A row of census figures says which areas they are counted by ("by Ward 2014").
-  const by = s.kind === 'Statistics' && single ? /\bby (.+)$/.exec(s.members[0]?.label || '')?.[1] || '' : '';
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
   // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
   // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026).
   const first = /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
   const fullWho = single ? c.mapSummary(first.id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
   const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : compactRowCreditLine(s, { name: shortProvider, people: PEOPLE });
-  const second = [by ? `by ${by}` : '', who, ...tally].filter(Boolean);
+  const second = [who, ...tally].filter(Boolean);
   // A shortened or long line, clamped to two lines while the row is closed, keeps its full text
   // for hovering; a row of one map has its summary on the title already.
-  const full = [by ? `by ${by}` : '', fullWho, ...tally].filter(Boolean).join(' · ');
+  const full = [fullWho, ...tally].filter(Boolean).join(' · ');
   const hover = !open && !single && (who !== fullWho || full.length > 80) ? ` title="${esc(full)}"` : '';
   // The line wraps word by word (Phelim Birch, 20 Nov 2026); a no-break space keeps each dot on
   // the line of the fact before it.
@@ -364,9 +365,6 @@ function addButtonHtml(s, m) {
   return `<button type="button" class="cn-add" data-cn-toggle="${esc(m.id)}" data-series="${esc(s.id)}" aria-pressed="false" aria-label="${esc(name)}: on the map" style="--c:${col};--on:${inkOn(col)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>`;
 }
 
-/** The most chips a closed strip of statistics draws. */
-const STATISTIC_CHIPS = 8;
-
 /** A series' council maps that a search or "What's here?" found: they show on the row; the rest
  * wait in the opened row.
  * @param {CatalogueNext} c @param {CatalogueRow} s @param {RowHit} hit */
@@ -404,22 +402,19 @@ function chipsHtml(c, s, editions, hit) {
   // "+N more", which turns into "Hide" once the full set is showing.
   const items = stripOf(c, s, editions, hit);
   const expandedChips = c.moreChips.has(s.id);
-  // A topic's row can hold thirty maps and the Statistics tab two hundred rows: only the chips that
-  // could be on the first line are drawn until "+N more" is pressed, which draws the row again.
-  const undrawn = s.kind === 'Statistics' && !expandedChips && !showTodo ? Math.max(0, items.length - STATISTIC_CHIPS) : 0;
   const dimByPeriod = Boolean(c.searchPeriod && hits.size);
   /** @param {CatalogueRowMember} m */
   const chip = (m) => {
     const html = chipHtml(c, s, m, { hit: hits.has(m.id) && (c.query || c.here), out: !c.editionInYears(m.id) || (dimByPeriod && !hits.has(m.id)) });
     return c.rec(m.id).status === 'placeholder' ? html : itemHtml(c, html, m.id, `${s.name}, ${m.label}`, { part: true });
   };
-  return items.slice(0, items.length - undrawn).map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
+  return items.map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
     + localHitsOf(c, s, hit).map(chip).join('')
     // With the maps to be added showing, every chip shows: nothing to fold away.
     + (showTodo ? ''
       : expandedChips
         ? `<button type="button" class="cn-chip cn-chip--more" data-cn-fewer="${esc(s.id)}" aria-expanded="true" aria-label="Hide the extra maps of ${esc(s.name)}">Hide</button>`
-        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" data-cn-undrawn="${undrawn}" aria-expanded="false" hidden>+0 more</button>`)
+        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" aria-expanded="false" hidden>+0 more</button>`)
     // "Show N to be added" always sits to the right of "+N more" (Phelim Birch, 25 Nov 2026).
     + (todo.length ? `<button type="button" class="cn-chip cn-chip--todo-toggle" data-cn-todo="${esc(s.id)}" aria-pressed="${showTodo}">${icon(showTodo ? 'x' : 'plus')}${showTodo ? 'Hide' : 'Show'} ${todo.length} to be added</button>` : '');
 }
@@ -471,6 +466,7 @@ export function aboutHtml(about, { heading = '' } = {}) {
  * @param {CatalogueRow} s
  */
 export function panelHtml(c, s) {
+  if (isCard(s)) return cardPanelHtml(c, s);
   const sel = c.selectedMember(s);
   if (rowEditions(s).length > 1) return `${aboutHtml(s.about)}${pickerHtml(c, s, sel)}`;
   // A single map with no facts, versions, parts or council maps draws no empty block (its grid gap
