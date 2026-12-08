@@ -1,24 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T13:36:50.146Z",
+  "generatedAt": "2026-12-08T18:00:13.246Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 969,
-    "ok": 969,
+    "assets": 968,
+    "ok": 968,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "eds-ulster-1911-vector",
-      "eds-ulster-1912-vector",
-      "eds-ulster-1913-vector",
-      "eds-ulster-1914-vector",
-      "eds-ulster-1915-vector",
-      "eds-ulster-1916-vector",
-      "eds-ulster-1921-nine-county-vector"
+      "county-ed-1911-vector",
+      "stormont-1929-vector",
+      "civil-parishes-connacht-vector",
+      "civil-parishes-ulster-vector",
+      "civil-parishes-vector",
+      "eds-leinster-1926-vector",
+      "eds-munster-1911-vector",
+      "eds-munster-1926-vector"
     ],
-    "checked": 7
+    "checked": 8
   },
   "results": [
     {
@@ -380,16 +381,17 @@
     },
     {
       "layerId": "civil-parishes-connacht-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3354596",
+      "contentRange": "bytes 0-15/3406243",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:11.030Z"
     },
     {
       "layerId": "civil-parishes-leinster-vector",
@@ -419,29 +421,31 @@
     },
     {
       "layerId": "civil-parishes-ulster-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5019739",
+      "contentRange": "bytes 0-15/5138082",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:11.421Z"
     },
     {
       "layerId": "civil-parishes-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/19407418",
+      "contentRange": "bytes 0-15/20021901",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:11.754Z"
     },
     {
       "layerId": "clare-townlands-vector",
@@ -3586,16 +3590,17 @@
     },
     {
       "layerId": "eds-leinster-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/6960671",
+      "contentRange": "bytes 0-15/7207206",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:12.009Z"
     },
     {
       "layerId": "eds-leinster-1931-vector",
@@ -3870,16 +3875,17 @@
     },
     {
       "layerId": "eds-munster-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/9096566",
+      "contentRange": "bytes 0-15/9248227",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:12.214Z"
     },
     {
       "layerId": "eds-munster-1921-vector",
@@ -3896,16 +3902,17 @@
     },
     {
       "layerId": "eds-munster-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/8976570",
+      "contentRange": "bytes 0-15/9249537",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:12.493Z"
     },
     {
       "layerId": "eds-munster-1944-vector",
@@ -9104,16 +9111,17 @@
     },
     {
       "layerId": "stormont-1929-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1929-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1929-vector-2026-12-08.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1606062",
+      "contentRange": "bytes 0-15/1605456",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T18:00:12.789Z"
     },
     {
       "layerId": "streetnames-gazetteer-vector",
@@ -10691,17 +10699,17 @@
     },
     {
       "layerId": "county-ed-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-2026-12-08.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-2026-12-09.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/14712418",
+      "contentRange": "bytes 0-15/14737996",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-08T11:03:18.473Z"
+      "checkedAt": "2026-12-08T18:00:13.038Z"
     },
     {
       "layerId": "townlands-cities-and-islands-vector",
