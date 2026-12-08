@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { choiceSummary, nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '@civgraph/map/views/statistic-choices.mjs';
+import { nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '@civgraph/map/views/statistic-choices.mjs';
 import { censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
 
 const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
@@ -28,10 +28,10 @@ test('a choice leads to the nearest statistic there is, and a place the card lac
   assert.deepEqual(choices.years.map((y) => [y.label, y.id]), [['2021', 'ni21-ward'], ['2001', 'ni01-council'], ['Change 2011–2021', 'ni-change']]);
   assert.deepEqual(choices.areas.map((a) => a.label), ['Council', 'Ward', 'Small area']);
   assert.deepEqual([choices.note, choices.official], ['Estimate', 'Wards 2014']);
-  assert.equal(choiceSummary(choices), 'Northern Ireland · 2021 · Ward');
   const html = statisticChoicesHtml(choices, 'Homes');
   assert.match(html, /<option value="" disabled>All Ireland/);
   assert.match(html, /<optgroup label="Change between years">/);
+  assert.deepEqual([...html.matchAll(/stat-choices__text" aria-hidden="true">([^<]*)/g)].map((m) => m[1]), ['NI', '2021', 'Ward']);
   assert.equal(statisticChoices(ITEMS, AREAS, 'gone'), null);
 });
 

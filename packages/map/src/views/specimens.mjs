@@ -4,17 +4,15 @@
  * pure renderer, shaped as the app hands it over; the colours come from the registries, as on the
  * map. Nothing in the app imports this module.
  */
+import { MAP_COLOURS } from './colours.mjs';
 import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
-import { CENSUS_RAMPS, MAP_COLOURS } from './colours.mjs';
 
 /** A party's colour in the map's Republic of Ireland palette (the registry's mapRoi part): each entry is [name, colour]. */
 const roi = (/** @type {string} */ party) => /** @type {string} */ ((partyPalettes.mapRoi.find(([name]) => name === party) || [party, MAP_COLOURS.partyGrey])[1]);
-const ramp = CENSUS_RAMPS['viridis'] || [];
 
 /**
  * The legend (packages/map/src/views/legend-view.mjs legendBodyHtml): an election's winners with 15
- * rows (so "and 1 more" shows), a census statistic, two editions of one series and an
- * approximate stretch.
+ * rows (so "and 1 more" shows), two editions of one series and an approximate stretch.
  * @type {import('./legend-view.mjs').LegendParts}
  */
 export const LEGEND_SAMPLE = {
@@ -36,11 +34,6 @@ export const LEGEND_SAMPLE = {
     seats: true,
     bars: false,
   },
-  statistics: [{
-    id: 'census-1911-population',
-    name: 'Population, 1911', title: 'Population, 1911', credit: 'Census of Ireland', noFigure: true, notes: ['No figure printed for this area.'],
-    classes: ramp.slice(0, 4).map((colour, i) => ({ colour, label: `${i * 500}–${i * 500 + 499}`, count: 10 + i })),
-  }],
   layers: [
     { id: 'townlands-1911', name: 'Townlands, 1911', colour: MAP_COLOURS.layerLine, role: 'older' },
     { id: 'townlands-2020', name: 'Townlands, 2020', colour: MAP_COLOURS.layerLine, role: 'newer' },

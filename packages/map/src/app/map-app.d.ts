@@ -10,7 +10,8 @@
  * tests/unit/map-app-host.test.mjs holds every member to the app: a field must be assigned in the
  * constructor, a method defined by app.js or a method module. Members join as modules do.
  */
-import type { CensusLegend, LegendModel } from '../views/legend-view.mjs';
+import type { LegendModel } from '../views/legend-view.mjs';
+import type { CensusLegend } from '../views/statistic-strip.mjs';
 import type { TimelineChangeView } from '../views/timeline-view.mjs';
 import type { TimelineAnimationState, TimelineItem as PlaybackItem } from './timeline/playback.mjs';
 
@@ -440,6 +441,8 @@ export interface MapApp {
   isTimelineAnimationLayer(mapId: string | null | undefined): boolean;
   /** timeline/changes.js */
   updateEditionRoles(): void;
+  /** the statistics another is taking the place of, while it loads (ui-wiring.js onMapLoad) */
+  mapsBeingReplaced: string[];
   /** legend.js */
   updateMapLegend(): void;
   updatePartyStrip(model: import('../views/party-strip-view.mjs').PartyStripModel | null): void;

@@ -27,7 +27,8 @@ import { siteNumber } from '../../core/src/format.js';
  * A class: figures from min (inclusive) to max (exclusive), once rounded to `decimals` places.
  * `side`, for figures that cross zero or are a change, is which side of zero the class is on,
  * counted in classes from zero: -1 just below it, 1 just above, 0 across it; null for other figures.
- * @typedef {{ min: number, max: number, decimals: number, label: string, side: number | null }} StatisticClass
+ * `from` is the limit it starts at, written alone ('' for the first).
+ * @typedef {{ min: number, max: number, decimals: number, label: string, from: string, side: number | null }} StatisticClass
  */
 
 const MOST_CLASSES = 6;
@@ -241,7 +242,7 @@ export function statisticClasses(figures, options = {}) {
     const text = figure(value, { decimals, signed });
     return before ? text.replace(/^([+−]?)/, `$1${before}`) : text;
   };
-  if (!limits.length) return [{ min: -Infinity, max: Infinity, decimals, label: values.length ? `${write(roundTo(Number(values[0]), decimals))}${after}` : '', side: signed ? 0 : null }];
+  if (!limits.length) return [{ min: -Infinity, max: Infinity, decimals, label: values.length ? `${write(roundTo(Number(values[0]), decimals))}${after}` : '', from: '', side: signed ? 0 : null }];
   const crosses = signed || limits.some((limit) => limit < 0);
   // The classes wholly below zero, and the first wholly at or above it.
   const below = limits.filter((limit) => limit <= 0).length;
@@ -258,6 +259,6 @@ export function statisticClasses(figures, options = {}) {
       // "−20 to −10.1%": a dash beside a minus or a plus sign is hard to read.
       label = last <= min ? `${write(min)}${after}` : `${write(min)}${signed || min < 0 ? ' to ' : '–'}${write(last)}${after}`;
     }
-    return { min, max, decimals, label, side };
+    return { min, max, decimals, label, from: i ? write(min) : '', side };
   });
 }

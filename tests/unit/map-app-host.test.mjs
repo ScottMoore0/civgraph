@@ -87,23 +87,21 @@ test('a method module in the type check types `this` on every method', () => {
   }
 });
 
-test('legend-view renders an election key, a statistic and the other maps', async () => {
+test('legend-view renders an election key and the other maps', async () => {
   const { legendBodyHtml, legendSummaryText, legendShellHtml, legendInk } = await import('@civgraph/map/views/legend-view.mjs');
   const { LEGEND_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
   const html = legendBodyHtml(LEGEND_SAMPLE);
   assert.match(html, /^<p class="test2-map-legend__heading">Constituencies coloured by winner<\/p>/);
   assert.match(html, /<span class="test2-map-legend__abbr">\(FF\)<\/span><\/span><span class="test2-map-legend__count">12<\/span>/);
   assert.match(html, /<p class="test2-map-legend__note">and 1 more<\/p>/, 'fourteen rows at most');
-  assert.match(html, /data-census-legend="census-1911-population"/);
   assert.match(html, /<p class="test2-map-legend__heading">Other maps<\/p>/);
   assert.match(html, /\(older edition, grey dashed\)/);
   assert.match(html, /data-approximate-legend/);
   assert.match(html, /data-map-image-export="election-dil-ireann-2024-11-29"/);
-  assert.equal(legendSummaryText(LEGEND_SAMPLE.election, LEGEND_SAMPLE.statistics), 'Legend: Winner');
-  assert.equal(legendSummaryText(null, LEGEND_SAMPLE.statistics.slice(0, 1)), 'Population, 1911');
+  assert.equal(legendSummaryText(LEGEND_SAMPLE.election), 'Legend: Winner');
   assert.equal(legendShellHtml(false).includes(' open'), false);
   assert.equal(legendInk('#ffffff'), legendInk('#fefefe'));
   assert.notEqual(legendInk('#000000'), legendInk('#ffffff'));
   // Nothing on the map: nothing to say.
-  assert.equal(legendBodyHtml({ election: null, statistics: [], layers: [], showLayers: false, approximate: [], electionMapId: null }), '');
+  assert.equal(legendBodyHtml({ election: null, layers: [], showLayers: false, approximate: [], electionMapId: null }), '');
 });

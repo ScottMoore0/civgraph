@@ -260,17 +260,29 @@ export const CATALOGUE_CSS = `
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
 /* One-click add for a single map */
-.cn .cn-card { grid-template-columns: 4px minmax(0, 1fr); }
-.cn-card .cn-card__title { grid-column: 2; min-height: 44px; align-items: center; }
-.cn-card__on { display: none; color: var(--cn-link); font-weight: 600; }
-.cn-row--on .cn-card__on { display: inline; }
-.cn .cn-card > .cn-card__panel { grid-column: 2; margin-left: 0; }
-.cn-card__note { margin: 0; color: var(--cn-muted); font-size: 13px; }
-.cn-card__acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.cn-card__acts .cn-btn { min-height: 44px; padding: 6px 14px; }
-.cn-card__acts .cn-btn:first-child { flex: 1 1 auto; justify-content: center; }
-.cn-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 4px 10px; }
-.cn .cn-picks .cn-chip { min-height: 44px; padding: 6px 10px; border-radius: 999px; }
+.cn .cn-stat { grid-template-columns: 4px minmax(0, 1fr) auto; align-items: center; min-height: 34px; padding: 1px 4px 1px 0; box-sizing: border-box; }
+.cn .cn-stat > .cn-row__stripe { grid-row: 1; margin: -1px 0; }
+.cn .cn-stat > .cn-row__text { display: flex; grid-column: 2; gap: 0 8px; }
+.cn .cn-stat .cn-row__name { display: inline; padding: 0; font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.cn .cn-stat .cn-row__meta { display: inline; line-height: 1.2; }
+.cn .cn-stat > .cn-row__end { grid-column: 3; grid-row: 1; margin: 0; flex-wrap: nowrap; }
+.cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn { min-height: 28px; height: 28px; }
+.cn .cn-stat .cn-iconbtn { width: 28px; border-color: transparent; }
+.cn .cn-shelf--compact { margin-bottom: 4px; }
+.cn-shelf--compact .cn-shelf__toggle { min-height: 34px; padding: 2px 6px; font-size: 15px; }
+.cn-shelf--compact .cn-shelf__icon { width: 24px; height: 24px; border-radius: 6px; }
+.cn-shelf--compact .cn-shelf__icon .cn-icon { width: 16px; height: 16px; }
+.cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
+.cn .cn-picks .cn-chip { flex: none; min-height: 28px; padding: 3px 10px; }
+/* A finger's size, on a phone and on any touch screen. */
+@media (max-width: 768px), (pointer: coarse) {
+  .cn .cn-stat { min-height: 44px; padding-block: 0; }
+  .cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn, .cn .cn-picks .cn-chip { min-height: 44px; height: 44px; }
+  .cn .cn-stat .cn-iconbtn { width: 44px; }
+  .cn .cn-stat > .cn-row__end { gap: 0; }
+  .cn .cn-stat .cn-add { border-color: transparent; background-clip: padding-box; }
+  .cn-shelf--compact .cn-shelf__toggle { min-height: 44px; }
+}
 .cn-compare-host { position: absolute; top: 10px; left: 56px; right: 56px; z-index: 6; }
 .cn-compare-host .cn-compare { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
 .cn-compare-host .cn-compare > strong { display: none; }

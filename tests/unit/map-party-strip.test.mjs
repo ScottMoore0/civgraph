@@ -83,14 +83,13 @@ test('with the strip, the legend box keeps only what is not a party list', () =>
   assert.doesNotMatch(html, /data-map-image-export/, 'the SVG download is in the strip');
   assert.match(html, /Constituencies coloured by winner/, 'the hatching keeps its heading');
   assert.match(html, /Results not available or incomplete/);
-  assert.match(html, /data-census-legend="census-1911-population"/);
   // An election with parties and nothing else: the box has nothing of it.
   const plain = { ...LEGEND_SAMPLE.election, keyNotes: [] };
-  assert.equal(legendBodyHtml({ election: plain, statistics: [], layers: [], showLayers: false, approximate: [], electionMapId: 'x', partyStrip: true }), '');
+  assert.equal(legendBodyHtml({ election: plain, layers: [], showLayers: false, approximate: [], electionMapId: 'x', partyStrip: true }), '');
   assert.equal(electionKeptInBox(plain), false);
   // A ramp stays in the box.
   const ramp = { ...plain, items: [], title: 'Turnout', unit: undefined, ramp: { low: '35%', high: '80%', gradient: 'linear-gradient(90deg, red, blue)' } };
   assert.equal(electionKeptInBox(ramp), true);
-  assert.match(legendBodyHtml({ election: ramp, statistics: [], layers: [], showLayers: false, approximate: [], electionMapId: 'x', partyStrip: true }), /test2-map-legend__ramp/);
+  assert.match(legendBodyHtml({ election: ramp, layers: [], showLayers: false, approximate: [], electionMapId: 'x', partyStrip: true }), /test2-map-legend__ramp/);
   assert.equal(legendSummaryText(null, []), 'Legend');
 });

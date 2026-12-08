@@ -6,7 +6,6 @@
  */
 import { escapeHtml } from '../../../core/src/html.js';
 import { MAP_COLOURS } from './colours.mjs';
-import { choiceSummary, statisticChoicesHtml } from './statistic-choices.mjs';
 
 /**
  * A party (or candidate) row of an election's key: its colour, the abbreviation in the swatch, the
@@ -33,29 +32,12 @@ import { choiceSummary, statisticChoicesHtml } from './statistic-choices.mjs';
  * @property {{ label: string, model: LegendModel }[]} [members] a grouped entry's elections, each
  *   keyed as its own areas are coloured (packages/map/src/election-groups.mjs)
  */
-/**
- * A census statistic on the map, keyed by its classes (the map controller's getCensusOverlayLegend).
- * @typedef {object} CensusLegend
- * @property {string} id
- * @property {string} name its full name
- * @property {string} title its short name: topic and year
- * @property {string} [unit] what the ranges count, where they do not say
- * @property {string} [credit] who published it
- * @property {string[]} [notes] what a reader needs to know not to misread it
- * @property {boolean} [estimate]
- * @property {{ colour: string, label: string, count: number }[]} classes
- * @property {number} [areaCount]
- * @property {{ choices: import('./statistic-choices.mjs').StatisticChoices, name: string, open: boolean } | null} [card] the
- *   place, year and area it is shown for, once the catalogue has loaded
- * @property {boolean} [noFigure] some areas have no figure, and are outlined, not shaded
- */
 /** @typedef {{ id: string, name: string, colour: string, role: string | null }} LegendLayer */
 /** @typedef {{ name: string, colour: string, note: string }} ApproximateLegend */
 /**
  * Everything the legend shows.
  * @typedef {object} LegendParts
  * @property {LegendModel | null} election
- * @property {CensusLegend[]} statistics
  * @property {LegendLayer[]} layers boundary maps with a colour, outside the election's own
  * @property {boolean} showLayers whether the boundary maps are listed
  * @property {ApproximateLegend[]} approximate maps with approximate stretches drawn dotted
@@ -82,12 +64,12 @@ export function legendInk(hex) {
 }
 
 /**
- * The legend's body: the election's key, each statistic's classes, the other maps, the
+ * The legend's body: the election's key, the other maps, the
  * approximate stretches and the SVG download button, in that order.
  * @param {LegendParts} parts
  * @returns {string}
  */
-export function legendBodyHtml({ election, statistics, layers, showLayers, approximate, electionMapId, partyStrip = false }) {
+export function legendBodyHtml({ election, layers, showLayers, approximate, electionMapId, partyStrip = false }) {
   /** @type {string[]} */
   const parts = [];
   if (election?.members?.length) {
@@ -104,14 +86,12 @@ export function legendBodyHtml({ election, statistics, layers, showLayers, appro
     if (election.seats) parts.push('<p class="test2-map-legend__note"><span class="test2-map-legend__dots" aria-hidden="true"><i></i><i></i><i></i></span>One dot per seat, in the colour of the party that won it</p>');
     else if (election.bars) parts.push('<p class="test2-map-legend__note">Bars: each party\'s share of the vote</p>');
   }
-  // The summary already names a lone statistic; a heading is needed only to tell several apart.
-  for (const stat of statistics) parts.push(statisticKeyHtml(stat, Boolean(election) || statistics.length > 1));
   if (showLayers) {
     // Two editions of one series: the older is drawn grey and dashed (updateEditionRoles).
     /** @param {LegendLayer} layer */
     const edition = (layer) => (layer.role === 'older' ? ' <span class="test2-map-legend__abbr">(older edition, grey dashed)</span>'
       : layer.role === 'newer' ? ' <span class="test2-map-legend__abbr">(newer edition)</span>' : '');
-    parts.push(`${election || statistics.length ? '<p class="test2-map-legend__heading">Other maps</p>' : ''}<ul class="test2-map-legend__list">${layers.map((layer) => `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line${layer.role === 'older' ? ' test2-map-legend__swatch--older' : ''}" style="border-color:${esc(layer.role === 'older' ? MAP_COLOURS.olderEdition : layer.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(layer.name)}${edition(layer)}</span></li>`).join('')}</ul>`);
+    parts.push(`${election ? '<p class="test2-map-legend__heading">Other maps</p>' : ''}<ul class="test2-map-legend__list">${layers.map((layer) => `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line${layer.role === 'older' ? ' test2-map-legend__swatch--older' : ''}" style="border-color:${esc(layer.role === 'older' ? MAP_COLOURS.olderEdition : layer.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(layer.name)}${edition(layer)}</span></li>`).join('')}</ul>`);
   }
   if (approximate.length) {
     const titled = approximate.length > 1;
@@ -120,28 +100,6 @@ export function legendBodyHtml({ election, statistics, layers, showLayers, appro
   // The election map as a Wikipedia-style SVG of this view, areas in their party colours.
   if (electionMapId && !partyStrip) parts.push(`<button type="button" class="test2-map-legend__export" data-map-image-export="${esc(electionMapId)}"><span data-export-label>Download map (SVG)</span></button>`);
   return parts.join('');
-}
-
-/**
- * A statistic's key: its classes, then one line with who published it, the notes a reader needs
- * (folded) and its Details page, which has the source table and the licence.
- * @param {CensusLegend} stat
- * @param {boolean} titled
- * @returns {string}
- */
-function statisticKeyHtml({ id, name, title, unit, credit, notes = [], estimate, classes, noFigure, card }, titled) {
-  const areas = (/** @type {number} */ n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
-  return `<div class="test2-map-legend__statistic" data-census-legend="${esc(id)}">`
-    + (titled ? `<p class="test2-map-legend__heading">${esc(title)}</p>` : '')
-    + (card ? `<details class="test2-map-legend__choices" data-legend-choices="${esc(card.name)}"${card.open ? ' open' : ''}><summary aria-label="Change the place, year or area: ${esc(choiceSummary(card.choices))}">${esc(choiceSummary(card.choices))}</summary>${statisticChoicesHtml(card.choices, card.name)}</details>` : '')
-    + (unit ? `<p class="test2-map-legend__unit">${esc(unit)}</p>` : '')
-    + `<ul class="test2-map-legend__list test2-map-legend__list--classes">${classes.map((cls) => `<li title="${areas(cls.count)}"><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span></li>`).join('')}`
-    + (noFigure ? `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>` : '')
-    + '</ul>'
-    + `<div class="test2-map-legend__foot">${credit ? `<span class="test2-map-legend__credit">${esc(credit)}</span>` : ''}`
-    + `<button type="button" class="test2-map-legend__link" data-legend-details="${esc(id)}" aria-label="Details of ${esc(name)}">Details</button>`
-    + (notes.length ? `<details class="test2-map-legend__notes"><summary>${estimate ? 'Estimate' : 'Notes'}</summary>${notes.map((note) => `<p>${esc(note)}</p>`).join('')}</details>` : '')
-    + '</div></div>';
 }
 
 /**
@@ -193,12 +151,9 @@ export function electionKeptInBox(election) {
 /**
  * The legend's summary line (its fold-out button).
  * @param {LegendModel | null} election
- * @param {CensusLegend[]} statistics
  */
-export function legendSummaryText(election, statistics) {
-  return election
-    ? `Legend: ${election.title}`
-    : statistics.length === 1 ? /** @type {CensusLegend} */ (statistics[0]).title : 'Legend';
+export function legendSummaryText(election) {
+  return election ? `Legend: ${election.title}` : 'Legend';
 }
 
 /**

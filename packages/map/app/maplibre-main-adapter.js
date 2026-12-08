@@ -23,7 +23,7 @@ import {
   statisticFor,
   statisticNotes,
   statisticTitle,
-  statisticUnit
+  statisticUnitShort
 } from '../src/census-overlay.mjs';
 import layerTypes from '../../registries/src/browser/layer-types.mjs';
 import { escapeHtml } from '../../core/src/html.js';
@@ -1908,7 +1908,7 @@ export class Test2MapLibreMainAdapter {
   /**
    * Everything the legend needs for a loaded statistic, or null when mainId is not one.
    * @param {string} mainId
-   * @returns {import('../src/views/legend-view.mjs').CensusLegend | null}
+   * @returns {import('../src/views/statistic-strip.mjs').CensusLegend | null}
    */
   getCensusOverlayLegend(mainId) {
     const overlay = this.getLayerState(mainId)?.censusOverlay;
@@ -1918,7 +1918,7 @@ export class Test2MapLibreMainAdapter {
       id: mainId,
       name: entry.name || entry.id,
       title: statisticTitle(entry),
-      unit: statisticUnit(entry),
+      unit: statisticUnitShort(entry),
       credit: [entry.provider || []].flat().join(', '),
       notes: statisticNotes(entry),
       estimate: Boolean(entry.estimate),

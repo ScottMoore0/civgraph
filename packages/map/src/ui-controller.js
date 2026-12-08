@@ -347,13 +347,21 @@ class UIController {
         return true;
     }
 
-    /** A statistic's card, once the catalogue has loaded: its choices, for the map's legend. @param {string} id @this {UIControllerThis} */
+    /** A statistic's subject and choices, once the catalogue has loaded, for the strip under the map. @param {string} id @this {UIControllerThis} */
     statisticCard(id) { return this._catalogueNext?.statisticCard(id) || null; }
 
-    /** Another place, year or area, chosen in the legend. @param {string} id @param {string} from @this {UIControllerThis} */
+    /** Another place, year or area, chosen in the strip. @param {string} id @param {string} from @this {UIControllerThis} */
     changeStatistic(id, from) { return this._catalogueNext?.changeStatistic(id, from); }
 
-    /** Load the catalogue for the legend's choices, without drawing it. @this {UIControllerThis} */
+    /** The strip's menu for a statistic. @param {HTMLElement} anchor @param {string} id @param {import('./catalogue/statistics.js').StripActions} strip @this {UIControllerThis} */
+    async openStatisticMenu(anchor, id, strip) {
+        await this.loadStatisticCards();
+        // A phone that has not opened the catalogue yet: the menu and the compare bar are the catalogue's.
+        if (!this._catalogueNext?.root) await this.renderFlatView();
+        this._catalogueNext?.openStatisticMenu(anchor, id, strip);
+    }
+
+    /** Load the catalogue for the strip's choices, without drawing it. @this {UIControllerThis} */
     async loadStatisticCards() {
         await this._catalogueNextReady();
         await this._catalogueNext?.load().catch(() => {});

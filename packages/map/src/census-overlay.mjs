@@ -83,7 +83,7 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
 /**
  * One class of the overlay's legend: values from min (inclusive) to max (exclusive), once
  * rounded to `decimals` places, the precision its label shows.
- * @typedef {{ min: number, max: number, decimals: number, colour: string, label: string }} OverlayClass
+ * @typedef {{ min: number, max: number, decimals: number, colour: string, label: string, from?: string }} OverlayClass
  */
 /** @typedef {ReturnType<typeof joinRows>} JoinedRows */
 
@@ -331,14 +331,14 @@ export function overlayClasses(entry, figures = []) {
     step: VALUE_RAMPS.get(ramp)
   });
   const furthest = Math.max(2, ...classes.map((cls) => Math.abs(cls.side || 0)));
-  return classes.map(({ min, max, decimals, label, side }, i) => {
+  return classes.map(({ min, max, decimals, label, from, side }, i) => {
     // A value ramp: by where the class lies in the domain. Either side of zero: by how many
     // classes from zero. Otherwise: low to high.
     const at = VALUE_RAMPS.has(ramp) ? ((Math.max(min, lo) + Math.min(max, hi)) / 2 - lo) / span
       : side !== null ? 0.5 + side / furthest / 2
         : classes.length === 1 ? 0.5 : i / (classes.length - 1);
     const colour = /** @type {string} */ (rampSample(side !== null && !VALUE_RAMPS.has(ramp) ? CHANGE_RAMP : ramp, at));
-    return { min, max, decimals, colour, label };
+    return { min, max, decimals, colour, label, from };
   });
 }
 
@@ -447,6 +447,18 @@ export function statisticUnit(entry) {
   if (POINTS.test(entry.legendNote || '')) return 'percentage points';
   const unit = /\(([^()]+)\)$/.exec(entry.valueLabel || columnLabel(entry.valueColumn))?.[1] || '';
   return unit === '%' ? '' : unit;
+}
+
+/** The unit as the strip under the map says it, beside limits with no % ("%", "people", "per 1,000").
+ * @param {CensusEntry} entry */
+export function statisticUnitShort(entry) {
+  const unit = statisticUnit(entry);
+  if (unit) return unit === 'percentage points' ? '% points' : /^[£€]$/.test(unit) ? '' : unit.replace(/^people per/, 'per');
+  if (isPercentEntry(entry)) return '%';
+  if (entry.unit === 'count') return /household/.test(entry.topic || '') ? 'households' : 'people';
+  if (entry.unit === 'ratio' || /household-size|class-size/.test(entry.topic || '')) return /class/.test(entry.topic || '') ? 'pupils' : 'people';
+  if (entry.unit === 'years') return 'years';
+  return /\bper (?:[\d,]+|km²|hectare)/.exec(`${entry.valueLabel || ''} ${entry.topicLabel || ''}`)?.[0] || '';
 }
 
 /** What a reader needs to know not to misread the map. @param {{ legendNote?: string, noFigureNote?: string }} entry @returns {string[]} */

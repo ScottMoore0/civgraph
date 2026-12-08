@@ -106,6 +106,7 @@ export class UiWiringMethods {
       try {
         // The map is drawn where the reader is looking: each layer's Zoom button goes to it
         // (Phelim Birch, 27 Nov 2026: "Loading a map shouldn't automatically zoom to it").
+        /** @type {import('./map-app').MapApp['mapsBeingReplaced']} */ this.mapsBeingReplaced = replace;
         await this.loadMap(mapId, { fit: false });
         this.mapController.tiltInPlace?.(mapId);
         for (const id of replace) this.unloadMapNow(id);
@@ -114,6 +115,8 @@ export class UiWiringMethods {
         this.undoNavigationSince(navMark);
         this.reportMapLoadFailure(mapId, error, { replace });
         throw error;
+      } finally {
+        /** @type {import('./map-app').MapApp['mapsBeingReplaced']} */ this.mapsBeingReplaced = [];
       }
       this.syncCatalogueMapState();
       this.updateActiveLayers();

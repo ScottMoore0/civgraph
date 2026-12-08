@@ -1,5 +1,5 @@
 /**
- * The map legend: the election key, layer swatches, statistics and the approximate-stretch entries of
+ * The map legend: the election key, the strips of parties and statistics under the map, layer swatches and the approximate-stretch entries of
  * reconstructed editions (packages/map/src/renderer/approximate-segments.js). The markup is
  * packages/map/src/views/legend-view.mjs's; these methods gather its parts from the app.
  *
@@ -14,12 +14,18 @@ import { partyStripHtml } from '../views/party-strip-view.mjs';
 // clouds (the layer-types registry's rasterSource and threeD types).
 const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ...layerTypes.behaviour.threeD]);
 import { MAP_COLOURS } from '../views/colours.mjs';
-import uiController from '../ui-controller.js';
 import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
-/** @typedef {import('./map-app').MapApp & LegendMethods & { legendChoicesOpen?: Map<string, boolean> | undefined }} LegendApp */
-/** @typedef {import('../views/legend-view.mjs').CensusLegend} CensusLegend */
+/** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip }} LegendApp */
+/** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
 /** @typedef {import('../views/legend-view.mjs').ApproximateLegend} ApproximateLegend */
+
+/** @param {LegendApp} app */
+async function drawStatisticStrip(app) {
+  const { StatisticStrip } = await import('./statistic-strip.js');
+  app.statisticStrip ||= new StatisticStrip(app);
+  app.statisticStrip.update();
+}
 
 export class LegendMethods {
   /**
@@ -40,9 +46,9 @@ export class LegendMethods {
     const statistics = this.getLoadedLayerIds()
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.mapController?.getCensusOverlayLegend?.(id))
-      .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s))
-      // Its place, year and area, as its card has them; open on a phone, where the key is opened by a tap, unless two are compared.
-      .map((s, _i, all) => { const card = uiController.statisticCard?.(s.id); return { ...s, card: card ? { ...card, open: this.legendChoicesOpen?.get(card.name) ?? (this.isPhoneLayout() && all.length === 1) } : null }; });
+      .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s));
+    // Their strip under the map (statistic-strip.js), loaded with the first statistic.
+    if (statistics.length || this.statisticStrip) drawStatisticStrip(this);
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))
@@ -61,8 +67,8 @@ export class LegendMethods {
     const strip = election && elections ? elections.partyStripModel?.(electionMapId) || null : null;
     this.updatePartyStrip(strip);
     let legend = document.getElementById('test2MapLegend');
-    const body = (election || showLayers || statistics.length || approximate.length)
-      ? legendBodyHtml({ election, statistics, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
+    const body = (election || showLayers || approximate.length)
+      ? legendBodyHtml({ election, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
       : '';
     if (!body) {
       legend?.remove();
@@ -77,45 +83,20 @@ export class LegendMethods {
       // open key would cover much of what it explains.
       const roomy = !this.isPhoneLayout() && host.getBoundingClientRect().height >= 420;
       legend.innerHTML = legendShellHtml(roomy);
-      // A statistic's Details page (statisticKeyHtml).
-      legend.addEventListener('click', (event) => {
-        const id = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('[data-legend-details]'))?.dataset['legendDetails'];
-        if (id) this.openMapDetails(id);
-        // The reader opened or closed a statistic's choices: kept as the key is drawn again.
-        const box = /** @type {HTMLDetailsElement | null} */ (/** @type {Element} */ (event.target).closest('[data-legend-choices] > summary')?.parentElement);
-        if (box) (this.legendChoicesOpen ||= new Map()).set(String(box.dataset['legendChoices']), !box.open);
-      });
-      legend.addEventListener('change', (event) => {
-        const choice = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (event.target).closest('[data-statistic-choice]'));
-        if (choice) uiController.changeStatistic?.(choice.value, String(choice.dataset['from']));
-      });
-      // Toggle does not bubble. The choices need the catalogue, which a phone may not have loaded.
-      legend.addEventListener('toggle', (event) => {
-        const box = /** @type {HTMLDetailsElement} */ (event.target);
-        if (box.parentElement === legend && box.open) uiController.loadStatisticCards?.().then(() => this.updateMapLegend());
-      }, true);
       // A long key scrolls itself, not the map.
       containMapOverlay(legend);
       host.appendChild(legend);
     }
-    // Statistics without an election take the small, see-through box.
-    legend.classList.toggle('test2-map-legend--small', Boolean(statistics.length) && !election);
     const holder = /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body'));
     // The same markup again changes nothing, so an opened note stays open.
     if (holder.dataset['html'] !== body) {
-      // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
-      const active = /** @type {HTMLElement | null} */ (holder.contains(document.activeElement) ? document.activeElement : null);
-      const held = active?.dataset['statisticChoice'];
-      const subject = /** @type {HTMLElement | null | undefined} */ (active?.closest('[data-legend-choices]'))?.dataset['legendChoices'];
       holder.innerHTML = body;
       holder.dataset['html'] = body;
-      const boxes = /** @type {NodeListOf<HTMLElement>} */ (holder.querySelectorAll('[data-legend-choices]'));
-      if (held) /** @type {HTMLElement | null | undefined} */ ([...boxes].find((box) => box.dataset['legendChoices'] === subject)?.querySelector(`[data-statistic-choice="${held}"]`))?.focus({ preventScroll: true });
       this.bindMapImageExport(legend);
     }
     // With the parties in the strip, the box names the election only when it still keys it.
     const boxElection = election && (!strip || electionKeptInBox(election)) ? election : null;
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection, statistics);
+    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection);
   }
 
   /**

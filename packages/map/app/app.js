@@ -127,6 +127,8 @@ class Test2App {
     this.timelineChangeView = null;
     /** @type {MapApp['editionRoles']} */
     this.editionRoles = new Map();
+    /** @type {MapApp['mapsBeingReplaced']} */
+    this.mapsBeingReplaced = [];
     // The Play button's state machine (idle, playing, paused, ended) and the run's bookkeeping
     // (packages/map/src/app/timeline/playback.mjs).
     this.timelineAnimation = createTimelineAnimationState({

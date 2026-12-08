@@ -231,7 +231,7 @@ export class CatalogueNext {
     this.expanded = new Set();
     /** @type {Map<string, string>} each row's chosen edition */
     this.selected = new Map();
-    /** @type {number | null} the place last chosen on a statistic's card, which the next card opens on */
+    /** @type {number | null} the place last chosen in a statistic's strip, which the next one added starts in */
     this.statisticPlace = null;
     /** @type {Set<string>} rows whose list of maps has its open map closed (none opened beneath it) */
     this.closedMaps = new Set();
@@ -356,7 +356,7 @@ export class CatalogueNext {
         this.allMapYears = span2(editionYears);
         this.allElectionYears = span2(this.data.elections.map((e) => yearOf(e.date)));
         this.electionBins = decadeDomain(this.data.elections.map((e) => yearOf(e.date)));
-        // The legend of a statistic already on the map gets its choices.
+        // The strip of a statistic already on the map gets its choices.
         if (Cards.statisticsOnMap(this).length) app()?.updateMapLegend?.();
         this.applyRoute(this.resolveRoute(initialCatalogueRoute()) || this.routeFromLocation() || 'maps');
       })();
@@ -416,11 +416,7 @@ export class CatalogueNext {
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.root.addEventListener('keydown', (e) => this.onKeyDown(e));
     this.root.addEventListener('input', (e) => this.onInput(e));
-    this.root.addEventListener('change', (e) => {
-      const choice = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (e.target).closest('[data-statistic-choice]'));
-      if (choice) Cards.changeStatistic(this, choice.value, String(choice.dataset['from']));
-      else this.onYearTyped(e);
-    });
+    this.root.addEventListener('change', (e) => this.onYearTyped(e));
     // Thumbnail hover previews and the reused search and book buttons are handled by the
     // current pane's delegates on the container.
     this.ui.bindFlatViewDelegates?.(container);
@@ -1531,12 +1527,12 @@ export class CatalogueNext {
     el.scrollIntoView({ block: 'start' });
     // The section tabs stick to the top of the pane: start the row just below them, not under them.
     const s = this.scroller || this.findScroller();
-    // So does the heading a statistic's card is under.
+    // So does the heading a statistic is under.
     const head = el.closest('.cn-block')?.querySelector('.cn-block__head--sticky') || el.closest('.cn-shelf')?.querySelector('.cn-shelf__head');
     const stuck = head && !head.contains(el) && el !== head.parentElement ? head.getBoundingClientRect().bottom : 0;
     const under = Math.max(this.tabsEl?.getBoundingClientRect().bottom || 0, stuck) + 8 - el.getBoundingClientRect().top;
     if (s && under > 0) s.scrollTop -= under;
-    /** @type {HTMLElement | null} */ (el.querySelector('[data-cn-expand]'))?.focus({ preventScroll: true });
+    /** @type {HTMLElement | null} */ (el.querySelector('[data-cn-expand], .cn-add'))?.focus({ preventScroll: true });
   }
 
   /* ================================================================ events */
@@ -1755,9 +1751,6 @@ export class CatalogueNext {
         /** @type {HtmlScope | null | undefined} */ (this.resultsEl)?.querySelector(`[data-cn-act="toggle-all"][data-what="${el.dataset['what']}"]`)?.focus({ preventScroll: true });
         break;
       }
-      case 'statistic-show': Cards.showStatistic(this, id); break;
-      case 'statistic-compare': Cards.showStatistic(this, id, { compare: true }); break;
-      case 'statistic-remove': this.toggleMap(id, el); break;
       case 'statistic-more': Cards.openMore(this, el, id); break;
       case 'pick-here': this.startPick(); break;
       case 'cancel-pick': this.stopPick(); break;
@@ -1778,8 +1771,6 @@ export class CatalogueNext {
     } else {
       this.expanded.add(id);
       this.focusSeries = id;
-      // A card opened by hand opens on the place last chosen.
-      if (Cards.isCard(this.seriesById.get(id))) this.selected.delete(id);
     }
     this.rerenderRow(id, { focus: 'title' });
     this.replaceRoute();
@@ -2048,7 +2039,9 @@ export class CatalogueNext {
       if (this.isLoaded(id)) {
         await this.ui.onMapUnload?.(id);
       } else {
-        await this.ui.onMapLoad?.(id);
+        // A statistic takes the place of the one on the map.
+        await this.ui.onMapLoad?.(id, this.rec(id).kind === 'statistic' ? { replace: Cards.statisticsOnMap(this) } : undefined);
+        Cards.drawn(this, id);
       }
     } catch {
       // The app has said what went wrong, with a Retry, and taken the layer back off; the
@@ -2115,8 +2108,10 @@ export class CatalogueNext {
     const b = this.boundsOf(id);
     if (b) controller?.fitToBounds?.(b, { smooth: true });
   }
-  /** The legend's choices for a statistic (ui-controller.js). @param {string} id */
-  statisticCard(id) { return Cards.legendChoices(this, id); }
+  /** What the strip shows for a statistic (ui-controller.js). @param {string} id */
+  statisticCard(id) { return Cards.stripCard(this, id); }
+  /** @param {HTMLElement} anchor @param {string} id @param {Cards.StripActions} strip */
+  openStatisticMenu(anchor, id, strip) { return Cards.openStripMenu(this, anchor, id, strip); }
   /** @param {string} id @param {string} from */
   changeStatistic(id, from) { return Cards.changeStatistic(this, id, from); }
   /** @returns {string[]} the maps on the map */
@@ -2389,6 +2384,7 @@ export class CatalogueNext {
   }
 
   drawCompare() {
+    app()?.updateMapLegend?.();
     if (!this.compareEl) return;
     // A phone shows the map or the catalogue, not both: the bar goes with the map.
     const onMap = Boolean(this.compare && this.ui.isMobile);
@@ -2415,7 +2411,10 @@ export class CatalogueNext {
   /** @param {number} value @param {boolean} [moveSlider] */
   setFade(value, moveSlider = false) {
     if (!this.compare) return;
+    const flipped = (this.compare.value >= 50) !== (value >= 50);
     this.compare.value = value;
+    // A narrow strip keys the map in front.
+    if (flipped) app()?.updateMapLegend?.();
     const mc = app()?.mapController;
     mc?.setOpacity?.(this.compare.b, value / 100);
     mc?.setOpacity?.(this.compare.a, value >= 100 ? 0.15 : 1);
@@ -2424,8 +2423,10 @@ export class CatalogueNext {
 
   endCompare() {
     const mc = app()?.mapController;
-    if (this.compare) { mc?.setOpacity?.(this.compare.a, 1); mc?.setOpacity?.(this.compare.b, 1); }
+    const pair = this.compare;
+    // Over before the map changes: a change runs syncState, which ends a comparison missing a map.
     this.compare = null;
+    if (pair) { mc?.setOpacity?.(pair.a, 1); mc?.setOpacity?.(pair.b, 1); }
     this.drawCompare();
   }
 

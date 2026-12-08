@@ -5,7 +5,7 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
-import { cardHtml, cardPanelHtml, isCard, picksHtml } from './statistics.js';
+import { cardHtml, isCard, picksHtml } from './statistics.js';
 import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
@@ -226,7 +226,7 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   // shelf, opens them.
   const open = c.opened.has(sh.id) || Boolean(c.query) || alone;
   // The statistics are many, so a closed theme's rows are drawn when it is opened (toggleShelf).
-  return `<section class="cn-shelf" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
+  return `<section class="cn-shelf${c.section === 'statistics' ? ' cn-shelf--compact' : ''}" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
     <h3 class="cn-shelf__head" id="cn-shelf-h-${esc(sh.id)}"><button type="button" class="cn-shelf__toggle" data-cn-shelf="${esc(sh.id)}" aria-expanded="${open}">
       <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${c.section === 'statistics' ? siteNumber(count) : plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
     <div class="cn-shelf__body"${open ? '' : ' hidden'}>
@@ -466,7 +466,6 @@ export function aboutHtml(about, { heading = '' } = {}) {
  * @param {CatalogueRow} s
  */
 export function panelHtml(c, s) {
-  if (isCard(s)) return cardPanelHtml(c, s);
   const sel = c.selectedMember(s);
   if (rowEditions(s).length > 1) return `${aboutHtml(s.about)}${pickerHtml(c, s, sel)}`;
   // A single map with no facts, versions, parts or council maps draws no empty block (its grid gap

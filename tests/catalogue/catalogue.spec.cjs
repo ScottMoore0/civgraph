@@ -1640,7 +1640,6 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   for (const s of census.slice(0, 20)) expect(await description(s.members[0].id)).toBe('');
   const one = row(page, census.find((x) => x.members.length === 1).id);
   await one.scrollIntoViewIfNeeded();
-  await one.locator('[data-cn-expand]').click();
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
   // The mechanism, with a description given to two maps of a row: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.

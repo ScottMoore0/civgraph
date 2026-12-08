@@ -1,6 +1,6 @@
 /**
- * A statistic's choices: the place, year and area its figures are shown for. The catalogue's card
- * and the map's legend both draw them (statisticChoicesHtml). Pure.
+ * A statistic's choices: the place, year and area its figures are shown for, drawn in the strip
+ * under the map (statistic-strip.mjs). Pure.
  *
  * A card (a catalogue row) holds one statistic for each combination that exists. Every option
  * carries the id of the statistic it leads to: the combination asked for, or the nearest one there
@@ -11,10 +11,12 @@ import { escapeHtml } from '../../../core/src/html.js';
 /** A statistic's place (index into PLACES), year or years, area type (index into the areas), whether it is a change, and its one short note. @typedef {[place: number, when: string, area: number, change: number, note?: string]} StatisticAt */
 /** @typedef {{ id: string, at: StatisticAt }} StatisticItem */
 /** An area type: its plain name, its official name and its size, 1 for counties and councils and more for smaller areas. @typedef {[name: string, official: string, size: number]} StatisticArea */
-/** One option of a choice: an empty id is a choice the card does not have. @typedef {{ id: string, label: string, change?: boolean }} ChoiceOption */
+/** One option of a choice: an empty id is a choice the card does not have. @typedef {{ id: string, label: string, short?: string, change?: boolean }} ChoiceOption */
 /** @typedef {{ id: string, places: ChoiceOption[], years: ChoiceOption[], areas: ChoiceOption[], note: string, official: string }} StatisticChoices */
 
 export const PLACES = Object.freeze(['Northern Ireland', 'Republic of Ireland', 'All Ireland']);
+/** The places as the strip shows them; the menu gives them in full. */
+const PLACES_SHORT = ['NI', 'ROI', 'All-island'];
 
 /** @param {string} when "2021", "2016–2022" */
 const endYear = (when) => Number(when.slice(-4));
@@ -75,6 +77,7 @@ export function statisticChoices(items, areas, id) {
   const here = items.filter((item) => item.at[0] === place);
   const places = PLACES.map((label, p) => ({
     label,
+    short: String(PLACES_SHORT[p]),
     id: p === place ? id : items.some((item) => item.at[0] === p) ? String(nearestStatistic(items, areas, { ...want, place: p })?.id) : '',
   }));
   const years = [...new Map(here.map((item) => [`${item.at[3]} ${item.at[1]}`, item.at])).values()]
@@ -110,26 +113,20 @@ export function statisticsToRemove(loaded, id, { from = '', compare = false } = 
 /** @param {unknown} value */
 const esc = (value) => escapeHtml(String(value ?? ''));
 
-/** "Northern Ireland, 2021, council". @param {StatisticChoices} c */
-export function choiceSummary(c) {
-  const of = (/** @type {ChoiceOption[]} */ list) => list.find((o) => o.id === c.id)?.label || '';
-  return [of(c.places), of(c.years), of(c.areas)].filter(Boolean).join(' · ');
-}
-
 /**
- * The three choices, each a menu whose options are statistics.
+ * The three choices, each a menu whose options are statistics. The menu lies unseen over its short
+ * text, so the text can be small without an iPhone zooming the page to the menu.
  * @param {StatisticChoices} c @param {string} name the subject, for a screen reader
  */
 export function statisticChoicesHtml(c, name) {
   /** @param {ChoiceOption} o */
   const option = (o) => `<option value="${esc(o.id)}"${o.id === c.id ? ' selected' : ''}${o.id ? '' : ' disabled'}>${esc(o.label)}</option>`;
-  /** @param {string} kind @param {string} label @param {string} options */
-  const choice = (kind, label, options) => `<label class="stat-choices__row"><span class="stat-choices__label">${label}</span><select class="stat-choices__select" data-statistic-choice="${kind}" data-from="${esc(c.id)}">${options}</select></label>`;
+  /** @param {string} kind @param {string} label @param {ChoiceOption[]} list @param {string} [options] */
+  const choice = (kind, label, list, options = list.map(option).join('')) => {
+    const now = list.find((o) => o.id === c.id);
+    return `<span class="stat-choices__choice"><select data-statistic-choice="${kind}" data-from="${esc(c.id)}" aria-label="${label}">${options}</select><span class="stat-choices__text" aria-hidden="true">${esc(now?.short || now?.label.replace(/, about .*/, '').replace('–', '⁠–⁠'))}</span></span>`;
+  };
   const changes = c.years.filter((y) => y.change);
   const years = c.years.filter((y) => !y.change).map(option).join('') + (changes.length ? `<optgroup label="Change between years">${changes.map(option).join('')}</optgroup>` : '');
-  return `<div class="stat-choices" role="group" aria-label="${esc(name)}">
-    ${choice('place', 'Place', c.places.map(option).join(''))}
-    ${choice('year', 'Year', years)}
-    ${choice('area', 'Area', c.areas.map(option).join(''))}
-  </div>`;
+  return `<div class="stat-choices" role="group" aria-label="${esc(name)}: place, year and area">${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`;
 }
