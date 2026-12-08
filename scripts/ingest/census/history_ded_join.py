@@ -23,6 +23,7 @@ import csv
 import difflib
 import itertools
 import math
+import os
 import re
 import sys
 import unicodedata
@@ -31,11 +32,12 @@ from pathlib import Path
 import geopandas
 import pandas
 
+from hist_census_paths import MAPS as ALL_MAPS
 from history_lib import by_area, whole
 
 HERE = Path(__file__).parent
-MAPS = Path('C:/Users/scomo/boundaries-website/data/maps/electoral-divisions')
-TABLE_VI = Path('D:/civgraph-intake/poor-law-unions-2026-11-01/ed-to-union-1911.csv')
+MAPS = ALL_MAPS / 'electoral-divisions'
+TABLE_VI = Path(os.environ.get('CENSUS_TABLE_VI', 'ed-to-union-1911.csv'))
 ACRE = 4046.8564224
 LAYERS = {
     1911: {'connacht': ('ConnachtElectoralDivisions1911.fgb', 'ED_NAME'),

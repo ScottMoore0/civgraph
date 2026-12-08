@@ -21,8 +21,8 @@ from xml.etree import ElementTree
 import openpyxl
 import pandas as pd
 
-SOURCES = os.environ.get('NI_STATS_SOURCES', 'D:/civgraph-intake/wave50-2026-12-08/sources/ni')
-MAIN_STATISTICS = os.environ.get('NI_STATS_2021', 'E:/Archive/GIS/Census/Census 2021 Complete')
+SOURCES = os.environ.get('NI_STATS_SOURCES', '')
+MAIN_STATISTICS = os.environ.get('NI_STATS_2021', '')
 CACHE = os.environ.get('NI_STATS_CACHE', 'tmp/ni-stats-cache')
 
 # The sheet that holds an area type, by census.

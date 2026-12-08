@@ -3,7 +3,7 @@
 Division and Small Area: the CSV files and the part file data/database/data-entries/roi.json.
 
 Figures: the CSO's Small Area Population Statistics (SAPS), CC BY 4.0, held in
-D:/cso-historical-reports (the file names are in SAPS below). The topics, with the columns each one
+the --reports folder (the file names are in SAPS below). The topics, with the columns each one
 adds up, are in roi-saps-topics.json. Area names, and the checks, come from the CSO PxStat mirror.
 
 A percentage is of the people or households who answered; "not stated" is left out of it and
@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -31,6 +32,8 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import shapely
+
+from hist_census_paths import MAPS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -587,11 +590,11 @@ def published_density(inputs):
 
 
 def add_inputs(ap):
-    ap.add_argument('--reports', default='D:/cso-historical-reports')
-    ap.add_argument('--pxstat', default='E:/from-D/cso-pxstat')
-    ap.add_argument('--maps', default='C:/Users/scomo/boundaries-website/data/maps')
-    ap.add_argument('--boundaries', default='D:/civgraph-intake/wave50-2026-12-08/sources/roi', help='map files that are only on R2')
-    ap.add_argument('--out', default='D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-roi')
+    ap.add_argument('--reports', required=True, help='the CSO SAPS files')
+    ap.add_argument('--pxstat', default=os.environ.get('CSO_PXSTAT_DIR'), required='CSO_PXSTAT_DIR' not in os.environ, help='the CSO PxStat mirror')
+    ap.add_argument('--maps', default=str(MAPS))
+    ap.add_argument('--boundaries', required=True, help='map files that are only on R2')
+    ap.add_argument('--out', required=True, help='the folder for the CSVs, outside the repository')
 
 
 def main():
