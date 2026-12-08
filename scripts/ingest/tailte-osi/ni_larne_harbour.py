@@ -20,8 +20,8 @@ its fields, except the AREA_* fields of a changed shape; verify() refuses any ot
 from __future__ import annotations
 
 import argparse
+import runpy
 import shutil
-import sqlite3
 import struct
 import sys
 import tempfile
@@ -35,6 +35,7 @@ from shapely.ops import transform, unary_union
 
 from ni_deds_newcastle_merge import CACHE, ED, ROOT, TO_IG, ogr
 
+open_sqlite_handle = runpy.run_path(str(ROOT / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 LG = ROOT / 'data' / 'maps' / 'local-government'
 BASE = 'NI_DEDs_1930.fgb'
 FILES = {  # published file -> (new file, the tile source's map id)
@@ -157,7 +158,7 @@ def rewrite(src: Path, out: Path, changes: dict) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         gpkg = str(Path(tmp) / 'work.gpkg')
         ogr('-f', 'GPKG', gpkg, str(src), '-nln', 'work', '-preserve_fid', '-lco', 'SPATIAL_INDEX=NO', '-lco', 'GEOMETRY_NAME=geom')
-        db = sqlite3.connect(gpkg)
+        db = open_sqlite_handle(gpkg)
         first = db.execute('SELECT min(fid) FROM work').fetchone()[0]
         for i, (geom, fields) in changes.items():
             blob = b'GP\x00\x01' + struct.pack('<i', 4326) + geom.wkb

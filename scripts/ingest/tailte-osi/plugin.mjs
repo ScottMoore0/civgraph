@@ -6,6 +6,7 @@ const ED = 'data/maps/electoral-divisions';
 const LG = 'data/maps/local-government';
 const CACHE = 'render/source-cache/vector-intake';
 // The files ni_larne_harbour.py writes, with the map whose tile source each one is.
+/** @type {Array<[file: string, mapId: string]>} */
 const LARNE = [
   [`${ED}/NorthernIrelandDEDs1926_v2.fgb`, 'deds-ni-1926'],
   [`${ED}/NI_DEDs_1930_v2.fgb`, 'ded-1925-06-24'],
