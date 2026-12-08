@@ -40,6 +40,7 @@ export default definePlugin({
     'explorer-bundle': { title: 'The Census Explorer data files (explorer/ holds its table lists)', argv: ['node', 'scripts/ingest/census/build-census-explorer-bundle.mjs'], network: true },
     // The Northern Ireland census maps (data/database/data-entries/ni.json).
     'ni-stats': { title: 'Census 2001, 2011 and 2021 maps: CSVs, map entries and checks from the held NISRA tables', argv: ['python', '-P', 'scripts/ingest/census/build_ni_stats.py'], outputs: [DERIVED, 'data/database/data-entries/ni.json'] },
+    'island-stats': { title: 'Census 2021 with 2022, and 2011, for the whole island: harmonised CSVs, map entries and checks (after ni-stats and the Republic\'s SAPS maps)', argv: ['python', '-P', 'scripts/ingest/census/build_island_stats.py'], outputs: ['data/database/data-entries/island.json'] },
     // Inventories and the approved-publication gate.
     'source-inventory': { title: 'The census source inventory (data/census/source-inventory/)', argv: ['node', 'scripts/ingest/census/build-census-source-inventory.mjs'], outputs: [INVENTORY] },
     'cso-failed-links': { title: 'The CSO historical reports\' failed-link report', argv: ['node', 'scripts/ingest/census/build-cso-failed-link-report.mjs'], outputs: [INVENTORY] },
@@ -64,7 +65,7 @@ export default definePlugin({
   // The historic censuses 1926-2011 on 2021 Data Zones (docs/census-historic-ni-data-zones.md):
   // research scripts whose outputs stay outside the repository; run by hand with --out.
   // verify_ni_stats.py and ni-stats-breaks.mjs go with the ni-stats step and are run by hand too.
-  research: ['verify_ni_stats.py', 'ni-stats-breaks.mjs', 'probe-nisra-throttle.mjs', 'hist_census_1926.py', 'hist_census_ocr.py', 'hist_census_parse.py',
+  research: ['verify_ni_stats.py', 'ni-stats-breaks.mjs', 'island-stats-breaks.mjs', 'probe-nisra-throttle.mjs', 'hist_census_1926.py', 'hist_census_ocr.py', 'hist_census_parse.py',
     'hist_census_religion.py', 'hist_census_crosswalk.py', 'hist_census_1971.py', 'hist_census_1981_towns.py',
     'hist_census_1991_2011.py', 'hist_census_series.py', 'hist_census_stock_series.py', 'hist_census_stock_test.py',
     // The townland census series 1841-1911 from the printed county volumes (private outputs, run by
@@ -75,5 +76,5 @@ export default definePlugin({
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],
-  data: ['explorer/', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-census-volumes.json'],
+  data: ['explorer/', 'ni-stats-breaks.json', 'ni-stats-checks.json', 'ni-stats-ward1993.json', 'island-stats-breaks.json', 'island-stats-report.json', 'island-stats-topics.json', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-census-volumes.json'],
 });

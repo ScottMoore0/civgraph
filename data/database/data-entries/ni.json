@@ -13584,6 +13584,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    125000,
+    150000,
+    175000,
+    200000,
+    225000
+   ],
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -13633,6 +13640,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    0.5,
+    1,
+    2,
+    5,
+    10
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "population-density",
    "topicLabel": "Population density",
@@ -13690,6 +13704,13 @@
     "column": "ResidentsBySex",
     "label": "usual residents"
    },
+   "breaks": [
+    50,
+    50.5,
+    51,
+    51.5,
+    52
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "female-share",
    "topicLabel": "Female population share",
@@ -13922,6 +13943,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    50000,
+    60000,
+    70000,
+    80000,
+    90000
+   ],
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -13971,6 +13999,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.4,
+    2.6,
+    2.8,
+    3
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "household-size",
    "topicLabel": "Average household size",
@@ -14156,6 +14190,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    66,
+    69.5,
+    71.5,
+    73,
+    74
+   ],
    "legendNote": "Shared ownership is not included. Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "owner-occupied",
    "topicLabel": "Owner-occupied households",
@@ -14213,6 +14254,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "social-rented",
    "topicLabel": "Social-rented households",
@@ -14270,6 +14318,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    7.5,
+    10,
+    12.5,
+    15,
+    17.5
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "private-rented",
    "topicLabel": "Private-rented households",
@@ -14454,6 +14509,13 @@
     "column": "HouseholdsByCars",
     "label": "households"
    },
+   "breaks": [
+    16,
+    18,
+    19.5,
+    21,
+    24
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "no-car",
    "topicLabel": "Households with no car or van",
@@ -14511,6 +14573,12 @@
     "column": "ResidentsByBirthplace",
     "label": "usual residents"
    },
+   "breaks": [
+    86,
+    88,
+    90,
+    92
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "born-in-ni",
    "topicLabel": "Born in Northern Ireland",
@@ -15449,6 +15517,13 @@
     "column": "Aged3AndOverByIrish",
     "label": "usual residents aged 3 and over"
    },
+   "breaks": [
+    4,
+    7,
+    10,
+    14,
+    16
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "irish-knowledge",
    "topicLabel": "Some ability in Irish",
@@ -15506,6 +15581,13 @@
     "column": "Aged3AndOverByUlsterScots",
     "label": "usual residents aged 3 and over"
    },
+   "breaks": [
+    5,
+    6,
+    7.5,
+    9.5,
+    15
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "ulster-scots-knowledge",
    "topicLabel": "Some ability in Ulster-Scots",
@@ -15689,6 +15771,12 @@
     "column": "ResidentsByDisability",
     "label": "usual residents"
    },
+   "breaks": [
+    20,
+    22,
+    24,
+    26
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "limiting-condition",
    "topicLabel": "Day-to-day activities limited",
@@ -15746,6 +15834,13 @@
     "column": "Aged5AndOverByCare",
     "label": "usual residents aged 5 and over"
    },
+   "breaks": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "unpaid-care",
    "topicLabel": "Provides unpaid care",
@@ -15803,6 +15898,13 @@
     "column": "Aged16AndOverByQualification",
     "label": "usual residents aged 16 and over"
    },
+   "breaks": [
+    22.5,
+    25,
+    27.5,
+    30,
+    32.5
+   ],
    "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "no-quals",
    "topicLabel": "No qualifications",
@@ -15860,6 +15962,12 @@
     "column": "Aged16AndOverByQualification",
     "label": "usual residents aged 16 and over"
    },
+   "breaks": [
+    20,
+    25,
+    30,
+    35
+   ],
    "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "level-4-plus",
    "topicLabel": "Level 4+ qualifications",
@@ -16357,6 +16465,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    15000,
+    20000,
+    25000,
+    30000
+   ],
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -16653,6 +16767,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    6000,
+    8000,
+    10000,
+    12000,
+    14000
+   ],
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -16702,6 +16823,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.4,
+    2.6,
+    2.8,
+    3
+   ],
    "legendNote": "Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.",
    "topic": "household-size",
    "topicLabel": "Average household size",
@@ -24910,6 +25037,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    1000,
+    2000,
+    5000,
+    10000,
+    20000
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "population",
@@ -24968,6 +25102,12 @@
     "column": "ResidentsBySex",
     "label": "usual residents"
    },
+   "breaks": [
+    50,
+    51,
+    52,
+    53
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "female-share",
@@ -25208,6 +25348,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "households",
@@ -25260,6 +25407,11 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.4,
+    2.6,
+    2.8
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "household-size",
@@ -25447,6 +25599,12 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    50,
+    60,
+    70,
+    80
+   ],
    "legendNote": "Shared ownership is not included. Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "owner-occupied",
@@ -25505,6 +25663,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "social-rented",
@@ -25563,6 +25728,12 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    10,
+    15,
+    20,
+    25
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "private-rented",
@@ -25751,6 +25922,13 @@
     "column": "HouseholdsByCars",
     "label": "households"
    },
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "no-car",
@@ -25809,6 +25987,13 @@
     "column": "ResidentsByBirthplace",
     "label": "usual residents"
    },
+   "breaks": [
+    84,
+    87.5,
+    89.5,
+    91,
+    92.5
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "born-in-ni",
@@ -26761,6 +26946,13 @@
     "column": "Aged3AndOverByIrish",
     "label": "usual residents aged 3 and over"
    },
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "irish-knowledge",
@@ -26819,6 +27011,13 @@
     "column": "Aged3AndOverByUlsterScots",
     "label": "usual residents aged 3 and over"
    },
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "ulster-scots-knowledge",
@@ -27007,6 +27206,13 @@
     "column": "ResidentsByDisability",
     "label": "usual residents"
    },
+   "breaks": [
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "limiting-condition",
@@ -27065,6 +27271,13 @@
     "column": "Aged5AndOverByCare",
     "label": "usual residents aged 5 and over"
    },
+   "breaks": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
    "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "unpaid-care",
@@ -27123,6 +27336,13 @@
     "column": "Aged16AndOverByQualification",
     "label": "usual residents aged 16 and over"
    },
+   "breaks": [
+    20,
+    24,
+    27,
+    30,
+    34
+   ],
    "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "no-quals",
@@ -27181,6 +27401,13 @@
     "column": "Aged16AndOverByQualification",
     "label": "usual residents aged 16 and over"
    },
+   "breaks": [
+    18,
+    22,
+    25,
+    29,
+    35
+   ],
    "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA built the settlement figures from 100 m grid squares.",
    "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
    "topic": "level-4-plus",
@@ -33262,6 +33489,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    125000,
+    150000,
+    175000,
+    200000,
+    225000
+   ],
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -33317,6 +33551,13 @@
     "column": "ResidentsBySex",
     "label": "usual residents"
    },
+   "breaks": [
+    50,
+    50.5,
+    51,
+    51.5,
+    52
+   ],
    "legendNote": "Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "female-share",
    "topicLabel": "Female population share",
@@ -33549,6 +33790,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    50000,
+    60000,
+    70000,
+    80000,
+    90000
+   ],
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -33598,6 +33846,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.4,
+    2.6,
+    2.8,
+    3
+   ],
    "topic": "household-size",
    "topicLabel": "Average household size",
    "theme": "households",
@@ -33781,6 +34035,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    66,
+    69.5,
+    71.5,
+    73,
+    74
+   ],
    "legendNote": "Shared ownership is not included. Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "owner-occupied",
    "topicLabel": "Owner-occupied households",
@@ -33838,6 +34099,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
    "legendNote": "In 2001 households living rent free were counted with their landlord. Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "social-rented",
    "topicLabel": "Social-rented households",
@@ -33895,6 +34163,13 @@
     "column": "HouseholdsByTenure",
     "label": "households"
    },
+   "breaks": [
+    7.5,
+    10,
+    12.5,
+    15,
+    17.5
+   ],
    "legendNote": "In 2001 households living rent free were counted with their landlord. Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "private-rented",
    "topicLabel": "Private-rented households",
@@ -34015,6 +34290,13 @@
     "column": "HouseholdsByCars",
     "label": "households"
    },
+   "breaks": [
+    16,
+    18,
+    19.5,
+    21,
+    24
+   ],
    "legendNote": "Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "no-car",
    "topicLabel": "Households with no car or van",
@@ -34072,6 +34354,12 @@
     "column": "ResidentsByBirthplace",
     "label": "usual residents"
    },
+   "breaks": [
+    86,
+    88,
+    90,
+    92
+   ],
    "legendNote": "Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "born-in-ni",
    "topicLabel": "Born in Northern Ireland",
@@ -34690,6 +34978,13 @@
     "column": "Aged3AndOverByIrish",
     "label": "usual residents aged 3 and over"
    },
+   "breaks": [
+    4,
+    7,
+    10,
+    14,
+    16
+   ],
    "legendNote": "Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.",
    "topic": "irish-knowledge",
    "topicLabel": "Some ability in Irish",
@@ -34869,6 +35164,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    15000,
+    20000,
+    25000,
+    30000
+   ],
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -35165,6 +35466,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    6000,
+    8000,
+    10000,
+    12000,
+    14000
+   ],
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -35214,6 +35522,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.4,
+    2.6,
+    2.8,
+    3
+   ],
    "topic": "household-size",
    "topicLabel": "Average household size",
    "theme": "households",
@@ -36203,6 +36517,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    3000,
+    3300,
+    3600,
+    4000,
+    4750
+   ],
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -36314,6 +36635,13 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    1100,
+    1250,
+    1400,
+    1600,
+    1900
+   ],
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -36363,6 +36691,12 @@
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
+   "breaks": [
+    2.25,
+    2.5,
+    2.75,
+    3
+   ],
    "topic": "household-size",
    "topicLabel": "Average household size",
    "theme": "households",
