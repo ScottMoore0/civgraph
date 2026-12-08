@@ -17,8 +17,8 @@ Republic's column names:
 - density in people per km2: the residents over NISRA's area (MS-A14), or NISRA's density by Small Area
 - religion as a share of people who answered, because the Republic leaves "not stated" out
 - homes owned include shared ownership, as in the joint table CPNI34 (the Republic has no such answer)
-- White includes Irish Travellers and Roma, as the Republic's question does; Asian leaves out Arab,
-  which the Republic's small-area table counts under "other" (the joint table CPNI14 puts it under Asian)
+- White includes Irish Travellers; Roma and Arab are in neither White nor Asian, because the Republic's
+  small-area table T2_2 counts both under "other" (the joint table CPNI14 puts Arab under Asian)
 
 Sources: NISRA, Open Government Licence v3.0; CSO, CC BY 4.0 (files named in ni_stats_sources.py and
 build_roi_saps.py). Joint tables CPNI*: CSO PxStat, CC BY 4.0. The joint report on 2011 is not used.
@@ -57,7 +57,7 @@ SIZES = {
 }
 # Counted by NISRA inside the 2014 boundaries, so not estimates on the 2011 district and DEA maps.
 EXACT_2011 = {'population', 'population-density', 'age-65-plus'}
-ESTIMATE = 'Northern Ireland: estimate. NISRA fitted whole 2011 Small Areas to the 2014 boundaries.'
+ESTIMATE = 'NI figures are an estimate: NISRA fitted whole 2011 Small Areas to the 2014 boundaries.'
 JOINT_SHARES = {  # topic: (joint table, its categories, what its total is called or None to add up the rest, "not stated")
     'born-outside-ireland-uk': ('CPNI17', ['Rest of Europe(1)', 'Asia (1) & Middle East (1)', 'Rest of the World (1)', 'Africa(1)'], None, None),
     'good-health': ('CPNI24', ['General health - Very good', 'General health - Good'], 'General health - All', 'Not stated'),
@@ -139,7 +139,7 @@ def northern_ireland(year, area):
         area, 'ks402ni', {'Owned': ['Owns outright', 'Owns with a mortgage or loan', 'Shared ownership'],
                           'SocialRented': ['Northern Ireland Housing Executive', 'Housing association or charitable trust'],
                           'PrivateRented': ['Private landlord or letting agency', 'Rented from: Other']}))
-    shares('answers', 'EthnicityAnswered', by_code(area, 'PEOPLE', 'ETHNIC_GROUP_INTERMEDIATE', {'White': '1 2 3', 'Asian': '4 5 6 7 9', 'Black': '10 11'}) if now else by_column(
+    shares('answers', 'EthnicityAnswered', by_code(area, 'PEOPLE', 'ETHNIC_GROUP_INTERMEDIATE', {'White': '1 2', 'Asian': '4 5 6 7 9', 'Black': '10 11'}) if now else by_column(
         area, 'ks201ni', {'White': [': White', ': Irish Traveller'],
                           'Asian': [': Chinese', ': Indian', ': Pakistani', ': Bangladeshi', ': Other Asian'],
                           'Black': [': Black Caribbean', ': Black African', ': Black other']}))
@@ -147,7 +147,7 @@ def northern_ireland(year, area):
 
 
 def republic_white(data, year, area):
-    """The Republic's whole White group (Irish, Irish Traveller, Roma, other), which no CSV of the roi stream adds up."""
+    """The Republic's whole White group (Irish, Irish Traveller, other White), which no CSV of the roi stream adds up."""
     frame = data[(year, area)]
     out = frame[[c for c in ('Name', 'ElectoralDivision') if c in frame]].copy()
     out.insert(0, 'Code', out.index.astype(str))
@@ -171,7 +171,8 @@ def joint(inputs, code):
 
 
 def joint_shares(inputs, wanted):
-    """{topic: {table, ni, roi, island}}: the joint tables' percentages, of those who answered."""
+    """{topic: {table, ni, roi, island}}: the joint tables' percentages, of those who answered. Arab is
+    taken out of their Asian group with the counts of MS-B01 and F5007."""
     out = {}
     for key, (code, parts, whole, missing) in JOINT_SHARES.items():
         if key not in wanted:
@@ -185,7 +186,10 @@ def joint_shares(inputs, wanted):
         counts = {}
         for place, row in cells.items():
             base = row[whole] if whole else sum(row.values())
-            counts[place] = (sum(row[p] for p in parts), base - (row[missing] if missing else 0))
+            arab = 0
+            if key == 'asian':
+                arab = main_statistics('b01', 'ni')['Arab'].iloc[0] if place == 'Northern Ireland' else next(v for k, v in joint(inputs, 'F5007').items() if k[2:] == ('Arab', 'All citizenships'))
+            counts[place] = (sum(row[p] for p in parts) - arab, base - (row[missing] if missing else 0))
         island = [sum(c[i] for c in counts.values()) for i in (0, 1)]
         out[key] = {'table': code, **{name: round(100 * n / d, 2) for name, (n, d) in (('ni', counts['Northern Ireland']), ('roi', counts['Ireland']), ('island', island))}}
     return out
@@ -249,7 +253,7 @@ def part_csvs(topic, year, size):
     area, sides = SIZES[size]
     ni_area = sides[year][0]
     republic = f'{CSV_DIR}/island/roi-{year}-{area}-white.csv' if topic['roi'] == 'white' else f"{CSV_DIR}/roi/census-{year}-{area}-{topic['roi']}.csv"
-    own = topic['ni'] in ('people', 'answers') and topic.get('niFile', 'island') == 'island'
+    own = topic['ni'] in ('people', 'answers')
     north = f"{CSV_DIR}/island/ni-{NI_YEAR[year]}-{ni_area}-{topic['ni']}.csv" if own else f"{CSV_DIR}/ni-{NI_YEAR[year]}-{topic['ni']}-{ni_area}.csv"
     return republic, north
 
@@ -259,7 +263,7 @@ def note_of(topic, year, size, notes, missing):
     ni_year = NI_YEAR[year]
     out = [f'NISRA {ni_year}, CSO {year}.']
     for note in topic['notes']:
-        text = notes.get(note, note)
+        text = note if isinstance(note, dict) else notes.get(note, note)
         out.append(text if isinstance(text, str) else text[year])
     if missing:
         out.append(missing)
@@ -374,7 +378,8 @@ def main():
                 county, district = (tables.get(csv) for csv in part_csvs(topic, year, 'county-lgd'))
                 share = lambda f: f"{100 * f[topic['missing']].sum() / (f[topic['missing']].sum() + f[topic['base']].sum()):.1f}%" if topic['missing'] in f else None  # noqa: E731
                 ni_share = share(district)
-                missing = f"Not stated, and left out: {f'{ni_share} in Northern Ireland, ' if ni_share else ''}{share(county)} in the Republic."
+                missing = (f'Religion not stated, left out: {ni_share} in NI, {share(county)} in the Republic.' if ni_share
+                           else f'No answer: {share(county)} in the Republic, left out; filled in by NISRA in NI.')
             note, estimate = note_of(topic, year, size, notes, missing)
             key = f"{topic['key']}|{size}"
             entries.append(entry_for(topic, year, size, csvs, limits[key], spreads[key], note, estimate))

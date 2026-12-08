@@ -60,11 +60,16 @@ test('the areas add up to the census: the same at every size of area, within NIS
 });
 
 test('the country and island percentages are those of the joint CSO and NISRA tables', () => {
+  // Three joint tables leave visitors out, and our Republic figures count everyone present. The 58,657
+  // visitors who gave a religion were 42% Catholic, so our Catholic share is 73.7%, not 74.09%.
+  const visitors = /** @type {Record<string, number>} */ ({ catholic: 0.4, 'no-religion': 0.14, 'good-health': 0.06 });
+  assert.equal(Object.keys(report.joint).length, 10);
   for (const [key, joint] of Object.entries(report.joint)) {
     const ours = report.totals[key]['2022']['county-lgd'];
-    // The joint religion, health and tenure tables count usual residents and all private households; our
-    // Republic figures count people present and permanent homes.
-    for (const place of ['ni', 'roi', 'island']) assert.ok(Math.abs(ours[place][2] - joint[place]) <= 0.35, `${key} ${place}: ${ours[place][2]}, joint ${joint[place]}`);
+    for (const place of ['ni', 'roi', 'island']) {
+      const most = place === 'ni' ? 0.011 : visitors[key] ?? 0.011;
+      assert.ok(Math.abs(ours[place][2] - joint[place]) <= most, `${key} ${place}: ${ours[place][2]}, joint ${joint[place]}`);
+    }
   }
   const { 'CPNI12 household size': size, 'CPNI02 Republic': ages } = report.againstJointTables;
   assert.deepEqual(size, { areas: 42, largestGap: 0 });
