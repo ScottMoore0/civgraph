@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { parseCsv } from '../../packages/map/src/census-overlay.mjs';
+import { parseCsv } from '@civgraph/map/census-overlay.mjs';
 import { REPO_PATHS, REPO_ROOT } from '@civgraph/config/node';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
