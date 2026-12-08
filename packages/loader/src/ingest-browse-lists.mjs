@@ -186,7 +186,7 @@ export function ingestBrowseLists(db, { root = REPO_ROOT } = {}) {
       const stood = Number(item['totals']?.stood) || 0;
       docs.push({
         type: 'persons', slug: row.slug, label: String(item['name'] || item['title'] || row.slug),
-        aliases: [...names(item['names']), ...names(item['formalNames'])],
+        aliases: [...new Set([...names(item['names']), ...names(item['formalNames']), ...names(item['knownAliases'])])],
         detail: facts([names(item['parties']).slice(0, 2).join(', ')]),
         yearFrom: year(item['firstYear']), yearTo: year(item['lastYear']), boost: scaled(elected * 10 + stood),
       });
