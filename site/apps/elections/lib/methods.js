@@ -11,6 +11,7 @@
  * unit test elections-app-methods.test.mjs.
  */
 import { escapeHtml as esc } from '../../../pkg/core/src/html.js';
+import { bodiesWithPagesOnlyContests } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 
 /** The methods page's address. */
 export const METHODS_URL = '/elections/methods/';
@@ -219,14 +220,15 @@ export const SEAT_TEST_TEXT = Object.freeze({
 
 /**
  * The rows of the transfer model's test table (the extracts' transfer table `bodies`): each body
- * tested, with the seats each estimate gave to the wrong party, the most seats first.
+ * tested, with the seats each estimate gave to the wrong party, the most seats first. A body with
+ * contests out of the tools (the registry's pagesOnly) is left out, as stvModel leaves it out.
  * @param {{ bodies?: Record<string, { backtest: { contests: number, seats: number, model: number, firstPreferences: number }, shown: boolean }> } | null} table
  * @param {(slug: string) => string} nameOf
  * @returns {Array<{ slug: string, name: string, contests: number, seats: number, model: number, quotas: number, used: boolean }>}
  */
 export function seatTestRows(table, nameOf) {
   return Object.entries(table?.bodies || {})
-    .filter(([, b]) => b.backtest.contests > 0)
+    .filter(([slug, b]) => b.backtest.contests > 0 && !bodiesWithPagesOnlyContests.includes(slug))
     .map(([slug, b]) => ({ slug, name: nameOf(slug), contests: b.backtest.contests, seats: b.backtest.seats, model: b.backtest.model, quotas: b.backtest.firstPreferences, used: !!b.shown }))
     .sort((a, b) => b.seats - a.seats || a.name.localeCompare(b.name));
 }

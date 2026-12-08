@@ -14,6 +14,7 @@
  */
 import { NO_PARTY_KEY, quotaSeats, seatsByParty, simulateStv, weightLookup } from '../../../pkg/core/src/stv-model.mjs';
 import { anchoredSeats } from '../../../pkg/core/src/seat-projection.mjs';
+import { bodiesWithPagesOnlyContests } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 
 /** The swingometer's words about its base (keys of data/i18n/strings/elections.txt, R10). */
 export const SWING_WORDS = Object.freeze({
@@ -82,14 +83,16 @@ export const allocate = quotaSeats;
 
 /**
  * The transfer model of an election, from the extracts' transfer table: its weights, when its
- * body's back-test is better than quotas of first preferences (`shown`); else null.
+ * body's back-test is better than quotas of first preferences (`shown`); else null. Null too for a
+ * body with contests out of the tools (the registry's pagesOnly: the Seanad's panels), where the
+ * test and the estimate would cover only the rest of its seats (owner question 51, 8 Dec 2026: held).
  * @param {import('./tables.js').TransfersTable | null} table
  * @param {{ key: string, bodySlug: string }} el
  * @returns {StvModel | null}
  */
 export function stvModel(table, el) {
   const weights = table?.elections?.[el.key];
-  if (!weights || !table?.bodies?.[el.bodySlug]?.shown) return null;
+  if (!weights || !table?.bodies?.[el.bodySlug]?.shown || bodiesWithPagesOnlyContests.includes(el.bodySlug)) return null;
   return { weightsOf: weightLookup([weights]) };
 }
 
