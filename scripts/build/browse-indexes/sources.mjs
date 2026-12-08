@@ -1,6 +1,7 @@
 // Stage: books, data entries, maps, elections and external sources -> Browse source records.
 import { normalizeLinks } from '../../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../../lib/source-availability.mjs';
+import { statisticCsvs } from '@civgraph/map/census-overlay.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
@@ -148,7 +149,7 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       thumbnail: thumbnailForCandidates(thumbnailIds, [entry.layerId, entry.mapId, entry.sourceMapId, entry.geography, entry.id], entry.title || entry.name || id, 'table'),
       license: entry.source?.licence?.short || entry.source?.licence?.name || null,
       references: normalizeReferences(entry.references || entry.sources || entry.source),
-      downloads: normalizeLinks([entry.downloads, entry.sourceDownload, entry.file, entry.files, entry.csv ? `${CDN_BASE}/${String(entry.csv).replace(/^\/+/, '')}` : null].filter(Boolean)),
+      downloads: normalizeLinks([entry.downloads, entry.sourceDownload, entry.file, entry.files, ...statisticCsvs(entry).map((file) => `${CDN_BASE}/${file}`)].filter(Boolean)),
       browseUrl: `/browse/sources/${encodeURIComponent(slugify(id))}`
     }));
   }

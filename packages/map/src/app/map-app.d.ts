@@ -415,6 +415,8 @@ export interface MapApp {
   /** entity-bridge.js */
   openElectionEntityDetailInCatalogue(kind: string | undefined, key: string | undefined, options?: { label?: string | undefined; fromHistory?: boolean; focus?: boolean }): Promise<boolean>;
   /** sources.js */
+  openMapDetails(mapId: string): void;
+  /** sources.js */
   bindActiveLayerSourceButtons(): void;
   /** sources.js */
   renderSourcePanel(): Promise<void>;

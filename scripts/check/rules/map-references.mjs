@@ -5,10 +5,10 @@
  *   references: [{ label, url?, note? }, ...]
  *
  * The maps database (data/database/maps.json), the renderer's layer records
- * (render/metadata/maps-test.json) and the census statistics (data/database/data-entries.json)
+ * (render/metadata/maps-test.json) and the census statistics (data/database/data-entries/*.json)
  * all cite their sources this way, and the map's sources panel and Browse show them as written.
  *
- * Fails when, in any of the three files:
+ * Fails when, in any of the files:
  *   - `references` is not an array of objects, or an entry has a key other than label/url/note;
  *   - a label is missing or empty, or has stray spaces (leading, trailing or doubled);
  *   - a url is not one http(s) address without spaces, or a note is present but empty;
@@ -22,11 +22,12 @@
  * and the check then passes.
  *
  *   node scripts/check/rules/map-references.mjs           check
- *   node scripts/check/rules/map-references.mjs --write   normalise the three files
+ *   node scripts/check/rules/map-references.mjs --write   normalise the files
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { partFiles } from '@civgraph/registries/data-entries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const KEYS = ['label', 'url', 'note'];
@@ -161,12 +162,13 @@ export function normaliseReferences(refs, { sourceNotes } = {}) {
   return list;
 }
 
-// ---- the three files
+// ---- the files
 /** @type {{ rel: string, list: (d: Record<string, ReferencingRecord[] | undefined>) => ReferencingRecord[] | undefined, write: (d: unknown, raw: string) => string }[]} */
 const FILES = [
   { rel: 'data/database/maps.json', list: (d) => d['maps'], write: (d) => `${JSON.stringify(d, null, 2)}\n` },
   { rel: 'render/metadata/maps-test.json', list: (d) => d['layers'], write: (d) => `${JSON.stringify(d, null, 2)}\n` },
-  { rel: 'data/database/data-entries.json', list: (d) => d['dataEntries'], write: (d, raw) => JSON.stringify(d) + (raw.endsWith('\n') ? '\n' : '') },
+  // The census statistics are written in their part files; npm run build:data-entries joins them.
+  ...partFiles(ROOT).map((rel) => ({ rel, list: (/** @type {Record<string, ReferencingRecord[] | undefined>} */ d) => d['dataEntries'], write: (/** @type {unknown} */ d) => `${JSON.stringify(d, null, 1)}\n` })),
 ];
 
 /**

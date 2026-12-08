@@ -38,9 +38,8 @@ export const LEGEND_SAMPLE = {
   },
   statistics: [{
     id: 'census-1911-population',
-    entry: { name: 'Population, 1911', source: { title: 'Census of Ireland, 1911' }, noFigureNote: 'No figure printed for this area.' },
+    name: 'Population, 1911', title: 'Population, 1911', credit: 'Census of Ireland', noFigure: true, notes: ['No figure printed for this area.'],
     classes: ramp.slice(0, 4).map((colour, i) => ({ colour, label: `${i * 500}–${i * 500 + 499}`, count: 10 + i })),
-    licence: { short: 'OGL', name: 'Open Government Licence' },
   }],
   layers: [
     { id: 'townlands-1911', name: 'Townlands, 1911', colour: MAP_COLOURS.layerLine, role: 'older' },

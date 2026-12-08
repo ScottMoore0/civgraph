@@ -273,6 +273,13 @@ export class UiWiringMethods {
     // addToHistory false and makes no entry.
     const showDetail = uiController.showCatalogueDetailView.bind(uiController);
     uiController.showCatalogueDetailView = (partOrMapId, addToHistory = true) => {
+      // A statistic asked for before the statistics are fetched opens once they are.
+      if (partOrMapId && !dataService.maps?.dataEntries && !dataService.getMapById(partOrMapId)) {
+        dataService.ensureStatistics(partOrMapId).then(() => {
+          if (dataService.getMapById(partOrMapId)) uiController.showCatalogueDetailView(partOrMapId, addToHistory);
+        });
+        return;
+      }
       // A part's page is its map's (data-service.js detailPageId), and so is the address it leaves.
       const mapId = partOrMapId && dataService.detailPageId(partOrMapId);
       if (addToHistory && mapId !== this.currentDetailMapId) this.beginNavigation(`Details: ${this.mapLabel(mapId)}`);
