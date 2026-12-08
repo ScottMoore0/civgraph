@@ -46,7 +46,7 @@
  * @typedef {{ classId: string, className: string, scope: string | null, parentId?: string }} MapClassInfo
  * @typedef {{ id?: string | undefined, mapId?: string, name?: string | undefined, title?: string, label?: string, parentName?: string, date?: string }} MapTitleSource
  * @typedef {{
- *   id?: string, slug?: string, name?: string, title?: string, hidden?: boolean, csv?: string, geography?: string, region?: string,
+ *   id?: string, slug?: string, name?: string, title?: string, hidden?: boolean, csv?: string, geography?: string, parts?: { geography: string, csv?: string }[], period?: string, region?: string,
  *   year?: string | number, date?: string, category?: string, categoryName?: string, group?: string, description?: string,
  *   provider?: unknown, providers?: unknown, credits?: unknown, credit?: unknown, keywords?: unknown,
  *   mapId?: string, layerId?: string, sourceMapId?: string,

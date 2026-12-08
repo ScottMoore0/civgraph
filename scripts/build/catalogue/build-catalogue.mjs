@@ -44,7 +44,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * A record as records.mjs loads it, with the fields this build reads given their maps.json shapes.
  * @typedef {import('./records.mjs').CatalogueRecord & {
- *   date?: unknown, dateEffective?: unknown, dateKind?: string, dateNote?: unknown, geography?: string, bounds?: unknown,
+ *   parts?: { geography: string }[], date?: unknown, dateEffective?: unknown, dateKind?: string, dateNote?: unknown, geography?: string, bounds?: unknown,
  *   cloneOf?: string, parentId?: string, aliasOf?: string, variants?: { id: string }[], placeholder?: unknown, csv?: unknown,
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
  *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
@@ -205,7 +205,11 @@ const round = (/** @type {number} */ n) => Math.round(n * 1e4) / 1e4;
  */
 function boundsOf(m) {
   // A census statistic is drawn on its geography, so it covers what that map covers.
-  if (m.origin === 'data' && m.geography && mapById.has(m.geography)) return boundsOf(/** @type {MapRecord} */ (mapById.get(m.geography))); // has() was checked in the same condition
+  if (m.origin === 'data') {
+    const boxes = (m.parts || [{ geography: m.geography || '' }]).map((part) => mapById.get(part.geography)).map((map) => (map ? boundsOf(map) : null));
+    const found = /** @type {[number, number, number, number][]} */ (boxes.filter(Boolean));
+    return found.length ? [Math.min(...found.map((b) => b[0])), Math.min(...found.map((b) => b[1])), Math.max(...found.map((b) => b[2])), Math.max(...found.map((b) => b[3]))] : null;
+  }
   const b = layerBySource.get(m.id)?.bounds || m.bounds;
   if (Array.isArray(b) && b.length === 4 && b.every(Number.isFinite)) return b.map(round);
   if (!Array.isArray(b) || b.length !== 2) return null;
@@ -229,7 +233,7 @@ for (const l of read('render/metadata/maps-test.json').layers || []) {
   for (const k of [l.id, l.sourceMapId, l.migration?.sourceMapId, l.parentId]) if (k) drawable.add(k);
 }
 const statusOf = (/** @type {MapRecord} */ m) => (m.placeholder ? 'placeholder'
-  : m.origin === 'data' && !(m.csv && drawable.has(m.geography)) ? 'placeholder'
+  : m.origin === 'data' && !(m.csv && (m.parts || [{ geography: m.geography }]).every((part) => drawable.has(part.geography))) ? 'placeholder'
     : m.incomplete ? 'incomplete' : 'ready');
 const providers = (/** @type {MapRecord} */ m) => (Array.isArray(m.provider) ? m.provider : m.provider ? [m.provider] : []).map(String);
 // A map with no licence of its own takes its source map's, or its providers' standing licence

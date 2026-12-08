@@ -9,6 +9,7 @@
   },
   "$defs": {
     "text": { "type": "string", "minLength": 1 },
+    "csv": { "type": "string", "pattern": "^data/[^ ]+[.]csv$" },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "entry": {
       "type": "object",
@@ -22,7 +23,24 @@
         "category": { "$ref": "#/$defs/text" },
         "description": { "const": "", "description": "No written descriptions (owner's rule)." },
         "geography": { "$ref": "#/$defs/text", "description": "The boundary map the figures are drawn on (a maps.json id or a variant's)." },
-        "csv": { "type": "string", "pattern": "^data/[^ ]+[.]csv$" },
+        "csv": { "$ref": "#/$defs/csv" },
+        "parts": {
+          "type": "array",
+          "minItems": 2,
+          "description": "For a grouped map (eds-2022: four provinces): the boundary maps it is made of. geography is then the grouped map. A part takes the entry's csv, joinKey, csvKeyColumn and joinCrosswalk unless it gives its own.",
+          "items": {
+            "type": "object",
+            "required": ["geography"],
+            "additionalProperties": false,
+            "properties": {
+              "geography": { "$ref": "#/$defs/text" },
+              "joinKey": { "$ref": "#/$defs/text" },
+              "csv": { "$ref": "#/$defs/csv" },
+              "csvKeyColumn": { "$ref": "#/$defs/text" },
+              "joinCrosswalk": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
         "joinKey": { "$ref": "#/$defs/text" },
         "csvKeyColumn": { "$ref": "#/$defs/text" },
         "joinCrosswalk": { "$ref": "#/$defs/text" },

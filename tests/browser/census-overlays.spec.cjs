@@ -96,6 +96,46 @@ test.describe('census statistic overlays', () => {
     }
   });
 
+  test('a statistic on a grouped map is one map: four provinces, one legend, one switch', async ({ page }) => {
+    // Made-up figures: each Electoral Division's OBJECTID, modulo 100.
+    const id = 'roi-2022-made-up-ed';
+    await page.route('**/data/database/data-entries.json*', async (route) => {
+      const doc = await (await route.fetch()).json();
+      doc.dataEntries.push({
+        ...doc.dataEntries.find((e) => e.id === 'data-2021-no-car-lgd'), id, slug: id, name: 'Made-up figures', geography: 'eds-2022',
+        csv: 'data/census/derived/made-up.csv', joinKey: 'OBJECTID', csvKeyColumn: 'Code', valueColumn: 'X',
+        parts: ['connacht', 'leinster', 'munster', 'ulster'].map((province) => ({ geography: `eds-${province}-2022` }))
+      });
+      await route.fulfill({ json: doc });
+    });
+    await page.route('**/made-up.csv', (route) => route.fulfill({
+      contentType: 'text/csv', headers: { 'access-control-allow-origin': '*' }, body: `Code,X\n${Array.from({ length: 4000 }, (_, i) => `${i},${i % 100}`).join('\n')}`
+    }));
+    await page.goto(`/maps/#layers=${id}`);
+    await page.waitForFunction((layerId) => window.__civgraphTest2?.mapController?.getLayerState?.(layerId)?.censusOverlay, id, { timeout: 90000 });
+    const drawn = () => page.evaluate(async () => {
+      const mc = window.__civgraphTest2.mapController;
+      await mc.waitUntilSettled({ timeoutMs: 25000 }).catch(() => {});
+      return [...mc.layerStates.keys()].map((key) => mc.map.queryRenderedFeatures({ layers: [`${mc.mainToTest.get(key)}-fill`] }).length > 0);
+    });
+    expect(await drawn()).toEqual([true, true, true, true]);
+    await expect(page.locator('[data-census-legend]')).toHaveCount(1);
+    await expect(page.locator('.active-layer-item')).toHaveCount(1);
+    const counts = await page.evaluate((layerId) => window.__civgraphTest2.mapController.getCensusOverlayLegend(layerId), id);
+    expect(counts.areaCount).toBe(4000);
+
+    // Athlone: a click answers with the statistic, whichever province's map is under it.
+    await page.evaluate(() => window.__civgraphTest2.mapController.map.jumpTo({ center: [-8.3, 53.4], zoom: 10 }));
+    await drawn();
+    const box = await page.locator('#map').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.locator('#featureInfoContent [data-census-value]')).toHaveText(/^\d+(\.\d+)?%$/, { timeout: 15000 });
+
+    await page.evaluate((layerId) => window.__civgraphTest2.app.unloadMap(layerId), id);
+    expect(await drawn()).toEqual([]);
+    await expect(page.locator('[data-census-legend]')).toHaveCount(0);
+  });
+
   test('the catalogue offers a statistic to add, not "To be added"', async ({ page }) => {
     await page.goto('/maps/');
     await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 90000 });
