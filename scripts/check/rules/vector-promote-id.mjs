@@ -77,7 +77,6 @@ const KNOWN_UNPOPULATED = new Set([
   'sligo-townlands-vector',
   'stormont-1920-v2-vector',
   'tii-national-road-network-vector',
-  'county-ed-1911-vector',
 ]);
 /** @type {string[]} */
 const unpopulated = [];
