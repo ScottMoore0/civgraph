@@ -1,5 +1,5 @@
 """The Seanad counts read from the returning officers' certificates
-and the official result volumes (data/elections/seanad-certificates.json, 1973 to 1997), written as source-checked fixes (batch
+and the official result volumes (data/elections/seanad-certificates.json, 1960 to 1997), written as source-checked fixes (batch
 seanad-certificates-2026-12-07) over the winners-only contest files. A contest is written only when
 every count adds up to the valid poll, the quota is the Droop quota and the elected are exactly the
 members already held. It takes the place of ElectionsIreland.org's first preferences
@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parents[3]
 FIXES = REPO / 'data' / 'elections' / 'corrections' / 'source-checked-fixes.json'
 BATCH = 'seanad-certificates-2026-12-07'
 REPLACES = {BATCH, 'ei-seanad-2026-11-29'}
-DESCRIPTION = ("Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, "
+DESCRIPTION = ("Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, "
                'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every '
                'contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.')
 

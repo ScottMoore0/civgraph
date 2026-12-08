@@ -76,7 +76,7 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
   },
   "records": [
     {
@@ -446721,6 +446721,352 @@
               "Candidate_First_Pref_Votes": "0",
               "Transfers": "0",
               "Total_Votes": "92",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1979-12-11/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL018132: Seanad Bye-Election 1979: Certificate of the Result of the Poll for the Constituency of the University of Dublin",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20210603084022/https://opac.oireachtas.ie/AWData/Library3/Library2/DL018132.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 3 counts and the 4 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. D. P. B. Norris is David Norris: University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris. S. P. N. Ross is Shane Ross: University of Dublin senator from 1981, when the certificate names him in full, Shane Peter Nathaniel Ross. The certificate gives 11 December 1979, the date this contest is filed under, as the date of the Minister's order for the by-election. It does not give the day of the poll; it is stamped for the D\u00e1il's order paper of 20 February 1980.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "5246"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "2624"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "8686"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "103"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "",
+              "Total_Votes": "1841",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "334",
+              "Total_Votes": "2175",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "3",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1841",
+              "Transfers": "615",
+              "Total_Votes": "2790",
+              "Status": "Elected",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "",
+              "Total_Votes": "1625",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "2",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "152",
+              "Total_Votes": "1777",
+              "Status": "",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "3",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1625",
+              "Transfers": "493",
+              "Total_Votes": "2270",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "T. N. F.",
+              "Surname": "Murtagh",
+              "candidateName": "T. N. F. Murtagh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1033",
+              "Transfers": "",
+              "Total_Votes": "1033",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "T. N. F.",
+              "Surname": "Murtagh",
+              "candidateName": "T. N. F. Murtagh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1033",
+              "Transfers": "192",
+              "Total_Votes": "1225",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "659",
+              "Transfers": "",
+              "Total_Votes": "659",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "O.",
+              "Surname": "Quinn",
+              "candidateName": "O. Quinn",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "88",
+              "Transfers": "",
+              "Total_Votes": "88",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "69",
+              "Total_Votes": "69",
+              "Status": "",
+              "Occurred_On_Count": ""
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "3",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "117",
+              "Total_Votes": "186",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1960-05-13/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL013021: Seanad Bye-Election, 1960: Certificate of the Result of the Poll for the Constituency of the University of Dublin (13 May 1960)",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20220410072256/http://opac.oireachtas.ie/AWData/Library3/Library2/DL013021.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 2 counts and the 3 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. J. N. Ross is John N. Ross: elected for the University of Dublin at the next election, in 1961, under the same two initials.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "3480"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "1741"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "William",
+              "Surname": "J. E. Jessop",
+              "candidateName": "William J. E. Jessop",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1736",
+              "Transfers": "",
+              "Total_Votes": "1736",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "William",
+              "Surname": "J. E. Jessop",
+              "candidateName": "William J. E. Jessop",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "1736",
+              "Transfers": "92",
+              "Total_Votes": "1828",
+              "Status": "Elected",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "John N.",
+              "Surname": "Ross",
+              "candidateName": "John N. Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1281",
+              "Transfers": "",
+              "Total_Votes": "1281",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20419"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "2",
+              "Firstname": "John N.",
+              "Surname": "Ross",
+              "candidateName": "John N. Ross",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1281",
+              "Transfers": "62",
+              "Total_Votes": "1343",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20419"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "C.",
+              "Surname": "Lloyd",
+              "candidateName": "C. Lloyd",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "271",
+              "Transfers": "",
+              "Total_Votes": "271",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "C.",
+              "Surname": "Lloyd",
+              "candidateName": "C. Lloyd",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "271",
+              "Transfers": "27",
+              "Total_Votes": "298",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "E.",
+              "Surname": "O'Mahony",
+              "candidateName": "E. O'Mahony",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "192",
+              "Transfers": "",
+              "Total_Votes": "192",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "11",
+              "Total_Votes": "11",
               "Status": "",
               "Occurred_On_Count": ""
             }

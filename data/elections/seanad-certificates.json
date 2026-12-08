@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Seanad general elections of 1973 to 1997 and the two by-elections of 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, every contest of 1997 and the by-elections, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
+ "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, every contest of 1997 and the by-elections of 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
  "contests": {
   "data/elections-source/data/elections/seanad-eireann/1997-09-17/university-of-dublin.json": {
    "election": "1997-09-17",
@@ -4200,6 +4200,120 @@
      "sourcePersonId": "ie:20435",
      "electedAt": 6,
      "totals": [695, 758, 780, 837, 1098, 1216]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1979-12-11/university-of-dublin.json": {
+   "election": "1979-12-11",
+   "contest": "University of Dublin",
+   "seats": 1,
+   "quota": 2624,
+   "validPoll": 5246,
+   "unit": "papers",
+   "electorate": 8686,
+   "spoiled": 103,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL018132: Seanad Bye-Election 1979: Certificate of the Result of the Poll for the Constituency of the University of Dublin",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20210603084022/https://opac.oireachtas.ie/AWData/Library3/Library2/DL018132.pdf",
+    "accessed": "2026-12-08"
+   },
+   "note": "The certificate gives 11 December 1979, the date this contest is filed under, as the date of the Minister's order for the by-election. It does not give the day of the poll; it is stamped for the Dáil's order paper of 20 February 1980.",
+   "nonTransferable": [0, 69, 186],
+   "candidates": [
+    {
+     "printed": "Mrs C. McGuinness",
+     "name": "Catherine McGuinness",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "",
+     "electedAt": 3,
+     "totals": [1841, 2175, 2790]
+    },
+    {
+     "printed": "T. N. F. Murtagh",
+     "name": "T. N. F. Murtagh",
+     "candidateId": "2",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1033, 1225]
+    },
+    {
+     "printed": "D. P. B. Norris",
+     "name": "David Norris",
+     "candidateId": "3",
+     "party": "",
+     "sourcePersonId": "ie:16894",
+     "identity": "University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris",
+     "totals": [659]
+    },
+    {
+     "printed": "O. Quinn",
+     "name": "O. Quinn",
+     "candidateId": "4",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [88]
+    },
+    {
+     "printed": "S. P. N. Ross",
+     "name": "Shane Ross",
+     "candidateId": "5",
+     "party": "",
+     "sourcePersonId": "ie:16683",
+     "identity": "University of Dublin senator from 1981, when the certificate names him in full, Shane Peter Nathaniel Ross",
+     "totals": [1625, 1777, 2270]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1960-05-13/university-of-dublin.json": {
+   "election": "1960-05-13",
+   "contest": "University of Dublin",
+   "seats": 1,
+   "quota": 1741,
+   "validPoll": 3480,
+   "unit": "papers",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL013021: Seanad Bye-Election, 1960: Certificate of the Result of the Poll for the Constituency of the University of Dublin (13 May 1960)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20220410072256/http://opac.oireachtas.ie/AWData/Library3/Library2/DL013021.pdf",
+    "accessed": "2026-12-08"
+   },
+   "nonTransferable": [0, 11],
+   "candidates": [
+    {
+     "printed": "W. J. E. Jessop",
+     "name": "William J. E. Jessop",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "",
+     "electedAt": 2,
+     "totals": [1736, 1828]
+    },
+    {
+     "printed": "C. Lloyd",
+     "name": "C. Lloyd",
+     "candidateId": "2",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [271, 298]
+    },
+    {
+     "printed": "E. O'Mahony",
+     "name": "E. O'Mahony",
+     "candidateId": "3",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [192]
+    },
+    {
+     "printed": "J. N. Ross",
+     "name": "John N. Ross",
+     "candidateId": "4",
+     "party": "",
+     "sourcePersonId": "ie:20419",
+     "identity": "elected for the University of Dublin at the next election, in 1961, under the same two initials",
+     "totals": [1281, 1343]
     }
    ]
   }
