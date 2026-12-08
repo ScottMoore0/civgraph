@@ -36,6 +36,9 @@
  *                      rule (909 against the sections' 820: maps the catalogue lists as
  *                      to be added or keeps out by its review); the owner decided the
  *                      figure counts what the catalogue shows.
+ *                      Since 8 Dec 2026 without the statistics, which are counted apart (owner).
+ *   statistics         (opt-in, the About page) the census and deprivation statistics the
+ *                      catalogue shows, each drawn on a boundary map.
  *   maps to be added   (opt-in, the About page) the maps the catalogue lists as still to
  *                      be added and does not show as maps.
  *   election contests  one constituency in one election -- a `results[]` entry. NOT
@@ -59,7 +62,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, GRAPH_DIR } from '@civgraph/loader/paths.mjs';
-import { catalogueMapIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
+import { catalogueMapIds, catalogueStatisticIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/database/site-stats.json');
@@ -107,6 +110,7 @@ const mapsMeta = readJson('render/metadata/maps-test.json');
 const paneCatalogue = readJson('data/catalogue/catalogue.json');
 const publicMaps = catalogueMapIds(paneCatalogue).size;
 const mapsToBeAdded = catalogueToBeAddedIds(paneCatalogue).size;
+const statistics = catalogueStatisticIds(paneCatalogue).size;
 
 // Relative and with forward slashes: it is written into the committed site-stats.json, which
 // must not carry this machine's absolute path.
@@ -156,6 +160,7 @@ const stats = {
   // Opt-in figures: stated on some pages, not all. See CORE_KEYS.
   elections: electionFiles,
   mapsToBeAdded,
+  statistics,
   catalogueEntries: (catalogue.maps || []).length,
   renderedLayers: (mapsMeta.layers || []).length,
   proniRecords: browseIndex.counts?.proni,
@@ -191,6 +196,7 @@ const LABELS = {
   cataloguedSources: 'catalogued sources',
   elections: 'elections',
   mapsToBeAdded: 'maps to be added',
+  statistics: 'statistics',
   catalogueEntries: 'catalogue entries',
   renderedLayers: 'rendered layers',
   proniRecords: 'PRONI records',
@@ -201,6 +207,7 @@ const LABELS = {
 /** @type {Record<string, string>} */
 const PROVENANCE = {
   publicMaps: 'data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)',
+  statistics: "data/catalogue/catalogue.json :: the maps of the series of kind 'Statistics' (src/public-map.mjs catalogueStatisticIds)",
   mapsToBeAdded: 'data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)',
   electionContests: `${ELECTION_DIR}/*.json :: count of results[] across ${electionFiles} elections`,
   candidacies: `${ELECTION_DIR}/*.json :: total results[].candidates[] entries`,

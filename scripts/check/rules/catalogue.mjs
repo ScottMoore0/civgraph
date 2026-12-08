@@ -28,6 +28,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { loadRecords, placeable } from '../../build/catalogue/records.mjs';
 import { withStatistics } from '../../build/catalogue/statistics.mjs';
+import { idsFingerprint, readSignOffs } from '../../lib/catalogue-signoffs.mjs';
 import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
@@ -47,7 +48,7 @@ import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs'
 /**
  * @typedef {{
  *   shelves: { id: string, subjects?: string[], first?: string[], last?: string[] }[], subjects: SourceSubject[], series: SourceSeries[],
- *   hidden?: { id: string, why?: string, route?: string, to?: string }[], signedOff?: { id: string }[], electionsHidden?: string[],
+ *   hidden?: { id: string, why?: string, route?: string, to?: string }[], signedOff?: import('../../lib/catalogue-signoffs.mjs').SignOff[], electionsHidden?: string[],
  *   seriesRedirects?: Record<string, string>
  * }} CatalogueSource
  */
@@ -64,8 +65,10 @@ import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs'
 
 const ROOT = process.cwd();
 const read = (/** @type {string} */ p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
+/** @type {Array<{ id: string, topic?: string }>} */
+const statistics = read('data/database/data-entries.json').dataEntries;
 /** @type {CatalogueSource} */
-const source = withStatistics(read('data/catalogue/catalogue.source.json'), read('data/database/data-entries.json').dataEntries);
+const source = withStatistics(read('data/catalogue/catalogue.source.json'), statistics);
 /** @type {BuiltCatalogue} */
 const built = read('data/catalogue/catalogue.json');
 const { records: mapById } = loadRecords(ROOT);
@@ -281,7 +284,8 @@ for (const sub of source.subjects) if (sub.seriesKind && !KINDS.has(sub.seriesKi
 // source); and something the map can draw (a file, a tile set or a renderer layer). Failures
 // already present when the rule came in are pinned in data/catalogue/quality-baseline.json and
 // may only shrink. A map not in that baseline also needs a reviewer's sign-off
-// (catalogue.source.json `signedOff`: {id, by, date}) before it may be placed.
+// (catalogue.source.json `signedOff`: {id, by, date}) before it may be placed. Statistics are
+// signed off as a batch (scripts/lib/catalogue-signoffs.mjs); --signoffs lists what each covers.
 const qualityIssues = (/** @type {string} */ id) => {
   /** @type {QualityFields} */
   const r = mapById.get(id) || {};
@@ -313,7 +317,11 @@ if (existsSync(path.join(ROOT, BASELINE))) {
   /** @type {{ known?: string[], issues?: Record<string, string[]> }} */
   const base = read(BASELINE);
   const known = new Set(base.known || []);
-  const signed = new Set((source.signedOff || []).map((x) => x.id));
+  const { signed, batches } = readSignOffs(source.signedOff || [], statistics, known);
+  for (const { row, ids, matches } of batches) {
+    if (process.argv.includes('--signoffs')) console.log(`signed off ${row.date} by ${row.by}: ${ids.length} statistics\n  ${ids.join('\n  ')}`);
+    if (!matches) fail(`the batch sign-off of ${row.date} covers ${row.maps} statistics (${row.sha256?.slice(0, 12)}) and its topics now have ${ids.length} (${idsFingerprint(ids).slice(0, 12)}): statistics were added or removed since, so it covers none until they are signed off again`);
+  }
   for (const [id, issues] of Object.entries(live)) {
     const old = new Set(base.issues?.[id] || []);
     for (const q of issues) if (!old.has(q)) fail(`map ${id}: ${q} (every map in a series needs a provider, a source link and something to draw)`);

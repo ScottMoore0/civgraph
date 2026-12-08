@@ -163,7 +163,7 @@ function countLine(c, shown) {
   const filtered = c.activeFilterCount('maps');
   if (c.query) return shown.series ? `${plural(shown.series, 'series', 'series')} match “${esc(c.query)}”${filtered ? ' with these filters' : ''}.` : '';
   const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
-  const base = `${plural(all.series, 'series', 'series')}, ${plural(all.maps, 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
+  const base = `${plural(all.series, 'series', 'series')}, ${plural(all.maps, c.section === 'statistics' ? 'statistic' : 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
   if (!filtered) return base;
   const f = c.filters;
   const { from, to } = c.yearRange('maps');

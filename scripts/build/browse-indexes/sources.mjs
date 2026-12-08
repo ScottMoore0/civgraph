@@ -134,7 +134,11 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       browseUrl: `/browse/sources/${encodeURIComponent(slugify(id))}`
     }));
   }
+  // A census statistic has one page, among the maps (owner, 8 Dec 2026); its old source address
+  // redirects there (core statisticOfSourceSlug). Only one without that page (hidden) is here.
+  const statisticPages = new Set(maps.filter((map) => map.type === 'data-entry').map((map) => map.id));
   for (const entry of normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries)) {
+    if (statisticPages.has(entry.id)) continue;
     const id = `table:${entry.id || entry.slug || slugify(entry.title || entry.name)}`;
     sources.push(compactObject({
       id,

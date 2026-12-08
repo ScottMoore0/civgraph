@@ -3,6 +3,7 @@
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { settle } from './state-machines.js';
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { statisticOfSourceSlug } from '../pkg/core/src/entity-slug-aliases.js';
 import { slugify } from '../pkg/core/src/format.js';
 import { PAGE_TYPE_IDS, PAGE_TYPES } from '../pkg/ui/src/page-types.mjs';
 import { listCsvAddress, listPage } from './browse-api.js';
@@ -781,6 +782,9 @@ async function renderCurrent() {
     // A stale or mistyped link used to fall through to the whole list (24,772 people) with no
     // word that the record was missing.
     if (item === RECORD_NOT_FOUND) {
+      // A census statistic's old source page is its one page now.
+      const statistic = state.activeType === 'sources' ? statisticOfSourceSlug(state.activeId) : null;
+      if (statistic) { location.replace(`/browse/maps/${encodeURIComponent(statistic)}`); return; }
       renderNotFound(config, state.activeId);
       return;
     }
