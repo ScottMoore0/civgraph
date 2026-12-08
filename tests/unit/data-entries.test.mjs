@@ -55,6 +55,15 @@ test('one label, theme and unit a topic; one area type a boundary map; one set o
   assert.match(joinedErrors([sample(), sample()]).join(), /listed twice/);
 });
 
+test('an island statistic, drawn on two maps, has an areaType of its own, and one only', () => {
+  const island = (id, change) => ({ ...sample(), id, geography: 'local-authorities-2024', areaType: 'Council area', parts: [{ geography: 'local-authorities-2024' }, { geography: 'lgd-2012' }], ...change });
+  const county = { ...sample(), id: 'roi-2022-no-car-la', geography: 'local-authorities-2024', areaType: 'Local authority 2024' };
+  assert.deepEqual(joinedErrors([sample(), county, island('a', {})]), []);
+  const turned = { parts: [{ geography: 'lgd-2012' }, { geography: 'local-authorities-2024' }], geography: 'lgd-2012', areaType: 'LGD 2014' };
+  assert.match(joinedErrors([island('a', {}), island('b', turned)]).join(), /areaType of lgd-2012 [+] local-authorities-2024/);
+  assert.match(joinedErrors([county, { ...county, id: 'c', areaType: 'Council area' }]).join(), /areaType of local-authorities-2024 is/);
+});
+
 test('a statistic on a grouped map lists the maps it is made of', () => {
   const maps = [{ id: 'lgd-2012' }, { id: 'eds-2022', isGroup: true, variants: [{ id: 'eds-connacht-2022' }, { id: 'eds-ulster-2022' }] }];
   const on = (change) => geographyErrors([{ ...sample(), ...change }], maps).join();

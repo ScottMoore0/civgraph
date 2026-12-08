@@ -571,6 +571,6 @@ export function overlayRuntimeLayer(entry, geographyLayer, { id = entry.id, geog
 /** Stands between a statistic's id and its part's boundary map; no published id holds a colon. */
 const PART_MARK = '::';
 
-const UNLABELLED_GEOGRAPHIES = new Set(['sa-2011', 'dz-2021', 'sdz-2021', 'oa-2001', 'soa-2011', 'roi-small-areas-2022']);
+const UNLABELLED_GEOGRAPHIES = new Set(['sa-2011', 'dz-2021', 'sdz-2021', 'oa-2001', 'soa-2011', 'roi-small-areas-2011', 'roi-small-areas-2022']);
 
 export const OVERLAY_FILL_OPACITY = 0.8;
