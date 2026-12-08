@@ -339,7 +339,7 @@ class Test2App {
         this.updateURLState();
       });
     await window.__civgraphTest2['restorePromise'];
-    this.showFirstVisitHint();
+    if (this.mapController.map) this.showFirstVisitHint();
   }
 
   /**
