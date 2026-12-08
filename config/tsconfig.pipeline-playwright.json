@@ -31,6 +31,8 @@
     "noPropertyAccessFromIndexSignature": true
   },
   "include": [
+    "../scripts/build/holdings.mjs",
+    "../scripts/build/holdings-page.mjs",
     "../scripts/build/og-preview.mjs",
     "../scripts/build/render_cited_sources.mjs",
     "../scripts/check/rules/general-parity.mjs"

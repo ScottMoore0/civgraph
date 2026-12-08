@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1979",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=103",
+  "pages": "p. 95",
+  "sectionTitle": "Drumlish LEA, Longford County Council",
+  "electionDate": "1979-06-07",
+  "constituency": "Drumlish",
+  "numCounts": 3,
+  "note": "Every count from the Department of the Environment, Local Elections, 1979, p. 95 (Drumlish LEA).",
+  "meta": {
+    "electorate": 2951,
+    "valid_poll": 2442,
+    "quota": 611,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Clyne's votes",
+    "Transfer of Reilly's votes"
+  ],
+  "nonTransferable": [
+    0,
+    2,
+    12
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Mary Ellen Brady",
+      "party": "Fine Gael",
+      "printedName": "BRADY, Mary Ellen (F.G.)",
+      "counts": [
+        531,
+        579,
+        771
+      ],
+      "electedAt": 3,
+      "electedOrder": 2,
+      "lastCount": 3,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Joe Clyne",
+      "party": "Independent",
+      "printedName": "CLYNE, Joe (Non-Party)",
+      "counts": [
+        153
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Seán Lynch",
+      "party": "Sinn Féin",
+      "printedName": "LYNCH, Sean",
+      "counts": [
+        529,
+        556,
+        650
+      ],
+      "electedAt": 3,
+      "electedOrder": 3,
+      "lastCount": 3,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Louie McIntyre",
+      "party": "Fianna Fáil",
+      "printedName": "McENTIRE, Luie (F.F.)",
+      "counts": [
+        577,
+        635,
+        635
+      ],
+      "electedAt": 2,
+      "electedOrder": 1,
+      "lastCount": 3,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Hugh McVeigh",
+      "party": "Fianna Fáil",
+      "printedName": "McVEIGH, Hugh (F.F.)",
+      "counts": [
+        342,
+        352,
+        374
+      ],
+      "lastCount": 3,
+      "status": "Not Elected"
+    },
+    {
+      "id": "6",
+      "name": "Seamus Reilly",
+      "party": "Fine Gael",
+      "printedName": "REILLY, Seamus (F.G.)",
+      "counts": [
+        310,
+        318
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    }
+  ]
+}

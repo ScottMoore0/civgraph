@@ -702,7 +702,7 @@ function countBooksLayer() {
   for (const [body, root] of Object.entries(COUNT_BOOKS)) {
     for (const date of existsSync(root) ? readdirSync(root) : []) {
       for (const name of readdirSync(path.join(root, date))) {
-        const book = /** @type {{ source: string, pageTitle: string, pageUrl: string, pages: string, sectionTitle?: string }} */ (readJson(path.join(root, date, name)));
+        const book = /** @type {{ source: string, pageTitle: string, pageUrl: string, pages: string, sectionTitle?: string, meta?: { spoiled?: number } }} */ (readJson(path.join(root, date, name)));
         if (hostOf(book.pageUrl) !== COUNT_BOOK_HOST) continue;
         map.set(`${body}/${date}/${name}`, {
           title: `${book.pageTitle}, ${book.pages}${book.sectionTitle ? ` (${book.sectionTitle})` : ''}`,
@@ -718,7 +718,8 @@ function countBooksLayer() {
           check: 'every count read from this book and checked by its own arithmetic; the counts shown are taken from it',
           match: null,
           document: null,
-          supplies: ['every count', 'electorate, valid poll, spoilt votes and quota'],
+          // The books before 1999 print no spoilt votes for an area.
+          supplies: ['every count', book.meta?.spoiled === undefined ? 'electorate, valid poll and quota' : 'electorate, valid poll, spoilt votes and quota'],
         });
       }
     }

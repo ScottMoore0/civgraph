@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T12:03:21.995Z",
+  "generatedAt": "2026-12-08T00:41:23.738Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,10 +10,20 @@
   },
   "scopedRun": {
     "ids": [
-      "gsi-groundwater-flooding-low-vector",
-      "gsi-groundwater-flooding-medium-vector"
+      "deds-ni-1926-vector",
+      "ded-1924-04-01-vector",
+      "ded-1924-06-20-vector",
+      "ded-1925-04-01-vector",
+      "ded-1925-06-24-alias",
+      "ded-1930-04-01-vector",
+      "county-ed-1924-04-01-vector",
+      "county-ed-1924-06-20-vector",
+      "admin-areas-1921-05-03-vector",
+      "admin-areas-1924-06-01-vector",
+      "admin-areas-1928-01-23-vector",
+      "admin-areas-1930-04-01-vector"
     ],
-    "checked": 2
+    "checked": 12
   },
   "results": [
     {
@@ -31,16 +41,17 @@
     },
     {
       "layerId": "admin-areas-1930-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1589864",
+      "contentRange": "bytes 0-15/1589629",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:21.667Z"
     },
     {
       "layerId": "admin-areas-1936-04-01-vector",
@@ -1588,17 +1599,17 @@
     },
     {
       "layerId": "ded-1930-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5295780",
+      "contentRange": "bytes 0-15/5295190",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T22:23:44.952Z"
+      "checkedAt": "2026-12-08T00:41:21.953Z"
     },
     {
       "layerId": "ded-1957-04-01-vector",
@@ -1616,16 +1627,17 @@
     },
     {
       "layerId": "deds-ni-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5597255",
+      "contentRange": "bytes 0-15/5596497",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:22.327Z"
     },
     {
       "layerId": "designated-aonb-vector",
@@ -11027,42 +11039,45 @@
     },
     {
       "layerId": "admin-areas-1928-01-23-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/903571",
+      "contentRange": "bytes 0-15/903590",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:22.491Z"
     },
     {
       "layerId": "admin-areas-1924-06-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/903394",
+      "contentRange": "bytes 0-15/903408",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:22.649Z"
     },
     {
       "layerId": "admin-areas-1921-05-03-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/897157",
+      "contentRange": "bytes 0-15/897178",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:22.820Z"
     },
     {
       "layerId": "admin-areas-1968-04-01-vector",
@@ -11162,16 +11177,17 @@
     },
     {
       "layerId": "county-ed-1924-06-20-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2672725",
+      "contentRange": "bytes 0-15/2672474",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T00:41:22.971Z"
     },
     {
       "layerId": "plu-1911-vector",
@@ -12400,17 +12416,17 @@
     },
     {
       "layerId": "ded-1925-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5280226",
+      "contentRange": "bytes 0-15/5279661",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T22:23:51.414Z"
+      "checkedAt": "2026-12-08T00:41:23.086Z"
     },
     {
       "layerId": "ded-1930-11-25-vector",
@@ -12694,59 +12710,59 @@
     },
     {
       "layerId": "ded-1924-06-20-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5280211",
+      "contentRange": "bytes 0-15/5279636",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T17:33:58.719Z"
+      "checkedAt": "2026-12-08T00:41:23.246Z"
     },
     {
       "layerId": "ded-1924-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5247718",
+      "contentRange": "bytes 0-15/5247138",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T17:33:58.996Z"
+      "checkedAt": "2026-12-08T00:41:23.419Z"
     },
     {
       "layerId": "county-ed-1924-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2652724",
+      "contentRange": "bytes 0-15/2652474",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T17:33:59.236Z"
+      "checkedAt": "2026-12-08T00:41:23.511Z"
     },
     {
       "layerId": "ded-1925-06-24-alias",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5640823",
+      "contentRange": "bytes 0-15/5640356",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-11-22T22:52:41.486Z"
+      "checkedAt": "2026-12-08T00:41:22.199Z"
     }
   ]
 }

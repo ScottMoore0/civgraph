@@ -307,6 +307,9 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 .el-changebars text, .el-columns text, .el-line text { font-family: var(--font-sans); }
 .el-hands { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
 .el-hands li { margin: var(--space-1) 0; }
+/* C15 sitting members who lost or did not stand: in columns where there is room. */
+.el-outgoing { margin: 0 0 var(--space-4); padding-left: var(--space-5); columns: 20rem; column-gap: var(--space-6); }
+.el-outgoing li { margin: var(--space-1) 0; break-inside: avoid; }
 .el-basis { font-size: var(--text-sm); }
 /* I-2 where each candidate's votes went. */
 .el-went { margin: 0 0 var(--space-2); }

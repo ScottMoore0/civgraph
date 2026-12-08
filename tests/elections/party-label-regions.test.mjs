@@ -224,7 +224,7 @@ test('a seat-type bracket names the result file: Portadown (councillors) is coun
   }
 });
 
-test('every Lurgan and Portadown result of 1947-67 in the election index finds a file with candidates', () => {
+test('every Lurgan and Portadown split-list result of 1947-68 in the election index finds a file with candidates', () => {
   const index = JSON.parse(readFileSync(path.join(root, 'data/elections-source/data/elections_index.json'), 'utf8'));
   let checked = 0;
   for (const body of index.bodies) {
@@ -232,7 +232,10 @@ test('every Lurgan and Portadown result of 1947-67 in the election index finds a
       for (const constituency of entry.constituencies || []) {
         // Bangor's "Ballyholme Ward (Councillors)" and the like are filed under their ward names.
         if (!/^(Lurgan|Portadown) \((aldermen|councillors)\)$/.test(constituency)) continue;
-        const file = seatTypeResultFile(path.join(ELECTIONS, body.slug, entry.date), constituency);
+        // The builder's two lookups, in its order (election-manifest/bundle.mjs). Portadown's by-election of
+        // 13 November 1968 is filed as portadown-councillors.json.
+        const dateDir = path.join(ELECTIONS, body.slug, entry.date);
+        const file = bracketedResultFile(dateDir, constituency) ?? seatTypeResultFile(dateDir, constituency);
         assert.ok(file, `${body.slug} ${entry.date} ${constituency} has a result file`);
         const raw = JSON.parse(readFileSync(file, 'utf8'));
         assert.ok((raw.Constituency?.countGroup || raw.candidates || []).length > 0, `${file} has candidates`);
@@ -240,7 +243,7 @@ test('every Lurgan and Portadown result of 1947-67 in the election index finds a
       }
     }
   }
-  assert.equal(checked, 23, 'the 23 split-list results (Lurgan 11, Portadown 12)');
+  assert.equal(checked, 24, 'the 24 split-list results (Lurgan 11, Portadown 12 and its by-election of 1968)');
 });
 
 test('a bracket spelt out in the file name wins over the bracket-dropped file: Carrickfergus 1955 aldermen', () => {

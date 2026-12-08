@@ -439,7 +439,7 @@ async function recordsCases(env) {
       ['elections', `?view=provenance&key=${k}`, 'provenance'], ['elections', '?view=list&limit=5', 'list'],
       ['elections', `?view=detail&key=${k}`, 'detail'], ['elections', `?view=contests&key=${k}`, 'contests'],
       ['elections', `?view=record&slug=${election.slug}`, 'record'],
-      ['elections', `?view=areas&key=${k}`, 'areas'],
+      ['elections', `?view=areas&key=${k}`, 'areas'], ['elections', `?view=outgoing&key=${k}`, 'outgoing'], ['elections', `?view=elected-gender&key=${k}`, 'elected-gender'],
       ['elections', '?view=area-index', 'area-index'], ['elections', `?view=area-history&slug=${encodeURIComponent(contest.slug)}`, 'area-history'],
       ['persons', '?limit=5', 'list'], ['persons', '?q=moore&limit=3', 'list'], ['persons', '?facets=1', 'facets'],
       ['persons', `?slug=${person.slug}`, 'record'], ['persons', `?slug=${person.slug}&view=candidacies`, 'candidacies'],
@@ -467,6 +467,9 @@ async function recordsCases(env) {
     if (candidate) cases.push(['elections', `?view=citations&person=${encodeURIComponent(candidate.id)}`, 'citations-person']);
     // An election with results by area (the full build has them; the fixture's answers areas []).
     const byArea = await one("SELECT key FROM r_elections WHERE key = 'ireland-president__2011-10-27'");
+    // A general election whose sitting members can be worked out (the full build; the fixture answers held false).
+    const outgoing = await one("SELECT key FROM r_elections WHERE key = 'dail-eireann__2024-11-29'");
+    if (outgoing) for (const view of ['outgoing', 'elected-gender']) cases.push(['elections', `?view=${view}&key=${encodeURIComponent(outgoing.key)}`, view]);
     if (byArea) cases.push(['elections', `?view=areas&key=${encodeURIComponent(byArea.key)}`, 'areas']);
     if (division) {
       cases.push(['votes', '?view=index', 'index'], ['votes', `?division=${encodeURIComponent(division.id)}`, 'division'],

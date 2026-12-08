@@ -15,7 +15,7 @@
       "get": {
         "operationId": "elections",
         "summary": "Elections, contests, candidates and counts",
-        "description": "The answer of /_api/elections, which stays as an alias. Variants: record (view=record); manifest (view=manifest); summary (view=summary); provenance (view=provenance); areas (view=areas); list (view=list); detail (view=detail); contests (view=contests); citations-person (view=citations, person=…); citations-contest (view=citations, constituency=…); citations-contest-by-name (view=citations, constituencyName=…); citations (view=citations); area-index (view=area-index); area-history (view=area-history); open-data-election (view=open-data, key=…); open-data (view=open-data); lookup-place (view=lookup, place=…); lookup (view=lookup); index-of-body (no key, body=…); index (no key); contest-by-slug (key=…, contest=…); contest-by-name (key=…, constituencyName=…); contest (key=…, constituency=…); bundle (key=…, format=bundle); election (key=…).",
+        "description": "The answer of /_api/elections, which stays as an alias. Variants: record (view=record); manifest (view=manifest); summary (view=summary); provenance (view=provenance); areas (view=areas); outgoing (view=outgoing); elected-gender (view=elected-gender); list (view=list); detail (view=detail); contests (view=contests); citations-person (view=citations, person=…); citations-contest (view=citations, constituency=…); citations-contest-by-name (view=citations, constituencyName=…); citations (view=citations); area-index (view=area-index); area-history (view=area-history); open-data-election (view=open-data, key=…); open-data (view=open-data); lookup-place (view=lookup, place=…); lookup (view=lookup); index-of-body (no key, body=…); index (no key); contest-by-slug (key=…, contest=…); contest-by-name (key=…, constituencyName=…); contest (key=…, constituency=…); bundle (key=…, format=bundle); election (key=…).",
         "parameters": [
           {
             "name": "body",
@@ -469,6 +469,250 @@
                         "title",
                         "areaLabel",
                         "areas"
+                      ]
+                    },
+                    {
+                      "title": "outgoing (view=outgoing)",
+                      "description": "A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name",
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "held": {
+                          "type": "boolean"
+                        },
+                        "previous": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "membershipOn": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sitting": {
+                          "type": "number"
+                        },
+                        "lost": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personSlug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "party": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "colour": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "contest": {
+                                "type": "string"
+                              },
+                              "contestSlug": {
+                                "type": "string"
+                              },
+                              "byElection": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "replacement": {
+                                "type": "boolean"
+                              },
+                              "stoodIn": {
+                                "type": "object",
+                                "properties": {
+                                  "contest": {
+                                    "type": "string"
+                                  },
+                                  "slug": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "contest",
+                                  "slug"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "personId",
+                              "personSlug",
+                              "party",
+                              "colour",
+                              "contest",
+                              "contestSlug",
+                              "byElection",
+                              "replacement",
+                              "stoodIn"
+                            ]
+                          }
+                        },
+                        "notStanding": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personSlug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "party": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "colour": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "contest": {
+                                "type": "string"
+                              },
+                              "contestSlug": {
+                                "type": "string"
+                              },
+                              "byElection": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "replacement": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "personId",
+                              "personSlug",
+                              "party",
+                              "colour",
+                              "contest",
+                              "contestSlug",
+                              "byElection",
+                              "replacement"
+                            ]
+                          }
+                        },
+                        "unknown": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "contest": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "contest"
+                            ]
+                          }
+                        },
+                        "unsure": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "held",
+                        "previous",
+                        "membershipOn",
+                        "sitting",
+                        "lost",
+                        "notStanding",
+                        "unknown",
+                        "unsure"
+                      ]
+                    },
+                    {
+                      "title": "elected-gender (view=elected-gender)",
+                      "description": "How many of those elected at a general election are women (F), men (M) or of another value a source gives, with the kinds of source. Given only where every person elected has a sourced gender, and not for elections women were barred from; held is false for any other",
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "held": {
+                          "type": "boolean"
+                        },
+                        "members": {
+                          "type": "number"
+                        },
+                        "counts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "gender": {
+                                "type": "string"
+                              },
+                              "members": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "gender",
+                              "members"
+                            ]
+                          }
+                        },
+                        "sources": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "held",
+                        "members",
+                        "counts",
+                        "sources"
                       ]
                     },
                     {

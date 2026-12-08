@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1985",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=11",
+  "pages": "p. 1",
+  "sectionTitle": "Borris LEA, Carlow County Council",
+  "electionDate": "1985-06-20",
+  "constituency": "Borris",
+  "numCounts": 4,
+  "note": "Every count from the Department of the Environment, Local Elections, 1985, p. 1 (Borris LEA).",
+  "meta": {
+    "electorate": 5424,
+    "valid_poll": 3400,
+    "quota": 681,
+    "seats": 4
+  },
+  "countDescriptions": [
+    "Transfer of Meaney's surplus",
+    "Transfer of Kavanagh's votes",
+    "Transfer of Hughes' surplus"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    37,
+    154
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Cyril Hughes",
+      "party": "Fine Gael",
+      "printedName": "HUGHES, Cyril John (F.G.)",
+      "counts": [
+        500,
+        607,
+        865,
+        681
+      ],
+      "electedAt": 3,
+      "electedOrder": 2,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Margaret Kavanagh",
+      "party": "Fine Gael",
+      "printedName": "KAVANAGH, Margaret (F.G.)",
+      "counts": [
+        360,
+        444
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Mary Kinsella",
+      "party": "Fianna Fáil",
+      "printedName": "KINSELLA, Mary (F.F.)",
+      "counts": [
+        598,
+        670,
+        742,
+        742
+      ],
+      "electedAt": 3,
+      "electedOrder": 3,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Michael Meaney",
+      "party": "Irish Labour",
+      "printedName": "MEANEY, Michael (Lab.)",
+      "counts": [
+        1063,
+        681,
+        681,
+        681
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Liam Murphy",
+      "party": "Fianna Fáil",
+      "printedName": "MURPHY, Liam (F.F.)",
+      "counts": [
+        445,
+        508,
+        567,
+        620
+      ],
+      "electedAt": 4,
+      "electedOrder": 4,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "6",
+      "name": "Richard O'Driscoll",
+      "party": "Fianna Fáil",
+      "printedName": "O'DRISCOLL, Richard (F.F.)",
+      "counts": [
+        434,
+        490,
+        508,
+        522
+      ],
+      "lastCount": 4,
+      "status": "Not Elected"
+    }
+  ]
+}

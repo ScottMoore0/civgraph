@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Official person ids for candidacies: the Houses of the Oireachtas member code, the Northern Ireland Assembly's AIMS person id, the UK Parliament member id and Democracy Club's person id. Read by the election manifest (a candidate's officialPersonIds) and by the person registry, where one id is one person and two ids of the same system are two people. Matched 2026-10-23 on election, constituency and name; low-confidence matches are left out.",
+ "description": "Official person ids for candidacies: the Houses of the Oireachtas member code, the Northern Ireland Assembly's AIMS person id, the UK Parliament member id and Democracy Club's person id. Read by the election manifest (a candidate's officialPersonIds) and by the person registry, where one id is one person and two ids of the same system are two people. Matched 2026-10-23 on election, constituency and name; low-confidence matches are left out. A link added later carries its own citations: a source that says the member was that candidate.",
  "sources": {
   "oireachtas": {
    "title": "Houses of the Oireachtas Open Data: Members",
@@ -70418,6 +70418,40 @@
   },
   {
    "system": "niassembly",
+   "id": "109",
+   "election": "northern-ireland-assembly__2003-11-26",
+   "constituency": "Foyle",
+   "name": "Annie Courtney",
+   "candidateId": "65416",
+   "confidence": "high",
+   "citations": [
+    {
+     "title": "Remembering Annie Courtney: 'A first-class public servant who devoted her life to helping others', 25 July 2026 (co-opted to the Assembly in 2000 in place of John Hume; stood as an independent in 2003)",
+     "publisher": "The Irish News",
+     "url": "https://www.irishnews.com/news/northern-ireland/remembering-annie-courtney-a-first-class-public-servant-who-devoted-her-life-to-helping-others-YM7JYPVJQJH37G7A4YIKBJSNS4/",
+     "accessed": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "system": "niassembly",
+   "id": "111",
+   "election": "northern-ireland-assembly__2003-11-26",
+   "constituency": "East Londonderry",
+   "name": "Michael Coyle",
+   "candidateId": "26884",
+   "confidence": "high",
+   "citations": [
+    {
+     "title": "East Londonderry (2003 Assembly election: the sitting MLA Michael Coyle lost his seat)",
+     "publisher": "ARK Northern Ireland Elections",
+     "url": "https://ark.ac.uk/elections/ael.htm",
+     "accessed": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "system": "niassembly",
    "id": "172",
    "election": "northern-ireland-assembly__2007-03-07",
    "constituency": "Belfast East",
@@ -71390,6 +71424,23 @@
   },
   {
    "system": "niassembly",
+   "id": "166",
+   "election": "northern-ireland-assembly__2007-03-07",
+   "constituency": "Lagan Valley",
+   "name": "Marietta Farrell",
+   "candidateId": "46362",
+   "confidence": "high",
+   "citations": [
+    {
+     "title": "Lagan Valley (2007 Assembly election: Marietta Farrell marked as appointed to the 2003-07 Assembly to fill a vacancy)",
+     "publisher": "ARK Northern Ireland Elections",
+     "url": "https://ark.ac.uk/elections/alv.htm",
+     "accessed": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "system": "niassembly",
    "id": "272",
    "election": "northern-ireland-assembly__2011-05-05",
    "constituency": "Belfast East",
@@ -72350,6 +72401,23 @@
    "name": "Tom Buchanan",
    "candidateId": "34009",
    "confidence": "high"
+  },
+  {
+   "system": "niassembly",
+   "id": "277",
+   "election": "northern-ireland-assembly__2011-05-05",
+   "constituency": "Foyle",
+   "name": "Pól Callaghan",
+   "candidateId": "26240",
+   "confidence": "high",
+   "citations": [
+    {
+     "title": "Foyle (2011 Assembly election: Pol Callaghan marked as a member of the Assembly when it was dissolved)",
+     "publisher": "ARK Northern Ireland Elections",
+     "url": "https://ark.ac.uk/elections/afoy.htm",
+     "accessed": "2026-12-07"
+    }
+   ]
   },
   {
    "system": "democracyclub",
@@ -82560,7 +82628,7 @@
   {
    "system": "oireachtas",
    "id": "Jimmy-Harte.S.2011-05-25",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Letterkenny",
    "name": "Jimmy Harte",
    "candidateId": "3",
@@ -82569,7 +82637,7 @@
   {
    "system": "wikidata",
    "id": "Q6200307",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Letterkenny",
    "name": "Jimmy Harte",
    "candidateId": "3",
@@ -84432,7 +84500,7 @@
   {
    "system": "oireachtas",
    "id": "Enda-Bonner.S.1997-09-17",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Glenties",
    "name": "Enda Bonner",
    "candidateId": "2",
@@ -84441,7 +84509,7 @@
   {
    "system": "wikidata",
    "id": "Q5375897",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Glenties",
    "name": "Enda Bonner",
    "candidateId": "2",
@@ -84891,7 +84959,7 @@
   {
    "system": "oireachtas",
    "id": "Larry-Butler.S.2007-07-23",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Ballybrack",
    "name": "Larry Butler",
    "candidateId": "1",
@@ -84954,7 +85022,7 @@
   {
    "system": "oireachtas",
    "id": "Diarmuid-Wilson.S.2002-09-12",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Cavan",
    "name": "Diarmuid Wilson",
    "candidateId": "1",
@@ -84963,7 +85031,7 @@
   {
    "system": "wikidata",
    "id": "Q1209149",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Cavan",
    "name": "Diarmuid Wilson",
    "candidateId": "1",
@@ -85044,7 +85112,7 @@
   {
    "system": "oireachtas",
    "id": "Tony-Kett.S.1997-09-17",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "North Inner City",
    "name": "Tony Kett",
    "candidateId": "5",
@@ -85053,7 +85121,7 @@
   {
    "system": "wikidata",
    "id": "Q2442656",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "North Inner City",
    "name": "Tony Kett",
    "candidateId": "5",
@@ -85062,7 +85130,7 @@
   {
    "system": "oireachtas",
    "id": "John-Gerard-Hanafin.S.2002-09-12",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Thurles",
    "name": "John Hanafin",
    "candidateId": "4",
@@ -85071,7 +85139,7 @@
   {
    "system": "wikidata",
    "id": "Q1369468",
-   "election": "ireland-local__1999-06-10",
+   "election": "ireland-local__1999-06-11",
    "constituency": "Thurles",
    "name": "John Hanafin",
    "candidateId": "4",

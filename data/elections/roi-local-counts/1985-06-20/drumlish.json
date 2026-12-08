@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1985",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=120",
+  "pages": "p. 110",
+  "sectionTitle": "Drumlish LEA, Longford County Council",
+  "electionDate": "1985-06-20",
+  "constituency": "Drumlish",
+  "numCounts": 3,
+  "note": "Every count from the Department of the Environment, Local Elections, 1985, p. 110 (Drumlish LEA).",
+  "meta": {
+    "electorate": 3150,
+    "valid_poll": 2610,
+    "quota": 653,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of McEntire's surplus",
+    "Transfer of Brady's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    0
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Gerry Brady",
+      "party": "Fine Gael",
+      "printedName": "BRADY, Gerry (F.G.)",
+      "counts": [
+        796,
+        796,
+        653
+      ],
+      "electedAt": 1,
+      "electedOrder": 2,
+      "lastCount": 3,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Seán Lynch",
+      "party": "Sinn Féin",
+      "printedName": "LYNCH SINN FÉIN, Sean",
+      "counts": [
+        455,
+        517,
+        600
+      ],
+      "lastCount": 3,
+      "status": "Not Elected"
+    },
+    {
+      "id": "3",
+      "name": "Luie McEntire",
+      "party": "Fianna Fáil",
+      "printedName": "McENTIRE, Luie (F.F.)",
+      "counts": [
+        853,
+        653,
+        653
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 3,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Seán Mulleady",
+      "party": "Fianna Fáil",
+      "printedName": "MULLEADY, Sean (F.F.)",
+      "counts": [
+        506,
+        644,
+        704
+      ],
+      "electedAt": 3,
+      "electedOrder": 3,
+      "lastCount": 3,
+      "status": "Elected"
+    }
+  ]
+}

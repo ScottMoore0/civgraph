@@ -20,8 +20,9 @@
  * last two for native symbol labels later (plan Phase 2). data/database/label-points.json
  * records each file's level, count, size and SHA-256.
  *
- *   node packages/maps-pipeline/src/tiles/label-points.mjs [--ids a,b] [--source-root <checkout>]
- *       build the files (sources read under --source-root, default this checkout)
+ *   node packages/maps-pipeline/src/tiles/label-points.mjs [--ids a,b] [--source-root <checkout>] [--version <name>]
+ *       build the files (sources read under --source-root, default this checkout). --version writes
+ *       <layerId>-<name>.labels.geojson, so a live file is not overwritten; the record keeps the name
  *   node packages/maps-pipeline/src/tiles/label-points.mjs --apply
  *       once the files are on the data origin: give each built layer, and its aliases,
  *       labelPointsUrl in render/metadata/maps-test.json (and take it from any other layer)
@@ -50,6 +51,7 @@ const args = process.argv.slice(2);
 const argValue = (name) => { const i = args.indexOf(name); return i >= 0 ? (args[i + 1] || '') : ''; };
 const ONLY = new Set(argValue('--ids').split(',').map((s) => s.trim()).filter(Boolean));
 const SOURCE_ROOT = resolve(argValue('--source-root') || ROOT);
+const VERSION = argValue('--version');
 
 /**
  * A layer of maps-test.json, as far as this build reads it.
@@ -57,13 +59,13 @@ const SOURCE_ROOT = resolve(argValue('--source-root') || ROOT);
  *   sourceFile?: string, sourceDatasetLayer?: string, promoteId?: string, labelProperty?: string | null,
  *   aliasOf?: string, aliasTargetLayerId?: string, cloneOf?: string, hidden?: boolean, labelPointsUrl?: string }} Layer
  */
-/** @typedef {{ level: string, features: number, bytes: number, gzipBytes: number, sha256: string }} Built */
+/** @typedef {{ level: string, features: number, bytes: number, gzipBytes: number, sha256: string, version?: string }} Built */
 
 /** @type {{ layers: Layer[] }} */
 const metadata = JSON.parse(readFileSync(METADATA_PATH, 'utf8'));
 /** @type {{ note?: string, layers: Record<string, Built> }} */
 const record = existsSync(RECORD_PATH) ? JSON.parse(readFileSync(RECORD_PATH, 'utf8')) : { layers: {} };
-record.note = 'Label points (styling plan OT22 decision 3; packages/maps-pipeline/src/tiles/label-points.mjs): the layers with a label-point file in the local map mirror (data/maps/labels/<layerId>.labels.geojson, uploaded to the same key on the data origin), with the layer\'s boundary level, the point count, the file size raw and gzipped, and its SHA-256.';
+record.note = 'Label points (styling plan OT22 decision 3; packages/maps-pipeline/src/tiles/label-points.mjs): the layers with a label-point file in the local map mirror (data/maps/labels/<layerId>.labels.geojson, or <layerId>-<version>.labels.geojson, uploaded to the same key on the data origin), with the layer\'s boundary level, the point count, the file size raw and gzipped, and its SHA-256.';
 
 /** The published FlatGeobuf of each map (maps.json files.fgb), by map id. @type {Map<string, string>} */
 const publishedFgb = new Map();
@@ -99,10 +101,14 @@ function selectedLayers() {
     && (!ONLY.size || ONLY.has(layer.id)));
 }
 
+/** The version in a layer's file name, '' for none. @param {string} id */
+const versionOf = (id) => VERSION || record.layers[id]?.version || '';
 /** @param {string} id */
-const fileFor = (id) => resolve(ROOT, `${LABEL_POINTS_PREFIX}${id}.labels.geojson`);
+const keyFor = (id) => `${LABEL_POINTS_PREFIX}${id}${versionOf(id) && `-${versionOf(id)}`}.labels.geojson`;
 /** @param {string} id */
-export const labelPointsUrl = (id) => `${SITE.dataOrigin}/${LABEL_POINTS_PREFIX}${id}.labels.geojson`;
+const fileFor = (id) => resolve(ROOT, keyFor(id));
+/** @param {string} id */
+export const labelPointsUrl = (id) => `${SITE.dataOrigin}/${keyFor(id)}`;
 /** @param {unknown} v */
 const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
 
@@ -209,7 +215,8 @@ for (const layer of layers) {
     features: points.length,
     bytes: statSync(fileFor(layer.id)).size,
     gzipBytes: gzipSync(body).length,
-    sha256: createHash('sha256').update(body).digest('hex')
+    sha256: createHash('sha256').update(body).digest('hex'),
+    ...(versionOf(layer.id) && { version: versionOf(layer.id) })
   };
   built += 1;
   console.log(`${layer.id}: ${points.length} label points${outside.length ? ` (${outside.length} off the island left out)` : ''}`);

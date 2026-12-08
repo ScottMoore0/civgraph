@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1991",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/6b786ee4-9696-49f9-aa77-6936cb80640f/resource/6bf7c339-0814-40cf-9629-ef86399ed6e6/download/1991-complete.pdf#page=54",
+  "pages": "p. 46",
+  "sectionTitle": "Glencullen LEA, Dun Laoghaire Rathdown",
+  "electionDate": "1991-06-27",
+  "constituency": "Glencullen",
+  "numCounts": 8,
+  "note": "Every count from the Department of the Environment, Local Elections, 1991, p. 46 (Glencullen LEA).",
+  "meta": {
+    "electorate": 18775,
+    "valid_poll": 7557,
+    "quota": 1890,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Brennan's votes",
+    "Transfer of Carroll's votes",
+    "Transfer of Cox's votes",
+    "Transfer of O Siochain's votes",
+    "Transfer of Barrett's surplus",
+    "Transfer of Murphy's votes",
+    "Transfer of Butler's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    1,
+    10,
+    23,
+    75,
+    75,
+    280,
+    561
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Sean Barrett",
+      "party": "Fine Gael",
+      "printedName": "BARRETT, Sean (F.G.)",
+      "counts": [
+        1272,
+        1295,
+        1602,
+        1718,
+        1987,
+        1890,
+        1890,
+        1890
+      ],
+      "electedAt": 5,
+      "electedOrder": 1,
+      "lastCount": 8,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "John Brennan",
+      "party": "Fianna Fáil",
+      "printedName": "BRENNAN, John (F.F.)",
+      "counts": [
+        267
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Larry Butler",
+      "party": "Fianna Fáil",
+      "printedName": "BUTLER, Larry (F.F.)",
+      "counts": [
+        1239,
+        1379,
+        1437,
+        1477,
+        1600,
+        1626,
+        2415,
+        1890
+      ],
+      "electedAt": 7,
+      "electedOrder": 2,
+      "lastCount": 8,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Sam Carroll",
+      "party": "Fine Gael",
+      "printedName": "CARROLL, Sam (F.G.)",
+      "counts": [
+        509,
+        521
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    },
+    {
+      "id": "5",
+      "name": "Deirdre Cox",
+      "party": "Irish Labour",
+      "printedName": "COX, Deirdre (Lab.)",
+      "counts": [
+        588,
+        591,
+        615
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "6",
+      "name": "Alastair McKinstry",
+      "party": "Green",
+      "printedName": "McKINSTRY, Alastair (G.P.)",
+      "counts": [
+        809,
+        818,
+        853,
+        1004,
+        1216,
+        1263,
+        1412,
+        1594
+      ],
+      "lastCount": 8,
+      "status": "Not Elected"
+    },
+    {
+      "id": "7",
+      "name": "Jim Murphy",
+      "party": "Fianna Fáil",
+      "printedName": "MURPHY, Jim (F.F.)",
+      "counts": [
+        1094,
+        1160,
+        1178,
+        1194,
+        1237,
+        1244
+      ],
+      "lastCount": 6,
+      "status": "Excluded"
+    },
+    {
+      "id": "8",
+      "name": "Denis O'Callaghan",
+      "party": "Workers' Party",
+      "printedName": "O'CALLAGHAN, Denis (W.P.)",
+      "counts": [
+        1149,
+        1159,
+        1174,
+        1389,
+        1442,
+        1459,
+        1560,
+        1622
+      ],
+      "electedAt": 8,
+      "electedOrder": 3,
+      "lastCount": 8,
+      "status": "Elected"
+    },
+    {
+      "id": "9",
+      "name": "Sean Ó Siochain",
+      "party": "Progressive Democrats",
+      "printedName": "O SIOCHAIN, Sean (P.D.)",
+      "counts": [
+        630,
+        633,
+        688,
+        752
+      ],
+      "lastCount": 4,
+      "status": "Excluded"
+    }
+  ]
+}

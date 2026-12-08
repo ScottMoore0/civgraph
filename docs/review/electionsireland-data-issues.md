@@ -43,7 +43,7 @@ These may be two people sharing an ID. Without dates on the candidate page they 
   - Dail 1923-08-27, Galway, Cumann na nGaedheal
   - Dail 1927-06-09, Meath, Farmers
   - Local 1991-06-27, Limerick No 1, Progressive Democrats
-  - Local 1999-06-10, Strokestown, Fianna Fáil
+  - Local 1999-06-11, Strokestown, Fianna Fáil
 - **ID 909, Liam O'Brien**: 1918-2024, longest gap 106 years. https://electionsireland.org/candidate.cfm?ID=909
   - Dail 1918-12-14, Armagh Mid, Sinn Féin
   - Local 2024-06-07, Muinebheag, Green
@@ -63,43 +63,43 @@ These may be two people sharing an ID. Without dates on the candidate page they 
   - Dail 1923-08-27, Galway, Irish Labour
   - Dail 1977-06-16, Carlow Kilkenny, Labour
   - Local 1991-06-27, Muinebhheag, Irish Labour
-  - Local 1999-06-10, Muinebhheag, Independent
+  - Local 1999-06-11, Muinebhheag, Independent
 - **ID 1354, Patrick Walsh**: 1923-2002, longest gap 31 years. https://electionsireland.org/candidate.cfm?ID=1354
   - Dail 1923-08-27, Limerick, Cumann na nGaedheal
   - Dail 1951-05-30, Tipperary South, Irish Labour
   - Dail 1954-05-18, Tipperary South, Irish Labour
   - Local 1985-06-20, Tobercurry*, Fianna Fáil
-  - Local 1999-06-10, Ballymahon, Independent
+  - Local 1999-06-11, Ballymahon, Independent
   - Dail 2002-05-17, Westmeath, Comhar Criostai / Christian Solidarity
 - **ID 1390, Oliver O'Connor**: 1923-2004, longest gap 76 years. https://electionsireland.org/candidate.cfm?ID=1390
   - Dail 1923-08-27, Mayo North, Independent
-  - Local 1999-06-10, Tullamore, Sinn Féin
+  - Local 1999-06-11, Tullamore, Sinn Féin
   - Local 2004-06-11, Tullamore, Sinn Féin
 - **ID 1515, Jeremiah McCarthy**: 1927-1999, longest gap 72 years. https://electionsireland.org/candidate.cfm?ID=1515
   - Dail 1927-06-09, Cork West, Fianna Fáil
-  - Local 1999-06-10, Ardee, Fine Gael
+  - Local 1999-06-11, Ardee, Fine Gael
 - **ID 1584, John Kavanagh**: 1927-1999, longest gap 72 years. https://electionsireland.org/candidate.cfm?ID=1584
   - Dail 1927-06-09, Kerry, Independent
-  - Local 1999-06-10, Ballybrack, Independent
+  - Local 1999-06-11, Ballybrack, Independent
 - **ID 1612, Michael Joyce**: 1927-1999, longest gap 72 years. https://electionsireland.org/candidate.cfm?ID=1612
   - Dail 1927-06-09, Limerick, Independent
-  - Local 1999-06-10, New Ross, Fianna Fáil
+  - Local 1999-06-11, New Ross, Fianna Fáil
 - **ID 1745, Michael Duffy**: 1927-1999, longest gap 72 years. https://electionsireland.org/candidate.cfm?ID=1745
   - Dail 1927-09-15, Longford Westmeath, Irish Labour
-  - Local 1999-06-10, Waterford No 1, Independent
+  - Local 1999-06-11, Waterford No 1, Independent
 - **ID 1789, John Moore**: 1932-1999, longest gap 67 years. https://electionsireland.org/candidate.cfm?ID=1789
   - Dail 1932-02-16, Kerry, Cumann na nGaedheal
-  - Local 1999-06-10, New Ross, National Party
+  - Local 1999-06-11, New Ross, National Party
 - **ID 1879, Seán Lynch**: 1937-2009, longest gap 45 years. https://electionsireland.org/candidate.cfm?ID=1879
   - Dail 1937-07-01, Athlone Longford, Independent
   - Dail 1982-02-18, Longford Westmeath, Non party/Independent
   - Local 1991-06-27, Drumlish*, Republican Sinn Féin
-  - Local 1999-06-10, Drumlish, Republican Sinn Féin
+  - Local 1999-06-11, Drumlish, Republican Sinn Féin
   - Local 2004-06-11, Drumlish, Independent
   - Local 2009-06-05, Drumlish, Independent
 - **ID 1967, John Mcmahon**: 1938-1999, longest gap 61 years. https://electionsireland.org/candidate.cfm?ID=1967
   - Dail 1938-06-17, Leix Offaly, Fine Gael
-  - Local 1999-06-10, Shannon, Independent
+  - Local 1999-06-11, Shannon, Independent
 - **ID 2101, Niall McCormack**: 1943-2024, longest gap 81 years. https://electionsireland.org/candidate.cfm?ID=2101
   - Dail 1943-06-22, Mayo North, Independent
   - Local 2024-06-07, Westport, Irish Freedom Party
@@ -141,16 +141,16 @@ Possibly one person with duplicate IDs, or genuinely different people; listed fo
 - Joe Kelly (independent), Local, Tramore Waterford City West: 2014-05-23 ID 4774; 2024-06-07 ID 12396
 - Joe Shannon (fianna fáil), Local, Ballymote: 1974-06-18 ID 5516; 1979-06-07 ID 5516; 1985-06-20 ID 807; 1991-06-27 ID 807; 2004-06-11 ID 807
 - Luke Colleran (fine gael), Local, Tobercurry*: 1974-06-18 ID 2624; 1979-06-07 ID 6604
-- Martin Miley (fianna fáil), Local, Athy: 1991-06-27 ID 432; 1999-06-10 ID 432; 2004-06-11 ID 6235; 2009-06-05 ID 6235; 2014-05-23 ID 6235
+- Martin Miley (fianna fáil), Local, Athy: 1991-06-27 ID 432; 1999-06-11 ID 432; 2004-06-11 ID 6235; 2009-06-05 ID 6235; 2014-05-23 ID 6235
 - Michael Begley (independent), Local, Shannon: 2019-05-24 ID 4152; 2024-06-07 ID 2786
-- Michael Creed (fine gael), Local, Macroom: 1999-06-10 ID 3772; 2004-06-11 ID 3772; 2009-06-05 ID 8920; 2019-05-24 ID 8920
-- Michael Lowry (independent), Local, Thurles: 1999-06-10 ID 3737; 2004-06-11 ID 5003; 2009-06-05 ID 5003
-- Paddy O'Reilly (fine gael), Local, Ballyjamesduff: 1985-06-20 ID 47; 1991-06-27 ID 47; 1999-06-10 ID 47; 2004-06-11 ID 47; 2009-06-05 ID 47; 2014-05-23 ID 9154
-- Pat Codd (fine gael), Local, Wexford: 1979-06-07 ID 9224; 1999-06-10 ID 3226; 2004-06-11 ID 3226; 2009-06-05 ID 3226
+- Michael Creed (fine gael), Local, Macroom: 1999-06-11 ID 3772; 2004-06-11 ID 3772; 2009-06-05 ID 8920; 2019-05-24 ID 8920
+- Michael Lowry (independent), Local, Thurles: 1999-06-11 ID 3737; 2004-06-11 ID 5003; 2009-06-05 ID 5003
+- Paddy O'Reilly (fine gael), Local, Ballyjamesduff: 1985-06-20 ID 47; 1991-06-27 ID 47; 1999-06-11 ID 47; 2004-06-11 ID 47; 2009-06-05 ID 47; 2014-05-23 ID 9154
+- Pat Codd (fine gael), Local, Wexford: 1979-06-07 ID 9224; 1999-06-11 ID 3226; 2004-06-11 ID 3226; 2009-06-05 ID 3226
 - Seamus Ryan (irish labour), Local, Waterford City South: 2014-05-23 ID 4741; 2024-06-07 ID 10245
 - T P O'Reilly (fine gael), Local, Ballyjamesduff: 2019-05-24 ID 11276; 2024-06-07 ID 12046
-- Tim Rabbitt (fianna fáil), Local, Oranmore: 1999-06-10 ID 5725; 2004-06-11 ID 364
+- Tim Rabbitt (fianna fáil), Local, Oranmore: 1999-06-11 ID 5725; 2004-06-11 ID 364
 - Tom Cox (fianna fáil), Local, Galway No 3: 1991-06-27 ID 8902; 2004-06-11 ID 385
-- Tom Welby (independent), Local, Conamara: 1999-06-10 ID 3598; 2009-06-05 ID 352; 2014-05-23 ID 352
+- Tom Welby (independent), Local, Conamara: 1999-06-11 ID 3598; 2009-06-05 ID 352; 2014-05-23 ID 352
 - Tommy Deignan (fianna fáil), Local, Ballymote: 1974-06-18 ID 5514; 1979-06-07 ID 6611; 1985-06-20 ID 6611; 1991-06-27 ID 6611
 

@@ -12,6 +12,7 @@ import { ELECTION_TURNOUT_TEXT, electionTurnoutText, separatePolls } from '../..
 import { buildSearchIndex } from '../../site/apps/elections/lib/search.js';
 import { wholeCountryVotes } from '../../site/apps/elections/lib/notional.js';
 import { readerNames } from '../../site/apps/elections/lib/api.js';
+import { pivotSql, stateFromQuery } from '../../site/apps/elections/lib/pivot.js';
 import { partyColours } from '../../site/apps/elections/views/election.js';
 import { contestNames } from '@civgraph/registries/browser/election-type-names.mjs';
 import { slugify } from '@civgraph/core/format.js';
@@ -79,7 +80,12 @@ test('10: no progress to the quota from first preferences when a member was elec
 test('11: a name gains its hyphen or accent, and its address stays the same', () => {
   assert.deepEqual(readerNames({ constituency: 'Carlow Kilkenny', slug: 'carlow-kilkenny', title: '2009 Dublin South Central by-election' }),
     { constituency: 'Carlow-Kilkenny', slug: 'carlow-kilkenny', title: '2009 Dublin South-Central by-election' });
-  for (const [from, to] of Object.entries(contestNames)) assert.equal(slugify(to), slugify(from), from);
+  // Record names that are wrong, not only unhyphenated (the registry's note).
+  const corrected = new Set(['Cork(2)', 'National Univeristy', 'Connaught Ulster', 'Cappaghmore Kilmallock', 'Carrickmacross Castleblaney', 'Clare Galway South', 'Kerry North Limerick West', 'Roscommon Leitrim South', 'Sligo Leitrim North']);
+  for (const [from, to] of Object.entries(contestNames)) if (!corrected.has(from)) assert.equal(slugify(to), slugify(from), from);
+  assert.deepEqual(readerNames({ constituency: 'Cork(2)', slug: 'cork-2', title: 'Cork(2) – 1918 UK general election' }), { constituency: 'Cork City', slug: 'cork-2', title: 'Cork City – 1918 UK general election' });
+  // The pivot table names its areas so too; its filters still read the stored name.
+  assert.match(pivotSql({ ...stateFromQuery(new URLSearchParams()), rows: 'area' }), /WHEN 'Carlow Kilkenny' THEN 'Carlow-Kilkenny'/);
 });
 
 test('12: Solidarity-PBP and 100% Redress have a colour by the names the records give them', () => {

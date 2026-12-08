@@ -18,6 +18,8 @@
  * data/facts/official-gender.json and data/facts/gender-rules.json.
  */
 
+import { statuteCovers } from '@civgraph/core/elected-gender.mjs';
+
 /** @typedef {'wikidata' | 'ukparliament' | 'niassembly' | 'democracyclub' | 'official-results' | 'printed-title' | 'statute'} GenderSourceKind */
 /** @typedef {{ value: string, kind: GenderSourceKind, citation: string, url?: string, licence?: string }} GenderEvidence */
 /**
@@ -235,11 +237,7 @@ export function statuteGender(candidacies, rules) {
   /** @type {GenderEvidence[]} */
   const out = [];
   for (const rule of rules.statutes || []) {
-    const key = new RegExp(rule.electionKey);
-    const title = rule.electionTitle ? new RegExp(rule.electionTitle, 'i') : null;
-    const notTitle = rule.notTitle ? new RegExp(rule.notTitle, 'i') : null;
-    const hits = candidacies.filter((c) => c.date && c.date < rule.before && key.test(c.key)
-      && (!title || title.test(c.title || '')) && !(notTitle && notTitle.test(c.title || '')));
+    const hits = candidacies.filter((c) => statuteCovers(rule, c));
     if (!hits.length) continue;
     hits.sort((a, b) => String(a.date).localeCompare(String(b.date)));
     const first = /** @type {Candidacy} */ (hits[0]);

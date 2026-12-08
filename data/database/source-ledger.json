@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-05",
+ "asOf": "2026-12-07",
  "description": "Civgraph source ledger: each source Civgraph holds or plans to hold, whether it is mirrored and where, what has been extracted from it, and what remains. Validated by npm run check:source-ledger; docs/source-ledger.md is generated from it.",
  "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). An archive Civgraph only links to, and takes no facts from, is listed as such, with the date that listing was decided; a link to it is not a citation. Sources held or consulted under any other terms are tracked privately and are not listed here.",
  "liveStores": {
-  "measuredAt": "2026-11-09 (the three data/sources/ prefixes for EONI, the Electoral Commission and the Irish boundary reports added 2026-11-11)",
+  "measuredAt": "2026-12-07 for R2; 2026-11-09 for the D1 databases",
   "r2": {
    "data/books/": "0.38 GB / 79 objects",
    "data/browse/": "2.17 GB / 5406 objects",
@@ -13,19 +13,19 @@
    "data/datagovie/": "102.45 GB / 23566 objects",
    "data/deprivation/": "0.01 GB / 6 objects",
    "data/documents/": "0.18 GB / 21 objects",
-   "data/downloads/": "1.44 GB / 7 objects",
-   "data/maps/": "66.1 GB / 1222381 objects",
+   "data/downloads/": "2.20 GB / 9 objects",
+   "data/maps/": "70.93 GB / 1223753 objects",
    "data/nisra-files/": "7.52 GB / 33593 objects",
    "data/nisra-portal/": "0.05 GB / 1115 objects",
    "data/parliament/": "0.42 GB / 15051 objects",
    "data/pointclouds/": "32.95 GB / 393355 objects",
    "data/sources/datagovie-pending-ia/": "1.23 GB / 19790 objects",
-   "data/sources/eoni-result-sheets/": "0.18 GB / 414 objects",
+   "data/sources/eoni-result-sheets/": "0.25 GB / 982 objects",
    "data/sources/ie-boundary-committee-reports/": "0.75 GB / 106 objects",
    "data/sources/oireachtas-fulltext/": "52.31 GB / 50824 objects",
    "data/sources/tailte-national-land-cover-2018/": "48.48 GB / 1 objects",
    "data/sources/uk-electoral-commission/": "0.02 GB / 31 objects",
-   "data/thumbnails/": "0.2 GB / 47521 objects",
+   "data/thumbnails/": "0.21 GB / 48227 objects",
    "data/timeline-transitions/": "0.16 GB / 6 objects"
   },
   "D1 civgraph-records": {
@@ -47,21 +47,21 @@
    "category": "elections",
    "publisher": "Department of Housing, Local Government and Heritage",
    "url": "https://opendata.housing.gov.ie",
-   "rights": "PSI-open",
+   "rights": "CC-BY-SA",
    "access": "open",
    "mirrored": {
     "status": "partial",
     "where": [
      "local"
     ],
-    "approxSize": "official Dáil results archive and local, European, presidential and referendum result books (held locally, not mirrored whole)",
-    "asOf": "2026-11-09"
+    "approxSize": "the local election volumes of 13 rounds (1936-2024), the European volumes of all ten elections (1979-2024) and the presidential results by constituency (1945-2025)",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
-    "what": "ROI local (1974-2024), European, presidential, referendum and Dáil official results imported as contests",
+    "what": "Every count of 644 of the 654 local election contests of 2004-2019 and of 22 European contests, and the presidential results by constituency; ROI local (1974-2024), referendum and Dáil official results imported as contests",
     "counts": {
-     "provenanceCitations": 2549
+     "provenanceCitations": 3242
     },
     "targets": [
      "data/elections-source/data/elections/",
@@ -69,9 +69,9 @@
      "D1 civgraph-records"
     ]
    },
-   "remaining": "Verification of the remaining ROI local rounds against the result books; the 1974, 1979 and 1985 local rounds are held back.",
-   "nextStep": "Mirror the result-book PDFs to R2 and verify the ROI local rounds book by book.",
-   "lastChecked": "2026-11-09",
+   "remaining": "Ten local election sheets of 2004-2019 are misprinted or disputed and left out; the counts of 1974-1999 are still to be read; the European counts of 1999, 2004 and 2009 rest on another compilation.",
+   "nextStep": "Read the local election counts of 1974-1999 from the volumes.",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "opendata.housing.gov.ie",
@@ -90,24 +90,27 @@
    "rights": "PSI-open",
    "access": "open",
    "mirrored": {
-    "status": "none",
-    "where": [],
-    "approxSize": null,
-    "asOf": null
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "the Dáil volumes of every general election from 1954 to 2024",
+    "asOf": "2026-12-07"
    },
    "extracted": {
-    "status": "reference-only",
-    "what": "Cited per contest as the printed source of ROI results",
+    "status": "partial",
+    "what": "Every count of 367 of the 371 general election contests of 1973-1997 and of 27 of the 28 by-elections of 1970-1996; electorates 1954-1989",
     "counts": {
-     "provenanceCitations": 209
+     "provenanceCitations": 845
     },
     "targets": [
+     "data/elections/oireachtas-dail-count-sheets.json",
      "D1 civgraph-records"
     ]
    },
-   "remaining": "Result books are cited, not mirrored.",
-   "nextStep": "Fetch the digitised result books the catalogue links to and add them to the Housing mirror.",
-   "lastChecked": "2026-11-09",
+   "remaining": "Three sheets are misprinted, one is cut off in the scan and one page is missing; the volume with the 1998-99 by-elections is not held.",
+   "nextStep": "Find another copy of the two damaged pages.",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "opac.oireachtas.ie"
@@ -135,7 +138,7 @@
     "status": "partial",
     "what": "NI council, Assembly, Westminster and European results checked against the sheets; 1,735 Civgraph areas audited for a sheet; a full Internet Archive sweep of every EONI domain (11 Nov 2026) recovered the old site's 2007 Assembly result slides, 2011 Assembly and council result sheets, the Westminster results pages of 2010-2019, the 2019 council sheets of Belfast, Derry City and Strabane, Ards and North Down, Lisburn and Castlereagh and Newry, Mourne and Down, and 1985-2007 by-election results; clear transcription errors recorded as source-checked fixes, and 161 contests compared figure by figure (web-checked batch eoni-ia-2026-11-11)",
     "counts": {
-     "provenanceCitations": 2019
+     "provenanceCitations": 2129
     },
     "targets": [
      "data/elections/corrections/source-checked-fixes.json",
@@ -144,7 +147,7 @@
    },
    "remaining": "61 figures where the sheets and Civgraph disagree await a decision; Assembly 1998 and 2003, Forum 1996 and European 1979-1999 are rotated scans not yet compared; of the sheets recovered on 11 Nov 2026, 58 of the 2011 council sheets (most of them scans), 19 scanned 2019 council sheets (Derry City and Strabane, Lisburn and Castlereagh, Newry, Mourne and Down) and 7 of the 2007 Assembly slides still need checking by eye, and the by-election results are not yet compared. For Westminster 2010-2019 EONI published results pages, not sheets.",
    "nextStep": "Mirror the 11 Nov 2026 Internet Archive set to R2, then check the scanned 2011 and 2019 council sheets by eye.",
-   "lastChecked": "2026-11-11",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "eoni.org.uk"
@@ -162,7 +165,8 @@
    "mirrored": {
     "status": "partial",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "31 objects, 0.02 GB on R2 (data/sources/uk-electoral-commission/): NI results spreadsheets for Westminster, Assembly, European, local and the 2011 and 2016 referendums, with a manifest",
     "asOf": "2026-11-11"
@@ -180,7 +184,7 @@
    },
    "remaining": "The Commission's web pages answer automated requests with a browser challenge, so files were taken from direct links or archive captures; 27 figures where its spreadsheets and Civgraph disagree await a decision.",
    "nextStep": "Settle the 27 disagreements against the Electoral Office sheets.",
-   "lastChecked": "2026-11-11",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "electoralcommission.org.uk"
@@ -215,7 +219,7 @@
    },
    "remaining": "The UK Election Statistics 1918-2023 briefing is not held locally.",
    "nextStep": "Download the briefing and its data tables; cross-check NI Westminster figures.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "researchbriefings.files.parliament.uk",
@@ -234,7 +238,8 @@
    "mirrored": {
     "status": "partial",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "106 objects, 0.75 GB on R2 (data/sources/ie-boundary-committee-reports/): the LEA boundary committee reports of 2008, 2013 and 2018, the Constituency Commission reports of 2004, 2007, 2012 and 2017, the 2023 constituency review and the European constituency reports of 2003-2023, with their maps and a manifest",
     "asOf": "2026-11-11"
@@ -252,7 +257,7 @@
    },
    "remaining": "The Constituency Commission reports of 1980-1998 and the 1998 LEA committee reports are not online; the earlier Dail and LEA layers have no report linked.",
    "nextStep": "Find the 1980-1998 printed reports (Oireachtas Library) and link them to the earlier Dail layers.",
-   "lastChecked": "2026-11-11",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "boundarycommittee.ie",
@@ -289,7 +294,7 @@
    },
    "remaining": "Continuing source checks against official sheets and gazette notices.",
    "nextStep": "Keep replacing compiled figures with checked official sources.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "oireachtas-debates-fulltext",
@@ -306,7 +311,7 @@
      "r2"
     ],
     "approxSize": "52.31 GB, 50,824 objects on R2 (data/sources/oireachtas-fulltext/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -316,9 +321,9 @@
      "data/sources/oireachtas-fulltext/"
     ]
    },
-   "remaining": "Debates are not yet linked to contests, offices or places.",
+   "remaining": "One bill PDF is missing at its source; nothing after 9 August 2026; debates are not yet linked to contests, offices or places.",
    "nextStep": "Index speakers and constituencies against person records.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "oireachtas-open-data",
@@ -341,7 +346,7 @@
     "status": "partial",
     "what": "Member ids used in person records",
     "counts": {
-     "provenanceCitations": 251
+     "provenanceCitations": 531
     },
     "targets": [
      "D1 civgraph-records"
@@ -349,7 +354,7 @@
    },
    "remaining": "Structured data beyond member ids (votes, questions, legislation) is not integrated; not on R2 or IA.",
    "nextStep": "Upload the structured harvest to R2 and load divisions and memberships.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "oireachtas.ie",
@@ -367,12 +372,12 @@
    "rights": "OGL-3.0",
    "access": "open",
    "mirrored": {
-    "status": "complete",
+    "status": "partial",
     "where": [
      "local"
     ],
-    "approxSize": "about 4.5 GB XML",
-    "asOf": "2026-11-09"
+    "approxSize": "the data service as harvested to 8 August 2026 (about 5.4 GB); membership lists for 71 dates",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -385,9 +390,9 @@
      "D1 civgraph-records"
     ]
    },
-   "remaining": "Hansard, plenary and questions are not integrated; harvest is local only.",
-   "nextStep": "Upload the packed harvest to R2/IA and load Assembly memberships.",
-   "lastChecked": "2026-11-09",
+   "remaining": "Membership is held for 71 dates, not for every sitting; Hansard, plenary business and questions are not integrated; nothing after 8 August 2026.",
+   "nextStep": "Build dated memberships from the role records.",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "niassembly.gov.uk",
@@ -412,7 +417,7 @@
      "internet-archive"
     ],
     "approxSize": "0.38 GB, 79 objects on R2 (data/books/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "complete",
@@ -424,7 +429,7 @@
    },
    "remaining": "Volumes after 1945 are not held; per-item provenance for the scans is still to be recorded.",
    "nextStep": "Locate digitised Hansard volumes 1946-1972 and record per-item scan provenance.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "the-gazette-notices",
@@ -439,14 +444,14 @@
     "where": [
      "local"
     ],
-    "approxSize": "every Belfast Gazette issue 1921-2026 read through its text layer (held locally, cited by issue and page)",
-    "asOf": "2026-11-11"
+    "approxSize": "8,269 issues of the Belfast Gazette with their text (126,071 pages), cited by issue and page",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
     "what": "Lists of members returned to Stormont and Westminster checked against contests and cited on them; boundary orders listed",
     "counts": {
-     "provenanceCitations": 874
+     "provenanceCitations": 875
     },
     "targets": [
      "data/database/spn-ocr-election-map.json",
@@ -455,7 +460,7 @@
    },
    "remaining": "The Gazette prints no council election returns, nominations or results, so it cannot fill council gaps: council members appear only when a later notice styles them Councillor or Alderman, which corroborates a membership but names no election.",
    "nextStep": "Use the Gazette's ward orders and election-postponement orders as dated citations on the council rounds they governed.",
-   "lastChecked": "2026-11-11",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "thegazette.co.uk"
@@ -492,7 +497,7 @@
    },
    "remaining": "7 changes not yet drawn have no printed description (Larne 1930, 1948 and 1956, Newtownards 1938, 1950 and 1968, Coleraine 1962) and need the deposited maps or the Acts; 3 are described only in part.",
    "nextStep": "Draw the 18 changes whose orders describe the line in words or by whole townlands.",
-   "lastChecked": "2026-11-11"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "london-gazette-irish-notices",
@@ -558,7 +563,7 @@
      "local"
     ],
     "approxSize": "2.21 GB, 25,060 objects on R2 (data/cso-pxstat/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -572,7 +577,7 @@
    },
    "remaining": "Census cubes are not all joined to boundary layers.",
    "nextStep": "Join the remaining small-area cubes to the ED and SA layers.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "data.cso.ie",
@@ -591,8 +596,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "internet-archive",
-     "local"
+     "local",
+     "internet-archive"
     ],
     "approxSize": "2,172 reports on IA",
     "asOf": "2026-11-09"
@@ -607,7 +612,7 @@
    },
    "remaining": "Most report tables are not extracted.",
    "nextStep": "Extract county and barony population tables 1841-1911.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "nisra-files",
@@ -621,10 +626,11 @@
     "status": "complete",
     "where": [
      "r2",
-     "local"
+     "local",
+     "internet-archive"
     ],
     "approxSize": "7.52 GB, 33,593 objects on R2 (data/nisra-files/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -639,7 +645,7 @@
    },
    "remaining": "Many tables are mirrored but not modelled.",
    "nextStep": "Prioritise NI small-area tables for the census explorer.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "nisra.gov.uk"
@@ -660,7 +666,7 @@
      "r2"
     ],
     "approxSize": "0.05 GB, 1,115 objects on R2 (data/nisra-portal/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "complete",
@@ -672,7 +678,7 @@
    },
    "remaining": "None known.",
    "nextStep": "Refresh when NISRA releases new tables.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "nisra-wayback",
@@ -687,8 +693,8 @@
     "where": [
      "local"
     ],
-    "approxSize": "about 14 GB, 24,889 files",
-    "asOf": "2026-08-31"
+    "approxSize": "24,889 files, about 15 GB",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "not-started",
@@ -698,7 +704,7 @@
    },
    "remaining": "Local only; not on R2 or IA.",
    "nextStep": "Upload to the Internet Archive.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "nimdm-deprivation",
@@ -711,10 +717,11 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "0.01 GB, 6 objects on R2 (data/deprivation/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "complete",
@@ -726,7 +733,7 @@
    },
    "remaining": "None known.",
    "nextStep": "None.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "ni-census-reports-1926-1966",
@@ -755,7 +762,7 @@
    },
    "remaining": "Scans not on IA; tables not extracted to data.",
    "nextStep": "Upload the scans to IA and extract the district population tables.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "ni-census-reports-1971-1981",
@@ -784,7 +791,7 @@
    },
    "remaining": "Scans not on IA; tables not extracted to data.",
    "nextStep": "Upload the scans to IA and extract the district population tables.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "ni-census-2001-2021",
@@ -801,7 +808,7 @@
      "local"
     ],
     "approxSize": "59.67 GB, 165,219 objects on R2 (data/census/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -813,7 +820,7 @@
    },
    "remaining": "Not all tables are joined to the DZ/SA/OA layers.",
    "nextStep": "Join the 2021 flexible-table outputs to the DZ and SDZ layers.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "irish-digitised-boundaries",
@@ -843,7 +850,7 @@
    },
    "remaining": "Later deliveries (1911/1926 EDs, Leinster ward/DED series 1941-85, NI DEDs 1921) are only partly integrated; the 4 Aug 2026 delivery manifest covers EDs only.",
    "nextStep": "Finish integrating the 24 Oct 2026 series and record full manifests.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "tailte-cso-boundaries",
@@ -856,8 +863,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "local",
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": null,
     "asOf": "2026-11-09"
@@ -874,7 +881,7 @@
    },
    "remaining": "Older ungeneralised series not all published.",
    "nextStep": "Publish the remaining 1986-2019 ED vintages.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "data-osi.opendata.arcgis.com",
@@ -894,8 +901,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "local",
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": null,
     "asOf": "2026-11-09"
@@ -910,7 +917,7 @@
    },
    "remaining": "Duplicated local copies not reconciled; some historical vintages (1966-1993 LGDs, 1930 DEDs) still being traced.",
    "nextStep": "Finish the 1930-69 LGD/DED series.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "osni-historical-six-inch-eds-1-2",
@@ -967,7 +974,7 @@
    },
    "remaining": "Document images cannot be captured (the image endpoint blocks automated access); extracted dates still need overrides review.",
    "nextStep": "Continue the extracted-dates overrides; capture images only by hand where needed.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "proni.gov.uk",
@@ -1019,14 +1026,14 @@
    "rightsNote": "Licence per package, mostly CC BY 4.0; summary in data/database/datagovie-licence-summary.json",
    "access": "open",
    "mirrored": {
-    "status": "complete",
+    "status": "partial",
     "where": [
+     "local",
      "r2",
-     "internet-archive",
-     "local"
+     "internet-archive"
     ],
     "approxSize": "102.45 GB, 23,566 objects on R2 (data/datagovie/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -1040,9 +1047,9 @@
      "data/external/datagovie-provenance.json"
     ]
    },
-   "remaining": "Pending-IA batch still staged on R2; most datasets not modelled.",
-   "nextStep": "Finish the IA upload of the pending batch and retire its R2 staging copy.",
-   "lastChecked": "2026-11-09",
+   "remaining": "Twenty-five large zip files were cut short when downloaded; nothing after 17 June 2026; most datasets not modelled.",
+   "nextStep": "Download the cut-short files again.",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "data.gov.ie"
@@ -1063,8 +1070,8 @@
      "local",
      "internet-archive"
     ],
-    "approxSize": "about 221 GB locally; IA partial",
-    "asOf": "2026-08-31"
+    "approxSize": "5,331 files, about 238 GB, held locally; 2,093 files (39 GB) on the Internet Archive",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -1079,7 +1086,7 @@
    },
    "remaining": "IA upload is partial; gap report open.",
    "nextStep": "Resume the IA upload from the gap report.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "opendatani.gov.uk",
@@ -1100,8 +1107,8 @@
     "where": [
      "local"
     ],
-    "approxSize": "about 4.9 GB grids",
-    "asOf": "2026-11-09"
+    "approxSize": "27,435 files, about 5.3 GB of grids",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "complete",
@@ -1113,7 +1120,7 @@
    },
    "remaining": "Source grids local only.",
    "nextStep": "Upload the source grids to IA.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "opendatani-lidar-pointclouds",
@@ -1126,10 +1133,11 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "32.95 GB, 393,355 objects on R2 (data/pointclouds/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "partial",
@@ -1141,7 +1149,7 @@
    },
    "remaining": "North Coast 2022 clouds lack source colour; the A6 survey is raw drone photography needing an orthomosaic.",
    "nextStep": "Recolour the North Coast clouds from orthophotography.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "tailte-national-land-cover-2018",
@@ -1157,7 +1165,7 @@
      "r2"
     ],
     "approxSize": "48.48 GB, 1 objects on R2 (data/sources/tailte-national-land-cover-2018/)",
-    "asOf": "2026-11-09"
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "not-started",
@@ -1167,7 +1175,7 @@
    },
    "remaining": "Held as one archive; not tiled.",
    "nextStep": "Tile it as a raster layer.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "copernicus-glo30-dem",
@@ -1196,7 +1204,7 @@
    },
    "remaining": "None known.",
    "nextStep": "None.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "os-code-point-open",
@@ -1222,7 +1230,7 @@
    },
    "remaining": "Unused so far.",
    "nextStep": "Decide whether it is needed.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "osni-place-names-gazetteer",
@@ -1233,12 +1241,12 @@
    "rights": "OGL-3.0",
    "access": "open",
    "mirrored": {
-    "status": "complete",
+    "status": "partial",
     "where": [
      "local"
     ],
-    "approxSize": null,
-    "asOf": "2026-11-09"
+    "approxSize": "a small extract",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "reference-only",
@@ -1246,9 +1254,9 @@
     "counts": {},
     "targets": []
    },
-   "remaining": "Not loaded as data.",
-   "nextStep": "Load as a place-name layer.",
-   "lastChecked": "2026-11-09"
+   "remaining": "Only a small extract is held.",
+   "nextStep": "Download the full gazetteer and load it as a place-name layer.",
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "open-library-works-dump",
@@ -1274,7 +1282,7 @@
    },
    "remaining": "Not published; used only as a classification aid.",
    "nextStep": "None planned.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "ia-public-domain-irish-books",
@@ -1310,10 +1318,12 @@
    "rightsNote": "Editions published before 1926 only; later editions are tracked privately.",
    "access": "open",
    "mirrored": {
-    "status": "none",
-    "where": [],
-    "approxSize": null,
-    "asOf": null
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "the 1857 and 1884 editions",
+    "asOf": "2026-12-07"
    },
    "extracted": {
     "status": "not-started",
@@ -1321,9 +1331,9 @@
     "counts": {},
     "targets": []
    },
-   "remaining": "Not held: lists of MPs, poor law unions, town commissioners and officials by year.",
-   "nextStep": "Find digitised pre-1926 editions and list the election and local-government sections.",
-   "lastChecked": "2026-11-09"
+   "remaining": "Two editions held; their lists of MPs, poor law unions, town commissioners and officials are not extracted.",
+   "nextStep": "List the election and local-government sections of the two editions.",
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "wikipedia",
@@ -1345,7 +1355,7 @@
     "status": "partial",
     "what": "Constituency boxes 1832-1922, cited sources harvested and compared",
     "counts": {
-     "provenanceCitations": 3459
+     "provenanceCitations": 4189
     },
     "targets": [
      "data/elections/",
@@ -1354,7 +1364,7 @@
    },
    "remaining": "Cited sources are being replaced by primary sources where possible.",
    "nextStep": "Keep replacing Wikipedia-only citations with primary sources.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "wikipedia.org"
@@ -1407,7 +1417,9 @@
    "mirrored": {
     "status": "partial",
     "where": [
-     "r2"
+     "r2",
+     "local",
+     "internet-archive"
     ],
     "approxSize": "13 statute PDFs (data/books/legislation/)",
     "asOf": "2026-11-09"
@@ -1425,7 +1437,7 @@
    },
    "remaining": "Most local boundary orders of 1921-1972 were never printed in the annual volumes and are not on legislation.gov.uk; they are known from the Belfast Gazette.",
    "nextStep": "Cite the Statutory Rules and Orders on the map editions they changed as each is drawn.",
-   "lastChecked": "2026-11-11",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "legislation.gov.uk"
@@ -1487,7 +1499,7 @@
    },
    "remaining": "Not on IA.",
    "nextStep": "Upload to IA.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "lockwood-report-1965",
@@ -1513,7 +1525,7 @@
    },
    "remaining": "Relevance to Civgraph not yet assessed.",
    "nextStep": "Assess relevance.",
-   "lastChecked": "2026-11-09"
+   "lastChecked": "2026-12-07"
   },
   {
    "id": "civgraph-words-in-parliament",
@@ -1526,7 +1538,8 @@
    "mirrored": {
     "status": "complete",
     "where": [
-     "r2"
+     "r2",
+     "local"
     ],
     "approxSize": "0.42 GB (15,051 objects under data/parliament/words/)",
     "asOf": "2026-11-09"
@@ -1545,7 +1558,7 @@
    },
    "remaining": "Rebuild when new debates are added; the counts cover the debates held at the 3 Nov 2026 build.",
    "nextStep": "Refresh after the next Oireachtas and NI Assembly debate harvests.",
-   "lastChecked": "2026-11-09",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": []
    }
@@ -1639,7 +1652,7 @@
     "status": "partial",
     "what": "Northern Ireland results 1973-2011 imported from its count spreadsheets; council, Assembly, Westminster and Forum results checked against its pages; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 1993
+     "provenanceCitations": 3409
     },
     "targets": [
      "D1 civgraph-records"
@@ -1647,7 +1660,7 @@
    },
    "remaining": "Results after 2011 and Westminster before 1974 not yet compared with its pages.",
    "nextStep": "Compare the remaining bodies and years with its result pages.",
-   "lastChecked": "2026-11-29",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "ark.ac.uk"
@@ -1679,7 +1692,7 @@
     "status": "partial",
     "what": "Dáil, European, presidential and local results and its candidate ids imported; other results checked against it; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3186
+     "provenanceCitations": 3201
     },
     "targets": [
      "D1 civgraph-records"
@@ -1687,7 +1700,7 @@
    },
    "remaining": "Some Seanad, by-election and local results not yet compared with its pages.",
    "nextStep": "Compare the remaining bodies and years with its result pages.",
-   "lastChecked": "2026-11-29",
+   "lastChecked": "2026-12-07",
    "match": {
     "hosts": [
      "electionsireland.org"
@@ -1698,6 +1711,34 @@
     "by": "owner",
     "terms": "Results may be used on Civgraph with credit to the compiler: every contest that uses them names them among its sources."
    }
+  },
+  {
+   "id": "democracy-club",
+   "name": "Democracy Club candidates, NI",
+   "category": "elections",
+   "publisher": "Democracy Club",
+   "url": "https://democracyclub.org.uk",
+   "rights": "CC-BY-4.0",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "an export of Northern Ireland candidates, 2,993 rows",
+    "asOf": "2026-12-07"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Candidates' Democracy Club ids, linked to person records",
+    "counts": {},
+    "targets": [
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Northern Ireland candidates only.",
+   "nextStep": "Refresh after the next election.",
+   "lastChecked": "2026-12-07"
   }
  ]
 }

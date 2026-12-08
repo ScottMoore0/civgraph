@@ -1,0 +1,80 @@
+{
+  "Constituency": {
+    "countInfo": {
+      "Constituency_Name": "Killyleagh",
+      "Constituency_Number": "",
+      "Number_Of_Seats": "1",
+      "Quota": "",
+      "Total_Electorate": "",
+      "Total_Poll": "1187",
+      "Valid_Poll": "",
+      "Spoiled": "8",
+      "Council_Name": "East Down Rural District Council",
+      "Seat_Type": "Councillor"
+    },
+    "countGroup": [
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "",
+        "Count_Number": "1",
+        "Firstname": "Edward",
+        "Surname": "Lennon",
+        "Candidate_First_Pref_Votes": "829.00",
+        "Transfers": "0.00",
+        "Total_Votes": "829.00",
+        "Status": "Elected",
+        "Occurred_On_Count": "1",
+        "Party_Name": "UUP",
+        "Party_Colour": "#48A5EE",
+        "candidateName": "Edward Lennon",
+        "id": 0,
+        "Name_As_Printed": "Edward Lennon",
+        "Party_As_Printed": "Unionist"
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "",
+        "Count_Number": "1",
+        "Firstname": "Margaret",
+        "Surname": "Walsh",
+        "Candidate_First_Pref_Votes": "300.00",
+        "Transfers": "0.00",
+        "Total_Votes": "300.00",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "Party_Name": "SDLP",
+        "Party_Colour": "#2AA82C",
+        "candidateName": "Margaret Walsh",
+        "id": 1,
+        "Name_As_Printed": "Mrs Margaret Walsh",
+        "Party_As_Printed": "SDLP"
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "",
+        "Count_Number": "1",
+        "Firstname": "John",
+        "Surname": "Hamilton",
+        "Candidate_First_Pref_Votes": "50.00",
+        "Transfers": "0.00",
+        "Total_Votes": "50.00",
+        "Status": "Not Elected",
+        "Occurred_On_Count": "",
+        "Party_Name": "Independent",
+        "Party_Colour": "#DCDCDC",
+        "candidateName": "John Hamilton",
+        "id": 2,
+        "Name_As_Printed": "John Hamilton",
+        "Party_As_Printed": "Ind."
+      }
+    ]
+  },
+  "source": {
+    "title": "Belfast News-Letter, 2 June 1972, p. 1; Belfast Telegraph, 2 June 1972, p. 8",
+    "publisher": "Belfast News-Letter (via the Irish Newspaper Archives)",
+    "kind": "news",
+    "check": "829+300+50 = 1,179, with 8 spoiled = 1,187 as printed. Plurality election.",
+    "url": "https://irishnewsarchive.com/?a=d&d=BNL19720602.1.1"
+  },
+  "note": "By-election of 1 June 1972 for one seat in Killyleagh (East Down Rural District Council), caused by the death of John Wightman."
+}

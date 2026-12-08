@@ -67,6 +67,14 @@ const many = (/** @type {string} */ name) => args.flatMap((a, i) => (a === name 
  * @typedef {{ candidacies: any[], contests: any[], counts: any[], jsonContests: any[] }} ElectionSet  one election's rows in one set of files
  */
 
+/**
+ * The keys an election's files were published under before its polling date was corrected: those
+ * download addresses keep answering, with the current files (R13). Only dates corrected since the
+ * release began (29 Nov 2026).
+ * @type {Readonly<Record<string, readonly string[]>>}
+ */
+export const OLD_FILE_KEYS = Object.freeze({ 'ireland-local__1999-06-11': ['ireland-local__1999-06-10'] });
+
 export const TERMS_FILE = 'data/elections/open-data-terms.json';
 export const DEFAULT_OUT = 'tmp/open-data/elections';
 /** The share-alike bulk files' path stem (CC BY-SA 4.0, owner decision of 1 Dec 2026, option 2). */
@@ -323,6 +331,10 @@ export function writeRelease(release, outDir, terms) {
     writeFileSync(path.join(outDir, rel), bytes);
     files.push({ path: rel, bytes: bytes.length, sha256: sha256(bytes), licence, ...(rows >= 0 ? { rows } : {}) });
   };
+  // One election's file, and the same file under each name the release published it by.
+  const putElection = (/** @type {string} */ key, /** @type {string} */ ending, /** @type {string} */ body, /** @type {string} */ licence, /** @type {number} */ rows = -1) => {
+    for (const name of [key, ...(OLD_FILE_KEYS[key] || [])]) put(`elections/${name}${ending}`, body, licence, rows);
+  };
   /** @type {() => { candidacies: any[], contests: any[], counts: any[] }} */
   const none = () => ({ candidacies: [], contests: [], counts: [] });
   /** @type {Record<FileSet, { candidacies: any[], contests: any[], counts: any[] }>} */
@@ -341,24 +353,24 @@ export function writeRelease(release, outDir, terms) {
     const ss = e.sets['share-alike'];
     // The share-alike files first, so the CC BY 4.0 JSON can point to them.
     if (ss.contests.length) {
-      put(`elections/${key}-share-alike.csv`, toCsv([...CANDIDACY_COLUMNS], ss.candidacies), sa, ss.candidacies.length);
+      putElection(key, '-share-alike.csv', toCsv([...CANDIDACY_COLUMNS], ss.candidacies), sa, ss.candidacies.length);
       own[SHARE_ALIKE_FILES.csv] = `elections/${key}-share-alike.csv`;
-      put(`elections/${key}-share-alike.json`, `${JSON.stringify(electionJson(terms, e.el, ss, 'share-alike', [], null))}\n`, sa);
+      putElection(key, '-share-alike.json', `${JSON.stringify(electionJson(terms, e.el, ss, 'share-alike', [], null))}\n`, sa);
       own[SHARE_ALIKE_FILES.json] = `elections/${key}-share-alike.json`;
       if (hasStages(ss.counts)) {
-        put(`elections/${key}-share-alike-counts.csv`, toCsv([...COUNT_COLUMNS], ss.counts), sa, ss.counts.length);
+        putElection(key, '-share-alike-counts.csv', toCsv([...COUNT_COLUMNS], ss.counts), sa, ss.counts.length);
         own[SHARE_ALIKE_FILES.counts] = `elections/${key}-share-alike-counts.csv`;
       }
     }
     if (cb.candidacies.length) {
-      put(`elections/${key}.csv`, toCsv([...CANDIDACY_COLUMNS], cb.candidacies), ccBy, cb.candidacies.length);
+      putElection(key, '.csv', toCsv([...CANDIDACY_COLUMNS], cb.candidacies), ccBy, cb.candidacies.length);
       own['csv'] = `elections/${key}.csv`;
     }
     const pointer = ss.contests.length ? { contests: ss.contests.length, json: /** @type {string} */ (own[SHARE_ALIKE_FILES.json]) } : null;
-    put(`elections/${key}.json`, `${JSON.stringify(electionJson(terms, e.el, cb, 'cc-by', e.withheld, pointer))}\n`, ccBy);
+    putElection(key, '.json', `${JSON.stringify(electionJson(terms, e.el, cb, 'cc-by', e.withheld, pointer))}\n`, ccBy);
     own['json'] = `elections/${key}.json`;
     if (hasStages(cb.counts)) {
-      put(`elections/${key}-counts.csv`, toCsv([...COUNT_COLUMNS], cb.counts), ccBy, cb.counts.length);
+      putElection(key, '-counts.csv', toCsv([...COUNT_COLUMNS], cb.counts), ccBy, cb.counts.length);
       own['counts'] = `elections/${key}-counts.csv`;
     }
     for (const which of /** @type {FileSet[]} */ (['cc-by', 'share-alike'])) {

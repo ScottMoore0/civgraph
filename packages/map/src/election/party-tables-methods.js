@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { numberOrZero, pollOfResults, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
+import { numberOrZero, papersAreVotes, pollOfResults, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
 import { buildPartySummary, NO_LABEL, normalizeParty } from '../../../core/src/election-domain.mjs';
 import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from './pane-figures.mjs';
 import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../../core/src/unopposed.mjs';
@@ -193,8 +193,8 @@ export class PartyTablesMethods {
      */
     const pct = (value, denominator) => shareOf(value, denominator);
     // Unknown totals stay unknown (review A10): no 0, 0.00% or 100.00% for a figure no source gives.
-    const now = turnoutFigures({ electorate: totalElectorate, totalPoll, validPoll: totalValid, spoiled: totalSpoiled });
-    const before = turnoutFigures({ electorate: prevTotalElectorate, totalPoll: prevTotalPoll, validPoll: prevTotalValid, spoiled: prevTotalSpoiled });
+    const now = turnoutFigures({ electorate: totalElectorate, totalPoll, validPoll: totalValid, spoiled: totalSpoiled, papersAreVotes: papersAreVotes(results) });
+    const before = turnoutFigures({ electorate: prevTotalElectorate, totalPoll: prevTotalPoll, validPoll: prevTotalValid, spoiled: prevTotalSpoiled, papersAreVotes: papersAreVotes(previousResults ?? this.previousBundle?.results ?? []) });
     // The Valid row's Candidates cell is the candidates standing, as in the party rows above
     // (review A13: it showed how many constituencies matched the map).
     const candidateCount = orderedRows.reduce((sum, row) => sum + numberOrZero(row.stood), 0);
@@ -618,10 +618,13 @@ export class PartyTablesMethods {
       : (result?.animationPayload?.Constituency?.countGroup || []);
     const countInfo = result?.countInfo || {};
     const validPoll = numberOrZero(countInfo['Valid_Poll']) || numberOrZero(result?.validPoll);
-    const totalPoll = (numberOrZero(countInfo['Total_Poll']) || numberOrZero(result?.totalPoll)) || null;
-    const electorate = (numberOrZero(countInfo['Total_Electorate']) || numberOrZero(result?.electorate)) || null;
-    const spoiled = (numberOrZero(countInfo['Spoiled']) || numberOrZero(result?.spoiled)) || null;
-    const didNotVote = electorate !== null && totalPoll !== null ? Math.max(0, electorate - totalPoll) : null;
+    const { totalPoll, electorate, spoiled, didNotVote, turnoutPct, validPct, spoiledPct, didNotVotePct } = turnoutFigures({
+      electorate: numberOrZero(countInfo['Total_Electorate']) || numberOrZero(result?.electorate),
+      totalPoll: numberOrZero(countInfo['Total_Poll']) || numberOrZero(result?.totalPoll),
+      validPoll,
+      spoiled: (numberOrZero(countInfo['Spoiled']) || numberOrZero(result?.spoiled)) || null,
+      papersAreVotes: papersAreVotes([result])
+    });
     const partyMap = new Map();
     const seenCandidates = new Set();
     const electedCandidates = new Set();
@@ -703,11 +706,10 @@ export class PartyTablesMethods {
       electorate,
       spoiled,
       didNotVote,
-      turnoutPct: electorate !== null && totalPoll !== null && electorate > 0 ? (totalPoll / electorate * 100) : null,
-      // No electorate (null) is not above 0.
-      validPct: shareOf(validPoll || null, electorate),
-      spoiledPct: electorate !== null && spoiled !== null && electorate > 0 ? (spoiled / electorate * 100) : null,
-      didNotVotePct: electorate !== null && didNotVote !== null && electorate > 0 ? (didNotVote / electorate * 100) : null,
+      turnoutPct,
+      validPct,
+      spoiledPct,
+      didNotVotePct,
       totalStood,
       totalElected,
       seatShortfall: shortfall

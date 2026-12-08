@@ -12,6 +12,7 @@
  * @property {string} [demEncoding]
  * @property {number} [minzoom]
  * @property {number} [maxzoom]
+ * @property {number} [maxNativeZoom]  the deepest zoom a raster layer has tiles at; past it they are over-zoomed
  * @property {unknown} [bounds]
  * @property {string} [promoteId]
  * @property {string} [hillshadeTiles]  a terrain layer's hillshade drape (terrain.mjs hillshadeSource)

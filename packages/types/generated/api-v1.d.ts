@@ -98,6 +98,64 @@ export interface ElectionsAreasAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/elections (view=outgoing): A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name */
+export interface ElectionsOutgoingAnswer {
+  key: string;
+  held: boolean;
+  previous: string | null;
+  membershipOn: string | null;
+  sitting: number;
+  lost: Array<{
+    name: string;
+    personId: string | null;
+    personSlug: string | null;
+    party: string | null;
+    colour: string | null;
+    contest: string;
+    contestSlug: string;
+    byElection: string | null;
+    replacement: boolean;
+    stoodIn: {
+      contest: string;
+      slug: string;
+      [key: string]: unknown;
+    };
+    [key: string]: unknown;
+  }>;
+  notStanding: Array<{
+    name: string;
+    personId: string | null;
+    personSlug: string | null;
+    party: string | null;
+    colour: string | null;
+    contest: string;
+    contestSlug: string;
+    byElection: string | null;
+    replacement: boolean;
+    [key: string]: unknown;
+  }>;
+  unknown: {
+    contest: string;
+    [key: string]: unknown;
+  }[];
+  unsure: string[];
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/elections (view=elected-gender): How many of those elected at a general election are women (F), men (M) or of another value a source gives, with the kinds of source. Given only where every person elected has a sourced gender, and not for elections women were barred from; held is false for any other */
+export interface ElectionsElectedGenderAnswer {
+  key: string;
+  held: boolean;
+  members: number;
+  counts: {
+    gender: string;
+    members: number;
+    [key: string]: unknown;
+  }[];
+  sources: string[];
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/elections (view=list): The Browse list of elections, or a page of it */
 export interface ElectionsListAnswer {
   schemaVersion: number;
@@ -2311,6 +2369,8 @@ export interface V1Routes {
       summary: ElectionsSummaryAnswer;
       provenance: ElectionsProvenanceAnswer;
       areas: ElectionsAreasAnswer;
+      outgoing: ElectionsOutgoingAnswer;
+      "elected-gender": ElectionsElectedGenderAnswer;
       list: ElectionsListAnswer;
       detail: ElectionsDetailAnswer;
       contests: ElectionsContestsAnswer;

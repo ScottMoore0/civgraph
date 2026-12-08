@@ -180,19 +180,19 @@ test('district councils by name and date; the Republic\'s councils with their 20
   assert.equal(districtCouncilId(registry, 'Nowhere', '2019-05-02'), null);
   const printed = [
     { name: 'Carlow County Council', date: '1967-06-28' }, { name: 'Carlow', date: '2019-05-24' },
-    { name: 'Limerick County Council', date: '1999-06-10' }, { name: 'Limerick City Council', date: '1999-06-10' }, { name: 'Limerick', date: '2019-05-24' },
-    { name: 'Tipperary North Riding County Council', date: '1999-06-10' }, { name: 'Cork County Council', date: '1999-06-10' }, { name: 'Cork City Council', date: '1999-06-10' },
+    { name: 'Limerick County Council', date: '1999-06-11' }, { name: 'Limerick City Council', date: '1999-06-11' }, { name: 'Limerick', date: '2019-05-24' },
+    { name: 'Tipperary North Riding County Council', date: '1999-06-11' }, { name: 'Cork County Council', date: '1999-06-11' }, { name: 'Cork City Council', date: '1999-06-11' },
     { name: 'Dublin County Council', date: '1979-06-07' },
   ];
   const ie = irishCouncilUnits(registry, printed);
   assert.equal(ie.unitOf('Carlow County Council', '1967-06-28'), 'ie-2014-carlow');
   assert.equal(ie.unitOf('Carlow', '2019-05-24'), 'ie-2014-carlow');
-  assert.equal(ie.unitOf('Cork County Council', '1999-06-10'), 'ie-2014-cork-county');
-  assert.equal(ie.unitOf('Cork City Council', '1999-06-10'), 'ie-2014-cork-city');
-  assert.equal(ie.unitOf('Limerick County Council', '1999-06-10'), 'ireland-local-limerick-county-council');
-  assert.equal(ie.unitOf('Limerick City Council', '1999-06-10'), 'ireland-local-limerick-city-council');
+  assert.equal(ie.unitOf('Cork County Council', '1999-06-11'), 'ie-2014-cork-county');
+  assert.equal(ie.unitOf('Cork City Council', '1999-06-11'), 'ie-2014-cork-city');
+  assert.equal(ie.unitOf('Limerick County Council', '1999-06-11'), 'ireland-local-limerick-county-council');
+  assert.equal(ie.unitOf('Limerick City Council', '1999-06-11'), 'ireland-local-limerick-city-council');
   assert.equal(ie.unitOf('Limerick County Council', '2014-05-23'), 'ie-2014-limerick');
-  assert.equal(ie.unitOf('Tipperary North Riding County Council', '1999-06-10'), 'ireland-local-tipperary-north-riding-county-council');
+  assert.equal(ie.unitOf('Tipperary North Riding County Council', '1999-06-11'), 'ireland-local-tipperary-north-riding-county-council');
   assert.equal(ie.unitOf('Dublin County Council', '1979-06-07'), 'ireland-local-dublin-county-council');
   assert.equal(ie.units.get('ireland-local-limerick-city-council')?.predecessorOf, 'ie-2014-limerick');
   assert.equal(ie.units.get('ireland-local-tipperary-north-riding-county-council')?.predecessorOf, 'ie-2014-tipperary');

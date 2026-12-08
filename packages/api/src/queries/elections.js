@@ -89,6 +89,34 @@ const LIT_PEOPLE = "(SELECT json_group_array(json_object('name', j.value, 'perso
   + 'FROM json_each(l.candidates) j) AS candidates';
 
 export const ELECTIONS_API = Object.freeze({
+  /** [electionKey] -> { key, date, kind, bodySlug } (view=outgoing) */
+  outgoingElection: `SELECT key, date, kind, body_slug AS bodySlug FROM ${T.elections} WHERE key = ?1`,
+  /** [bodySlug, date] -> the body's elections before that date, oldest first */
+  outgoingBefore: `SELECT key, date, kind FROM ${T.elections} WHERE body_slug = ?1 AND contest_type = 'election' AND COALESCE(placeholder, 0) = 0
+     AND date < ?2 ORDER BY date, key`,
+  /** [keys JSON] -> those elections' contests, with the boundary area each matched and its notes */
+  outgoingContests: `SELECT k.election_key AS electionKey, k.seq, k.name, k.slug, k.seats_total AS seats, json_extract(k.meta, '$.contestNotes') AS notes,
+       CASE WHEN f.matched = 1 THEN f.layer_id || '#' || f.feature_id END AS area
+     FROM json_each(?1) w CROSS JOIN contests k ON k.election_key = w.value
+     LEFT JOIN contest_features f ON f.election_key = k.election_key AND f.contest_seq = k.seq
+     ORDER BY k.election_key, k.seq`,
+  /** [keys JSON] -> those elections' candidacies, with the person's ids in other systems */
+  outgoingCandidates: `SELECT candidacies.election_key AS electionKey, candidacies.contest_seq AS seq, candidacies.name, candidacies.person_id AS personId, ${PERSON_SLUG_COL},
+       COALESCE(json_extract(candidacies.meta, '$.partyName'), candidacies.party_label) AS party, candidacies.colour,
+       candidacies.elected, candidacies.unopposed, candidacies.status,
+       json_extract(candidacies.meta, '$.sourcePersonId') AS sourceId, json_extract(candidacies.meta, '$.officialPersonIds') AS officialIds
+     FROM json_each(?1) w CROSS JOIN candidacies ON candidacies.election_key = w.value
+     ORDER BY candidacies.election_key, candidacies.contest_seq, candidacies.ord`,
+  /** [electionKey] -> { key, date, title, counted: a general election to a body, not a placeholder } (view=elected-gender) */
+  genderElection: `SELECT key, date, display_title AS title, (kind = 'general' AND contest_type = 'election' AND COALESCE(placeholder, 0) = 0) AS counted FROM ${T.elections} WHERE key = ?1`,
+  /** [electionKey] -> each contest's seats */
+  genderSeats: 'SELECT seq, seats_total AS seats FROM contests WHERE election_key = ?1',
+  /** [electionKey] -> those elected (a seat with no poll has its member marked unopposed), with the person record's gender and its sources */
+  genderElected: `SELECT c.contest_seq AS contest, c.person_id AS personId, json_extract(p.card, '$.gender') AS gender, json_extract(p.card, '$.genderSource') AS source
+     FROM candidacies c LEFT JOIN person_cards p ON p.id = c.person_id
+     WHERE c.election_key = ?1 AND (c.elected = 1 OR c.unopposed = 1 OR lower(c.status) LIKE '%unopposed%')`,
+  /** [ids JSON] -> { id, slug } of those persons, the first card of each last */
+  outgoingPersons: 'SELECT p.id, p.slug FROM json_each(?1) w CROSS JOIN person_cards p ON p.id = w.value ORDER BY p.ord DESC',
   /** [keyOrSlug] -> { key }: the key first, then the slug */
   keyFor: `SELECT key FROM ${T.elections} WHERE key = ?1 OR slug = ?1 ORDER BY (key = ?1) DESC, key LIMIT 1`,
   /** [] -> the election columns, every election by date */

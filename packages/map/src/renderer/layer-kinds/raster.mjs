@@ -28,7 +28,9 @@ export const rasterRenderer = Object.freeze({
       type: 'raster',
       tiles: [absoluteTileTemplate(/** @type {string} */ (layer.tiles || layer.tileUrl))],
       tileSize: layer.tileSize || 256,
-      ...tileSourceRange(layer.minzoom, layer.maxzoom, layer.bounds)
+      // The source ends at the deepest zoom that has tiles (maxNativeZoom), so MapLibre over-zooms
+      // those; maxzoom is how far the layer may be viewed, and asking for its tiles drew a blank.
+      ...tileSourceRange(layer.minzoom, layer.maxNativeZoom ?? layer.maxzoom, layer.bounds)
     };
   },
   draw: drawRaster

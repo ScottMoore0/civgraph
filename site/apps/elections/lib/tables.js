@@ -7,7 +7,9 @@
  * The shapes below are the files' (schemaVersion 1); scripts/build/elections-app/bodies-model.mjs
  * defines the rows and timeline entries.
  */
+import { readerNames } from './api.js';
 import { EXTRACTS, extractsIndex } from './duck.js';
+import { contestNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 
 /**
  * A party a table names: its short name and its colour in the records.
@@ -82,7 +84,8 @@ function table(name) {
 }
 
 /** The by-election tracker's table, or null. @returns {Promise<ByElectionsTable | null>} */
-export const byElectionsTable = () => /** @type {Promise<ByElectionsTable | null>} */ (table('byelections'));
+export const byElectionsTable = () => /** @type {Promise<ByElectionsTable | null>} */ (table('byelections'))
+  .then((t) => (t ? { ...t, rows: t.rows.map((r) => ({ ...r, area: (r.area && contestNames[r.area]) || r.area })) } : t));
 /** Council control's table, or null. @returns {Promise<ControlTable | null>} */
 export const controlTable = () => /** @type {Promise<ControlTable | null>} */ (table('control'));
 
@@ -128,4 +131,4 @@ export const storyTable = () => /** @type {Promise<StoryTable | null>} */ (table
  *   mostCounts: RecordRow[], mostCandidates: RecordRow[], highestTurnout: RecordRow[], lowestTurnout: RecordRow[], longestCareers: CareerRow[] }} RecordsTable
  */
 /** @returns {Promise<RecordsTable | null>} */
-export const recordsTable = () => /** @type {Promise<RecordsTable | null>} */ (table('records'));
+export const recordsTable = () => /** @type {Promise<RecordsTable | null>} */ (table('records')).then(readerNames);

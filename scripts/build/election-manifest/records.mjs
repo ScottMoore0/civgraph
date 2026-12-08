@@ -138,12 +138,15 @@ export function slash(value) {
 /**
  * The Electorate note's source for a Wikipedia electorate record (wikipedia-electorates.json):
  * the article, and, where the History of Parliament's constituency page prints the same figure
- * (the record's alsoIn, stream w42b-decisions), that page and the figure it prints.
- * @param {{ source?: { title?: string }, alsoIn?: { title?: string, figure?: string } }} record
+ * (the record's alsoIn, stream w42b-decisions), that page and the figure it prints. Where that page
+ * estimates a different number (differsFrom, stream w48-small-data), the note gives its estimate.
+ * @param {{ source?: { title?: string }, alsoIn?: { title?: string, figure?: string }, differsFrom?: { title?: string, figure?: string } }} record
  */
 export function wikipediaElectorateSource(record) {
   const own = `Wikipedia, ${record.source?.title || 'constituency article'}`;
   const also = record.alsoIn;
+  const differs = record.differsFrom;
+  if (differs?.title && differs.figure) return `${own}; ${differs.title} estimates the number qualified to vote differently (${differs.figure})`;
   if (!also?.title) return own;
   return `${own}; the same figure in ${also.title}${also.figure ? ` (${also.figure})` : ''}`;
 }

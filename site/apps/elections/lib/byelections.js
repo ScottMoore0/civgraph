@@ -98,8 +98,8 @@ export function queryFromState(s) {
   return q.toString();
 }
 
-/** Accent-free lower case, for the area search. @param {unknown} s */
-export const fold = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/** Accent-free lower case with hyphens read as spaces, for the area search. @param {unknown} s */
+export const fold = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-–]/g, ' ');
 
 /** The parties that stood in a row (each once). @param {Row} r */
 const standing = (r) => new Set(r.candidates.length ? r.candidates.map((c) => c.party || NONE) : r.winners.map((w) => w.party || NONE));

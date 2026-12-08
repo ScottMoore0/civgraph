@@ -27,6 +27,12 @@
  *                                 Dail constituency): per area, each candidate's figure at every count,
  *                                 the candidates named by their one national candidacy; areas [] when
  *                                 the election has none
+ *   view=outgoing&key=<key|slug>  a general election's sitting members who lost their seats, and those
+ *                                 who did not stand, for the bodies it can be worked out for
+ *                                 (outgoing.js); held false, with empty lists, for any other
+ *   view=elected-gender&key=<key|slug>
+ *                                 how many of those elected at a general election are women and men,
+ *                                 where every one has a sourced gender (elected-gender.js); else held false
  *   view=area-index               every place contests were held (a contest slug within a body):
  *                                 its name, how many contests and their first and last years
  *   view=open-data[&key=<key|slug>]
@@ -41,12 +47,15 @@
  *                                 area pages, 14 Nov 2026)
  *
  * A retired contest slug (packages/core/src/election-slug-aliases.js) in contest= or in a record
- * view's slug= answers 301 to the same request with the slug that replaced it.
+ * view's slug= answers 301 to the same request with the slug that replaced it; so does an
+ * election's old key or slug in key=, where its polling date was corrected
+ * (packages/core/src/election-date-renames.mjs).
  *
  * Every list is ordered by stored columns that end in the key (data design 4.3): a delta load
  * reorders rowids, and SQLite promises no order without ORDER BY.
  */
 import { reportError } from '../_error.js';
+import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
 import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import {
   bundleObject, cachedJson, documentBody, electionAggregates, HEAVY_ANSWER, isMarker, parseJson, withoutMarkers,
@@ -59,6 +68,8 @@ import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-
 import { ELECTIONS, ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { lookupView } from './lookup.js';
 import { openDataView } from './open-data.js';
+import { electedGenderAnswer } from './elected-gender.js';
+import { outgoingAnswer } from './outgoing.js';
 
 // Bump whenever the RESPONSE SHAPE changes, not just when the data does: it is part of the
 // cache key. elections-8: the records tables; ORDER BY on every list; the views above.
@@ -122,7 +133,7 @@ export function heavyAnswer(url) {
 }
 
 /**
- * The same request with a retired contest slug replaced, as a 301, or null. contest= holds the
+ * The same request with a retired contest slug or election key replaced, as a 301, or null. contest= holds the
  * contest's own slug, so it is read with its election's slug in front (the key with "__" made
  * "-"); a record view's slug= is the whole slug.
  * @param {URL} url
@@ -139,6 +150,11 @@ export function retiredSlugRedirect(url) {
     if (!slug || resolved === slug.toLowerCase()) return null;
     target.searchParams.set(name, resolved);
   } else {
+    const current = currentElectionKey(key);
+    if (current !== key) {
+      target.searchParams.set('key', current);
+      return movedTo(target);
+    }
     const contest = (params.get('contest') || '').trim().toLowerCase();
     if (!contest || !key || view) return null;
     const electionSlug = key.replace(/__/g, '-').toLowerCase();
@@ -147,11 +163,14 @@ export function retiredSlugRedirect(url) {
     if (resolved === full || !resolved.startsWith(`${electionSlug}-`)) return null;
     target.searchParams.set('contest', resolved.slice(electionSlug.length + 1));
   }
-  return new Response(null, {
-    status: 301,
-    headers: { Location: target.toString(), 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' },
-  });
+  return movedTo(target);
 }
+
+/** A permanent redirect. @param {URL} target */
+const movedTo = (target) => new Response(null, {
+  status: 301,
+  headers: { Location: target.toString(), 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' },
+});
 
 /**
  * Case, accents and punctuation folded, so "Cork North-Central" finds "Cork North Central".
@@ -351,6 +370,14 @@ async function handleView(db, view, url) {
         ? /** @type {Array<{ id: unknown, name: unknown, party: unknown, personId: unknown, personSlug?: unknown, colour?: unknown }>} */ (await db.all(ELECTIONS_API.contestCandidates, [row.key, 0]))
         : [];
       return json(areaResultsAnswer(row, modes, national));
+    }
+    case 'outgoing': {
+      const answer = await outgoingAnswer(db, await electionKeyFor(db, key));
+      return answer ? json(answer) : json({ error: 'election not found' }, 404);
+    }
+    case 'elected-gender': {
+      const answer = await electedGenderAnswer(db, await electionKeyFor(db, key));
+      return answer ? json(answer) : json({ error: 'election not found' }, 404);
     }
     case 'area-index': return json({ schemaVersion: 1, areas: await db.all(ELECTIONS_API.areaIndex) });
     case 'area-history': {

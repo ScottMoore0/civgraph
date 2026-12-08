@@ -33,16 +33,24 @@ const sidecars = existsSync(COUNTS)
   : [];
 
 // Areas with no count file: the book's own count sheet does not add up (reasons: LEFT_OUT in
-// scripts/ingest/dhlgh-local/build_counts.py).
+// scripts/ingest/dhlgh-local/build_counts.py), but for the two of 1999 named below.
 const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string[] }>} */ ({
   '2024-06-07': { areas: 166, without: [] },
   '2019-05-24': { areas: 166, without: ['tallaght-south.json'] },
   '2014-05-23': { areas: 137, without: ['clare-west.json', 'limerick-city-east.json', 'sligo.json', 'templemore-thurles.json'] },
   '2009-06-05': { areas: 171, without: ['sligo-strandhill.json', 'tipperary.json', 'tralee.json'] },
   '2004-06-11': { areas: 180, without: ['wexford.json'] },
+  // Castleconnell's pages are blank in the Department's file; Kilbeggan was not contested.
+  '1999-06-11': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
+  // Granard was not contested.
+  '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'mallow.json'] },
+  '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
+  // Thirty-five of these are empty files named after areas of other years: the book has no sheet for them.
+  // Eight sheets have running totals hidden by the binding.
+  '1979-06-07': { areas: 184, without: ['athlone-roscommon.json', 'balbriggan.json', 'ballaghaderreen.json', 'ballyragget.json', 'blackrock.json', 'boyle.json', 'cabra.json', 'castleknock.json', 'celbridge.json', 'clondalkin.json', 'clonskeagh.json', 'donaghmede.json', 'drogheda-rural.json', 'drogheda-urban.json', 'drumcliff.json', 'drumcondra.json', 'dundalk-rural.json', 'dundalk-urban.json', 'emo.json', 'ennis.json', 'finglas.json', 'galway-no-1.json', 'galway-no-2.json', 'galway-no-3.json', 'glencullen.json', 'greenhills.json', 'greystones.json', 'howth.json', 'killaloe.json', 'letterkenny.json', 'mid-kerry.json', 'miltown-malbay.json', 'mulhuddart.json', 'mullingar-lough-owel.json', 'mullingar-urban.json', 'naas.json', 'rathfarnham.json', 'south-inner-city.json', 'stillorgan.json', 'strokestown.json', 'swords.json', 'tallaght-oldbawn.json', 'tallaght-rathcoole.json', 'tallaght.json', 'tullaroan.json'] },
 });
 
-test('RLC-01 every area from 2004 to 2024 has a count file, but for the sheets that do not close', () => {
+test('RLC-01 every area from 1979 to 2024 has a count file, but for the sheets that do not close', () => {
   for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));
@@ -63,9 +71,11 @@ test('RLC-02 each count file is one of the area files and names the book', () =>
 });
 
 test('RLC-03 every count adds up to the valid poll, and the poll figures agree', () => {
-  for (const { file, data } of sidecars) {
+  for (const { date, file, data } of sidecars) {
     const { valid_poll: valid, total_poll: total, spoiled, quota, seats } = data.meta;
-    assert.equal(total, valid + spoiled, `${file}: total poll`);
+    // The books before 1999 print no spoilt votes for an area.
+    if (date >= '1999') assert.equal(total, valid + spoiled, `${file}: total poll`);
+    else assert.deepEqual([total, spoiled], [undefined, undefined], `${file}: spoilt votes`);
     assert.equal(quota, Math.floor(valid / (seats + 1)) + 1, `${file}: Droop quota`);
     assert.equal(data.nonTransferable.length, data.numCounts, `${file}: non-transferable per count`);
     for (let k = 0; k < data.numCounts; k += 1) {

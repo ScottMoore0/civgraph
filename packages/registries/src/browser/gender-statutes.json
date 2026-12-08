@@ -1,0 +1,12 @@
+[
+ {
+  "electionKey": "^house-of-commons-of-the-united-kingdom__",
+  "before": "1918-11-21"
+ },
+ {
+  "electionKey": "^[a-z0-9-]+__",
+  "electionTitle": "\\b(County Council|County Borough Council|Borough Council|Corporation)\\b",
+  "notTitle": "\\b(Urban District|Rural District|Town Commissioners|Poor Law|Guardians)\\b",
+  "before": "1911-12-16"
+ }
+]

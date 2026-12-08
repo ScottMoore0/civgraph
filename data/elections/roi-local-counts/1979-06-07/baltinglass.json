@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1979",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=178",
+  "pages": "p. 170",
+  "sectionTitle": "Baltinglass LEA, Wicklow County Council",
+  "electionDate": "1979-06-07",
+  "constituency": "Baltinglass",
+  "numCounts": 4,
+  "note": "Every count from the Department of the Environment, Local Elections, 1979, p. 170 (Baltinglass LEA).",
+  "meta": {
+    "electorate": 7159,
+    "valid_poll": 4637,
+    "quota": 1160,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Timmins' surplus",
+    "Transfer of Kennedy's votes",
+    "Transfer of McEvoy's votes"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    46,
+    116
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Pascal Deering",
+      "party": "Fine Gael",
+      "printedName": "DEERING, Paschal (F.G.)",
+      "counts": [
+        681,
+        896,
+        945,
+        1218
+      ],
+      "electedAt": 4,
+      "electedOrder": 3,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "J. Hobson",
+      "party": "Fianna Fáil",
+      "printedName": "HOBSON, John (F.F.)",
+      "counts": [
+        725,
+        794,
+        885,
+        902
+      ],
+      "lastCount": 4,
+      "status": "Not Elected"
+    },
+    {
+      "id": "3",
+      "name": "P. Kennedy",
+      "party": "Fianna Fáil",
+      "printedName": "KENNEDY, Patrick Paul (F.F.)",
+      "counts": [
+        313,
+        322
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    },
+    {
+      "id": "4",
+      "name": "Donal McEvoy",
+      "party": "Fine Gael",
+      "printedName": "McEVOY, Donal (F.G.)",
+      "counts": [
+        353,
+        437,
+        442
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "5",
+      "name": "James Miley",
+      "party": "Fianna Fáil",
+      "printedName": "MILEY, James (F.F.)",
+      "counts": [
+        982,
+        1028,
+        1159,
+        1241
+      ],
+      "electedAt": 4,
+      "electedOrder": 2,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "6",
+      "name": "Godfrey Timmins",
+      "party": "Fine Gael",
+      "printedName": "TIMMINS, Godfrey (F.G.)",
+      "counts": [
+        1583,
+        1160,
+        1160,
+        1160
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 4,
+      "status": "Elected"
+    }
+  ]
+}
