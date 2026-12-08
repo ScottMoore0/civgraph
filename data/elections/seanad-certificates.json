@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, every contest of 1997 and the by-elections of 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
+ "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, the universities of 1993, every contest of 1997 and the by-elections of 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
  "contests": {
   "data/elections-source/data/elections/seanad-eireann/1997-09-17/university-of-dublin.json": {
    "election": "1997-09-17",
@@ -1626,7 +1626,14 @@
      "totals": [38000, 39000, 39000, 39000, 39000, 39000, 39000, 39000, 44000, 44000, 44000, 46000, 46000, 46000],
      "candidateId": "15"
     }
-   ]
+   ],
+   "electorate": 965,
+   "alsoSource": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   }
   },
   "data/elections-source/data/elections/seanad-eireann/1993-02-17/industrial-and-commercial-panel.json": {
    "election": "1993-02-17",
@@ -1871,7 +1878,14 @@
      "totals": [40000, 40378, 40378, 40378, 41378, 41378, 43378, 43378, 45378, 48378, 50378, 51378, 51378, 54378, 60378, 60378, 65378, 65929, 66402, 73402, 73402, 73671, 73673, 75799],
      "candidateId": "10"
     }
-   ]
+   ],
+   "electorate": 965,
+   "alsoSource": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   }
   },
   "data/elections-source/data/elections/seanad-eireann/1993-02-17/cultural-and-educational-panel.json": {
    "election": "1993-02-17",
@@ -2080,7 +2094,14 @@
      "electedAt": 19,
      "totals": [94000, 94000, 94000, 94000, 96000, 98000, 106000, 108000, 108000, 108000, 108000, 108000, 115000, 117000, 138000, 142000, 144000, 144000, 181000, 160167, 160167, 160167]
     }
-   ]
+   ],
+   "electorate": 965,
+   "alsoSource": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   }
   },
   "data/elections-source/data/elections/seanad-eireann/1993-02-17/agricultural-panel.json": {
    "election": "1993-02-17",
@@ -2318,7 +2339,14 @@
      "totals": [20000, 20000, 20000, 20000, 20000, 20000],
      "candidateId": "22"
     }
-   ]
+   ],
+   "electorate": 965,
+   "alsoSource": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   }
   },
   "data/elections-source/data/elections/seanad-eireann/1993-02-17/administrative-panel.json": {
    "election": "1993-02-17",
@@ -2480,7 +2508,14 @@
      "totals": [56000, 56000, 62000, 63000, 66000, 66000, 71000, 73000, 73000],
      "candidateId": "10"
     }
-   ]
+   ],
+   "electorate": 965,
+   "alsoSource": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), p. 8 (electorate, valid polls and quotas)",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   }
   },
   "data/elections-source/data/elections/seanad-eireann/1989-10-01/university-of-dublin.json": {
    "election": "1989-10-01",
@@ -4314,6 +4349,288 @@
      "sourcePersonId": "ie:20419",
      "identity": "elected for the University of Dublin at the next election, in 1961, under the same two initials",
      "totals": [1281, 1343]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/national-university-of-ireland.json": {
+   "election": "1993-02-17",
+   "contest": "National University of Ireland",
+   "seats": 3,
+   "quota": 8711,
+   "validPoll": 34842,
+   "unit": "papers",
+   "electorate": 81240,
+   "spoiled": 32,
+   "totalPoll": 34874,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), pp. 8 and 37",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=189",
+   "electionsIrelandAccessed": "2026-11-29",
+   "nonTransferable": [0, 8, 22, 34, 48, 77, 119, 189, 347, 624, 975, 1651, 2002, 2002],
+   "candidates": [
+    {
+     "printed": "Joyce Andrews",
+     "name": "Joyce Andrews",
+     "candidateId": "9",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4158",
+     "totals": [953, 964, 979, 990, 1000, 1031, 1230]
+    },
+    {
+     "printed": "William Binchy",
+     "name": "William Binchy",
+     "candidateId": "5",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4156",
+     "totals": [4321, 4334, 4358, 4378, 4404, 4409, 4456, 4578, 4857, 5116, 5351]
+    },
+    {
+     "printed": "Anthony W. Clare",
+     "name": "Anthony Clare",
+     "candidateId": "6",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4157",
+     "totals": [2517, 2558, 2575, 2613, 2652, 2794, 2855, 3067, 3290, 3495]
+    },
+    {
+     "printed": "Anne M. Colgan (Neé Lyons)",
+     "name": "Anne Colgan",
+     "candidateId": "10",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4159",
+     "totals": [698, 705, 709, 748, 766, 794]
+    },
+    {
+     "printed": "Tommy Francis",
+     "name": "Tommy Francis",
+     "candidateId": "7",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3858",
+     "totals": [2900, 2908, 2933, 2961, 2973, 3000, 3060, 3143, 3273]
+    },
+    {
+     "printed": "James J. Heffron",
+     "name": "James Heffron",
+     "candidateId": "12",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4161",
+     "totals": [369, 378, 382, 387]
+    },
+    {
+     "printed": "John J. Lee",
+     "name": "J. J. Lee",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:20466",
+     "electedAt": 14,
+     "totals": [3638, 3665, 3682, 3694, 3812, 3872, 3955, 4093, 4401, 4780, 5533, 6891, 7588, 7723]
+    },
+    {
+     "printed": "Paul B. McNulty",
+     "name": "Paul McNulty",
+     "candidateId": "8",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3857",
+     "totals": [2063, 2070, 2136, 2153, 2170, 2197, 2223, 2333]
+    },
+    {
+     "printed": "Joe O'Toole",
+     "name": "Joe O'Toole",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:20459",
+     "electedAt": 12,
+     "totals": [6073, 6091, 6124, 6154, 6170, 6211, 6289, 6393, 6587, 7940, 8354, 9043, 9043, 8711]
+    },
+    {
+     "printed": "Brendan M. Price",
+     "name": "Brendan Price",
+     "candidateId": "13",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3860",
+     "totals": [351, 363, 372]
+    },
+    {
+     "printed": "Fergal Quinn",
+     "name": "Feargal Quinn",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:20467",
+     "electedAt": 12,
+     "totals": [5433, 5490, 5540, 5613, 5674, 5789, 5891, 6142, 6860, 7200, 8285, 10182, 8711, 8711]
+    },
+    {
+     "printed": "Benedict Reid",
+     "name": "Benedict Reid",
+     "candidateId": "14",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4162",
+     "totals": [305, 310]
+    },
+    {
+     "printed": "Brendan Ryan",
+     "name": "Brendan Ryan",
+     "candidateId": "4",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3855",
+     "totals": [4346, 4385, 4406, 4470, 4520, 4668, 4764, 4904, 5227, 5687, 6344, 7075, 7498, 7695]
+    },
+    {
+     "printed": "Bill Tormey",
+     "name": "Dr Bill Tormey",
+     "candidateId": "15",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3633",
+     "totals": [279]
+    },
+    {
+     "printed": "Gerard A. Waters",
+     "name": "Gerard Waters",
+     "candidateId": "11",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4160",
+     "totals": [596, 613, 624, 647, 653]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/university-of-dublin.json": {
+   "election": "1993-02-17",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 2869,
+   "validPoll": 11472,
+   "unit": "papers",
+   "electorate": 22549,
+   "spoiled": 7,
+   "totalPoll": 11479,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL026454: Seanad General Election, February 1993 (Dublin: Stationery Office), pp. 8 and 38",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160303230711/http://opac.oireachtas.ie/AWData/Library3/Library2/DL026454.pdf",
+    "accessed": "2026-12-08"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=225",
+   "electionsIrelandAccessed": "2026-11-29",
+   "nonTransferable": [0, 0, 6, 20, 32, 58, 111, 183, 278, 523],
+   "candidates": [
+    {
+     "printed": "N. P. Cooke",
+     "name": "Peter Cooke",
+     "candidateId": "14",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4173",
+     "totals": [28, 31]
+    },
+    {
+     "printed": "E. P. Dillon",
+     "name": "Erick Dillon",
+     "candidateId": "10",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4169",
+     "totals": [225, 259, 263, 268, 275]
+    },
+    {
+     "printed": "J. M. Dillon",
+     "name": "John Dillon",
+     "candidateId": "9",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:6730",
+     "totals": [251, 274, 287, 289, 301, 317]
+    },
+    {
+     "printed": "M. E. F. Henry",
+     "name": "Mary Henry",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:16212",
+     "electedAt": 10,
+     "totals": [1980, 2162, 2174, 2193, 2228, 2258, 2358, 2430, 2584, 2813]
+    },
+    {
+     "printed": "V. Hogan",
+     "name": "Virginia Hogan",
+     "candidateId": "7",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4167",
+     "totals": [291, 325, 332, 339, 358, 390, 422, 484]
+    },
+    {
+     "printed": "P. Kulkarni",
+     "name": "Prabhu Kulkarni",
+     "candidateId": "11",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4170",
+     "totals": [129, 142, 152, 161]
+    },
+    {
+     "printed": "D. Martin",
+     "name": "David Martin",
+     "candidateId": "8",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4168",
+     "totals": [257, 268, 271, 292, 300, 325, 353]
+    },
+    {
+     "printed": "D. P. B. F. Norris",
+     "name": "David Norris",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:16894",
+     "electedAt": 1,
+     "totals": [3569, 2869, 2869, 2869, 2869, 2869, 2869, 2869, 2869, 2869]
+    },
+    {
+     "printed": "F. A. O'Connell",
+     "name": "Frederick O'Connell",
+     "candidateId": "12",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4171",
+     "totals": [118, 126, 133]
+    },
+    {
+     "printed": "F. O'Donoghue",
+     "name": "Florence O'Donoghue",
+     "candidateId": "13",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4172",
+     "totals": [81, 86]
+    },
+    {
+     "printed": "J. J. Rickard",
+     "name": "James Rickard",
+     "candidateId": "4",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4165",
+     "totals": [1006, 1100, 1107, 1129, 1162, 1222, 1249, 1312, 1385, 1515]
+    },
+    {
+     "printed": "S. P. N. Ross",
+     "name": "Shane Ross",
+     "candidateId": "1",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 4,
+     "totals": [2672, 2836, 2860, 2872, 2872, 2872, 2872, 2872, 2872, 2872]
+    },
+    {
+     "printed": "A. J. Stanford",
+     "name": "Alan Stanford",
+     "candidateId": "6",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4166",
+     "totals": [360, 448, 461, 470, 491, 539, 587, 639, 731]
+    },
+    {
+     "printed": "D. J. C. Wheeler",
+     "name": "Claire Wheeler",
+     "candidateId": "5",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:266",
+     "totals": [505, 546, 557, 570, 584, 622, 651, 683, 753, 880]
     }
    ]
   }
