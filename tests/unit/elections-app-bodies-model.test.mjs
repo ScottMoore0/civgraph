@@ -5,14 +5,15 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildTables, controlOf, defendingOf, districtCouncilId, foldName, irishCouncilUnits, isByElectionContest, resultOf, surnameOf, wholeElections,
+  buildTables, controlOf, defendingOf, districtCouncilId, foldName, irishCouncilChanges, irishCouncilUnits, isByElectionContest, resultOf, surnameOf, wholeElections,
 } from '../../scripts/build/elections-app/bodies-model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const readJson = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 
 /** @typedef {import('../../scripts/build/elections-app/bodies-model.mjs').Contest} Contest @typedef {import('../../scripts/build/elections-app/bodies-model.mjs').El} El */
 
@@ -87,6 +88,35 @@ test('whole-council elections: three quarters of the usual size; a council renew
   ], true);
   assert.deepEqual([...whole.entries()], [['a', 45], ['c', 45], ['d', 45]]);
   assert.deepEqual([...wholeElections([{ key: 'x', date: '1900', filled: 3 }], false).entries()], [['x', 3]]);
+});
+
+test('a council given more members: the elections before are measured among themselves', () => {
+  const rounds = [{ key: 'a', date: '1979-06-07', filled: 36 }, { key: 'b', date: '1985-06-20', filled: 78 }, { key: 'c', date: '1991-06-27', filled: 78 }];
+  assert.deepEqual([...wholeElections(rounds, true).entries()], [['b', 78], ['c', 78]]);
+  assert.deepEqual([...wholeElections(rounds, true, ['1985-06-20']).entries()], [['a', 36], ['b', 78], ['c', 78]]);
+});
+
+test('Dublin County Council holds its areas of 1985 and 1991, and the three councils of 1994 follow it', () => {
+  const registry = readJson('data/registries/councils.json').councils;
+  const changes = readJson('data/elections/irish-council-changes.json').councils;
+  const ids = new Set(registry.map((/** @type {any} */ c) => c.id));
+  const printed = [];
+  for (const [date, areas] of /** @type {Array<[string, number]>} */ ([['1979-06-07', 9], ['1985-06-20', 20], ['1991-06-27', 20]])) {
+    const dir = `data/elections-source/data/elections/ireland-local/${date}`;
+    const rows = /** @type {any[]} */ (readJson(`${dir}/_index.json`));
+    const dublin = rows.filter((r) => r.council === 'Dublin County Council');
+    assert.equal(dublin.length, areas, date);
+    for (const r of dublin) assert.equal(readJson(`${dir}/${r.file}`).council, r.council, `${date} ${r.file}`);
+    // 1979 still has entries under the later councils: none of them has a candidate on file.
+    if (date !== '1979-06-07') assert.deepEqual(rows.filter((r) => /Fingal|South Dublin|Laoghaire Rathdown/.test(r.council)), []);
+    printed.push({ name: 'Dublin County Council', date });
+  }
+  const ie = irishCouncilUnits(registry, printed);
+  const id = ie.unitOf('Dublin County Council', '1985-06-20');
+  const { resized, dividedInto } = irishCouncilChanges(changes, ie.units);
+  assert.deepEqual(resized.get(id), ['1985-06-20']);
+  assert.equal(dividedInto.get(id)?.length, 3);
+  for (const x of dividedInto.get(id) || []) assert.ok(ids.has(x), x);
 });
 
 test('control: a majority, no overall control with its largest party, independents, and the undeterminable', () => {
