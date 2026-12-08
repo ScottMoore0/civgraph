@@ -92,7 +92,7 @@ export function geographyErrors(entries, maps) {
 
 /**
  * The rules the parts must meet together: an id used once; a topic with one label, theme and unit;
- * a boundary map with one areaType; and one set of breaks for a topic at an area type, so that its
+ * one areaType for a boundary map, or for the set of maps a statistic of several parts draws; and one set of breaks for a topic at an area type, so that its
  * years can be compared.
  * @param {DataEntry[]} entries
  * @returns {string[]}
@@ -116,7 +116,8 @@ export function joinedErrors(entries) {
     same(`label ${entry.topic}`, entry.topicLabel, entry, `topicLabel of topic ${entry.topic}`);
     same(`theme ${entry.topic}`, entry.theme, entry, `theme of topic ${entry.topic}`);
     same(`unit ${entry.topic}`, entry.unit, entry, `unit of topic ${entry.topic}`);
-    same(`area ${entry.geography}`, entry.areaType, entry, `areaType of ${entry.geography}`);
+    const drawn = [...new Set([entry.geography, ...(entry.parts || []).map((p) => p.geography)])].sort().join(' + ');
+    same(`area ${drawn}`, entry.areaType, entry, `areaType of ${drawn}`);
     same(`breaks ${entry.topic} ${entry.areaType}`, entry.breaks, entry, `breaks of ${entry.topic} by ${entry.areaType}`);
   }
   return errors;
