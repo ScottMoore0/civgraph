@@ -640,37 +640,42 @@
   "ded-1924-04-01-vector": {
    "level": "ward",
    "features": 691,
-   "bytes": 114193,
-   "gzipBytes": 17852,
-   "sha256": "07f6d7772bf0be1d50c5a18af10e372e3014e14e79e608565a31d9b6c0aa4f75"
+   "bytes": 114192,
+   "gzipBytes": 17848,
+   "sha256": "1b7991419d87f3eb34016fa4e01e04c139dea5e7a156317db468cc069b9dc5d0",
+   "version": "2026-12-07"
   },
   "ded-1924-06-20-vector": {
    "level": "ward",
    "features": 698,
-   "bytes": 115349,
-   "gzipBytes": 18048,
-   "sha256": "f8d43d9dc21b85ba539d850675804209c97e50494a679e4e82d37c05235a131b"
+   "bytes": 115348,
+   "gzipBytes": 18044,
+   "sha256": "22527151516c06c612f7294d0657e370abcadc30d2f21f4b2539dfaefb57ca8c",
+   "version": "2026-12-07"
   },
   "ded-1925-04-01-vector": {
    "level": "ward",
    "features": 698,
-   "bytes": 115349,
-   "gzipBytes": 18048,
-   "sha256": "f8d43d9dc21b85ba539d850675804209c97e50494a679e4e82d37c05235a131b"
+   "bytes": 115348,
+   "gzipBytes": 18044,
+   "sha256": "22527151516c06c612f7294d0657e370abcadc30d2f21f4b2539dfaefb57ca8c",
+   "version": "2026-12-07"
   },
   "ded-1925-06-24-alias": {
    "level": "ward",
    "features": 701,
-   "bytes": 115861,
-   "gzipBytes": 18122,
-   "sha256": "510161993fe4ce57ecb889de79499847b55d4ce4edd45b805dc6864a18b6b1e0"
+   "bytes": 115860,
+   "gzipBytes": 18116,
+   "sha256": "5512ad4ad592443331650760622837fb9ee21f103b6b79bbc8f31817e49def89",
+   "version": "2026-12-07"
   },
   "ded-1930-04-01-vector": {
    "level": "ward",
    "features": 699,
-   "bytes": 115519,
-   "gzipBytes": 18073,
-   "sha256": "d94cc8cedcc0c3db698d4cc7d7aedf5b61c2a4c662e84a56a8bc97e6631cb923"
+   "bytes": 115518,
+   "gzipBytes": 18069,
+   "sha256": "578437283f1368ea358dd92310cd7dd508c86c1e8380278009913e8b05a09b8f",
+   "version": "2026-12-07"
   },
   "ded-1930-11-25-vector": {
    "level": "ward",
@@ -2164,5 +2169,5 @@
    "sha256": "4995264d2555819e3548ef9c4065dfb318cfceb3210c6cbc54732d4de66a16fc"
   }
  },
- "note": "Label points (styling plan OT22 decision 3; packages/maps-pipeline/src/tiles/label-points.mjs): the layers with a label-point file in the local map mirror (data/maps/labels/<layerId>.labels.geojson, uploaded to the same key on the data origin), with the layer's boundary level, the point count, the file size raw and gzipped, and its SHA-256."
+ "note": "Label points (styling plan OT22 decision 3; packages/maps-pipeline/src/tiles/label-points.mjs): the layers with a label-point file in the local map mirror (data/maps/labels/<layerId>.labels.geojson, or <layerId>-<version>.labels.geojson, uploaded to the same key on the data origin), with the layer's boundary level, the point count, the file size raw and gzipped, and its SHA-256."
 }

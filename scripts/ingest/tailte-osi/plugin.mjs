@@ -3,7 +3,23 @@
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
 const ED = 'data/maps/electoral-divisions';
+const LG = 'data/maps/local-government';
 const CACHE = 'render/source-cache/vector-intake';
+// The files ni_larne_harbour.py writes, with the map whose tile source each one is.
+const LARNE = [
+  [`${ED}/NorthernIrelandDEDs1926_v2.fgb`, 'deds-ni-1926'],
+  [`${ED}/NI_DEDs_1930_v2.fgb`, 'ded-1925-06-24'],
+  [`${ED}/NI_DEDs_1924-04-01_v2_partial.fgb`, 'ded-1924-04-01'],
+  [`${ED}/NI_DEDs_1924-06-20_v2_partial.fgb`, 'ded-1924-06-20'],
+  [`${ED}/NI_DEDs_1925-04-01_v3_partial.fgb`, 'ded-1925-04-01'],
+  [`${ED}/NI_DEDs_1930-04-01_v2_partial.fgb`, 'ded-1930-04-01'],
+  [`${ED}/NI_County_Electoral_Divisions_1924-04-01_v2_partial.fgb`, 'county-ed-1924-04-01'],
+  [`${ED}/NI_County_Electoral_Divisions_1924-06-20_v2.fgb`, 'county-ed-1924-06-20'],
+  [`${LG}/NI_Admin_Areas_1921-05-03_1924-04-01_v2.fgb`, 'admin-areas-1921-05-03'],
+  [`${LG}/NI_Admin_Areas_1924-06-01_1927-04-01_v2.fgb`, 'admin-areas-1924-06-01'],
+  [`${LG}/NI_Admin_Areas_1928-01-23_1929-01-23_v2.fgb`, 'admin-areas-1928-01-23'],
+  [`${LG}/Admin_Areas_01-04-1930_v2.fgb`, 'admin-areas-1930-04-01'],
+];
 
 export default definePlugin({
   id: 'tailte-osi',
@@ -23,11 +39,11 @@ export default definePlugin({
       outputs: [`${ED}/NorthernIrelandDEDs1926.fgb`, `${ED}/NorthernIrelandDEDs1926-lod0.fgb`, `${ED}/NorthernIrelandDEDs1926-lod1.fgb`, `${ED}/NI_DEDs_1930.fgb`, `${ED}/NI_DEDs_1930-lod0.fgb`, `${ED}/NI_DEDs_1930-lod1.fgb`, `${CACHE}/deds-ni-1926.fgb`, `${CACHE}/ded-1930-04-01.fgb`],
       needs: [`${ED}/NI_DEDs_1930.fgb`],
     },
-    'larne-1926': {
-      title: 'Give the 1926 NI DED file the Larne harbour shoreline of the 1930 one',
-      argv: ['python', 'scripts/ingest/tailte-osi/ni_deds_1926_larne.py', '--src-dir', '{input:srcDir}'],
-      outputs: [`${ED}/NorthernIrelandDEDs1926_v2.fgb`, `${CACHE}/deds-ni-1926.fgb`],
-      needs: [`${ED}/NorthernIrelandDEDs1926.fgb`, `${ED}/NI_DEDs_1930.fgb`],
+    'larne-harbour': {
+      title: 'Draw Larne harbour as the OSNI six-inch shows it on the DED, county division and district files of 1921-30',
+      argv: ['python', 'scripts/ingest/tailte-osi/ni_larne_harbour.py', '--src-dir', '{input:srcDir}'],
+      outputs: LARNE.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]),
+      needs: [`${ED}/NI_DEDs_1930.fgb`, `${LG}/Admin_Areas_01-04-1930.fgb`],
     },
     'county-eds-1924': {
       title: 'Draw the county electoral divisions of the December 1923 schemes from the 1930 DEDs',
