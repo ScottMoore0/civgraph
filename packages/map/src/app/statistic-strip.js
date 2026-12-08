@@ -52,7 +52,8 @@ const STYLES = `
 .test2-statistic-strip__none i { width: 14px; height: 10px; border: 1px solid; }
 .test2-statistic-strip__unit,
 .test2-statistic-strip__credit { flex: none; font-size: 12px; }
-.test2-statistic-strip__credit { max-width: 25%; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
+/* Gives way to the colours first. */
+.test2-statistic-strip__credit { flex: 0 1000 auto; min-width: 0; max-width: 25%; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .test2-statistic-strip__unfold { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
 @media (max-width: 768px), (pointer: coarse) {
   .test2-statistic-strip__name,
@@ -81,6 +82,8 @@ const STYLES = `
 @container statistic-strip (max-width: 359px) {
   .test2-statistic-strip__item { column-gap: 4px; padding-right: 0; }
   .stat-choices { gap: 2px; }
+  .test2-statistic-strip__none { width: min-content; font-size: 11px; line-height: 12px; }
+  .test2-statistic-strip__none i { flex: none; }
   .stat-choices__text { gap: 3px; max-width: 84px; padding-inline: 4px; font-size: 12px; }
 }
 @container statistic-strip (min-width: ${ONE_LINE}px) {
