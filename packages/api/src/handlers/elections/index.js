@@ -41,12 +41,15 @@
  *                                 area pages, 14 Nov 2026)
  *
  * A retired contest slug (packages/core/src/election-slug-aliases.js) in contest= or in a record
- * view's slug= answers 301 to the same request with the slug that replaced it.
+ * view's slug= answers 301 to the same request with the slug that replaced it; so does an
+ * election's old key or slug in key=, where its polling date was corrected
+ * (packages/core/src/election-date-renames.mjs).
  *
  * Every list is ordered by stored columns that end in the key (data design 4.3): a delta load
  * reorders rowids, and SQLite promises no order without ORDER BY.
  */
 import { reportError } from '../_error.js';
+import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
 import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import {
   bundleObject, cachedJson, documentBody, electionAggregates, HEAVY_ANSWER, isMarker, parseJson, withoutMarkers,
@@ -122,7 +125,7 @@ export function heavyAnswer(url) {
 }
 
 /**
- * The same request with a retired contest slug replaced, as a 301, or null. contest= holds the
+ * The same request with a retired contest slug or election key replaced, as a 301, or null. contest= holds the
  * contest's own slug, so it is read with its election's slug in front (the key with "__" made
  * "-"); a record view's slug= is the whole slug.
  * @param {URL} url
@@ -139,6 +142,11 @@ export function retiredSlugRedirect(url) {
     if (!slug || resolved === slug.toLowerCase()) return null;
     target.searchParams.set(name, resolved);
   } else {
+    const current = currentElectionKey(key);
+    if (current !== key) {
+      target.searchParams.set('key', current);
+      return movedTo(target);
+    }
     const contest = (params.get('contest') || '').trim().toLowerCase();
     if (!contest || !key || view) return null;
     const electionSlug = key.replace(/__/g, '-').toLowerCase();
@@ -147,11 +155,14 @@ export function retiredSlugRedirect(url) {
     if (resolved === full || !resolved.startsWith(`${electionSlug}-`)) return null;
     target.searchParams.set('contest', resolved.slice(electionSlug.length + 1));
   }
-  return new Response(null, {
-    status: 301,
-    headers: { Location: target.toString(), 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' },
-  });
+  return movedTo(target);
 }
+
+/** A permanent redirect. @param {URL} target */
+const movedTo = (target) => new Response(null, {
+  status: 301,
+  headers: { Location: target.toString(), 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' },
+});
 
 /**
  * Case, accents and punctuation folded, so "Cork North-Central" finds "Cork North Central".

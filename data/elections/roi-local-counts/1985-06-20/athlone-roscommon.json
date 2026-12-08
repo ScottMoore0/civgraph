@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1985",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=154",
+  "pages": "p. 144",
+  "sectionTitle": "Athlone LEA, Roscommon County Council",
+  "electionDate": "1985-06-20",
+  "constituency": "Athlone (Roscommon)",
+  "numCounts": 5,
+  "note": "Every count from the Department of the Environment, Local Elections, 1985, p. 144 (Athlone LEA).",
+  "meta": {
+    "electorate": 6686,
+    "valid_poll": 5218,
+    "quota": 1044,
+    "seats": 4
+  },
+  "countDescriptions": [
+    "Transfer of Finneran's surplus",
+    "Transfer of Naughten's surplus",
+    "Transfer of Nestor's votes",
+    "Transfer of Lenihan's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    0,
+    111,
+    111
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Michael Finneran",
+      "party": "Fianna Fáil",
+      "printedName": "FINNERAN, Michael Joseph (F.F.)",
+      "counts": [
+        1522,
+        1044,
+        1044,
+        1044,
+        1044
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "John Joe Grenham",
+      "party": "Fine Gael",
+      "printedName": "GRENHAM, John Joe (F.G.)",
+      "counts": [
+        387,
+        437,
+        627,
+        840,
+        884
+      ],
+      "lastCount": 5,
+      "status": "Not Elected"
+    },
+    {
+      "id": "3",
+      "name": "Patrick Lenihan",
+      "party": "Independent",
+      "printedName": "LENIHAN, Patrick",
+      "counts": [
+        1274,
+        1274,
+        1274,
+        1274,
+        1044
+      ],
+      "electedAt": 1,
+      "electedOrder": 3,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Jim Morris",
+      "party": "Fianna Fáil",
+      "printedName": "MORRIS, James (F.F.)",
+      "counts": [
+        448,
+        825,
+        870,
+        905,
+        1091
+      ],
+      "electedAt": 5,
+      "electedOrder": 4,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Liam Naughten",
+      "party": "Fine Gael",
+      "printedName": "NAUGHTEN, Liam (F.G.)",
+      "counts": [
+        1379,
+        1379,
+        1044,
+        1044,
+        1044
+      ],
+      "electedAt": 1,
+      "electedOrder": 2,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "6",
+      "name": "Willie Nestor",
+      "party": "Fine Gael",
+      "printedName": "NESTOR, Willie (F.G.)",
+      "counts": [
+        208,
+        259,
+        359
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    }
+  ]
+}

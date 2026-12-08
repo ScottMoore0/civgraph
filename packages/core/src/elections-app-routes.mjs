@@ -23,8 +23,12 @@
  *   /elections/live/[<contest>/|operator/]   election night (live counts) } 2026): 404 unless switched on
  *                                            (packages/api/src/handlers/elections-preview/switch.js)
  */
+import { currentElectionKey } from './election-date-renames.mjs';
+
 export const BASES = ['/elections', '/apps/elections'];
 export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup', 'records', 'polls'];
+/** The query parameters that name an election: the tools' e, vs, a and b, the data page's key. */
+const ELECTION_PARAMS = ['e', 'vs', 'a', 'b', 'key'];
 
 /**
  * A parsed app URL: the view and its path parts, and the query (each tool's state).
@@ -38,6 +42,12 @@ export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods',
  */
 export function parseElectionsRoute(pathname, search = '') {
   const query = new URLSearchParams(search);
+  // An election named by an old key or slug (a corrected polling date): the tools look it up in
+  // the index, which has only the current one, and would otherwise open on another election.
+  for (const name of ELECTION_PARAMS) {
+    const value = query.get(name);
+    if (value) query.set(name, currentElectionKey(value));
+  }
   let rest = String(pathname || '/');
   for (const base of BASES) {
     if (rest === base || rest.startsWith(`${base}/`)) { rest = rest.slice(base.length); break; }
@@ -49,8 +59,9 @@ export function parseElectionsRoute(pathname, search = '') {
   if (parts[0] === 'area' && parts[1]) return { view: 'area', area: parts[1], query };
   if (parts[0] === 'person' && parts[1]) return { view: 'person', person: parts[1], query };
   if (parts[0] === 'live') return parts[1] ? { view: 'live', contest: parts[1], query } : { view: 'live', query };
-  if (parts.length === 1) return { view: 'election', election: /** @type {string} */ (parts[0]), query };
-  return { view: 'contest', election: /** @type {string} */ (parts[0]), contest: /** @type {string} */ (parts[1]), query };
+  const election = currentElectionKey(/** @type {string} */ (parts[0]));
+  if (parts.length === 1) return { view: 'election', election, query };
+  return { view: 'contest', election, contest: /** @type {string} */ (parts[1]), query };
 }
 
 /** The app's name: the title of its home page, and the end of every other page's title. */

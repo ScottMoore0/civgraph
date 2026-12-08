@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1991",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/6b786ee4-9696-49f9-aa77-6936cb80640f/resource/6bf7c339-0814-40cf-9629-ef86399ed6e6/download/1991-complete.pdf#page=163",
+  "pages": "p. 155",
+  "sectionTitle": "Dromore* LEA, Sligo County Council",
+  "electionDate": "1991-06-27",
+  "constituency": "Dromore*",
+  "numCounts": 5,
+  "note": "Every count from the Department of the Environment, Local Elections, 1991, p. 155 (Dromore* LEA).",
+  "meta": {
+    "electorate": 5920,
+    "valid_poll": 4206,
+    "quota": 842,
+    "seats": 4
+  },
+  "countDescriptions": [
+    "Transfer of Conmy's surplus",
+    "Transfer of Clarke's votes",
+    "Transfer of Conway's surplus",
+    "Transfer of Barrett's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    26,
+    68,
+    71
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Mary Barrett",
+      "party": "Fine Gael",
+      "printedName": "BARRETT, Mary (F.G.)",
+      "counts": [
+        643,
+        773,
+        931,
+        931,
+        842
+      ],
+      "electedAt": 3,
+      "electedOrder": 3,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Michael Clarke",
+      "party": "Fianna Fáil",
+      "printedName": "CLARKE, Michael (F.F.)",
+      "counts": [
+        541,
+        563
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Paul Conmy",
+      "party": "Fine Gael",
+      "printedName": "CONMY, Paul (F.G.)",
+      "counts": [
+        1102,
+        842,
+        842,
+        842,
+        842
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Patrick Conway",
+      "party": "Fianna Fáil",
+      "printedName": "CONWAY, Patrick A (F.F.)",
+      "counts": [
+        781,
+        837,
+        994,
+        842,
+        842
+      ],
+      "electedAt": 3,
+      "electedOrder": 2,
+      "lastCount": 5,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Gabriel Healy",
+      "party": "Fianna Fáil",
+      "printedName": "HEALY, Gabriel (F.F.)",
+      "counts": [
+        531,
+        571,
+        667,
+        735,
+        769
+      ],
+      "lastCount": 5,
+      "status": "Not Elected"
+    },
+    {
+      "id": "6",
+      "name": "Syl Mulligan",
+      "party": "Fianna Fáil",
+      "printedName": "MULLIGAN, Syl (F.F.)",
+      "counts": [
+        608,
+        620,
+        746,
+        788,
+        840
+      ],
+      "electedAt": 5,
+      "electedOrder": 4,
+      "lastCount": 5,
+      "status": "Elected"
+    }
+  ]
+}

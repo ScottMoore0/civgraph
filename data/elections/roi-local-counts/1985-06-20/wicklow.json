@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1985",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=204",
+  "pages": "pp. 194-195",
+  "sectionTitle": "Wicklow LEA, Wicklow County Council",
+  "electionDate": "1985-06-20",
+  "constituency": "Wicklow",
+  "numCounts": 12,
+  "note": "Every count from the Department of the Environment, Local Elections, 1985, pp. 194-195 (Wicklow LEA).",
+  "meta": {
+    "electorate": 13089,
+    "valid_poll": 8178,
+    "quota": 1364,
+    "seats": 5
+  },
+  "countDescriptions": [
+    "Transfer of Kirwan's votes",
+    "Transfer of Kearns' votes",
+    "Transfer of O'Shaughnessy's votes",
+    "Transfer of Gregory's votes",
+    "Transfer of A. Cullen's votes",
+    "Transfer of Fitzpatrick's votes",
+    "Transfer of Power's votes",
+    "Transfer of Byrne's votes",
+    "Transfer of Jacob's surplus",
+    "Transfer of Doyle's votes",
+    "Transfer of Giff's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    28,
+    65,
+    75,
+    91,
+    99,
+    130,
+    186,
+    233,
+    233,
+    432,
+    482
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "John Byrne",
+      "party": "Fianna Fáil",
+      "printedName": "BYRNE, John (F.F.)",
+      "counts": [
+        648,
+        657,
+        663,
+        666,
+        671,
+        687,
+        705,
+        853
+      ],
+      "lastCount": 8,
+      "status": "Excluded"
+    },
+    {
+      "id": "2",
+      "name": "Andy Cullen",
+      "party": "Fine Gael",
+      "printedName": "CULLEN, Andy (F.G.)",
+      "counts": [
+        411,
+        414,
+        415,
+        429,
+        441
+      ],
+      "lastCount": 5,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Harry Cullen",
+      "party": "Fine Gael",
+      "printedName": "CULLEN, Harry (F.G.)",
+      "counts": [
+        578,
+        585,
+        589,
+        611,
+        622,
+        860,
+        1049,
+        1070,
+        1119,
+        1127,
+        1184,
+        1186
+      ],
+      "lastCount": 12,
+      "status": "Not Elected"
+    },
+    {
+      "id": "4",
+      "name": "Francis Doyle",
+      "party": "Independent",
+      "printedName": "DOYLE, Francis (Non-Party)",
+      "counts": [
+        617,
+        651,
+        704,
+        724,
+        746,
+        768,
+        813,
+        854,
+        888,
+        902
+      ],
+      "lastCount": 10,
+      "status": "Excluded"
+    },
+    {
+      "id": "5",
+      "name": "Nora Fitzpatrick",
+      "party": "Fine Gael",
+      "printedName": "FITZPATRICK, Nora (F.G.)",
+      "counts": [
+        466,
+        466,
+        495,
+        497,
+        501,
+        536
+      ],
+      "lastCount": 6,
+      "status": "Excluded"
+    },
+    {
+      "id": "6",
+      "name": "Jim Giff",
+      "party": "Fianna Fáil",
+      "printedName": "GIFF, Jim (F.F.)",
+      "counts": [
+        680,
+        692,
+        735,
+        745,
+        753,
+        764,
+        818,
+        908,
+        1241,
+        1350,
+        1495,
+        1364
+      ],
+      "electedAt": 11,
+      "electedOrder": 2,
+      "lastCount": 12,
+      "status": "Elected"
+    },
+    {
+      "id": "7",
+      "name": "James Gregory",
+      "party": "Irish Labour",
+      "printedName": "GREGORY, James (Lab.)",
+      "counts": [
+        326,
+        341,
+        345,
+        359
+      ],
+      "lastCount": 4,
+      "status": "Excluded"
+    },
+    {
+      "id": "8",
+      "name": "Frank Hynes",
+      "party": "Irish Labour",
+      "printedName": "HYNES, Frank (Lab.)",
+      "counts": [
+        664,
+        677,
+        692,
+        715,
+        826,
+        834,
+        857,
+        973,
+        996,
+        999,
+        1183,
+        1203
+      ],
+      "electedAt": 12,
+      "electedOrder": 5,
+      "lastCount": 12,
+      "status": "Elected"
+    },
+    {
+      "id": "9",
+      "name": "Joe Jacob",
+      "party": "Fianna Fáil",
+      "printedName": "JACOB, Joseph (F.F.)",
+      "counts": [
+        918,
+        938,
+        945,
+        1011,
+        1023,
+        1068,
+        1081,
+        1201,
+        1507,
+        1364,
+        1364,
+        1364
+      ],
+      "electedAt": 9,
+      "electedOrder": 1,
+      "lastCount": 12,
+      "status": "Elected"
+    },
+    {
+      "id": "10",
+      "name": "Paddy Kavanagh",
+      "party": "Irish Labour",
+      "printedName": "KAVANAGH, Paddy (Lab.)",
+      "counts": [
+        773,
+        794,
+        826,
+        903,
+        994,
+        1012,
+        1111,
+        1178,
+        1200,
+        1203,
+        1331,
+        1364
+      ],
+      "electedAt": 12,
+      "electedOrder": 3,
+      "lastCount": 12,
+      "status": "Elected"
+    },
+    {
+      "id": "11",
+      "name": "Robert Kearns",
+      "party": "Independent",
+      "printedName": "KEARNS, Robert (Non-Party)",
+      "counts": [
+        245,
+        257
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    },
+    {
+      "id": "12",
+      "name": "Colm Kirwan",
+      "party": "Workers' Party",
+      "printedName": "KIRWAN, Colm (W.P.)",
+      "counts": [
+        228
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "13",
+      "name": "Jimmy O'Shaughnessy",
+      "party": "Irish Labour",
+      "printedName": "O'SHAUGHNESSY, Jimmy (Lab.)",
+      "counts": [
+        263,
+        280,
+        281
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "14",
+      "name": "Susan Phillips",
+      "party": "Independent",
+      "printedName": "PHILIPS, Susan (Non-Party)",
+      "counts": [
+        756,
+        786,
+        810,
+        829,
+        832,
+        861,
+        923,
+        955,
+        994,
+        1000,
+        1189,
+        1215
+      ],
+      "electedAt": 12,
+      "electedOrder": 4,
+      "lastCount": 12,
+      "status": "Elected"
+    },
+    {
+      "id": "15",
+      "name": "Seamus Power",
+      "party": "Fianna Fáil",
+      "printedName": "POWER, Séamus (F.F.)",
+      "counts": [
+        605,
+        612,
+        613,
+        614,
+        678,
+        689,
+        691
+      ],
+      "lastCount": 7,
+      "status": "Excluded"
+    }
+  ]
+}

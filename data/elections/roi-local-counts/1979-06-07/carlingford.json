@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1979",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=112",
+  "pages": "p. 104",
+  "sectionTitle": "Carlingford LEA, Louth County Council",
+  "electionDate": "1979-06-07",
+  "constituency": "Carlingford",
+  "numCounts": 4,
+  "note": "Every count from the Department of the Environment, Local Elections, 1979, p. 104 (Carlingford LEA).",
+  "meta": {
+    "electorate": 4651,
+    "valid_poll": 3256,
+    "quota": 815,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of O'Donnell's surplus",
+    "Transfer of Elmore's surplus",
+    "Transfer of Mills' votes"
+  ],
+  "nonTransferable": [
+    0,
+    0,
+    0,
+    103
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Thomas Elmore",
+      "party": "Fine Gael",
+      "printedName": "ELMORE, Thomas F. (F.G.)",
+      "counts": [
+        822,
+        822,
+        815,
+        815
+      ],
+      "electedAt": 1,
+      "electedOrder": 2,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "John Mills",
+      "party": "Fianna Fáil",
+      "printedName": "MILLS, John J. (F.F.)",
+      "counts": [
+        508,
+        533,
+        534
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Micheal O'Donnell",
+      "party": "Independent",
+      "printedName": "O'DONNELL, Michael (Non-Party)",
+      "counts": [
+        877,
+        815,
+        815,
+        815
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Patrick O'Hare",
+      "party": "Fine Gael",
+      "printedName": "O'HARE, Patrick J. (F.G.)",
+      "counts": [
+        516,
+        539,
+        544,
+        594
+      ],
+      "lastCount": 4,
+      "status": "Not Elected"
+    },
+    {
+      "id": "5",
+      "name": "Peter Savage",
+      "party": "Fianna Fáil",
+      "printedName": "SAVAGE, Peter (F.F.)",
+      "counts": [
+        533,
+        547,
+        548,
+        929
+      ],
+      "electedAt": 4,
+      "electedOrder": 3,
+      "lastCount": 4,
+      "status": "Elected"
+    }
+  ]
+}

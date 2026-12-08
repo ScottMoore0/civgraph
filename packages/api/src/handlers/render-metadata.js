@@ -19,6 +19,9 @@
  *   layer-details-test2/<id>.json              301 /_api/layers/<id>
  *   duplicate-feature-ids/<id>.json            301 /_api/layers/<id>/duplicates
  *
+ * An election document under an old key (a corrected polling date,
+ * packages/core/src/election-date-renames.mjs) answers 301 to the same document under the current key.
+ *
  * Anything else under /render/metadata/ (feature indexes, anchors, the ni-local year files...)
  * is still a static file: context.next() hands it to Pages. So does a key D1 does not hold. The
  * _redirects entries for renamed keys (Bangor and Lisburn) run first.
@@ -29,6 +32,7 @@
 import { bundleChunks, cachedJson, datasetState, documentBody, parseJson, streamFrom } from './_records.js';
 import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
+import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
 import { ELECTIONS_API } from '../queries/elections.js';
 
 /**
@@ -62,10 +66,23 @@ const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Con
 const text = (/** @type {string} */ body) => new Response(body, { status: 200, headers: HEADERS });
 const notHere = () => new Response(null, { status: 404 });
 
+/**
+ * An election document's path under its current key, where the path names an old one, or null.
+ * @param {string[]} parts  the decoded path segments under /render/metadata/
+ * @returns {string | null}
+ */
+export function renamedElectionUrl(parts) {
+  const [first, second, ...rest] = parts;
+  if (rest.length || !second?.endsWith('.json') || !['elections-test2', 'election-provenance', 'elections-test2-summaries'].includes(String(first))) return null;
+  const key = second.slice(0, -5);
+  const current = currentElectionKey(key);
+  return current === key ? null : `/render/metadata/${first}/${encodeURIComponent(current)}.json`;
+}
+
 /** @param {CatchAllContext} context */
 export async function onRequestGet(context) {
   const parts = (context.params.path || []).map((p) => decodeURIComponent(p));
-  const renamed = renamedLayerUrl(parts);
+  const renamed = renamedLayerUrl(parts) || renamedElectionUrl(parts);
   if (renamed) {
     return new Response(null, { status: 301, headers: { Location: renamed, 'Cache-Control': 'public, max-age=86400', 'Access-Control-Allow-Origin': '*' } });
   }

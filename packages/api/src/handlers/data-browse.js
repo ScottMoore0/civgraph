@@ -35,6 +35,7 @@ import { resolvePartySlug } from './parties/index.js';
 import { browseFeaturesText, browseMapsText } from './_maps.js';
 import { SITE, binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
+import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
 import { OFFICES, SHARDS } from '../queries/cards.js';
 import { ELECTION_CARDS } from '../queries/elections.js';
 import { MAP_CARDS } from '../queries/maps.js';
@@ -76,6 +77,12 @@ export function movedPath(parts) {
   if (parts.length !== 3 || a !== 'details' || !json(c)) return null;
   if (b === 'sources') return `/_api/sources?slug=${enc(/** @type {string} */ (json(c)))}&view=detail`;
   if (b === 'register-interests') return `/_api/register-interests?slug=${enc(/** @type {string} */ (json(c)))}&view=detail`;
+  if (b === 'elections' || b === 'election-contests') {
+    // an election's old slug (a corrected polling date)
+    const slug = /** @type {string} */ (json(c));
+    const current = currentElectionKey(slug);
+    return current === slug ? null : `/data/browse/details/${b}/${enc(current)}.json`;
+  }
   if (b === 'proni') return `/_api/proni/node?ref=${enc(/** @type {string} */ (json(c)).replace(/~/g, '/'))}`;
   return null;
 }

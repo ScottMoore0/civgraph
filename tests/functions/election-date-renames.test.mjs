@@ -1,0 +1,97 @@
+/**
+ * An election whose polling date was corrected (packages/core/src/election-date-renames.mjs) keeps
+ * answering at its old key and slug: the elections API, the election documents under
+ * /render/metadata/, the detail files under /data/browse/, the Elections app's addresses, the
+ * Browse pages and the open data files. The map's links are in url-compat.test.mjs.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { RENAMED_ELECTION_DATES, currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
+import { resolveElectionSlugAlias, resolveElectionSourceSlugAlias } from '@civgraph/core/election-slug-aliases.js';
+import { parseElectionsRoute } from '@civgraph/core/elections-app-routes.mjs';
+import { onRequestGet as electionsApi, retiredSlugRedirect } from '@civgraph/api/handlers/elections/index.js';
+import { renamedElectionUrl } from '@civgraph/api/handlers/render-metadata.js';
+import { movedPath } from '@civgraph/api/handlers/data-browse.js';
+import { OLD_FILE_KEYS } from '../../scripts/build/elections-app/open-data.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const SOURCE = path.join(ROOT, 'data', 'elections-source', 'data', 'elections');
+const OLD = 'ireland-local__1999-06-10';
+const NOW = 'ireland-local__1999-06-11';
+// Filed under the same dates, and not moved.
+const OTHERS = ['european-parliament__1999-06-10', 'ireland-european__1999-06-11', 'ireland-referendum__1999-06-10-recognition-for-local-government'];
+
+test('only an old key or slug, whole, has a current one', () => {
+  for (const [body, from, to] of RENAMED_ELECTION_DATES) {
+    assert.equal(currentElectionKey(`${body}__${from}`), `${body}__${to}`);
+    assert.equal(currentElectionKey(`${body}-${from}`), `${body}-${to}`);
+    assert.equal(currentElectionKey(`${body}__${to}`), `${body}__${to}`);
+  }
+  for (const key of [...OTHERS, 'ireland-local-1999-06-10-ardee', 'belfast-county-borough-council__1961-06-29', '']) assert.equal(currentElectionKey(key), key);
+});
+
+test('the 1999 local elections are filed under 11 June, every area of them; the other elections of those days stay', () => {
+  assert.equal(existsSync(path.join(SOURCE, 'ireland-local', '1999-06-10')), false);
+  assert.equal(readdirSync(path.join(SOURCE, 'ireland-local', '1999-06-11')).filter((f) => f !== '_index.json').length, 180);
+  const dates = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections-source', 'data', 'elections_index.json'), 'utf8')).bodies
+    .filter((/** @type {any} */ b) => b.slug === 'ireland-local' || b.name === 'Local Authorities of Ireland').flatMap((/** @type {any} */ b) => b.dates.map((/** @type {any} */ d) => d.date));
+  assert.ok(dates.includes('1999-06-11'));
+  assert.ok(!dates.includes('1999-06-10'));
+  assert.ok(existsSync(path.join(SOURCE, 'european-parliament', '1999-06-10')));
+  assert.ok(existsSync(path.join(SOURCE, 'ireland-european', '1999-06-11')));
+});
+
+test('the elections API answers an old key with a 301, keeping the rest of the request', async () => {
+  for (const query of ['', '&constituency=3', '&contest=ardee', '&format=bundle&lite=1', '&view=detail', '&view=citations&constituencyName=Ardee', '&view=open-data']) {
+    const res = await electionsApi(/** @type {any} */ ({ request: new Request(`https://civgraph.net/_api/elections?key=${OLD}${query}`), env: {} }));
+    assert.equal(res.status, 301, query);
+    assert.equal(res.headers.get('Location'), `https://civgraph.net/_api/elections?key=${NOW}${query}`);
+  }
+  assert.equal(retiredSlugRedirect(new URL('https://civgraph.net/_api/elections?view=contests&key=ireland-local-1999-06-10'))?.headers.get('Location'),
+    'https://civgraph.net/_api/elections?view=contests&key=ireland-local-1999-06-11');
+  for (const key of [NOW, ...OTHERS]) assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${key}`)), null, key);
+});
+
+test('the old election documents and detail files answer with the current ones', () => {
+  for (const dir of ['elections-test2', 'election-provenance', 'elections-test2-summaries']) {
+    assert.equal(renamedElectionUrl([dir, `${OLD}.json`]), `/render/metadata/${dir}/${NOW}.json`);
+    for (const key of [NOW, ...OTHERS]) assert.equal(renamedElectionUrl([dir, `${key}.json`]), null, key);
+  }
+  assert.equal(renamedElectionUrl(['elections-test2.json']), null);
+  for (const dir of ['elections', 'election-contests']) {
+    assert.equal(movedPath(['details', dir, 'ireland-local-1999-06-10.json']), `/data/browse/details/${dir}/ireland-local-1999-06-11.json`);
+    assert.equal(movedPath(['details', dir, 'ireland-local-1999-06-11.json']), null);
+  }
+});
+
+test('the Elections app opens an old address, and a tool an old election, on the current one', () => {
+  assert.equal(parseElectionsRoute('/elections/ireland-local-1999-06-10/').election, 'ireland-local-1999-06-11');
+  const contest = parseElectionsRoute('/elections/ireland-local-1999-06-10/ardee/');
+  assert.deepEqual([contest.view, contest.election, contest.contest], ['contest', 'ireland-local-1999-06-11', 'ardee']);
+  const compare = parseElectionsRoute('/elections/compare/', '?a=ireland-local-1991-06-27&b=ireland-local-1999-06-10').query;
+  assert.deepEqual([compare.get('a'), compare.get('b')], ['ireland-local-1991-06-27', 'ireland-local-1999-06-11']);
+  assert.equal(parseElectionsRoute('/elections/data/', `?key=${OLD}`).query.get('key'), NOW);
+  assert.equal(parseElectionsRoute('/elections/european-parliament-1999-06-10/').election, 'european-parliament-1999-06-10');
+});
+
+test('the Browse addresses of the round, its contests and its source, and the graph, follow by slug', () => {
+  assert.equal(resolveElectionSlugAlias('ireland-local-1999-06-10'), 'ireland-local-1999-06-11');
+  assert.equal(resolveElectionSourceSlugAlias('election-source-ireland-local-1999-06-10'), 'election-source-ireland-local-1999-06-11');
+  const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
+  const areas = new Set(JSON.parse(readFileSync(path.join(SOURCE, 'ireland-local', '1999-06-11', '_index.json'), 'utf8')).map((/** @type {any} */ a) => a.file.replace(/\.json$/, '')));
+  // Every published slug of the round is the round, its overall results or one of its areas now.
+  const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, slug]) => String(slug === '=' ? id : slug)).filter((slug) => slug.startsWith('ireland-local-1999-06-10'));
+  assert.ok(slugs.length > 180, `${slugs.length} published slugs`);
+  for (const slug of slugs) {
+    const rest = /^ireland-local-1999-06-11(?:-(.+))?$/.exec(resolveElectionSlugAlias(slug));
+    assert.ok(rest && (!rest[1] || rest[1] === 'overall-results' || areas.has(rest[1])), slug);
+  }
+});
+
+test('the open data release keeps the download names it published', () => {
+  for (const [key, old] of Object.entries(OLD_FILE_KEYS)) for (const name of old) assert.equal(currentElectionKey(name), key);
+  assert.deepEqual(OLD_FILE_KEYS[NOW], [OLD]);
+});
