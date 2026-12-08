@@ -28,8 +28,13 @@ const LARNE_TILED = [
   [`${ED}/County_Electoral_Divisions_1911_v2.fgb`, 'county-ed-1911'],
   [`${ED}/NI_County_Electoral_Divisions_1921-05-03_v2.fgb`, 'county-ed-1921-05-03'],
   ['data/maps/parliamentary/StormontConstituencies1929_v2.fgb', 'stormont-1929'],
-  ...[['1911_census', '1911'], ['1912', '1912'], ['1913', '1913'], ['1914', '1914'], ['1915', '1915'], ['1916', '1916'], ['1921', '1921-nine-county']]
-    .map(([file, id]) => [`${ED}/Wards_DEDs_Ulster_${file}_v3.fgb`, `eds-ulster-${id}`]),
+  [`${ED}/Wards_DEDs_Ulster_1911_census_v3.fgb`, 'eds-ulster-1911'],
+  [`${ED}/Wards_DEDs_Ulster_1912_v3.fgb`, 'eds-ulster-1912'],
+  [`${ED}/Wards_DEDs_Ulster_1913_v3.fgb`, 'eds-ulster-1913'],
+  [`${ED}/Wards_DEDs_Ulster_1914_v3.fgb`, 'eds-ulster-1914'],
+  [`${ED}/Wards_DEDs_Ulster_1915_v3.fgb`, 'eds-ulster-1915'],
+  [`${ED}/Wards_DEDs_Ulster_1916_v3.fgb`, 'eds-ulster-1916'],
+  [`${ED}/Wards_DEDs_Ulster_1921_v3.fgb`, 'eds-ulster-1921-nine-county'],
 ];
 const LARNE_DISTRICTS = [
   ...['Unions_1901', 'Unions_1911', 'Unions_1921', 'Unions_NI_1921-04-01', 'Unions_NI_1924-04-01', 'Union_Parts_1901', 'Union_Parts_1911', 'Union_Parts_1921']
