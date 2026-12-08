@@ -88,7 +88,7 @@
         "period": { "type": "string", "pattern": "^[0-9]{4}–[0-9]{4}$" },
         "areaType": { "$ref": "#/$defs/text" },
         "jurisdiction": { "enum": ["ni", "roi", "ireland"] },
-        "provider": { "$ref": "#/$defs/text" },
+        "provider": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } }] },
         "table": { "$ref": "#/$defs/text" },
         "unit": { "enum": ["percent", "count", "density", "ratio", "index", "years", "pounds", "euro", "rate", "change"] },
         "estimate": { "type": "boolean" }

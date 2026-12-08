@@ -75,3 +75,9 @@ test('a statistic on a grouped map lists the maps it is made of', () => {
   const entry = { ...sample(), geography: 'eds-2022', parts: [{ geography: 'eds-connacht-2022', valueColumn: 'x' }, { geography: 'eds-ulster-2022' }] };
   assert.ok(databaseValueErrors('data-entries', { dataEntries: [entry] }, { root: REPO_ROOT }).length);
 });
+
+test('a statistic may have several providers, each once', () => {
+  const errors = (provider) => databaseValueErrors('data-entries', { dataEntries: [{ ...sample(), provider }] }, { root: REPO_ROOT });
+  assert.deepEqual(errors(['NISRA', 'CSO']), []);
+  assert.ok(errors(['NISRA', 'NISRA']).length && errors(['NISRA']).length && errors([]).length);
+});
