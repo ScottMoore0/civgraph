@@ -152,7 +152,7 @@ export class UiWiringMethods {
         this.reportMapLoadFailure(mapId, error, { replace });
         throw error;
       }
-      this.announce(`${this.mapLabel(mapId)} loaded`);
+      if (this.isMapLoaded(mapId)) this.announce(`${this.mapLabel(mapId)} loaded`);
     };
 
     uiController.onMapUnload = async (mapId) => {

@@ -281,6 +281,8 @@ export class CatalogueNext {
     this.picking = false;
     /** @type {Set<string>} maps and elections loading */
     this.busy = new Set();
+    /** How many choices were made from each statistic on the map (statistics.js changeStatistic). @type {Map<string, number>} */
+    this.statisticTurns = new Map();
     /** @type {Set<string>} */
     this.pendingToggle = new Set();
     if (typeof window !== 'undefined') {

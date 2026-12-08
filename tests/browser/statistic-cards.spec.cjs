@@ -196,3 +196,28 @@ test('a link to a statistic\'s Details opens it before the catalogue has loaded'
   await expect(page.locator('#catalogueDetailView [data-statistic-ranks]')).toBeVisible({ timeout: 60000 });
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Religion: Catholic, NI 2021, by council', { timeout: 30000 });
 });
+
+test('quick changes of area while the maps are still being drawn: the last one is drawn', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto('/maps/');
+  await openCatalogue(page, false);
+  // A slow connection: the tiles take longer to arrive than the reader takes to choose again.
+  await page.evaluate(() => { window.__civgraphTest2.mapController.waitUntilSettled = () => new Promise((done) => { setTimeout(() => done('timeout'), 20000); }); });
+  await page.locator('[data-cn-tab="statistics"]').click();
+  await page.locator('[data-cn-shelf="statistics-religion"]').click();
+  await card(page, CATHOLIC).locator('.cn-add').click();
+  const area = choice(strip(page), 'area');
+  await expect(area).toBeVisible({ timeout: 30000 });
+  // Back to the first, once the second is drawn.
+  await area.selectOption({ label: 'Ward' });
+  await expect.poll(() => onMap(page)).toEqual(['data-2021-religion-catholic-ward']);
+  await area.selectOption({ label: 'Council' });
+  await expect.poll(() => onMap(page), { timeout: 8000 }).toEqual(['data-2021-religion-catholic-lgd']);
+  // And before it is.
+  await area.evaluate((select) => {
+    const ids = ['Ward', 'Council', 'Ward', 'Council'].map((label) => [...select.options].find((o) => o.label === label).value);
+    for (const id of ids) { select.value = id; select.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+  await page.waitForTimeout(1500);
+  expect(await onMap(page)).toEqual(['data-2021-religion-catholic-lgd']);
+});

@@ -126,7 +126,8 @@ async function showStatistic(c, id, how = {}) {
     else await c.ui.onMapLoad?.(id, { replace });
     drawn(c, id);
     const other = kept.at(-1);
-    if (other && (how.compare || follows)) c.compareLoaded(other, id);
+    // Another may have taken its place while it was being drawn.
+    if (other && c.isLoaded(id) && (how.compare || follows)) c.compareLoaded(other, id);
   } catch {
     // The app has said what went wrong, with a Retry, and put back what was there.
   } finally {
@@ -142,7 +143,13 @@ async function showStatistic(c, id, how = {}) {
 export async function changeStatistic(c, id, from) {
   const s = cardOf(c, id);
   const at = s && itemsOf(s).find((m) => m.id === id)?.at;
-  if (!at || (id === from && c.isLoaded(id))) return;
+  if (!at) return;
+  // A choice made while a statistic is on its way to the map, or the one chosen is still leaving
+  // it, waits its turn: the last choice made is the one drawn.
+  const turn = (c.statisticTurns.get(from) || 0) + 1;
+  c.statisticTurns.set(from, turn);
+  while ([...c.busy].some((x) => cardOf(c, x) && !c.isLoaded(x))) await new Promise((resolve) => { setTimeout(resolve, 40); });
+  if (c.statisticTurns.get(from) !== turn || (id === from && c.isLoaded(id))) return;
   c.statisticPlace = at[0];
   // Chosen before the strip was drawn for the last choice: it takes the place of that one.
   const last = c.isLoaded(from) ? from : statisticsOnMap(c).findLast((x) => cardOf(c, x) === s);

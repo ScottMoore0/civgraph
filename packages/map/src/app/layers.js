@@ -113,7 +113,8 @@ export class LayerMethods {
   /**
    * Wait for a newly added layer to draw, or to fail outright. waitUntilSettled() alone
    * waited out its full twenty seconds when the source itself could not load (a PMTiles
-   * archive offline), with a spinner on the button and nothing to say why.
+   * archive offline), with a spinner on the button and nothing to say why. A map taken off
+   * again, as when another statistic takes its place, is not waited for.
    * @this {LayerApp}
    * @param {string} mapId
    */
@@ -121,10 +122,11 @@ export class LayerMethods {
     const settle = this.mapController.waitUntilSettled();
     /** @type {ReturnType<typeof setInterval> | 0} */
     let timer = 0;
-    /** @type {Promise<'failed'>} */
+    /** @type {Promise<'failed' | 'removed'>} */
     const failed = new Promise((resolve) => {
       timer = setInterval(() => {
         if (this.mapController.getLayerLoadFailure?.(mapId)?.kind === 'source') resolve('failed');
+        else if (!this.isMapLoaded(mapId)) resolve('removed');
       }, 250);
     });
     return Promise.race([settle, failed]).finally(() => clearInterval(timer));
