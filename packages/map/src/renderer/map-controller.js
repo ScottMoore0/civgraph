@@ -138,7 +138,7 @@ import { outlineFromFragments } from './selection-outline.mjs';
  *   duplicateFeatureIds: Set<string>,
  *   labelsEnabled: boolean,
  *   labelsBehind?: boolean,
- *   faded?: Map<string, { own: any, set: any }>,
+ *   faded?: Map<string, { own: unknown, set: unknown }>,
  *   textScale: number,
  *   opacity: number,
  *   color: string,
@@ -2124,7 +2124,7 @@ export class TestMapLibreController {
       const own = last && JSON.stringify(last.set) === JSON.stringify(now) ? last.own : now;
       const set = fade === 1 ? own : typeof own === 'number' ? own * fade : fade;
       faded.set(id, { own, set });
-      this.map.setPaintProperty(id, property, set);
+      this.map.setPaintProperty(id, property, /** @type {number} */ (set));
     }
     if (Boolean(record.labelsBehind) === behind) return;
     record.labelsBehind = behind;

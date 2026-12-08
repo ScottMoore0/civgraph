@@ -243,7 +243,7 @@ export interface CatalogueApp {
     fitToLayer?(mapId: string): void;
     /** Whether a loaded map is drawn in 3D (terrain or a point cloud). */
     is3dLayer?(mapId: string): boolean;
-    setOpacity?(mapId: string, opacity: number): void;
+    setCompared?(mapId: string, fade: number, behind: boolean): void;
     /** The colour a loaded map is drawn in now (its load-order or visitor's colour), or ''. */
     getLayerColour?(mapId: string): string;
     /** A map's layer as the renderer knows it (its bounds as [[south, west], [north, east]]). */

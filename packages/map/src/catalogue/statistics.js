@@ -142,9 +142,11 @@ async function showStatistic(c, id, how = {}) {
 export async function changeStatistic(c, id, from) {
   const s = cardOf(c, id);
   const at = s && itemsOf(s).find((m) => m.id === id)?.at;
-  if (!at || id === from) return;
+  if (!at || (id === from && c.isLoaded(id))) return;
   c.statisticPlace = at[0];
-  await showStatistic(c, id, { from });
+  // Chosen before the strip was drawn for the last choice: it takes the place of that one.
+  const last = c.isLoaded(from) ? from : statisticsOnMap(c).findLast((x) => cardOf(c, x) === s);
+  await showStatistic(c, id, { from: last || from });
 }
 
 /** What both menus end with. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id @param {CatalogueRow | null} s @returns {import('./menu.js').MenuItem[]} */

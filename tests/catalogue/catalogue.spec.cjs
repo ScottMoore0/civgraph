@@ -771,7 +771,7 @@ test('N04 two editions can be compared, chosen in turn from the row\'s Compare',
   await expect(controls).toBeVisible({ timeout: 30000 });
   await expect(controls.locator('[data-compare-fade]')).toBeFocused();
   // Only the map in front names its areas.
-  const named = () => page.evaluate(() => [...window.__civgraphTest2.app.mapController.renderer.layers.values()].filter((r) => r.labelsBehind !== undefined).map((r) => Boolean(r.labelsBehind)));
+  const named = () => page.evaluate(() => [...window.__civgraphTest2.app.mapController.renderer.layers.values()].map((r) => Boolean(r.labelsBehind)));
   expect(await named()).toEqual([true, false]);
   await controls.locator('[data-compare-flip]').click();
   await controls.locator('[data-compare-flip]').click();
