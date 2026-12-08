@@ -68,7 +68,6 @@ const KNOWN_UNPOPULATED = new Set([
   'counties-county-boroughs-1915-vector',
   'dcc-journey-times-across-dublin-city-from-dublin-city-council-traffic-departments-trips-system-vector',
   'dcc-noise-maps-from-traffic-sources-in-dublin-city-council-vector',
-  'eds-munster-1911-vector',
   'lgd-1972-vector',
   'nuts-3-vector',
   'pc-1885-ireland-vector',
