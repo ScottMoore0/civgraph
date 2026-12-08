@@ -17,10 +17,10 @@ U=D:/civgraph-intake/wave49-2026-12-08/w49-maps-2
 node D:/civgraph-intake/wave49-2026-12-08/w49-larne/r2-new-files.mjs put $U/upload $U/upload.tsv
 ```
 
-Then merge it, copy `$U/upload/data/maps/{electoral-divisions,parliamentary,labels}` into `data/maps/`, `$U/source-cache/*.fgb` into `render/source-cache/vector-intake/`, and last `$U/upload/data/maps/test/pmtiles/generated/*.pmtiles` into `render/pmtiles/generated/` (moving the old `county-ed-1911-vector-2026-12-08.pmtiles` and `stormont-1929-vector-test.pmtiles` out). Run `node scripts/publish/verify-pmtiles-cdn.mjs --ids county-ed-1911-vector,stormont-1929-vector`, `switch-pmtiles-to-cdn.mjs` with the same ids, `python scripts/build/timeline-changes.py --only stormont-1929`, and rebuild.
+Then merge it, copy `$U/upload/data/maps/{electoral-divisions,parliamentary,labels}` into `data/maps/`, `$U/source-cache/*.fgb` into `render/source-cache/vector-intake/`, and last the two `.pmtiles` files under `$U/upload` into `render/pmtiles/generated/` (moving the old `county-ed-1911-vector-2026-12-08.pmtiles` and `stormont-1929-vector-test.pmtiles` out). Run `node scripts/publish/verify-pmtiles-cdn.mjs --ids county-ed-1911-vector,stormont-1929-vector`, `switch-pmtiles-to-cdn.mjs` with the same ids, `python scripts/build/timeline-changes.py --only stormont-1929`, and rebuild.
 
 ## R2: nothing left to upload for this branch
-All 22 keys were absent before and match their SHA-256 after.
+All 22 keys were absent before and match their SHA-256 after. "tiles:" names are in the folder the layers' `tilePackage.r2Key` gives.
 
 | R2 key | SHA-256 |
 |---|---|
@@ -39,13 +39,13 @@ All 22 keys were absent before and match their SHA-256 after.
 | `data/maps/labels/eds-ulster-1915-vector-2026-12-08.labels.geojson` | eafec34d98859bc6e2e320c7ef7267aabbcda4f611bc093e77d879cfedb02ef5 |
 | `data/maps/labels/eds-ulster-1916-vector-2026-12-08.labels.geojson` | 22f41bcba040bb1e5003c14900c28c2b838de61b9f6de3cf683a5fa2b6649bb7 |
 | `data/maps/labels/eds-ulster-1921-nine-county-vector-2026-12-08.labels.geojson` | fd8e81cf6ed39aa353752db38d385979abaa9aeeb3f596b3bfed42d9d5776b47 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles` | 0d216aee264cba0d95a9894eaa98a89c3283665e25d42c7555e5e1a0f04a55f1 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1912-vector-2026-12-08.pmtiles` | 01286f45451f4439129f63ef24949de4f1b5d8c2e42b80812b0fa72abcc86615 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1913-vector-2026-12-08.pmtiles` | 8747f90e17746144fc0b06d9a4956201899abc6391dcead29dc6816af2186232 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1914-vector-2026-12-08.pmtiles` | 7e0880bc882610a1ba7f0ac8fc4418b8d5b8621b25fbdedd0336e7a7aa0821ad |
-| `data/maps/test/pmtiles/generated/eds-ulster-1915-vector-2026-12-08.pmtiles` | 4f7316f73bb73ca79bebd03b2da5678b3c4f949b2ea4bbf8a360f4a1a73bc7f9 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1916-vector-2026-12-08.pmtiles` | 3a0a1edadb4c2c0ebc4c88d6fb9586880e956c5ce3e13cc6d6608bc528e156c1 |
-| `data/maps/test/pmtiles/generated/eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles` | 2ac361b9a5ee77eb3cc7743f805da478c39877722d7bc346612fc48781c7ec81 |
+| tiles: `eds-ulster-1911-vector-2026-12-08.pmtiles` | 0d216aee264cba0d95a9894eaa98a89c3283665e25d42c7555e5e1a0f04a55f1 |
+| tiles: `eds-ulster-1912-vector-2026-12-08.pmtiles` | 01286f45451f4439129f63ef24949de4f1b5d8c2e42b80812b0fa72abcc86615 |
+| tiles: `eds-ulster-1913-vector-2026-12-08.pmtiles` | 8747f90e17746144fc0b06d9a4956201899abc6391dcead29dc6816af2186232 |
+| tiles: `eds-ulster-1914-vector-2026-12-08.pmtiles` | 7e0880bc882610a1ba7f0ac8fc4418b8d5b8621b25fbdedd0336e7a7aa0821ad |
+| tiles: `eds-ulster-1915-vector-2026-12-08.pmtiles` | 4f7316f73bb73ca79bebd03b2da5678b3c4f949b2ea4bbf8a360f4a1a73bc7f9 |
+| tiles: `eds-ulster-1916-vector-2026-12-08.pmtiles` | 3a0a1edadb4c2c0ebc4c88d6fb9586880e956c5ce3e13cc6d6608bc528e156c1 |
+| tiles: `eds-ulster-1921-nine-county-vector-2026-12-08.pmtiles` | 2ac361b9a5ee77eb3cc7743f805da478c39877722d7bc346612fc48781c7ec81 |
 
 ## At landing: copy the files to the main checkout
 
