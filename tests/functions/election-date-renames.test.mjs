@@ -22,7 +22,10 @@ const SOURCE = path.join(ROOT, 'data', 'elections-source', 'data', 'elections');
 const OLD = 'ireland-local__1999-06-10';
 const NOW = 'ireland-local__1999-06-11';
 // Filed under the same dates, and not moved.
-const OTHERS = ['european-parliament__1999-06-10', 'ireland-european__1999-06-11', 'ireland-referendum__1999-06-10-recognition-for-local-government'];
+const OTHERS = ['european-parliament__1999-06-10', 'ireland-european__1999-06-11'];
+// The referendum held with the local elections, moved the same way.
+const REFERENDUM_OLD = 'ireland-referendum__1999-06-10-recognition-for-local-government';
+const REFERENDUM = 'ireland-referendum__1999-06-11-recognition-for-local-government';
 
 test('only an old key or slug, whole, has a current one', () => {
   for (const [body, from, to] of RENAMED_ELECTION_DATES) {
@@ -94,4 +97,26 @@ test('the Browse addresses of the round, its contests and its source, and the gr
 test('the open data release keeps the download names it published', () => {
   for (const [key, old] of Object.entries(OLD_FILE_KEYS)) for (const name of old) assert.equal(currentElectionKey(name), key);
   assert.deepEqual(OLD_FILE_KEYS[NOW], [OLD]);
+});
+
+test('the local government referendum of 1999 is filed under 11 June, and every old address of it answers', () => {
+  const [oldSlug, slug] = [REFERENDUM_OLD.replace('__', '-'), REFERENDUM.replace('__', '-')];
+  const root = path.join(SOURCE, 'ireland-referendum');
+  assert.deepEqual(readdirSync(root).filter((d) => d.startsWith('1999-')).sort(), ['1999-06-11', '1999-06-11-recognition-for-local-government']);
+  assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${REFERENDUM_OLD}&contest=county-cavan`))?.headers.get('Location'),
+    `https://civgraph.net/_api/elections?key=${REFERENDUM}&contest=county-cavan`);
+  assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${REFERENDUM}`)), null);
+  assert.equal(renamedElectionUrl(['elections-test2', `${REFERENDUM_OLD}.json`]), `/render/metadata/elections-test2/${REFERENDUM}.json`);
+  assert.equal(movedPath(['details', 'elections', `${oldSlug}.json`]), `/data/browse/details/elections/${slug}.json`);
+  assert.equal(parseElectionsRoute(`/elections/${oldSlug}/county-cavan/`).election, slug);
+  assert.equal(resolveElectionSourceSlugAlias(`election-source-${oldSlug}`), `election-source-${slug}`);
+  const areas = new Set(readdirSync(path.join(root, '1999-06-11-recognition-for-local-government')).map((f) => f.replace(/.json$/, '')));
+  const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
+  const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, s]) => String(s === '=' ? id : s)).filter((s) => s.startsWith(oldSlug));
+  assert.ok(slugs.length >= 38, `${slugs.length} published slugs`);
+  for (const old of slugs) {
+    const now = resolveElectionSlugAlias(old);
+    const area = now.slice(slug.length + 1);
+    assert.ok(now.startsWith(slug) && (!area || area === 'overall-results' || areas.has(area)), old);
+  }
 });
