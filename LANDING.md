@@ -1,4 +1,4 @@
-# LANDING: w51-stats (the joined statistics, and their cards)
+# LANDING: w51-stats (the joined statistics, their list and strip)
 
 Branch `w51-stats`. It holds `w50-stats-ui`, `-ni`, `-roi`, `-island`, `-beyond` and `-history`, and main 6ff8c3d361.
 
@@ -10,9 +10,11 @@ Branch `w51-stats`. It holds `w50-stats-ui`, `-ni`, `-roi`, `-island`, `-beyond`
 - Site figures: statistics are counted apart. **The map figure goes from 800 to 715**, because the 85 public statistics were counted in it. About has a new Statistics row (1,682).
 - Browse: a statistic has its map page only. `/browse/sources/table-<id>` answers 301 with it. The two hidden Pobal statistics have no map page, so they keep their source pages.
 
-## Part 2: the cards
-- 105 cards, one a subject, under the same headings. `catalogue.source.json`, subject `census-statistics`, holds their names, joined topics, search words and quick picks (`cards`) and the plain area names (`areas`). The old row `census-statistics-population-change-1971-1981` redirects to the Population card. Ids of statistics are unchanged.
-- The choices are one pure module (`views/statistic-choices.mjs`), drawn by the card and by the legend. `onMapLoad(id, { replace })` swaps a statistic in one history step.
+## Part 2: the list and the strip
+- 105 subjects, a line each, under the same headings. `catalogue.source.json`, subject `census-statistics`, holds their names, joined topics, search words and quick picks (`cards`) and the plain area names (`areas`). The old row `census-statistics-population-change-1971-1981` redirects to the Population row. Ids of statistics are unchanged.
+- Place, Year, Area and the key are in a strip under the map (`app/statistic-strip.js`, drawn by the pure `views/statistic-strip.mjs` and `views/statistic-choices.mjs`). It has the party strip's class and is loaded, with its styles, with the first statistic, because entry CSS is near its limit (157.3 of 160 KB). One line from 780px of strip, two below (`ONE_LINE`).
+- `onMapLoad(id, { replace })` swaps a statistic in one history step. `endCompare` clears its state before it resets the maps: before, taking a compared statistic off the map ran in a loop until the browser stopped it.
+- Homepage: "and 1,682 statistics" under the map figure, stamped by `data-stat="statistics"`.
 - Details: highest and lowest areas and the overall figure (`statistic-ranks.mjs`), read from the CSV when opened; links to and from the Census Explorer.
 - The section tabs go icon over name at 690px, not 660px, because the Statistics count now has four figures.
 
@@ -27,8 +29,8 @@ Branch `w51-stats`. It holds `w50-stats-ui`, `-ni`, `-roi`, `-island`, `-beyond`
 - R2 no copies: yes
 - R3 real seams, no new dependencies: yes
 - R4 one data door: yes
-- R8 cleanup beyond listeners (maps, workers, timers): not applicable
+- R8 cleanup beyond listeners: the strip's ResizeObserver goes with its element
 - R10 text keyed: yes (Irish not yet written for the new lines)
-- R12 logic pure and tested: yes (`catalogue-signoffs`, `site-map-figure`, `entity-pages`, `statistic-cards`, `catalogue-statistics`)
+- R12 logic pure and tested: yes (`catalogue-signoffs`, `site-map-figure`, `entity-pages`, `statistic-cards`, `statistic-views`, `catalogue-statistics`)
 - New sources recorded in the holdings list: none used
 - Prototype deferrals (R14): none
