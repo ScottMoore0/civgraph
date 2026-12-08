@@ -185,7 +185,7 @@ export class MapDetailsMethods {
             // The parts of one grouped map share its page, so it is named once.
             boundaries: [...new Set(overlayParts(statistic).map(({ geography }) => dataService.detailPageId(geography) || geography))].map((id) => ({ id, name: this.catalogueMapName(dataService.getMapById(id)) || id })),
             licence: licenceFor(statistic),
-            notes: [statistic.legendNote, statistic.noFigureNote].filter((note) => note !== undefined && note !== ''),
+            notes: [statistic.legendNote, statistic.noFigureNote].flatMap((note) => note || []),
             files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
         }) : '';
 
