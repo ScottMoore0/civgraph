@@ -14,6 +14,7 @@
  * design-system.test.mjs requires a specimen for every component stylesheet and
  * every template function, and every cg-* class used here to exist in a stylesheet.
  */
+import { html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
 import {
   backlinks, badges, breadcrumbJsonLd, citations, createRefs, dataTable, facts, infobox, link, notice, partyChip, portrait, prevNext,
