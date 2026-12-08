@@ -26,7 +26,7 @@ import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 import { CATALOGUE_CONTESTS_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
-import { icon, SHELF_LOOK, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS } from './icons.js';
+import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
@@ -44,6 +44,7 @@ import { CATALOGUE_TAB, followSeriesRedirect } from './route-state.mjs';
 import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
+import { statisticCsvs } from '../public-map.mjs';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
@@ -461,11 +462,13 @@ export class CatalogueNext {
       // The first chip's top: there is one, as the row has more than fit.
       /** @param {HTMLElement} el */
       const wraps = (el) => el.offsetTop > /** @type {number} */ (top) + 2;
+      // The chips a long row has not drawn (view-maps.js chipsHtml) count as hidden ones.
+      const undrawn = Number(more.dataset['cnUndrawn']) || 0;
       const firstWrapped = items.findIndex(wraps);
-      if (firstWrapped < 0) return;
-      let shown = firstWrapped;
+      if (firstWrapped < 0 && !undrawn) return;
+      let shown = firstWrapped < 0 ? items.length : firstWrapped;
       items.slice(shown).forEach((el) => { setHidden(el, true); });
-      const label = () => { more.textContent = `+${items.length - shown} more`; };
+      const label = () => { more.textContent = `+${items.length + undrawn - shown} more`; };
       setHidden(more, false);
       label();
       // "+N more" sits on the first line too: give it room by hiding chips from the end.
@@ -474,7 +477,7 @@ export class CatalogueNext {
         setHidden(/** @type {HTMLElement} */ (items[shown]), true);
         label();
       }
-      more.setAttribute('aria-label', `Show ${items.length - shown} more`);
+      more.setAttribute('aria-label', `Show ${items.length + undrawn - shown} more`);
     });
   }
 
@@ -675,7 +678,7 @@ export class CatalogueNext {
   /** @param {string} id @returns {CatalogueMapRec} */
   rec(id) { return this.data.maps[id] || {}; }
   /** @param {string} id @returns {MapRecord | null} the record as the UI reads it (ui-controller-types.d.ts) */
-  full(id) { try { return /** @type {MapRecord | undefined} */ (dataService.getMapById(id)) || null; } catch { return null; } }
+  full(id) { try { return /** @type {MapRecord | undefined} */ (this.data?.maps[id]?.kind === 'statistic' ? dataService.getStatistic(id) : dataService.getMapById(id)) || null; } catch { return null; } }
   /**
    * A thumbnail, as the current pane draws it (same classes, so the same hover preview), but loaded
    * by observeThumbs: the current pane's loader watches the window, and the pane scrolls inside
@@ -896,7 +899,7 @@ export class CatalogueNext {
   seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
     if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
-    if (f.scope && s.scope !== f.scope) return false;
+    if (f.scope && !(s.scopes || [s.scope]).includes(f.scope)) return false;
     if (!ignoreProviders && !passesProviders(this.providersOf(s), f.providers)) return false;
     if (!ignoreSection && s.kind !== KIND_OF_SECTION[this.section]) return false;
     if (!ignoreYears && this.yearRange('maps').narrowed && !s.members.some((m) => this.editionInYears(m.id))) return false;
@@ -905,11 +908,18 @@ export class CatalogueNext {
     return true;
   }
 
+  /** The theme a statistic's row sits under, as a shelf of the Statistics section. */
+  /** @param {CatalogueRow} s @returns {{ id: string, name: string, flat: true } | undefined} */
+  themeOf(s) {
+    const theme = this.subjectById?.get(s.subject)?.themes?.find((t) => t.series.includes(s.id));
+    return theme && { id: themeShelfId(theme.id), name: theme.name, flat: true };
+  }
+
   /** The shelf a series sits on in the open section (Boundaries merges four into Environment). */
   /** @param {CatalogueRow} s */
   shelfIn(s) {
     for (const [id, m] of Object.entries(MERGED_SHELVES[this.section] || {})) if (m.shelves.includes(s.shelf)) return id;
-    return s.shelf;
+    return this.themeOf(s)?.id || s.shelf;
   }
 
   /** @returns {VisibleShelf[]} */
@@ -942,6 +952,17 @@ export class CatalogueNext {
       const at = shelves.indexOf(/** @type {(typeof parts)[number]} */ (parts[0]));
       shelves = shelves.filter((x) => !parts.includes(x));
       shelves.splice(at, 0, merged);
+    }
+    // The Statistics section has a shelf for each theme; a statistic of another subject keeps its own shelf.
+    if (this.section === 'statistics') {
+      shelves = shelves.flatMap((x) => {
+        const themed = x.subjects.flatMap(({ sub, series }) => (sub.themes || []).map((t) => {
+          const own = series.filter((s) => t.series.includes(s.id));
+          const best = Math.max(0, ...own.map(score));
+          return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true }, subjects: [{ sub, series: own, best }], count: own.length, best };
+        })).filter((t) => t.count);
+        return themed.length ? themed : [x];
+      });
     }
     if (this.query) shelves = shelves.filter((x) => x.count).sort((a, b) => b.best - a.best);
     return shelves;
@@ -1698,7 +1719,7 @@ export class CatalogueNext {
       // The dialog opens in the catalogue element it was asked from (a row, or the Details page's
       // actions, outside the list), so it is shown and takes the catalogue's tokens.
       case 'edit': this.suggestEdit(id, /** @type {HTMLElement | null} */ (el.closest('.cn')) || undefined); break;
-      case 'downloads': openMenu(el, this.downloadsFor(id), { label: 'Download' }); break;
+      case 'downloads': dataService.ensureStatistics(id).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
       case 'copy-link': this.copyLink(id, el); break;
       case 'cite': this.cite(id, this.seriesById.get(/** @type {string} */ (el.dataset['series'])), el); break;
       case 'row-link': this.copyRowLink(el.dataset['series'], el); break;
@@ -1805,7 +1826,12 @@ export class CatalogueNext {
     btn.setAttribute('aria-expanded', String(open));
     const body = /** @type {HTMLElement | null | undefined} */ (btn.closest('.cn-shelf')?.querySelector('.cn-shelf__body'));
     if (body) setHidden(body, !open);
-    if (open && body) this.fitChips(body);
+    // A closed theme of the Statistics section has no rows drawn (view-maps.js shelfHtml).
+    if (open && body && !body.firstElementChild) {
+      const shelf = this.visibleShelves().find((x) => x.sh.id === id);
+      if (shelf) body.innerHTML = MapsView.flatHtml(this, shelf.subjects, shelf.sh);
+      this.afterDraw(body);
+    } else if (open && body) this.fitChips(body);
     this.saveStore();
   }
 
@@ -1854,7 +1880,7 @@ export class CatalogueNext {
     /** @type {ContentsSection[]} */
     const out = [];
     for (const { sh, subjects, count } of this.visibleShelves()) {
-      const [look, col] = SHELF_LOOK[sh.id] || ['map', MAP_COLOURS.catalogueFallback];
+      const [look, col] = shelfLook(sh.id) || ['map', MAP_COLOURS.catalogueFallback];
       const ic = SHELF_ICON_IN[this.section]?.[sh.id] || look;
       out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: 1, icon: ic, colour: col });
       if (!sh.flat && subjects.length > 1 && !FLAT_SECTIONS.has(this.section)) for (const { sub, series } of subjects) out.push({ id: `cn-subject-${sub.id}`, label: sub.name, count: series.length, level: 2 });
@@ -2089,7 +2115,7 @@ export class CatalogueNext {
     if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
     // The statistics CSVs are on the data bucket (data/census/ is not in the Pages build).
-    if (full.isDataEntry && full.csv) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(/** @type {string} */ (full.csv)), download: true });
+    if (full.isDataEntry) for (const file of statisticCsvs(/** @type {{ csv?: string, parts?: { csv?: string }[] }} */ (full))) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(file), download: true });
     // The map drawn as a Wikipedia-style locator map of the current view (packages/map/app/map-image-export.js):
     // any map with a vector data file of its own or in its members.
     if (images) out.push(...this.mapImagesFor(id));
@@ -2285,7 +2311,7 @@ export class CatalogueNext {
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(id)));
     if (!s) return null;
     const section = sectionOfKind(s.kind);
-    const shelf = this.shelfById?.get(s.shelf);
+    const shelf = this.themeOf(s) || this.shelfById?.get(s.shelf);
     const r = this.rec(id);
     return {
       title: mapTitle(s, id),

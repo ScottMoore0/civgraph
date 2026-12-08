@@ -14,9 +14,16 @@ import {
   licenceFor,
   OVERLAY_FILL_OPACITY,
   overlayClasses,
+  overlayFigures,
+  overlayPartId,
+  overlayParts,
   overlayRuntimeLayer,
   parseCsv,
-  statisticFor
+  parseOverlayPartId,
+  statisticFor,
+  statisticNotes,
+  statisticTitle,
+  statisticUnit
 } from '../src/census-overlay.mjs';
 import layerTypes from '../../registries/src/browser/layer-types.mjs';
 import { escapeHtml } from '../../core/src/html.js';
@@ -68,7 +75,7 @@ import { escapeHtml } from '../../core/src/html.js';
 
 /** A feature's key in a partly loaded layer (normalizeFeatureId): a number when it reads as one. @typedef {string | number} FeatureKey */
 
-/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression> }} CensusOverlayState */
+/** A statistic's figures, joined and classed (prepareCensusOverlay). @typedef {{ entry: CensusEntry, rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows, classes: import('../src/census-overlay.mjs').OverlayClass[], counts: number[], areaCount: number, noFigure: boolean, licence: Licence | null, fillColor: ReturnType<typeof fillColorExpression> }} CensusOverlayState */
 
 /** The stroke and fill opacities set from the layer panel (the Leaflet-era setStyle). @typedef {{ setStyle(style?: { opacity?: unknown, fillOpacity?: unknown }): void }} OpacityStyleTarget */
 /** The raster opacity set from the layer panel (the Leaflet-era group.eachLayer). @typedef {{ eachLayer(callback: (layer: { setOpacity(opacity: unknown): void }) => void): void }} OpacityGroupTarget */
@@ -110,6 +117,7 @@ import { escapeHtml } from '../../core/src/html.js';
  *   _rasterOpacity: unknown,
  *   geoJsonLayers?: OpacityStyleTarget[],
  *   group?: OpacityGroupTarget,
+ *   censusOverlay?: CensusOverlayState,
  *   testLayerId?: undefined
  * }} GroupState
  */
@@ -369,9 +377,10 @@ export class Test2MapLibreMainAdapter {
 
   /**
    * @param {string | MainConfig | null | undefined} mapOrId
-   * @param {{ fit?: boolean, partial?: boolean, paletteKey?: string, ownColour?: boolean }} [options]
+   * @param {{ fit?: boolean, partial?: boolean, paletteKey?: string, ownColour?: boolean, overlay?: CensusOverlayState | undefined }} [options]
    *   paletteKey: the map whose load-order colour this one shares (a composite's or group's own id);
-   *   ownColour: keep the map's own colour (an election's geography, restyled by its results)
+   *   ownColour: keep the map's own colour (an election's geography, restyled by its results);
+   *   overlay: a statistic's part, its figures already joined and classed (loadStatisticParts)
    * @returns {Promise<MainLayerState | null | undefined>}
    */
   async loadLayer(mapOrId, options = {}) {
@@ -398,6 +407,9 @@ export class Test2MapLibreMainAdapter {
       return results[0] || null;
     }
 
+    const statistic = this.options.getDataEntry?.(mainId);
+    if (statistic?.parts?.length && this.resolveLayer(mainId)?.loadable) return this.loadStatisticParts(statistic, config, options);
+
     const layer = this.resolveLayer(mainId);
     if (!layer) {
       const error = new Error(`${config?.name || mainId} is not converted for the MapLibre route yet.`);
@@ -418,7 +430,7 @@ export class Test2MapLibreMainAdapter {
     const runtimeLayer = colour ? withColour(ownLayer, colour) : ownLayer;
     // A census statistic: its figures are fetched before the layer is added, so the
     // boundaries never flash up unshaded and a missing CSV fails the load outright.
-    const overlay = runtimeLayer.censusOverlay ? await this.prepareCensusOverlay(runtimeLayer.censusOverlay) : null;
+    const overlay = options.overlay || (runtimeLayer.censusOverlay ? (await this.prepareCensusOverlay(runtimeLayer.censusOverlay))[0] : null);
     this.mainToTest.set(mainId, runtimeLayer.id);
     this.testToMain.set(runtimeLayer.id, mainId);
     // init() made the renderer before any layer is asked for.
@@ -442,6 +454,41 @@ export class Test2MapLibreMainAdapter {
     if (options.fit !== false) this.fitToLayer(mainId);
     this.options.onChange?.(this);
     return this.layerStates.get(mainId);
+  }
+
+  /**
+   * A statistic drawn on several boundary maps (entry.parts): each is loaded as a member of one
+   * group under the statistic's id, so it is shown, hidden, ordered and taken off as one map. If
+   * one fails, all come off: part of the country unshaded would read as having no figure.
+   * @param {CensusEntry} entry
+   * @param {MainConfig | null} config
+   * @param {{ fit?: boolean }} options
+   * @returns {Promise<MainLayerState | null | undefined>}
+   */
+  async loadStatisticParts(entry, config, options) {
+    const overlays = await this.prepareCensusOverlay(entry);
+    const ids = overlayParts(entry).map((part) => overlayPartId(entry.id, part.geography));
+    const mainConfig = config || this.options.getMainMap?.(entry.id) || { id: entry.id, ...(entry.name ? { name: entry.name } : {}) };
+    /** @type {Array<MainLayerState | null | undefined>} */
+    let states;
+    try {
+      states = await Promise.all(ids.map((id, i) => this.loadLayer({ ...mainConfig, id, bounds: this.resolveLayer(id)?.bounds }, { fit: false, overlay: overlays[i] })));
+    } catch (error) {
+      for (const id of ids) this.unloadLayer(id);
+      throw error;
+    }
+    // One taken off while it loaded: the statistic was.
+    if (!states.every(Boolean)) {
+      for (const id of ids) this.unloadLayer(id);
+      return null;
+    }
+    this.markGroupLoaded(entry.id, mainConfig, ids);
+    const group = /** @type {GroupState} */ (this.groupStates.get(entry.id));
+    group._fillOpacity = OVERLAY_FILL_OPACITY;
+    if (overlays[0]) group.censusOverlay = overlays[0];
+    if (options.fit !== false) this.fitToLayers(ids);
+    this.options.onChange?.(this);
+    return states[0];
   }
 
   /**
@@ -1778,27 +1825,28 @@ export class Test2MapLibreMainAdapter {
    * @returns {RuntimeLayer | null | undefined}
    */
   resolveCensusOverlayLayer(mainId) {
-    // getDataEntry looks among the 80 statistics only; getMainMap would scan every map and
+    // getDataEntry looks among the statistics only; getMainMap would scan every map and
     // variant, and resolveLayer runs for every id the catalogue checks.
-    // A map the catalogue marks isDataEntry is a statistic (data-service dataEntryAsMap).
-    const entry = /** @type {CensusEntry | null | undefined} */ (this.options.getDataEntry
-      ? this.options.getDataEntry(mainId)
-      : (this.options.getMainMap?.(mainId)?.isDataEntry ? /** @type {(id: string) => MainConfig} */ (this.options.getMainMap)(mainId) : null));
+    const part = parseOverlayPartId(mainId);
+    const entry = this.options.getDataEntry?.(part?.entryId || mainId);
     if (!entry || !entry.geography || !entry.csv || entry.geography === mainId) return null;
     this.censusOverlayLayers ||= new Map();
     if (this.censusOverlayLayers.has(mainId)) return this.censusOverlayLayers.get(mainId);
-    const geography = this.resolveLayer(entry.geography);
-    const usable = geography?.loadable && !NON_VECTOR_SOURCE_TYPES.has(geography.sourceType);
-    const layer = usable ? /** @type {RuntimeLayer} */ (overlayRuntimeLayer(entry, /** @type {RuntimeLayer} */ (geography))) : null;
+    // A statistic on several maps can be drawn when every one can: it then answers as the first.
+    const geographies = part ? [part.geography] : overlayParts(entry).map((p) => p.geography);
+    const layers = geographies.map((id) => this.resolveLayer(id));
+    const usable = layers.every((l) => l?.loadable && !NON_VECTOR_SOURCE_TYPES.has(l.sourceType));
+    const layer = usable ? /** @type {RuntimeLayer} */ (overlayRuntimeLayer(entry, /** @type {RuntimeLayer} */ (layers[0]), part ? { id: mainId, geography: part.geography } : {})) : null;
     if (layer) this.censusOverlayLayers.set(mainId, layer);
     return layer;
   }
 
   /**
-   * Fetch a statistic's CSV (and crosswalk), join it and work out its classes and colours.
+   * Fetch a statistic's CSV (and crosswalk), join it and work out its classes and colours: one
+   * answer for each boundary map it is drawn on, all with the same classes and counts.
    * @this {Test2MapLibreMainAdapter & AdapterCaches}
    * @param {CensusEntry} entry
-   * @returns {Promise<CensusOverlayState>}
+   * @returns {Promise<CensusOverlayState[]>}
    */
   async prepareCensusOverlay(entry) {
     this.censusOverlayFiles ||= new Map();
@@ -1815,35 +1863,35 @@ export class Test2MapLibreMainAdapter {
       }
       return /** @type {Promise<string>} */ (/** @type {Map<string, Promise<string>>} */ (this.censusOverlayFiles).get(url));
     };
-    /** @type {string} */
-    let csvText;
-    let crosswalk = null;
+    const parts = overlayParts(entry);
+    /** @type {Map<string, Promise<import('../src/census-overlay.mjs').CsvRow[]>>} */
+    const tables = new Map();
+    for (const { csv } of parts) if (!tables.has(csv)) tables.set(csv, fetchText(cdnUrl(csv)).then((text) => parseCsv(text).rows));
+    /** @type {Array<{ rows: import('../src/census-overlay.mjs').CsvRow[], joined: import('../src/census-overlay.mjs').JoinedRows }>} */
+    let joins;
     try {
-      [csvText, crosswalk] = await Promise.all([
-        // A statistic is drawn only when it has a CSV (resolveCensusOverlayLayer).
-        fetchText(cdnUrl(/** @type {string} */ (entry.csv))),
-        entry.joinCrosswalk
-          ? fetchText(`/${String(entry.joinCrosswalk).replace(/^\/+/, '')}`).then((text) => /** @type {{ tileKey?: string, map?: { [key: string]: unknown } } | null} */ (JSON.parse(text)))
-          : null
-      ]);
+      joins = await Promise.all(parts.map(async (part) => {
+        const [rows, crosswalk] = await Promise.all([
+          /** @type {Promise<import('../src/census-overlay.mjs').CsvRow[]>} */ (tables.get(part.csv)),
+          part.joinCrosswalk
+            ? fetchText(`/${part.joinCrosswalk.replace(/^\/+/, '')}`).then((text) => /** @type {{ tileKey?: string, map?: { [key: string]: unknown } } | null} */ (JSON.parse(text)))
+            : null
+        ]);
+        return { rows, joined: joinRows(part, rows, crosswalk) };
+      }));
     } catch (error) {
       const failure = /** @type {Error & { code?: string }} */ (new Error(`${entry.name}: its figures could not be loaded (${/** @type {{ message?: string } | null} */ (error)?.message || error}).`));
       failure.code = 'census-overlay-data-failed';
       this.options.onError?.(failure, { mainId: entry.id, config: entry });
       throw failure;
     }
-    const { rows } = parseCsv(csvText);
-    const joined = joinRows(entry, rows, crosswalk);
-    const classes = overlayClasses(entry);
-    return {
-      entry,
-      rows,
-      joined,
-      classes,
-      counts: classCounts(entry, joined, classes),
-      licence: licenceFor(entry),
-      fillColor: fillColorExpression(entry, joined, classes)
-    };
+    const figures = overlayFigures(entry, joins.map(({ joined }) => joined));
+    const classes = overlayClasses(entry, figures);
+    const counts = classCounts(figures, classes);
+    const licence = licenceFor(entry);
+    const areas = new Set(joins.flatMap(({ joined }) => [...joined.byTileValue.values()])).size;
+    const noFigure = Boolean(entry.noFigureNote) || areas > figures.length;
+    return joins.map(({ rows, joined }) => ({ entry, rows, joined, classes, counts, areaCount: figures.length, noFigure, licence, fillColor: fillColorExpression(entry, joined, classes) }));
   }
 
   /**
@@ -1863,15 +1911,20 @@ export class Test2MapLibreMainAdapter {
    * @returns {import('../src/views/legend-view.mjs').CensusLegend | null}
    */
   getCensusOverlayLegend(mainId) {
-    const overlay = this.layerStates.get(mainId)?.censusOverlay;
+    const overlay = this.getLayerState(mainId)?.censusOverlay;
     if (!overlay) return null;
+    const { entry } = overlay;
     return {
       id: mainId,
-      // Every statistic of data-entries.json has a name.
-      entry: /** @type {CensusEntry & { name: string }} */ (overlay.entry),
+      name: entry.name || entry.id,
+      title: statisticTitle(entry),
+      unit: statisticUnit(entry),
+      credit: [entry.provider || []].flat().join(', '),
+      notes: statisticNotes(entry),
+      estimate: Boolean(entry.estimate),
       classes: overlay.classes.map((cls, i) => ({ ...cls, count: overlay.counts[i] || 0 })),
-      areaCount: overlay.joined.byTileValue.size,
-      licence: overlay.licence
+      areaCount: overlay.areaCount,
+      noFigure: overlay.noFigure
     };
   }
 
@@ -2074,7 +2127,8 @@ export class Test2MapLibreMainAdapter {
       ...(statistic ? { statistic } : {}),
       ...properties,
       id,
-      mapId: mainId,
+      // A part of a statistic is no map of its own: its features are the statistic's.
+      mapId: parseOverlayPartId(mainId)?.entryId || mainId,
       mapName: state?.config?.name || layerConfig.name || mainId,
       layerName: state?.config?.name || layerConfig.name || mainId,
       featureName,

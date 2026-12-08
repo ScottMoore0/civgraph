@@ -5,7 +5,7 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
-import { icon, SHELF_LOOK, SHELF_ICON_IN, FLAT_SECTIONS } from './icons.js';
+import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
@@ -214,7 +214,7 @@ export const shelfName = (section, sh) => SHELF_NAME_IN[section]?.[sh.id] || sh.
 
 /** @param {CatalogueNext} c @param {VisibleShelf} shelf @param {boolean} [alone] */
 function shelfHtml(c, { sh, subjects, count }, alone = false) {
-  const [look, col] = SHELF_LOOK[sh.id] || ['map', FALLBACK];
+  const [look, col] = shelfLook(sh.id) || ['map', FALLBACK];
   const ic = SHELF_ICON_IN[c.section]?.[sh.id] || look;
   if (FLAT_SECTIONS.has(c.section)) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}">${flatHtml(c, subjects, sh)}</section>`;
@@ -223,18 +223,19 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   // Shelves start closed (Phelim Birch's review, 2026-10-11); a search, or a section with one
   // shelf, opens them.
   const open = c.opened.has(sh.id) || Boolean(c.query) || alone;
+  // The statistics are many, so a closed theme's rows are drawn when it is opened (toggleShelf).
   return `<section class="cn-shelf" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
     <h3 class="cn-shelf__head" id="cn-shelf-h-${esc(sh.id)}"><button type="button" class="cn-shelf__toggle" data-cn-shelf="${esc(sh.id)}" aria-expanded="${open}">
       <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
     <div class="cn-shelf__body"${open ? '' : ' hidden'}>
-      ${sh.flat ? flatHtml(c, subjects, sh) : subjects.map((x) => subjectHtml(c, x, subjects.length > 1)).join('')}
+      ${!open && c.section === 'statistics' ? '' : sh.flat ? flatHtml(c, subjects, sh) : subjects.map((x) => subjectHtml(c, x, subjects.length > 1)).join('')}
     </div>
   </section>`;
 }
 
 /** A small section lists its series straight, without the subheadings a large one needs. */
 /** @param {CatalogueNext} c @param {VisibleShelf['subjects']} subjects @param {Partial<CatalogueShelf>} [sh] */
-function flatHtml(c, subjects, sh = {}) {
+export function flatHtml(c, subjects, sh = {}) {
   // A shelf may bring some rows to the top or send some to the end, whichever subject they sit in.
   const rows = subjects.flatMap((x) => x.series);
   const ordered = c.query ? rows : orderShelfRows(rows, sh);
@@ -271,7 +272,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const single = actsOn === 'map';
   const open = drawable && c.expanded.has(s.id);
   // A row with no scope finds no short name.
-  const meta = [SCOPE_SHORT[/** @type {string} */ (s.scope)] || s.scope, span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
+  const meta = [(s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', '), span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
   // Dated editions of one map count "32 Counties · 6 editions" from the latest complete edition.
   const counted = rowCount(s, (id) => c.rec(id));
   const tally = [
@@ -283,7 +284,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   if (allTodo) meta.push('<span class="cn-badge cn-badge--todo">To be added</span>');
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // A row of census figures says which areas they are counted by ("by Ward 2014").
-  const by = s.kind === 'Statistics' && single ? /\bby ([^,)]+)\)?\s*$/.exec(c.rec(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id).name || '')?.[1] : '';
+  const by = s.kind === 'Statistics' && single ? /\bby (.+)$/.exec(s.members[0]?.label || '')?.[1] || '' : '';
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
   // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
   // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026).
@@ -351,7 +352,9 @@ function mapActionsHtml(c, s, m) {
  */
 export function mapToolsHtml(c, id, label, { small = false, details = true } = {}) {
   const cls = `cn-iconbtn${small ? ' cn-iconbtn--sm' : ''}`;
-  return `${c.boundsOf(id) ? `<button type="button" class="${cls}" data-cn-act="zoom" data-map="${esc(id)}" aria-label="Zoom to ${esc(label)}" title="Zoom to">${icon('maximize')}</button>` : ''}${c.downloadsFor(id).length ? `<button type="button" class="${cls}" data-cn-act="downloads" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Download ${esc(label)}" title="Download">${icon('download')}</button>` : ''}${details && c.full(id) ? `<button type="button" class="${cls}" data-cn-act="details" data-map="${esc(id)}" aria-label="Details of ${esc(label)}" title="Details">${icon('info')}</button>` : ''}`;
+  // A statistic always has both; its record may not be fetched yet (data-service.js ensureStatistics).
+  const statistic = c.rec(id).kind === 'statistic';
+  return `${c.boundsOf(id) ? `<button type="button" class="${cls}" data-cn-act="zoom" data-map="${esc(id)}" aria-label="Zoom to ${esc(label)}" title="Zoom to">${icon('maximize')}</button>` : ''}${statistic || c.downloadsFor(id).length ? `<button type="button" class="${cls}" data-cn-act="downloads" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Download ${esc(label)}" title="Download">${icon('download')}</button>` : ''}${details && (statistic || c.full(id)) ? `<button type="button" class="${cls}" data-cn-act="details" data-map="${esc(id)}" aria-label="Details of ${esc(label)}" title="Details">${icon('info')}</button>` : ''}`;
 }
 
 /** @param {CatalogueRow} s @param {CatalogueRowMember} m */
@@ -360,6 +363,9 @@ function addButtonHtml(s, m) {
   const name = s.members.length > 1 ? `${s.name}, ${m.label}` : s.name;
   return `<button type="button" class="cn-add" data-cn-toggle="${esc(m.id)}" data-series="${esc(s.id)}" aria-pressed="false" aria-label="${esc(name)}: on the map" style="--c:${col};--on:${inkOn(col)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>`;
 }
+
+/** The most chips a closed strip of statistics draws. */
+const STATISTIC_CHIPS = 8;
 
 /** A series' council maps that a search or "What's here?" found: they show on the row; the rest
  * wait in the opened row.
@@ -398,19 +404,22 @@ function chipsHtml(c, s, editions, hit) {
   // "+N more", which turns into "Hide" once the full set is showing.
   const items = stripOf(c, s, editions, hit);
   const expandedChips = c.moreChips.has(s.id);
+  // A topic's row can hold thirty maps and the Statistics tab two hundred rows: only the chips that
+  // could be on the first line are drawn until "+N more" is pressed, which draws the row again.
+  const undrawn = s.kind === 'Statistics' && !expandedChips && !showTodo ? Math.max(0, items.length - STATISTIC_CHIPS) : 0;
   const dimByPeriod = Boolean(c.searchPeriod && hits.size);
   /** @param {CatalogueRowMember} m */
   const chip = (m) => {
     const html = chipHtml(c, s, m, { hit: hits.has(m.id) && (c.query || c.here), out: !c.editionInYears(m.id) || (dimByPeriod && !hits.has(m.id)) });
     return c.rec(m.id).status === 'placeholder' ? html : itemHtml(c, html, m.id, `${s.name}, ${m.label}`, { part: true });
   };
-  return items.map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
+  return items.slice(0, items.length - undrawn).map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
     + localHitsOf(c, s, hit).map(chip).join('')
     // With the maps to be added showing, every chip shows: nothing to fold away.
     + (showTodo ? ''
       : expandedChips
         ? `<button type="button" class="cn-chip cn-chip--more" data-cn-fewer="${esc(s.id)}" aria-expanded="true" aria-label="Hide the extra maps of ${esc(s.name)}">Hide</button>`
-        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" aria-expanded="false" hidden>+0 more</button>`)
+        : `<button type="button" class="cn-chip cn-chip--more" data-cn-more="${esc(s.id)}" data-cn-undrawn="${undrawn}" aria-expanded="false" hidden>+0 more</button>`)
     // "Show N to be added" always sits to the right of "+N more" (Phelim Birch, 25 Nov 2026).
     + (todo.length ? `<button type="button" class="cn-chip cn-chip--todo-toggle" data-cn-todo="${esc(s.id)}" aria-pressed="${showTodo}">${icon(showTodo ? 'x' : 'plus')}${showTodo ? 'Hide' : 'Show'} ${todo.length} to be added</button>` : '');
 }
@@ -788,8 +797,9 @@ function hereHtml(c) {
   /** @type {Map<string, Array<{ s: CatalogueRow, members: string[] }>>} */
   const shelves = new Map();
   for (const { s, members } of hit.series) {
-    if (!shelves.has(s.shelf)) shelves.set(s.shelf, []);
-    /** @type {Array<{ s: CatalogueRow, members: string[] }>} */ (shelves.get(s.shelf)).push({ s, members });
+    const on = c.themeOf(s)?.id || s.shelf;
+    if (!shelves.has(on)) shelves.set(on, []);
+    /** @type {Array<{ s: CatalogueRow, members: string[] }>} */ (shelves.get(on)).push({ s, members });
   }
   const places = hit.places.slice(0, c.limits['here'] ? 400 : 30);
   return `<div class="cn-here__head"><h3>What's here</h3><button type="button" class="cn-btn" data-cn-act="close-here">${icon('x')}<span>Back to all maps</span></button></div>
@@ -799,8 +809,8 @@ function hereHtml(c) {
       ${hit.places.length > places.length ? `<button type="button" class="cn-link" data-cn-act="show-all" data-what="here">Show all ${hit.places.length}</button>` : ''}</section>` : '')
       : '<p class="cn-summary" role="status">Looking up the places at this point…</p>'}
     ${hit.series.length ? [...shelves.entries()].map(([shelfId, rows]) => {
-      const sh = c.shelfById.get(shelfId);
-      const [ic, col] = SHELF_LOOK[shelfId] || ['map', FALLBACK];
+      const sh = c.shelfById.get(shelfId) || c.themeOf(/** @type {{ s: CatalogueRow }} */ (rows[0]).s);
+      const [ic, col] = shelfLook(shelfId) || ['map', FALLBACK];
       return `<section class="cn-shelf" style="--shelf:${col}"><h3 class="cn-shelf__head"><span class="cn-shelf__toggle" style="cursor:default"><span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh?.name || shelfId)}</span><span class="cn-count">${rows.length}</span></span></h3>
         <ul class="cn-list" role="list">${rows.map(({ s, members }) => seriesRowHtml(c, s, { members })).join('')}</ul></section>`;
     }).join('') : '<p class="cn-empty">No map in the catalogue covers this point with these filters.</p>'}`;

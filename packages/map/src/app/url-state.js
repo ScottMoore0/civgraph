@@ -498,6 +498,7 @@ export class UrlStateMethods {
       const layers = (params.get('layers') || '').split(',')
         .map((id) => resolveLegacyLayerId(id.trim(), this.isKnownLayerId)).filter(Boolean);
       const featureMapId = resolveLegacyLayerId(params.get('featureMap') || '', this.isKnownLayerId);
+      await dataService.ensureStatistics(...layers, featureMapId, params.get('detail'), params.get('source'));
       const featureIdParam = params.get('featureId') || '';
       const featureNameParam = params.get('featureName') || '';
       if (this.hasElectionURLState(params, layers)) {

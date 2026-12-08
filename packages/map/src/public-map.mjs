@@ -118,15 +118,25 @@ export function statisticGeographyIds(publicMapList) {
 /**
  * A census statistic (data/database/data-entries.json) is drawn on its geography's layer
  * (packages/map/src/census-overlay.mjs), so it is public exactly when it is not hidden, has its figures,
- * and the boundary map it is drawn on is public. Statistics are listed in Browse beside the
+ * and the boundary map it is drawn on is public (each one, for a statistic on several: `parts`). Statistics are listed in Browse beside the
  * maps but are not maps: the public MAP total (the homepage figure) does not include them.
  *
- * @param {{ id?: string, hidden?: boolean, csv?: string, geography?: string } | null | undefined} entry  data entry
+ * @param {{ id?: string, hidden?: boolean, csv?: string, geography?: string, parts?: { geography: string }[] } | null | undefined} entry  data entry
  * @param {(id: string) => boolean} isPublicMapId
  */
 export function isPublicStatistic(entry, isPublicMapId) {
   if (!entry || !entry.id || entry.hidden || !entry.csv || !entry.geography) return false;
-  return Boolean(isPublicMapId(entry.geography));
+  return (entry.parts || [{ geography: entry.geography }]).every((part) => isPublicMapId(part.geography));
+}
+
+/**
+ * Where a statistic's figures are: its CSV files, each once (its parts may have their own).
+ * @param {{ csv?: string, parts?: { csv?: string }[] }} entry
+ * @returns {string[]}
+ */
+export function statisticCsvs(entry) {
+  const files = (entry.parts?.length ? entry.parts : [entry]).map((part) => part.csv || entry.csv || '');
+  return [...new Set(files.filter(Boolean))].map((file) => file.replace(/^\/+/, ''));
 }
 
 /**

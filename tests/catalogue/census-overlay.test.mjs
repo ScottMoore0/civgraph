@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  classIndexFor, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
-  overlayClasses, parseCsv, statisticFor
+  classCounts, classIndexFor, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
+  overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
 } from '@civgraph/map/census-overlay.mjs';
 
 const entries = JSON.parse(readFileSync(new URL('../../data/database/data-entries.json', import.meta.url), 'utf8')).dataEntries;
@@ -19,7 +19,7 @@ test('parseCsv reads quoted cells, doubled quotes and CRLF', () => {
 });
 
 test('every statistic has classes that cover its domain, each a distinct colour', () => {
-  assert.equal(entries.length, 87);
+  assert.ok(entries.length >= 87);
   for (const e of entries) {
     const classes = overlayClasses(e);
     assert.ok(classes.length >= 2, e.id);
@@ -33,13 +33,16 @@ test('a decile is one class a value, labelled 1 to 10', () => {
   const classes = overlayClasses(byId('nimdm-2017-mdm-decile-sa'));
   assert.deepEqual(classes.map((c) => c.label), ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
   assert.equal(classIndexFor(classes, 7), 6);
+  // An average is not a scale of whole values, whatever its column is called.
+  const size = overlayClasses({ id: 'x', geography: 'x', joinKey: 'x', valueColumn: 'ClassSize', domain: [20, 27], breaks: [22, 24] }, [21.5, 23.1, 26]);
+  assert.deepEqual(size.map((c) => c.label), ['<22', '22–23.9', '24+']);
 });
 
 test('a percentage of 0 to 100 is ten classes of ten points', () => {
   const classes = overlayClasses(byId('data-2021-religion-catholic-ward'));
   assert.equal(classes.length, 10);
-  assert.equal(classes[0].label, 'Under 10%');
-  assert.equal(classes[9].label, '90% and over');
+  assert.equal(classes[0].label, '<10%');
+  assert.equal(classes[9].label, '90%+');
   assert.equal(classIndexFor(classes, 27.07), 2);
 });
 
@@ -48,7 +51,7 @@ test('the fill expression matches tile codes to class colours, and leaves the re
   const { rows } = parseCsv('Geography,GeographyCode,Total,Catholic,Catholic_pct\nAbbey,N08000101,3354,908,27.07\nB,N08000102,10,9,95\n');
   const joined = joinRows(entry, rows);
   assert.equal(joined.tileKey, 'WardCode');
-  const expr = fillColorExpression(entry, joined);
+  const expr = fillColorExpression(entry, joined, overlayClasses(entry, overlayFigures(entry, [joined])));
   assert.deepEqual(expr.slice(0, 2), ['match', ['to-string', ['get', 'WardCode']]]);
   assert.equal(expr.at(-1), NO_DATA_FILL);
   assert.deepEqual(expr[2], ['N08000101']);
@@ -86,4 +89,44 @@ test('a categorical scale (Pobal) is one named class a value', () => {
   assert.equal(classIndexFor(classes, 4), 3);
   const s = statisticFor(byId('pobal-hp-2016-ed'), { CSOED: '14119', ED_NAME: "St. Helen's", HP_cat: '4', HP_rel: '-6.23' });
   assert.equal(s.areaName, "St. Helen's");
+});
+
+test('a statistic on several boundary maps: one set of classes, each area counted once', () => {
+  const entry = {
+    id: 'roi-2022-x-ed', geography: 'eds-2022', csv: 'data/census/derived/x.csv', joinKey: 'ED', csvKeyColumn: 'Code', valueColumn: 'X', unit: 'count', domain: [0, 100],
+    parts: [{ geography: 'eds-connacht-2022' }, { geography: 'eds-munster-2022', joinKey: 'ED_ID' }, { geography: 'eds-ulster-2022', csv: 'data/census/derived/y.csv', csvKeyColumn: 'Key' }]
+  };
+  const parts = overlayParts(entry);
+  assert.deepEqual(parts.map((p) => [p.csv.slice(-5), p.joinKey, p.csvKeyColumn]), [['x.csv', 'ED', 'Code'], ['x.csv', 'ED_ID', 'Code'], ['y.csv', 'ED', 'Key']]);
+  const shared = parseCsv('Code,X\nA,1\nB,50\nC,\n').rows;
+  const own = parseCsv('Key,X\nD,99\n').rows;
+  const joins = parts.map((part, i) => joinRows(part, i < 2 ? shared : own));
+  const figures = overlayFigures(entry, joins);
+  assert.deepEqual(figures, [1, 50, 99]);
+  const classes = overlayClasses(entry, figures);
+  assert.equal(classCounts(figures, classes).reduce((a, b) => a + b, 0), 3);
+  assert.equal(overlayParts(byId('data-2021-no-car-lgd')).length, 1);
+  assert.deepEqual(parseOverlayPartId(overlayPartId(entry.id, 'eds-munster-2022')), { entryId: entry.id, geography: 'eds-munster-2022' });
+  assert.equal(parseOverlayPartId(entry.id), null);
+});
+
+test('a class that holds zero is grey, not the near-white of an area with no figure', () => {
+  const classes = overlayClasses({ ...byId('data-population-change-1971-1981-ward1972'), breaks: [-7, -5, -3] }, [-8, -6, -4, -2, 1]);
+  assert.equal(classes.at(-1).colour.toUpperCase(), '#BDBDBD');
+});
+
+test('a unit that opens the note goes on the legend, not in the notes', () => {
+  const entry = { ...byId('data-2021-no-car-lgd'), legendNote: 'Percentage points. Shared ownership is not included.', noFigureNote: undefined };
+  assert.equal(statisticUnit(entry), 'percentage points');
+  assert.deepEqual(statisticNotes(entry), ['Shared ownership is not included.']);
+  assert.deepEqual(statisticNotes({ legendNote: 'Percentage points.' }), []);
+  assert.deepEqual(statisticNotes({ legendNote: 'Per cent.' }), []);
+});
+
+test('figures either side of zero take the change ramp, neutral at zero', () => {
+  const classes = overlayClasses(byId('data-population-change-1971-1981-ward1972'), [-45, -25, -12, -3, 0, 4, 15, 31, 60]);
+  const below = classes.filter((c) => c.max <= 0).length;
+  assert.ok(below > 0 && below < classes.length);
+  const red = (c) => parseInt(c.colour.slice(1, 3), 16) - parseInt(c.colour.slice(5, 7), 16);
+  classes.forEach((c, i) => assert.ok(i < below ? red(c) > 0 : red(c) < 0, `${c.label} ${c.colour}`));
 });

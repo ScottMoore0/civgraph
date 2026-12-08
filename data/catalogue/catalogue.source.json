@@ -702,7 +702,258 @@
     "census-statistics-ns-sec-1-3-abc1-proxy",
     "census-statistics-population-change-1971-1981"
    ],
-   "toBeAdded": []
+   "toBeAdded": [],
+   "themes": [
+    {
+     "id": "population",
+     "name": "Population",
+     "themes": [
+      "population"
+     ],
+     "topics": [
+      "population",
+      "county-population",
+      "population-density",
+      "roi-population-density",
+      "population-density-historic",
+      "population-present",
+      "female-share",
+      "estimated-population",
+      "estimated-population-april",
+      "estimated-aged-65-plus"
+     ]
+    },
+    {
+     "id": "age",
+     "name": "Age",
+     "themes": [
+      "age"
+     ],
+     "topics": [
+      "median-age",
+      "age-0-14",
+      "roi-age-0-14",
+      "age-10-19",
+      "roi-age-15-24",
+      "age-65-plus",
+      "roi-age-65-plus"
+     ]
+    },
+    {
+     "id": "births-deaths",
+     "name": "Births and deaths",
+     "themes": [
+      "births-deaths"
+     ],
+     "topics": [
+      "births-registered-rate",
+      "births-occurring-rate",
+      "natural-increase-rate",
+      "death-rate-standardised",
+      "death-rate-standardised-lea",
+      "under-75-death-rate",
+      "life-expectancy-females",
+      "life-expectancy-males"
+     ]
+    },
+    {
+     "id": "households",
+     "name": "Households",
+     "themes": [
+      "households"
+     ],
+     "topics": [
+      "households",
+      "roi-households",
+      "household-size",
+      "one-person-households",
+      "roi-one-person-households",
+      "lone-parent-households",
+      "roi-one-parent-families",
+      "roi-no-internet"
+     ]
+    },
+    {
+     "id": "housing",
+     "name": "Housing and house prices",
+     "themes": [
+      "housing",
+      "house-prices"
+     ],
+     "topics": [
+      "owner-occupied",
+      "roi-home-owned",
+      "private-rented",
+      "roi-home-rented-private",
+      "social-rented",
+      "roi-home-rented-social",
+      "detached-houses",
+      "roi-flats",
+      "no-usual-residents",
+      "roi-vacant-dwellings",
+      "roi-holiday-homes",
+      "roi-built-before-1919",
+      "oil-heating",
+      "house-price-standardised",
+      "median-sale-price",
+      "median-price-paid",
+      "one-room-homes"
+     ]
+    },
+    {
+     "id": "identity",
+     "name": "Birthplace, identity and ethnicity",
+     "themes": [
+      "birthplace",
+      "identity",
+      "ethnicity"
+     ],
+     "topics": [
+      "born-in-ni",
+      "born-in-roi",
+      "born-in-gb",
+      "roi-born-in-uk",
+      "born-outside-ireland-uk",
+      "british-only",
+      "irish-only",
+      "northern-irish-only",
+      "irish-passport",
+      "roi-non-irish",
+      "minority-ethnic",
+      "roi-white-irish",
+      "roi-irish-traveller",
+      "roi-black",
+      "roi-asian"
+     ]
+    },
+    {
+     "id": "religion",
+     "name": "Religion",
+     "themes": [
+      "religion"
+     ],
+     "topics": [
+      "religion-catholic",
+      "roi-catholic",
+      "roman-catholics-historic",
+      "religion-presbyterian",
+      "presbyterians-historic",
+      "religion-church-of-ireland",
+      "church-of-ireland-historic",
+      "no-religion",
+      "roi-no-religion",
+      "catholic-background",
+      "protestant-background"
+     ]
+    },
+    {
+     "id": "language",
+     "name": "Language",
+     "themes": [
+      "language"
+     ],
+     "topics": [
+      "irish-knowledge",
+      "roi-irish-speakers",
+      "roi-irish-daily",
+      "irish-speakers-historic",
+      "ulster-scots-knowledge",
+      "main-language-not-english",
+      "roi-other-language-home"
+     ]
+    },
+    {
+     "id": "health",
+     "name": "Health",
+     "themes": [
+      "health"
+     ],
+     "topics": [
+      "good-health",
+      "roi-good-health",
+      "limiting-condition",
+      "roi-disability",
+      "limiting-long-term-illness",
+      "unpaid-care",
+      "roi-carers"
+     ]
+    },
+    {
+     "id": "education",
+     "name": "Education and schools",
+     "themes": [
+      "education",
+      "schools"
+     ],
+     "topics": [
+      "no-quals",
+      "roi-primary-education",
+      "level-4-plus",
+      "roi-degree",
+      "cannot-read-or-write"
+     ]
+    },
+    {
+     "id": "work",
+     "name": "Work",
+     "themes": [
+      "work"
+     ],
+     "topics": [
+      "in-employment",
+      "roi-at-work",
+      "unemployed",
+      "roi-unemployed",
+      "farming",
+      "roi-farming",
+      "nssec-higher"
+     ]
+    },
+    {
+     "id": "travel",
+     "name": "Travel",
+     "themes": [
+      "travel"
+     ],
+     "topics": [
+      "no-car",
+      "drive-to-work",
+      "roi-commute-car",
+      "public-transport-to-work",
+      "roi-commute-public-transport",
+      "walk-cycle-to-work",
+      "roi-commute-walk-cycle",
+      "work-from-home",
+      "roi-work-from-home",
+      "roi-long-journey"
+     ]
+    },
+    {
+     "id": "benefits",
+     "name": "Benefits and deprivation",
+     "themes": [
+      "benefits",
+      "deprivation"
+     ],
+     "topics": [
+      "multiple-deprivation-decile",
+      "multiple-deprivation-rank",
+      "economic-deprivation-decile",
+      "claimant-count",
+      "live-register"
+     ]
+    },
+    {
+     "id": "crime",
+     "name": "Crime",
+     "themes": [
+      "crime"
+     ],
+     "topics": [
+      "recorded-crime"
+     ]
+    }
+   ]
   },
   {
    "id": "government-current",
@@ -4238,14 +4489,8 @@
     "data-2021-population-ward",
     "data-2021-population-settlement",
     "data-2021-population-sdz",
-    "data-2021-population-dz",
-    "data-population-1981-ward1972",
-    "data-population-1971-ward1972"
-   ],
-   "labels": {
-    "data-population-1981-ward1972": "Census 1981 (provisional), by 1972 Ward",
-    "data-population-1971-ward1972": "Census 1971, by 1972 Ward"
-   }
+    "data-2021-population-dz"
+   ]
   },
   {
    "id": "census-statistics-population-density",
@@ -4492,10 +4737,7 @@
    "arrangement": "set",
    "members": [
     "census-2011-age-10-19-sa"
-   ],
-   "labels": {
-    "census-2011-age-10-19-sa": "Census 2011, by Small Area"
-   }
+   ]
   },
   {
    "id": "census-statistics-median-age",
@@ -4515,20 +4757,22 @@
    "arrangement": "set",
    "members": [
     "census-2011-nssec-higher-sa"
-   ],
-   "labels": {
-    "census-2011-nssec-higher-sa": "Census 2011, by Small Area"
-   }
+   ]
   },
   {
    "id": "census-statistics-population-change-1971-1981",
-   "name": "Population change 1971-1981",
+   "name": "Population present on census night",
    "subject": "census-statistics",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
-    "data-population-change-1971-1981-ward1972"
-   ]
+    "data-population-change-1971-1981-ward1972",
+    "data-population-1981-ward1972",
+    "data-population-1971-ward1972"
+   ],
+   "labels": {
+    "data-population-1981-ward1972": "1981 (provisional), by Ward 1972"
+   }
   },
   {
    "id": "development-plans-and-zoning-roscommon-local-area-plans",

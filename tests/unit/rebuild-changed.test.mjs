@@ -122,7 +122,7 @@ test('the data chain runs each step after what it reads', () => {
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [
-    'map-mirror', 'persons', 'timeline-changes', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
+    'map-mirror', 'persons', 'data-entries', 'timeline-changes', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
     'build', 'ni-local', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
   ]);
   for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'ni-local', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);

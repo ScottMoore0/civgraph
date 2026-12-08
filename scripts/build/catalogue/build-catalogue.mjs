@@ -37,6 +37,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
+import { withStatistics } from './statistics.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
 
@@ -44,7 +45,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * A record as records.mjs loads it, with the fields this build reads given their maps.json shapes.
  * @typedef {import('./records.mjs').CatalogueRecord & {
- *   date?: unknown, dateEffective?: unknown, dateKind?: string, dateNote?: unknown, geography?: string, bounds?: unknown,
+ *   parts?: { geography: string }[], date?: unknown, dateEffective?: unknown, dateKind?: string, dateNote?: unknown, geography?: string, bounds?: unknown,
  *   cloneOf?: string, parentId?: string, aliasOf?: string, variants?: { id: string }[], placeholder?: unknown, csv?: unknown,
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
  *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
@@ -53,11 +54,11 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
-/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
+/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[] }} SourceSubject */
 /**
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
- *   id: string, name: string, subject: string, scope?: string, arrangement: string, kind?: string, members: string[],
+ *   id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, kind?: string, members: string[],
  *   toBeAdded?: string[], local?: string[], undated?: boolean, variantOf?: Record<string, string>,
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
@@ -86,7 +87,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
- *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, arrangement: string,
+ *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, scopes?: string[], arrangement: string,
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[],
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
@@ -130,8 +131,9 @@ const CHECK = process.argv.includes('--check');
 /** The most characters of a map's change note the pane document keeps (a longer note ends at a sentence). */
 const NOTE_LIMIT = 1200;
 
+// The curator's arrangement, with the statistics no row lists placed by topic (statistics.mjs).
 /** @type {CatalogueSource} */
-const source = read('data/catalogue/catalogue.source.json');
+const source = withStatistics(read('data/catalogue/catalogue.source.json'), read('data/database/data-entries.json').dataEntries);
 // A row's other names, which search indexes (alt-names.mjs): Irish names, and the names of the
 // rows merged into it or renamed to it.
 const ALT = {
@@ -205,7 +207,11 @@ const round = (/** @type {number} */ n) => Math.round(n * 1e4) / 1e4;
  */
 function boundsOf(m) {
   // A census statistic is drawn on its geography, so it covers what that map covers.
-  if (m.origin === 'data' && m.geography && mapById.has(m.geography)) return boundsOf(/** @type {MapRecord} */ (mapById.get(m.geography))); // has() was checked in the same condition
+  if (m.origin === 'data') {
+    const boxes = (m.parts || [{ geography: m.geography || '' }]).map((part) => mapById.get(part.geography)).map((map) => (map ? boundsOf(map) : null));
+    const found = /** @type {[number, number, number, number][]} */ (boxes.filter(Boolean));
+    return found.length ? [Math.min(...found.map((b) => b[0])), Math.min(...found.map((b) => b[1])), Math.max(...found.map((b) => b[2])), Math.max(...found.map((b) => b[3]))] : null;
+  }
   const b = layerBySource.get(m.id)?.bounds || m.bounds;
   if (Array.isArray(b) && b.length === 4 && b.every(Number.isFinite)) return b.map(round);
   if (!Array.isArray(b) || b.length !== 2) return null;
@@ -229,7 +235,7 @@ for (const l of read('render/metadata/maps-test.json').layers || []) {
   for (const k of [l.id, l.sourceMapId, l.migration?.sourceMapId, l.parentId]) if (k) drawable.add(k);
 }
 const statusOf = (/** @type {MapRecord} */ m) => (m.placeholder ? 'placeholder'
-  : m.origin === 'data' && !(m.csv && drawable.has(m.geography)) ? 'placeholder'
+  : m.origin === 'data' && !(m.csv && (m.parts || [{ geography: m.geography }]).every((part) => drawable.has(part.geography))) ? 'placeholder'
     : m.incomplete ? 'incomplete' : 'ready');
 const providers = (/** @type {MapRecord} */ m) => (Array.isArray(m.provider) ? m.provider : m.provider ? [m.provider] : []).map(String);
 // A map with no licence of its own takes its source map's, or its providers' standing licence
@@ -360,7 +366,9 @@ function addMap(id) {
   if (licenceOf(m)) rec.licence = licenceOf(m);
   if (m.files?.fgb || (m.origin === 'layer' && m.sourceDownloads?.length)) rec.download = true;
   if (m.origin === 'data') rec.kind = 'statistic';
-  if (m.keywords?.length) rec.keywords = m.keywords.slice(0, 12);
+  // The statistics are many and the pane loads them all, so theirs leave out what it does not read:
+  // keywords (search uses the names) and, below, the unit of a feature count they do not have.
+  if (m.keywords?.length && m.origin !== 'data') rec.keywords = m.keywords.slice(0, 12);
   // The colour the layer is drawn in, so the catalogue can show it (census statistics are drawn
   // on the viridis ramp; its middle stands for it).
   const color = m.style?.color || m.style?.fillColor || (m.origin === 'data' ? '#21918c' : '');
@@ -519,7 +527,7 @@ for (const s of source.series) {
   for (const m of members) m.label = formatDatesInText(m.label);
   // A row's own note on one of its maps (why 2001 Wards sit with the census areas).
   for (const [id, note] of Object.entries(s.notes || {})) if (out.maps[id]) out.maps[id].note = note;
-  for (const m of members) if (!/** @type {MapOut} */ (out.maps[m.id]).unit) /** @type {MapOut} */ (out.maps[m.id]).unit = unitFor(s, m.id, m.label);
+  for (const m of members) if (!/** @type {MapOut} */ (out.maps[m.id]).unit && /** @type {MapOut} */ (out.maps[m.id]).kind !== 'statistic') /** @type {MapOut} */ (out.maps[m.id]).unit = unitFor(s, m.id, m.label);
   /** @type {SeriesOut} */
   const entry = {
     id: s.id,
@@ -528,6 +536,8 @@ for (const s of source.series) {
     subject: s.subject,
     shelf: shelfOfSubject.get(s.subject),
     scope: s.scope || '',
+    // A topic counted both north and south, whichever country is asked for.
+    ...(s.scopes ? { scopes: s.scopes } : {}),
     arrangement: s.arrangement,
     kind: kindOf(s, recs),
     members,
@@ -858,7 +868,7 @@ const catalogue = {
   schemaVersion: 1,
   about: 'Built by scripts/build/catalogue/build-catalogue.mjs from data/catalogue/catalogue.source.json; do not edit.',
   shelves: source.shelves,
-  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [] })),
+  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}) })),
   series: seriesOut,
   maps: out.maps,
   elections: electionsOut,

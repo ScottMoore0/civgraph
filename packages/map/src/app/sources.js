@@ -83,6 +83,12 @@ export class SourcePanelMethods {
     this.featuresHereKeepOpen = false;
   }
 
+  /** Open a map's Details page, showing the catalogue pane if the map had the whole screen. @this {SourcePanelApp} @param {string} mapId */
+  openMapDetails(mapId) {
+    if (uiController.currentStateId === 'map-full') uiController.setSplitState('info-full');
+    uiController.showCatalogueDetailView(mapId);
+  }
+
   /**
    * A layer's name in the Active Layers list opens its page in the catalogue pane (what the "i"
    * button did, which went to save width; owner, 1 Nov 2026). Enter or Space does the same.
@@ -99,11 +105,7 @@ export class SourcePanelMethods {
       name.setAttribute('role', 'button');
       name.setAttribute('tabindex', '0');
       name.title = 'Details'; // Phelim Birch, 27 Nov 2026
-      const open = () => {
-        // Reveal the catalogue pane if the app is in map-only mode.
-        if (uiController.currentStateId === 'map-full') uiController.setSplitState('info-full');
-        uiController.showCatalogueDetailView(mapId);
-      };
+      const open = () => this.openMapDetails(mapId);
       name.addEventListener('click', open);
       name.addEventListener('keydown', (/** @type {KeyboardEvent} */ event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -157,7 +159,8 @@ export class SourcePanelMethods {
   async getSourceRecords(mapId) {
     if (!mapId) return [];
     const groupState = /** @type {LayerOrGroupState | null | undefined} */ (/** @type {import('./map-app').MapControllerView} */ (this.mapController).getLayerState(mapId));
-    const childIds = groupState?.isGroup
+    // A statistic on several boundary maps is one record: its own.
+    const childIds = groupState?.isGroup && /** @type {{ censusOverlay?: unknown }} */ (groupState).censusOverlay ? [] : groupState?.isGroup
       ? groupState.childIds || []
       : this.getConvertedCompositeChildIds(dataService.getMapById(mapId));
     const ids = childIds.length ? childIds : [mapId];

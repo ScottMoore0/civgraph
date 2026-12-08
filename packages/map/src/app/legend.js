@@ -74,12 +74,24 @@ export class LegendMethods {
       // open key would cover much of what it explains.
       const roomy = !this.isPhoneLayout() && host.getBoundingClientRect().height >= 420;
       legend.innerHTML = legendShellHtml(roomy);
+      // A statistic's Details page (statisticKeyHtml).
+      legend.addEventListener('click', (event) => {
+        const id = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('[data-legend-details]'))?.dataset['legendDetails'];
+        if (id) this.openMapDetails(id);
+      });
       // A long key scrolls itself, not the map.
       containMapOverlay(legend);
       host.appendChild(legend);
     }
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body')).innerHTML = body;
-    this.bindMapImageExport(legend);
+    // Statistics without an election take the small, see-through box.
+    legend.classList.toggle('test2-map-legend--small', Boolean(statistics.length) && !election);
+    const holder = /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body'));
+    // The same markup again changes nothing, so an opened note stays open.
+    if (holder.dataset['html'] !== body) {
+      holder.innerHTML = body;
+      holder.dataset['html'] = body;
+      this.bindMapImageExport(legend);
+    }
     // With the parties in the strip, the box names the election only when it still keys it.
     const boxElection = election && (!strip || electionKeptInBox(election)) ? election : null;
     /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection, statistics);
