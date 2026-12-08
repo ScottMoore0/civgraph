@@ -1937,7 +1937,7 @@
    "arrangement": "editions",
    "members": [
     "ded-1930-04-01",
-    "deds-ni-1926",
+    "ded-1925-06-24",
     "ded-1921-05-03"
    ],
    "toBeAdded": [
@@ -1986,7 +1986,6 @@
     "ded-1928-04-17",
     "ded-1928-01-23",
     "ded-1927-04-01",
-    "ded-1925-06-24",
     "ded-1925-04-01",
     "ded-1924-06-20",
     "ded-1924-06-01",
@@ -1997,10 +1996,7 @@
     "ded-1922-11-06",
     "ded-1922-10-31"
    ],
-   "kind": "Boundary",
-   "labels": {
-    "deds-ni-1926": "1926"
-   }
+   "kind": "Boundary"
   },
   {
    "id": "electoral-divisions-district-electoral-divisions--ireland",
@@ -5089,9 +5085,19 @@
    "id": "glpr-2022-04",
    "why": "Not a March/April 2022 snapshot (27 Nov 2026): the same 5,211 parcels as the April 2023 release on OpenDataNI (its GeoJSON, feature for feature), as is glpr-2023-04, which is kept. The March 2022 release is glpr-2021-09.",
    "to": "glpr-2023-04"
+  },
+  {
+   "id": "deds-ni-1926",
+   "why": "Owner, 2026-12-08: the same 701 divisions, shape for shape, as the map of 24 Jun 1925, which stands for the 1926 Census too.",
+   "to": "ded-1925-06-24"
   }
  ],
  "signedOff": [
+  {
+   "id": "ded-1925-06-24",
+   "by": "Scott Moore (approved in chat, in place of deds-ni-1926)",
+   "date": "2026-12-08"
+  },
   {
    "id": "nuts-2-2016-2021",
    "by": "Scott Moore (approved in chat for batch 4, 2026-11-11)",
@@ -5119,11 +5125,6 @@
   },
   {
    "id": "county-ed-1911",
-   "by": "Scott Moore",
-   "date": "2026-10-09"
-  },
-  {
-   "id": "deds-ni-1926",
    "by": "Scott Moore",
    "date": "2026-10-09"
   },

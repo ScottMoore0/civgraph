@@ -16,6 +16,7 @@
  * list. This returns kilobytes.
  */
 import { resolveElectionSourceSlugAlias } from '@civgraph/core/election-slug-aliases.js';
+import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { browseIndexHandler, listNames } from '../_browse-index.js';
 import { parseJson } from '../_records.js';
 import { SOURCES } from '../../queries/cards.js';
@@ -68,13 +69,13 @@ export async function onRequestGet(context) {
 }
 
 /**
- * The same request with a retired election source slug replaced, as a 301, or null.
+ * The same request with a retired source slug (an election's or a map's) replaced, as a 301, or null.
  * @param {URL} url
  * @returns {Response | null}
  */
 export function retiredSourceRedirect(url) {
   const slug = (url.searchParams.get('slug') || '').trim();
-  const resolved = slug ? resolveElectionSourceSlugAlias(slug) : slug;
+  const resolved = slug ? resolveEntitySlugAlias('sources', resolveElectionSourceSlugAlias(slug)) : slug;
   if (!slug || resolved === slug) return null;
   const target = new URL(url);
   target.searchParams.set('slug', resolved);

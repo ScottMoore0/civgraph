@@ -582,7 +582,7 @@ export class UrlStateMethods {
         uiController.showCatalogueListView(false);
       }
 
-      const sourceId = params.get('source');
+      const sourceId = resolveLegacyLayerId(params.get('source') || '', this.isKnownLayerId);
       if (sourceId) {
         /** @type {string | null} */
         this.currentSourceMapId = sourceId;

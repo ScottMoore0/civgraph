@@ -151,7 +151,7 @@ export class FeatureSearchMethods {
     async searchFeatures(query) {
         if (!query || query.length < 2) return [];
 
-        // Use the raw maps array (includes hidden maps like deds-ni-1926) so
+        // Use the raw maps array (includes hidden maps like eds-ulster-1912) so
         // those are findable as layer-qualifiers, plus inline variants so a
         // user can scope by ni-townlands / roi-townlands etc.
         const rawMaps = /** @type {MapRecord[]} */ (dataService.maps?.maps || []);
