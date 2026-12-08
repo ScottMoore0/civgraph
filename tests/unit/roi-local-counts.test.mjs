@@ -45,16 +45,23 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   // Granard was not contested.
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'mallow.json'] },
   '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
-  // Thirty-five of these are empty files named after areas of other years: the book has no sheet for them.
-  // Eight sheets have running totals hidden by the binding.
-  '1979-06-07': { areas: 184, without: ['athlone-roscommon.json', 'balbriggan.json', 'ballaghaderreen.json', 'ballyragget.json', 'blackrock.json', 'boyle.json', 'cabra.json', 'castleknock.json', 'celbridge.json', 'clondalkin.json', 'clonskeagh.json', 'donaghmede.json', 'drogheda-rural.json', 'drogheda-urban.json', 'drumcliff.json', 'drumcondra.json', 'dundalk-rural.json', 'dundalk-urban.json', 'emo.json', 'ennis.json', 'finglas.json', 'galway-no-1.json', 'galway-no-2.json', 'galway-no-3.json', 'glencullen.json', 'greenhills.json', 'greystones.json', 'howth.json', 'killaloe.json', 'letterkenny.json', 'mid-kerry.json', 'miltown-malbay.json', 'mulhuddart.json', 'mullingar-lough-owel.json', 'mullingar-urban.json', 'naas.json', 'rathfarnham.json', 'south-inner-city.json', 'stillorgan.json', 'strokestown.json', 'swords.json', 'tallaght-oldbawn.json', 'tallaght-rathcoole.json', 'tallaght.json', 'tullaroan.json'] },
+  // Sheets with running totals hidden by the binding, or that do not close.
+  '1979-06-07': { areas: 152, without: ['athlone-roscommon.json', 'ballyragget.json', 'boyle.json', 'ennis.json', 'killaloe.json', 'letterkenny.json', 'miltown-malbay.json', 'naas.json', 'swords.json', 'tallaght.json'] },
 });
+
+// The borough of Galway's three areas of 1979: the Department's book has no sheets for boroughs, so
+// the counts are IrelandElection.com's, checked against the Galway Advertiser (w49-roi-2).
+const NOT_FROM_A_BOOK = new Set(['1979-06-07/galway-no-1.json', '1979-06-07/galway-no-2.json', '1979-06-07/galway-no-3.json']);
+
+const indexed1979 = readJson(path.join(ROOT, 'data', 'elections-source', 'data', 'elections_index.json')).bodies
+  .find((body) => body.slug === 'ireland-local').dates.find((d) => d.date === '1979-06-07');
 
 test('RLC-01 every area from 1979 to 2024 has a count file, but for the sheets that do not close', () => {
   for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));
     assert.equal(files.length, areas, date);
+    if (date === '1979-06-07') assert.deepEqual([indexed1979.totalAreas, indexed1979.constituencies.length], [areas, areas], 'elections_index.json: every area of 1979 has a result');
     assert.deepEqual(files.filter((file) => !have.has(file)), without, date);
   }
 });
@@ -65,6 +72,11 @@ test('RLC-02 each count file is one of the area files and names the book', () =>
     assert.ok(existsSync(sourceFile), `${date}/${file} has no contest file`);
     assert.equal(data.electionDate, date);
     assert.equal(data.constituency, readJson(sourceFile).constituency, `${file}: constituency`);
+    if (NOT_FROM_A_BOOK.has(`${date}/${file}`)) {
+      assert.match(data.pageUrl, /^https:\/\/irelandelection\.com\/electiondetail\.php\?/, `${file}: pageUrl`);
+      assert.match(data.note, /^Every count from IrelandElection\.com .+ Galway Advertiser, 14 June 1979, p\. 16\.$/, `${file}: note`);
+      continue;
+    }
     assert.match(data.pageUrl, /^https:\/\/opendata\.housing\.gov\.ie\/.+#page=\d+$/, `${file}: pageUrl`);
     assert.match(data.note, /^Every count from the Department of .+, pp?\. \d+/, `${file}: note`);
   }
@@ -74,7 +86,7 @@ test('RLC-03 every count adds up to the valid poll, and the poll figures agree',
   for (const { date, file, data } of sidecars) {
     const { valid_poll: valid, total_poll: total, spoiled, quota, seats } = data.meta;
     // The books before 1999 print no spoilt votes for an area.
-    if (date >= '1999') assert.equal(total, valid + spoiled, `${file}: total poll`);
+    if (date >= '1999' || NOT_FROM_A_BOOK.has(`${date}/${file}`)) assert.equal(total, valid + spoiled, `${file}: total poll`);
     else assert.deepEqual([total, spoiled], [undefined, undefined], `${file}: spoilt votes`);
     assert.equal(quota, Math.floor(valid / (seats + 1)) + 1, `${file}: Droop quota`);
     assert.equal(data.nonTransferable.length, data.numCounts, `${file}: non-transferable per count`);
@@ -119,4 +131,14 @@ test('RLC-06 the manifest build lays the local count files over the contests and
   assert.match(builder, /entry\?\.bodySlug === 'ireland-local' \? ROI_LOCAL_COUNTS_ROOT/);
   assert.match(builder, /carrySourcePersonId && localCandidate\?\.sourcePersonId \? \{ source_person_id: localCandidate\.sourcePersonId \}/);
   assert.match(builder, /\['Counts', raw\.countSourceNote\]/);
+});
+
+test('RLC-07 Galway Borough 1979: the three areas add up to the borough totals of the book (Local Elections, 1979, p. 222)', () => {
+  const sum = { seats: 0, 'meta.valid_poll': 0, 'meta.total_poll': 0, 'meta.spoiled': 0 };
+  for (const n of [1, 2, 3]) {
+    for (const op of fixes.get(`${SOURCE}/1979-06-07/galway-no-${n}.json`).operations) {
+      if (op.op === 'set' && op.path in sum) sum[op.path] += op.value;
+    }
+  }
+  assert.deepEqual(sum, { seats: 12, 'meta.valid_poll': 13408, 'meta.total_poll': 13521, 'meta.spoiled': 113 });
 });

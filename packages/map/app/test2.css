@@ -1068,7 +1068,7 @@ body.test2-election-pane-resizing * {
 }
 
 /* Statistics with no election: a small box the map shows through. At 76% its text keeps a contrast
-   of 4.5 to 1 or more over any colour, light or dark (tests/browser/census-overlays.spec.cjs
+   of 4.5 to 1 or more over any colour, light or dark (census-overlays.spec.cjs
    measures it), so every text in it takes the full text colour. */
 .test2-map-legend.test2-map-legend--small {
   --color-text-muted: var(--color-text, var(--raw-111827));

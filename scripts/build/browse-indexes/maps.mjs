@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { normalizeFiles, normalizeLinks } from '../../lib/browse-links.mjs';
 import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../../lib/map-licence.mjs';
-import { statisticCsvs } from '@civgraph/map/census-overlay.mjs';
+import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { ROOT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, collectYears, formatDateRange, geographyLabel, compactJoin, compactObject, slugify, interactiveLayerUrl, sortByTitle } from './records.mjs';

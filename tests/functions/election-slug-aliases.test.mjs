@@ -107,6 +107,8 @@ const RENAMED_DIVISIONS = [
   ['castlederg-rural-district-council', '1967-06-01', 'Lisnagloch', 'Lisnacloon'],
   ['omagh-rural-district-council', '1933-05-31', 'Groenan', 'Greenan'],
   ['omagh-rural-district-council', '1933-05-31', 'Moyroe', 'Moyle'],
+  // The county division, filed under the paper's local name until 8 Dec 2026 (w49-labels).
+  ['armagh-county-council', '1967-06-01', 'Killyman', 'Drumcree'],
 ];
 /** @returns {[string, string][]} each renamed division's old contest slug and its new one */
 function renamedDivisionSlugs() {

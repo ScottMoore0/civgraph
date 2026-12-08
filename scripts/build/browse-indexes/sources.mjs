@@ -1,7 +1,7 @@
 // Stage: books, data entries, maps, elections and external sources -> Browse source records.
 import { normalizeLinks } from '../../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../../lib/source-availability.mjs';
-import { statisticCsvs } from '@civgraph/map/census-overlay.mjs';
+import { statisticCsvs } from '@civgraph/map/public-map.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';

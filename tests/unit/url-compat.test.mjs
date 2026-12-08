@@ -19,6 +19,9 @@ test('resolveLegacyLayerId rewrites renamed prefixes and leaves the rest', () =>
   assert.equal(resolveLegacyLayerId('admin-areas-1938-05-16-vector-test'), 'admin-areas-1938-05-15-vector-test');
   assert.equal(resolveLegacyLayerId('admin-areas-1939-05-23-alias-test'), 'admin-areas-1939-05-23-vector-test');
   assert.equal(resolveLegacyLayerId('county-ed-1957-04-01-vector-test'), 'counties-ireland-1957-vector-test');
+  const known = (/** @type {string} */ id) => id === 'ded-1925-06-24-alias';
+  for (const id of ['deds-ni-1926-vector', 'deds-ni-1926-vector-test']) assert.equal(resolveLegacyLayerId(id, known), 'ded-1925-06-24-alias', id);
+  assert.equal(resolveLegacyLayerId('deds-ni-1926'), 'ded-1925-06-24');
   assert.equal(resolveLegacyLayerId('wards-2014-vector-test'), 'wards-2014-vector-test');
   assert.equal(resolveLegacyLayerId(''), '');
   assert.equal(resolveLegacyLayerId(null), '');

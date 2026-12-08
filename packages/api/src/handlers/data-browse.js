@@ -36,6 +36,7 @@ import { browseFeaturesText, browseMapsText } from './_maps.js';
 import { SITE, binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
+import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { OFFICES, SHARDS } from '../queries/cards.js';
 import { ELECTION_CARDS } from '../queries/elections.js';
 import { MAP_CARDS } from '../queries/maps.js';
@@ -82,6 +83,12 @@ export function movedPath(parts) {
     const slug = /** @type {string} */ (json(c));
     const current = currentElectionKey(slug);
     return current === slug ? null : `/data/browse/details/${b}/${enc(current)}.json`;
+  }
+  if (b === 'maps') {
+    // a retired map's page record
+    const slug = /** @type {string} */ (json(c));
+    const current = resolveEntitySlugAlias('maps', slug);
+    return current === slug ? null : `/data/browse/details/maps/${enc(current)}.json`;
   }
   if (b === 'proni') return `/_api/proni/node?ref=${enc(/** @type {string} */ (json(c)).replace(/~/g, '/'))}`;
   return null;
