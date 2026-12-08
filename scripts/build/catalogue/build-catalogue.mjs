@@ -54,11 +54,11 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
-/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
+/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[] }} SourceSubject */
 /**
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
- *   id: string, name: string, subject: string, scope?: string, arrangement: string, kind?: string, members: string[],
+ *   id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, kind?: string, members: string[],
  *   toBeAdded?: string[], local?: string[], undated?: boolean, variantOf?: Record<string, string>,
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
@@ -87,7 +87,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
- *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, arrangement: string,
+ *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, scopes?: string[], arrangement: string,
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[],
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
@@ -536,6 +536,8 @@ for (const s of source.series) {
     subject: s.subject,
     shelf: shelfOfSubject.get(s.subject),
     scope: s.scope || '',
+    // A topic counted both north and south, whichever country is asked for.
+    ...(s.scopes ? { scopes: s.scopes } : {}),
     arrangement: s.arrangement,
     kind: kindOf(s, recs),
     members,
@@ -866,7 +868,7 @@ const catalogue = {
   schemaVersion: 1,
   about: 'Built by scripts/build/catalogue/build-catalogue.mjs from data/catalogue/catalogue.source.json; do not edit.',
   shelves: source.shelves,
-  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [] })),
+  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}) })),
   series: seriesOut,
   maps: out.maps,
   elections: electionsOut,

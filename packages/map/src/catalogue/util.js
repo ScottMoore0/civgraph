@@ -58,9 +58,11 @@ export const shortDate = (d) => formatDisplayDate(d);
  * A map's date. One stored as 1 January when only the year is known ("1977-01-01" for the
  * 1977 DEDs) reads as the year; a map named "1 Jan 1919", or in force from that day, keeps
  * its day (UX review 2026-10-31, L4). A snapshot of a live dataset reads "as at <date>".
- * @param {{ date?: string | null, dateAsAt?: unknown, dateEffective?: string | null, id?: string, name?: string, title?: string } | null | undefined} r
+ * @param {{ date?: string | null, dateAsAt?: unknown, dateEffective?: string | null, id?: string, name?: string, title?: string, kind?: string, years?: number[] } | null | undefined} r
  */
 export const mapDate = (r) => {
+  // A statistic over a period, such as a change between two censuses: "2016–2022".
+  if (r?.kind === 'statistic' && r.years && r.years.length > 1) return span(r.years);
   const raw = String(r?.date ?? '').trim();
   // A live dataset (planning applications) is dated by the snapshot Civgraph holds: "as at 20 Apr
   // 2026" (owner, 11 Nov 2026; maps.json dateKind "as-at").

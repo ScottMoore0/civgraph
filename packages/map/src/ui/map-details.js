@@ -14,7 +14,7 @@ import { ownDescription } from '../catalogue/row-model.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { cdnUrl } from '../cdn-url.js';
-import { licenceFor, overlayParts, statisticNotes } from '../census-overlay.mjs';
+import { licenceFor, overlayParts } from '../census-overlay.mjs';
 import { statisticCsvs } from '../public-map.mjs';
 import { statisticFactsHtml } from '../views/statistic-details.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
@@ -184,7 +184,7 @@ export class MapDetailsMethods {
         const statisticHtml = statistic ? statisticFactsHtml(statistic, {
             boundaries: overlayParts(statistic).map(({ geography }) => ({ id: geography, name: this.catalogueMapName(dataService.getMapById(geography)) || geography })),
             licence: licenceFor(statistic),
-            notes: statisticNotes(statistic),
+            notes: [statistic.legendNote, statistic.noFigureNote].filter((note) => note !== undefined && note !== ''),
             files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
         }) : '';
 

@@ -112,7 +112,12 @@ export const MERGED_SHELVES = {
 };
 
 /** Sections that list their rows straight, with no shelf or subject headings. */
-export const FLAT_SECTIONS = new Set(['statistics', 'historic']);
+export const FLAT_SECTIONS = new Set(['historic']);
+
+/** A heading of the Statistics section, as a shelf: its id, icon and colour. @param {string} theme */
+export const themeShelfId = (theme) => `statistics-${theme}`;
+/** @param {string} id @returns {[string, string] | undefined} */
+export const shelfLook = (id) => (id.startsWith('statistics-') ? ['chart-column', SHELF_COLOURS['people-and-places']] : SHELF_LOOK[id]);
 
 /** Book category id -> icon, as in the current pane. */
 /** @type {Record<string, string>} */

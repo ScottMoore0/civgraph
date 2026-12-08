@@ -274,7 +274,7 @@ export class UiWiringMethods {
     const showDetail = uiController.showCatalogueDetailView.bind(uiController);
     uiController.showCatalogueDetailView = (partOrMapId, addToHistory = true) => {
       // A statistic asked for before the statistics are fetched opens once they are.
-      if (partOrMapId && !dataService.maps?.dataEntries && !dataService.getMapById(partOrMapId)) {
+      if (dataService.mayBeStatistic(partOrMapId)) {
         dataService.ensureStatistics(partOrMapId).then(() => {
           if (dataService.getMapById(partOrMapId)) uiController.showCatalogueDetailView(partOrMapId, addToHistory);
         });

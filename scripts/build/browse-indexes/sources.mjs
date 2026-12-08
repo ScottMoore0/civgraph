@@ -141,7 +141,7 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       slug: slugify(id),
       type: 'table',
       title: cleanText(entry.title || entry.name || id),
-      subtitle: compactJoin([entry.year, entry.provider, entry.category]),
+      subtitle: compactJoin([entry.year, normalizeArray(entry.provider).join(', '), entry.category]),
       category: entry.category || 'Tables',
       date: entry.date || entry.year || null,
       provider: normalizeArray(entry.provider || entry.providers),

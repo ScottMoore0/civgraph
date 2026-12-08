@@ -437,17 +437,22 @@ export function statisticTitle(entry) {
   return entry.topicLabel ? `${entry.topicLabel}${when ? `, ${when}` : ''}` : entry.name || entry.id;
 }
 
+const POINTS = /^Percentage points\.\s*/;
+
 /** What the figures count, where the ranges do not say ("people per hectare", "1 = most deprived"),
  * from the bracket that ends the value's label; '' when there is none.
  * @param {CensusEntry} entry */
 export function statisticUnit(entry) {
+  // A change's unit may open its note instead ("Percentage points. Shared ownership is not included.").
+  if (POINTS.test(entry.legendNote || '')) return 'percentage points';
   const unit = /\(([^()]+)\)$/.exec(entry.valueLabel || columnLabel(entry.valueColumn))?.[1] || '';
   return unit === '%' ? '' : unit;
 }
 
 /** What a reader needs to know not to misread the map. @param {{ legendNote?: string, noFigureNote?: string }} entry @returns {string[]} */
 export function statisticNotes(entry) {
-  return [entry.legendNote, entry.noFigureNote].filter((note) => typeof note === 'string' && note !== '').map(String);
+  // The unit a note opens with is on the legend itself (statisticUnit, or the % of the ranges).
+  return [entry.legendNote?.replace(POINTS, '').replace(/^Per cent\.\s*/, ''), entry.noFigureNote].filter((note) => typeof note === 'string' && note !== '').map(String);
 }
 
 /**

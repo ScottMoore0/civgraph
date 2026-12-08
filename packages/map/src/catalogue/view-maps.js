@@ -5,7 +5,7 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
-import { icon, SHELF_LOOK, SHELF_ICON_IN, FLAT_SECTIONS } from './icons.js';
+import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
@@ -214,7 +214,7 @@ export const shelfName = (section, sh) => SHELF_NAME_IN[section]?.[sh.id] || sh.
 
 /** @param {CatalogueNext} c @param {VisibleShelf} shelf @param {boolean} [alone] */
 function shelfHtml(c, { sh, subjects, count }, alone = false) {
-  const [look, col] = SHELF_LOOK[sh.id] || ['map', FALLBACK];
+  const [look, col] = shelfLook(sh.id) || ['map', FALLBACK];
   const ic = SHELF_ICON_IN[c.section]?.[sh.id] || look;
   if (FLAT_SECTIONS.has(c.section)) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}">${flatHtml(c, subjects, sh)}</section>`;
@@ -271,7 +271,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const single = actsOn === 'map';
   const open = drawable && c.expanded.has(s.id);
   // A row with no scope finds no short name.
-  const meta = [SCOPE_SHORT[/** @type {string} */ (s.scope)] || s.scope, span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
+  const meta = [(s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', '), span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
   // Dated editions of one map count "32 Counties · 6 editions" from the latest complete edition.
   const counted = rowCount(s, (id) => c.rec(id));
   const tally = [
@@ -796,8 +796,9 @@ function hereHtml(c) {
   /** @type {Map<string, Array<{ s: CatalogueRow, members: string[] }>>} */
   const shelves = new Map();
   for (const { s, members } of hit.series) {
-    if (!shelves.has(s.shelf)) shelves.set(s.shelf, []);
-    /** @type {Array<{ s: CatalogueRow, members: string[] }>} */ (shelves.get(s.shelf)).push({ s, members });
+    const on = c.themeOf(s)?.id || s.shelf;
+    if (!shelves.has(on)) shelves.set(on, []);
+    /** @type {Array<{ s: CatalogueRow, members: string[] }>} */ (shelves.get(on)).push({ s, members });
   }
   const places = hit.places.slice(0, c.limits['here'] ? 400 : 30);
   return `<div class="cn-here__head"><h3>What's here</h3><button type="button" class="cn-btn" data-cn-act="close-here">${icon('x')}<span>Back to all maps</span></button></div>
@@ -807,8 +808,8 @@ function hereHtml(c) {
       ${hit.places.length > places.length ? `<button type="button" class="cn-link" data-cn-act="show-all" data-what="here">Show all ${hit.places.length}</button>` : ''}</section>` : '')
       : '<p class="cn-summary" role="status">Looking up the places at this point…</p>'}
     ${hit.series.length ? [...shelves.entries()].map(([shelfId, rows]) => {
-      const sh = c.shelfById.get(shelfId);
-      const [ic, col] = SHELF_LOOK[shelfId] || ['map', FALLBACK];
+      const sh = c.shelfById.get(shelfId) || c.themeOf(/** @type {{ s: CatalogueRow }} */ (rows[0]).s);
+      const [ic, col] = shelfLook(shelfId) || ['map', FALLBACK];
       return `<section class="cn-shelf" style="--shelf:${col}"><h3 class="cn-shelf__head"><span class="cn-shelf__toggle" style="cursor:default"><span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh?.name || shelfId)}</span><span class="cn-count">${rows.length}</span></span></h3>
         <ul class="cn-list" role="list">${rows.map(({ s, members }) => seriesRowHtml(c, s, { members })).join('')}</ul></section>`;
     }).join('') : '<p class="cn-empty">No map in the catalogue covers this point with these filters.</p>'}`;

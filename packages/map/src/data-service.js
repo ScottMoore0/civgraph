@@ -3,6 +3,7 @@ import { compositeChildIds, partParentId } from './map-relations.mjs';
 import { licenceFor } from './census-overlay.mjs';
 import { SHORT_MONTHS } from '../../core/src/date-format.mjs';
 import { MONTH_NAMES } from '../../core/src/format.js';
+import { statisticFile } from '../../core/src/statistic-files.mjs';
 
 /** @typedef {import('../../types/index.js').MapEntry} MapEntry */
 /** @typedef {import('../../types/index.js').MapCatalogue} MapCatalogue */
@@ -117,8 +118,8 @@ class DataService {
     this.books = null;
     /** @type {GeographiesDocument | null} */
     this.geographies = null;
-    /** The fetch of the statistics, once asked for (ensureStatistics). @type {Promise<void> | null} */
-    this.statisticsLoad = null;
+    /** The files of statistics asked for, and their fetches (ensureStatistics). @type {Map<string, Promise<void>>} */
+    this.statisticFiles = new Map();
     this.baseUrl = '';
     /** @type {MapFuseIndex | null} */
     this.fuse = null;
@@ -164,7 +165,7 @@ class DataService {
       loadBooks = true,
       loadGeographies = true
     } = options || {};
-    // The statistics (data-entries.json) are fetched when one is first asked for: ensureStatistics.
+    // A statistic's entry is fetched when it is first asked for: ensureStatistics.
     const [mapsData, booksData, geographiesData] = await Promise.all([
       this.loadCatalogue(),
       /** @type {Promise<BooksDocument | null>} */ (loadBooks ? this.loadJson('data/database/books.json') : Promise.resolve(null)),
@@ -183,21 +184,33 @@ class DataService {
     return this;
   }
 
+  /** Whether an id the maps do not have could be a statistic's whose file is not fetched yet. @param {string | null | undefined} id @returns {id is string} */
+  mayBeStatistic(id) {
+    return Boolean(id && !id.startsWith('election-') && !this.getMapById(id) && !this.statisticFiles.has(statisticFile(id)));
+  }
+
   /**
-   * Fetch the statistics if an id is one the maps do not have, so it may be a statistic's. A failed
-   * fetch is tried again at the next call; the id then reads as unknown meanwhile.
+   * Fetch the entries of any of these ids that may be statistics: a file of a few dozen entries
+   * each, or the whole list if that file cannot be read. A failed fetch is tried again at the next
+   * call; the id then reads as unknown meanwhile.
    * @param {...(string | null | undefined)} ids
    * @returns {Promise<void>}
    */
   async ensureStatistics(...ids) {
-    if (this.maps?.dataEntries || !ids.some((id) => id && !id.startsWith('election-') && !this.getMapById(id))) return;
-    this.statisticsLoad ||= this.loadJson('data/database/data-entries.json').then((doc) => {
-      /** @type {CatalogueDocument} */ (this.maps).dataEntries = /** @type {{ dataEntries?: CatalogueDataEntry[] } | null} */ (doc)?.dataEntries || [];
-    }).catch((error) => {
-      this.statisticsLoad = null;
-      console.warn('[DataService] The statistics could not be loaded', error);
-    });
-    await this.statisticsLoad;
+    for (const id of ids) {
+      if (!this.mayBeStatistic(id)) continue;
+      const file = statisticFile(id);
+      this.statisticFiles.set(file, this.loadJson(file).catch(() => this.loadJson('data/database/data-entries.json')).then((doc) => {
+        const maps = /** @type {CatalogueDocument} */ (this.maps);
+        const held = maps.dataEntries || [];
+        const known = new Set(held.map((e) => e.id));
+        maps.dataEntries = [...held, .../** @type {{ dataEntries: CatalogueDataEntry[] }} */ (doc).dataEntries.filter((e) => !known.has(e.id))];
+      }).catch((error) => {
+        this.statisticFiles.delete(file);
+        console.warn('[DataService] The statistics could not be loaded', error);
+      }));
+    }
+    await Promise.all(ids.map((id) => id && this.statisticFiles.get(statisticFile(id))));
   }
 
   /** @returns {Promise<BooksDocument>} */
