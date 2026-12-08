@@ -3,9 +3,9 @@
   "source": "data/database/maps.json",
   "testMetadata": "render/metadata/maps-test.json",
   "totals": {
-    "total": 1418,
-    "converted": 1371,
-    "convertedDirect": 1107,
+    "total": 1419,
+    "converted": 1372,
+    "convertedDirect": 1108,
     "convertedComposite": 37,
     "convertedAlias": 227,
     "needsVectorTileConversion": 0,
@@ -1367,6 +1367,62 @@
       ],
       "sourceDownloads": [],
       "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "roi-lea-cso-2022",
+      "cloneOf": null,
+      "parentId": "roi-lea-2019",
+      "name": "CSO Local Electoral Areas 2022",
+      "category": "Local Government Districts",
+      "categoryId": "local-government",
+      "group": "Elections and Government",
+      "date": "2022",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "CSO",
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "CSO",
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "roi-lea-cso-2022-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.4465803,
+          -5.9962778
+        ]
+      ],
+      "style": {
+        "color": "#7B1FA2",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/local-government/ROI_LEA_CSO_2022.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — CSO Electoral Divisions - National Statistical Boundaries - 2022 - Ungeneralised",
+          "url": "https://data.gov.ie/dataset/cso-electoral-divisions-national-statistical-boundaries-2022-ungeneralised"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 1,
       "unsupportedReason": null
     },
     {

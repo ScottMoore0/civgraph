@@ -2882,6 +2882,40 @@
           55.44658035,
           -5.9962778
         ]
+      ],
+      "variants": [
+        {
+          "id": "roi-lea-cso-2022",
+          "label": "CSO areas for Census 2022",
+          "name": "CSO Local Electoral Areas 2022",
+          "slug": "roi-lea-cso-2022",
+          "date": "2022",
+          "provider": [
+            "CSO",
+            "Tailte Éireann"
+          ],
+          "files": {
+            "fgb": "https://data.civgraph.net/data/maps/local-government/ROI_LEA_CSO_2022.fgb"
+          },
+          "style": {
+            "color": "#7B1FA2",
+            "weight": 2
+          },
+          "labelProperty": "LEA",
+          "keywords": [
+            "local electoral areas",
+            "LEA",
+            "cso",
+            "census 2022",
+            "republic of ireland"
+          ],
+          "references": [
+            {
+              "label": "data.gov.ie — CSO Electoral Divisions - National Statistical Boundaries - 2022 - Ungeneralised",
+              "url": "https://data.gov.ie/dataset/cso-electoral-divisions-national-statistical-boundaries-2022-ungeneralised"
+            }
+          ]
+        }
       ]
     },
     {

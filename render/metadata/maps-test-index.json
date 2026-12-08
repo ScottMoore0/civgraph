@@ -96730,6 +96730,116 @@
       "featureIdMode": "unique"
     },
     {
+      "id": "roi-lea-cso-2022-vector",
+      "sourceMapId": "roi-lea-cso-2022",
+      "name": "CSO Local Electoral Areas 2022",
+      "category": "Local Government Districts",
+      "group": "Elections and Government",
+      "provider": [
+        "CSO",
+        "Tailte Éireann"
+      ],
+      "date": "2022",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/roi-lea-cso-2022.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "loadable": true,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.4465803,
+          -5.9962778
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "roi_lea_cso_2022",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-lea-cso-2022-vector.pmtiles",
+      "tiles": "/render/tiles/generated/roi-lea-cso-2022/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/roi-lea-cso-2022/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/roi-lea-cso-2022-vector.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/roi-lea-cso-2022/metadata.json",
+      "style": {
+        "color": "#7B1FA2",
+        "fillColor": "#7B1FA2",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "LEA",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#7B1FA2",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "LEA_GUID",
+      "idProperty": "LEA_GUID",
+      "sourceFile": "render/source-cache/vector-intake/roi-lea-cso-2022.fgb",
+      "sourceDatasetLayer": "ROI_LEA_CSO_2022",
+      "featureIndexUrl": "/render/metadata/feature-indexes/roi-lea-cso-2022-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-lea-cso-2022-vector.labels.geojson",
+      "numericProperties": [
+        "EDS",
+        "AREA_KM2"
+      ],
+      "categoricalProperties": [
+        "LEA_GUID",
+        "LEA",
+        "COUNCIL"
+      ],
+      "popupProperties": [
+        "LEA",
+        "LEA_GUID",
+        "COUNCIL",
+        "EDS",
+        "AREA_KM2"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/roi-lea-cso-2022.fgb",
+        "bytes": 9657220,
+        "files": 3328,
+        "pbfFiles": 3327,
+        "maxTileBytes": 82162
+      },
+      "keywords": [
+        "local electoral areas",
+        "LEA",
+        "cso",
+        "census 2022",
+        "republic of ireland",
+        "CSO Local Electoral Areas 2022",
+        "Local Government Districts",
+        "Elections and Government",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/roi-lea-cso-2022-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/roi-lea-cso-2022-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
       "id": "roi-legal-towns-and-cities-vector",
       "sourceMapId": "roi-legal-towns-and-cities",
       "name": "Legal Towns and Cities",
@@ -144521,5 +144631,5 @@
   "publicMapCount": 921,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1343
+  "detailLayerCount": 1344
 }
