@@ -38,9 +38,11 @@ export const ELECTION_SLUG_ALIASES = [
   // filed by its poll date, 30 June 1999, as the Electoral Office's result sheet gives it.
   ['local-government-lisburn-1999-07-01', 'local-government-lisburn-1999-06-30'],
   // The Republic's local elections of 1999 were filed under 10 June, the day Northern Ireland voted
-  // in the European election; the Republic voted on 11 June (owner approval, 7 Dec 2026). The
-  // referendum and the European election in Northern Ireland filed under 10 June are other bodies.
+  // in the European election; the Republic voted on 11 June (owner approval, 7 Dec 2026), as it did
+  // in the local government referendum (owner approval, 8 Dec 2026). Northern Ireland's European
+  // election stays under 10 June.
   ['ireland-local-1999-06-10', 'ireland-local-1999-06-11'],
+  ['ireland-referendum-1999-06-10-recognition-for-local-government', 'ireland-referendum-1999-06-11-recognition-for-local-government'],
   // Athlone "26 July 1803" was the History of Parliament's date for William Handcock's return at
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.

@@ -9,14 +9,15 @@
  *   data/offices/offices.json, data/offices/tenures/councils.json   council seats filled by co-option;
  *   data/elections-source/data/elections/ireland-local/<date>/_index.json   which council each
  *                                         contest of the Republic's local elections belongs to (the
- *                                         records build does not carry it).
+ *                                         records build does not carry it);
+ *   data/elections/irish-council-changes.json   councils of the Republic resized or divided.
  * Every field written is one the records API already serves (names, parties, votes, dates, notes)
  * or a registry's: no address, agent or occupation is read.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTables, byElectionCounts, districtCouncilId, irishCouncilUnits } from './bodies-model.mjs';
+import { buildTables, byElectionCounts, districtCouncilId, irishCouncilChanges, irishCouncilUnits } from './bodies-model.mjs';
 import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
 import { foldLabel, hasPartyLabel, isUnopposedStatus, num, parseMeta, partyOf, votesOf } from './model.mjs';
 
@@ -187,7 +188,9 @@ export function bodiesTables(db) {
     return { unit, body: council ? council.bodySlug : 'local-government', date, name: String(person?.display_name || ''), personId: t.personId, party: null, note: t.note || null };
   });
 
-  const { rows, timelines } = buildTables(els, { coOptions });
+  // After the walk above, which names every unit.
+  const { resized, dividedInto } = irishCouncilChanges(readJson('data/elections/irish-council-changes.json').councils, irish.units);
+  const { rows, timelines } = buildTables(els, { coOptions, resized });
 
   // The parties the tables name: the name the records give the party (the party resolver's, as
   // the election tables show it), else the registry's name, else the label most used for it. Not
@@ -210,12 +213,12 @@ export function bodiesTables(db) {
 
   /** Predecessor and successor links of a council, each with whether it has a timeline here. */
   const links = (/** @type {Array<{ id: string }> | undefined} */ list) => (list || []).map((x) => ({ id: x.id, name: councilById.get(x.id)?.name || units.get(x.id)?.name || x.id, held: timelines.has(x.id) }));
-  /** @type {Map<string, string[]>} Irish councils before 2014 that a council of the registry took in */
+  /** @type {Map<string, string[]>} Irish councils before 2014 that a council of the registry took in or replaced */
   const irishPredecessors = new Map();
-  for (const [id, u] of irish.units) {
-    if (!u.predecessorOf) continue;
-    if (!irishPredecessors.has(u.predecessorOf)) irishPredecessors.set(u.predecessorOf, []);
-    /** @type {string[]} */ (irishPredecessors.get(u.predecessorOf)).push(id);
+  /** @type {(id: string) => readonly string[]} the councils that took an Irish council in, or replaced it */
+  const irishSuccessors = (id) => [irish.units.get(id)?.predecessorOf || [], dividedInto.get(id) || []].flat();
+  for (const id of irish.units.keys()) {
+    for (const into of irishSuccessors(id)) irishPredecessors.set(into, [...(irishPredecessors.get(into) || []), id]);
   }
   const councils = [...timelines.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([id, timeline]) => {
     const r = councilById.get(id);
@@ -230,7 +233,7 @@ export function bodiesTables(db) {
       aldermen: aldermen && timelines.has(aldermen.id) ? aldermen.id : null,
       aldermenOf: r?.aldermenOf || null,
       predecessors: [...links(r?.predecessors), ...(irishPredecessors.get(id) || []).map((p) => ({ id: p, name: units.get(p)?.name || p, held: timelines.has(p) }))],
-      successors: [...links(r?.successors), ...(irish.units.get(id)?.predecessorOf ? links([{ id: /** @type {string} */ (irish.units.get(id)?.predecessorOf) }]) : [])],
+      successors: [...links(r?.successors), ...links(irishSuccessors(id).map((x) => ({ id: x })))],
       timeline,
     };
   });
