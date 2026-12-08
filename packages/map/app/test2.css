@@ -779,6 +779,53 @@ body.test2-election-pane-resizing * {
   }
 }
 
+/* No WebGL, so no map (packages/map/src/app/map-unavailable.js). */
+.map-unavailable {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+  background: var(--color-surface-elevated, var(--gray-50));
+  color: var(--color-text);
+}
+
+.map-unavailable[hidden] {
+  display: none;
+}
+
+.map-unavailable__box {
+  margin: auto;
+  font-family: var(--font-sans, sans-serif);
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.map-unavailable__box h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.map-unavailable__box ol {
+  margin: 12px 0 16px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.map-unavailable__retry {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 #test2Status.map-error {
   position: absolute;
   /* Centred, clear of the settings button at the bottom left and the credits at the right. */

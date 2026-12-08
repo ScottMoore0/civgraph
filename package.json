@@ -116,7 +116,7 @@
     "check:types:intake": "node node_modules/typescript/bin/tsc -p scripts/intake/tsconfig.json",
     "check:ci": "node scripts/check/clean.mjs --in-place",
     "check:ci-workflow": "node scripts/check/rules/ci-workflow.mjs",
-    "test:browser:maps": "playwright test --config config/playwright.config.cjs tests/browser/smoke.spec.cjs tests/browser/retired-service-worker.spec.cjs tests/browser/accessible-names.spec.cjs tests/browser/header-brand.spec.cjs tests/browser/timeline-and-url-state.spec.cjs tests/browser/map-svg-export.spec.cjs tests/browser/election-layout.spec.cjs tests/browser/catalogue-load-a11y.spec.cjs tests/browser/load-races.spec.cjs tests/browser/basemap.spec.cjs",
+    "test:browser:maps": "playwright test --config config/playwright.config.cjs tests/browser/smoke.spec.cjs tests/browser/retired-service-worker.spec.cjs tests/browser/accessible-names.spec.cjs tests/browser/header-brand.spec.cjs tests/browser/timeline-and-url-state.spec.cjs tests/browser/map-svg-export.spec.cjs tests/browser/election-layout.spec.cjs tests/browser/catalogue-load-a11y.spec.cjs tests/browser/load-races.spec.cjs tests/browser/basemap.spec.cjs tests/browser/no-webgl.spec.cjs",
     "build:elections-app": "node scripts/build/elections-app/data.mjs --extracts",
     "audit:elections-app": "node scripts/build/elections-app/data.mjs --audit",
     "check:elections-app-extracts": "node scripts/build/elections-app/data.mjs --check",

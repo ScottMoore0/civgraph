@@ -14,6 +14,7 @@ import featureLoader from '../feature-loader.js';
 import { featureBoundsFromIndex, featureBoundsFromSpatial } from './feature-bounds.mjs';
 import { resolveBaseMapId } from '../renderer/basemap.mjs';
 import { layerOrderForAddress } from './layer-order.mjs';
+import { keepMapParams, withoutMapParams } from './map-unavailable.js';
 
 /**
  * A promise, or null after `ms`: an index that is slow to come must not hold the map.
@@ -318,7 +319,7 @@ export class UrlStateMethods {
     const hidden = urlLoaded.filter((id) => id !== electionState?.layerId && !electionSourceIds.has(id) && !this.isMapVisible(id));
     const layerOrder = layerOrderForAddress(this.getActiveLayerOrder(urlLoaded), urlLoaded);
     const partialFeatureState = this.getPrimaryPartialFeatureURLState();
-    const params = new URLSearchParams();
+    let params = new URLSearchParams();
     const center = this.mapController.map?.getCenter?.();
     const zoom = this.mapController.map?.getZoom?.();
     if (urlLoaded.length) params.set('layers', urlLoaded.join(','));
@@ -381,6 +382,7 @@ export class UrlStateMethods {
     }
     const catalogueRoute = uiController.catalogueNextRoute?.();
     if (catalogueRoute) params.set('cat', catalogueRoute);
+    if (!this.mapController.map) params = keepMapParams(params, this.getCurrentURLParams());
     const path = `${location.pathname}${location.search || ''}`;
     const next = params.toString() ? `${path}#${params.toString()}` : path;
     if (this.navigationPush.pending && next !== `${location.pathname}${location.search || ''}${location.hash}`) {
@@ -457,7 +459,10 @@ export class UrlStateMethods {
       if (stepped) history.replaceState(history.state, '', stepped);
     }
     /** @type {URLSearchParams} */
-    const params = renameElectionDatesInParams(this.getCurrentURLParams());
+    const named = renameElectionDatesInParams(this.getCurrentURLParams());
+    // No WebGL, so no map (map-unavailable.js): the search and the open page are still restored.
+    /** @type {URLSearchParams} */
+    const params = this.mapController.map ? named : withoutMapParams(named);
     const query = params.get('q');
     // The page the address names, while the layers and election before it load: the election's
     // catalogue mark must not put the list back over it (catalogue-list.js, review E1).

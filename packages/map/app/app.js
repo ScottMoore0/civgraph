@@ -39,6 +39,7 @@ import { MobileLayoutMethods } from '../src/app/mobile-layout.js';
 import { SiteChromeMethods } from '../src/app/site-chrome.js';
 import { PerformanceMethods } from '../src/app/performance.js';
 import { MessageMethods } from '../src/app/messages.js';
+import { MapUnavailableMethods } from '../src/app/map-unavailable.js';
 
 /** @typedef {import('../src/app/map-app').MapApp} MapApp */
 /** @typedef {import('../src/renderer/metadata-service.js').PortPlan} PortPlan */
@@ -53,7 +54,7 @@ import { MessageMethods } from '../src/app/messages.js';
  *   & LayerMethods & UrlStateMethods & UiWiringMethods & LazyRuntimeMethods & ElectionPaneMethods
  *   & EntityBridgeMethods & CatalogueListMethods & SearchMethods & TimelineControlMethods
  *   & TimelineAnimationMethods & TimelineChangeMethods & SourcePanelMethods & LegendMethods
- *   & MapControlMethods & MobileLayoutMethods & SiteChromeMethods & PerformanceMethods & MessageMethods
+ *   & MapControlMethods & MobileLayoutMethods & SiteChromeMethods & PerformanceMethods & MessageMethods & MapUnavailableMethods
  *   & import('../src/app/url-state.js').NavigationState & import('../src/app/layers.js').SettleOutcomeState
  *   & import('../src/app/entity-bridge.js').EntityPageState
  *   & { electionCatalogueWarmScheduled: boolean, featuresHereKeepOpen: boolean, _styleLoadedPromise?: Promise<void> | null }} Test2AppThis
@@ -266,7 +267,8 @@ class Test2App {
     this.configureCataloguePerformanceProfile();
 
     this.urlSuspend.set(true);
-    this.mapController.init('map');
+    // False when the browser gives no WebGL: the page goes on without a map (map-unavailable.js).
+    this.startMap();
     // Layers are added only once the style has loaded. The controller's own wait gave up after
     // 3 s and added them anyway, which threw "Style is not done loading" and dropped them --
     // in a background tab or hidden pane always, because MapLibre parses even an inline style
@@ -394,7 +396,8 @@ installMethods(Test2App, [
   MobileLayoutMethods,
   SiteChromeMethods,
   PerformanceMethods,
-  MessageMethods
+  MessageMethods,
+  MapUnavailableMethods
 ]);
 
 // The app, with the methods installMethods put on its prototype.

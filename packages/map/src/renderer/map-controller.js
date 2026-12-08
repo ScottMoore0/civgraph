@@ -401,6 +401,28 @@ function resolveLayerOpacity(layer) {
   return resolveFillOpacity(layer);
 }
 
+/**
+ * The map. MapLibre asks for the faster of a computer's two graphics processors; a browser that
+ * refuses that is asked once more for whichever it would choose itself.
+ * @param {import('maplibre-gl').MapOptions} options
+ */
+function createMap(options) {
+  try {
+    return new maplibregl.Map(options);
+  } catch (error) {
+    if (!/webgl/i.test(String(/** @type {{ message?: string }} */ (error)?.message))) throw error;
+    const container = typeof options.container === 'string' ? document.getElementById(options.container) : options.container;
+    const clear = () => container?.querySelectorAll(':scope > .maplibregl-canvas-container, :scope > .maplibregl-control-container').forEach((element) => element.remove());
+    clear();
+    try {
+      return new maplibregl.Map({ ...options, canvasContextAttributes: { powerPreference: 'default' } });
+    } catch (second) {
+      clear();
+      throw second;
+    }
+  }
+}
+
 export class TestMapLibreController {
   /**
    * @param {string | HTMLElement} container the map's element, or its id
@@ -510,7 +532,7 @@ export class TestMapLibreController {
     if (Number.isFinite(this.runtimeProfile.maxParallelImageRequests)) {
       /** @type {MapLibreGlobal} */ (maplibregl).maxParallelImageRequests = this.runtimeProfile.maxParallelImageRequests;
     }
-    this.map = new maplibregl.Map({
+    this.map = createMap({
       container: this.container,
       // No base map in the style itself: BasemapManager (./basemap.mjs) adds it once the style
       // has loaded, from the first provider of its chain that answers, below every other layer.
