@@ -128,7 +128,7 @@ const REFERENDUM_TOPIC_OVERRIDES = new Map([
   ['2001-06-07-treaty-of-nice-i', '2001 Nice Treaty referendum I'],
   ['2001-06-07-international-criminal-court', '2001 International Criminal Court referendum'],
   ['2001-06-07-prohibition-of-death-penalty', '2001 death penalty referendum'],
-  ['1999-06-10-recognition-for-local-government', '1999 local government referendum'],
+  ['1999-06-11-recognition-for-local-government', '1999 local government referendum'],
   ['1998-05-22-treaty-of-amsterdam', '1998 Amsterdam Treaty referendum'],
   ['1998-05-22-northern-ireland', '1998 Good Friday Agreement referendum in the Republic of Ireland'],
   ['1997-10-30-cabinet-confidentiality', '1997 cabinet confidentiality referendum'],

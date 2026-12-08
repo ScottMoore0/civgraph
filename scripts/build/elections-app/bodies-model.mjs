@@ -197,18 +197,21 @@ export function resultOf(def, winners, seats) {
  * then: the most seats any ordinary election of the unit filled within SIZE_WINDOW_YEARS either
  * side. An election renewed the whole council when it filled at least WHOLE_COUNCIL_SHARE of that;
  * the seats it filled short of it are seats not on file. A body that is not a council: every
- * ordinary election, at the seats it filled.
+ * ordinary election, at the seats it filled. `resized` are the dates from which the council had
+ * another number of members: elections on two sides of one are not measured against each other.
  * @param {Array<{ key: string, date: string, filled: number }>} ordinary
  * @param {boolean} council
+ * @param {readonly string[]} [resized]
  * @returns {Map<string, number>} the whole-council elections' keys, each with the council's usual size
  */
-export function wholeElections(ordinary, council) {
+export function wholeElections(ordinary, council, resized = []) {
   /** @type {Map<string, number>} */
   const out = new Map();
+  const sameSize = (/** @type {string} */ a, /** @type {string} */ b) => resized.every((from) => (a < from) === (b < from));
   for (const e of ordinary) {
     if (e.filled <= 0) continue;
     if (!council) { out.set(e.key, e.filled); continue; }
-    const size = Math.max(...ordinary.filter((o) => Math.abs(year(o.date) - year(e.date)) <= SIZE_WINDOW_YEARS).map((o) => o.filled));
+    const size = Math.max(...ordinary.filter((o) => sameSize(o.date, e.date) && Math.abs(year(o.date) - year(e.date)) <= SIZE_WINDOW_YEARS).map((o) => o.filled));
     if (e.filled >= WHOLE_COUNCIL_SHARE * size) out.set(e.key, size);
   }
   return out;
@@ -261,8 +264,9 @@ function candidatesOf(c) {
 /**
  * The by-election rows and every council's timeline, from all elections in date order.
  * @param {El[]} elections
- * @param {{ councils?: Set<string>, coOptions?: CoOption[] }} [opts] councils: units that are councils besides those
- *   whose elections say so (each council gets a timeline)
+ * @param {{ councils?: Set<string>, coOptions?: CoOption[], resized?: Map<string, readonly string[]> }} [opts] councils: units
+ *   that are councils besides those whose elections say so (each council gets a timeline); resized: a unit's dates of
+ *   a new size (wholeElections)
  * @returns {{ rows: ByElectionRow[], timelines: Map<string, TimelineEntry[]> }}
  */
 export function buildTables(elections, opts = {}) {
@@ -291,7 +295,7 @@ export function buildTables(elections, opts = {}) {
       date: el.date,
       filled: el.contests.filter((c) => !isByElectionContest(el, c)).reduce((s, c) => s + winnersOf(c).length, 0),
     })).filter((e) => e.filled > 0);
-    const whole = wholeElections(ordinary, isCouncil);
+    const whole = wholeElections(ordinary, isCouncil, opts.resized?.get(unit));
     /** @type {Map<string, Holder[]>} */
     const holders = new Map();
     /** @type {Map<string, boolean>} */
@@ -448,6 +452,28 @@ export const irishBaseName = (name) => String(name).replace(/ County Council$/, 
 
 /** @param {string} s */
 const slug = (s) => foldName(s).replace(/ /g, '-');
+
+/** @typedef {{ name: string, resized?: string[], dividedInto?: string[] }} IrishCouncilChange  data/elections/irish-council-changes.json */
+
+/**
+ * What the change list says of the units of the Republic's councils: the dates each had a new size,
+ * and the councils that replaced it.
+ * @param {readonly IrishCouncilChange[]} changes
+ * @param {Map<string, { name: string }>} units
+ * @returns {{ resized: Map<string, readonly string[]>, dividedInto: Map<string, readonly string[]> }}
+ */
+export function irishCouncilChanges(changes, units) {
+  /** @type {Map<string, readonly string[]>} */
+  const resized = new Map();
+  /** @type {Map<string, readonly string[]>} */
+  const dividedInto = new Map();
+  for (const [id, u] of units) {
+    const change = changes.find((c) => c.name === u.name);
+    if (change?.resized) resized.set(id, change.resized);
+    if (change?.dividedInto) dividedInto.set(id, change.dividedInto);
+  }
+  return { resized, dividedInto };
+}
 
 /**
  * The units of the Republic's councils, from the council names the source files print (by

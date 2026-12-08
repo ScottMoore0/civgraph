@@ -96,11 +96,26 @@ test('the Irish local elections of 1999 moved from 10 to 11 June: old map links 
   const own = renameElectionDatesInParams(new URLSearchParams({ election: 'local-authorities-of-ireland:1999-06-10:ardee', layers: 'election-local-authorities-of-ireland-1999-06-10' }));
   assert.equal(own.get('election'), 'local-authorities-of-ireland:1999-06-11:ardee');
   assert.equal(own.get('layers'), 'election-local-authorities-of-ireland-1999-06-11');
-  // The European election in Northern Ireland and the referendum stay under 10 June.
-  for (const key of ['european-parliament__1999-06-10', 'ireland-referendum__1999-06-10-recognition-for-local-government', 'ireland-european__1999-06-11']) {
+  // The European election in Northern Ireland stays under 10 June; a new key is not rewritten again.
+  for (const key of ['european-parliament__1999-06-10', 'ireland-referendum__1999-06-11-recognition-for-local-government', 'ireland-european__1999-06-11']) {
     assert.equal(renameElectionDatesInParams(new URLSearchParams({ election: key })).get('election'), key);
   }
   assert.equal(renameElectionDatesInParams(new URLSearchParams({ electionBody: 'European Parliament', electionDate: '1999-06-10' })).get('electionDate'), '1999-06-10');
+});
+
+test('the local government referendum of 1999 moved with them: every old form of a map link opens it', () => {
+  const [from, to] = ['1999-06-10-recognition-for-local-government', '1999-06-11-recognition-for-local-government'];
+  const params = renameElectionDatesInParams(new URLSearchParams({
+    election: `referendum-ireland:${from}:county-cavan`,
+    entity: `ireland-referendum__${from}`,
+    layers: `election-referendum-ireland-${from},election-ireland-referendum-${from}`,
+    electionBody: 'Referendum (Ireland)',
+    electionDate: from
+  }));
+  assert.equal(params.get('election'), `referendum-ireland:${to}:county-cavan`);
+  assert.equal(params.get('entity'), `ireland-referendum__${to}`);
+  assert.equal(params.get('layers'), `election-referendum-ireland-${to},election-ireland-referendum-${to}`);
+  assert.equal(params.get('electionDate'), to);
 });
 
 test('renamed election bodies: keys, layer ids and the electionBody parameter', () => {
