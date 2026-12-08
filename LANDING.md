@@ -12,7 +12,7 @@ Question 49 (the 35 empty entries of 1979) is research only: see the report, D:/
 5. No R2 upload is needed for this branch alone. Publishing needs the owner's yes.
 
 ## Architecture rules
-- Rules touched: R6 (the change of size and the division of Dublin County Council are data, data/elections/irish-council-changes.json, not code); R13 (old addresses and keys of the referendum answer: tests/functions/election-date-renames.test.mjs, tests/unit/url-compat.test.mjs; no page address holds a council's name)
+- Rules touched: R6 (the change of size and the division of Dublin County Council are data, data/elections/irish-council-changes.json, not code); R13 (old addresses and keys of the referendum answer: election-date-renames.test.mjs, url-compat.test.mjs; no page address holds a council's name)
 - Exceptions added: none; baseline entries added: none
 - check:architecture: passed in check:stream; baseline unchanged
 - R2 no copies: yes
@@ -20,6 +20,6 @@ Question 49 (the 35 empty entries of 1979) is research only: see the report, D:/
 - R4 one data door: yes
 - R8 cleanup beyond listeners (maps, workers, timers): yes (no page code changed)
 - R10 text keyed: yes (no interface text added)
-- R12 logic pure and tested: yes (tests/unit/elections-app-bodies-model.test.mjs)
+- R12 logic pure and tested: yes (elections-app-bodies-model.test.mjs)
 - New sources recorded in the holdings list: none used
 - Prototype deferrals (R14): none
