@@ -175,7 +175,7 @@ test('Gallagher and Barry keep the results-day label and spelling, with a note g
   const barry = warrenpoint.Constituency.countGroup.find((/** @type {any} */ r) => r.candidateName === 'P. Barry');
   assert.equal(barry.Party_As_Printed, 'Ind. Lab.');
   assert.equal(barry.Party_Name, 'Independent Labour');
-  assert.ok(warrenpoint.note.includes("'Patrick Berry, Thomas St.'") && warrenpoint.note.includes('5 May 1949, p. 5'));
+  assert.ok(warrenpoint.note.includes("'Patrick Berry ...'") && warrenpoint.note.includes('5 May 1949, p. 5'));
 });
 
 test('Hugh Speers (Magherafelt RD 1933) is held as the owner filed him on 19 Nov 2026', () => {

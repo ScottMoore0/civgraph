@@ -40,7 +40,7 @@ test('PIW-04 each split leaves two people, the published id on the larger record
     return ids[0];
   };
   for (const [kept, keptKey, splitKey] of [
-    [104556, '1637782', 'R. Dickson|UUP'], // Moore's Place / Sandy Row
+    [104556, '1637782', 'R. Dickson|UUP'], // the merchant / the removal contractor
     [100217, 'ei:1887', 'ei:9056'], // Thomas T Burke TD / Thomas Burke, Clann na Talmhan
     [103788, 'ei:2108', 'William Walsh||Mayo South 1943 Kiltimagh'],
   ]) {
