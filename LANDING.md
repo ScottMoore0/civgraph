@@ -1,35 +1,34 @@
-# LANDING: w50-stats-ni
+# LANDING: w50-stats-roi
 
-Branch `w50-stats-ni`, from main 10a17506f5, with `w50-stats-ui` (c0f3b1ec7f) merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-ni.md`.
+Branch `w50-stats-roi`, from main 10a17506f5, with `w50-stats-ui` c0f3b1ec7f (and main 3f63a52b2e) merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-roi.md`.
 
 ## What lands
-- `data/database/data-entries/ni.json`: 831 maps of 56 topics, and 37 of those topics' changes.
-- `scripts/ingest/census/`: `build_ni_stats.py` (step `ni-stats` of the census plugin), `ni_stats_sources.py`, `ni_stats_topics.py`, `verify_ni_stats.py`, `ni-stats-breaks.mjs`, and three data files.
-- The ni-stats unit test.
-
-The 101 CSVs are not in git: `data/census/` is ignored. Their hashes and sums are in `ni-stats-checks.json`.
+- `data/database/data-entries/roi.json`: 560 entries (500 for one census, 60 change maps), 67 topic slugs.
+- `scripts/ingest/census/build_roi_saps.py`, with its topics, its published figures and its report (`roi-saps-*.json`).
+- `scripts/ingest/census/build_roi_lea_cso_2022.py` and the map it makes, `roi-lea-cso-2022`: a variant of `roi-lea-2019` in `maps.json`, with its layer, feature index and label record.
+- `catalogue.source.json`: `roi-lea-cso-2022` is in `hidden`, so it is not in the Maps list. Nothing was added to `signedOff`.
+- `roi-census-maps.test.mjs`. `catalogue-row-model.test.mjs` counts one more hidden part (29 linked, 24 followed).
 
 ## Order
-1. Land `w50-stats-ui` first.
-2. Class limits. Some topics are also in `existing.json`, which gives them no `breaks`, and one topic must have one set at an area type. So 50 maps in `ni.json` have no limits yet. Add `breaks` to 63 entries of `existing.json` from `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-ni-existing-breaks.json` (id to limits), then run `python -P scripts/ingest/census/build_ni_stats.py`, which fills in ours. Tried here and undone: the rules and tests pass. Without this step all the maps work, but on those 50 the same colour can mean different figures in different censuses.
-3. `npm run build:data-entries`.
-4. **R2 upload, needs the owner's yes.** The maps read their CSVs from R2. Files: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-ni/` (101 files, 10.6 MB). Keys, SHA-256 and sizes: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-ni-upload.tsv`. All 101 keys answered 404 on 8 Dec 2026: nothing is overwritten. Upload before publishing.
-
-## With the other streams
-`joinedErrors` gives no errors over `existing`, `ni`, `roi`, `beyond` and `history` as they stood on 8 Dec.
+1. **Owner's yes** to the uploads, the new map and the 560 statistics (see the report).
+2. **R2 upload**, before this lands: 165 files, 126 MB, in `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-roi/`. Keys, sizes and SHA-256: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-roi-files.tsv`. All are new names; four of them, one of each kind, were asked for on R2 and gave 404.
+3. Land `w50-stats-ui`, then this branch, then `npm run build:data-entries` and the catalogue build.
+4. After step 3 the catalogue check refuses the 560 statistics until each has a `signedOff` entry. Add those only on the owner's word.
 
 ## Checks
-`npm run check:stream`: static checks pass; **1 unit test fails**, "every retired contest slug is gone from the sitemap" (`armagh-county-council-1967-06-01-killyman`). It fails the same way on `w50-stats-ui` and `w50-stats-beyond`. No full rebuild was run.
+`npm run check:stream` **fails on unit tests**: 2,743 pass, 9 fail. The static checks pass. The same 9 fail on `w50-stats-ui` c0f3b1ec7f without this branch: 4 import maps, 2 on interface text, 2 on the language build, and main's "every retired contest slug is gone from the sitemap". Run it again once that branch is finished.
+Also passing: `check:vector-promote-id`, the catalogue check (before the parts are joined), and this branch's tests. The part file also passes the joint rules with `existing`, `ni`, `beyond` and `history` as they stood on 8 Dec.
+Not done: the maps have not been looked at in a browser, because their files are not on R2.
 
 ## Architecture rules
-- Rules touched: R12 (joins and totals are tested); R13 (new ids only)
+- Rules touched: R6 (topics, columns and published figures are data, not code); R12 (joins and totals are tested); R13 (ids are only added).
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
-- R2 no copies: yes (class limits come from `@civgraph/map/statistic-classes.mjs`)
+- R2 no copies: yes
 - R3 real seams, no new dependencies: yes
 - R4 one data door: yes (no page code)
 - R8 cleanup beyond listeners (maps, workers, timers): not applicable
 - R10 text keyed: not applicable (no interface text)
-- R12 logic pure and tested: yes
-- New sources recorded in the holdings list: no, the list is private and in the main checkout; the report names the files to add
+- R12 logic pure and tested: the results are tested (totals, joins, files); the Python has no unit tests of its own
+- New sources recorded in the holdings list: none used (SAPS files and PxStat mirror already held)
 - Prototype deferrals (R14): none

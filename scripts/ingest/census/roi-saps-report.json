@@ -1,0 +1,1659 @@
+{
+ "tables": {
+  "2022 sa": {
+   "areas": 18919,
+   "people": 5149139,
+   "drawnOn": "roi-small-areas-2022",
+   "differsFromCountyTable": []
+  },
+  "2022 ed": {
+   "areas": 3420,
+   "people": 5149139,
+   "drawnOn": "eds-2022",
+   "differsFromCountyTable": []
+  },
+  "2022 lea": {
+   "areas": 166,
+   "people": 5149139,
+   "drawnOn": "roi-lea-cso-2022",
+   "differsFromCountyTable": []
+  },
+  "2022 county": {
+   "areas": 31,
+   "people": 5149139,
+   "drawnOn": "local-authorities-2024",
+   "differsFromCountyTable": []
+  },
+  "2016 county": {
+   "areas": 31,
+   "people": 4761865,
+   "drawnOn": "local-authorities-2014",
+   "differsFromCountyTable": []
+  },
+  "2016 lea": {
+   "areas": 137,
+   "people": 4761865,
+   "drawnOn": "roi-lea-2014",
+   "differsFromCountyTable": []
+  },
+  "2016 ed": {
+   "areas": 3409,
+   "people": 4761865,
+   "drawnOn": "eds-census-2011",
+   "differsFromCountyTable": []
+  },
+  "2011 county": {
+   "areas": 34,
+   "people": 4588252,
+   "drawnOn": "local-authorities-2008",
+   "differsFromCountyTable": []
+  },
+  "2011 lea": {
+   "areas": 171,
+   "people": 4588252,
+   "drawnOn": "roi-lea-2008",
+   "differsFromCountyTable": []
+  },
+  "2011 ed": {
+   "areas": 3409,
+   "people": 4588252,
+   "drawnOn": "eds-census-2011",
+   "differsFromCountyTable": []
+  },
+  "2011 sa": {
+   "areas": 18488,
+   "people": 4588252,
+   "drawnOn": "roi-small-areas-2011",
+   "differsFromCountyTable": []
+  },
+  "2016 sa": {
+   "areas": 18641,
+   "people": 4761865,
+   "drawnOn": "roi-small-areas-2011",
+   "differsFromCountyTable": []
+  }
+ },
+ "state": {
+  "population": {
+   "2022": [
+    5149139
+   ],
+   "2016": [
+    4761865
+   ],
+   "2011": [
+    4588252
+   ]
+  },
+  "population-density": {
+   "2022": [
+    5149139
+   ],
+   "2016": [
+    4761865
+   ],
+   "2011": [
+    4588252
+   ]
+  },
+  "female-share": {
+   "2022": [
+    2604590,
+    5149139,
+    0.5058
+   ],
+   "2016": [
+    2407437,
+    4761865,
+    0.5056
+   ],
+   "2011": [
+    2315553,
+    4588252,
+    0.5047
+   ]
+  },
+  "age-0-14": {
+   "2022": [
+    1012287,
+    5149139,
+    0.1966
+   ],
+   "2016": [
+    1006552,
+    4761865,
+    0.2114
+   ],
+   "2011": [
+    979590,
+    4588252,
+    0.2135
+   ]
+  },
+  "age-15-24": {
+   "2022": [
+    644771,
+    5149139,
+    0.1252
+   ],
+   "2016": [
+    576452,
+    4761865,
+    0.1211
+   ],
+   "2011": [
+    580250,
+    4588252,
+    0.1265
+   ]
+  },
+  "age-65-plus": {
+   "2022": [
+    776315,
+    5149139,
+    0.1508
+   ],
+   "2016": [
+    637567,
+    4761865,
+    0.1339
+   ],
+   "2011": [
+    535393,
+    4588252,
+    0.1167
+   ]
+  },
+  "households": {
+   "2022": [
+    1841152
+   ],
+   "2016": [
+    1702289
+   ],
+   "2011": [
+    1654208
+   ]
+  },
+  "household-size": {
+   "2022": [
+    5046681,
+    1841152,
+    2.741
+   ],
+   "2016": [
+    4676648,
+    1702289,
+    2.7473
+   ],
+   "2011": [
+    4510409,
+    1654208,
+    2.7266
+   ]
+  },
+  "one-person-households": {
+   "2022": [
+    425974,
+    1841152,
+    0.2314
+   ],
+   "2016": [
+    399815,
+    1702289,
+    0.2349
+   ],
+   "2011": [
+    392000,
+    1654208,
+    0.237
+   ]
+  },
+  "one-parent-families": {
+   "2022": [
+    219996,
+    885899,
+    0.2483
+   ],
+   "2016": [
+    218817,
+    862721,
+    0.2536
+   ],
+   "2011": [
+    215315,
+    834266,
+    0.2581
+   ]
+  },
+  "no-internet": {
+   "2022": [
+    159866,
+    1690914,
+    0.0945
+   ],
+   "2016": [
+    312982,
+    1644725,
+    0.1903
+   ],
+   "2011": [
+    426096,
+    1611011,
+    0.2645
+   ]
+  },
+  "home-owned": {
+   "2022": [
+    1210925,
+    1756493,
+    0.6894
+   ],
+   "2016": [
+    1147552,
+    1644663,
+    0.6977
+   ],
+   "2011": [
+    1149924,
+    1624712,
+    0.7078
+   ]
+  },
+  "home-rented-private": {
+   "2022": [
+    330632,
+    1756493,
+    0.1882
+   ],
+   "2016": [
+    309728,
+    1644663,
+    0.1883
+   ],
+   "2011": [
+    305377,
+    1624712,
+    0.188
+   ]
+  },
+  "home-rented-social": {
+   "2022": [
+    183072,
+    1756493,
+    0.1042
+   ],
+   "2016": [
+    159943,
+    1644663,
+    0.0972
+   ],
+   "2011": [
+    143975,
+    1624712,
+    0.0886
+   ]
+  },
+  "flats": {
+   "2022": [
+    240958,
+    1841152,
+    0.1309
+   ],
+   "2016": [
+    204145,
+    1680419,
+    0.1215
+   ],
+   "2011": [
+    183282,
+    1626427,
+    0.1127
+   ]
+  },
+  "built-before-1919": {
+   "2022": [
+    154290,
+    1793619,
+    0.086
+   ],
+   "2016": [
+    141200,
+    1583543,
+    0.0892
+   ],
+   "2011": [
+    149939,
+    1569798,
+    0.0955
+   ]
+  },
+  "vacant-dwellings": {
+   "2022": [
+    163433,
+    2112121,
+    0.0774
+   ],
+   "2016": [
+    183312,
+    2003645,
+    0.0915
+   ]
+  },
+  "holiday-homes": {
+   "2022": [
+    66956,
+    2112121,
+    0.0317
+   ],
+   "2016": [
+    62148,
+    2003645,
+    0.031
+   ]
+  },
+  "born-outside-ireland-uk": {
+   "2022": [
+    728384,
+    5084879,
+    0.1432
+   ],
+   "2016": [
+    533200,
+    4689921,
+    0.1137
+   ],
+   "2011": [
+    478143,
+    4525281,
+    0.1057
+   ]
+  },
+  "born-in-uk": {
+   "2022": [
+    289053,
+    5084879,
+    0.0568
+   ],
+   "2016": [
+    277206,
+    4689921,
+    0.0591
+   ],
+   "2011": [
+    288627,
+    4525281,
+    0.0638
+   ]
+  },
+  "non-irish": {
+   "2022": [
+    631785,
+    4915275,
+    0.1285
+   ],
+   "2016": [
+    535475,
+    4617988,
+    0.116
+   ],
+   "2011": [
+    544357,
+    4471500,
+    0.1217
+   ]
+  },
+  "white-irish": {
+   "2022": [
+    3893056,
+    4771703,
+    0.8159
+   ],
+   "2016": [
+    3854226,
+    4565902,
+    0.8441
+   ],
+   "2011": [
+    3821995,
+    4454957,
+    0.8579
+   ]
+  },
+  "irish-traveller": {
+   "2022": [
+    32949,
+    4771703,
+    0.0069
+   ],
+   "2016": [
+    30987,
+    4565902,
+    0.0068
+   ],
+   "2011": [
+    29495,
+    4454957,
+    0.0066
+   ]
+  },
+  "black": {
+   "2022": [
+    76245,
+    4771703,
+    0.016
+   ],
+   "2016": [
+    64639,
+    4565902,
+    0.0142
+   ],
+   "2011": [
+    65078,
+    4454957,
+    0.0146
+   ]
+  },
+  "asian": {
+   "2022": [
+    166206,
+    4771703,
+    0.0348
+   ],
+   "2016": [
+    98720,
+    4565902,
+    0.0216
+   ],
+   "2011": [
+    84690,
+    4454957,
+    0.019
+   ]
+  },
+  "catholic": {
+   "2022": [
+    3540412,
+    4803974,
+    0.737
+   ],
+   "2016": [
+    3729115,
+    4636591,
+    0.8043
+   ],
+   "2011": [
+    3861335,
+    4515338,
+    0.8552
+   ]
+  },
+  "no-religion": {
+   "2022": [
+    755455,
+    4803974,
+    0.1573
+   ],
+   "2016": [
+    468421,
+    4636591,
+    0.101
+   ],
+   "2011": [
+    269811,
+    4515338,
+    0.0598
+   ]
+  },
+  "irish-speakers": {
+   "2022": [
+    1873997,
+    4633025,
+    0.4045
+   ],
+   "2016": [
+    1761420,
+    4429365,
+    0.3977
+   ],
+   "2011": [
+    1774437,
+    4281749,
+    0.4144
+   ]
+  },
+  "irish-daily": {
+   "2022": [
+    71968,
+    4633025,
+    0.0155
+   ],
+   "2016": [
+    73803,
+    4429365,
+    0.0167
+   ]
+  },
+  "other-language-home": {
+   "2022": [
+    751507,
+    5084879,
+    0.1478
+   ],
+   "2016": [
+    612018,
+    4689921,
+    0.1305
+   ],
+   "2011": [
+    514068,
+    4525281,
+    0.1136
+   ]
+  },
+  "good-health": {
+   "2022": [
+    4268021,
+    4802315,
+    0.8887
+   ],
+   "2016": [
+    4144011,
+    4603351,
+    0.9002
+   ],
+   "2011": [
+    4050637,
+    4488429,
+    0.9025
+   ]
+  },
+  "disability": {
+   "2022": [
+    1109557,
+    5149139,
+    0.2155
+   ],
+   "2016": [
+    643131,
+    4761865,
+    0.1351
+   ],
+   "2011": [
+    595335,
+    4588252,
+    0.1298
+   ]
+  },
+  "carers": {
+   "2022": [
+    299128,
+    5149139,
+    0.0581
+   ],
+   "2016": [
+    195263,
+    4761865,
+    0.041
+   ],
+   "2011": [
+    187112,
+    4588252,
+    0.0408
+   ]
+  },
+  "primary-education": {
+   "2022": [
+    332499,
+    3164318,
+    0.1051
+   ],
+   "2016": [
+    386498,
+    2898384,
+    0.1333
+   ],
+   "2011": [
+    456896,
+    2863619,
+    0.1596
+   ]
+  },
+  "degree": {
+   "2022": [
+    868151,
+    3164318,
+    0.2744
+   ],
+   "2016": [
+    644159,
+    2898384,
+    0.2222
+   ],
+   "2011": [
+    518015,
+    2863619,
+    0.1809
+   ]
+  },
+  "at-work": {
+   "2022": [
+    2320297,
+    4136852,
+    0.5609
+   ],
+   "2016": [
+    2006641,
+    3755313,
+    0.5343
+   ],
+   "2011": [
+    1807360,
+    3608662,
+    0.5008
+   ]
+  },
+  "unemployed": {
+   "2022": [
+    210802,
+    2531099,
+    0.0833
+   ],
+   "2016": [
+    297396,
+    2304037,
+    0.1291
+   ],
+   "2011": [
+    424843,
+    2232203,
+    0.1903
+   ]
+  },
+  "farming": {
+   "2022": [
+    82228,
+    2320297,
+    0.0354
+   ],
+   "2016": [
+    89116,
+    2006641,
+    0.0444
+   ],
+   "2011": [
+    91526,
+    1807360,
+    0.0506
+   ]
+  },
+  "commute-car": {
+   "2022": [
+    1284147,
+    2129866,
+    0.6029
+   ],
+   "2016": [
+    1229966,
+    1877019,
+    0.6553
+   ]
+  },
+  "commute-public-transport": {
+   "2022": [
+    179980,
+    2129866,
+    0.0845
+   ],
+   "2016": [
+    174569,
+    1877019,
+    0.093
+   ]
+  },
+  "commute-walk-cycle": {
+   "2022": [
+    238782,
+    2129866,
+    0.1121
+   ],
+   "2016": [
+    231917,
+    1877019,
+    0.1236
+   ]
+  },
+  "work-from-home": {
+   "2022": [
+    259467,
+    2129866,
+    0.1218
+   ],
+   "2016": [
+    94955,
+    1877019,
+    0.0506
+   ]
+  },
+  "long-journey": {
+   "2022": [
+    276264,
+    2844691,
+    0.0971
+   ],
+   "2016": [
+    246299,
+    2742651,
+    0.0898
+   ],
+   "2011": [
+    191583,
+    2542156,
+    0.0754
+   ]
+  },
+  "no-car": {
+   "2022": [
+    245455,
+    1705402,
+    0.1439
+   ],
+   "2016": [
+    257567,
+    1647316,
+    0.1564
+   ],
+   "2011": [
+    289722,
+    1649408,
+    0.1757
+   ]
+  }
+ },
+ "smallAreas2016": {
+  "published": 18641,
+  "map2011": 18488,
+  "sameInBoth": 18247,
+  "mapAreasSharingAFigure": 100,
+  "mapAreasWithNoFigure": [
+   "267106017"
+  ],
+  "publishedNotDrawn": [
+   "267134026"
+  ],
+  "peopleNotDrawn": 221
+ },
+ "publishedFiguresMatched": 279,
+ "county2016On2019Boundaries": {
+  "peopleMoved": {
+   "Cork County": -85196,
+   "Cork City": 85196
+  },
+  "total": 4761865,
+  "populationOnly": [
+   "Cork City",
+   "Cork County"
+  ]
+ },
+ "ed2016To2022": {
+  "published2016": 3409,
+  "published2022": 3420,
+  "sameCsoArea": 3362,
+  "outlineDiffers": 31,
+  "countDiffers": 278,
+  "compared": 3053,
+  "shareOfPeople2022": 0.8974
+ },
+ "lea2016To2022": {
+  "published2022": 166,
+  "sameAs2019": 139,
+  "addedUpFromEds": 13,
+  "edSumEqualsPublished": 37,
+  "edSumDiffersFromPublished": [],
+  "populationOnly": [
+   "Bantry-West Cork, Cork County",
+   "Carrigaline, Cork County",
+   "Cobh, Cork County",
+   "Cork City North East, Cork City",
+   "Cork City North West, Cork City",
+   "Cork City South Central, Cork City",
+   "Cork City South East, Cork City",
+   "Cork City South West, Cork City",
+   "Fermoy, Cork County",
+   "Kanturk, Cork County",
+   "Macroom, Cork County",
+   "Mallow, Cork County",
+   "Midleton, Cork County",
+   "Skibbereen-West Cork, Cork County"
+  ],
+  "noFigure": [
+   "Blackrock, Dún Laoghaire-Rathdown",
+   "Cabra-Glasnevin, Dublin City",
+   "Clondalkin, South Dublin",
+   "Dundalk South, Louth",
+   "Dundalk-Carlingford, Louth",
+   "Dundrum, Dún Laoghaire-Rathdown",
+   "Dún Laoghaire, Dún Laoghaire-Rathdown",
+   "Glencullen-Sandyford, Dún Laoghaire-Rathdown",
+   "Howth-Malahide, Fingal",
+   "Killiney-Shankill, Dún Laoghaire-Rathdown",
+   "Rosslare, Wexford",
+   "South West Inner City, Dublin City",
+   "Tallaght Central, South Dublin",
+   "Tallaght South, South Dublin",
+   "Wexford, Wexford"
+  ]
+ },
+ "files": {
+  "data/census/derived/roi/census-2011-2016-county-change.csv": {
+   "rows": 31,
+   "bytes": 8076,
+   "sha256": "0d39ef4ba94dabd0c989f07a0c2c2e284ecde6d00425d4766b9876101bb8cda0"
+  },
+  "data/census/derived/roi/census-2011-2016-ed-change.csv": {
+   "rows": 3409,
+   "bytes": 724668,
+   "sha256": "a4a8590279e000b92173cebce6976f7a30f650625657713757e1994afd6daf4b"
+  },
+  "data/census/derived/roi/census-2011-2016-sa-change.csv": {
+   "rows": 18487,
+   "bytes": 1311706,
+   "sha256": "d431724a332b9c45a27340f6a128e6be0b797b67643eb4dd8867554f1eae44d0"
+  },
+  "data/census/derived/roi/census-2011-county-age.csv": {
+   "rows": 34,
+   "bytes": 2024,
+   "sha256": "c3a3e2b0fa7f32bb46d6d38f5c4df8171a67a185a3524e108408736cb29ddee1"
+  },
+  "data/census/derived/roi/census-2011-county-birthplace.csv": {
+   "rows": 34,
+   "bytes": 1588,
+   "sha256": "724093a57d6d029c981bb687e4eb4cf1430e1ed67adf0b19229dabb13dc28ca4"
+  },
+  "data/census/derived/roi/census-2011-county-education.csv": {
+   "rows": 34,
+   "bytes": 1816,
+   "sha256": "30298c0208c48268694f5b64365f5ba88baa8d97d47d2e16cd7420f0435202f0"
+  },
+  "data/census/derived/roi/census-2011-county-ethnicity.csv": {
+   "rows": 34,
+   "bytes": 2395,
+   "sha256": "c66349aaa778797fc03fc81f9f40733daa30e30847a7bd5aaf9f2e1ea219794d"
+  },
+  "data/census/derived/roi/census-2011-county-health.csv": {
+   "rows": 34,
+   "bytes": 2411,
+   "sha256": "862bd9a9b24f07d9fdb164492fa2f429ee44bd916d27354f5c92d07472cd0413"
+  },
+  "data/census/derived/roi/census-2011-county-households.csv": {
+   "rows": 34,
+   "bytes": 3276,
+   "sha256": "0bd820135c11e102cbcb5509ea6d78e23b609a0c2ceb2e018b5dd1dc22ae492a"
+  },
+  "data/census/derived/roi/census-2011-county-housing.csv": {
+   "rows": 34,
+   "bytes": 3603,
+   "sha256": "68d7164d6ffb4b06768ea9de1e810608500c06e0ac3047ab881f7b5977a5f1a5"
+  },
+  "data/census/derived/roi/census-2011-county-identity.csv": {
+   "rows": 34,
+   "bytes": 1422,
+   "sha256": "10220a21bb62337cedec05c3783d1e44838caa3a2f3db6c28b06dbf6fba2dc1a"
+  },
+  "data/census/derived/roi/census-2011-county-language.csv": {
+   "rows": 34,
+   "bytes": 2063,
+   "sha256": "b57ce819a909b49ccca0b0ce9a59c7a04d384c9461ab62bb21686f814d520dd5"
+  },
+  "data/census/derived/roi/census-2011-county-population.csv": {
+   "rows": 34,
+   "bytes": 1989,
+   "sha256": "79924df2e21c894afe291fd43dced3d806ad554d51d29e2f32dfc45e474ad6e4"
+  },
+  "data/census/derived/roi/census-2011-county-religion.csv": {
+   "rows": 34,
+   "bytes": 1803,
+   "sha256": "3befd1ed4bee37130357b1c563e1fb3821d25855d3fefa965cb88c08724c6544"
+  },
+  "data/census/derived/roi/census-2011-county-travel.csv": {
+   "rows": 34,
+   "bytes": 1993,
+   "sha256": "c05733642b50797d2c073b5a64e7ece078d3724c0f6f639232194dc4c01a835d"
+  },
+  "data/census/derived/roi/census-2011-county-work.csv": {
+   "rows": 34,
+   "bytes": 2416,
+   "sha256": "532dc6fdfd3fbafc8c78b3abc3fba62ce3491a6013ac369eec412b4cf7f455ad"
+  },
+  "data/census/derived/roi/census-2011-ed-age.csv": {
+   "rows": 3409,
+   "bytes": 209119,
+   "sha256": "1d0763a0fc8c33c747e73be485e45d774026753830b97bef7af42c11f42cc630"
+  },
+  "data/census/derived/roi/census-2011-ed-birthplace.csv": {
+   "rows": 3409,
+   "bytes": 173084,
+   "sha256": "224a06fec4657c065ed1f3a9bd740678d84ecebbdf231daba7ec599356cb86dd"
+  },
+  "data/census/derived/roi/census-2011-ed-education.csv": {
+   "rows": 3409,
+   "bytes": 188081,
+   "sha256": "c2a925c87eb3fc945417d28b2cacc03d3b7867c759affda7b22bc8ab32852545"
+  },
+  "data/census/derived/roi/census-2011-ed-ethnicity.csv": {
+   "rows": 3409,
+   "bytes": 227359,
+   "sha256": "3133cb969128ccc8d55fe943443ffaae7bafc12927639bbbb655ea56d3b4916c"
+  },
+  "data/census/derived/roi/census-2011-ed-health.csv": {
+   "rows": 3409,
+   "bytes": 230979,
+   "sha256": "cf0f3f7a354daaa89fe56236c3dd9fcf2c15c068a9ddb5e1cb543fe16346bdb5"
+  },
+  "data/census/derived/roi/census-2011-ed-households.csv": {
+   "rows": 3409,
+   "bytes": 284820,
+   "sha256": "a33532f70fa5131083ac30c77fdf4fe9fed9b50358836be624e37dca9b3decdb"
+  },
+  "data/census/derived/roi/census-2011-ed-housing.csv": {
+   "rows": 3409,
+   "bytes": 298312,
+   "sha256": "ae9f9f5e920bac4733eff9171e2bf3b21bed7b0f97a9d1c01a117ab28cdb1b46"
+  },
+  "data/census/derived/roi/census-2011-ed-identity.csv": {
+   "rows": 3409,
+   "bytes": 157016,
+   "sha256": "c98c7add997b23d9f3bdbaa211f146f9c3473581c2352de0ce5289a9102a5cf1"
+  },
+  "data/census/derived/roi/census-2011-ed-language.csv": {
+   "rows": 3409,
+   "bytes": 202250,
+   "sha256": "5af96e9d7faa2d91f4444a427acc94f5d114c35bf0fc33fb77b023a1a0266d00"
+  },
+  "data/census/derived/roi/census-2011-ed-population.csv": {
+   "rows": 3409,
+   "bytes": 210400,
+   "sha256": "999345900be0d52f46572399664e8128121558deafa02c76f01b0f132ef6d75f"
+  },
+  "data/census/derived/roi/census-2011-ed-religion.csv": {
+   "rows": 3409,
+   "bytes": 187530,
+   "sha256": "112fb7c6e3dbe73d1de8d85e25879b86b4a29df3149ea85e00e1c781fb696f1d"
+  },
+  "data/census/derived/roi/census-2011-ed-travel.csv": {
+   "rows": 3409,
+   "bytes": 196385,
+   "sha256": "7484f033ddc00baa0729591a63095230ae12f5dd898a583e54baf787fa44cc69"
+  },
+  "data/census/derived/roi/census-2011-ed-work.csv": {
+   "rows": 3409,
+   "bytes": 234892,
+   "sha256": "1492a868943232cfce60b908cf45a0b7426ec92048827483630597a926041d13"
+  },
+  "data/census/derived/roi/census-2011-lea-age.csv": {
+   "rows": 171,
+   "bytes": 8863,
+   "sha256": "ffaab746a5f999223527d5101f1de29e06d90e86ef09a4fd4c0b81d1b662b502"
+  },
+  "data/census/derived/roi/census-2011-lea-birthplace.csv": {
+   "rows": 171,
+   "bytes": 6829,
+   "sha256": "c7cae1cb6b02e96cf432ad2dc7f57b2ae8d8aa73ac6cb14eb189e1a1ffac0ddc"
+  },
+  "data/census/derived/roi/census-2011-lea-education.csv": {
+   "rows": 171,
+   "bytes": 7796,
+   "sha256": "97f1080f3d47419801443a91f6b378afffab51e8e376219a1d9ec26cb0fd2b3a"
+  },
+  "data/census/derived/roi/census-2011-lea-ethnicity.csv": {
+   "rows": 171,
+   "bytes": 10282,
+   "sha256": "04e4140e489a6053a154b05d5c50861c25f1c392a93274f4ebc7c444b7a5adae"
+  },
+  "data/census/derived/roi/census-2011-lea-health.csv": {
+   "rows": 171,
+   "bytes": 10514,
+   "sha256": "93bab799bc9f05524357a7e07370946a0fada06bac06a93243877e2c0cae30bf"
+  },
+  "data/census/derived/roi/census-2011-lea-households.csv": {
+   "rows": 171,
+   "bytes": 14050,
+   "sha256": "3525d46c2a25fe3d47d7ea0460c59c99cbad0071fc58f434ababde502fc1ac2c"
+  },
+  "data/census/derived/roi/census-2011-lea-housing.csv": {
+   "rows": 171,
+   "bytes": 15332,
+   "sha256": "d097a8d28d980992f4879802d3019444dd72b4e51c77f016bf07e2f24529b540"
+  },
+  "data/census/derived/roi/census-2011-lea-identity.csv": {
+   "rows": 171,
+   "bytes": 6024,
+   "sha256": "f7d5cf3ef13ec812e8bb8afe818ffc52a8ef38d572fc096390df932f8656a86f"
+  },
+  "data/census/derived/roi/census-2011-lea-language.csv": {
+   "rows": 171,
+   "bytes": 8852,
+   "sha256": "35d59de091e643b573dee9704ea08d18a4176c4c11096f5ca847344fdf0c54c3"
+  },
+  "data/census/derived/roi/census-2011-lea-population.csv": {
+   "rows": 171,
+   "bytes": 8640,
+   "sha256": "b4c384b3a559c45ded51c4d179c1e0c0abda8997784b6960ff559a1583428ac5"
+  },
+  "data/census/derived/roi/census-2011-lea-religion.csv": {
+   "rows": 171,
+   "bytes": 7763,
+   "sha256": "a590df9bdc529154cb4f7a34c6fb12687360b90e1e99edd72d88c073cbde96ac"
+  },
+  "data/census/derived/roi/census-2011-lea-travel.csv": {
+   "rows": 171,
+   "bytes": 8475,
+   "sha256": "4ed794159b687eecb82494b22973d9c617118cfe979426e8111a7c3c7a8a5a95"
+  },
+  "data/census/derived/roi/census-2011-lea-work.csv": {
+   "rows": 171,
+   "bytes": 10518,
+   "sha256": "2e7d514490ba7581229c5cd0e6d93c803f802ccfa6dc1d3ecb7c7969aef37b32"
+  },
+  "data/census/derived/roi/census-2011-sa-age.csv": {
+   "rows": 18488,
+   "bytes": 1382732,
+   "sha256": "e352a0443ad2b8a363ee9c195407d7e4bc324cf00925bad020e2fa58d2abac31"
+  },
+  "data/census/derived/roi/census-2011-sa-birthplace.csv": {
+   "rows": 18488,
+   "bytes": 1213495,
+   "sha256": "9ccc65e3c2204ce7a23a4de5ff09661be15b6536bd3147ba55fe25d387530715"
+  },
+  "data/census/derived/roi/census-2011-sa-education.csv": {
+   "rows": 18488,
+   "bytes": 1273955,
+   "sha256": "fd082faa1f85c684676954f8949c99785bd0cae213710473ce65ba872b9092c3"
+  },
+  "data/census/derived/roi/census-2011-sa-ethnicity.csv": {
+   "rows": 18488,
+   "bytes": 1499510,
+   "sha256": "6cbeadd2ced1d6c12bf951e3486d45fd4ebc14ec50ba99b0dbd9848d63e4b778"
+  },
+  "data/census/derived/roi/census-2011-sa-health.csv": {
+   "rows": 18488,
+   "bytes": 1497260,
+   "sha256": "478b447fa62bdcec5ec3e3cb1fcb040fde372b0cd323f32a9de167b394fe1670"
+  },
+  "data/census/derived/roi/census-2011-sa-households.csv": {
+   "rows": 18488,
+   "bytes": 1749174,
+   "sha256": "bd9fc88dee112ced647df26eca7d4ec987ad67c02ed2c1cb6112656860d4315f"
+  },
+  "data/census/derived/roi/census-2011-sa-housing.csv": {
+   "rows": 18488,
+   "bytes": 1819373,
+   "sha256": "ed8cc190a3320d98a928bec75428fd6da9c8898b8f75920a0e5f6f7c0983396b"
+  },
+  "data/census/derived/roi/census-2011-sa-identity.csv": {
+   "rows": 18488,
+   "bytes": 1128377,
+   "sha256": "de90e61008bd10dfcf86a186fd5e64d403cfcdcfcc964bf633f2b116387bc630"
+  },
+  "data/census/derived/roi/census-2011-sa-language.csv": {
+   "rows": 18488,
+   "bytes": 1356252,
+   "sha256": "aa1da114f52ce1138cfd2bc42ac692a7be8ae5a47a673ed46d57e90e3cbcc168"
+  },
+  "data/census/derived/roi/census-2011-sa-population.csv": {
+   "rows": 18488,
+   "bytes": 1418257,
+   "sha256": "5ea15bb0a839603398f1be3ad2c40ed16d6f75cc7b786cdad97c92a3efb99fa4"
+  },
+  "data/census/derived/roi/census-2011-sa-religion.csv": {
+   "rows": 18488,
+   "bytes": 1285296,
+   "sha256": "e434a2066d18d5230719915957e630082657ba46e4e155a1747bfb18ead8859f"
+  },
+  "data/census/derived/roi/census-2011-sa-travel.csv": {
+   "rows": 18488,
+   "bytes": 1310893,
+   "sha256": "48472900a2d82c6872dee159cc5ca99165f531129a82cf1c563be41d50730ce4"
+  },
+  "data/census/derived/roi/census-2011-sa-work.csv": {
+   "rows": 18488,
+   "bytes": 1505988,
+   "sha256": "cb58b46ae876a6aa7b565b499d7d0914e7a42c3c4ffff44b60da48e495a3a558"
+  },
+  "data/census/derived/roi/census-2016-2022-county-change.csv": {
+   "rows": 31,
+   "bytes": 6043,
+   "sha256": "39f26e256dec04dbe7c55bddeaf11db9c99e6e161d67bdb4385ae0a90fc83688"
+  },
+  "data/census/derived/roi/census-2016-2022-ed-change.csv": {
+   "rows": 3420,
+   "bytes": 703590,
+   "sha256": "588f85f1e83854915778321507472c082bf4ac2e4beddcb9a28fd3109c0247c3"
+  },
+  "data/census/derived/roi/census-2016-2022-lea-change.csv": {
+   "rows": 166,
+   "bytes": 35147,
+   "sha256": "c5791c25b358c4626d1b75622e576bbb7b051c256a9b3e55e91aabc33a50cde6"
+  },
+  "data/census/derived/roi/census-2016-county-age.csv": {
+   "rows": 31,
+   "bytes": 2763,
+   "sha256": "60298e4599495d953acd4211b0a2af2a75ae244e28d6dfb6141c2c1b29b5c34d"
+  },
+  "data/census/derived/roi/census-2016-county-birthplace.csv": {
+   "rows": 31,
+   "bytes": 2360,
+   "sha256": "3363cd5d34454b1728cc2522b0f02854bd268b1384e6e9c8bedb0634595b8f58"
+  },
+  "data/census/derived/roi/census-2016-county-education.csv": {
+   "rows": 31,
+   "bytes": 2567,
+   "sha256": "f9c80e107e1bc36c0c0894ecd05dea6081ceaa6d71abd3e8bd7b90dbbff1f909"
+  },
+  "data/census/derived/roi/census-2016-county-ethnicity.csv": {
+   "rows": 31,
+   "bytes": 3113,
+   "sha256": "d6e6abec3de678ca23db61f971a5f23900c2bf6f42bf44153cad657ad54b9c72"
+  },
+  "data/census/derived/roi/census-2016-county-health.csv": {
+   "rows": 31,
+   "bytes": 3122,
+   "sha256": "d03f7c237121b39989e0b3d89db6878170bf702c07e9e41aaca031f56bb1ed29"
+  },
+  "data/census/derived/roi/census-2016-county-households.csv": {
+   "rows": 31,
+   "bytes": 3910,
+   "sha256": "74215a3d51c986ee93991611e7cead699b1fe37a456f9be51baefb839c1de660"
+  },
+  "data/census/derived/roi/census-2016-county-housing.csv": {
+   "rows": 31,
+   "bytes": 5032,
+   "sha256": "188941e58a9514065b84152e02c0d5ffc41b4cd926d6e6a9168785a134fd0cdf"
+  },
+  "data/census/derived/roi/census-2016-county-identity.csv": {
+   "rows": 31,
+   "bytes": 2205,
+   "sha256": "76dbde0d825b2e6002df2ccd14d19d9ab9c0cbb3769e9e3bb268843e532ea030"
+  },
+  "data/census/derived/roi/census-2016-county-language.csv": {
+   "rows": 31,
+   "bytes": 3103,
+   "sha256": "7a3656e16d51075b7284370daf9c4f39f31de28bb0e1d12df8f09e243c830b03"
+  },
+  "data/census/derived/roi/census-2016-county-population.csv": {
+   "rows": 31,
+   "bytes": 2719,
+   "sha256": "703077bd88304acb8cf6e501c867e6a390a2482004dd81ebb074da1fb40a6ac5"
+  },
+  "data/census/derived/roi/census-2016-county-religion.csv": {
+   "rows": 31,
+   "bytes": 2571,
+   "sha256": "2897fd095fe2fb362bb1f019dc9a1d76d85c5cf79330a1cc986e5359e3931ad7"
+  },
+  "data/census/derived/roi/census-2016-county-travel.csv": {
+   "rows": 31,
+   "bytes": 4448,
+   "sha256": "85ad88e3666dac715869c76175d2e00a054e09b8946e996c88a4ab4879e33ae9"
+  },
+  "data/census/derived/roi/census-2016-county-work.csv": {
+   "rows": 31,
+   "bytes": 3105,
+   "sha256": "ddd596f38a452519b75666377d5f53849aceb7adc472021fd8a4a2898c8319b0"
+  },
+  "data/census/derived/roi/census-2016-ed-age.csv": {
+   "rows": 3409,
+   "bytes": 209544,
+   "sha256": "9400ad11b6ebceba7a7d6cbac1c35640b364cb6ded10b7c9f00dd3f33b3103a6"
+  },
+  "data/census/derived/roi/census-2016-ed-birthplace.csv": {
+   "rows": 3409,
+   "bytes": 173167,
+   "sha256": "3b20cbf483c0785b5bcf3e5b2a5ae3d9707675f9be0a8bbe2bc23d9cd2aee643"
+  },
+  "data/census/derived/roi/census-2016-ed-education.csv": {
+   "rows": 3409,
+   "bytes": 188930,
+   "sha256": "e46c7b133be21b17377b6304db57e1385b8eb045e14ab9692731864389325563"
+  },
+  "data/census/derived/roi/census-2016-ed-ethnicity.csv": {
+   "rows": 3409,
+   "bytes": 228028,
+   "sha256": "0c822e5a6ab21a862f7a87e27fa1471d9a1b38aec2d34f4da33930506fa0470d"
+  },
+  "data/census/derived/roi/census-2016-ed-health.csv": {
+   "rows": 3409,
+   "bytes": 231718,
+   "sha256": "9ad4110615ebb6162eafda90d7302b4be46b9195a875fdec5739e28473ce7ffa"
+  },
+  "data/census/derived/roi/census-2016-ed-households.csv": {
+   "rows": 3409,
+   "bytes": 284692,
+   "sha256": "1f57b221ccaca57b69a02084048dbcd7546121e5149cba5ceeba47ed935dbc39"
+  },
+  "data/census/derived/roi/census-2016-ed-housing.csv": {
+   "rows": 3409,
+   "bytes": 360933,
+   "sha256": "67cdcf7da3fbbf18bba83e225c4d39ab97347b099fa0f31b91b9d0a19dcca03d"
+  },
+  "data/census/derived/roi/census-2016-ed-identity.csv": {
+   "rows": 3409,
+   "bytes": 157047,
+   "sha256": "7259fdf298d4294903ada63fc0ea584ce5aa270d2f2eaea2f099e8e2d004856b"
+  },
+  "data/census/derived/roi/census-2016-ed-language.csv": {
+   "rows": 3409,
+   "bytes": 224943,
+   "sha256": "288f8b8280635bab359d1d4076445a17a71c9b9856ef748b69ae6e059ed6ba2f"
+  },
+  "data/census/derived/roi/census-2016-ed-population.csv": {
+   "rows": 3409,
+   "bytes": 210455,
+   "sha256": "6c4c293e7ea38ea29737d41c4013d5c24c5cc46c54a4152fee1ef21422a436dc"
+  },
+  "data/census/derived/roi/census-2016-ed-religion.csv": {
+   "rows": 3409,
+   "bytes": 189223,
+   "sha256": "afd60ff8ee5989c844db7f68bc344fc5f32e424cd04ddffe7fec272216c8ed8b"
+  },
+  "data/census/derived/roi/census-2016-ed-travel.csv": {
+   "rows": 3409,
+   "bytes": 319285,
+   "sha256": "1baeef4bb7fed8bc19dac680be7a8448153fa93b180e014b57af2b2432fa1431"
+  },
+  "data/census/derived/roi/census-2016-ed-work.csv": {
+   "rows": 3409,
+   "bytes": 233217,
+   "sha256": "83967a88e9701caa61c9c3df56c6197494101b8b70668c1cdad4d5353944c408"
+  },
+  "data/census/derived/roi/census-2016-lea-age.csv": {
+   "rows": 137,
+   "bytes": 11505,
+   "sha256": "4f0dee9422a69e19f6a134dc8181925f1a3fc49091151f4921cb1e87ebfdab1e"
+  },
+  "data/census/derived/roi/census-2016-lea-birthplace.csv": {
+   "rows": 137,
+   "bytes": 9912,
+   "sha256": "6afded561338f47c9c7d35235c452a75bab90fae82eb8af5c04424d3b3de7204"
+  },
+  "data/census/derived/roi/census-2016-lea-education.csv": {
+   "rows": 137,
+   "bytes": 10736,
+   "sha256": "e326236fd2e0d539d84ffef27be34695da3f213b0a752a6adcdb23e05d5ef964"
+  },
+  "data/census/derived/roi/census-2016-lea-ethnicity.csv": {
+   "rows": 137,
+   "bytes": 12765,
+   "sha256": "ed179532c53fafae5a60a00ad0e885bfc39c24acfb1fd30a4f9b8376fcfdfa0a"
+  },
+  "data/census/derived/roi/census-2016-lea-health.csv": {
+   "rows": 137,
+   "bytes": 12910,
+   "sha256": "44d920bb7e0f4f8fe363917ce5682a34a60a9190412f4f7172f7397646768ca1"
+  },
+  "data/census/derived/roi/census-2016-lea-households.csv": {
+   "rows": 137,
+   "bytes": 15829,
+   "sha256": "297d89cdf851075e551ebae62311020927ea543fc47ef142ec6537212357b5f3"
+  },
+  "data/census/derived/roi/census-2016-lea-housing.csv": {
+   "rows": 137,
+   "bytes": 20127,
+   "sha256": "7001a9873aca641c494f33d8ef24b9f860e16151683181c9aa05e498c8374960"
+  },
+  "data/census/derived/roi/census-2016-lea-identity.csv": {
+   "rows": 137,
+   "bytes": 9233,
+   "sha256": "f135d4be9a545ea59d569c50d12624d17aa1040336eea3d7212627e4f855e646"
+  },
+  "data/census/derived/roi/census-2016-lea-language.csv": {
+   "rows": 137,
+   "bytes": 12727,
+   "sha256": "27122f7624e28c57caeb70516a46917753864934fb089bd1a8f432cdf76b3dca"
+  },
+  "data/census/derived/roi/census-2016-lea-population.csv": {
+   "rows": 137,
+   "bytes": 11516,
+   "sha256": "1f5fadc998b788d722e334bb6e6ae8b25987df434ae4d742c8b2e74384a04526"
+  },
+  "data/census/derived/roi/census-2016-lea-religion.csv": {
+   "rows": 137,
+   "bytes": 10741,
+   "sha256": "b54229020c959a4c393cb68307a714302071df424271b5cae14e4f324c9c551a"
+  },
+  "data/census/derived/roi/census-2016-lea-travel.csv": {
+   "rows": 137,
+   "bytes": 17813,
+   "sha256": "6bff9e9625bef0cca1f2e2f8be16d8d72bb747992140fd2bf0f8e234d507770d"
+  },
+  "data/census/derived/roi/census-2016-lea-work.csv": {
+   "rows": 137,
+   "bytes": 12936,
+   "sha256": "4739e9e10b03c46e7777dbf159e92c11dd86f0d8be8c39bc40f3ff310964e27f"
+  },
+  "data/census/derived/roi/census-2016-sa-age.csv": {
+   "rows": 18487,
+   "bytes": 1579490,
+   "sha256": "ea4ece3a49179ab72acfe54c0b603c8c15b737547aa9ef284a1558fff0615f66"
+  },
+  "data/census/derived/roi/census-2016-sa-birthplace.csv": {
+   "rows": 18487,
+   "bytes": 1408859,
+   "sha256": "f88da5ba74e5f8ca67a0ac30fa2fa3f1cc77cb1768bc66a8307aeb507b47bdd7"
+  },
+  "data/census/derived/roi/census-2016-sa-education.csv": {
+   "rows": 18487,
+   "bytes": 1472631,
+   "sha256": "906b1e30c809bb5498ddacd87a227f811ba79fbd09a0fdec2c0c7097a6c67a41"
+  },
+  "data/census/derived/roi/census-2016-sa-ethnicity.csv": {
+   "rows": 18487,
+   "bytes": 1696679,
+   "sha256": "13fd102d1c6e04ac2ecf4a2d3af29170393f42cd16d116b852bb4a8465176bac"
+  },
+  "data/census/derived/roi/census-2016-sa-health.csv": {
+   "rows": 18487,
+   "bytes": 1696167,
+   "sha256": "3f845002bc73c43dae15800be5f21227c11133f722f81df76ccfbf96ea4f3a0b"
+  },
+  "data/census/derived/roi/census-2016-sa-households.csv": {
+   "rows": 18487,
+   "bytes": 1942271,
+   "sha256": "38ea19b1213790831a00fae28acdd6dce9be974339e2e8000816e871b413ba77"
+  },
+  "data/census/derived/roi/census-2016-sa-housing.csv": {
+   "rows": 18487,
+   "bytes": 2323644,
+   "sha256": "059dbb831349d5368c65b822bbfe13665717157d98df364ddc51fb33cad1c238"
+  },
+  "data/census/derived/roi/census-2016-sa-identity.csv": {
+   "rows": 18487,
+   "bytes": 1322879,
+   "sha256": "7cc8bdd40cf34a2520f3529822ba96f8c4885b2ffa14e5d77ef8c05ac6f458d1"
+  },
+  "data/census/derived/roi/census-2016-sa-language.csv": {
+   "rows": 18487,
+   "bytes": 1667363,
+   "sha256": "5a1b2fec9754a02ef0c99edbba767d09638c492e756ed419b9628f34520dcb8b"
+  },
+  "data/census/derived/roi/census-2016-sa-population.csv": {
+   "rows": 18487,
+   "bytes": 1613649,
+   "sha256": "691728056fe65280c7aef2572052f65b70b2f7b593c23800110a480fb975cd6c"
+  },
+  "data/census/derived/roi/census-2016-sa-religion.csv": {
+   "rows": 18487,
+   "bytes": 1490237,
+   "sha256": "4c92fcd5855df6bb44ea4ab2bd2bcd6de1dfaab8e32dba2b64480bc5c6a52f0e"
+  },
+  "data/census/derived/roi/census-2016-sa-travel.csv": {
+   "rows": 18487,
+   "bytes": 2131257,
+   "sha256": "aa79c4b29bd1f51116c3bbcff1fd75afd2fc30718def57b0c2e48e744483f752"
+  },
+  "data/census/derived/roi/census-2016-sa-work.csv": {
+   "rows": 18487,
+   "bytes": 1695007,
+   "sha256": "87b8ddd899f6e822f24d753abc8b4e2fed743355d643db83bc8816417227977d"
+  },
+  "data/census/derived/roi/census-2022-county-age.csv": {
+   "rows": 31,
+   "bytes": 1831,
+   "sha256": "fb334482c68539f33f5a03182adbb9f861fca8ca2726724be57aa665d259f6de"
+  },
+  "data/census/derived/roi/census-2022-county-birthplace.csv": {
+   "rows": 31,
+   "bytes": 1437,
+   "sha256": "da36067c3ec62d580b942ef5006a28e9d5be2fa5e6b3ba731a0c2f0556ea935b"
+  },
+  "data/census/derived/roi/census-2022-county-education.csv": {
+   "rows": 31,
+   "bytes": 1628,
+   "sha256": "d135cba697fc096b70a3771437e796f5883eb0b7ed74e35ce2b227a059bfbac1"
+  },
+  "data/census/derived/roi/census-2022-county-ethnicity.csv": {
+   "rows": 31,
+   "bytes": 2193,
+   "sha256": "ccda0a5dc8bea5e51647ae94c0db0f21f2e514f1e9da3aa0540f5ddf128cd310"
+  },
+  "data/census/derived/roi/census-2022-county-health.csv": {
+   "rows": 31,
+   "bytes": 2203,
+   "sha256": "b347af5a2206a7b0d8c0c69561f8f80cc3db526f9b638c7f83c196396ec021bb"
+  },
+  "data/census/derived/roi/census-2022-county-households.csv": {
+   "rows": 31,
+   "bytes": 2971,
+   "sha256": "2e8edf3d083691e9dc7eec743ea437563055a95e8f6b5d2cbc1b2a7648411086"
+  },
+  "data/census/derived/roi/census-2022-county-housing.csv": {
+   "rows": 31,
+   "bytes": 3940,
+   "sha256": "d4bbf1cf2fb06efefe2d60f2d3199c7057a9d9555d41cf336c2420f0a7f8e865"
+  },
+  "data/census/derived/roi/census-2022-county-identity.csv": {
+   "rows": 31,
+   "bytes": 1277,
+   "sha256": "d7fada0d6a7c016b468c018791b88d598c358e28d889f4e388492a051ed0c635"
+  },
+  "data/census/derived/roi/census-2022-county-language.csv": {
+   "rows": 31,
+   "bytes": 2180,
+   "sha256": "4250e12abaacf967c6cc092b7ddd79778e825a9c31771e19bf0fa3d0eba8f891"
+  },
+  "data/census/derived/roi/census-2022-county-population.csv": {
+   "rows": 31,
+   "bytes": 1786,
+   "sha256": "d6a44c6397caaaccdc1c7d133df82e282f64034a26a76a1eaa79628f75e7d29d"
+  },
+  "data/census/derived/roi/census-2022-county-religion.csv": {
+   "rows": 31,
+   "bytes": 1662,
+   "sha256": "7a056ce2517a18a2d63f80c7271584fb83e38b5eeb1b8a2ab663c4ab8576f895"
+  },
+  "data/census/derived/roi/census-2022-county-travel.csv": {
+   "rows": 31,
+   "bytes": 3551,
+   "sha256": "a4d3185b6c42aac41edc2b843bf43cce928523ceb46cba4584dfadc3bdadb377"
+  },
+  "data/census/derived/roi/census-2022-county-work.csv": {
+   "rows": 31,
+   "bytes": 2141,
+   "sha256": "551a08b38384369cc1da9d376d4b007f0a010b8791801320df13b07d568e3278"
+  },
+  "data/census/derived/roi/census-2022-ed-age.csv": {
+   "rows": 3420,
+   "bytes": 310090,
+   "sha256": "ecf89b4568f34351375f00eb6fe23c7ea36eee2d3a5158eea877c2c3e47d7836"
+  },
+  "data/census/derived/roi/census-2022-ed-birthplace.csv": {
+   "rows": 3420,
+   "bytes": 273472,
+   "sha256": "e063e537b6b783f6e92aa4470a2d9137469bad971b5d911fd5e0bf30c2b319f2"
+  },
+  "data/census/derived/roi/census-2022-ed-education.csv": {
+   "rows": 3420,
+   "bytes": 288228,
+   "sha256": "bbd12d27fda7aad9cde28cdaa0117a250465b55fd6c99523385a336cb26ce649"
+  },
+  "data/census/derived/roi/census-2022-ed-ethnicity.csv": {
+   "rows": 3420,
+   "bytes": 329596,
+   "sha256": "2d991f6bd21c8670ec432c19921c12d7a33cdcd9e158289fee346893d2ff7e64"
+  },
+  "data/census/derived/roi/census-2022-ed-health.csv": {
+   "rows": 3420,
+   "bytes": 334548,
+   "sha256": "75e7e900928fc073b276a75e6dbca4abad4f3b21b63b2e132148b5131e105b5a"
+  },
+  "data/census/derived/roi/census-2022-ed-households.csv": {
+   "rows": 3420,
+   "bytes": 384658,
+   "sha256": "ec5c32561c5da75e2edc105e39a5d0ec8564bf6431c783fe6f9edd493b417ee5"
+  },
+  "data/census/derived/roi/census-2022-ed-housing.csv": {
+   "rows": 3420,
+   "bytes": 453969,
+   "sha256": "1e2057d1885a4b07130973b9cc2154cfe405f4c296ab4ace97c2ca693340cd27"
+  },
+  "data/census/derived/roi/census-2022-ed-identity.csv": {
+   "rows": 3420,
+   "bytes": 257685,
+   "sha256": "476ac357248653e384765fddb26adb2b86407a3eded32cfd160dc8766d74bb59"
+  },
+  "data/census/derived/roi/census-2022-ed-language.csv": {
+   "rows": 3420,
+   "bytes": 326543,
+   "sha256": "bfaebb048a17464177a7ba7afd85b00ce792b26890eaeab3fe1ce73f50244457"
+  },
+  "data/census/derived/roi/census-2022-ed-population.csv": {
+   "rows": 3420,
+   "bytes": 310353,
+   "sha256": "4f40e97e4eb3668b494f64f69c47b15f06adfa3358e68e5479abb2148eeee957"
+  },
+  "data/census/derived/roi/census-2022-ed-religion.csv": {
+   "rows": 3420,
+   "bytes": 292079,
+   "sha256": "b6b009fff1e897919989ec8ded50f3cdd9e8cfe466c869f0f8b57ab7bcfe8d16"
+  },
+  "data/census/derived/roi/census-2022-ed-travel.csv": {
+   "rows": 3420,
+   "bytes": 422693,
+   "sha256": "837daf3453d649be7777254ed3562cf389951a196a88d914c5c72e2b8abd2e4b"
+  },
+  "data/census/derived/roi/census-2022-ed-work.csv": {
+   "rows": 3420,
+   "bytes": 330945,
+   "sha256": "f2000f7fe9a94eab6e174945dcf87f3169fb0f6477b93d620ffd21b9a0683243"
+  },
+  "data/census/derived/roi/census-2022-lea-age.csv": {
+   "rows": 166,
+   "bytes": 16408,
+   "sha256": "5d8ae218b655742ce111ba5036027e7b6529c4a2f2cd75f711cbf42cbacf0e01"
+  },
+  "data/census/derived/roi/census-2022-lea-birthplace.csv": {
+   "rows": 166,
+   "bytes": 14520,
+   "sha256": "f9b25cb1d7db18ef4e307e053e69e5fafd2d622c2a77268f798be0e9b0501f4d"
+  },
+  "data/census/derived/roi/census-2022-lea-education.csv": {
+   "rows": 166,
+   "bytes": 15428,
+   "sha256": "4833786d9454c40856b71b2da823c042e5a0066b417058782a5aff025e8cedf7"
+  },
+  "data/census/derived/roi/census-2022-lea-ethnicity.csv": {
+   "rows": 166,
+   "bytes": 18021,
+   "sha256": "d43750a387d18bcbefe2e6a9ec584030af6feac0cc3aaff11993b8c3bebdc36c"
+  },
+  "data/census/derived/roi/census-2022-lea-health.csv": {
+   "rows": 166,
+   "bytes": 18227,
+   "sha256": "2b09c95cbfc778a90c67c2ae9193d10457ea52dffbb128996ad7f0f3183f45f8"
+  },
+  "data/census/derived/roi/census-2022-lea-households.csv": {
+   "rows": 166,
+   "bytes": 21428,
+   "sha256": "9b7bee6680f9cd5a937d9f50b8f68324251ca796070d22fea13b8be51717ea62"
+  },
+  "data/census/derived/roi/census-2022-lea-housing.csv": {
+   "rows": 166,
+   "bytes": 25977,
+   "sha256": "9431958b8a98990773fcd4e7ef12d940ab15733e2a067e4969e4234a3ff3444d"
+  },
+  "data/census/derived/roi/census-2022-lea-identity.csv": {
+   "rows": 166,
+   "bytes": 13710,
+   "sha256": "d5ead4906ee7f09f72af247ea411ef0d5f0751cc2c48c35e01cf4c8167394c3e"
+  },
+  "data/census/derived/roi/census-2022-lea-language.csv": {
+   "rows": 166,
+   "bytes": 17963,
+   "sha256": "bf89bef165db64b3d481af572a6036e79d6561551d3ea6a3a92291679fedd9b6"
+  },
+  "data/census/derived/roi/census-2022-lea-population.csv": {
+   "rows": 166,
+   "bytes": 16401,
+   "sha256": "d0c5a52f1dc5e606d730160f0607b90790b102ef382828d36efc86339b54231c"
+  },
+  "data/census/derived/roi/census-2022-lea-religion.csv": {
+   "rows": 166,
+   "bytes": 15674,
+   "sha256": "76710cfd2fa53a71c51a11fcec3b37bf29f3178e08a364a22c824966f262fc6a"
+  },
+  "data/census/derived/roi/census-2022-lea-travel.csv": {
+   "rows": 166,
+   "bytes": 24109,
+   "sha256": "72d9147eefc8d90e6f31509900830d33bc41a1c26ff1f5d923cf6fdcee9ebae8"
+  },
+  "data/census/derived/roi/census-2022-lea-work.csv": {
+   "rows": 166,
+   "bytes": 17940,
+   "sha256": "b29ac21a187c4b303634fff85281a87b834c25cf7d323ca00c23753350ddf4ac"
+  },
+  "data/census/derived/roi/census-2022-sa-age.csv": {
+   "rows": 18919,
+   "bytes": 1912396,
+   "sha256": "b8ff1e7ac753852e7605b3496e70297e532fe3951aa424659cb0e266951a42f1"
+  },
+  "data/census/derived/roi/census-2022-sa-birthplace.csv": {
+   "rows": 18919,
+   "bytes": 1739415,
+   "sha256": "abc72a78e8a0ca9bd35b766d2db989cd40969bf69498cd1e374e343657b7e384"
+  },
+  "data/census/derived/roi/census-2022-sa-education.csv": {
+   "rows": 18919,
+   "bytes": 1800149,
+   "sha256": "e3f78df2120781291db7166d12ea71e1f4fd1a00f3fb29a1dd7e549ee2848ef7"
+  },
+  "data/census/derived/roi/census-2022-sa-ethnicity.csv": {
+   "rows": 18919,
+   "bytes": 2038369,
+   "sha256": "62d452d5f92e4a7edc7c70cc8ee9d82036b021f4bb6d94c54ebb1ba9db435edd"
+  },
+  "data/census/derived/roi/census-2022-sa-health.csv": {
+   "rows": 18919,
+   "bytes": 2046174,
+   "sha256": "f74e46a3c853bff703766b592ae66f8fcdcc30df80e939c17a5c73d0936a03a6"
+  },
+  "data/census/derived/roi/census-2022-sa-households.csv": {
+   "rows": 18919,
+   "bytes": 2273758,
+   "sha256": "2533a3414221e11c4b5031af6704d9b6071d16aaf776b3cfa3cd0a69ea5c31ee"
+  },
+  "data/census/derived/roi/census-2022-sa-housing.csv": {
+   "rows": 18919,
+   "bytes": 2634589,
+   "sha256": "8a764cbe53013139fe7dcaea317f1218808d02824f0fdeff10be2777964607dc"
+  },
+  "data/census/derived/roi/census-2022-sa-identity.csv": {
+   "rows": 18919,
+   "bytes": 1652342,
+   "sha256": "6262d894bf47d946b5a4a7feb0e756350669c9bede8b4cb7cb1822e4709320af"
+  },
+  "data/census/derived/roi/census-2022-sa-language.csv": {
+   "rows": 18919,
+   "bytes": 2010041,
+   "sha256": "0c1e9ca55b84eee6c46de09f6cc99cf75baf38af5287e42926959a76be0a3d79"
+  },
+  "data/census/derived/roi/census-2022-sa-population.csv": {
+   "rows": 18919,
+   "bytes": 1947751,
+   "sha256": "2905b97c553845b0d215504dec183663a402f6413e327f9f35cede92c0e9c5c9"
+  },
+  "data/census/derived/roi/census-2022-sa-religion.csv": {
+   "rows": 18919,
+   "bytes": 1833674,
+   "sha256": "aa13fd2be06ac2d10ba66e6ab96b7c351758e8a503bc841838ab7a4b31ef8097"
+  },
+  "data/census/derived/roi/census-2022-sa-travel.csv": {
+   "rows": 18919,
+   "bytes": 2501607,
+   "sha256": "50b1a70abd1202a06019c5747eec458312a09e42bd859f336537462a9d0f0716"
+  },
+  "data/census/derived/roi/census-2022-sa-work.csv": {
+   "rows": 18919,
+   "bytes": 2023370,
+   "sha256": "9305566d99f45c25fdbef85abec5d04960923e45f09edc7630f42b1f13d36dda"
+  }
+ }
+}
