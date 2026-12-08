@@ -61,6 +61,7 @@ ESTIMATES = {
     (2011, 'lgd'): 'Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.',
     (2011, 'dea'): 'Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.',
     (2011, 'settlement'): 'Estimate: NISRA built the settlement figures from 100 m grid squares.',
+    (2021, 'ward'): 'Estimate: NISRA built the ward figures from grid squares.',
     (2021, 'settlement'): 'Estimate: NISRA built the settlement figures from Data Zones and grid squares.',
 }
 # Drawn on the two-sided ramp, in classes of ten.
@@ -408,10 +409,12 @@ def build(limits):
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)
-                estimate = pair[0]['kind'] != 'exact' and area != 'ward1993'
+                ends = [ESTIMATES.get((int(year), area)) for year, part in zip((period[:4], period[-4:]), pair) if part['kind'] != 'exact']
+                ends = [note for note in ends if note] if area != 'ward1993' else []
+                estimate = bool(ends)
                 notes = ['Percentage points.'] if topic['unit'] == 'percent' else []
                 notes += [topic['notes'][year] for year in (before,) if topic['notes'].get(year)]
-                notes += [ESTIMATES[(before, area)]] if estimate else []
+                notes += ends
                 tables = ' and '.join(dict.fromkeys(f['table'] for f in pair))
                 title = f"NISRA Census {period[:4]}, {pair[0]['table']}, and Census {period[-4:]}, {pair[1]['table']}"
                 source = {'title': title, 'url': source_of(topic, int(period[-4:]), pair[1])['url'], 'licence': LICENCE}

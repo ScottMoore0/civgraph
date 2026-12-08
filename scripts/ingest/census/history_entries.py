@@ -20,7 +20,7 @@ def entry(id, name, *, value, label, columns, keywords, source, **rest):
 COUNTY = {
     'geography': 'counties-ireland', 'csv': 'data/census/derived/island-county-population-1841-2022.csv',
     'joinKey': 'COUNTY', 'areaType': 'County', 'jurisdiction': 'ireland', 'theme': 'population',
-    'provider': 'CSO, NISRA and the Registrar General for Northern Ireland'}
+    'provider': ['CSO', 'NISRA', 'Registrar General for Northern Ireland']}
 TOGETHER = 'Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three.'
 NI_2021 = ("Northern Ireland's latest figure is usual residents in 2021, with each county approximated by NISRA from whole Data Zones; "
            "the Republic's is people present on census night in 2022.")
