@@ -97,9 +97,8 @@ test('the gallery draws the map components with the views renderers, from views/
   assert.ok(mapImports.length > 0);
   for (const spec of mapImports) assert.match(spec, /^@civgraph\/map\/views\//, `the gallery imports ${spec}: only views/ is open to ui`);
   const map = route.APP_SPECIMENS.filter((s) => s.app === 'map');
-  assert.deepEqual(map.map((s) => s.id), ['map-legend', 'map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-stv-viewer', 'map-timeline', 'map-timeline-changes']);
+  assert.deepEqual(map.map((s) => s.id), ['map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-stv-viewer', 'map-timeline', 'map-timeline-changes']);
   const expect = {
-    'map-legend': /<section class="test2-map-legend"[^>]*><details open><summary class="test2-map-legend__summary"><span>Legend: Winner<\/span>/,
     'map-party-strip': /<section id="electionPartyStrip" class="test2-party-strip"[^>]*><p class="test2-party-strip__heading"[\s\S]*<span>Seats won<\/span>[\s\S]*title="Fianna Fáil: 48 seats"/,
     'map-hover-card': /<div class="test2-hover-card" role="tooltip"[^>]*><p class="test2-hover-card__title">Longford Westmeath[\s\S]*<dt>Quota<\/dt>/,
     'map-results': /data-election-renderer="shared"[\s\S]*data-election-view="party"/,

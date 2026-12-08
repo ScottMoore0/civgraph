@@ -114,8 +114,10 @@ export class LegendMethods {
       const group = this.singlePartyStripGroup(legend);
       groups = group ? [group] : [];
     }
-    if (!groups.length) return null;
-    return { groups, seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+    const ramp = !legend.items.length && legend.ramp ? { ...legend.ramp, title: legend.title } : null;
+    const notes = legend.keyNotes || [];
+    if (!groups.length && !ramp && !notes.length) return null;
+    return { groups, ramp, notes, coloured: legend.heading || '', seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
   }
 
   /**

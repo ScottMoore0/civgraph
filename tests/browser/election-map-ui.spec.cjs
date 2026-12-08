@@ -48,12 +48,12 @@ test.describe('the party strip above the timeline', () => {
     await expect(strip.locator('[data-map-image-export]')).toHaveAttribute('aria-label', 'Download map (SVG)');
   });
 
-  test('a colour ramp stays in the legend box; the strip still counts seats', async ({ page }) => {
+  test('a colour ramp comes first in the strip, which still counts seats', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await boot(page, `${DAIL_2024}&electionMode=turnout`);
     await expect(page.locator('#electionPartyStrip [data-party]').first()).toBeVisible();
-    await expect(page.locator('#test2MapLegend .test2-map-legend__ramp')).toHaveCount(1);
-    await expect(page.locator('#test2MapLegend .test2-map-legend__list li')).toHaveCount(0);
+    await expect(page.locator('#electionPartyStrip .test2-party-strip__ramp')).toContainText('Turnout');
+    await expect(page.locator('#test2MapLegend')).toHaveCount(0);
   });
 
   test('phone: one row that scrolls sideways by keyboard, never the page; the map keeps its minimum height', async ({ page }) => {

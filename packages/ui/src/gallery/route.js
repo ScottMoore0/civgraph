@@ -14,7 +14,6 @@
  * design-system.test.mjs requires a specimen for every component stylesheet and
  * every template function, and every cg-* class used here to exist in a stylesheet.
  */
-import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
 import {
   backlinks, badges, breadcrumbJsonLd, citations, createRefs, dataTable, facts, infobox, link, notice, partyChip, portrait, prevNext,
@@ -25,7 +24,6 @@ import { siteNumber } from '@civgraph/core/format.js';
 import { recordHtml, refWidget } from '../templates/proni/record-view.js';
 // The map app's own renderers and their sample data: its pure drawing code (unit map-views), which ui
 // may import (config/boundaries.json); never the map app itself.
-import { legendBodyHtml, legendShellHtml, legendSummaryText } from '@civgraph/map/views/legend-view.mjs';
 import { partyStripHtml } from '@civgraph/map/views/party-strip-view.mjs';
 import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mjs';
 import { createElectionRenderer, renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
@@ -36,7 +34,7 @@ import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs
 import { layoutTransfersBars, layoutTransfersFlow, transfersFrame } from '@civgraph/map/views/stv-transfers-layout.mjs';
 import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersShellHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
 import {
-  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  HOVER_CARD_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
@@ -325,15 +323,6 @@ const MAP_FRAME = {
   timelineBar: '#specimen .timeline-track { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: 440px; padding-bottom: 17px; } #specimen .timeline-range { width: 100%; max-width: none; }',
 };
 
-/** The map legend as app.updateMapLegend (packages/map/src/app/legend.js) writes it: the shell, then its body and summary. */
-function mapLegendMarkup() {
-  const { election } = LEGEND_SAMPLE;
-  const shell = legendShellHtml(true)
-    .replace('<div class="test2-map-legend__body"></div>', `<div class="test2-map-legend__body">${legendBodyHtml(LEGEND_SAMPLE)}</div>`)
-    .replace('<span>Legend</span>', `<span>${escapeHtml(legendSummaryText(election))}</span>`);
-  return `<section class="test2-map-legend" aria-label="Map legend">${shell}</section>`;
-}
-
 /** The trend chart as mountTrendChart (packages/map/src/election-trend-chart.mjs) lays it out, before any interaction. */
 function mapTrendMarkup() {
   const model = buildTrendChartModel(TREND_POINTS_SAMPLE);
@@ -497,11 +486,6 @@ export const APP_SPECIMENS = [
     render: () => '<div class="browse-table-wrap" tabindex="0" role="region" aria-label="Sample provenance records"><table class="browse-table browse-table--compact"><caption class="visually-hidden">Sample provenance records</caption>'
       + '<thead><tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col">Method</th><th scope="col">Confidence</th></tr></thead>'
       + '<tbody><tr><td>12 May 1920</td><td>Election</td><td><a href="#browse-table">A sample newspaper, p. 4</a></td><td>transcribed</td><td>high</td></tr><tr><td>1921</td><td>Register</td><td>A sample directory</td><td>transcribed</td><td>medium</td></tr></tbody></table></div>',
-  },
-  {
-    id: 'map-legend', title: 'Map: the legend', app: 'map', source: 'packages/map/src/views/legend-view.mjs', functions: ['legendShellHtml', 'legendBodyHtml', 'legendSummaryText'],
-    stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.overMap(600),
-    render: mapLegendMarkup,
   },
   {
     id: 'map-party-strip', title: 'Map: the party strip above the timeline', app: 'map', source: 'packages/map/src/views/party-strip-view.mjs', functions: ['partyStripHtml'],

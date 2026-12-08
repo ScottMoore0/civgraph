@@ -1,8 +1,8 @@
 /**
  * The party strip: an election's key as a row of party chips just above the timeline slider
  * (owner-approved 28 Nov 2026, map UI review item 2). It replaced the party list of the legend box
- * over the map, which covered a fifth of it; the box keeps the keys that are not a party list
- * (a colour ramp, census classes, approximate stretches, hatching).
+ * over the map, which covered a fifth of it, and since 9 Dec 2026 the box's other election keys too:
+ * a colour scale comes first, hatching and the other swatches that are not a party last.
  *
  * Each chip is the party's colour, its short label (the full name is its tooltip and its spoken
  * text) and the seats it won, largest first: seats, not constituencies won, as the results pane
@@ -37,6 +37,9 @@ import { legendInk } from './legend-view.mjs';
  * @property {PartyStripGroup[]} groups
  * @property {boolean} seatDots one dot per seat is drawn on the map
  * @property {boolean} bars vote-share bars are drawn on the map
+ * @property {LegendModel['ramp'] & { title: string } | null} [ramp] the scale the areas are coloured by, with what it measures
+ * @property {import('./legend-view.mjs').LegendKeyNote[]} [notes] swatches that are not a party
+ * @property {string} [coloured] what the areas are coloured by, in words
  * @property {string | null} electionMapId the map an SVG of this view can be downloaded of
  */
 /** A party's seats from a seats-and-votes summary (buildPartySummary, the NI council party summary). @typedef {{ party: string, seats: number, colour?: string }} SeatRow */
@@ -135,7 +138,8 @@ function chipLabel(item) {
 }
 
 /**
- * The strip's markup: a labelled list of chips per group, the seat-dot note and the SVG download.
+ * The strip's markup: the colour scale, a labelled list of chips per group with the keys that are
+ * not a party, the seat-dot note and the SVG download.
  * The list scrolls sideways when it is wider than the map (a phone); it is focusable so the keys
  * scroll it, and each chip says its party and count in words, not only by colour and position.
  * @param {PartyStripModel | null} model
@@ -143,13 +147,15 @@ function chipLabel(item) {
  */
 export function partyStripHtml(model) {
   const groups = (model?.groups || []).filter((group) => group.items.length);
-  if (!model || !groups.length) return '';
+  const notes = (model?.notes || []).filter((note) => note.text);
+  const ramp = model?.ramp;
+  if (!model || !(groups.length || notes.length || ramp)) return '';
   const counts = new Set(groups.map((group) => group.count));
   const sameCount = counts.size === 1;
-  const heading = sameCount ? partyStripCountLabel(/** @type {PartyStripCount} */ (groups[0]?.count)) : 'Parties';
-  const note = model.seatDots
+  const heading = !groups.length ? 'Map key' : sameCount ? partyStripCountLabel(/** @type {PartyStripCount} */ (groups[0]?.count)) : 'Parties';
+  const note = [model.coloured, model.seatDots
     ? 'One dot per seat on the map, in the colour of the party that won it'
-    : model.bars ? 'Bars on the map: each party\'s share of the vote' : '';
+    : model.bars ? 'Bars on the map: each party\'s share of the vote' : ''].filter(Boolean).join('. ');
   const groupHtml = groups.map((group) => {
     const groupLabel = group.label ? `<li class="test2-party-strip__group" role="presentation"><span class="test2-party-strip__group-label">${esc(group.label)}</span>${sameCount ? '' : `<span class="visually-hidden">: ${esc(partyStripCountLabel(group.count))}</span>`}</li>` : '';
     return groupLabel + group.items.map((item) => {
@@ -161,9 +167,13 @@ export function partyStripHtml(model) {
         + `<span class="visually-hidden">${esc(text)}</span></li>`;
     }).join('');
   }).join('');
-  return `<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
+  const noteHtml = notes.map(({ kind, text, count }) => `<li class="test2-party-strip__note">${kind === 'note' ? '' : `<span class="test2-map-legend__swatch test2-map-legend__swatch--${esc(kind)}" aria-hidden="true"></span>`}<span>${esc(text)}</span>${count === undefined ? '' : ` <span class="test2-party-strip__count">${esc(siteNumber(count))}</span>`}</li>`).join('');
+  const download = model.electionMapId ? `<button type="button" class="test2-party-strip__export" data-map-image-export="${esc(model.electionMapId)}" title="Download map (SVG)" aria-label="Download map (SVG)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="test2-party-strip__export-text" data-export-label>SVG</span></button>` : '';
+  const scale = ramp ? `<p class="test2-party-strip__ramp"><b>${esc(ramp.title)}</b> <span>${esc(ramp.low)}</span><i style="background:${esc(ramp.gradient)}" aria-hidden="true"></i><span class="visually-hidden"> to </span><span>${esc(ramp.high)}</span></p>` : '';
+  if (!groupHtml && !noteHtml) return scale + download;
+  return `${scale}<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
     + (model.seatDots ? '<span class="test2-party-strip__dots" aria-hidden="true"><i></i><i></i><i></i></span>' : '')
     + `<span>${esc(heading)}</span>${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
-    + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}</ul>`
-    + (model.electionMapId ? `<button type="button" class="test2-party-strip__export" data-map-image-export="${esc(model.electionMapId)}" title="Download map (SVG)" aria-label="Download map (SVG)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="test2-party-strip__export-text" data-export-label>SVG</span></button>` : '');
+    + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}${noteHtml}</ul>`
+    + download;
 }

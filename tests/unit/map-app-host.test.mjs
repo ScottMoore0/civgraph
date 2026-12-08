@@ -87,21 +87,13 @@ test('a method module in the type check types `this` on every method', () => {
   }
 });
 
-test('legend-view renders an election key, and map-key the boundary maps', async () => {
-  const { legendBodyHtml, legendSummaryText, legendShellHtml, legendInk } = await import('@civgraph/map/views/legend-view.mjs');
-  const { LEGEND_SAMPLE, MAP_KEY_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
+test('map-key names the boundary maps on the map', async () => {
+  const { legendInk } = await import('@civgraph/map/views/legend-view.mjs');
+  const { MAP_KEY_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
   const { mapKeyHtml } = await import('@civgraph/map/views/map-key.mjs');
-  const html = legendBodyHtml(LEGEND_SAMPLE);
-  assert.match(html, /^<p class="test2-map-legend__heading">Constituencies coloured by winner<\/p>/);
-  assert.match(html, /<span class="test2-map-legend__abbr">\(FF\)<\/span><\/span><span class="test2-map-legend__count">12<\/span>/);
-  assert.match(html, /<p class="test2-map-legend__note">and 1 more<\/p>/, 'fourteen rows at most');
-  assert.match(html, /data-map-image-export="election-dil-ireann-2024-11-29"/);
-  assert.equal(legendSummaryText(LEGEND_SAMPLE.election), 'Legend: Winner');
-  assert.equal(legendShellHtml(false).includes(' open'), false);
   assert.equal(legendInk('#ffffff'), legendInk('#fefefe'));
   assert.notEqual(legendInk('#000000'), legendInk('#ffffff'));
   // Nothing on the map: nothing to say.
-  assert.equal(legendBodyHtml({ election: null, electionMapId: null }), '');
   assert.equal(mapKeyHtml({ layers: [], approximate: [] }), '');
   const key = mapKeyHtml(MAP_KEY_SAMPLE);
   assert.equal(key.match(/<b>Townlands<\/b>/g)?.length, 1, 'a series is named once');

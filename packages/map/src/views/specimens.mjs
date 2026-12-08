@@ -10,32 +10,8 @@ import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
 /** A party's colour in the map's Republic of Ireland palette (the registry's mapRoi part): each entry is [name, colour]. */
 const roi = (/** @type {string} */ party) => /** @type {string} */ ((partyPalettes.mapRoi.find(([name]) => name === party) || [party, MAP_COLOURS.partyGrey])[1]);
 
-/**
- * The legend (packages/map/src/views/legend-view.mjs legendBodyHtml): an election's winners with 15
- * rows (so "and 1 more" shows).
- * @type {import('./legend-view.mjs').LegendParts}
- */
-export const LEGEND_SAMPLE = {
-  election: {
-    title: 'Winner',
-    unit: 'constituency',
-    election: 'Dáil Éireann general election, 29 November 2024',
-    items: [
-      { party: 'fianna fail', abbreviation: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail'), count: 12 },
-      { party: 'sinn fein', abbreviation: 'SF', name: 'Sinn Féin', colour: roi('sinn fein'), count: 11 },
-      { party: 'fine gael', abbreviation: 'FG', name: 'Fine Gael', colour: roi('fine gael'), count: 9 },
-      { party: 'labour', abbreviation: 'Lab', name: 'Labour Party', colour: roi('labour'), count: 3 },
-      ...['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'].map((letter) => ({
-        party: `independent ${letter}`, abbreviation: `Ind${letter}`, name: `Independent ${letter}`, colour: MAP_COLOURS.partyGrey, count: 1,
-      })),
-    ],
-    ramp: null,
-    keyNotes: [{ kind: 'hatch', text: 'Results not available or incomplete', count: 2 }],
-    seats: true,
-    bars: false,
-  },
-  electionMapId: 'election-dil-ireann-2024-11-29',
-};
+/** The four parties of the results and trends samples. */
+const SAMPLE_PARTIES = [['fianna fail', 'Fianna Fáil'], ['sinn fein', 'Sinn Féin'], ['fine gael', 'Fine Gael'], ['labour', 'Labour Party']].map(([party = '', name = '']) => ({ party, name }));
 
 /**
  * The boundary maps' key (packages/map/src/views/map-key.mjs mapKeyHtml): two editions of one series
@@ -162,7 +138,7 @@ export const TREND_POINTS_SAMPLE = (() => {
   // manager hands over (the palette's keys are folded: 'fianna fail'; the display names are the
   // legend sample's above), and their shares (%) at each election, in that order.
   /** @type {Record<string, string>} */
-  const NAMES = Object.fromEntries((LEGEND_SAMPLE.election?.items ?? []).map((item) => [item.party, item.name]));
+  const NAMES = Object.fromEntries(SAMPLE_PARTIES.map((item) => [item.party, item.name]));
   // Each palette entry is [name, colour].
   const keys = [...new Set(partyPalettes.mapRoi.map(([name]) => /** @type {string} */ (name)))].slice(0, 4);
   /** @type {[string, number[]][]} */
@@ -208,8 +184,8 @@ export const TIMELINE_CHANGES_SAMPLE = {
  */
 export const TRANSFERS_SAMPLE = (() => {
   // The legend sample's parties (its items name them as the map does), by palette key.
-  const partyName = (/** @type {string} */ key) => (LEGEND_SAMPLE.election?.items ?? []).find((item) => item.party === key)?.name || 'Independent';
-  const keys = (LEGEND_SAMPLE.election?.items ?? []).slice(0, 4).map((item) => item.party);
+  const partyName = (/** @type {string} */ key) => SAMPLE_PARTIES.find((item) => item.party === key)?.name || 'Independent';
+  const keys = SAMPLE_PARTIES.slice(0, 4).map((item) => item.party);
   /** @type {Array<[string, number[]]>} name and total at each stage; the first four stand for the legend's first four parties */
   const people = [
     ['Áine Byrne', [3100, 2501, 2501]],

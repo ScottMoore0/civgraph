@@ -1,13 +1,12 @@
 /**
- * The map legend: the election key, the strips of parties and statistics under the map, layer swatches and the approximate-stretch entries of
- * reconstructed editions (packages/map/src/renderer/approximate-segments.js). The markup is
- * packages/map/src/views/legend-view.mjs's; these methods gather its parts from the app.
+ * The map's keys, in strips under it: an election's (views/party-strip-view.mjs), and the statistics'
+ * and boundary maps' with the approximate stretches of reconstructed editions (statistic-strip.js,
+ * renderer/approximate-segments.js). These methods gather their parts from the app.
  *
  * Methods of the map app (Test2App, packages/map/app/app.js), installed on its prototype by installMethods: `this` is the app.
  */
 
 import layerTypes from '../../../registries/src/browser/layer-types.mjs';
-import { electionKeptInBox, legendBodyHtml, legendShellHtml, legendSummaryText } from '../views/legend-view.mjs';
 import uiController from '../ui-controller.js';
 import { partyStripHtml } from '../views/party-strip-view.mjs';
 
@@ -15,7 +14,6 @@ import { partyStripHtml } from '../views/party-strip-view.mjs';
 // clouds (the layer-types registry's rasterSource and threeD types).
 const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ...layerTypes.behaviour.threeD]);
 import { MAP_COLOURS } from '../views/colours.mjs';
-import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
 /** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip }} LegendApp */
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
@@ -30,17 +28,13 @@ async function drawStatisticStrip(app) {
 
 export class LegendMethods {
   /**
-   * The map's legend (UX review 2026-10-30, #6). An election's colours were explained only in
-   * a container inside the results pane's secondary views, so the map itself had no key: not
-   * for the winner fills, not for the seat dots, and FF and SF are both greens. It now sits on
-   * the map, open on a desktop and folded to a "Legend" button on a phone. Boundary maps are
-   * named by their colours in the strip under the map when there is more than one to tell apart,
-   * or beside an election.
+   * The map's keys, all in strips under it (owner, 9 Dec 2026; a box over the map before): an
+   * election's parties, colour scale and hatching; the statistics; and the boundary maps, named by
+   * their colours when there is more than one to tell apart, or beside an election or a statistic.
    * @this {LegendApp}
    */
   updateMapLegend() {
-    const host = this.mapController?.map?.getContainer?.() || document.getElementById('map');
-    if (!host) return;
+    if (!this.mapController?.map && !document.getElementById('map')) return;
     const elections = this.elections;
     const election = elections?.legendModel?.() || null;
     const backing = new Set(election && elections ? elections.getActiveElectionBackingLayerIds?.() || [] : []);
@@ -64,40 +58,11 @@ export class LegendMethods {
     // Keyed in the strip under the map (statistic-strip.js), loaded with the first of them or comparison.
     /** @type {import('./map-app').MapApp} */ (this).mapKey = { layers: showLayers ? layers : [], approximate };
     if (statistics.length || showLayers || approximate.length || this.statisticStrip || uiController.comparison?.()) drawStatisticStrip(this);
-    // The election's parties are a strip of chips above the timeline (party-strip-view.mjs); the
-    // box over the map keeps what is not a party list.
+    // The election's parties are a strip of chips above the timeline (party-strip-view.mjs), with its
+    // other keys.
     const electionMapId = election && elections ? elections.getActiveElectionStyleSourceMapId?.() || null : null;
     const strip = election && elections ? elections.partyStripModel?.(electionMapId) || null : null;
     this.updatePartyStrip(strip);
-    let legend = document.getElementById('test2MapLegend');
-    const body = election ? legendBodyHtml({ election, electionMapId, partyStrip: Boolean(strip) }) : '';
-    if (!body) {
-      legend?.remove();
-      return;
-    }
-    if (!legend) {
-      legend = document.createElement('section');
-      legend.id = 'test2MapLegend';
-      legend.className = 'test2-map-legend';
-      legend.setAttribute('aria-label', 'Map legend');
-      // Folded on a phone, or over a short map (a laptop with the election pane up), where an
-      // open key would cover much of what it explains.
-      const roomy = !this.isPhoneLayout() && host.getBoundingClientRect().height >= 420;
-      legend.innerHTML = legendShellHtml(roomy);
-      // A long key scrolls itself, not the map.
-      containMapOverlay(legend);
-      host.appendChild(legend);
-    }
-    const holder = /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body'));
-    // The same markup again changes nothing, so an opened note stays open.
-    if (holder.dataset['html'] !== body) {
-      holder.innerHTML = body;
-      holder.dataset['html'] = body;
-      this.bindMapImageExport(legend);
-    }
-    // With the parties in the strip, the box names the election only when it still keys it.
-    const boxElection = election && (!strip || electionKeptInBox(election)) ? election : null;
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection);
   }
 
   /**

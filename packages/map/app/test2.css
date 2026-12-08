@@ -926,53 +926,6 @@ body.test2-election-pane-resizing * {
   touch-action: pan-x pan-y;
 }
 
-/* The map legend (app.updateMapLegend): bottom left, above the map settings button. */
-.test2-map-legend {
-  position: absolute;
-  left: 12px;
-  bottom: 64px;
-  z-index: 5;
-  max-width: min(300px, calc(100% - 24px));
-  max-height: calc(100% - 200px);
-  overflow: auto;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
-  border-radius: 8px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-111827));
-  box-shadow: 0 4px 14px var(--raw-000000-a160);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.test2-map-legend__summary {
-  cursor: pointer;
-  padding: 7px 10px;
-  font-weight: 600;
-  list-style-position: inside;
-}
-
-.test2-map-legend__body {
-  padding: 0 10px 8px;
-}
-
-.test2-map-legend__heading {
-  margin: 4px 0 4px;
-  color: var(--color-text-muted, var(--raw-4b5563));
-  font-size: 11.5px;
-}
-
-/* A grouped entry's elections, each keyed under its own name (packages/map/src/election-groups.mjs). */
-.test2-map-legend__member + .test2-map-legend__member {
-  margin-top: 6px;
-  padding-top: 4px;
-  border-top: 1px solid var(--color-border, var(--raw-d8e0ea));
-}
-
-.test2-map-legend__heading--member {
-  color: var(--color-text, var(--raw-1f2937));
-  font-weight: 700;
-}
-
 .test2-map-legend__list {
   margin: 0;
   padding: 0;
@@ -1007,47 +960,9 @@ body.test2-election-pane-resizing * {
   box-shadow: none;
 }
 
-.test2-map-legend__abbr,
 .test2-map-legend__count {
-  color: var(--color-text-muted, var(--raw-4b5563));
-}
-
-.test2-map-legend__count {
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
-}
-
-.test2-map-legend__ramp {
-  height: 12px;
-  margin-top: 2px;
-  border-radius: 3px;
-}
-
-.test2-map-legend__ramp-labels {
-  display: flex;
-  justify-content: space-between;
-  margin: 2px 0 0;
-}
-
-.test2-map-legend__note {
-  margin: 6px 0 0;
-  color: var(--color-text-muted, var(--raw-4b5563));
-}
-
-.test2-map-legend__export {
-  margin: 8px 0 0;
-  min-height: 32px;
-  padding: 4px 10px;
-  border: 1px solid var(--color-border, var(--raw-cbd5e1));
-  border-radius: 6px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.test2-map-legend__export:focus-visible {
-  outline: 2px solid var(--color-focus, var(--raw-2563eb));
-  outline-offset: 2px;
 }
 
 /* A statistic's labels are long ("Multiple Deprivation Measure decile (1 = most deprived)"):
@@ -1072,33 +987,6 @@ body.test2-election-pane-resizing * {
   margin: 4px 0 6px;
   color: var(--color-text-muted, var(--raw-4b5563));
   font-size: 11.5px;
-}
-
-.test2-map-legend__dots {
-  display: inline-flex;
-  gap: 2px;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-.test2-map-legend__dots i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--raw-6b7280);
-  box-shadow: 0 0 0 1px var(--raw-ffffff);
-}
-
-@media (max-width: 768px) {
-  /* Bottom right, above the credits button, folded to "Legend" until asked for; it opens
-     upwards, clear of the top bar and the zoom buttons. */
-  .test2-map-legend {
-    left: auto;
-    right: 10px;
-    bottom: 52px;
-    max-width: min(260px, calc(100% - 80px));
-    max-height: calc(100% - 120px);
-  }
 }
 
 /* Phones: after Open or Add the map replaces the catalogue; this bar says what changed and
@@ -3115,14 +3003,10 @@ body.test2-election-pane-resizing * {
 }
 
 /* A reconstructed edition's approximate stretches are drawn dotted (src/map/renderer/approximate-segments.js);
-   so is their legend swatch, with its note beneath. */
+   so is their legend swatch. */
 .test2-map-legend__swatch--approx {
   border-style: dotted;
   border-width: 3px;
-}
-
-.test2-map-legend__approx .test2-map-legend__note {
-  margin-top: 2px;
 }
 
 /* The tooltip over a dotted stretch. */
@@ -3664,8 +3548,7 @@ body.test2-election-collapsed .election-pane__peek {
   min-height: 32px;
 }
 
-#featureInfo .feature-info__export-btn[aria-busy="true"],
-.test2-map-legend__export[aria-busy="true"] {
+#featureInfo .feature-info__export-btn[aria-busy="true"] {
   cursor: progress;
   opacity: 0.75;
 }
@@ -4131,12 +4014,6 @@ body.test2-election-collapsed .election-pane__peek {
   background: var(--raw-8b95a3);
 }
 
-.test2-map-legend__keynote {
-  grid-template-columns: 1fr;
-  font-size: 11px;
-  color: var(--color-text-muted, var(--raw-4b5563));
-}
-
 /* The year's tables are styled here rather than as .election-count-table, which main.css sizes
    to its content (min-content, !important): these take the pane's width, so a long party or
    candidate name wraps at 375 px instead of pushing the pane sideways. */
@@ -4494,6 +4371,40 @@ body.test2-party-strip-open {
   color: var(--text-muted);
   font-weight: 700;
   white-space: nowrap;
+}
+
+.test2-party-strip__ramp {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.test2-party-strip__ramp i {
+  width: clamp(48px, 12vw, 140px);
+  height: 12px;
+  border-radius: 3px;
+}
+
+.test2-party-strip__ramp + .test2-party-strip__heading {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.test2-party-strip__note {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+
+.test2-party-strip__note .test2-map-legend__swatch {
+  min-width: 18px;
+  height: 14px;
 }
 
 .test2-party-strip__export {
