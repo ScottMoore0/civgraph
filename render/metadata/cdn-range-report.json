@@ -1,25 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:00:13.246Z",
+  "generatedAt": "2026-12-08T21:24:43.264Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 968,
-    "ok": 968,
+    "assets": 969,
+    "ok": 969,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "county-ed-1911-vector",
-      "stormont-1929-vector",
-      "civil-parishes-connacht-vector",
-      "civil-parishes-ulster-vector",
-      "civil-parishes-vector",
-      "eds-leinster-1926-vector",
-      "eds-munster-1911-vector",
-      "eds-munster-1926-vector"
+      "roi-lea-cso-2022-vector"
     ],
-    "checked": 8
+    "checked": 1
   },
   "results": [
     {
@@ -12755,6 +12748,20 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-08T00:41:22.199Z"
+    },
+    {
+      "layerId": "roi-lea-cso-2022-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/roi-lea-cso-2022-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/6417356",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-08T21:24:42.976Z"
     }
   ]
 }
