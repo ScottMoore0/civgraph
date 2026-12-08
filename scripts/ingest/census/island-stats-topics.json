@@ -1,0 +1,15 @@
+{
+ "notes": {
+   "counted": "Northern Ireland: usual residents. Republic: people present on census night.",
+   "homes": "Of households that answered. Republic: permanent homes only."
+ },
+ "topics": [
+  {"key": "population", "limits": {"county-lgd": [75000, 100000, 150000, 200000, 300000]}, "topic": "island-population", "label": "Population", "theme": "population", "unit": "count", "value": "Population", "ni": "population", "roi": "population", "notes": ["counted"], "niTable": {"2011": "KS101NI and CT0167NI", "2022": "MS-A01"}, "roiTable": "T1_1"},
+  {"key": "population-density", "limits": {"small-area": [25, 50, 150, 1000, 4000]}, "topic": "island-population-density", "label": "Population density per km²", "valueLabel": "Density (people per km²)", "theme": "population", "unit": "density", "value": "PeoplePerSqKm", "ni": "people", "roi": "population", "notes": ["counted"], "niTable": {"2011": "QS102NI and CT0167NI", "2022": "MS-A14"}, "roiTable": "T1_1"},
+  {"key": "age-0-14", "topic": "age-0-14", "label": "Aged 0–14", "theme": "age", "unit": "percent", "value": "Under15_pct", "base": "People", "of": "people", "ni": "people", "roi": "age", "notes": ["counted"], "niTable": {"2011": "KS102NI", "2022": "MS-A02 and Flexible Table Builder"}, "roiTable": "T1_1"},
+  {"key": "age-65-plus", "limits": {"small-area": [5, 10, 15, 20, 25]}, "topic": "age-65-plus", "label": "Aged 65 and over", "theme": "age", "unit": "percent", "value": "Aged65AndOver_pct", "base": "People", "of": "people", "ni": "population", "roi": "age", "notes": ["counted"], "niTable": {"2011": "KS102NI and CT0167NI", "2022": "MS-A02 and Flexible Table Builder"}, "roiTable": "T1_1"},
+  {"key": "household-size", "topic": "household-size", "label": "Average household size", "valueLabel": "Average household size (people)", "theme": "households", "unit": "ratio", "value": "PeoplePerHousehold", "ni": "people", "roi": "households", "notes": ["counted"], "niTable": {"2011": "KS403NI", "2022": "MS-E02"}, "roiTable": "T5_2"},
+  {"key": "no-car", "limits": {"county-lgd": [10, 12.5, 15, 20, 25]}, "topic": "no-car", "label": "Households with no car or van", "theme": "travel", "unit": "percent", "value": "NoCar_pct", "base": "CarsAnswered", "niBase": "HouseholdsByCars", "of": "households", "ni": "households", "roi": "travel", "notes": ["homes"], "niTable": {"2011": "KS405NI", "2022": "MS-E10 and Flexible Table Builder"}, "roiTable": "T15_1"},
+  {"key": "born-outside-ireland-uk", "limits": {"county-lgd": [5, 7.5, 10, 12.5, 15]}, "topic": "born-outside-ireland-uk", "label": "Born outside Ireland and the UK", "theme": "birthplace", "unit": "percent", "value": "BornOutsideIrelandUK_pct", "base": "UsualResidents", "of": "usual residents", "ni": "people", "roi": "birthplace", "notes": ["Of usual residents. Northern Ireland asked the country of birth, the Republic where the mother lived at the time."], "niTable": {"2011": "KS204NI", "2022": "MS-A16 and Flexible Table Builder"}, "roiTable": "T2_1"}
+ ]
+}

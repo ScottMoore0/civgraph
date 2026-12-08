@@ -1,0 +1,639 @@
+{
+ "joins": {
+  "2022 roi county": 31,
+  "2021 ni lgd": 11,
+  "2022 roi lea": 166,
+  "2021 ni dea": 80,
+  "2022 roi sa": 18919,
+  "2021 ni dz": 3780,
+  "2011 roi county": 34,
+  "2011 ni lgd": 11,
+  "2011 roi lea": 171,
+  "2011 ni dea": 80,
+  "2011 roi sa": 18488,
+  "2011 ni sa": 4537
+ },
+ "totals": {
+  "population": {
+   "2022": {
+    "county-lgd": {
+     "ni": [
+      1903175
+     ],
+     "roi": [
+      5149139
+     ],
+     "island": [
+      7052314
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      1903171
+     ],
+     "roi": [
+      5149139
+     ],
+     "island": [
+      7052310
+     ]
+    },
+    "small-area": {
+     "ni": [
+      1903168
+     ],
+     "roi": [
+      5149139
+     ],
+     "island": [
+      7052307
+     ]
+    }
+   },
+   "2011": {
+    "county-lgd": {
+     "ni": [
+      1810863
+     ],
+     "roi": [
+      4588252
+     ],
+     "island": [
+      6399115
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      1810863
+     ],
+     "roi": [
+      4588252
+     ],
+     "island": [
+      6399115
+     ]
+    },
+    "small-area": {
+     "ni": [
+      1810863
+     ],
+     "roi": [
+      4588252
+     ],
+     "island": [
+      6399115
+     ]
+    }
+   }
+  },
+  "age-0-14": {
+   "2022": {
+    "county-lgd": {
+     "ni": [
+      365213,
+      1903174,
+      19.19
+     ],
+     "roi": [
+      1012287,
+      5149139,
+      19.66
+     ],
+     "island": [
+      1377500,
+      7052313,
+      19.53
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      365215,
+      1903191,
+      19.19
+     ],
+     "roi": [
+      1012287,
+      5149139,
+      19.66
+     ],
+     "island": [
+      1377502,
+      7052330,
+      19.53
+     ]
+    },
+    "small-area": {
+     "ni": [
+      365234,
+      1903039,
+      19.19
+     ],
+     "roi": [
+      1012287,
+      5149139,
+      19.66
+     ],
+     "island": [
+      1377521,
+      7052178,
+      19.53
+     ]
+    }
+   },
+   "2011": {
+    "county-lgd": {
+     "ni": [
+      354703,
+      1810863,
+      19.59
+     ],
+     "roi": [
+      979590,
+      4588252,
+      21.35
+     ],
+     "island": [
+      1334293,
+      6399115,
+      20.85
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      354703,
+      1810863,
+      19.59
+     ],
+     "roi": [
+      979590,
+      4588252,
+      21.35
+     ],
+     "island": [
+      1334293,
+      6399115,
+      20.85
+     ]
+    },
+    "small-area": {
+     "ni": [
+      354703,
+      1810863,
+      19.59
+     ],
+     "roi": [
+      979590,
+      4588252,
+      21.35
+     ],
+     "island": [
+      1334293,
+      6399115,
+      20.85
+     ]
+    }
+   }
+  },
+  "age-65-plus": {
+   "2022": {
+    "county-lgd": {
+     "ni": [
+      326475,
+      1903174,
+      17.15
+     ],
+     "roi": [
+      776315,
+      5149139,
+      15.08
+     ],
+     "island": [
+      1102790,
+      7052313,
+      15.64
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      326490,
+      1903191,
+      17.15
+     ],
+     "roi": [
+      776315,
+      5149139,
+      15.08
+     ],
+     "island": [
+      1102805,
+      7052330,
+      15.64
+     ]
+    },
+    "small-area": {
+     "ni": [
+      326392,
+      1903039,
+      17.15
+     ],
+     "roi": [
+      776315,
+      5149139,
+      15.08
+     ],
+     "island": [
+      1102707,
+      7052178,
+      15.64
+     ]
+    }
+   },
+   "2011": {
+    "county-lgd": {
+     "ni": [
+      263720,
+      1810863,
+      14.56
+     ],
+     "roi": [
+      535393,
+      4588252,
+      11.67
+     ],
+     "island": [
+      799113,
+      6399115,
+      12.49
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      263720,
+      1810863,
+      14.56
+     ],
+     "roi": [
+      535393,
+      4588252,
+      11.67
+     ],
+     "island": [
+      799113,
+      6399115,
+      12.49
+     ]
+    },
+    "small-area": {
+     "ni": [
+      263720,
+      1810863,
+      14.56
+     ],
+     "roi": [
+      535393,
+      4588252,
+      11.67
+     ],
+     "island": [
+      799113,
+      6399115,
+      12.49
+     ]
+    }
+   }
+  },
+  "no-car": {
+   "2022": {
+    "county-lgd": {
+     "ni": [
+      150279,
+      768810,
+      19.55
+     ],
+     "roi": [
+      245455,
+      1705402,
+      14.39
+     ],
+     "island": [
+      395734,
+      2474212,
+      15.99
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      150278,
+      768805,
+      19.55
+     ],
+     "roi": [
+      245455,
+      1705402,
+      14.39
+     ],
+     "island": [
+      395733,
+      2474207,
+      15.99
+     ]
+    },
+    "small-area": {
+     "ni": [
+      150281,
+      768805,
+      19.55
+     ],
+     "roi": [
+      245455,
+      1705402,
+      14.39
+     ],
+     "island": [
+      395736,
+      2474207,
+      15.99
+     ]
+    }
+   },
+   "2011": {
+    "county-lgd": {
+     "ni": [
+      159659,
+      703275,
+      22.7
+     ],
+     "roi": [
+      289722,
+      1649408,
+      17.57
+     ],
+     "island": [
+      449381,
+      2352683,
+      19.1
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      159659,
+      703275,
+      22.7
+     ],
+     "roi": [
+      289722,
+      1649408,
+      17.57
+     ],
+     "island": [
+      449381,
+      2352683,
+      19.1
+     ]
+    },
+    "small-area": {
+     "ni": [
+      159659,
+      703275,
+      22.7
+     ],
+     "roi": [
+      289722,
+      1649408,
+      17.57
+     ],
+     "island": [
+      449381,
+      2352683,
+      19.1
+     ]
+    }
+   }
+  },
+  "born-outside-ireland-uk": {
+   "2022": {
+    "county-lgd": {
+     "ni": [
+      124283,
+      1903173,
+      6.53
+     ],
+     "roi": [
+      728384,
+      5084879,
+      14.32
+     ],
+     "island": [
+      852667,
+      6988052,
+      12.2
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      124270,
+      1903162,
+      6.53
+     ],
+     "roi": [
+      728384,
+      5084879,
+      14.32
+     ],
+     "island": [
+      852654,
+      6988041,
+      12.2
+     ]
+    },
+    "small-area": {
+     "ni": [
+      124307,
+      1903193,
+      6.53
+     ],
+     "roi": [
+      728384,
+      5084879,
+      14.32
+     ],
+     "island": [
+      852691,
+      6988072,
+      12.2
+     ]
+    }
+   },
+   "2011": {
+    "county-lgd": {
+     "ni": [
+      81453,
+      1810863,
+      4.5
+     ],
+     "roi": [
+      478143,
+      4525281,
+      10.57
+     ],
+     "island": [
+      559596,
+      6336144,
+      8.83
+     ]
+    },
+    "lea-dea": {
+     "ni": [
+      81453,
+      1810863,
+      4.5
+     ],
+     "roi": [
+      478143,
+      4525281,
+      10.57
+     ],
+     "island": [
+      559596,
+      6336144,
+      8.83
+     ]
+    },
+    "small-area": {
+     "ni": [
+      81453,
+      1810863,
+      4.5
+     ],
+     "roi": [
+      478143,
+      4525281,
+      10.57
+     ],
+     "island": [
+      559596,
+      6336144,
+      8.83
+     ]
+    }
+   }
+  }
+ },
+ "joint": {
+  "born-outside-ireland-uk": {
+   "table": "CPNI17",
+   "ni": 6.53,
+   "roi": 14.32,
+   "island": 12.2
+  }
+ },
+ "files": {
+  "data/census/derived/island/ni-2021-lgd-people.csv": {
+   "rows": 11,
+   "bytes": 1011,
+   "sha256": "749eb6e9b1b25ce08bebdd03b146fdedff1344ff661e9c617a771bb8fa4862ed"
+  },
+  "data/census/derived/island/ni-2021-lgd-answers.csv": {
+   "rows": 11,
+   "bytes": 1876,
+   "sha256": "ace2b7b13d046ce6c7662f19931389fe04685d924833a909ae0c5457c01c63d1"
+  },
+  "data/census/derived/island/roi-2022-county-white.csv": {
+   "rows": 31,
+   "bytes": 1309,
+   "sha256": "865f8f0e94c08cb5df65994cbf0bae385c5bfeeaf1da9a55ecde13f1f0fae1a3"
+  },
+  "data/census/derived/island/ni-2021-dea-people.csv": {
+   "rows": 80,
+   "bytes": 5291,
+   "sha256": "da5605c47a8541c6e8745bf44315a552eac9069bb99818eec71bfc303b82e866"
+  },
+  "data/census/derived/island/ni-2021-dea-answers.csv": {
+   "rows": 80,
+   "bytes": 10227,
+   "sha256": "0933d9da7dc985b96f70d2d8ca057b39948487bae9d52c8c9ab8ca6c59822693"
+  },
+  "data/census/derived/island/roi-2022-lea-white.csv": {
+   "rows": 166,
+   "bytes": 14004,
+   "sha256": "c9224b830d3320faab7c3b293af41da317e7e8e5ca0f6c775512e4a88d731b11"
+  },
+  "data/census/derived/island/ni-2021-dz-people.csv": {
+   "rows": 3780,
+   "bytes": 228350,
+   "sha256": "4d0ec448fab815b51b49f7a3d504dc4038fc3d81a88baa039451a4438a198590"
+  },
+  "data/census/derived/island/ni-2021-dz-answers.csv": {
+   "rows": 3780,
+   "bytes": 398782,
+   "sha256": "5a6b8e4632239b2b9eafed75f22e376931f773b9411cd6329c01b1794755a0b7"
+  },
+  "data/census/derived/island/roi-2022-sa-white.csv": {
+   "rows": 18919,
+   "bytes": 1689699,
+   "sha256": "7df210b39deb793ac929ea4f06dea222b1c949e5ec77694215a6cc0b7f67135a"
+  },
+  "data/census/derived/island/ni-2011-lgd-people.csv": {
+   "rows": 11,
+   "bytes": 1011,
+   "sha256": "0080e7a4c3a697de601c201c37301c86c32e3d72a9e0a9a1ad2f92f33d9fc44a"
+  },
+  "data/census/derived/island/ni-2011-lgd-answers.csv": {
+   "rows": 11,
+   "bytes": 1863,
+   "sha256": "446025bff563383b936bb5e524b3c0c603bee3daa966346dcc8dfda4f85a6419"
+  },
+  "data/census/derived/island/roi-2011-county-white.csv": {
+   "rows": 34,
+   "bytes": 1459,
+   "sha256": "70d29ef71f53c245e5e7737102cf3c9d947bf61aed40119b9d69081b52a9f693"
+  },
+  "data/census/derived/island/ni-2011-dea-people.csv": {
+   "rows": 80,
+   "bytes": 5253,
+   "sha256": "c6178514f00f54032a8af64184f7f4904d4372424ac00d093c807c9285f5eebb"
+  },
+  "data/census/derived/island/ni-2011-dea-answers.csv": {
+   "rows": 80,
+   "bytes": 10150,
+   "sha256": "544b654f6f9af60d1b212c129d2dba3d4eef90ac757f8be167fff9a1004025c6"
+  },
+  "data/census/derived/island/roi-2011-lea-white.csv": {
+   "rows": 171,
+   "bytes": 6272,
+   "sha256": "3cddfb478c21ae973c72bb4b440edffee371d092edc889d6ca7d46feb31ba755"
+  },
+  "data/census/derived/island/ni-2011-sa-people.csv": {
+   "rows": 4537,
+   "bytes": 333656,
+   "sha256": "935d859a596633c5e6755e6c23f1cad0f0b55c20160c0b47a599c95f9ba17ab8"
+  },
+  "data/census/derived/island/ni-2011-sa-answers.csv": {
+   "rows": 4537,
+   "bytes": 535775,
+   "sha256": "9c89ebdd2c356ca17226f7dc4e8dfff5f5523de2b1979a369a4a1681c29530b9"
+  },
+  "data/census/derived/island/roi-2011-sa-white.csv": {
+   "rows": 18488,
+   "bytes": 1164485,
+   "sha256": "1d4a3f1de75933f8971dab75fd049f2c200fe0627fb3d2d913fa0d53bcffe4f0"
+  }
+ },
+ "againstJointTables": {
+  "CPNI12 household size": {
+   "areas": 42,
+   "largestGap": 0.0
+  },
+  "CPNI06 area (people over our density)": {
+   "areas": 42,
+   "largestGapPercent": {
+    "roi ": 8.4,
+    "ni ": 0.05
+   }
+  },
+  "CPNI02 Republic": {
+   "aged0To14": 1012287,
+   "aged65AndOver": 776315
+  }
+ }
+}
