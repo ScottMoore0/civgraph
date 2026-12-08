@@ -1,0 +1,4967 @@
+{
+ "dataEntries": [
+  {
+   "id": "ni-2004-estimated-population-lgd",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2004, by LGD 2014)",
+   "slug": "ni-2004-estimated-population-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-population-lgd-2004.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    100000,
+    400000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2004",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/MYE01T04",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2004,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T04",
+   "unit": "count",
+   "breaks": [
+    140000,
+    160000,
+    180000
+   ]
+  },
+  {
+   "id": "ni-2014-estimated-population-lgd",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2014, by LGD 2014)",
+   "slug": "ni-2014-estimated-population-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-population-lgd-2014.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    100000,
+    400000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2014",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/MYE01T04",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2014,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T04",
+   "unit": "count",
+   "breaks": [
+    140000,
+    160000,
+    180000
+   ]
+  },
+  {
+   "id": "ni-2024-estimated-population-lgd",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2024, by LGD 2014)",
+   "slug": "ni-2024-estimated-population-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-population-lgd-2024.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    100000,
+    400000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2024",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/MYE01T04",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T04",
+   "unit": "count",
+   "breaks": [
+    140000,
+    160000,
+    180000
+   ]
+  },
+  {
+   "id": "ni-2024-estimated-population-dea",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2024, by DEA 2014)",
+   "slug": "ni-2024-estimated-population-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-population-dea-2024.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    10000,
+    55000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2024",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/MYE01T010",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T010",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2024-estimated-population-sdz",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2024, by Super Data Zone 2021)",
+   "slug": "ni-2024-estimated-population-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/beyond-ni-population-sdz-2024.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    1000,
+    4500
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2024",
+    "nisra",
+    "super data zone 2021"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T012",
+    "url": "https://data.nisra.gov.uk/table/MYE01T012",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T012",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2024-estimated-population-dz",
+   "type": "data-entry",
+   "name": "Estimated population (mid-2024, by Data Zone 2021)",
+   "slug": "ni-2024-estimated-population-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/beyond-ni-population-dz-2024.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People at 30 June",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    3000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population",
+    "mid-2024",
+    "nisra",
+    "data zone 2021"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T011",
+    "url": "https://data.nisra.gov.uk/table/MYE01T011",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population",
+   "topicLabel": "Estimated population",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T011",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2021-24-estimated-population-change-lgd",
+   "type": "data-entry",
+   "name": "Change in estimated population (mid-2021 to mid-2024, by LGD 2014)",
+   "slug": "ni-2021-24-estimated-population-change-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-population-lgd-2021-24.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Change_pct",
+   "valueLabel": "Change in estimated population (%)",
+   "ramp": "plasma",
+   "domain": [
+    0,
+    2.5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population2021",
+    "Population2024",
+    "Change_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "change in estimated population",
+    "mid-2021 to mid-2024",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/MYE01T04",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population-change",
+   "topicLabel": "Change in estimated population",
+   "theme": "population",
+   "period": "2021–2024",
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T04",
+   "unit": "change",
+   "legendNote": "Both years are estimates based on the 2021 Census."
+  },
+  {
+   "id": "ni-2021-24-estimated-population-change-dea",
+   "type": "data-entry",
+   "name": "Change in estimated population (mid-2021 to mid-2024, by DEA 2014)",
+   "slug": "ni-2021-24-estimated-population-change-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-population-dea-2021-24.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Change_pct",
+   "valueLabel": "Change in estimated population (%)",
+   "ramp": "plasma",
+   "domain": [
+    -5,
+    10
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population2021",
+    "Population2024",
+    "Change_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "change in estimated population",
+    "mid-2021 to mid-2024",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/MYE01T010",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population-change",
+   "topicLabel": "Change in estimated population",
+   "theme": "population",
+   "period": "2021–2024",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T010",
+   "unit": "change",
+   "legendNote": "Both years are estimates based on the 2021 Census."
+  },
+  {
+   "id": "ni-2021-24-estimated-population-change-sdz",
+   "type": "data-entry",
+   "name": "Change in estimated population (mid-2021 to mid-2024, by Super Data Zone 2021)",
+   "slug": "ni-2021-24-estimated-population-change-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/beyond-ni-population-sdz-2021-24.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Change_pct",
+   "valueLabel": "Change in estimated population (%)",
+   "ramp": "plasma",
+   "domain": [
+    -10,
+    50
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population2021",
+    "Population2024",
+    "Change_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "change in estimated population",
+    "mid-2021 to mid-2024",
+    "nisra",
+    "super data zone 2021"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T012",
+    "url": "https://data.nisra.gov.uk/table/MYE01T012",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-population-change",
+   "topicLabel": "Change in estimated population",
+   "theme": "population",
+   "period": "2021–2024",
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T012",
+   "unit": "change",
+   "legendNote": "Both years are estimates based on the 2021 Census."
+  },
+  {
+   "id": "ni-2024-estimated-aged-65-plus-lgd",
+   "type": "data-entry",
+   "name": "Estimated population aged 65 and over (mid-2024, by LGD 2014)",
+   "slug": "ni-2024-estimated-aged-65-plus-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-population-lgd-2024.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Aged65plus_pct",
+   "valueLabel": "People aged 65 and over (%)",
+   "ramp": "viridis",
+   "domain": [
+    15,
+    24
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Aged65plus",
+    "Aged65plus_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population aged 65 and over",
+    "mid-2024",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/MYE01T04",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-aged-65-plus",
+   "topicLabel": "Estimated population aged 65 and over",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T04",
+   "unit": "percent",
+   "numeratorColumn": "Aged65plus",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   }
+  },
+  {
+   "id": "ni-2024-estimated-aged-65-plus-dea",
+   "type": "data-entry",
+   "name": "Estimated population aged 65 and over (mid-2024, by DEA 2014)",
+   "slug": "ni-2024-estimated-aged-65-plus-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-population-dea-2024.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Aged65plus_pct",
+   "valueLabel": "People aged 65 and over (%)",
+   "ramp": "viridis",
+   "domain": [
+    5,
+    30
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Aged65plus",
+    "Aged65plus_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population aged 65 and over",
+    "mid-2024",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/MYE01T010",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-aged-65-plus",
+   "topicLabel": "Estimated population aged 65 and over",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T010",
+   "unit": "percent",
+   "numeratorColumn": "Aged65plus",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   }
+  },
+  {
+   "id": "ni-2024-estimated-aged-65-plus-sdz",
+   "type": "data-entry",
+   "name": "Estimated population aged 65 and over (mid-2024, by Super Data Zone 2021)",
+   "slug": "ni-2024-estimated-aged-65-plus-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/beyond-ni-population-sdz-2024.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Aged65plus_pct",
+   "valueLabel": "People aged 65 and over (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    50
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Aged65plus",
+    "Aged65plus_pct"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population aged 65 and over",
+    "mid-2024",
+    "nisra",
+    "super data zone 2021"
+   ],
+   "source": {
+    "title": "NISRA, Mid-year population estimates, table MYE01T012",
+    "url": "https://data.nisra.gov.uk/table/MYE01T012",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "estimated-aged-65-plus",
+   "topicLabel": "Estimated population aged 65 and over",
+   "theme": "population",
+   "year": 2024,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "MYE01T012",
+   "unit": "percent",
+   "numeratorColumn": "Aged65plus",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   }
+  },
+  {
+   "id": "ni-2014-births-registered-rate-lgd",
+   "type": "data-entry",
+   "name": "Births registered per 1,000 people (2014, by LGD 2014)",
+   "slug": "ni-2014-births-registered-rate-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-lgd-2014.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "BirthRate",
+   "valueLabel": "Births registered per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    8,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Births",
+    "BirthRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births registered per 1,000 people",
+    "2014",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Births registered, table BRTHSLGD; population MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/BRTHSLGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "births-registered-rate",
+   "topicLabel": "Births registered per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2014,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "BRTHSLGD",
+   "unit": "rate",
+   "numeratorColumn": "Births",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2014"
+   },
+   "legendNote": "By year of registration and the mother's usual residence.",
+   "breaks": [
+    10,
+    11,
+    12,
+    13.5
+   ]
+  },
+  {
+   "id": "ni-2024-births-registered-rate-lgd",
+   "type": "data-entry",
+   "name": "Births registered per 1,000 people (2024, by LGD 2014)",
+   "slug": "ni-2024-births-registered-rate-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-lgd-2024.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "BirthRate",
+   "valueLabel": "Births registered per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    8,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Births",
+    "BirthRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births registered per 1,000 people",
+    "2024",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Births registered, table BRTHSLGD; population MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/BRTHSLGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "births-registered-rate",
+   "topicLabel": "Births registered per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2024,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "BRTHSLGD",
+   "unit": "rate",
+   "numeratorColumn": "Births",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "By year of registration and the mother's usual residence.",
+   "breaks": [
+    10,
+    11,
+    12,
+    13.5
+   ]
+  },
+  {
+   "id": "ni-2015-17-death-rate-standardised-dea",
+   "type": "data-entry",
+   "name": "Deaths per 100,000 people, standardised for age and sex (2015–2017, by DEA 2014)",
+   "slug": "ni-2015-17-death-rate-standardised-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2015-17.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DeathRate",
+   "valueLabel": "Deaths per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    700,
+    1600
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "DeathRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "deaths per 100,000 people, standardised for age and sex",
+    "2015–2017",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised death rate, all causes, NISRA data portal table SDRAAACMDEA",
+    "url": "https://data.nisra.gov.uk/table/SDRAAACMDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "death-rate-standardised",
+   "topicLabel": "Deaths per 100,000 people, standardised for age and sex",
+   "theme": "births-deaths",
+   "period": "2015–2017",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SDRAAACMDEA",
+   "unit": "rate",
+   "legendNote": "Standardised to the 2013 European Standard Population. The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    850,
+    950,
+    1000,
+    1050,
+    1150
+   ]
+  },
+  {
+   "id": "ni-2022-24-death-rate-standardised-dea",
+   "type": "data-entry",
+   "name": "Deaths per 100,000 people, standardised for age and sex (2022–2024, by DEA 2014)",
+   "slug": "ni-2022-24-death-rate-standardised-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2022-24.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DeathRate",
+   "valueLabel": "Deaths per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    700,
+    1600
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "DeathRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "deaths per 100,000 people, standardised for age and sex",
+    "2022–2024",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised death rate, all causes, NISRA data portal table SDRAAACMDEA",
+    "url": "https://data.nisra.gov.uk/table/SDRAAACMDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "death-rate-standardised",
+   "topicLabel": "Deaths per 100,000 people, standardised for age and sex",
+   "theme": "births-deaths",
+   "period": "2022–2024",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SDRAAACMDEA",
+   "unit": "rate",
+   "legendNote": "Standardised to the 2013 European Standard Population. The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    850,
+    950,
+    1000,
+    1050,
+    1150
+   ]
+  },
+  {
+   "id": "ni-2012-14-life-expectancy-females-dea",
+   "type": "data-entry",
+   "name": "Life expectancy at birth: females (2012–2014, by DEA 2014)",
+   "slug": "ni-2012-14-life-expectancy-females-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2012-14.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LifeExpectancyFemales",
+   "valueLabel": "Years",
+   "ramp": "viridis",
+   "domain": [
+    75,
+    90
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LifeExpectancyFemales"
+   ],
+   "keywords": [
+    "births and deaths",
+    "life expectancy at birth: females",
+    "2012–2014",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Life expectancy at birth, NISRA data portal table LEDEA",
+    "url": "https://data.nisra.gov.uk/table/LEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "life-expectancy-females",
+   "topicLabel": "Life expectancy at birth: females",
+   "theme": "births-deaths",
+   "period": "2012–2014",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "LEDEA",
+   "unit": "years",
+   "legendNote": "The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    81,
+    82.5,
+    83,
+    83.5,
+    84.5
+   ]
+  },
+  {
+   "id": "ni-2022-24-life-expectancy-females-dea",
+   "type": "data-entry",
+   "name": "Life expectancy at birth: females (2022–2024, by DEA 2014)",
+   "slug": "ni-2022-24-life-expectancy-females-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2022-24.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LifeExpectancyFemales",
+   "valueLabel": "Years",
+   "ramp": "viridis",
+   "domain": [
+    75,
+    90
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LifeExpectancyFemales"
+   ],
+   "keywords": [
+    "births and deaths",
+    "life expectancy at birth: females",
+    "2022–2024",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Life expectancy at birth, NISRA data portal table LEDEA",
+    "url": "https://data.nisra.gov.uk/table/LEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "life-expectancy-females",
+   "topicLabel": "Life expectancy at birth: females",
+   "theme": "births-deaths",
+   "period": "2022–2024",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "LEDEA",
+   "unit": "years",
+   "legendNote": "The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    81,
+    82.5,
+    83,
+    83.5,
+    84.5
+   ]
+  },
+  {
+   "id": "ni-2012-14-life-expectancy-males-dea",
+   "type": "data-entry",
+   "name": "Life expectancy at birth: males (2012–2014, by DEA 2014)",
+   "slug": "ni-2012-14-life-expectancy-males-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2012-14.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LifeExpectancyMales",
+   "valueLabel": "Years",
+   "ramp": "viridis",
+   "domain": [
+    70,
+    85
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LifeExpectancyMales"
+   ],
+   "keywords": [
+    "births and deaths",
+    "life expectancy at birth: males",
+    "2012–2014",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Life expectancy at birth, NISRA data portal table LEDEA",
+    "url": "https://data.nisra.gov.uk/table/LEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "life-expectancy-males",
+   "topicLabel": "Life expectancy at birth: males",
+   "theme": "births-deaths",
+   "period": "2012–2014",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "LEDEA",
+   "unit": "years",
+   "legendNote": "The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    77.5,
+    78.5,
+    79,
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "id": "ni-2022-24-life-expectancy-males-dea",
+   "type": "data-entry",
+   "name": "Life expectancy at birth: males (2022–2024, by DEA 2014)",
+   "slug": "ni-2022-24-life-expectancy-males-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-births-deaths-dea-2022-24.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LifeExpectancyMales",
+   "valueLabel": "Years",
+   "ramp": "viridis",
+   "domain": [
+    70,
+    85
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LifeExpectancyMales"
+   ],
+   "keywords": [
+    "births and deaths",
+    "life expectancy at birth: males",
+    "2022–2024",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Life expectancy at birth, NISRA data portal table LEDEA",
+    "url": "https://data.nisra.gov.uk/table/LEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "life-expectancy-males",
+   "topicLabel": "Life expectancy at birth: males",
+   "theme": "births-deaths",
+   "period": "2022–2024",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "LEDEA",
+   "unit": "years",
+   "legendNote": "The Department advises caution in comparing areas and years: each figure has a margin of error.",
+   "breaks": [
+    77.5,
+    78.5,
+    79,
+    79.5,
+    80.5
+   ]
+  },
+  {
+   "id": "ni-2018-claimant-count-lgd",
+   "type": "data-entry",
+   "name": "Claimant count (2018 average, by LGD 2014)",
+   "slug": "ni-2018-claimant-count-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-benefits-lgd-2018.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ClaimantCount_pct",
+   "valueLabel": "Claimants as % of people aged 16 to 64",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Claimants",
+    "ClaimantCount_pct"
+   ],
+   "keywords": [
+    "benefits",
+    "claimant count",
+    "2018 average",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Claimant count annual averages, table CCAALGD",
+    "url": "https://data.nisra.gov.uk/table/CCAALGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "claimant-count",
+   "topicLabel": "Claimant count",
+   "theme": "benefits",
+   "year": 2018,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CCAALGD",
+   "unit": "percent",
+   "numeratorColumn": "Claimants",
+   "legendNote": "Jobseeker's Allowance and out-of-work Universal Credit claimants. An experimental measure, not seasonally adjusted.",
+   "breaks": [
+    2,
+    2.5,
+    3
+   ]
+  },
+  {
+   "id": "ni-2025-claimant-count-lgd",
+   "type": "data-entry",
+   "name": "Claimant count (2025 average, by LGD 2014)",
+   "slug": "ni-2025-claimant-count-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-benefits-lgd-2025.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ClaimantCount_pct",
+   "valueLabel": "Claimants as % of people aged 16 to 64",
+   "ramp": "viridis",
+   "domain": [
+    1,
+    5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Claimants",
+    "ClaimantCount_pct"
+   ],
+   "keywords": [
+    "benefits",
+    "claimant count",
+    "2025 average",
+    "nisra",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "NISRA, Claimant count annual averages, table CCAALGD",
+    "url": "https://data.nisra.gov.uk/table/CCAALGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "claimant-count",
+   "topicLabel": "Claimant count",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CCAALGD",
+   "unit": "percent",
+   "numeratorColumn": "Claimants",
+   "legendNote": "Jobseeker's Allowance and out-of-work Universal Credit claimants. An experimental measure, not seasonally adjusted.",
+   "breaks": [
+    2,
+    2.5,
+    3
+   ]
+  },
+  {
+   "id": "ni-2025-universal-credit-dea",
+   "type": "data-entry",
+   "name": "Universal Credit claimants per 1,000 people aged 16 to 64 (February 2025, by DEA 2014)",
+   "slug": "ni-2025-universal-credit-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-benefits-dea-2025.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "UniversalCredit_rate",
+   "valueLabel": "Claimants per 1,000 people aged 16 to 64",
+   "ramp": "viridis",
+   "domain": [
+    50,
+    400
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16to64",
+    "UniversalCredit",
+    "UniversalCredit_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "universal credit claimants per 1,000 people aged 16 to 64",
+    "February 2025",
+    "department for communities",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department for Communities, Benefit statistics, NISRA data portal table BSDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/BSDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "universal-credit",
+   "topicLabel": "Universal Credit claimants per 1,000 people aged 16 to 64",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department for Communities",
+   "table": "BSDEA",
+   "unit": "rate",
+   "numeratorColumn": "UniversalCredit",
+   "denominator": {
+    "column": "Aged16to64",
+    "label": "estimated people aged 16 to 64, mid-2024"
+   },
+   "legendNote": "Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024."
+  },
+  {
+   "id": "ni-2025-universal-credit-sdz",
+   "type": "data-entry",
+   "name": "Universal Credit claimants per 1,000 people aged 16 to 64 (February 2025, by Super Data Zone 2021)",
+   "slug": "ni-2025-universal-credit-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/beyond-ni-benefits-sdz-2025.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "UniversalCredit_rate",
+   "valueLabel": "Claimants per 1,000 people aged 16 to 64",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    600
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16to64",
+    "UniversalCredit",
+    "UniversalCredit_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "universal credit claimants per 1,000 people aged 16 to 64",
+    "February 2025",
+    "department for communities",
+    "super data zone 2021"
+   ],
+   "source": {
+    "title": "Department for Communities, Benefit statistics, NISRA data portal table BSSDZ; population MYE01T012",
+    "url": "https://data.nisra.gov.uk/table/BSSDZ",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "universal-credit",
+   "topicLabel": "Universal Credit claimants per 1,000 people aged 16 to 64",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "Department for Communities",
+   "table": "BSSDZ",
+   "unit": "rate",
+   "numeratorColumn": "UniversalCredit",
+   "denominator": {
+    "column": "Aged16to64",
+    "label": "estimated people aged 16 to 64, mid-2024"
+   },
+   "legendNote": "Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024."
+  },
+  {
+   "id": "ni-2025-personal-independence-payment-dea",
+   "type": "data-entry",
+   "name": "Personal Independence Payment claimants per 1,000 people aged 16 and over (February 2025, by DEA 2014)",
+   "slug": "ni-2025-personal-independence-payment-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-benefits-dea-2025.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "PIP_rate",
+   "valueLabel": "Claimants per 1,000 people aged 16 and over",
+   "ramp": "viridis",
+   "domain": [
+    50,
+    350
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16plus",
+    "PIP",
+    "PIP_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "personal independence payment claimants per 1,000 people aged 16 and over",
+    "February 2025",
+    "department for communities",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department for Communities, Benefit statistics, NISRA data portal table BSDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/BSDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "personal-independence-payment",
+   "topicLabel": "Personal Independence Payment claimants per 1,000 people aged 16 and over",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department for Communities",
+   "table": "BSDEA",
+   "unit": "rate",
+   "numeratorColumn": "PIP",
+   "denominator": {
+    "column": "Aged16plus",
+    "label": "estimated people aged 16 and over, mid-2024"
+   },
+   "legendNote": "Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024."
+  },
+  {
+   "id": "ni-2025-personal-independence-payment-sdz",
+   "type": "data-entry",
+   "name": "Personal Independence Payment claimants per 1,000 people aged 16 and over (February 2025, by Super Data Zone 2021)",
+   "slug": "ni-2025-personal-independence-payment-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/beyond-ni-benefits-sdz-2025.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "PIP_rate",
+   "valueLabel": "Claimants per 1,000 people aged 16 and over",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    450
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16plus",
+    "PIP",
+    "PIP_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "personal independence payment claimants per 1,000 people aged 16 and over",
+    "February 2025",
+    "department for communities",
+    "super data zone 2021"
+   ],
+   "source": {
+    "title": "Department for Communities, Benefit statistics, NISRA data portal table BSSDZ; population MYE01T012",
+    "url": "https://data.nisra.gov.uk/table/BSSDZ",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "personal-independence-payment",
+   "topicLabel": "Personal Independence Payment claimants per 1,000 people aged 16 and over",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "Department for Communities",
+   "table": "BSSDZ",
+   "unit": "rate",
+   "numeratorColumn": "PIP",
+   "denominator": {
+    "column": "Aged16plus",
+    "label": "estimated people aged 16 and over, mid-2024"
+   },
+   "legendNote": "Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024."
+  },
+  {
+   "id": "ni-2025-attendance-allowance-dea",
+   "type": "data-entry",
+   "name": "Attendance Allowance claimants per 1,000 people aged 65 and over (February 2025, by DEA 2014)",
+   "slug": "ni-2025-attendance-allowance-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-benefits-dea-2025.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AttendanceAllowance_rate",
+   "valueLabel": "Claimants per 1,000 people aged 65 and over",
+   "ramp": "viridis",
+   "domain": [
+    130,
+    230
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged65plus",
+    "AttendanceAllowance",
+    "AttendanceAllowance_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "attendance allowance claimants per 1,000 people aged 65 and over",
+    "February 2025",
+    "department for communities",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department for Communities, Benefit statistics, NISRA data portal table BSDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/BSDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "attendance-allowance",
+   "topicLabel": "Attendance Allowance claimants per 1,000 people aged 65 and over",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department for Communities",
+   "table": "BSDEA",
+   "unit": "rate",
+   "numeratorColumn": "AttendanceAllowance",
+   "denominator": {
+    "column": "Aged65plus",
+    "label": "estimated people aged 65 and over, mid-2024"
+   },
+   "legendNote": "Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024."
+  },
+  {
+   "id": "ni-2016-house-price-standardised-lgd",
+   "type": "data-entry",
+   "name": "Standardised house price (first quarter of 2016, by LGD 2014)",
+   "slug": "ni-2016-house-price-standardised-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2016.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "StandardisedPrice",
+   "valueLabel": "Standardised price (£)",
+   "ramp": "viridis",
+   "domain": [
+    50000,
+    250000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HousePriceIndex",
+    "StandardisedPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "standardised house price",
+    "first quarter of 2016",
+    "land & property services",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01",
+    "url": "https://data.nisra.gov.uk/table/LPSHPI01",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "house-price-standardised",
+   "topicLabel": "Standardised house price",
+   "theme": "house-prices",
+   "year": 2016,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Land & Property Services",
+   "table": "LPSHPI01",
+   "unit": "pounds",
+   "legendNote": "The index price of a standard property, not an average of sales. Not adjusted for inflation.",
+   "breaks": [
+    110000,
+    130000,
+    150000,
+    190000
+   ]
+  },
+  {
+   "id": "ni-2021-house-price-standardised-lgd",
+   "type": "data-entry",
+   "name": "Standardised house price (first quarter of 2021, by LGD 2014)",
+   "slug": "ni-2021-house-price-standardised-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2021.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "StandardisedPrice",
+   "valueLabel": "Standardised price (£)",
+   "ramp": "viridis",
+   "domain": [
+    50000,
+    250000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HousePriceIndex",
+    "StandardisedPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "standardised house price",
+    "first quarter of 2021",
+    "land & property services",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01",
+    "url": "https://data.nisra.gov.uk/table/LPSHPI01",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "house-price-standardised",
+   "topicLabel": "Standardised house price",
+   "theme": "house-prices",
+   "year": 2021,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Land & Property Services",
+   "table": "LPSHPI01",
+   "unit": "pounds",
+   "legendNote": "The index price of a standard property, not an average of sales. Not adjusted for inflation.",
+   "breaks": [
+    110000,
+    130000,
+    150000,
+    190000
+   ]
+  },
+  {
+   "id": "ni-2026-house-price-standardised-lgd",
+   "type": "data-entry",
+   "name": "Standardised house price (first quarter of 2026, by LGD 2014)",
+   "slug": "ni-2026-house-price-standardised-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2026.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "StandardisedPrice",
+   "valueLabel": "Standardised price (£)",
+   "ramp": "viridis",
+   "domain": [
+    50000,
+    250000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HousePriceIndex",
+    "StandardisedPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "standardised house price",
+    "first quarter of 2026",
+    "land & property services",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01",
+    "url": "https://data.nisra.gov.uk/table/LPSHPI01",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "house-price-standardised",
+   "topicLabel": "Standardised house price",
+   "theme": "house-prices",
+   "year": 2026,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Land & Property Services",
+   "table": "LPSHPI01",
+   "unit": "pounds",
+   "legendNote": "The index price of a standard property, not an average of sales. Not adjusted for inflation.",
+   "breaks": [
+    110000,
+    130000,
+    150000,
+    190000
+   ]
+  },
+  {
+   "id": "ni-2024-median-sale-price-lgd",
+   "type": "data-entry",
+   "name": "Median house sale price (2024, by LGD 2014)",
+   "slug": "ni-2024-median-sale-price-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2024.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median sale price (£)",
+   "ramp": "viridis",
+   "domain": [
+    150000,
+    220000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "VerifiedSales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median house sale price",
+    "2024",
+    "land & property services",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "Land & Property Services, Annual descriptive house price statistics, NISRA data portal table NIDHPSATLGD",
+    "url": "https://data.nisra.gov.uk/table/NIDHPSATLGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "median-sale-price",
+   "topicLabel": "Median house sale price",
+   "theme": "house-prices",
+   "year": 2024,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Land & Property Services",
+   "table": "NIDHPSATLGD",
+   "unit": "pounds",
+   "legendNote": "Land & Property Services says median prices should not be used to measure change over time: the mix of homes sold differs."
+  },
+  {
+   "id": "ni-2024-median-sale-price-ward",
+   "type": "data-entry",
+   "name": "Median house sale price (2024, by Ward 2014)",
+   "slug": "ni-2024-median-sale-price-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/beyond-ni-house-prices-ward-2024.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median sale price (£)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    500000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "VerifiedSales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median house sale price",
+    "2024",
+    "land & property services",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "Land & Property Services, Annual descriptive house price statistics, NISRA data portal table NIDHPSATWARD",
+    "url": "https://data.nisra.gov.uk/table/NIDHPSATWARD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "median-sale-price",
+   "topicLabel": "Median house sale price",
+   "theme": "house-prices",
+   "year": 2024,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "Land & Property Services",
+   "table": "NIDHPSATWARD",
+   "unit": "pounds",
+   "legendNote": "Land & Property Services says median prices should not be used to measure change over time: the mix of homes sold differs.",
+   "noFigureNote": "Fewer than 30 sales: no price published."
+  },
+  {
+   "id": "ni-2015-16-recorded-crime-lgd",
+   "type": "data-entry",
+   "name": "Recorded crimes per 1,000 people (2015/16, by LGD 2014)",
+   "slug": "ni-2015-16-recorded-crime-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-crime-lgd-2015-16.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AllCrime_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    110
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AllCrime",
+    "AllCrime_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded crimes per 1,000 people",
+    "2015/16",
+    "police service of northern ireland",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCLGD; population MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/PRCLGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "recorded-crime",
+   "topicLabel": "Recorded crimes per 1,000 people",
+   "theme": "crime",
+   "period": "2015–2016",
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCLGD",
+   "unit": "rate",
+   "numeratorColumn": "AllCrime",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2015"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. Recording rules have changed over the years. People at mid-2015.",
+   "breaks": [
+    35,
+    40,
+    45,
+    50
+   ]
+  },
+  {
+   "id": "ni-2025-26-recorded-crime-lgd",
+   "type": "data-entry",
+   "name": "Recorded crimes per 1,000 people (2025/26, by LGD 2014)",
+   "slug": "ni-2025-26-recorded-crime-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/beyond-ni-crime-lgd-2025-26.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AllCrime_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    110
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AllCrime",
+    "AllCrime_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded crimes per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "lgd 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCLGD; population MYE01T04",
+    "url": "https://data.nisra.gov.uk/table/PRCLGD",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "recorded-crime",
+   "topicLabel": "Recorded crimes per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCLGD",
+   "unit": "rate",
+   "numeratorColumn": "AllCrime",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. Recording rules have changed over the years. People at mid-2024.",
+   "breaks": [
+    35,
+    40,
+    45,
+    50
+   ]
+  },
+  {
+   "id": "ni-2021-22-recorded-crime-dea",
+   "type": "data-entry",
+   "name": "Recorded crimes per 1,000 people (2021/22, by DEA 2014)",
+   "slug": "ni-2021-22-recorded-crime-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2021-22.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AllCrime_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    250
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AllCrime",
+    "AllCrime_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded crimes per 1,000 people",
+    "2021/22",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/PRCDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "recorded-crime",
+   "topicLabel": "Recorded crimes per 1,000 people",
+   "theme": "crime",
+   "period": "2021–2022",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCDEA",
+   "unit": "rate",
+   "numeratorColumn": "AllCrime",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2021"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. Recording rules have changed over the years. People at mid-2021.",
+   "breaks": [
+    30,
+    40,
+    50,
+    70
+   ]
+  },
+  {
+   "id": "ni-2025-26-recorded-crime-dea",
+   "type": "data-entry",
+   "name": "Recorded crimes per 1,000 people (2025/26, by DEA 2014)",
+   "slug": "ni-2025-26-recorded-crime-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2025-26.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AllCrime_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    250
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AllCrime",
+    "AllCrime_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded crimes per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/PRCDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "recorded-crime",
+   "topicLabel": "Recorded crimes per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCDEA",
+   "unit": "rate",
+   "numeratorColumn": "AllCrime",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. Recording rules have changed over the years. People at mid-2024.",
+   "breaks": [
+    30,
+    40,
+    50,
+    70
+   ]
+  },
+  {
+   "id": "ni-2025-26-violence-recorded-dea",
+   "type": "data-entry",
+   "name": "Recorded violence and harassment per 1,000 people (2025/26, by DEA 2014)",
+   "slug": "ni-2025-26-violence-recorded-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2025-26.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Violence_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    70
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Violence",
+    "Violence_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded violence and harassment per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/PRCDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "violence-recorded",
+   "topicLabel": "Recorded violence and harassment per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCDEA",
+   "unit": "rate",
+   "numeratorColumn": "Violence",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Violence with and without injury, stalking and harassment. Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. People at mid-2024."
+  },
+  {
+   "id": "ni-2021-22-criminal-damage-dea",
+   "type": "data-entry",
+   "name": "Recorded criminal damage per 1,000 people (2021/22, by DEA 2014)",
+   "slug": "ni-2021-22-criminal-damage-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2021-22.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "CriminalDamage_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    30
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "CriminalDamage",
+    "CriminalDamage_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded criminal damage per 1,000 people",
+    "2021/22",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/PRCDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "criminal-damage",
+   "topicLabel": "Recorded criminal damage per 1,000 people",
+   "theme": "crime",
+   "period": "2021–2022",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCDEA",
+   "unit": "rate",
+   "numeratorColumn": "CriminalDamage",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2021"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. People at mid-2021.",
+   "breaks": [
+    3,
+    5,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "ni-2025-26-criminal-damage-dea",
+   "type": "data-entry",
+   "name": "Recorded criminal damage per 1,000 people (2025/26, by DEA 2014)",
+   "slug": "ni-2025-26-criminal-damage-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2025-26.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "CriminalDamage_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    30
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "CriminalDamage",
+    "CriminalDamage_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded criminal damage per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Police recorded crime, NISRA data portal table PRCDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/PRCDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "criminal-damage",
+   "topicLabel": "Recorded criminal damage per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "PRCDEA",
+   "unit": "rate",
+   "numeratorColumn": "CriminalDamage",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Crimes recorded by the police, where they happened; not all crime is reported. Town centres have few residents, so their rates are high. People at mid-2024.",
+   "breaks": [
+    3,
+    5,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "ni-2021-22-anti-social-behaviour-dea",
+   "type": "data-entry",
+   "name": "Anti-social behaviour incidents per 1,000 people (2021/22, by DEA 2014)",
+   "slug": "ni-2021-22-anti-social-behaviour-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2021-22.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AntiSocial_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    150
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AntiSocialIncidents",
+    "AntiSocial_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "anti-social behaviour incidents per 1,000 people",
+    "2021/22",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Anti-social behaviour incidents, NISRA data portal table ASBDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/ASBDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "anti-social-behaviour",
+   "topicLabel": "Anti-social behaviour incidents per 1,000 people",
+   "theme": "crime",
+   "period": "2021–2022",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "ASBDEA",
+   "unit": "rate",
+   "numeratorColumn": "AntiSocialIncidents",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2021"
+   },
+   "legendNote": "Incidents recorded by the police, not crimes. People at mid-2021.",
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    40
+   ]
+  },
+  {
+   "id": "ni-2025-26-anti-social-behaviour-dea",
+   "type": "data-entry",
+   "name": "Anti-social behaviour incidents per 1,000 people (2025/26, by DEA 2014)",
+   "slug": "ni-2025-26-anti-social-behaviour-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2025-26.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AntiSocial_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    150
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "AntiSocialIncidents",
+    "AntiSocial_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "anti-social behaviour incidents per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Anti-social behaviour incidents, NISRA data portal table ASBDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/ASBDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "anti-social-behaviour",
+   "topicLabel": "Anti-social behaviour incidents per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "ASBDEA",
+   "unit": "rate",
+   "numeratorColumn": "AntiSocialIncidents",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Incidents recorded by the police, not crimes. People at mid-2024.",
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    40
+   ]
+  },
+  {
+   "id": "ni-2025-26-domestic-abuse-crimes-dea",
+   "type": "data-entry",
+   "name": "Recorded domestic abuse crimes per 1,000 people (2025/26, by DEA 2014)",
+   "slug": "ni-2025-26-domestic-abuse-crimes-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-crime-dea-2025-26.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DomesticAbuse_rate",
+   "valueLabel": "Crimes per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    25
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "DomesticAbuseCrimes",
+    "DomesticAbuse_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded domestic abuse crimes per 1,000 people",
+    "2025/26",
+    "police service of northern ireland",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "PSNI, Domestic abuse incidents and crimes, NISRA data portal table DOMDEA; population MYE01T010",
+    "url": "https://data.nisra.gov.uk/table/DOMDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "domestic-abuse-crimes",
+   "topicLabel": "Recorded domestic abuse crimes per 1,000 people",
+   "theme": "crime",
+   "period": "2025–2026",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Police Service of Northern Ireland",
+   "table": "DOMDEA",
+   "unit": "rate",
+   "numeratorColumn": "DomesticAbuseCrimes",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, mid-2024"
+   },
+   "legendNote": "Crimes recorded by the police; not all domestic abuse is reported. People at mid-2024."
+  },
+  {
+   "id": "ni-2014-mood-anxiety-prescribing-dea",
+   "type": "data-entry",
+   "name": "People prescribed mood and anxiety medication per 1,000 (2014, by DEA 2014)",
+   "slug": "ni-2014-mood-anxiety-prescribing-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2014.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MoodAnxiety_rate",
+   "valueLabel": "People prescribed, per 1,000",
+   "ramp": "viridis",
+   "domain": [
+    100,
+    350
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MoodAnxiety_rate"
+   ],
+   "keywords": [
+    "health",
+    "people prescribed mood and anxiety medication per 1,000",
+    "2014",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised prescription rate, NISRA data portal table SPRTYPEDEA",
+    "url": "https://data.nisra.gov.uk/table/SPRTYPEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "mood-anxiety-prescribing",
+   "topicLabel": "People prescribed mood and anxiety medication per 1,000",
+   "theme": "health",
+   "year": 2014,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SPRTYPEDEA",
+   "unit": "rate",
+   "legendNote": "Standardised for age and sex. Medicines dispensed in primary care only.",
+   "breaks": [
+    180,
+    190,
+    210,
+    220,
+    250
+   ]
+  },
+  {
+   "id": "ni-2024-mood-anxiety-prescribing-dea",
+   "type": "data-entry",
+   "name": "People prescribed mood and anxiety medication per 1,000 (2024, by DEA 2014)",
+   "slug": "ni-2024-mood-anxiety-prescribing-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2024.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MoodAnxiety_rate",
+   "valueLabel": "People prescribed, per 1,000",
+   "ramp": "viridis",
+   "domain": [
+    100,
+    350
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MoodAnxiety_rate"
+   ],
+   "keywords": [
+    "health",
+    "people prescribed mood and anxiety medication per 1,000",
+    "2024",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised prescription rate, NISRA data portal table SPRTYPEDEA",
+    "url": "https://data.nisra.gov.uk/table/SPRTYPEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "mood-anxiety-prescribing",
+   "topicLabel": "People prescribed mood and anxiety medication per 1,000",
+   "theme": "health",
+   "year": 2024,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SPRTYPEDEA",
+   "unit": "rate",
+   "legendNote": "Standardised for age and sex. Medicines dispensed in primary care only.",
+   "breaks": [
+    180,
+    190,
+    210,
+    220,
+    250
+   ]
+  },
+  {
+   "id": "ni-2023-24-emergency-department-attendance-dea",
+   "type": "data-entry",
+   "name": "Emergency department attendances per 1,000 people (2023/24, by DEA 2014)",
+   "slug": "ni-2023-24-emergency-department-attendance-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2023-24.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "EDAttendance_rate",
+   "valueLabel": "Attendances per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    250,
+    650
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "EDAttendance_rate"
+   ],
+   "keywords": [
+    "health",
+    "emergency department attendances per 1,000 people",
+    "2023/24",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised attendance rate, emergency, NISRA data portal table EDATTENDDEA",
+    "url": "https://data.nisra.gov.uk/table/EDATTENDDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "emergency-department-attendance",
+   "topicLabel": "Emergency department attendances per 1,000 people",
+   "theme": "health",
+   "period": "2023–2024",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "EDATTENDDEA",
+   "unit": "rate",
+   "legendNote": "Standardised for age and sex; published per 100,000. The Department advises caution in comparing areas and years: each figure has a margin of error."
+  },
+  {
+   "id": "ni-2022-25-alcohol-admissions-dea",
+   "type": "data-entry",
+   "name": "Alcohol-related hospital admissions per 100,000 people (2022/23 to 2024/25, by DEA 2014)",
+   "slug": "ni-2022-25-alcohol-admissions-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2022-25.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "AlcoholAdmission_rate",
+   "valueLabel": "Admissions per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    1500
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "AlcoholAdmission_rate"
+   ],
+   "keywords": [
+    "health",
+    "alcohol-related hospital admissions per 100,000 people",
+    "2022/23 to 2024/25",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Standardised admission rate by cause, NISRA data portal table SARCAUSEDEA",
+    "url": "https://data.nisra.gov.uk/table/SARCAUSEDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "alcohol-admissions",
+   "topicLabel": "Alcohol-related hospital admissions per 100,000 people",
+   "theme": "health",
+   "period": "2022–2025",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SARCAUSEDEA",
+   "unit": "rate",
+   "legendNote": "Standardised for age and sex. Figures for 2023/24 and 2024/25 partly come from the new encompass system: official statistics in development."
+  },
+  {
+   "id": "ni-2017-smoking-in-pregnancy-dea",
+   "type": "data-entry",
+   "name": "Births to mothers who smoked in pregnancy (2017, by DEA 2014)",
+   "slug": "ni-2017-smoking-in-pregnancy-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2017.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "SmokedInPregnancy_pct",
+   "valueLabel": "Births to mothers who reported smoking (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    35
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "SmokedInPregnancy_pct"
+   ],
+   "keywords": [
+    "health",
+    "births to mothers who smoked in pregnancy",
+    "2017",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Smoking during pregnancy, NISRA data portal table SMOKEPREGDEA",
+    "url": "https://data.nisra.gov.uk/table/SMOKEPREGDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "smoking-in-pregnancy",
+   "topicLabel": "Births to mothers who smoked in pregnancy",
+   "theme": "health",
+   "year": 2017,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SMOKEPREGDEA",
+   "unit": "percent",
+   "legendNote": "Reported by mothers at the first booking appointment, so it may be under-reported.",
+   "breaks": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "ni-2023-smoking-in-pregnancy-dea",
+   "type": "data-entry",
+   "name": "Births to mothers who smoked in pregnancy (2023, by DEA 2014)",
+   "slug": "ni-2023-smoking-in-pregnancy-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-health-dea-2023.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "SmokedInPregnancy_pct",
+   "valueLabel": "Births to mothers who reported smoking (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    35
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "SmokedInPregnancy_pct"
+   ],
+   "keywords": [
+    "health",
+    "births to mothers who smoked in pregnancy",
+    "2023",
+    "department of health (ni)",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Health (NI), Smoking during pregnancy, NISRA data portal table SMOKEPREGDEA",
+    "url": "https://data.nisra.gov.uk/table/SMOKEPREGDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "smoking-in-pregnancy",
+   "topicLabel": "Births to mothers who smoked in pregnancy",
+   "theme": "health",
+   "year": 2023,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "Department of Health (NI)",
+   "table": "SMOKEPREGDEA",
+   "unit": "percent",
+   "legendNote": "Reported by mothers at the first booking appointment, so it may be under-reported. South Eastern Trust data to 9 November 2023 only.",
+   "breaks": [
+    6,
+    8,
+    10,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "ni-2024-25-five-gcses-english-maths-dea",
+   "type": "data-entry",
+   "name": "School leavers with five GCSEs A*–C including English and maths (2024/25, by DEA 2014)",
+   "slug": "ni-2024-25-five-gcses-english-maths-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-schools-dea-2024-25.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "FiveGCSEs_pct",
+   "valueLabel": "School leavers (%)",
+   "ramp": "viridis",
+   "domain": [
+    50,
+    95
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "SchoolLeavers",
+    "FiveGCSEs",
+    "FiveGCSEs_pct"
+   ],
+   "keywords": [
+    "schools",
+    "school leavers with five gcses a*–c including english and maths",
+    "2024/25",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Education (NI), School leavers survey, NISRA data portal table DESLSADEA",
+    "url": "https://data.nisra.gov.uk/table/DESLSADEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "five-gcses-english-maths",
+   "topicLabel": "School leavers with five GCSEs A*–C including English and maths",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "DESLSADEA",
+   "unit": "percent",
+   "numeratorColumn": "FiveGCSEs",
+   "denominator": {
+    "column": "SchoolLeavers",
+    "label": "school leavers"
+   },
+   "legendNote": "Or equivalent qualifications. Year 12 to 14 leavers from mainstream grant-aided schools."
+  },
+  {
+   "id": "ni-2024-25-free-school-meals-dea",
+   "type": "data-entry",
+   "name": "Pupils entitled to free school meals (2024/25, by DEA 2014)",
+   "slug": "ni-2024-25-free-school-meals-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-schools-dea-2024-25.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "FreeSchoolMeals_pct",
+   "valueLabel": "Pupils entitled (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    60
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Pupils",
+    "FreeSchoolMeals",
+    "FreeSchoolMeals_pct"
+   ],
+   "keywords": [
+    "schools",
+    "pupils entitled to free school meals",
+    "2024/25",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Education (NI), School census, NISRA data portal tables DESCPDEA and DESCPPDEA",
+    "url": "https://data.nisra.gov.uk/table/DESCPDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "free-school-meals",
+   "topicLabel": "Pupils entitled to free school meals",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "DESCPDEA, DESCPPDEA",
+   "unit": "percent",
+   "numeratorColumn": "FreeSchoolMeals",
+   "denominator": {
+    "column": "Pupils",
+    "label": "primary and post-primary pupils"
+   },
+   "legendNote": "By where the pupil lives. Primary (with nursery and reception) and post-primary schools; not special schools."
+  },
+  {
+   "id": "ni-2018-19-post-primary-absence-dea",
+   "type": "data-entry",
+   "name": "Post-primary school absence (2018/19, by DEA 2014)",
+   "slug": "ni-2018-19-post-primary-absence-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-schools-dea-2018-19.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "PostPrimaryAbsence_pct",
+   "valueLabel": "Half days missed (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "PostPrimaryAbsence_pct"
+   ],
+   "keywords": [
+    "schools",
+    "post-primary school absence",
+    "2018/19",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Education (NI), Pupil attendance, NISRA data portal table DEATTDEA",
+    "url": "https://data.nisra.gov.uk/table/DEATTDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "post-primary-absence",
+   "topicLabel": "Post-primary school absence",
+   "theme": "schools",
+   "period": "2018–2019",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "DEATTDEA",
+   "unit": "percent",
+   "legendNote": "Years 8 to 12, by where the pupil lives.",
+   "breaks": [
+    6.5,
+    7.5,
+    8,
+    9,
+    10.5
+   ]
+  },
+  {
+   "id": "ni-2024-25-post-primary-absence-dea",
+   "type": "data-entry",
+   "name": "Post-primary school absence (2024/25, by DEA 2014)",
+   "slug": "ni-2024-25-post-primary-absence-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/beyond-ni-schools-dea-2024-25.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "PostPrimaryAbsence_pct",
+   "valueLabel": "Half days missed (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "PostPrimaryAbsence_pct"
+   ],
+   "keywords": [
+    "schools",
+    "post-primary school absence",
+    "2024/25",
+    "nisra",
+    "dea 2014"
+   ],
+   "source": {
+    "title": "Department of Education (NI), Pupil attendance, NISRA data portal table DEATTDEA",
+    "url": "https://data.nisra.gov.uk/table/DEATTDEA",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "topic": "post-primary-absence",
+   "topicLabel": "Post-primary school absence",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "DEATTDEA",
+   "unit": "percent",
+   "legendNote": "Years 8 to 12, by where the pupil lives.",
+   "breaks": [
+    6.5,
+    7.5,
+    8,
+    9,
+    10.5
+   ]
+  },
+  {
+   "id": "roi-2015-estimated-population-april-nuts3",
+   "type": "data-entry",
+   "name": "Estimated population in April (2015, by NUTS 3 region)",
+   "slug": "roi-2015-estimated-population-april-nuts3",
+   "category": "data-population",
+   "description": "",
+   "geography": "nuts-3-2016-2021",
+   "csv": "data/census/derived/beyond-roi-population-nuts3-2015.csv",
+   "joinKey": "NUTS_ID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People in April",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    2000000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population in april",
+    "2015",
+    "cso",
+    "nuts 3 region"
+   ],
+   "source": {
+    "title": "CSO, Population and migration estimates, table PEA04",
+    "url": "https://data.cso.ie/table/PEA04",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "estimated-population-april",
+   "topicLabel": "Estimated population in April",
+   "theme": "population",
+   "year": 2015,
+   "areaType": "NUTS 3 region",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "PEA04",
+   "unit": "count",
+   "legendNote": "Published to the nearest hundred.",
+   "noFigureNote": "The CSO table covers the Republic only.",
+   "breaks": [
+    400000,
+    500000,
+    800000
+   ]
+  },
+  {
+   "id": "roi-2025-estimated-population-april-nuts3",
+   "type": "data-entry",
+   "name": "Estimated population in April (2025, by NUTS 3 region)",
+   "slug": "roi-2025-estimated-population-april-nuts3",
+   "category": "data-population",
+   "description": "",
+   "geography": "nuts-3-2016-2021",
+   "csv": "data/census/derived/beyond-roi-population-nuts3-2025.csv",
+   "joinKey": "NUTS_ID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Population",
+   "valueLabel": "People in April",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    2000000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "population estimates",
+    "estimated population in april",
+    "2025",
+    "cso",
+    "nuts 3 region"
+   ],
+   "source": {
+    "title": "CSO, Population and migration estimates, table PEA04",
+    "url": "https://data.cso.ie/table/PEA04",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "estimated-population-april",
+   "topicLabel": "Estimated population in April",
+   "theme": "population",
+   "year": 2025,
+   "areaType": "NUTS 3 region",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "PEA04",
+   "unit": "count",
+   "legendNote": "Published to the nearest hundred.",
+   "noFigureNote": "The CSO table covers the Republic only.",
+   "breaks": [
+    400000,
+    500000,
+    800000
+   ]
+  },
+  {
+   "id": "roi-2021-births-occurring-rate-lea",
+   "type": "data-entry",
+   "name": "Births per 1,000 people (2021, by Local Electoral Area 2019)",
+   "slug": "roi-2021-births-occurring-rate-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2021.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "BirthRate",
+   "valueLabel": "Births per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    7,
+    16
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Births",
+    "BirthRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births per 1,000 people",
+    "2021",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Births and deaths at Local Electoral Area, table VSA109",
+    "url": "https://data.cso.ie/table/VSA109",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "births-occurring-rate",
+   "topicLabel": "Births per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2021,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA109",
+   "unit": "rate",
+   "numeratorColumn": "Births",
+   "legendNote": "By year of occurrence. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    9.5,
+    10,
+    10.5,
+    11.5,
+    12
+   ]
+  },
+  {
+   "id": "roi-2022-births-occurring-rate-lea",
+   "type": "data-entry",
+   "name": "Births per 1,000 people (2022, by Local Electoral Area 2019)",
+   "slug": "roi-2022-births-occurring-rate-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "BirthRate",
+   "valueLabel": "Births per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    7,
+    16
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Births",
+    "BirthRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births per 1,000 people",
+    "2022",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Births and deaths at Local Electoral Area, table VSA109",
+    "url": "https://data.cso.ie/table/VSA109",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "births-occurring-rate",
+   "topicLabel": "Births per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2022,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA109",
+   "unit": "rate",
+   "numeratorColumn": "Births",
+   "legendNote": "By year of occurrence. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    9.5,
+    10,
+    10.5,
+    11.5,
+    12
+   ]
+  },
+  {
+   "id": "roi-2021-natural-increase-rate-lea",
+   "type": "data-entry",
+   "name": "Births less deaths per 1,000 people (2021, by Local Electoral Area 2019)",
+   "slug": "roi-2021-natural-increase-rate-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2021.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "NaturalIncrease_rate",
+   "valueLabel": "Births less deaths per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    -5,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "NaturalIncrease",
+    "NaturalIncrease_rate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births less deaths per 1,000 people",
+    "2021",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Births and deaths at Local Electoral Area, table VSA109",
+    "url": "https://data.cso.ie/table/VSA109",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "natural-increase-rate",
+   "topicLabel": "Births less deaths per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2021,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA109",
+   "unit": "rate",
+   "numeratorColumn": "NaturalIncrease",
+   "legendNote": "By year of occurrence. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    1.5,
+    2.5,
+    3.5,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "roi-2022-natural-increase-rate-lea",
+   "type": "data-entry",
+   "name": "Births less deaths per 1,000 people (2022, by Local Electoral Area 2019)",
+   "slug": "roi-2022-natural-increase-rate-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "NaturalIncrease_rate",
+   "valueLabel": "Births less deaths per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    -5,
+    15
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "NaturalIncrease",
+    "NaturalIncrease_rate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "births less deaths per 1,000 people",
+    "2022",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Births and deaths at Local Electoral Area, table VSA109",
+    "url": "https://data.cso.ie/table/VSA109",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "natural-increase-rate",
+   "topicLabel": "Births less deaths per 1,000 people",
+   "theme": "births-deaths",
+   "year": 2022,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA109",
+   "unit": "rate",
+   "numeratorColumn": "NaturalIncrease",
+   "legendNote": "By year of occurrence. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    1.5,
+    2.5,
+    3.5,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "roi-2021-death-rate-standardised-lea-lea",
+   "type": "data-entry",
+   "name": "Deaths per 100,000 people, standardised for age (2021, by Local Electoral Area 2019)",
+   "slug": "roi-2021-death-rate-standardised-lea-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2021.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DeathRate",
+   "valueLabel": "Deaths per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    300,
+    1100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Deaths",
+    "DeathRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "deaths per 100,000 people, standardised for age",
+    "2021",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Deaths and causes of death at Local Electoral Area, table VSA106",
+    "url": "https://data.cso.ie/table/VSA106",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "death-rate-standardised-lea",
+   "topicLabel": "Deaths per 100,000 people, standardised for age",
+   "theme": "births-deaths",
+   "year": 2021,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA106",
+   "unit": "rate",
+   "numeratorColumn": "Deaths",
+   "legendNote": "One year of deaths, so small areas vary by chance. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    560,
+    620,
+    680,
+    720,
+    760
+   ]
+  },
+  {
+   "id": "roi-2022-death-rate-standardised-lea-lea",
+   "type": "data-entry",
+   "name": "Deaths per 100,000 people, standardised for age (2022, by Local Electoral Area 2019)",
+   "slug": "roi-2022-death-rate-standardised-lea-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-births-deaths-lea-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DeathRate",
+   "valueLabel": "Deaths per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    300,
+    1100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Deaths",
+    "DeathRate"
+   ],
+   "keywords": [
+    "births and deaths",
+    "deaths per 100,000 people, standardised for age",
+    "2022",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Deaths and causes of death at Local Electoral Area, table VSA106",
+    "url": "https://data.cso.ie/table/VSA106",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "death-rate-standardised-lea",
+   "topicLabel": "Deaths per 100,000 people, standardised for age",
+   "theme": "births-deaths",
+   "year": 2022,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "VSA106",
+   "unit": "rate",
+   "numeratorColumn": "Deaths",
+   "legendNote": "One year of deaths, so small areas vary by chance. A CSO Frontier Series (experimental) output.",
+   "breaks": [
+    560,
+    620,
+    680,
+    720,
+    760
+   ]
+  },
+  {
+   "id": "roi-2015-under-75-death-rate-county",
+   "type": "data-entry",
+   "name": "Deaths under 75 per 100,000 people, standardised for age (2015, by County)",
+   "slug": "roi-2015-under-75-death-rate-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-health-county-2015.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Under75Death_rate",
+   "valueLabel": "Deaths under 75 per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    200,
+    400
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LowerLimit",
+    "UpperLimit",
+    "Under75Death_rate"
+   ],
+   "keywords": [
+    "health",
+    "deaths under 75 per 100,000 people, standardised for age",
+    "2015",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "Department of Health, Age-standardised mortality rate, hosted by the CSO, table MORT02",
+    "url": "https://data.cso.ie/table/MORT02",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "under-75-death-rate",
+   "topicLabel": "Deaths under 75 per 100,000 people, standardised for age",
+   "theme": "health",
+   "year": 2015,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "MORT02",
+   "unit": "rate",
+   "legendNote": "The lower and upper limits are the Department's confidence interval.",
+   "breaks": [
+    280,
+    300,
+    320,
+    340
+   ]
+  },
+  {
+   "id": "roi-2023-under-75-death-rate-county",
+   "type": "data-entry",
+   "name": "Deaths under 75 per 100,000 people, standardised for age (2023, by County)",
+   "slug": "roi-2023-under-75-death-rate-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-health-county-2023.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Under75Death_rate",
+   "valueLabel": "Deaths under 75 per 100,000 people",
+   "ramp": "viridis",
+   "domain": [
+    200,
+    400
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "LowerLimit",
+    "UpperLimit",
+    "Under75Death_rate"
+   ],
+   "keywords": [
+    "health",
+    "deaths under 75 per 100,000 people, standardised for age",
+    "2023",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "Department of Health, Age-standardised mortality rate, hosted by the CSO, table MORT02",
+    "url": "https://data.cso.ie/table/MORT02",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "under-75-death-rate",
+   "topicLabel": "Deaths under 75 per 100,000 people, standardised for age",
+   "theme": "health",
+   "year": 2023,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "MORT02",
+   "unit": "rate",
+   "legendNote": "The lower and upper limits are the Department's confidence interval.",
+   "breaks": [
+    280,
+    300,
+    320,
+    340
+   ]
+  },
+  {
+   "id": "roi-2022-live-register-county",
+   "type": "data-entry",
+   "name": "People on the Live Register per 1,000 aged 15 to 64 (2022 average, by County)",
+   "slug": "roi-2022-live-register-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-benefits-county-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LiveRegister_rate",
+   "valueLabel": "People on the Live Register per 1,000 aged 15 to 64",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    90
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged15to64",
+    "LiveRegister",
+    "LiveRegister_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "people on the live register per 1,000 aged 15 to 64",
+    "2022 average",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "CSO, Live Register, table LRM15; population Census 2022, SAP2022T1T1ACTY",
+    "url": "https://data.cso.ie/table/LRM15",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "live-register",
+   "topicLabel": "People on the Live Register per 1,000 aged 15 to 64",
+   "theme": "benefits",
+   "year": 2022,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "LRM15",
+   "unit": "rate",
+   "numeratorColumn": "LiveRegister",
+   "denominator": {
+    "column": "Aged15to64",
+    "label": "people aged 15 to 64, Census 2022"
+   },
+   "legendNote": "Not a measure of unemployment: it includes part-time, seasonal and casual workers. Some claims have no county, so counties add to less than the State.",
+   "breaks": [
+    45,
+    50,
+    60,
+    70
+   ]
+  },
+  {
+   "id": "roi-2025-live-register-county",
+   "type": "data-entry",
+   "name": "People on the Live Register per 1,000 aged 15 to 64 (2025 average, by County)",
+   "slug": "roi-2025-live-register-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-benefits-county-2025.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "LiveRegister_rate",
+   "valueLabel": "People on the Live Register per 1,000 aged 15 to 64",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    90
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged15to64",
+    "LiveRegister",
+    "LiveRegister_rate"
+   ],
+   "keywords": [
+    "benefits",
+    "people on the live register per 1,000 aged 15 to 64",
+    "2025 average",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "CSO, Live Register, table LRM15; population Census 2022, SAP2022T1T1ACTY",
+    "url": "https://data.cso.ie/table/LRM15",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "live-register",
+   "topicLabel": "People on the Live Register per 1,000 aged 15 to 64",
+   "theme": "benefits",
+   "year": 2025,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "LRM15",
+   "unit": "rate",
+   "numeratorColumn": "LiveRegister",
+   "denominator": {
+    "column": "Aged15to64",
+    "label": "people aged 15 to 64, Census 2022"
+   },
+   "legendNote": "Not a measure of unemployment: it includes part-time, seasonal and casual workers. Some claims have no county, so counties add to less than the State.",
+   "breaks": [
+    45,
+    50,
+    60,
+    70
+   ]
+  },
+  {
+   "id": "roi-2022-working-age-welfare-households-lea",
+   "type": "data-entry",
+   "name": "Households with working-age social welfare as most of their income (2022, by Local Electoral Area 2019)",
+   "slug": "roi-2022-working-age-welfare-households-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-benefits-lea-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "WorkingAgeWelfare_pct",
+   "valueLabel": "Households (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    25
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkingAgeWelfare_pct"
+   ],
+   "keywords": [
+    "benefits",
+    "households with working-age social welfare as most of their income",
+    "2022",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Geographical profiles of income in Ireland 2022, table GPIIA10",
+    "url": "https://data.cso.ie/table/GPIIA10",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "working-age-welfare-households",
+   "topicLabel": "Households with working-age social welfare as most of their income",
+   "theme": "benefits",
+   "year": 2022,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "GPIIA10",
+   "unit": "percent",
+   "legendNote": "Over half of gross income from social welfare or student grants, not counting child benefit and the State pension.",
+   "noFigureNote": "The CSO's 2022 area is not the same as this electoral area."
+  },
+  {
+   "id": "roi-2022-working-age-welfare-households-la",
+   "type": "data-entry",
+   "name": "Households with working-age social welfare as most of their income (2022, by County or city 2019)",
+   "slug": "roi-2022-working-age-welfare-households-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-benefits-la-2022.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "WorkingAgeWelfare_pct",
+   "valueLabel": "Households (%)",
+   "ramp": "viridis",
+   "domain": [
+    5,
+    20
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkingAgeWelfare_pct"
+   ],
+   "keywords": [
+    "benefits",
+    "households with working-age social welfare as most of their income",
+    "2022",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "CSO, Geographical profiles of income in Ireland 2022, table GPIIA11",
+    "url": "https://data.cso.ie/table/GPIIA11",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "working-age-welfare-households",
+   "topicLabel": "Households with working-age social welfare as most of their income",
+   "theme": "benefits",
+   "year": 2022,
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "GPIIA11",
+   "unit": "percent",
+   "legendNote": "Over half of gross income from social welfare or student grants, not counting child benefit and the State pension."
+  },
+  {
+   "id": "roi-2015-median-price-paid-county",
+   "type": "data-entry",
+   "name": "Median price paid for a home (2015, by County)",
+   "slug": "roi-2015-median-price-paid-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-house-prices-county-2015.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median price (€)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    500000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Sales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median price paid for a home",
+    "2015",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "CSO, Residential dwelling property transactions, table HPA02",
+    "url": "https://data.cso.ie/table/HPA02",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "median-price-paid",
+   "topicLabel": "Median price paid for a home",
+   "theme": "house-prices",
+   "year": 2015,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HPA02",
+   "unit": "euro",
+   "numeratorColumn": "Sales",
+   "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation.",
+   "breaks": [
+    100000,
+    150000,
+    250000,
+    300000
+   ]
+  },
+  {
+   "id": "roi-2025-median-price-paid-county",
+   "type": "data-entry",
+   "name": "Median price paid for a home (2025, by County)",
+   "slug": "roi-2025-median-price-paid-county",
+   "category": "data-population",
+   "description": "",
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/beyond-roi-house-prices-county-2025.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median price (€)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    500000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Sales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median price paid for a home",
+    "2025",
+    "cso",
+    "county"
+   ],
+   "source": {
+    "title": "CSO, Residential dwelling property transactions, table HPA02",
+    "url": "https://data.cso.ie/table/HPA02",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "median-price-paid",
+   "topicLabel": "Median price paid for a home",
+   "theme": "house-prices",
+   "year": 2025,
+   "areaType": "County",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "HPA02",
+   "unit": "euro",
+   "numeratorColumn": "Sales",
+   "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation.",
+   "breaks": [
+    100000,
+    150000,
+    250000,
+    300000
+   ]
+  },
+  {
+   "id": "roi-2022-median-price-paid-lea",
+   "type": "data-entry",
+   "name": "Median price paid for a home (2022, by Local Electoral Area 2019)",
+   "slug": "roi-2022-median-price-paid-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-house-prices-lea-2022.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median price (€)",
+   "ramp": "viridis",
+   "domain": [
+    100000,
+    900000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Sales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median price paid for a home",
+    "2022",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Characteristics of residential property purchasers, table CRP15",
+    "url": "https://data.cso.ie/table/CRP15",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "median-price-paid",
+   "topicLabel": "Median price paid for a home",
+   "theme": "house-prices",
+   "year": 2022,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CRP15",
+   "unit": "euro",
+   "numeratorColumn": "Sales",
+   "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation. A CSO Frontier Series (experimental) output.",
+   "noFigureNote": "The CSO's 2022 area is not the same as this electoral area.",
+   "breaks": [
+    180000,
+    220000,
+    260000,
+    300000,
+    380000
+   ]
+  },
+  {
+   "id": "roi-2024-median-price-paid-lea",
+   "type": "data-entry",
+   "name": "Median price paid for a home (2024, by Local Electoral Area 2019)",
+   "slug": "roi-2024-median-price-paid-lea",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-lea-2019",
+   "csv": "data/census/derived/beyond-roi-house-prices-lea-2024.csv",
+   "joinKey": "GUID",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "MedianPrice",
+   "valueLabel": "Median price (€)",
+   "ramp": "viridis",
+   "domain": [
+    100000,
+    900000
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Sales",
+    "MedianPrice"
+   ],
+   "keywords": [
+    "house prices",
+    "median price paid for a home",
+    "2024",
+    "cso",
+    "local electoral area 2019"
+   ],
+   "source": {
+    "title": "CSO, Characteristics of residential property purchasers, table CRP15",
+    "url": "https://data.cso.ie/table/CRP15",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "median-price-paid",
+   "topicLabel": "Median price paid for a home",
+   "theme": "house-prices",
+   "year": 2024,
+   "areaType": "Local Electoral Area 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CRP15",
+   "unit": "euro",
+   "numeratorColumn": "Sales",
+   "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation. A CSO Frontier Series (experimental) output.",
+   "noFigureNote": "The CSO's 2022 area is not the same as this electoral area.",
+   "breaks": [
+    180000,
+    220000,
+    260000,
+    300000,
+    380000
+   ]
+  },
+  {
+   "id": "roi-2022-burglary-garda-division",
+   "type": "data-entry",
+   "name": "Recorded burglary per 1,000 people (2022, by Garda division)",
+   "slug": "roi-2022-burglary-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Burglary_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    6
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Burglary",
+    "Burglary_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded burglary per 1,000 people",
+    "2022",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "burglary",
+   "topicLabel": "Recorded burglary per 1,000 people",
+   "theme": "crime",
+   "year": 2022,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Burglary",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    1,
+    1.5,
+    2
+   ]
+  },
+  {
+   "id": "roi-2025-burglary-garda-division",
+   "type": "data-entry",
+   "name": "Recorded burglary per 1,000 people (2025, by Garda division)",
+   "slug": "roi-2025-burglary-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Burglary_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    6
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Burglary",
+    "Burglary_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded burglary per 1,000 people",
+    "2025",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "burglary",
+   "topicLabel": "Recorded burglary per 1,000 people",
+   "theme": "crime",
+   "year": 2025,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Burglary",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. Laytown moved from Meath to Louth in January 2024: it is counted in Louth, but the map draws it in Meath. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    1,
+    1.5,
+    2
+   ]
+  },
+  {
+   "id": "roi-2022-theft-garda-division",
+   "type": "data-entry",
+   "name": "Recorded theft per 1,000 people (2022, by Garda division)",
+   "slug": "roi-2022-theft-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Theft_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    80
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Theft",
+    "Theft_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded theft per 1,000 people",
+    "2022",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "theft",
+   "topicLabel": "Recorded theft per 1,000 people",
+   "theme": "crime",
+   "year": 2022,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Theft",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    5,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "roi-2025-theft-garda-division",
+   "type": "data-entry",
+   "name": "Recorded theft per 1,000 people (2025, by Garda division)",
+   "slug": "roi-2025-theft-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Theft_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    80
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Theft",
+    "Theft_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded theft per 1,000 people",
+    "2025",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "theft",
+   "topicLabel": "Recorded theft per 1,000 people",
+   "theme": "crime",
+   "year": 2025,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Theft",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. Laytown moved from Meath to Louth in January 2024: it is counted in Louth, but the map draws it in Meath. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    5,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "roi-2022-assaults-harassment-garda-division",
+   "type": "data-entry",
+   "name": "Recorded assaults, harassment and threats to murder per 1,000 people (2022, by Garda division)",
+   "slug": "roi-2022-assaults-harassment-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Assaults_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    20
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Assaults",
+    "Assaults_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded assaults, harassment and threats to murder per 1,000 people",
+    "2022",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "assaults-harassment",
+   "topicLabel": "Recorded assaults, harassment and threats to murder per 1,000 people",
+   "theme": "crime",
+   "year": 2022,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Assaults",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "roi-2025-assaults-harassment-garda-division",
+   "type": "data-entry",
+   "name": "Recorded assaults, harassment and threats to murder per 1,000 people (2025, by Garda division)",
+   "slug": "roi-2025-assaults-harassment-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "Assaults_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    20
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "Assaults",
+    "Assaults_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded assaults, harassment and threats to murder per 1,000 people",
+    "2025",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "assaults-harassment",
+   "topicLabel": "Recorded assaults, harassment and threats to murder per 1,000 people",
+   "theme": "crime",
+   "year": 2025,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "Assaults",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. Laytown moved from Meath to Louth in January 2024: it is counted in Louth, but the map draws it in Meath. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "roi-2022-controlled-drug-offences-garda-division",
+   "type": "data-entry",
+   "name": "Recorded controlled drug offences per 1,000 people (2022, by Garda division)",
+   "slug": "roi-2022-controlled-drug-offences-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DrugOffences_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    20
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "DrugOffences",
+    "DrugOffences_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded controlled drug offences per 1,000 people",
+    "2022",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "controlled-drug-offences",
+   "topicLabel": "Recorded controlled drug offences per 1,000 people",
+   "theme": "crime",
+   "year": 2022,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "DrugOffences",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "roi-2025-controlled-drug-offences-garda-division",
+   "type": "data-entry",
+   "name": "Recorded controlled drug offences per 1,000 people (2025, by Garda division)",
+   "slug": "roi-2025-controlled-drug-offences-garda-division",
+   "category": "data-population",
+   "description": "",
+   "geography": "roi-garda-divisions",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "joinKey": "DIVISION",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "DrugOffences_rate",
+   "valueLabel": "Incidents per 1,000 people",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    20
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population",
+    "DrugOffences",
+    "DrugOffences_rate"
+   ],
+   "keywords": [
+    "recorded crime",
+    "recorded controlled drug offences per 1,000 people",
+    "2025",
+    "cso",
+    "garda division"
+   ],
+   "source": {
+    "title": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+    "url": "https://data.cso.ie/table/CJQ06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "controlled-drug-offences",
+   "topicLabel": "Recorded controlled drug offences per 1,000 people",
+   "theme": "crime",
+   "year": 2025,
+   "areaType": "Garda division",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "CJQ06",
+   "unit": "rate",
+   "numeratorColumn": "DrugOffences",
+   "denominator": {
+    "column": "Population",
+    "label": "estimated population, Census 2022"
+   },
+   "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. Laytown moved from Meath to Louth in January 2024: it is counted in Louth, but the map draws it in Meath. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
+   "estimate": true,
+   "breaks": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "roi-2017-18-primary-class-size-la",
+   "type": "data-entry",
+   "name": "Average primary class size (2017/18, by County or city 2019)",
+   "slug": "roi-2017-18-primary-class-size-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ClassSize",
+   "valueLabel": "Pupils per class",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    27
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MainstreamClasses",
+    "MainstreamPupils",
+    "ClassSize"
+   ],
+   "keywords": [
+    "schools",
+    "average primary class size",
+    "2017/18",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, National school pupils, hosted by the CSO, table EDA57",
+    "url": "https://data.cso.ie/table/EDA57",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-class-size",
+   "topicLabel": "Average primary class size",
+   "theme": "schools",
+   "period": "2017–2018",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "EDA57",
+   "unit": "ratio",
+   "numeratorColumn": "MainstreamPupils",
+   "denominator": {
+    "column": "MainstreamClasses",
+    "label": "mainstream classes"
+   },
+   "legendNote": "Mainstream classes, by where the school is.",
+   "breaks": [
+    22,
+    22.5,
+    23.5,
+    25
+   ]
+  },
+  {
+   "id": "roi-2017-18-primary-through-irish-la",
+   "type": "data-entry",
+   "name": "Primary pupils taught through Irish (2017/18, by County or city 2019)",
+   "slug": "roi-2017-18-primary-through-irish-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ThroughIrish_pct",
+   "valueLabel": "Primary pupils (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    25
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MainstreamPupils",
+    "ThroughIrish",
+    "ThroughIrish_pct"
+   ],
+   "keywords": [
+    "schools",
+    "primary pupils taught through irish",
+    "2017/18",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, Primary school pupils who are taught through Irish, hosted by the CSO, table ED111; all pupils EDA57",
+    "url": "https://data.cso.ie/table/ED111",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-through-irish",
+   "topicLabel": "Primary pupils taught through Irish",
+   "theme": "schools",
+   "period": "2017–2018",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "ED111, EDA57",
+   "unit": "percent",
+   "numeratorColumn": "ThroughIrish",
+   "denominator": {
+    "column": "MainstreamPupils",
+    "label": "pupils in mainstream classes"
+   },
+   "legendNote": "Pupils in Irish-medium schools, in the Gaeltacht and outside it, by where the school is.",
+   "breaks": [
+    4,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "roi-2017-18-primary-catholic-ethos-la",
+   "type": "data-entry",
+   "name": "Primary pupils in schools of Catholic ethos (2017/18, by County or city 2019)",
+   "slug": "roi-2017-18-primary-catholic-ethos-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "CatholicEthos_pct",
+   "valueLabel": "Primary pupils (%)",
+   "ramp": "viridis",
+   "domain": [
+    70,
+    100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "PrimaryPupils",
+    "CatholicEthosPupils",
+    "CatholicEthos_pct"
+   ],
+   "keywords": [
+    "schools",
+    "primary pupils in schools of catholic ethos",
+    "2017/18",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, Pupils attending mainstream primary schools, hosted by the CSO, table ED126",
+    "url": "https://data.cso.ie/table/ED126",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-catholic-ethos",
+   "topicLabel": "Primary pupils in schools of Catholic ethos",
+   "theme": "schools",
+   "period": "2017–2018",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "ED126",
+   "unit": "percent",
+   "numeratorColumn": "CatholicEthosPupils",
+   "denominator": {
+    "column": "PrimaryPupils",
+    "label": "pupils in mainstream primary schools"
+   },
+   "legendNote": "The ethos of the school, not the religion of the pupils; by where the school is.",
+   "breaks": [
+    88,
+    92,
+    94,
+    98
+   ]
+  },
+  {
+   "id": "roi-2024-25-primary-class-size-la",
+   "type": "data-entry",
+   "name": "Average primary class size (2024/25, by County or city 2019)",
+   "slug": "roi-2024-25-primary-class-size-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ClassSize",
+   "valueLabel": "Pupils per class",
+   "ramp": "viridis",
+   "domain": [
+    20,
+    27
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MainstreamClasses",
+    "MainstreamPupils",
+    "ClassSize"
+   ],
+   "keywords": [
+    "schools",
+    "average primary class size",
+    "2024/25",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, National school pupils, hosted by the CSO, table EDA57",
+    "url": "https://data.cso.ie/table/EDA57",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-class-size",
+   "topicLabel": "Average primary class size",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "EDA57",
+   "unit": "ratio",
+   "numeratorColumn": "MainstreamPupils",
+   "denominator": {
+    "column": "MainstreamClasses",
+    "label": "mainstream classes"
+   },
+   "legendNote": "Mainstream classes, by where the school is.",
+   "breaks": [
+    22,
+    22.5,
+    23.5,
+    25
+   ]
+  },
+  {
+   "id": "roi-2024-25-primary-through-irish-la",
+   "type": "data-entry",
+   "name": "Primary pupils taught through Irish (2024/25, by County or city 2019)",
+   "slug": "roi-2024-25-primary-through-irish-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "ThroughIrish_pct",
+   "valueLabel": "Primary pupils (%)",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    25
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MainstreamPupils",
+    "ThroughIrish",
+    "ThroughIrish_pct"
+   ],
+   "keywords": [
+    "schools",
+    "primary pupils taught through irish",
+    "2024/25",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, Primary school pupils who are taught through Irish, hosted by the CSO, table ED111; all pupils EDA57",
+    "url": "https://data.cso.ie/table/ED111",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-through-irish",
+   "topicLabel": "Primary pupils taught through Irish",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "ED111, EDA57",
+   "unit": "percent",
+   "numeratorColumn": "ThroughIrish",
+   "denominator": {
+    "column": "MainstreamPupils",
+    "label": "pupils in mainstream classes"
+   },
+   "legendNote": "Pupils in Irish-medium schools, in the Gaeltacht and outside it, by where the school is.",
+   "breaks": [
+    4,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "roi-2024-25-primary-catholic-ethos-la",
+   "type": "data-entry",
+   "name": "Primary pupils in schools of Catholic ethos (2024/25, by County or city 2019)",
+   "slug": "roi-2024-25-primary-catholic-ethos-la",
+   "category": "data-population",
+   "description": "",
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "csvKeyColumn": "GeographyCode",
+   "areaNameColumn": "Geography",
+   "valueColumn": "CatholicEthos_pct",
+   "valueLabel": "Primary pupils (%)",
+   "ramp": "viridis",
+   "domain": [
+    70,
+    100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "PrimaryPupils",
+    "CatholicEthosPupils",
+    "CatholicEthos_pct"
+   ],
+   "keywords": [
+    "schools",
+    "primary pupils in schools of catholic ethos",
+    "2024/25",
+    "cso",
+    "county or city 2019"
+   ],
+   "source": {
+    "title": "Department of Education and Youth, Pupils attending mainstream primary schools, hosted by the CSO, table ED126",
+    "url": "https://data.cso.ie/table/ED126",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "topic": "primary-catholic-ethos",
+   "topicLabel": "Primary pupils in schools of Catholic ethos",
+   "theme": "schools",
+   "period": "2024–2025",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "provider": "CSO",
+   "table": "ED126",
+   "unit": "percent",
+   "numeratorColumn": "CatholicEthosPupils",
+   "denominator": {
+    "column": "PrimaryPupils",
+    "label": "pupils in mainstream primary schools"
+   },
+   "legendNote": "The ethos of the school, not the religion of the pupils; by where the school is.",
+   "breaks": [
+    88,
+    92,
+    94,
+    98
+   ]
+  }
+ ]
+}
