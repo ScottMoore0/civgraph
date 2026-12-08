@@ -3,8 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { choiceSummary, nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '../../packages/map/src/views/statistic-choices.mjs';
-import { censusExplorerUrl, statisticRanks } from '../../packages/map/src/statistic-ranks.mjs';
+import { choiceSummary, nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '@civgraph/map/views/statistic-choices.mjs';
+import { censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
 
 const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
 const item = (id, ...at) => ({ id, at });
