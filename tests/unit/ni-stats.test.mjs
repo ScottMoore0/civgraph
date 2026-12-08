@@ -1,0 +1,106 @@
+// The Northern Ireland census maps (scripts/ingest/census/build_ni_stats.py): their part file, the
+// record of their CSVs (ni-stats-checks.json) and, where the CSVs are on this machine, the CSVs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { REPO_ROOT } from '@civgraph/registries/index.mjs';
+
+const read = (file) => JSON.parse(readFileSync(path.join(REPO_ROOT, file), 'utf8'));
+const entries = read('data/database/data-entries/ni.json').dataEntries;
+const checks = read('scripts/ingest/census/ni-stats-checks.json');
+const wardIds = read('scripts/ingest/census/ni-stats-ward1993.json');
+const sumsOf = (year, file, area) => checks[`data/census/derived/ni-${year}-${file}-${area}.csv`].sums;
+
+// The areas on each boundary map.
+const AREAS = { lgd: 11, dea: 80, ward: 462, sdz: 850, dz: 3780, lgd1993: 26, ward1993: 582, soa: 890, sa: 4537, oa: 5022 };
+
+test('every entry is a Northern Ireland census map with its own id, and its CSV is on record', () => {
+  for (const e of entries) {
+    const when = e.year ?? e.period.replace('–', '-');
+    assert.ok(e.id.startsWith(`ni-${when}-`), e.id);
+    assert.equal(e.jurisdiction, 'ni');
+    assert.ok(checks[e.csv], e.csv);
+    assert.equal(e.estimate === true, /^Estimate: | Estimate: /.test(e.legendNote || ''), `${e.id}: the estimate label and its note go together`);
+    if (e.unit === 'change') assert.equal(e.breaks.includes(0), true, `${e.id}: a change needs a limit at zero`);
+    if (e.unit === 'count') assert.ok(['population', 'households'].includes(e.topic), `${e.id}: a raw total`);
+  }
+  assert.equal(new Set(entries.map((e) => e.id)).size, entries.length);
+});
+
+test('each CSV has one row for every area on its map', () => {
+  for (const [file, { rows }] of Object.entries(checks)) {
+    const area = /-([a-z0-9]+)[.]csv$/.exec(file)[1];
+    if (area === 'settlement') assert.ok(rows > 200 && rows < 230, file);
+    else assert.equal(rows, AREAS[area], file);
+  }
+});
+
+test('the 1993 wards have one map number each, in their own district', () => {
+  const ids = Object.values(wardIds);
+  assert.equal(ids.length, 582);
+  assert.equal(new Set(ids).size, 582);
+  const districts = new Map();
+  for (const [code, id] of Object.entries(wardIds)) districts.set(code.slice(0, 4), (districts.get(code.slice(0, 4)) || new Set()).add(Math.floor(id / 100)));
+  assert.equal(districts.size, 26);
+  for (const [district, numbers] of districts) assert.equal(numbers.size, 1, district);
+});
+
+test('the areas add up to NISRA\'s figure for Northern Ireland', () => {
+  for (const [file, { sums }] of Object.entries(checks)) {
+    if (file.includes('settlement')) continue; // the countryside is left out
+    const [, year, area] = /ni-(\d{4})-.*-([a-z0-9]+)[.]csv$/.exec(file);
+    for (const [column, [sum, national]] of Object.entries(sums)) {
+      // Data Zones have owner-occupied homes only with shared ownership (0.9% of households).
+      if (year === '2021' && area === 'dz' && column === 'OwnerOccupied') continue;
+      // 2011 is exact. NISRA adjusts small counts in 2001 and perturbs every 2021 count.
+      const allowed = year === '2011' ? 0 : Math.max(150, national * 0.0005);
+      assert.ok(Math.abs(sum - national) <= allowed, `${file} ${column}: ${sum}, not ${national}`);
+    }
+  }
+});
+
+test('the Northern Ireland percentages are the ones NISRA\'s Census 2021 bulletins print', () => {
+  // [file, count, total, {census: printed}], from the statistical bulletins of phases 1 to 3.
+  const printed = [
+    ['identity', 'MinorityEthnic', 'ResidentsByEthnicGroup', { 2001: 0.8, 2011: 1.8, 2021: 3.4 }],
+    ['identity', 'BornElsewhere', 'ResidentsByBirthplace', { 2011: 4.5, 2021: 6.5 }],
+    ['health', 'UnpaidCare', 'Aged5AndOverByCare', { 2001: 11.8, 2011: 12.7, 2021: 12.4 }],
+    ['health', 'GoodHealth', 'ResidentsByHealth', { 2011: 79.5, 2021: 78.7 }],
+    ['households', 'SocialRented', 'HouseholdsByTenure', { 2001: 21.2, 2011: 14.9, 2021: 15.3 }],
+    ['households', 'PrivateRented', 'HouseholdsByTenure', { 2001: 9.2, 2011: 15.1, 2021: 17.2 }],
+    ['households', 'NoCar', 'HouseholdsByCars', { 2011: 22.7 }],
+    ['households', 'NoUsualResidents', 'HouseholdSpaces', { 2021: 6.4 }],
+  ];
+  for (const [file, count, total, years] of printed) {
+    for (const [year, percent] of Object.entries(years)) {
+      const sums = sumsOf(year, file, year !== '2021' ? 'lgd1993' : 'lgd');
+      assert.equal(Math.round((1000 * sums[count][1]) / sums[total][1]) / 10, percent, `${count} ${year}`);
+    }
+  }
+});
+
+test('a change map is only made where both censuses have the topic', () => {
+  for (const e of entries.filter((x) => x.period)) {
+    const [before, after] = e.period.split('–');
+    assert.equal(e.tableColumns.length, 4, e.id);
+    assert.ok(e.tableColumns[1].includes(before) && e.tableColumns[2].includes(after), e.id);
+    assert.equal(e.tableColumns[3], e.valueColumn);
+    assert.equal(e.estimate === true && e.geography === 'wards-1993', false, `${e.id}: the 1993 wards did not change`);
+  }
+  // Asked differently, or of other ages: no change map.
+  for (const topic of ['no-quals', 'level-4-plus', 'work-from-home', 'in-employment', 'farming']) assert.equal(entries.some((e) => e.topic === `${topic}-change`), false, topic);
+});
+
+test('the CSVs on this machine are the recorded ones, and have every column their maps name', { skip: !existsSync(path.join(REPO_ROOT, Object.keys(checks)[0])) }, () => {
+  const headers = new Map();
+  for (const [file, { sha256, rows }] of Object.entries(checks)) {
+    const text = readFileSync(path.join(REPO_ROOT, file), 'utf8');
+    assert.equal(createHash('sha256').update(text).digest('hex'), sha256, file);
+    const lines = text.trimEnd().split('\n');
+    assert.equal(lines.length - 1, rows, file);
+    headers.set(file, new Set(lines[0].split(',')));
+  }
+  for (const e of entries) for (const column of [...e.tableColumns, e.csvKeyColumn, e.valueColumn]) assert.ok(headers.get(e.csv).has(column), `${e.id}: ${column}`);
+});
