@@ -1,25 +1,113 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-23T14:03:49.636Z",
+  "generatedAt": "2026-12-08T00:41:21.523Z",
   "bucket": "boundaries-data",
   "dryRun": false,
   "selectedIds": [
-    "eds-leinster-1910-vector"
+    "deds-ni-1926-vector",
+    "ded-1924-04-01-vector",
+    "ded-1924-06-20-vector",
+    "ded-1925-04-01-vector",
+    "ded-1925-06-24-alias",
+    "ded-1930-04-01-vector",
+    "county-ed-1924-04-01-vector",
+    "county-ed-1924-06-20-vector",
+    "admin-areas-1921-05-03-vector",
+    "admin-areas-1924-06-01-vector",
+    "admin-areas-1928-01-23-vector",
+    "admin-areas-1930-04-01-vector"
   ],
   "totals": {
-    "assets": 1,
-    "processed": 1,
-    "ok": 1,
+    "assets": 12,
+    "processed": 12,
+    "ok": 12,
     "failed": 0,
-    "bytes": 5313072
+    "bytes": 41957231
   },
   "results": [
     {
-      "layerId": "eds-leinster-1910-vector",
-      "targetKey": "data/maps/test/pmtiles/generated/eds-leinster-1910-vector-2026-11-23.pmtiles",
+      "layerId": "admin-areas-1930-04-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
       "ok": true,
       "status": "uploaded",
-      "bytes": 5313072
+      "bytes": 1589629
+    },
+    {
+      "layerId": "ded-1930-04-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5295190
+    },
+    {
+      "layerId": "ded-1925-06-24-alias",
+      "targetKey": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5640356
+    },
+    {
+      "layerId": "deds-ni-1926-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5596497
+    },
+    {
+      "layerId": "admin-areas-1928-01-23-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 903590
+    },
+    {
+      "layerId": "admin-areas-1924-06-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 903408
+    },
+    {
+      "layerId": "admin-areas-1921-05-03-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 897178
+    },
+    {
+      "layerId": "county-ed-1924-06-20-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 2672474
+    },
+    {
+      "layerId": "ded-1925-04-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5279661
+    },
+    {
+      "layerId": "ded-1924-06-20-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5279636
+    },
+    {
+      "layerId": "ded-1924-04-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 5247138
+    },
+    {
+      "layerId": "county-ed-1924-04-01-vector",
+      "targetKey": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+      "ok": true,
+      "status": "uploaded",
+      "bytes": 2652474
     }
   ]
 }
