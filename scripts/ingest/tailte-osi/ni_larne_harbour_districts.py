@@ -2,7 +2,8 @@
 Draw Larne harbour as it was on the 1921 DED file and the older files that share its coast.
 
 The DEDs of 3 May 1921, the county electoral divisions of 1911 and 1921, and the poor law unions, rural
-and urban districts, dispensary districts and administrative counties of 1899-1929 have the modern port
+and urban districts, dispensary districts and administrative counties of 1899-1929, the Ulster DEDs of
+1911-21 and the Parliament of Northern Ireland constituencies of 1929 have the modern port
 at Larne, the same coast that NorthernIrelandDEDs1926.fgb had. This step draws no line: it takes the one the owner approved on
 7 Dec 2026 from ni_larne_harbour.py's output (NI_DEDs_1930_v2.fgb) and gives it to these files.
 
@@ -10,7 +11,7 @@ Whatever the old town had beyond the new shore is cut away, and the quay strip i
 was outside the urban district, in Kilwaughter DED: the 1911 census counts the "persons on board
 shipping in Larne Harbour" in that DED's part of Curran and Drumaliss. So Kilwaughter DED and Larne
 Rural District take the strip, and Larne DED and Larne Urban District lose it. (In 1911 and 1921 one
-county electoral division, Larne, held both.)
+county electoral division, Larne, held both, as did the Larne constituency of 1929.)
 
 Only Larne's rows change (Antrim's in the county file), with the fields computed from their area.
 Each old value must be reproduced from the old shape before the new one is written.
@@ -18,6 +19,7 @@ Each old value must be reproduced from the old shape before the new one is writt
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -33,18 +35,26 @@ from ni_deds_newcastle_merge import CACHE, ED, ROOT, TO_IG
 from ni_larne_harbour import ACRE, BOUNDARY, KILWAUGHTER, LG, QUAY, TO_WGS, TOWN, area, lonlat, rewrite, verify
 
 HEALTH = ROOT / 'data' / 'maps' / 'health'
+PARLIAMENTARY = ROOT / 'data' / 'maps' / 'parliamentary'
+ULSTER = {f'Wards_DEDs_Ulster_{year}_v2': f'eds-ulster-{map_year}' for year, map_year in [
+    ('1911_census', '1911'), ('1912', '1912'), ('1913', '1913'), ('1914', '1914'), ('1915', '1915'),
+    ('1916', '1916'), ('1921', '1921-nine-county')]}
 NAMES = {
-    ED: ['NI_DEDs_1921', 'County_Electoral_Divisions_1911', 'NI_County_Electoral_Divisions_1921-05-03'],
+    ED: ['NI_DEDs_1921', 'County_Electoral_Divisions_1911', 'NI_County_Electoral_Divisions_1921-05-03', *ULSTER],
     LG: ['Poor_Law_Unions_1901', 'Poor_Law_Unions_1911', 'Poor_Law_Unions_1921',
          'Poor_Law_Unions_NI_1921-04-01', 'Poor_Law_Unions_NI_1924-04-01',
          'Poor_Law_Union_Parts_1901', 'Poor_Law_Union_Parts_1911', 'Poor_Law_Union_Parts_1921',
          'Rural_Urban_Districts_1901', 'Rural_Urban_Districts_1911', 'Administrative_Counties_1899'],
     HEALTH: ['Dispensary_Districts_NI_1921-04-01', 'Dispensary_Districts_NI_1924-04-01', 'Dispensary_Districts_NI_1929-01-01'],
+    PARLIAMENTARY: ['StormontConstituencies1929'],
 }
 # The files a map is drawn from -> the tile source's map id.
-# Before building ded-1921-05-03's tiles, run repair-label-text.mjs on its source (one Irish name).
+# Before building the tiles of ded-1921-05-03 and the Ulster DEDs of 1912-21, run repair-label-text.mjs
+# on their sources (one Irish name).
 TILE_SOURCES = {'NI_DEDs_1921': 'ded-1921-05-03', 'County_Electoral_Divisions_1911': 'county-ed-1911',
-                'NI_County_Electoral_Divisions_1921-05-03': 'county-ed-1921-05-03'}
+                'NI_County_Electoral_Divisions_1921-05-03': 'county-ed-1921-05-03',
+                'StormontConstituencies1929': 'stormont-1929', **ULSTER}
+IBC_1967 = ROOT / 'data' / 'review-inputs' / 'electorates-2026-10-31' / 'stormont-1929-ibc1967.json'
 # These files share the old coast to within a few millimetres; the cut reaches this far past it.
 REACH = 0.05
 # The files measure area on ITM, the NI ones (those with land_area_km2) on the European equal-area grid.
@@ -68,8 +78,20 @@ def solid_parts(geom, cut) -> MultiPolygon:
     return MultiPolygon([Polygon(p.exterior, [h for h in p.interiors if real(Polygon(h))]) for p in parts])
 
 
+def new_name(name: str) -> str:
+    """The corrected file's name: the next version, as a published file is never overwritten."""
+    return f'{name[:-3]}_v3' if name.endswith('_v2') else f'{name}_v2'
+
+
 def larne_kind(row) -> str | None:
     """What a row is at Larne: 'all' for an area holding both town and quay, else 'town' or 'rural'."""
+    ded = {'LARNE': 'town', 'KILWAUGHTER': 'rural'}
+    if 'ENGLISH' in row:
+        return ded.get(row['ENGLISH']) if row['COUNTY'] == 'ANTRIM' else None
+    if 'ded_no_table_vii' in row:
+        return ded.get(row['name']) if row['county'] == 'Antrim' else None
+    if 'meanElev_m' in row and 'NAME' in row:
+        return 'all' if row['NAME'] == 'LARNE' else None
     if 'ED_NAME' in row:
         if row['COUNTY'] != 'ANTRIM':
             return None
@@ -99,6 +121,8 @@ def fields(row, before, after) -> dict:
         if not all(pandas.isna(row[k]) for k in ('AREA_SQ_KM', 'Shape.area') if k in row):
             raise SystemExit(f"{row['ED_NAME']} has an area")
         return {}
+    if not {'area_km2', 'land_area_km2', 'map_acres'} & set(row.index):
+        return {}
     grid = LAEA if 'land_area_km2' in row else ITM
     old_m2, new_m2 = (transform(grid.transform, g).area for g in (before, after))
 
@@ -112,6 +136,8 @@ def fields(row, before, after) -> dict:
             if 'census_acres' in row:
                 out['land_vs_census_pct'] = round((out['land_acres_est'] / row['census_acres'] - 1) * 100, 2)
             return out
+        if 'ded_no_table_vii' in row:
+            return {'area_km2': round(m2 / 1e6, 4)}
         out = {'area_km2': round(m2 / 1e6, 3 if 'type' in row and 'map_acres' not in row else 2)}
         if 'map_vs_census_area_pct' in row:
             out['map_vs_census_area_pct'] = round((acres / row['census_acres'] - 1) * 100, 2)
@@ -129,6 +155,20 @@ def fields(row, before, after) -> dict:
     return values(new_m2)
 
 
+def tile_source(out: Path, cached: Path) -> None:
+    """The file the tiles are made from: the corrected file, with the 1967 figures the 1929 seats' tiles carry."""
+    if cached.stem != 'stormont-1929':
+        shutil.copyfile(out, cached)
+        return
+    figures = json.loads(IBC_1967.read_text(encoding='utf8'))
+    rows = pyogrio.read_dataframe(out)
+    if missing := set(figures['features']) - set(rows.NAME):
+        raise SystemExit(f'{IBC_1967.name}: no seat named {missing}')
+    for field in figures['properties']:
+        rows[field] = rows.NAME.map(lambda name, field=field: figures['features'].get(name, {}).get(field))
+    pyogrio.write_dataframe(rows, cached, driver='FlatGeobuf', layer=cached.stem, SPATIAL_INDEX='NO')
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--src-dir', type=Path, required=True, help='folder holding the published files, with NorthernIrelandDEDs1926.fgb')
@@ -142,7 +182,7 @@ def main() -> int:
     cut = transform(TO_WGS.transform, port.buffer(REACH, join_style='mitre')).difference(land)
     for folder, names in NAMES.items():
         for name in names:
-            src, out = src_dir / f'{name}.fgb', folder / f'{name}_v2.fgb'
+            src, out = src_dir / f'{name}.fgb', folder / f'{new_name(name)}.fgb'
             before = pyogrio.read_dataframe(src)
             changes = {}
             for i, row in before.iterrows():
@@ -158,7 +198,7 @@ def main() -> int:
             verify(before, pyogrio.read_dataframe(out), changes)
             if name in TILE_SOURCES:
                 CACHE.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(out, CACHE / f'{TILE_SOURCES[name]}.fgb')
+                tile_source(out, CACHE / f'{TILE_SOURCES[name]}.fgb')
             print(f'{out.name}: {len(before)} rows; ' + '; '.join(
                 f'row {i} {area(before.geometry[i]) / ACRE:,.2f} -> {area(g) / ACRE:,.2f} acres, '
                 f'{len(before.geometry[i].geoms)} -> {len(g.geoms)} parts, {f}' for i, (g, f) in changes.items()))

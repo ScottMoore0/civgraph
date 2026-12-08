@@ -23,10 +23,13 @@ const LARNE = [
 ];
 // The files ni_larne_harbour_districts.py rewrites: those a map is drawn from, with that map; the rest under data/maps/.
 /** @type {Array<[file: string, mapId: string]>} */
-const LARNE_1921 = [
+const LARNE_TILED = [
   [`${ED}/NI_DEDs_1921_v2.fgb`, 'ded-1921-05-03'],
   [`${ED}/County_Electoral_Divisions_1911_v2.fgb`, 'county-ed-1911'],
   [`${ED}/NI_County_Electoral_Divisions_1921-05-03_v2.fgb`, 'county-ed-1921-05-03'],
+  ['data/maps/parliamentary/StormontConstituencies1929_v2.fgb', 'stormont-1929'],
+  ...[['1911_census', '1911'], ['1912', '1912'], ['1913', '1913'], ['1914', '1914'], ['1915', '1915'], ['1916', '1916'], ['1921', '1921-nine-county']]
+    .map(([file, id]) => [`${ED}/Wards_DEDs_Ulster_${file}_v3.fgb`, `eds-ulster-${id}`]),
 ];
 const LARNE_DISTRICTS = [
   ...['Unions_1901', 'Unions_1911', 'Unions_1921', 'Unions_NI_1921-04-01', 'Unions_NI_1924-04-01', 'Union_Parts_1901', 'Union_Parts_1911', 'Union_Parts_1921']
@@ -62,7 +65,7 @@ export default definePlugin({
     'larne-harbour-districts': {
       title: 'Give the 1921 DED file, the 1911 and 1921 county divisions, and the union, district and administrative county files of 1899-1929 the same Larne harbour',
       argv: ['python', 'scripts/ingest/tailte-osi/ni_larne_harbour_districts.py', '--src-dir', '{input:srcDir}'],
-      outputs: [...LARNE_1921.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]), ...LARNE_DISTRICTS.map((name) => `data/maps/${name}_v2.fgb`)],
+      outputs: [...LARNE_TILED.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]), ...LARNE_DISTRICTS.map((name) => `data/maps/${name}_v2.fgb`)],
       needs: [`${ED}/NI_DEDs_1930_v2.fgb`],
     },
     'county-eds-1924': {
