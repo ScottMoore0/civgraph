@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { buildStvTransferContext, finiteNumber, isStvResult, normalizedCountSequence, numberOrZero, previousSourceCount, shouldDashAfterTerminalTransfer, sumNumbers, terminalTransferOutCount, terminalTransferOutDisplayRow } from './results-model.mjs';
+import { buildStvTransferContext, finiteNumber, isStvResult, normalizedCountSequence, numberOrZero, papersAreVotes, previousSourceCount, shouldDashAfterTerminalTransfer, sumNumbers, terminalTransferOutCount, terminalTransferOutDisplayRow } from './results-model.mjs';
 import { escapeHtml, formatFixedPercent, formatNumber, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from './count-words.mjs';
 import { candidateReturnWithoutPoll } from '../../../core/src/unopposed.mjs';
@@ -344,7 +344,7 @@ export class CountTableMethods {
     });
     const validPoll = numberOrZero(result.validPoll);
     // Each total is null when no source gives it (review A10): a dash, never 0 or 100%.
-    const now = turnoutFigures({ electorate: result.electorate, totalPoll: result.totalPoll, validPoll: result.validPoll, spoiled: result.spoiled });
+    const now = turnoutFigures({ electorate: result.electorate, totalPoll: result.totalPoll, validPoll: result.validPoll, spoiled: result.spoiled, papersAreVotes: papersAreVotes([result]) });
     // The previous contest for this area, as the party table finds it (it carries the poll,
     // spoiled and electorate figures); else the bundle's own, slimmer link to it.
     const previousContest = this.findPreviousSelectedResult(result) || result['previous'] || null;
@@ -359,7 +359,7 @@ export class CountTableMethods {
     const prevSpoiled = previousFigure(prev['spoiled']);
     const prevTotalPoll = previousFigure(prev['totalPoll']);
     const prevElectorate = previousFigure(prev['electorate']);
-    const before = turnoutFigures({ electorate: prevElectorate, totalPoll: prevTotalPoll, validPoll: prevValidPoll, spoiled: prevSpoiled });
+    const before = turnoutFigures({ electorate: prevElectorate, totalPoll: prevTotalPoll, validPoll: prevValidPoll, spoiled: prevSpoiled, papersAreVotes: papersAreVotes([previousContest && prev]) });
     /**
      * @param {string} label
      * @param {number | null} value

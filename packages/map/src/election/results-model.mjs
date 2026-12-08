@@ -27,7 +27,7 @@ import {
   resolvePartyColour
 } from '../../../core/src/election-domain.mjs';
 import { averageNumbers, sumNumbers } from '../../../core/src/election-view-model.mjs';
-import { pollOfResults } from '../../../core/src/election-poll.mjs';
+import { papersAreVotes, pollOfResults } from '../../../core/src/election-poll.mjs';
 import { mainPanePartyColour, partyColour } from './palette.mjs';
 
 /** @typedef {import('../../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -82,7 +82,7 @@ import { mainPanePartyColour, partyColour } from './palette.mjs';
  */
 /** @typedef {ElectionResult & { nonTransferable?: ResultRow[] }} StvResult */
 
-export { averageNumbers, pollOfResults, sumNumbers };
+export { averageNumbers, papersAreVotes, pollOfResults, sumNumbers };
 
 // arch-ok R6: the spellings a plurality system is matched by in an entry's text (ids and words alike), not the registry's list
 const PLURALITY_SYSTEMS = ['fptp', 'first past the post', 'first past post', 'block vote', 'block-vote'];
@@ -642,7 +642,7 @@ export function buildCouncilSummary(results = []) {
       leadingParty: leading[0],
       colour: row.partyColours.get(leading[0]) || partyColour(leading[0]),
       share: row.validPoll ? (row.partyVotes.get(leading[0]) || 0) / row.validPoll * 100 : null,
-      turnoutPct: electorate ? row.validPoll / electorate * 100 : null
+      turnoutPct: electorate && row.validPoll <= electorate && papersAreVotes(areas) ? row.validPoll / electorate * 100 : null
     };
   }).sort((a, b) => String(a.council).localeCompare(String(b.council)));
 }

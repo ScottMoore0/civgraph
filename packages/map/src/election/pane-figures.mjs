@@ -35,23 +35,28 @@ export function shareOf(value, whole) {
 /**
  * The turnout figures of an overall or constituency table, each null when not recorded.
  * "No vote" needs both the electorate and the poll; the electorate is 100% of itself only when
- * it is known.
- * @param {{ electorate?: unknown, totalPoll?: unknown, validPoll?: unknown, spoiled?: unknown }} totals
+ * it is known. With `papersAreVotes` false (a paper carried several votes) the valid votes are
+ * not set against the electorate, and a "total poll" as large as the votes is not a count of
+ * papers. More than the whole electorate is no share of it (one figure is wrong).
+ * @param {{ electorate?: unknown, totalPoll?: unknown, validPoll?: unknown, spoiled?: unknown, papersAreVotes?: boolean }} totals
  */
-export function turnoutFigures({ electorate, totalPoll, validPoll, spoiled }) {
+export function turnoutFigures({ electorate, totalPoll, validPoll, spoiled, papersAreVotes = true }) {
   const e = knownTotal(electorate);
-  const poll = knownTotal(totalPoll);
   const valid = knownTotal(validPoll);
+  const given = knownTotal(totalPoll);
+  const poll = papersAreVotes || given === null || valid === null || given < valid ? given : null;
+  /** @param {number | null} votes */
+  const ofElectorate = (votes) => (votes !== null && e !== null && votes > e ? null : shareOf(votes, e));
   const spoilt = spoiled === null || spoiled === undefined || spoiled === '' || !Number.isFinite(Number(spoiled)) ? null : Number(spoiled);
-  const didNotVote = e !== null && poll !== null ? Math.max(0, e - poll) : null;
+  const didNotVote = e !== null && poll !== null && poll <= e ? e - poll : null;
   return {
     electorate: e,
     totalPoll: poll,
     validPoll: valid,
     spoiled: spoilt,
     didNotVote,
-    turnoutPct: shareOf(poll, e),
-    validPct: shareOf(valid, e),
+    turnoutPct: ofElectorate(poll),
+    validPct: papersAreVotes ? ofElectorate(valid) : null,
     spoiledPct: spoilt === null ? null : shareOf(spoilt, e),
     didNotVotePct: shareOf(didNotVote, e),
     electoratePct: e === null ? null : 100

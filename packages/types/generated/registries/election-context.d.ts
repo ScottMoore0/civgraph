@@ -8,6 +8,50 @@ export interface ElectionContextRegistry {
   description: string;
   /** Bodies whose constituencies are compared with those of the same name at the previous general election when the boundaries changed. */
   sameNameComparison: string[];
+  /** Where the Elections app lists the sitting members who lost their seats or did not stand (packages/core/src/outgoing-members.mjs works them out). */
+  sittingMembers: {
+    /** The bodies it is given for, from a general election on. vacancies: whether every member who left a seat that was then not filled before the next general election is in `departures` (known), or only those whose date is held (partly). elsewhere: the body has seats whose contests Civgraph does not hold. membership official: members are replaced without by-elections, so it is given only for the elections in `replacements`. */
+    bodies: Array<{
+      body: Slug;
+      from: Date;
+      vacancies: "known" | "partly";
+      elsewhere?: "great-britain";
+      membership?: "official";
+      except?: ElectionKey[];
+    }>;
+    /** The bodies whose election pages say why it is not given: members came in between elections other than at by-elections, and those are not on file. */
+    notHeld: Array<{
+      body: Slug;
+      from: Date;
+      reason: "co-options" | "replacements" | "nominees";
+    }>;
+    /** Members who left a seat that was still empty at the next general election, or whom a by-election's own record does not name: the person, and a date they were no longer a member by. */
+    departures: {
+      body: Slug;
+      personId: string;
+      name: string;
+      left: Date;
+      citations: Citations;
+    }[];
+    /** For a body of membership official: how the official membership on a date before an election (asOf) differs from the members elected at the previous general election. members: how many there were. left and joined: a member who changed seats is in both. A joined member's personId is the one data/elections/persons/official-person-ids.json gives the officialId (the Assembly's AIMS person id); with none, the person is not linked. */
+    replacements: {
+      election: ElectionKey;
+      asOf: Date;
+      members: number;
+      left: {
+        personId: string;
+        name: string;
+      }[];
+      joined: {
+        officialId: string;
+        personId?: string;
+        name: string;
+        party: string;
+        seat: string;
+      }[];
+      citations: Citations;
+    }[];
+  };
   /** The blocks members of a body designate themselves into, from a date (none before it). */
   designations: {
     body: Slug;

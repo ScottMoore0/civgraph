@@ -4,6 +4,7 @@
  * and the table or the filtered rows downloaded as CSV. Never queries live D1.
  */
 import { EXTRACTS, extractsIndex, engineState, openDuckDb, queryBodies, DUCKDB_VERSION } from '../lib/duck.js';
+import { readerTitle } from '../lib/api.js';
 import { esc, fmtInt } from '../lib/format.js';
 import { latestRun } from '../lib/lifecycle.js';
 import { genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
@@ -119,7 +120,7 @@ export async function render(root, route, ctx) {
     if (ctx.stale() || !runs.isLatest(token)) return;
     listsFor = settings.bodies.join(',');
     const sel = settings.filters['election'] || [];
-    $('pv-election').innerHTML = `<option value="">All</option>${elections.map((e) => `<option value="${esc(e.k)}"${sel.includes(e.k) ? ' selected' : ''}>${esc(e.t)}</option>`).join('')}`;
+    $('pv-election').innerHTML = `<option value="">All</option>${elections.map((e) => `<option value="${esc(e.k)}"${sel.includes(e.k) ? ' selected' : ''}>${esc(readerTitle(e.t))}</option>`).join('')}`;
     const ps = settings.filters['pf'] || [];
     $('pv-party').innerHTML = parties.map((p) => `<option value="${esc(p.p)}"${ps.includes(p.p) ? ' selected' : ''}>${esc(p.name || p.p)} (${fmtInt(Number(p.n))})</option>`).join('');
   };
@@ -154,7 +155,9 @@ export async function render(root, route, ctx) {
         setRun('shown');
         return;
       }
-      const table = pivotTable(data, settings);
+      // An election's title names its contest as the app writes it (the areas are named in the SQL).
+      const titled = (/** @type {string} */ dim, /** @type {string} */ v) => (dim === 'election' ? readerTitle(v) : v);
+      const table = pivotTable(data.map((d) => ({ ...d, r: titled(settings.rows, d.r), c: titled(settings.cols, d.c) })), settings);
       shown = { table, settings };
       const m = MEASURES[settings.measure];
       const fmt = (/** @type {number | null} */ v) => (v === null ? '' : siteNumber(v, { maximumFractionDigits: table.digits, minimumFractionDigits: table.digits }));

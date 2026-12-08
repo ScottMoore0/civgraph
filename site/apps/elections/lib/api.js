@@ -55,7 +55,9 @@ export function readerTitles(value) {
 /** The fields that hold a contest's name. */
 const NAME_FIELDS = new Set(['constituency', 'resultName', 'contest', 'contestName', 'name']);
 /** A contest name of the registry inside a title ("2009 Dublin South-Central by-election"), longest first. */
-const IN_TITLE = new RegExp(`\\b(?:${Object.keys(contestNames).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
+const IN_TITLE = new RegExp(`(?<!\\w)(?:${Object.keys(contestNames).sort((a, b) => b.length - a.length).map((n) => n.replace(/[()]/g, '\\$&')).join('|')})(?!\\w)`, 'g');
+/** An election's or contest's title with its contest names as the app writes them. @param {string} title */
+export const readerTitle = (title) => title.replace(IN_TITLE, (m) => contestNames[m] || m);
 
 /**
  * A contest's name with the hyphen or accent its record lacks (the election-types registry's
@@ -72,7 +74,7 @@ export function readerNames(value) {
     const o = /** @type {Record<string, unknown>} */ (value);
     for (const [k, v] of Object.entries(o)) {
       if (typeof v === 'string') {
-        if (NAME_FIELDS.has(k)) { if (Object.hasOwn(contestNames, v)) o[k] = contestNames[v]; } else if (/title$/i.test(k)) o[k] = v.replace(IN_TITLE, (m) => contestNames[m] || m);
+        if (NAME_FIELDS.has(k)) { if (Object.hasOwn(contestNames, v)) o[k] = contestNames[v]; } else if (/title$/i.test(k)) o[k] = readerTitle(v);
       } else if (v && typeof v === 'object') readerNames(v);
     }
   }
@@ -173,6 +175,11 @@ export const electionLiterature = (/** @type {string} */ key) => getJson({ view:
   .then((j) => /** @type {ElectionCitationsAnswer} */ (j).literature || []);
 /** One election's provenance shard (status and primary source per contest). @returns {Promise<ProvenanceAnswer>} */
 export const electionProvenance = (/** @type {string} */ key) => /** @type {Promise<ProvenanceAnswer>} */ (getJson({ view: 'provenance', key }));
+/** How many of those elected at a general election are women and men (view=elected-gender). @returns {Promise<ElectedGenderAnswer>} */
+export const electionElectedGender = (/** @type {string} */ key) => /** @type {Promise<ElectedGenderAnswer>} */ (getJson({ view: 'elected-gender', key }));
+
+/** A general election's sitting members who lost, and those who did not stand (view=outgoing). @returns {Promise<OutgoingAnswer>} */
+export const electionOutgoing = (/** @type {string} */ key) => /** @type {Promise<OutgoingAnswer>} */ (getJson({ view: 'outgoing', key }));
 /** A national contest's results by area (view=areas): the presidential elections by constituency. */
 export const areaResults = (/** @type {string} */ key) => /** @type {Promise<import('./area-results.js').AreaResults>} */ (getJson({ view: 'areas', key }));
 /**
@@ -219,6 +226,8 @@ export const embedLicences = () => appFile('/apps/elections/embed/licences.json'
 /**
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsAreaIndexAnswer} AreaIndexAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsAreaHistoryAnswer} AreaHistoryAnswer
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsOutgoingAnswer} OutgoingAnswer
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsElectedGenderAnswer} ElectedGenderAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsListAnswer} PersonsListAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsRecordAnswer} PersonRecordAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsCandidaciesAnswer} PersonCandidaciesAnswer

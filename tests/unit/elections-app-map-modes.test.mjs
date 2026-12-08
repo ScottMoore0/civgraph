@@ -221,3 +221,11 @@ test('every word of the map is keyed for translation in en.json (R10)', () => {
     assert.ok(english.has(s), `not keyed: ${s}`);
   }
 });
+
+test('a seat drawn in pieces colours every piece, and a university seat is not counted as drawn', () => {
+  const [a, b] = bundleAreas({ results: [
+    { constituency: 'Longford', featureName: 'Longford', featureNames: ['Longford', 'Longford S'], matched: true, candidates: [] },
+    { constituency: 'Dublin University', featureName: 'Dublin University', matched: true, syntheticNonGeographic: true, candidates: [] },
+  ] });
+  assert.deepEqual([a.feature, a.parts, b.feature, b.parts], ['LONGFORD', ['LONGFORD S'], null, []]);
+});

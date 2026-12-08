@@ -25,6 +25,8 @@ import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { areaResultsFrame, mountAreaResults } from './area-results.js';
+import { electedGenderFrame, mountElectedGender } from './elected-gender.js';
+import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
@@ -191,6 +193,8 @@ export async function render(root, route, ctx) {
     </section>
     ${referendum ? '' : designationHtml(detail, prevDetail)}
     ${prevDetail && !referendum ? seatChangesFrame() : ''}
+    ${outgoingFrame(detail)}
+    ${electedGenderFrame(detail)}
     <section aria-labelledby="el-contests"><h2 id="el-contests">Contests</h2>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-contests">
         <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Seats</th><th scope="col">Result</th><th scope="col" class="num">Valid poll</th><th scope="col" class="num">Turnout</th><th scope="col" class="num">${isStv(detail.votingSystem) ? 'Quota' : 'Majority'}</th></tr></thead>
@@ -212,6 +216,8 @@ export async function render(root, route, ctx) {
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
   if (ctx) void mountAreaResults(root, detail, ctx);
+  if (ctx) void mountOutgoing(root, detail, ctx);
+  if (ctx) void mountElectedGender(root, detail, ctx);
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);

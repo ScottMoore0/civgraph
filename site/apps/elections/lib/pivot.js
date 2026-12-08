@@ -6,6 +6,8 @@
  * quotes doubled, so a URL cannot inject SQL.
  */
 
+import { contestNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+
 /** Dimensions: column -> label. `contest` marks a contest-level column (one value per contest). */
 export const DIMENSIONS = Object.freeze({
   election: { label: 'Election', contest: true },
@@ -141,6 +143,8 @@ export function dimSql(/** @type {string} */ d) {
   // The party a ballot label folds to (one party under its several spellings); a label that
   // folds to no party record stays as printed.
   if (d === 'party_folded') return 'COALESCE(pf.pf_name, party_name)';
+  // The contest's name as the app writes it; a filter still reads the stored name.
+  if (d === 'area') return `CASE area ${Object.entries(contestNames).map(([from, to]) => `WHEN ${lit(from)} THEN ${lit(to)}`).join(' ')} ELSE COALESCE(area, '') END`;
   if (d === 'gender') return "COALESCE(gender, 'not recorded')";
   if (d === 'incumbent') return "CASE WHEN incumbent IS NULL THEN 'unknown' WHEN incumbent THEN 'incumbent' ELSE 'not incumbent' END";
   if (d === 'unopposed') return "CASE WHEN unopposed THEN 'unopposed' ELSE 'contested' END";

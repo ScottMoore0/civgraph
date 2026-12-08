@@ -3,7 +3,7 @@
   "$id": "https://civgraph.net/schemas/registries/election-context.schema.json",
   "title": "Election-context registry (data/registries/election-context.json)",
   "type": "object",
-  "required": ["schemaVersion", "description", "sameNameComparison", "designations", "governments", "resultVolumes"],
+  "required": ["schemaVersion", "description", "sameNameComparison", "sittingMembers", "designations", "governments", "resultVolumes"],
   "additionalProperties": false,
   "$defs": {
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
@@ -15,6 +15,88 @@
     "schemaVersion": { "const": 1 },
     "description": { "type": "string", "minLength": 1 },
     "sameNameComparison": { "description": "Bodies whose constituencies are compared with those of the same name at the previous general election when the boundaries changed.", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "sittingMembers": {
+      "description": "Where the Elections app lists the sitting members who lost their seats or did not stand (packages/core/src/outgoing-members.mjs works them out).",
+      "type": "object",
+      "required": ["bodies", "notHeld", "departures", "replacements"],
+      "additionalProperties": false,
+      "properties": {
+        "bodies": {
+          "description": "The bodies it is given for, from a general election on. vacancies: whether every member who left a seat that was then not filled before the next general election is in `departures` (known), or only those whose date is held (partly). elsewhere: the body has seats whose contests Civgraph does not hold. membership official: members are replaced without by-elections, so it is given only for the elections in `replacements`.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["body", "from", "vacancies"],
+            "additionalProperties": false,
+            "properties": {
+              "body": { "$ref": "#/$defs/slug" },
+              "from": { "$ref": "#/$defs/date" },
+              "vacancies": { "type": "string", "enum": ["known", "partly"] },
+              "elsewhere": { "type": "string", "enum": ["great-britain"] },
+              "membership": { "type": "string", "enum": ["official"] },
+              "except": { "type": "array", "items": { "$ref": "#/$defs/electionKey" } }
+            }
+          }
+        },
+        "notHeld": {
+          "description": "The bodies whose election pages say why it is not given: members came in between elections other than at by-elections, and those are not on file.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["body", "from", "reason"],
+            "additionalProperties": false,
+            "properties": { "body": { "$ref": "#/$defs/slug" }, "from": { "$ref": "#/$defs/date" }, "reason": { "type": "string", "enum": ["co-options", "replacements", "nominees"] } }
+          }
+        },
+        "departures": {
+          "description": "Members who left a seat that was still empty at the next general election, or whom a by-election's own record does not name: the person, and a date they were no longer a member by.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["body", "personId", "name", "left", "citations"],
+            "additionalProperties": false,
+            "properties": {
+              "body": { "$ref": "#/$defs/slug" },
+              "personId": { "type": "string", "pattern": "^\\d+$" },
+              "name": { "type": "string", "minLength": 1 },
+              "left": { "$ref": "#/$defs/date" },
+              "citations": { "$ref": "#/$defs/citations" }
+            }
+          }
+        },
+        "replacements": {
+          "description": "For a body of membership official: how the official membership on a date before an election (asOf) differs from the members elected at the previous general election. members: how many there were. left and joined: a member who changed seats is in both. A joined member's personId is the one data/elections/persons/official-person-ids.json gives the officialId (the Assembly's AIMS person id); with none, the person is not linked.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["election", "asOf", "members", "left", "joined", "citations"],
+            "additionalProperties": false,
+            "properties": {
+              "election": { "$ref": "#/$defs/electionKey" },
+              "asOf": { "$ref": "#/$defs/date" },
+              "members": { "type": "integer", "minimum": 1 },
+              "left": { "type": "array", "items": { "type": "object", "required": ["personId", "name"], "additionalProperties": false, "properties": { "personId": { "type": "string", "pattern": "^\\d+$" }, "name": { "type": "string", "minLength": 1 } } } },
+              "joined": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["officialId", "name", "party", "seat"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "officialId": { "type": "string", "pattern": "^\\d+$" },
+                    "personId": { "type": "string", "pattern": "^\\d+$" },
+                    "name": { "type": "string", "minLength": 1 },
+                    "party": { "type": "string", "minLength": 1 },
+                    "seat": { "type": "string", "minLength": 1 }
+                  }
+                }
+              },
+              "citations": { "$ref": "#/$defs/citations" }
+            }
+          }
+        }
+      }
+    },
     "designations": {
       "description": "The blocks members of a body designate themselves into, from a date (none before it).",
       "type": "array",

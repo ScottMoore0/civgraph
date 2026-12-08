@@ -104,8 +104,9 @@ export { fill };
  */
 
 /**
- * One contest as the map reads it.
- * @typedef {{ name: string, feature: string | null, seats: number, system: string, poll: import('../../../pkg/core/src/unopposed.mjs').PollStatus, union: boolean,
+ * One contest as the map reads it. feature: its boundary area (null: none, as for a university seat);
+ * parts: the other areas of a seat the boundary map draws in pieces (seven counties in 1918).
+ * @typedef {{ name: string, feature: string | null, parts?: string[], seats: number, system: string, poll: import('../../../pkg/core/src/unopposed.mjs').PollStatus, union: boolean,
  *   valid: number | null, cast: number | null, spoilt: number | null, turnout: number | null, quota: number | null,
  *   candidates: MapCandidate[], lastCount: number }} MapArea
  */
@@ -153,10 +154,13 @@ export function bundleAreas(bundle) {
     const spoiltGiven = pos(r.spoiled);
     const cast = pos(r.totalPoll);
     const spoilt = spoiltGiven ?? (cast !== null && valid !== null && cast > valid ? cast - valid : null);
-    const matched = r.matched !== false;
+    // A university seat has a place on the main map (a circle), but no boundary.
+    const matched = r.matched !== false && !r['syntheticNonGeographic'];
+    const feature = matched && r.featureName ? String(r.featureName).toUpperCase() : null;
     return {
       name: String(r.constituency || r.matchName || r.featureName || ''),
-      feature: matched && r.featureName ? String(r.featureName).toUpperCase() : null,
+      feature,
+      parts: feature ? (/** @type {unknown[] | undefined} */ (r['featureNames']) || []).map((n) => String(n).toUpperCase()).filter((n) => n !== feature) : [],
       seats: pos(r.seatsTotal) || 1,
       system: String(r['votingSystem'] || bundle?.votingSystem || ''),
       poll: contestPollStatus(/** @type {Parameters<typeof contestPollStatus>[0]} */ (r)),
@@ -376,7 +380,7 @@ export function divergingScale(values, fmt) {
 /**
  * One contest's figure in a mode: the value (null: no figure), its fill (a colour, or a pattern id
  * for a tie or no figure), and its words.
- * @typedef {{ name: string, feature: string | null, value: number | null, colour: string | null, pattern: string | null,
+ * @typedef {{ name: string, feature: string | null, parts: string[], value: number | null, colour: string | null, pattern: string | null,
  *   text: string, margin: ReturnType<typeof contestMargin> }} AreaFigure
  */
 
@@ -514,6 +518,7 @@ export function modeFigures(areas, mode, opt = {}) {
   const figures = areas.map((a, i) => ({
     name: a.name,
     feature: a.feature,
+    parts: a.parts || [],
     value: /** @type {(typeof raw)[number]} */ (raw[i]).value,
     colour: /** @type {(typeof raw)[number]} */ (raw[i]).colour ?? null,
     pattern: /** @type {(typeof raw)[number]} */ (raw[i]).pattern ?? null,
