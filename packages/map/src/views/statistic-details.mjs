@@ -19,12 +19,15 @@ const link = (text, url) => (url ? `<a href="${escapeHtml(url)}" target="_blank"
  */
 export function statisticFactsHtml(entry, { boundaries, licence, notes, files }) {
   const source = entry.source || {};
+  // The table's title, with its code where the title leaves it out.
+  const { title = '' } = source;
+  const sourceTable = [title, title.includes(entry.table || '') ? '' : entry.table].filter(Boolean).join(', ');
   /** @type {[string, string][]} */
   const facts = [
     [boundaries.length > 1 ? 'Boundary maps' : 'Boundary map', boundaries.map((map) => `<a href="#detail=${encodeURIComponent(map.id)}" data-statistic-boundary="${escapeHtml(map.id)}">${escapeHtml(map.name)}</a>`).join(', ')],
     [entry.period ? 'Years' : 'Year', escapeHtml(String(entry.year || entry.period || ''))],
     ['Areas', escapeHtml(entry.areaType || '')],
-    ['Source table', link(entry.table || source.title || '', source.url)],
+    ['Source table', link(sourceTable, source.url)],
     ['Licence', licence ? link(licence.name, licence.url) : ''],
     ['Notes', notes.map((note) => `<span class="catalogue-detail__note">${escapeHtml(note)}</span>`).join('')],
     ['Figures', files.map((file) => `<a href="${escapeHtml(file.url)}" download>${escapeHtml(file.name)}</a>`).join(', ')],

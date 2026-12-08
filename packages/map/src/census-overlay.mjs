@@ -376,16 +376,6 @@ export function overlayParts(entry) {
 }
 
 /**
- * Where a statistic's figures are: its CSV files, each once (its parts may have their own).
- * @param {{ csv?: string, parts?: { csv?: string }[] }} entry
- * @returns {string[]}
- */
-export function statisticCsvs(entry) {
-  const files = (entry.parts?.length ? entry.parts : [entry]).map((part) => part.csv || entry.csv || '');
-  return [...new Set(files.filter(Boolean))].map((file) => file.replace(/^\/+/, ''));
-}
-
-/**
  * Join a statistic's rows to its tiles. Returns the tile property to match on and, per row,
  * the tile value it is drawn under. `crosswalk` is the parsed joinCrosswalk, if any.
  * @param {{ joinKey: string, csvKeyColumn?: string }} entry  the entry, or one of its parts (overlayParts)

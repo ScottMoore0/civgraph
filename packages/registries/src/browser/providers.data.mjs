@@ -432,6 +432,16 @@ export default {
    "Environment Agency"
   ],
   [
+   "registrar-general-ni",
+   "Registrar General for Northern Ireland",
+   "Registrar General (NI)",
+   [
+    "Registrar General for Northern Ireland"
+   ],
+   "NI",
+   ""
+  ],
+  [
    "nisra",
    "Northern Ireland Statistics and Research Agency",
    "NISRA",

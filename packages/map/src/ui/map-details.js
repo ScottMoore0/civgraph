@@ -14,7 +14,8 @@ import { ownDescription } from '../catalogue/row-model.mjs';
 import { labelFieldsForDetails } from '../renderer/labels.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { cdnUrl } from '../cdn-url.js';
-import { licenceFor, overlayParts, statisticCsvs, statisticNotes } from '../census-overlay.mjs';
+import { licenceFor, overlayParts, statisticNotes } from '../census-overlay.mjs';
+import { statisticCsvs } from '../public-map.mjs';
 import { statisticFactsHtml } from '../views/statistic-details.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
