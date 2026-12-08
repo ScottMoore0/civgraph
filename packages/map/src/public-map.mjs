@@ -130,6 +130,16 @@ export function isPublicStatistic(entry, isPublicMapId) {
 }
 
 /**
+ * Where a statistic's figures are: its CSV files, each once (its parts may have their own).
+ * @param {{ csv?: string, parts?: { csv?: string }[] }} entry
+ * @returns {string[]}
+ */
+export function statisticCsvs(entry) {
+  const files = (entry.parts?.length ? entry.parts : [entry]).map((part) => part.csv || entry.csv || '');
+  return [...new Set(files.filter(Boolean))].map((file) => file.replace(/^\/+/, ''));
+}
+
+/**
  * The catalogue pane's document (data/catalogue/catalogue.json, scripts/build/catalogue/build-catalogue.mjs)
  * as far as the map figures read it.
  * @typedef {{ series?: Array<{ members?: Array<{ id?: string }>, local?: Array<{ id?: string }>, todo?: Array<{ id?: string }> }> }} CatalogueDocument

@@ -83,7 +83,7 @@ export class SourcePanelMethods {
     this.featuresHereKeepOpen = false;
   }
 
-  /** Open a map's Details page, showing the catalogue pane if the map had the whole screen. @param {string} mapId */
+  /** Open a map's Details page, showing the catalogue pane if the map had the whole screen. @this {SourcePanelApp} @param {string} mapId */
   openMapDetails(mapId) {
     if (uiController.currentStateId === 'map-full') uiController.setSplitState('info-full');
     uiController.showCatalogueDetailView(mapId);
