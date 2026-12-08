@@ -1,6 +1,6 @@
 {
  "id": "upload-tree-put-fails",
- "exit": 0,
+ "exit": 1,
  "stdout": "Walking thumbs...\n  8 files, 0.0 MB\n  → s3://boundaries-data/assets/thumbnails/  (concurrency=1)\n\nDone in <secs>s — uploaded=7 skipped=0 errors=1\n",
  "stderr": "\n  ✗ thumbs/d.jpeg: InternalError\n",
  "calls": [
