@@ -22,7 +22,7 @@ from build_ni_stats import AREAS, MISALIGNED, from_tables  # noqa: E402
 from ni_stats_sources import flexible_table, key_statistics, main_statistics  # noqa: E402
 from ni_stats_topics import TOPICS  # noqa: E402
 
-BULK = os.environ.get('NI_STATS_BULK', 'E:/Archive/GIS/Census')
+BULK = os.environ.get('NI_STATS_BULK', '')
 MAPS = os.environ.get('NI_STATS_MAPS', 'data/maps')
 BOUNDARIES = {'lgd': 'local-government/LGD_2012', 'dea': 'local-government/DEAs_2012', 'ward': 'local-government/Wards_2012', 'settlement': 'physical/Settlements_2015',
               'sdz': 'census-areas/SDZ2021', 'dz': 'census-areas/DZ2021', 'lgd1993': 'local-government/LGD_1993', 'ward1993': 'local-government/Wards_1993',

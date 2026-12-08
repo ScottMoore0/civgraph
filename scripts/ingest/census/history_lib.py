@@ -1,16 +1,17 @@
 """Shared by the history_*.py scripts: read a CSO PxStat table (JSON-stat) and write a CSV.
 
-The held copies of the CSO tables are the mirror at E:/from-D/cso-pxstat (CC BY 4.0, CSO).
+The held copies of the CSO tables are the PxStat mirror (CC BY 4.0, CSO); CSO_PXSTAT_DIR names its folder.
 """
 import csv
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 DERIVED = REPO / 'data/census/derived'
-PXSTAT = Path('E:/from-D/cso-pxstat')
+PXSTAT = Path(os.environ.get('CSO_PXSTAT_DIR', ''))
 
 
 def cube(table):

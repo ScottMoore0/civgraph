@@ -2,13 +2,13 @@
 data/census/derived/island-county-population-1841-2022.csv
 
 Sources (held):
-- Republic: CSO table F1001, Population at Each Census (E:/from-D/cso-pxstat/F10/F1001.json).
+- Republic: CSO table F1001, Population at Each Census (F10/F1001.json in the PxStat mirror).
 - Northern Ireland 1841-1971: Table 2, "Population, 1821 - 1971", of the seven 1971 county reports
-  (E:/Archive/Documents/1971-census-all-combined.pdf), keyed twice from the page images into
+  (1971-census-all-combined.pdf), keyed twice from the page images into
   ni-county-population-1841-1971.csv beside this script (columns _a and _b). change_printed is the
   report's own change since the census before, a third check.
 - Northern Ireland 2021: NISRA table builder, people by County (COUNTY_NI):
-  D:/civgraph-intake/wave50-2026-12-08/sources/history/county-ni-people-2021.csv. NISRA's note: "the six
+  county-ni-people-2021.csv in the folder CENSUS_HISTORY_SOURCES names. NISRA's note: "the six
   counties of Northern Ireland ... approximated by aggregating the Census 2021 Data Zones". Its Data Zone
   lookup (same folder) puts every Data Zone whole in one county, Belfast and Londonderry cities included,
   with county counts within five per cent of the exact ones.
@@ -17,12 +17,13 @@ Belfast grew out of Antrim into Down, so Antrim, Down and Belfast are one area h
 carry the figure for the three together.
 """
 import csv
+import os
 from pathlib import Path
 
 from history_lib import change, cube, whole, write_csv
 
 KEYED = Path(__file__).with_name('ni-county-population-1841-1971.csv')
-NI_2021 = Path('D:/civgraph-intake/wave50-2026-12-08/sources/history/county-ni-people-2021.csv')
+NI_2021 = Path(os.environ.get('CENSUS_HISTORY_SOURCES', '')) / 'county-ni-people-2021.csv'
 # The Northern Ireland totals as published (1926 General Report Table 1 for 1841-1911; each census's report after).
 NI_TOTAL = {1841: 1648945, 1851: 1442517, 1861: 1396453, 1871: 1359190, 1881: 1304816, 1891: 1236056, 1901: 1236952,
             1911: 1250531, 1926: 1256561, 1937: 1279745, 1951: 1370921, 1961: 1425042, 1966: 1484775, 1971: 1536065,

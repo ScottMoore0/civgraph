@@ -328,9 +328,8 @@ def share_of(frame, topic):
 def main():
     ap = argparse.ArgumentParser()
     roi.add_inputs(ap)
-    ap.set_defaults(out='D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-island')
-    ap.add_argument('--ni', default='D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-ni')
-    ap.add_argument('--roi', default='D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-roi')
+    ap.add_argument('--ni', required=True, help='the folder ni-stats wrote its CSVs to')
+    ap.add_argument('--roi', required=True, help='the folder build_roi_saps.py wrote its CSVs to')
     ap.add_argument('--values', help='write the pooled figures here and stop')
     args = ap.parse_args()
     config = json.loads((HERE / 'island-stats-topics.json').read_text(encoding='utf-8'))
