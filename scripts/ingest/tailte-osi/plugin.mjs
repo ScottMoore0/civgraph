@@ -44,7 +44,7 @@ export default definePlugin({
   kinds: ['maps'],
   personalData: { contains: false, handling: 'none' },
   sources: [
-    { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (deds-ni-1926, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
+    { id: 'civgraph-deds-1920s', title: "Civgraph's 1920s Northern Ireland DED layers (ded-1925-06-24, ded-1930-04-01)", rights: 'CC-BY', licence: 'CC BY 4.0 (from Tailte Eireann / OSi electoral divisions)' },
     { id: 'belfast-gazette-128', title: 'Belfast Gazette issue 128, 7 Dec 1923, pp. 536-540 (county electoral division orders)', publisher: 'The Belfast Gazette', url: 'https://www.thegazette.co.uk/Belfast/issue/128', rights: 'OGL', licence: 'Open Government Licence' },
     { id: 'census-ni-1926', title: 'Census of Northern Ireland 1926, Topographical Index and General Report', publisher: 'HMSO Belfast', rights: 'facts-with-citation' },
   ],
