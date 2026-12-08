@@ -2098,14 +2098,21 @@ export class Test2MapLibreMainAdapter {
     const targetName = normalizeSearchValue(featureName);
     const features = this.map.queryRenderedFeatures({ layers: queryLayers });
     const spatialId = record?.config?.spatialIdProperty;
+    // An id and a name that agree, else the id, else the name. An old link's id can be one that two
+    // areas shared (Counties 1977 gave Kildare and Armagh the OBJECTID 3), and its name says which.
+    let byId = null;
+    let byName = null;
     for (const feature of features) {
       const normalized = this.normalizeRenderedFeature(feature, mainId, state, record);
-      if (normalizeFeatureId(normalized.id) === targetId) return normalized;
-      // A search result or link that names the feature by its spatial-index id (a ward's WARD93_ID).
-      if (spatialId && targetId && normalizeFeatureId(normalized[spatialId]) === targetId) return normalized;
-      if (targetName && normalizeSearchValue(normalized.featureName) === targetName) return normalized;
+      // spatialId: a search result or link that names the feature by its spatial-index id (a ward's WARD93_ID).
+      const sameId = normalizeFeatureId(normalized.id) === targetId
+        || Boolean(spatialId && targetId && normalizeFeatureId(normalized[spatialId]) === targetId);
+      const sameName = Boolean(targetName) && normalizeSearchValue(normalized.featureName) === targetName;
+      if (sameId && (sameName || !targetName)) return normalized;
+      if (sameId) byId ||= normalized;
+      if (sameName) byName ||= normalized;
     }
-    return null;
+    return byId || byName;
   }
 
   /**

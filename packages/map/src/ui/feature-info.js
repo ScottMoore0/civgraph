@@ -208,7 +208,7 @@ export class FeatureInfoMethods {
             // first line of the properties a reader opened.
             /** @param {string} key @param {unknown} value */
             const internalKey = (key, value) =>
-                /^(civ_fid|fid|objectid(_\d+)?|ogc_fid|shape_{1,2}(area|length|leng)|globalid|st_area\(shape\)|st_length\(shape\))$/i.test(key)
+                /^(civ_fid|area_id|fid|objectid(_\d+)?|ogc_fid|shape_{1,2}(area|length|leng)|globalid|st_area\(shape\)|st_length\(shape\))$/i.test(key)
                 || (key === 'id' && (typeof value === 'number' || /^\d+$/.test(String(value))));
             const filteredProps = Object.entries(props)
                 .filter(([key, value]) =>
@@ -564,7 +564,7 @@ export class FeatureInfoMethods {
         // OBJECTID, Shape_*) behind "All attributes", with the units the bookkeeping is in.
         /** @param {string} key @param {unknown} value */
         const internalKey = (key, value) =>
-            /^(civ_fid|fid|objectid(_\d+)?|ogc_fid|shape_{1,2}(area|length|leng)|globalid|st_area\(shape\)|st_length\(shape\)|(min|max|mean)elev_(m|ft))$/i.test(key)
+            /^(civ_fid|area_id|fid|objectid(_\d+)?|ogc_fid|shape_{1,2}(area|length|leng)|globalid|st_area\(shape\)|st_length\(shape\)|(min|max|mean)elev_(m|ft))$/i.test(key)
             || (key === 'id' && (typeof value === 'number' || /^\d+$/.test(String(value))));
         /** @param {string} key */
         const unitOf = (key) => (/^shape_{1,2}area$|^st_area/i.test(key) ? ' (m²)' : /^shape_{1,2}(length|leng)$|^st_length/i.test(key) ? ' (m)' : '');

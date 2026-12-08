@@ -11,7 +11,9 @@
  *
  * Which layers: the tiled polygon layers at a boundary level (packages/maps-pipeline/src/
  * boundary-levels.mjs), with a label property and their source file on disk. Thematic layers
- * (labels that name a class) get none. An alias shares its target's file.
+ * (labels that name a class) get none. An alias shares its target's file. A layer whose id covers
+ * areas of different names is refused, and the run fails: one point would put one area's name on
+ * another (../area-ids.mjs; area-id-source.mjs cures it).
  *
  * Where: one GeoJSON FeatureCollection of points per layer, in the local map mirror at
  * data/maps/labels/<layerId>.labels.geojson, uploaded to the same key on the data origin. Each
@@ -36,7 +38,9 @@ import { spawnSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
 import { boundaryLevelOf } from '../boundary-levels.mjs';
+import { describeClashes, idClashes } from '../area-ids.mjs';
 import { centreInIreland, labelPointColumns } from '../label-data.mjs';
+import { readAreaRows } from './area-rows.mjs';
 
 const ROOT = resolve(process.cwd());
 const METADATA_PATH = resolve(ROOT, 'render/metadata/maps-test.json');
@@ -162,6 +166,8 @@ mkdirSync(resolve(ROOT, LABEL_POINTS_PREFIX), { recursive: true });
 let built = 0;
 /** @type {string[]} */
 const skipped = [];
+/** @type {string[]} */
+const refused = [];
 for (const layer of layers) {
   const source = sourceOnDisk(layer);
   if (!source) { skipped.push(`${layer.id}: no source on disk`); continue; }
@@ -173,6 +179,8 @@ for (const layer of layers) {
     skipped.push(`${layer.id}: the source lacks ${!layerName ? 'a layer' : (!fid && !info.fields.has(idField) ? `the id field ${idField}` : `the label field ${layer.labelProperty}`)}`);
     continue;
   }
+  const clashes = fid ? [] : idClashes(readAreaRows(source, layerName, { id: idField, name: String(layer.labelProperty) }));
+  if (clashes.length) { refused.push(`${layer.id}: one ${idField} covers different areas (${describeClashes(clashes)})`); continue; }
   const irish = irishFields[layer.id] || irishFields[String(layer.sourceMapId)] || '';
   const idColumn = fid ? 'rowid' : q(idField);
   const sql = [
@@ -226,3 +234,5 @@ writeFileSync(RECORD_PATH, `${JSON.stringify(record, null, 1)}\n`);
 const total = Object.values(record.layers).reduce((sum, b) => sum + b.gzipBytes, 0);
 console.log(`Built ${built} label-point file(s); ${Object.keys(record.layers).length} on record, ${(total / 1048576).toFixed(1)} MB gzipped. Skipped ${skipped.length}.`);
 for (const line of skipped) console.log(`  skipped ${line}`);
+for (const line of refused) console.error(`  REFUSED ${line}`);
+if (refused.length) process.exitCode = 1;

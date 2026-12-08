@@ -9105,12 +9105,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "civil_parishes",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/civil-parishes-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/civil-parishes-v3/metadata.json",
       "style": {
@@ -9141,10 +9141,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "id",
-      "idProperty": "id",
-      "sourceFile": "data/maps/baronies-parishes/Civil_Parishes_Ireland_v2.fgb",
-      "sourceDatasetLayer": "Civil_Parishes_Ireland_v2",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -9222,12 +9223,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "civil_parishes_connacht",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/civil-parishes-connacht/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/civil-parishes-connacht/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/civil-parishes-connacht-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/civil-parishes-connacht-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/civil-parishes-connacht/metadata.json",
       "style": {
@@ -9254,11 +9255,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "id",
-      "idProperty": "id",
-      "sourceFile": "render/source-cache/vector-intake/civil-parishes-connacht.fgb",
-      "sourceDatasetLayer": "civil-parishes-connacht",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-connacht-vector.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-connacht-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-connacht-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-connacht-vector-area-ids-2026-12-08.labels.geojson",
       "numericProperties": [
         "id",
         "minElev_m",
@@ -9566,12 +9568,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "civil_parishes_ulster",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/civil-parishes-ulster/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/civil-parishes-ulster/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/civil-parishes-ulster-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/civil-parishes-ulster-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/civil-parishes-ulster/metadata.json",
       "style": {
@@ -9598,10 +9600,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "id",
-      "idProperty": "id",
-      "sourceFile": "render/source-cache/vector-intake/civil-parishes-ulster.fgb",
-      "sourceDatasetLayer": "civil-parishes-ulster",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-ulster-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-ulster-area-ids-2026-12-08",
       "numericProperties": [
         "id",
         "minElev_m",
@@ -9681,12 +9684,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "civil_parishes",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/civil-parishes-v3/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/civil-parishes-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/civil-parishes-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/civil-parishes-v3/metadata.json",
       "style": {
@@ -9717,10 +9720,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "id",
-      "idProperty": "id",
-      "sourceFile": "data/maps/baronies-parishes/Civil_Parishes_Ireland_v2.fgb",
-      "sourceDatasetLayer": "Civil_Parishes_Ireland_v2",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -11884,11 +11888,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
+      "promoteId": "COUNTY",
+      "idProperty": "COUNTY",
+      "spatialIdProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/counties-ireland.fgb",
       "sourceDatasetLayer": "counties-ireland",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-ireland-vector-area-ids-2026-12-08.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "CENTROID_X",
@@ -20130,8 +20135,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
+      "promoteId": "REFERENCE",
+      "idProperty": "REFERENCE",
+      "spatialIdProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/designated-assi.fgb",
       "sourceDatasetLayer": "designated-assi",
       "numericProperties": [
@@ -40771,12 +40777,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1926",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1926/metadata.json",
       "style": {
@@ -40803,11 +40809,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926.fgb",
-      "sourceDatasetLayer": "eds-leinster-1926",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-leinster-1926-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-area-ids-2026-12-08.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -43156,12 +43163,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1911",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1911/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1911-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1911/metadata.json",
       "style": {
@@ -43188,11 +43195,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1911.fgb",
-      "sourceDatasetLayer": "eds-munster-1911",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1911-vector.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1911-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-munster-1911-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1911-vector-area-ids-2026-12-08.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -43392,12 +43400,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1926",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1926/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1926-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1926/metadata.json",
       "style": {
@@ -43424,11 +43432,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-munster-1926.fgb",
-      "sourceDatasetLayer": "eds-munster-1926",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1926-vector.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-08.fgb",
+      "sourceDatasetLayer": "eds-munster-1926-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1926-vector-area-ids-2026-12-08.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -102191,12 +102200,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "stormont_1929",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1929-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1929-vector-2026-12-08.pmtiles",
       "tiles": "/render/tiles/generated/stormont-1929/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/stormont-1929/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/stormont-1929-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/stormont-1929-vector-2026-12-08.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/stormont-1929/metadata.json",
       "style": {
@@ -102228,7 +102237,7 @@
       "sourceFile": "render/source-cache/vector-intake/stormont-1929.fgb",
       "sourceDatasetLayer": "stormont-1929",
       "featureIndexUrl": "/render/metadata/feature-indexes/stormont-1929-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1929-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1929-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "id",
         "minElev_m",
@@ -120999,12 +121008,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "county_ed_1911",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-2026-12-08.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1911-vector-2026-12-09.pmtiles",
       "tiles": "/render/tiles/generated/county-ed-1911/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/county-ed-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/county-ed-1911-vector-2026-12-08.pmtiles"
+        "localPath": "render/pmtiles/generated/county-ed-1911-vector-2026-12-09.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/county-ed-1911/metadata.json",
       "style": {
@@ -121035,7 +121044,7 @@
       "idProperty": "OBJECTID",
       "sourceFile": "render/source-cache/vector-intake/county-ed-1911.fgb",
       "sourceDatasetLayer": "county_electoral_divisions_1911",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/county-ed-1911-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/county-ed-1911-vector-2026-12-08.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
