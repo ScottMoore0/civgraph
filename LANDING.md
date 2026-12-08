@@ -7,7 +7,7 @@ Branch `w50-stats-roi`, from main 10a17506f5, with `w50-stats-ui` 4a93dda920 mer
 - `scripts/ingest/census/build_roi_saps.py`, with its topics, its published figures and its report (`roi-saps-*.json`).
 - `scripts/ingest/census/build_roi_lea_cso_2022.py` and the map it makes, `roi-lea-cso-2022`: a variant of `roi-lea-2019` in `maps.json`, with its layer, feature index and label record.
 - `catalogue.source.json`: `roi-lea-cso-2022` is in `hidden`, so it is not in the Maps list. Nothing was added to `signedOff`.
-- `tests/unit/roi-census-maps.test.mjs`. `catalogue-row-model.test.mjs` counts one more hidden part (28 linked, 23 followed).
+- `roi-census-maps.test.mjs`. `catalogue-row-model.test.mjs` counts one more hidden part (28 linked, 23 followed).
 
 ## Order
 1. **Owner's yes** to the uploads, the new map and the 560 statistics (see the report).
