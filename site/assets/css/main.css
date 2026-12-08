@@ -258,7 +258,7 @@ a:hover {
 
 .app-main {
   display: grid;
-  grid-template-columns: var(--clamped-split) auto calc(100% - var(--clamped-split));
+  grid-template-columns: var(--clamped-split) auto minmax(0, 1fr);
   height: calc(100vh - var(--header-height));
   min-height: min(calc(100vh - var(--header-height)), calc(var(--map-min-height) + var(--timeline-row-height)));
   overflow: hidden;

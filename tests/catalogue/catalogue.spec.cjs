@@ -766,10 +766,19 @@ test('N04 two editions can be compared, chosen in turn from the row\'s Compare',
   await menuItem(page, lgd.members[0].label).first().click();
   await expect(page.locator('.cn-menu')).toContainText(`Compare ${lgd.members[0].label} with`);
   await menuItem(page, '1993').first().click();
-  await expect(pane(page).locator('.cn-compare')).toBeVisible({ timeout: 30000 });
-  await pane(page).locator('[data-cn-fade]').fill('100');
-  await pane(page).locator('[data-cn-act="end-compare"]').click();
-  await expect(pane(page).locator('.cn-compare')).toHaveCount(0);
+  // One line under the map: no card over the list or the map.
+  const controls = page.locator('#statisticStrip .compare-controls');
+  await expect(controls).toBeVisible({ timeout: 30000 });
+  await expect(controls.locator('[data-compare-fade]')).toBeFocused();
+  // Only the map in front names its areas.
+  const named = () => page.evaluate(() => [...window.__civgraphTest2.app.mapController.renderer.layers.values()].filter((r) => r.labelsBehind !== undefined).map((r) => Boolean(r.labelsBehind)));
+  expect(await named()).toEqual([true, false]);
+  await controls.locator('[data-compare-flip]').click();
+  await controls.locator('[data-compare-flip]').click();
+  await expect(controls.locator('[data-compare-fade]')).toHaveValue('100');
+  await controls.locator('[data-compare-end]').click();
+  await expect(page.locator('#statisticStrip')).toHaveCount(0);
+  expect(await named()).toEqual([false, false]);
 });
 
 test('N05 What\'s here? (button hidden for now) still answers by address', async ({ page }) => {

@@ -353,10 +353,13 @@ class UIController {
     /** Another place, year or area, chosen in the strip. @param {string} id @param {string} from @this {UIControllerThis} */
     changeStatistic(id, from) { return this._catalogueNext?.changeStatistic(id, from); }
 
+    /** The two maps being compared, for the strip's controls. @this {UIControllerThis} */
+    comparison() { return this._catalogueNext?.comparison() || null; }
+
     /** The strip's menu for a statistic. @param {HTMLElement} anchor @param {string} id @param {import('./catalogue/statistics.js').StripActions} strip @this {UIControllerThis} */
     async openStatisticMenu(anchor, id, strip) {
         await this.loadStatisticCards();
-        // A phone that has not opened the catalogue yet: the menu and the compare bar are the catalogue's.
+        // A phone that has not opened the catalogue yet: the menu and a comparison are the catalogue's.
         if (!this._catalogueNext?.root) await this.renderFlatView();
         this._catalogueNext?.openStatisticMenu(anchor, id, strip);
     }

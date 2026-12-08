@@ -137,6 +137,8 @@ import { outlineFromFragments } from './selection-outline.mjs';
  *   domLabelsScheduled: number,
  *   duplicateFeatureIds: Set<string>,
  *   labelsEnabled: boolean,
+ *   labelsBehind?: boolean,
+ *   faded?: Map<string, { own: any, set: any }>,
  *   textScale: number,
  *   opacity: number,
  *   color: string,
@@ -2099,12 +2101,45 @@ export class TestMapLibreController {
     const record = this.layers.get(layerId);
     if (!record) return;
     record.labelsEnabled = Boolean(enabled);
-    const visibility = record.labelsEnabled ? 'visible' : 'none';
+    this.showLayerLabels(record);
+  }
+
+  /**
+   * A map in a comparison: faded from its own opacities (a boundary map's light fill stays light), and
+   * without labels while it is the one behind, whatever its setting. (1, false) puts it back.
+   * @param {string} layerId @param {number} fade @param {boolean} behind
+   */
+  setCompared(layerId, fade, behind) {
+    const record = this.layers.get(layerId);
+    if (!record) return;
+    const faded = record.faded ||= new Map();
+    const approx = approximateSegmentIds(layerId);
+    for (const id of [`${layerId}-raster`, `${layerId}-fill`, `${layerId}-line`, approx.lineId, approx.gapId]) {
+      const type = this.map.getLayer(id)?.type;
+      if (!type) continue;
+      const property = /** @type {'fill-opacity'} */ (`${type}-opacity`);
+      const now = this.map.getPaintProperty(id, property);
+      const last = faded.get(id);
+      // Changed since the last fade (an edition drawn as the older one): that is its own opacity now.
+      const own = last && JSON.stringify(last.set) === JSON.stringify(now) ? last.own : now;
+      const set = fade === 1 ? own : typeof own === 'number' ? own * fade : fade;
+      faded.set(id, { own, set });
+      this.map.setPaintProperty(id, property, set);
+    }
+    if (Boolean(record.labelsBehind) === behind) return;
+    record.labelsBehind = behind;
+    this.showLayerLabels(record);
+  }
+
+  /** Show or hide a layer's labels as its settings say. @param {LayerRecord} record */
+  showLayerLabels(record) {
+    const shown = record.labelsEnabled && !record.labelsBehind;
+    const visibility = shown ? 'visible' : 'none';
     for (const labelLayerId of record.labelLayerIds || []) {
       if (this.map.getLayer(labelLayerId)) this.map.setLayoutProperty(labelLayerId, 'visibility', visibility);
     }
     for (const marker of record.domLabelMarkers?.values?.() || []) {
-      setHidden(marker.getElement(), !record.labelsEnabled);
+      setHidden(marker.getElement(), !shown);
     }
     this.notifyChange();
   }
@@ -2955,7 +2990,7 @@ export class TestMapLibreController {
     const labelMinZoom = Number.isFinite(Number(layer.test2LabelMinZoomOverride))
       ? Number(layer.test2LabelMinZoomOverride)
       : getLabelMinZoom(layer);
-    if (!queryLayers.length || !record.labelsEnabled || this.map.getZoom() < labelMinZoom) {
+    if (!queryLayers.length || !record.labelsEnabled || record.labelsBehind || this.map.getZoom() < labelMinZoom) {
       this.clearDomLabels(layerId);
       return;
     }
@@ -3027,7 +3062,7 @@ export class TestMapLibreController {
       if (element.classList.contains('map-label--selected') !== isSelected) {
         element.classList.toggle('map-label--selected', isSelected);
       }
-      const shouldHide = !record.labelsEnabled;
+      const shouldHide = !record.labelsEnabled || Boolean(record.labelsBehind);
       if (element.hidden !== shouldHide) setHidden(element, shouldHide);
       const lngLatKey = `${Number(lngLat[0]).toFixed(7)},${Number(lngLat[1]).toFixed(7)}`;
       if (element.__civgraphLngLatKey !== lngLatKey) {

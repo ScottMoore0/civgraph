@@ -193,6 +193,20 @@ export async function openStripMenu(c, anchor, id, strip) {
 }
 
 /**
+ * Two statistics' names side by side in as few words as tell them apart: their subjects, years,
+ * places or areas, the first that differs. Null for other maps.
+ * @param {CatalogueNext} c @param {string} a @param {string} b @returns {[string, string] | null}
+ */
+export function shortPair(c, a, b) {
+  const [x, y] = [a, b].map((id) => {
+    const card = stripCard(c, id);
+    return card && [card.name, ...[card.choices.years, card.choices.places, card.choices.areas].map((options) => { const o = options.find((option) => option.id === id); return o?.short || o?.label || ''; })];
+  });
+  const at = x && y ? x.findIndex((word, i) => word !== y[i]) : -1;
+  return x && y && at >= 0 ? [x[at] || '', y[at] || ''] : null;
+}
+
+/**
  * What the strip shows for a statistic: its subject, its choices, its publishers' short names, and
  * whether it is the one behind in a comparison.
  * @param {CatalogueNext} c @param {string} id

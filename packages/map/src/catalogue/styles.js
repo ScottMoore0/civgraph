@@ -283,12 +283,6 @@ export const CATALOGUE_CSS = `
   .cn .cn-stat .cn-add { border-color: transparent; background-clip: padding-box; }
   .cn-shelf--compact .cn-shelf__toggle { min-height: 44px; }
 }
-.cn-compare-host { position: absolute; top: 10px; left: 56px; right: 56px; z-index: 6; }
-.cn-compare-host .cn-compare { grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
-.cn-compare-host .cn-compare > strong { display: none; }
-.cn-compare-host .cn-compare > div { grid-column: 1 / -1; }
-.cn-compare-host .cn-compare input { min-height: 44px; }
-.cn-compare-host .cn-compare .cn-btn { min-height: 44px; justify-content: center; }
 .cn-add { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 9px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .cn-add:hover { border-color: var(--c, var(--cn-muted)); background: color-mix(in srgb, var(--c, #888) 10%, var(--cn-surface)); }
@@ -489,12 +483,6 @@ a.cn-iconbtn { text-decoration: none; }
 .cn-pick .cn-btn { margin-left: auto; color: var(--cn-text); }
 .cn-here__head { display: flex; align-items: center; gap: 8px; margin: 4px 4px 8px; }
 .cn-here__head h3 { margin: 0; font-size: 16px; font-weight: 800; flex: 1; }
-/* The bar's wrapper is what sticks: the bar alone is its wrapper's only content, so it had nowhere to move. */
-.cn > [data-cn-compare] { position: sticky; bottom: 8px; z-index: 7; }
-.cn-compare { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center;
-  margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--cn-line); background: var(--cn-surface); box-shadow: 0 6px 22px rgba(0,0,0,.18); }
-.cn-compare__labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--cn-muted); gap: 8px; }
-.cn-compare input[type="range"] { width: 100%; accent-color: #0b8a6a; }
 
 /* Narrow panes */
 @container (max-width: 520px) {

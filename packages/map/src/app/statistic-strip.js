@@ -1,9 +1,11 @@
 /**
  * The statistic strip under the map (markup: views/statistic-strip.mjs; owner, 8 Dec 2026): drawn,
- * measured and listened to here. Loaded, with its styles, when the first statistic is put on the map
- * (legend.js), so a map without one pays nothing for it.
+ * measured and listened to here, with the controls of two maps compared (views/compare-controls.mjs).
+ * Loaded, with its styles, when the first statistic is put on the map or the first two maps are
+ * compared (legend.js), so a map without either pays nothing for it.
  */
 import uiController from '../ui-controller.js';
+import { compareControlsHtml } from '../views/compare-controls.mjs';
 import { statisticKeyHtml, statisticStripHtml } from '../views/statistic-strip.mjs';
 
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
@@ -15,7 +17,7 @@ const ONE_LINE = 780;
 // window's: two lines, or one where the map is wide. --statistic-strip-height, its measured height,
 // is left room for by the results pane (test2.css, election-pane.js).
 const STYLES = `
-.pane--map > .test2-statistic-strip { display: block; container: statistic-strip / inline-size; min-height: 0; padding: 0; }
+.pane--map > .test2-statistic-strip { position: relative; display: block; container: statistic-strip / inline-size; min-height: 0; padding: 0; }
 .test2-statistic-strip__item { position: relative; display: grid; grid-template-columns: minmax(64px, 1fr) auto auto; align-items: center; column-gap: 6px; padding: 0 4px 3px 8px; }
 .test2-statistic-strip__item + .test2-statistic-strip__item { border-top: 1px solid var(--border); }
 .test2-statistic-strip__name,
@@ -93,6 +95,45 @@ const STYLES = `
   .test2-statistic-strip__more { grid-column: 4; }
   .test2-statistic-strip__unfold { display: none; }
 }
+/* Two maps compared: a line of its own, or the end of the two statistics' lines where they are wide. */
+.compare-controls { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 0 4px; font-size: 12px; }
+.test2-statistic-strip__items:not(:empty) + .compare-controls { border-top: 1px solid var(--border); }
+.compare-controls button { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; cursor: pointer; }
+.compare-controls button:hover { background: var(--surface-raised); }
+.compare-controls__icon { width: 16px; height: 16px; }
+.compare-controls input { flex: 0 1 240px; min-width: 72px; height: 32px; margin: 0; accent-color: var(--focus-ring); cursor: pointer; }
+.compare-controls input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.compare-controls__name { flex: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 768px), (pointer: coarse) {
+  .compare-controls button { width: 44px; height: 44px; }
+  .compare-controls input { height: 44px; }
+}
+@container statistic-strip (min-width: ${ONE_LINE}px) {
+  .test2-statistic-strip__items:not(:empty):has(+ .compare-controls) {
+    padding-right: 101px;
+    /* The colours keep their room: long names wrap. */
+    & .test2-statistic-strip__item { grid-template-columns: minmax(70px, max-content) auto minmax(0, 1fr) auto; column-gap: 6px; }
+    & .test2-statistic-strip__name { max-width: clamp(116px, 100cqw - 740px, 210px); font-size: 11.5px; line-height: 12px; }
+    & .stat-choices { gap: 3px; }
+    & .stat-choices__text { max-width: 100px; padding-inline: 4px; font-size: 12px; }
+    & .test2-statistic-strip__none { width: min-content; font-size: 11px; line-height: 12px; }
+    & .test2-statistic-strip__none i { flex: none; }
+  }
+  .test2-statistic-strip__items:not(:empty) + .compare-controls {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    justify-items: center;
+    gap: 0 4px;
+    width: 100px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    & input { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+    & .compare-controls__name { display: none; }
+  }
+}
 /* Its key and notes, over the map above the strip (the top layer: nothing clips it). */
 .test2-statistic-key { position: fixed; inset: auto auto 0 0; box-sizing: border-box; width: min(300px, calc(100vw - 16px)); max-height: 60vh; margin: 0; padding: 10px 12px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md); color: var(--text); font-size: 13px; line-height: 1.35; }
 .test2-statistic-key__name { margin: 0 0 4px; font-size: 14px; }
@@ -129,8 +170,9 @@ export class StatisticStrip {
       return { ...s, card, behind: Boolean(card?.behind), credit: card?.credit || s.credit || '' };
     });
     let strip = document.getElementById('statisticStrip');
-    if (!statistics.length) {
-      this.open = false;
+    const pair = uiController.comparison?.() || null;
+    if (!statistics.length) this.open = false;
+    if (!statistics.length && !pair) {
       if (!strip) return;
       strip.remove();
       document.body.style.removeProperty('--statistic-strip-height');
@@ -149,19 +191,48 @@ export class StatisticStrip {
       strip = this.makeStrip();
       parent.insertBefore(strip, document.getElementById('electionPartyStrip') || (timeline && timeline.parentElement === parent ? timeline : null));
     }
+    this.drawCompare(strip, pair);
+    const items = /** @type {HTMLElement} */ (strip.firstElementChild);
     const html = statisticStripHtml(statistics, { folded: election && !this.open });
     this.statistics = statistics;
-    if (strip.dataset['html'] === html) return;
+    if (items.dataset['html'] === html) return;
     // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
-    const active = /** @type {HTMLElement | null} */ (strip.contains(document.activeElement) ? document.activeElement : null);
+    const active = /** @type {HTMLElement | null} */ (items.contains(document.activeElement) ? document.activeElement : null);
     const subject = /** @type {HTMLElement | null | undefined} */ (active?.closest('[data-subject]'))?.dataset['subject'];
     const held = active?.dataset['statisticChoice'] ? `[data-statistic-choice="${active.dataset['statisticChoice']}"]` : active?.hasAttribute('data-statistic-more') ? '[data-statistic-more]' : '[data-statistic-key]';
-    strip.innerHTML = html;
-    strip.dataset['html'] = html;
+    items.innerHTML = html;
+    items.dataset['html'] = html;
     if (active) {
-      const items = /** @type {HTMLElement[]} */ ([...strip.children]);
-      /** @type {HTMLElement | null | undefined} */ ((items.find((item) => item.dataset['subject'] === subject) || items[0])?.querySelector(held))?.focus({ preventScroll: true });
+      const lines = /** @type {HTMLElement[]} */ ([...items.children]);
+      /** @type {HTMLElement | null | undefined} */ ((lines.find((line) => line.dataset['subject'] === subject) || lines[0])?.querySelector(held))?.focus({ preventScroll: true });
     }
+  }
+
+  /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair */
+  drawCompare(strip, pair) {
+    let controls = /** @type {HTMLElement | null} */ (strip.querySelector('.compare-controls'));
+    if (!pair) {
+      const held = controls?.contains(document.activeElement);
+      controls?.remove();
+      if (held) /** @type {HTMLElement | null} */ (strip.querySelector('[data-statistic-key]'))?.focus({ preventScroll: true });
+      return;
+    }
+    if (!controls) {
+      controls = document.createElement('div');
+      controls.className = 'compare-controls';
+      controls.setAttribute('role', 'group');
+      controls.setAttribute('aria-label', 'Compare two maps');
+      strip.appendChild(controls);
+    }
+    const html = compareControlsHtml(pair);
+    const drawn = controls.dataset['html'] === html;
+    if (!drawn) {
+      controls.innerHTML = html;
+      controls.dataset['html'] = html;
+    }
+    const slider = /** @type {HTMLInputElement} */ (controls.querySelector('[data-compare-fade]'));
+    if (slider.value !== String(pair.value)) slider.value = String(pair.value);
+    if (!drawn && pair.focus) slider.focus({ preventScroll: true });
   }
 
   /** The strip's element, with what its buttons and menus do. */
@@ -169,7 +240,14 @@ export class StatisticStrip {
     const strip = document.createElement('section');
     strip.id = 'statisticStrip';
     strip.className = 'test2-party-strip test2-statistic-strip';
-    strip.setAttribute('aria-label', 'Statistics key');
+    strip.setAttribute('aria-label', 'Map key and comparison');
+    const items = document.createElement('div');
+    items.className = 'test2-statistic-strip__items';
+    strip.appendChild(items);
+    strip.addEventListener('input', (event) => {
+      const slider = /** @type {HTMLInputElement} */ (event.target);
+      if (slider.matches('[data-compare-fade]')) uiController.comparison?.()?.fade(Number(slider.value));
+    });
     strip.addEventListener('change', (event) => {
       const choice = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (event.target).closest('[data-statistic-choice]'));
       if (choice) uiController.changeStatistic?.(choice.value, String(choice.dataset['from']));
@@ -177,7 +255,10 @@ export class StatisticStrip {
     strip.addEventListener('click', (event) => {
       const button = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest('button'));
       if (!button) return;
-      const { statisticKey, statisticMore, statisticUnfold } = button.dataset;
+      const { statisticKey, statisticMore, statisticUnfold, compareFlip, compareEnd } = button.dataset;
+      const pair = uiController.comparison?.();
+      if (compareFlip !== undefined) pair?.fade(pair.value >= 50 ? 0 : 100);
+      if (compareEnd !== undefined) pair?.end();
       if (statisticUnfold !== undefined) this.fold(false);
       if (statisticMore) uiController.openStatisticMenu?.(button, statisticMore, {
         key: () => this.openKey(statisticMore, button),

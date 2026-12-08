@@ -8,6 +8,7 @@
 
 import layerTypes from '../../../registries/src/browser/layer-types.mjs';
 import { electionKeptInBox, legendBodyHtml, legendShellHtml, legendSummaryText } from '../views/legend-view.mjs';
+import uiController from '../ui-controller.js';
 import { partyStripHtml } from '../views/party-strip-view.mjs';
 
 // Layers with no vector features to colour, so no swatch: rasters, images, terrain and point
@@ -47,8 +48,8 @@ export class LegendMethods {
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.mapController?.getCensusOverlayLegend?.(id))
       .filter(/** @returns {s is CensusLegend} */ (s) => Boolean(s));
-    // Their strip under the map (statistic-strip.js), loaded with the first statistic.
-    if (statistics.length || this.statisticStrip) drawStatisticStrip(this);
+    // Their strip under the map (statistic-strip.js), loaded with the first statistic or comparison.
+    if (statistics.length || this.statisticStrip || uiController.comparison?.()) drawStatisticStrip(this);
     const statisticIds = new Set(statistics.map((s) => s.id));
     const layers = this.getLoadedLayerIds()
       .filter((id) => !backing.has(id) && !statisticIds.has(id) && this.isMapVisible(id))

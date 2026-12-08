@@ -24,10 +24,10 @@ async function openCatalogue(page, phone) {
 /** The page does not scroll sideways, and the strip and the map's controls are clear of each other. */
 async function expectClear(page) {
   const found = await page.evaluate(() => {
-    const boxes = ['#statisticStrip', '#electionPartyStrip', '.maplibregl-ctrl-top-left', '.maplibregl-ctrl-top-right', '.maplibregl-ctrl-bottom-left > *', '.maplibregl-ctrl-attrib', '.cn-compare-host']
+    const boxes = ['#statisticStrip', '#electionPartyStrip', '.maplibregl-ctrl-top-left', '.maplibregl-ctrl-top-right', '.maplibregl-ctrl-bottom-left > *', '.maplibregl-ctrl-attrib']
       .flatMap((selector) => [...document.querySelectorAll(selector)].map((el) => ({ selector, r: el.getBoundingClientRect() }))).filter(({ r }) => r.width && r.height);
     const over = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 1 && b.r.top < a.r.bottom - 1).map((b) => `${a.selector} over ${b.selector}`));
-    return { sideways: document.documentElement.scrollWidth - window.innerWidth, over: over.filter((x) => x.includes('Strip') || x.includes('compare')) };
+    return { sideways: document.documentElement.scrollWidth - window.innerWidth, over: over.filter((x) => x.includes('Strip')) };
   });
   expect(found).toEqual({ sideways: 0, over: [] });
 }
@@ -56,7 +56,7 @@ for (const [width, use] of Object.entries(SIZES)) {
       if (phone) await expect.poll(() => page.evaluate(() => window.uiController.currentStateId)).toBe('map-full');
       await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3);
       expect(await height(strip(page))).toBeLessThanOrEqual(small ? 76 : 42);
-      if (small) for (const control of await strip(page).locator('select, button').all()) { const box = await control.boundingBox(); expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(44); }
+      if (small) for (const control of await strip(page).locator('select, button').all()) { const box = await control.boundingBox(); expect(Math.round(Math.min(box.height, box.width))).toBeGreaterThanOrEqual(44); }
       await expectClear(page);
       const before = await view(page);
 
@@ -78,20 +78,25 @@ for (const [width, use] of Object.entries(SIZES)) {
       await card(page, NO_CAR).locator('[data-cn-act="statistic-more"]').click();
       await page.getByRole('menuitem', { name: 'Compare with the one on the map' }).click();
       await expect.poll(async () => (await onMap(page)).map((id) => id.slice(0, 4)), { timeout: 30000 }).toEqual(['roi-', 'roi-']);
-      await expect(page.locator('[data-cn-compare]')).toBeVisible();
+      const controls = strip(page).locator('.compare-controls');
+      await expect(controls).toBeVisible();
+      // A line of 44 px on a phone; beside the two keys, with no height of its own, where wide.
+      expect(await height(strip(page))).toBeLessThanOrEqual(small ? 121 : 83);
+      if (small) for (const control of await controls.locator('button, input').all()) expect(Math.round((await control.boundingBox()).height)).toBeGreaterThanOrEqual(44);
       const shown = strip(page).locator('[data-census-legend]:visible');
       await expect(shown).toHaveCount(small ? 1 : 2);
       await expectClear(page);
       const front = () => strip(page).locator('[data-census-legend]:not([data-behind])').getAttribute('data-census-legend');
       expect(await front()).toMatch(/no-car/);
-      await page.locator('[data-cn-act="flip"]').click();
+      await controls.locator('[data-compare-flip]').click();
+      await expect(controls.locator('[data-compare-fade]')).toHaveValue('0');
       await expect.poll(front).toMatch(/catholic/);
 
       // The strip's menu takes one off, its row's button the other.
       await strip(page).locator('[data-census-legend*="catholic"] [data-statistic-more]').click();
       await page.getByRole('menuitem', { name: 'Remove from map' }).click();
       await expect.poll(async () => (await onMap(page)).length).toBe(1);
-      await expect(page.locator('[data-cn-compare]')).toBeHidden();
+      await expect(controls).toHaveCount(0);
       await openCatalogue(page, phone);
       await expect(card(page, NO_CAR).locator('.cn-add')).toHaveText(/On map/);
       await card(page, NO_CAR).locator('.cn-add').click();

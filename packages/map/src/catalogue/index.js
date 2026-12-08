@@ -98,7 +98,7 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  * A person whose elections are listed: each contest's key with where, for which party and whether elected.
  * @typedef {{ id: string, name: string, row: PersonRow, contests: Map<string, { place: string, party: string, won: boolean }> }} CataloguePerson
  */
-/** Two maps compared: the second fades in over the first. @typedef {{ a: string, b: string, aLabel: string, bLabel: string, value: number }} CatalogueCompare */
+/** Two maps compared: the second fades in over the first. focus: the slider takes the focus when drawn. @typedef {{ a: string, b: string, value: number, focus: boolean }} CatalogueCompare */
 /** A point on the map ("What's here"). @typedef {{ lng: number, lat: number }} LngLat */
 /** Who is signed in (edit.js loadAuth). @typedef {{ authenticated?: boolean, allowed?: boolean, loginUrl?: string | null, email?: string }} CatalogueAuth */
 /**
@@ -177,7 +177,6 @@ export class CatalogueNext {
     /** @type {HTMLElement} */
     this.pickEl = /** @type {HTMLElement} */ (/** @type {unknown} */ (undefined));
     /** @type {HTMLElement} */
-    this.compareEl = /** @type {HTMLElement} */ (/** @type {unknown} */ (undefined));
     /** @type {Map<string, CatalogueRow>} */
     this.seriesById = /** @type {Map<string, CatalogueRow>} */ (/** @type {unknown} */ (undefined));
     /** @type {Map<string, CatalogueSubject>} */
@@ -404,14 +403,12 @@ export class CatalogueNext {
       <nav class="catalogue-flat__sections cn-tabs" aria-label="Catalogue sections" data-cn-tabs></nav>
       <div class="cn-pick" data-cn-pick role="status" hidden></div>
       <div class="cn-view" data-cn-view><p class="cn-empty">Loading the catalogue…</p></div>
-      <div data-cn-compare></div>
     </div>`;
     // Each is in the markup set just above.
     this.root = /** @type {HTMLElement} */ (container.querySelector('[data-cn-root]'));
     this.tabsEl = /** @type {HTMLElement} */ (this.root.querySelector('[data-cn-tabs]'));
     this.viewEl = /** @type {HTMLElement} */ (this.root.querySelector('[data-cn-view]'));
     this.pickEl = /** @type {HTMLElement} */ (this.root.querySelector('[data-cn-pick]'));
-    this.compareEl = /** @type {HTMLElement} */ (this.root.querySelector('[data-cn-compare]'));
     // Clicks and keys in the catalogue land on its elements.
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.root.addEventListener('keydown', (e) => this.onKeyDown(e));
@@ -517,7 +514,6 @@ export class CatalogueNext {
     this.resultsEl = /** @type {HTMLElement | null} */ (this.viewEl.querySelector('[data-cn-results]'));
     this.drawn = true;
     this.afterDraw(this.root);
-    this.drawCompare();
   }
 
   /** Redraw the list only: the filters stay (a slider handle may be held). */
@@ -1755,8 +1751,6 @@ export class CatalogueNext {
       case 'pick-here': this.startPick(); break;
       case 'cancel-pick': this.stopPick(); break;
       case 'close-here': this.here = null; this.draw(); this.replaceRoute(); break;
-      case 'flip': this.setFade(this.compare && this.compare.value >= 50 ? 0 : 100, true); break;
-      case 'end-compare': this.endCompare(); break;
       default:
     }
   }
@@ -2364,18 +2358,18 @@ export class CatalogueNext {
     if (!this.isLoaded(a)) await this.ui.onMapLoad?.(a);
     if (this.isLoaded(b)) await this.ui.onMapUnload?.(b);
     await this.ui.onMapLoad?.(b);
-    this.compareLoaded(a, b);
+    this.compareLoaded(a, b, true);
     this.syncState();
-    /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (this.compareEl).querySelector('[data-cn-fade]'))?.focus({ preventScroll: true });
   }
 
-  /** Fade between two maps that are on the map, the second over the first. @param {string} a @param {string} b */
-  compareLoaded(a, b) {
+  /** Fade between two maps that are on the map, the second over the first. @param {string} a @param {string} b @param {boolean} [focus] */
+  compareLoaded(a, b, focus = false) {
+    this.releaseCompare();
     // Two shaded maps half faded mix their colours: the second starts in full, and the slider goes back to the first.
     const value = this.rec(b).kind === 'statistic' ? 100 : 50;
-    this.compare = { a, b, aLabel: this.compareLabel(a, b), bLabel: this.compareLabel(b, a), value };
+    this.compare = { a, b, value, focus };
     this.setFade(value);
-    this.drawCompare();
+    app()?.updateMapLegend?.();
   }
 
   /** A map's name beside another's: its own within a row, the row's too across rows. @param {string} id @param {string} other */
@@ -2383,51 +2377,47 @@ export class CatalogueNext {
     return this.seriesOfMap.get(id) === this.seriesOfMap.get(other) ? this.labelOf(id) : this.mapLabel(id) || this.labelOf(id);
   }
 
-  drawCompare() {
-    app()?.updateMapLegend?.();
-    if (!this.compareEl) return;
-    // A phone shows the map or the catalogue, not both: the bar goes with the map.
-    const onMap = Boolean(this.compare && this.ui.isMobile);
-    const host = onMap ? document.querySelector('.pane--map') : this.root;
-    if (host && this.compareEl.parentElement !== host) {
-      host.appendChild(this.compareEl);
-      this.compareEl.classList.toggle('cn', onMap);
-      this.compareEl.classList.toggle('cn-compare-host', onMap);
-      this.compareEl.onclick = onMap ? (e) => this.onClick(e) : null;
-    }
-    if (!this.compare) { this.compareEl.innerHTML = ''; return; }
-    const { aLabel, bLabel, value } = this.compare;
-    this.compareEl.innerHTML = `<div class="cn-compare" role="group" aria-label="Compare two maps">
-      <strong>Compare</strong>
-      <div><input type="range" min="0" max="100" step="1" value="${value}" data-cn-fade aria-label="Fade from ${esc(aLabel)} to ${esc(bLabel)}">
-        <div class="cn-compare__labels"><span>${esc(aLabel)}</span><span>${esc(bLabel)}</span></div></div>
-      <button type="button" class="cn-btn" data-cn-act="flip">${icon('arrow-left-right')}<span>Flip</span></button>
-      <button type="button" class="cn-btn" data-cn-act="end-compare">${icon('x')}<span>End</span></button>
-    </div>`;
-    // The slider is in the markup set just above.
-    /** @type {HTMLInputElement} */ (this.compareEl.querySelector('[data-cn-fade]')).addEventListener('input', (ev) => this.setFade(Number(/** @type {HTMLInputElement} */ (ev.target).value)));
+  /**
+   * What the strip under the map needs for its compare controls (views/compare-controls.mjs), or null.
+   * @returns {import('../views/compare-controls.mjs').Comparison | null}
+   */
+  comparison() {
+    const pair = this.compare;
+    if (!pair) return null;
+    const { a, b, value, focus } = pair;
+    const [aLabel, bLabel] = [this.compareLabel(a, b), this.compareLabel(b, a)];
+    const [aShort, bShort] = Cards.shortPair(this, a, b) || [aLabel, bLabel];
+    return { aLabel, bLabel, aShort, bShort, value, focus, fade: (to) => this.setFade(to), end: () => this.endCompare() };
   }
 
-  /** @param {number} value @param {boolean} [moveSlider] */
-  setFade(value, moveSlider = false) {
+  /** @param {number} value 0 for the first map alone, 100 for the second in full */
+  setFade(value) {
     if (!this.compare) return;
+    const { a, b } = this.compare;
     const flipped = (this.compare.value >= 50) !== (value >= 50);
     this.compare.value = value;
     // A narrow strip keys the map in front.
     if (flipped) app()?.updateMapLegend?.();
     const mc = app()?.mapController;
-    mc?.setOpacity?.(this.compare.b, value / 100);
-    mc?.setOpacity?.(this.compare.a, value >= 100 ? 0.15 : 1);
-    if (moveSlider) { const r = /** @type {HTMLInputElement | null} */ (/** @type {HTMLElement} */ (this.compareEl).querySelector('[data-cn-fade]')); if (r) r.value = String(value); }
+    // Only the map in front names its areas: two sets of names overlap. Under a shaded map in full
+    // the other is not drawn, so the colours are the key's; under boundaries it stays faintly.
+    const under = this.rec(b).kind === 'statistic' ? 0 : 0.15;
+    mc?.setCompared?.(a, value >= 100 ? under : 1, value >= 50);
+    mc?.setCompared?.(b, value / 100, value < 50);
   }
 
-  endCompare() {
+  /** Put back the two maps of a comparison as they were. */
+  releaseCompare() {
     const mc = app()?.mapController;
     const pair = this.compare;
     // Over before the map changes: a change runs syncState, which ends a comparison missing a map.
     this.compare = null;
-    if (pair) { mc?.setOpacity?.(pair.a, 1); mc?.setOpacity?.(pair.b, 1); }
-    this.drawCompare();
+    for (const id of pair ? [pair.a, pair.b] : []) mc?.setCompared?.(id, 1, false);
+  }
+
+  endCompare() {
+    this.releaseCompare();
+    app()?.updateMapLegend?.();
   }
 
   /* ================================================================ what's here */
@@ -2501,8 +2491,8 @@ export class CatalogueNext {
   /** Reflect what is on the map: called after every load, unload and visibility change. */
   syncState() {
     if (!this.root || !this.data) return;
-    // A comparison ends when a statistic in it leaves the map.
-    if (this.compare && !this.busy.size && [this.compare.a, this.compare.b].some((id) => this.rec(id).kind === 'statistic' && !this.isLoaded(id))) this.endCompare();
+    // A comparison ends when a map in it leaves the map.
+    if (this.compare && !this.busy.size && [this.compare.a, this.compare.b].some((id) => !this.isLoaded(id))) this.endCompare();
     Cards.syncCards(this);
     // A chip keeps its row's colour on and off the map: maps take their colours by load order,
     // which the loaded-layers panel shows (Phelim Birch, 20 Nov 2026).

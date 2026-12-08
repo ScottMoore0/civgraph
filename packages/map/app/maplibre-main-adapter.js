@@ -914,6 +914,12 @@ export class Test2MapLibreMainAdapter {
     }
   }
 
+  /** A map in a comparison, with its parts (map-controller.js). @param {string} mainId @param {number} fade @param {boolean} behind */
+  setCompared(mainId, fade, behind) {
+    const parts = this.groupStates?.get(mainId)?.childIds;
+    for (const id of parts?.length ? parts : [mainId]) this.renderer?.setCompared(this.mainToTest.get(id) || id, fade, behind);
+  }
+
   /**
    * @param {string} mainId
    * @param {unknown} hidden
