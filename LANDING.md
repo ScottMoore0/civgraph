@@ -14,15 +14,14 @@ Seanad counts from archived Oireachtas library scans (owner, 8 Dec 2026). Cut fr
 
 ## At landing
 1. If `source-checked-fixes.json` conflicts, take the other side, then run `python scripts/ingest/seanad/certificates.py`.
-2. Person-id re-stamp and records build. 19 new people: C. Lloyd and E. O'Mahony (1960) and the 17 defeated candidates of 1988. The dry
-   run's ids start at 173983: issue them again at landing. `check:stream` compared with the published database: no published id is
-   redirected, lost or changed.
+2. Person-id re-stamp and records build. 12 new people: C. Lloyd and E. O'Mahony (1960) and ten defeated candidates of 1988. Issue their
+   ids again at landing. Seven candidates of 1988 are joined to people on file, each with its source in the record. No published id
+   is redirected, lost or changed.
 3. Contest arithmetic still reports 1993 Cultural and Educational (count 16), as before; the contest has a note.
 
-## Open question
-The 1979 by-election is filed under 11 December 1979, the start of Catherine McGuinness's membership in the Houses' data. The
-certificate gives that as the date of the Minister's order; it is stamped for the Dáil's order paper of 20 February 1980. The date
-and the published address are left as they are; the record's reason says this.
+## Date of the 1979 by-election
+11 December 1979 stands. The certificate prints it as the date of the Minister's order, but the Belfast Telegraph of 12 December 1979
+(p. 15) already reports the result. The record's reason says so.
 
 ## Holding
 `E:\civgraph-sources\ie-seanad\w49-scans` (`manifest.json`): for the private master list. The 1993 volume prints home addresses, so it

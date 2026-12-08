@@ -449747,7 +449747,7 @@
         "accessed": "2026-12-08",
         "kind": "official"
       },
-      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 3 counts and the 4 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. D. P. B. Norris is David Norris: University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris. S. P. N. Ross is Shane Ross: University of Dublin senator from 1981, when the certificate names him in full, Shane Peter Nathaniel Ross. The certificate gives 11 December 1979, the date this contest is filed under, as the date of the Minister's order for the by-election. It does not give the day of the poll; it is stamped for the D\u00e1il's order paper of 20 February 1980.",
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; all 3 counts and the 4 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. D. P. B. Norris is David Norris: University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris. S. P. N. Ross is Shane Ross: University of Dublin senator from 1981, when the certificate names him in full, Shane Peter Nathaniel Ross. The certificate prints 11 December 1979 as the date of the Minister's order for the by-election. That can't be right: the poll was in progress in November, and the result was in the Belfast Telegraph of 12 December 1979 (p. 15).",
       "operations": [
         {
           "op": "set",
@@ -450093,7 +450093,7 @@
         "accessed": "2026-12-08",
         "kind": "official"
       },
-      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 17 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 17 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none. Niamh Breathnach is Niamh Bhreathnach: the Labour candidate, of Dublin, with 25 votes (Irish Independent, 20 December 1988, p. 11). Desmond Andrew McCarthy is Desmond McCarthy: the official volume of 1997 has the same full name for this panel. Michael Antoin Martin is Miche\u00e1l Martin: the Corkman seeking the Fianna F\u00e1il nomination (Irish Independent, 11 November 1988, p. 3, as Miceal Martin; Sunday Independent, 13 November 1988, p. 9, as Michael Martin). Candidates whose name is the one on file: Michael Howard, the Fine Gael candidate from Clare, with 68 votes (Irish Independent, 20 December 1988, p. 11); Olga Bennett, a Dublin Corporation councillor since June 1985, nominated by the Society of the Irish Motor Industry (Irish Independent, 7 December 1988, p. 23); Mary Hanafin, a councillor, of Dublin South-East, seeking the Fianna F\u00e1il nomination (Sunday Independent, 13 November 1988, p. 9); she stood there for the D\u00e1il in 1989; Jack Bourke, a councillor and former mayor of Limerick, seeking the Fianna F\u00e1il nomination (Sunday Independent, 13 November 1988, p. 9).",
       "operations": [
         {
           "op": "set",
@@ -450142,20 +450142,22 @@
               "Transfers": "",
               "Total_Votes": "68000",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:6736"
             },
             {
               "Candidate_Id": "4",
               "Count_Number": "1",
               "Firstname": "Niamh",
-              "Surname": "Breathnach",
-              "candidateName": "Niamh Breathnach",
+              "Surname": "Bhreathnach",
+              "candidateName": "Niamh Bhreathnach",
               "Party_Name": "",
               "Candidate_First_Pref_Votes": "25000",
               "Transfers": "",
               "Total_Votes": "25000",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:278"
             },
             {
               "Candidate_Id": "9",
@@ -450168,7 +450170,8 @@
               "Transfers": "",
               "Total_Votes": "3000",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3798"
             },
             {
               "Candidate_Id": "2",
@@ -450181,7 +450184,8 @@
               "Transfers": "",
               "Total_Votes": "1000",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3664"
             },
             {
               "Candidate_Id": "3",
@@ -450194,7 +450198,8 @@
               "Transfers": "",
               "Total_Votes": "1000",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:583"
             },
             {
               "Candidate_Id": "7",
@@ -450303,15 +450308,16 @@
             {
               "Candidate_Id": "12",
               "Count_Number": "1",
-              "Firstname": "Desmond Andrew",
+              "Firstname": "Desmond",
               "Surname": "McCarthy",
-              "candidateName": "Desmond Andrew McCarthy",
+              "candidateName": "Desmond McCarthy",
               "Party_Name": "",
               "Candidate_First_Pref_Votes": "0",
               "Transfers": "",
               "Total_Votes": "0",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:4417"
             },
             {
               "Candidate_Id": "13",
@@ -450342,15 +450348,16 @@
             {
               "Candidate_Id": "16",
               "Count_Number": "1",
-              "Firstname": "Michael Antoin",
+              "Firstname": "Miche\u00e1l",
               "Surname": "Martin",
-              "candidateName": "Michael Antoin Martin",
+              "candidateName": "Miche\u00e1l Martin",
               "Party_Name": "",
               "Candidate_First_Pref_Votes": "0",
               "Transfers": "",
               "Total_Votes": "0",
               "Status": "Excluded",
-              "Occurred_On_Count": "1"
+              "Occurred_On_Count": "1",
+              "source_person_id": "ei:3923"
             }
           ]
         }
