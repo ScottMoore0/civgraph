@@ -14,7 +14,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { entryErrors, joinedErrors, partFiles, readParts } from './data-entries.mjs';
+import { entryErrors, geographyErrors, joinedErrors, partFiles, readParts } from './data-entries.mjs';
 import { validateAgainstSchema } from './validate.mjs';
 
 /** @typedef {import('./validate.mjs').Schema} Schema */
@@ -162,6 +162,7 @@ export const DATABASE_FILES = {
     // The rules between parts are read once, with the first part.
     check: (data, file, root) => [
       ...itemsOf(data, 'dataEntries').flatMap((entry) => entryErrors(/** @type {import('./data-entries.mjs').DataEntry} */ (entry))),
+      ...geographyErrors(/** @type {import('./data-entries.mjs').DataEntry[]} */ (itemsOf(data, 'dataEntries')), /** @type {{ maps: { id: string }[] }} */ (readJson(root, 'data/database/maps.json')).maps),
       ...(file === partFiles(root)[0] ? joinedErrors(readParts(root).flatMap((part) => part.dataEntries)) : [])
     ].map((error) => `${file}: ${error}`)
   }

@@ -37,7 +37,7 @@ const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
 const render = JSON.parse(readFileSync(RENDER, 'utf8'));
 /** @type {{ items?: { id: string, type?: string }[], total?: number }} */
 const browse = JSON.parse(readFileSync(BROWSE, 'utf8'));
-/** @type {{ id: string, hidden?: boolean, csv?: string, geography?: string }[]} */
+/** @type {{ id: string, hidden?: boolean, csv?: string, geography?: string, parts?: { geography: string }[] }[]} */
 const statistics = JSON.parse(readFileSync(STATISTICS, 'utf8')).dataEntries || [];
 
 const renderLayerIds = new Set((render.layers || []).map((layer) => layer.sourceMapId).filter(Boolean));

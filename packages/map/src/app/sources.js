@@ -157,7 +157,8 @@ export class SourcePanelMethods {
   async getSourceRecords(mapId) {
     if (!mapId) return [];
     const groupState = /** @type {LayerOrGroupState | null | undefined} */ (/** @type {import('./map-app').MapControllerView} */ (this.mapController).getLayerState(mapId));
-    const childIds = groupState?.isGroup
+    // A statistic on several boundary maps is one record: its own.
+    const childIds = groupState?.isGroup && /** @type {{ censusOverlay?: unknown }} */ (groupState).censusOverlay ? [] : groupState?.isGroup
       ? groupState.childIds || []
       : this.getConvertedCompositeChildIds(dataService.getMapById(mapId));
     const ids = childIds.length ? childIds : [mapId];

@@ -19,7 +19,7 @@ import { MONTH_NAMES } from '../../core/src/format.js';
  *   name: string,
  *   slug: string,
  *   category: string,
- *   provider?: string,
+ *   provider?: string | string[],
  *   references?: unknown[],
  *   hidden?: boolean,
  *   [key: string]: unknown
@@ -28,7 +28,7 @@ import { MONTH_NAMES } from '../../core/src/format.js';
 
 /**
  * A census statistic as getMapById answers it (dataEntryAsMap): flagged, with a publisher and references.
- * @typedef {Omit<CatalogueDataEntry, 'provider'> & { isDataEntry: true, provider: string[], references: unknown[] }} DataEntryMap
+ * @typedef {CatalogueDataEntry & { isDataEntry: true, provider: string[], references: unknown[] }} DataEntryMap
  */
 
 /** Anything getMapById answers: a map of the catalogue (a variant merged with its parent included) or a statistic. @typedef {MapEntry | DataEntryMap} CatalogueMap */
@@ -97,7 +97,7 @@ function dataEntryAsMap(entry) {
   return {
     ...entry,
     isDataEntry: true,
-    provider: entry.provider ? [entry.provider] : [],
+    provider: entry.provider ? [entry.provider].flat() : [],
     references: entry.references || references
   };
 }

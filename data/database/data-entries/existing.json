@@ -4719,7 +4719,14 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "Tables 4 and 5",
-   "unit": "count"
+   "unit": "count",
+   "breaks": [
+    1500,
+    2000,
+    2500,
+    3000,
+    5000
+   ]
   },
   {
    "id": "data-population-1971-ward1972",
@@ -4773,7 +4780,14 @@
    "jurisdiction": "ni",
    "provider": "Registrar General for Northern Ireland",
    "table": "Tables 4 and 5",
-   "unit": "count"
+   "unit": "count",
+   "breaks": [
+    1500,
+    2000,
+    2500,
+    3000,
+    5000
+   ]
   },
   {
    "id": "data-population-change-1971-1981-ward1972",
@@ -4787,7 +4801,7 @@
    "joinKey": "W72_ID",
    "csvKeyColumn": "W72_ID",
    "valueColumn": "pop_change_pct",
-   "ramp": "plasma",
+   "ramp": "change",
    "domain": [
     -50,
     50

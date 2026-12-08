@@ -15,7 +15,7 @@ import path from 'node:path';
  * A statistic, the fields these rules read. The whole shape is the schema's.
  * @typedef {{
  *   id: string, slug: string, name: string, geography: string, topic: string, topicLabel: string, theme: string,
- *   areaType: string, unit: string, year?: number, period?: string, breaks?: number[], domain: number[],
+ *   parts?: { geography: string }[], areaType: string, unit: string, year?: number, period?: string, breaks?: number[], domain: number[],
  *   estimate?: boolean, legendNote?: string, hidden?: boolean, [field: string]: unknown
  * }} DataEntry
  */
@@ -68,6 +68,26 @@ export function entryErrors(entry) {
   if (entry.estimate && !entry.legendNote) errors.push(`${entry.id}: an estimate needs a legendNote saying how it was made`);
   if (entry.breaks?.some((limit, i, all) => i > 0 && limit <= Number(all[i - 1]))) errors.push(`${entry.id}: breaks must rise`);
   return errors;
+}
+
+/**
+ * A statistic's boundary maps must be maps the site has; one on a grouped map (a map drawn as
+ * several layers) must list them in `parts`, or nothing would be drawn.
+ * @param {DataEntry[]} entries
+ * @param {{ id: string, isGroup?: boolean, variants?: ({ id?: string } | null)[] }[]} maps  data/database/maps.json
+ * @returns {string[]}
+ */
+export function geographyErrors(entries, maps) {
+  const known = new Set(maps.flatMap((map) => [map.id, ...(map.variants || []).map((variant) => variant?.id)]));
+  const grouped = new Set(maps.filter((map) => map.isGroup).map((map) => map.id));
+  return entries.flatMap((entry) => {
+    const drawn = entry.parts?.map((part) => part.geography) || [];
+    const errors = [entry.geography, ...drawn].filter((id) => !known.has(id)).map((id) => `${entry.id}: ${id} is not a map in maps.json`);
+    if (grouped.has(entry.geography) && !drawn.length) errors.push(`${entry.id}: ${entry.geography} is a grouped map: list its maps in parts`);
+    for (const id of drawn) if (grouped.has(id)) errors.push(`${entry.id}: part ${id} is a grouped map: list its own maps`);
+    if (new Set(drawn).size !== drawn.length) errors.push(`${entry.id}: a boundary map is in parts twice`);
+    return errors;
+  });
 }
 
 /**

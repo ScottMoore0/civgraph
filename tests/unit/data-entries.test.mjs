@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { databaseFileErrors, databaseValueErrors } from '@civgraph/registries/database.mjs';
-import { entryErrors, joinedErrors, joinParts, readParts } from '@civgraph/registries/data-entries.mjs';
+import { entryErrors, geographyErrors, joinedErrors, joinParts, readParts } from '@civgraph/registries/data-entries.mjs';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
 
 const parts = readParts(REPO_ROOT);
@@ -53,4 +53,16 @@ test('one label, theme and unit a topic; one area type a boundary map; one set o
   assert.match(other({ areaType: 'Ward 2014' }), /areaType of lgd-2012/);
   assert.match(other({ breaks: [10, 20] }), /breaks of no-car by LGD 2014/);
   assert.match(joinedErrors([sample(), sample()]).join(), /listed twice/);
+});
+
+test('a statistic on a grouped map lists the maps it is made of', () => {
+  const maps = [{ id: 'lgd-2012' }, { id: 'eds-2022', isGroup: true, variants: [{ id: 'eds-connacht-2022' }, { id: 'eds-ulster-2022' }] }];
+  const on = (change) => geographyErrors([{ ...sample(), ...change }], maps).join();
+  assert.equal(on({}), '');
+  assert.match(on({ geography: 'eds-2022' }), /is a grouped map: list its maps in parts/);
+  assert.equal(on({ geography: 'eds-2022', parts: [{ geography: 'eds-connacht-2022' }, { geography: 'eds-ulster-2022' }] }), '');
+  assert.match(on({ geography: 'eds-2022', parts: [{ geography: 'eds-connacht-2022' }, { geography: 'eds-connacht-2022' }] }), /in parts twice/);
+  assert.match(on({ geography: 'eds-2022', parts: [{ geography: 'eds-2022' }, { geography: 'nowhere' }] }), /nowhere is not a map.*part eds-2022 is a grouped map/);
+  const entry = { ...sample(), geography: 'eds-2022', parts: [{ geography: 'eds-connacht-2022', valueColumn: 'x' }, { geography: 'eds-ulster-2022' }] };
+  assert.ok(databaseValueErrors('data-entries', { dataEntries: [entry] }, { root: REPO_ROOT }).length);
 });
