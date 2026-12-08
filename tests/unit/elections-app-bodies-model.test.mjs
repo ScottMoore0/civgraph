@@ -107,8 +107,7 @@ test('Dublin County Council holds its areas of 1985 and 1991, and the three coun
     const dublin = rows.filter((r) => r.council === 'Dublin County Council');
     assert.equal(dublin.length, areas, date);
     for (const r of dublin) assert.equal(readJson(`${dir}/${r.file}`).council, r.council, `${date} ${r.file}`);
-    // 1979 still has entries under the later councils: none of them has a candidate on file.
-    if (date !== '1979-06-07') assert.deepEqual(rows.filter((r) => /Fingal|South Dublin|Laoghaire Rathdown/.test(r.council)), []);
+    assert.deepEqual(rows.filter((r) => /Fingal|South Dublin|Laoghaire Rathdown/.test(r.council)), []);
     printed.push({ name: 'Dublin County Council', date });
   }
   const ie = irishCouncilUnits(registry, printed);

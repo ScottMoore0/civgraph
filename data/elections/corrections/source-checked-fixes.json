@@ -76,7 +76,8 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997, the five panels of 1993, every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
+    "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only."
   },
   "records": [
     {
@@ -277279,32 +277280,6 @@
     },
     {
       "batch": "ina-newspapers-2026-11-01",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/celbridge.json",
-      "source": {
-        "title": "Leinster Leader, 16 June 1979, p. 7",
-        "publisher": "Irish Newspaper Archives",
-        "url": "https://irishnewsarchive.com/?a=d&d=LLD19790616.1.7",
-        "accessed": "2026-11-01"
-      },
-      "additionalSources": [
-        {
-          "title": "Leinster Leader, 23 June 1979, p. 12",
-          "publisher": "Irish Newspaper Archives",
-          "url": "https://irishnewsarchive.com/?a=d&d=LLD19790623.1.12",
-          "accessed": "2026-11-01"
-        }
-      ],
-      "reason": "Emmet Stagg (Labour) was filed as elected for Celbridge; the Leinster Leader's full result and its statutory list of members place him in the Clane electoral area (now filled from the same page), so he is removed here. There was no Celbridge electoral area in 1979: the Leinster Leader of 16 June 1979 (p. 7) prints Kildare County Council's count in four electoral areas only, Athy (4 seats), Clane (7), Kildare (5) and Naas (5), and the Returning Officer's statutory notice of the 21 members elected (23 June 1979, p. 12) lists the same four areas. Celbridge is an electoral area on file from 1985; this file, filed under it from ElectionsIreland's 1979 list, holds no contest and is not indexed.",
-      "category": "constituency",
-      "operations": [
-        {
-          "op": "replaceCandidates",
-          "candidates": []
-        }
-      ]
-    },
-    {
-      "batch": "ina-newspapers-2026-11-01",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/buncrana.json",
       "source": {
         "title": "Donegal Democrat, 15 June 1979, p. 14",
@@ -278303,7 +278278,7 @@
           "totalsOnly": true
         }
       ],
-      "sourceNote": "Only the first count and the counts of election and elimination are printed. The first preferences sum to 12,439; the valid poll of 12,436 is stated as 'after recount'. Emmet Stagg (Lab.) was elected here, not in Celbridge (see the verifier's note on ireland-local/1979-06-07/celbridge.json). Whether members elected on the 8th-14th counts reached the quota is not stated.",
+      "sourceNote": "Only the first count and the counts of election and elimination are printed. The first preferences sum to 12,439; the valid poll of 12,436 is stated as 'after recount'. Emmet Stagg (Lab.) was elected here; ElectionsIreland.org lists him under Celbridge, which was not an electoral area in 1979. Whether members elected on the 8th-14th counts reached the quota is not stated.",
       "additionalSources": [
         {
           "publisher": "Department of the Environment",
@@ -447739,6 +447714,564 @@
           "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
         }
       ]
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-1.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (East & North Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=355&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Connacht Sentinel, 12 June 1979, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CSL19790612.1.8",
+          "accessed": "2026-12-08"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 15 candidates with their parties and first preferences, which add up to its valid poll of 5,800, and the 5 elected; IrelandElection.com has the same first preferences and every count. The Connacht Sentinel's figures for the fifth and sixth counts, where seen, agree. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael D. Higgins",
+              "party": "Irish Labour",
+              "first_pref": 930,
+              "counts": [
+                930
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1799"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 431,
+              "counts": [
+                431
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Michael Leahy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 693,
+              "counts": [
+                693
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9530"
+            },
+            {
+              "name": "Brendan Holland",
+              "party": "Independent",
+              "first_pref": 415,
+              "counts": [
+                415
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9500"
+            },
+            {
+              "name": "Bridie O'Flaherty",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 524,
+              "counts": [
+                524
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9472"
+            },
+            {
+              "name": "John F. King",
+              "party": "Independent",
+              "first_pref": 378,
+              "counts": [
+                378
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9478"
+            },
+            {
+              "name": "Noel Heaney",
+              "party": "Independent",
+              "first_pref": 405,
+              "counts": [
+                405
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9531"
+            },
+            {
+              "name": "Anna McHugh",
+              "party": "Fine Gael",
+              "first_pref": 279,
+              "counts": [
+                279
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9532"
+            },
+            {
+              "name": "Sheila Jordan",
+              "party": "Independent",
+              "first_pref": 356,
+              "counts": [
+                356
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9511"
+            },
+            {
+              "name": "Henry O'Connor",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 339,
+              "counts": [
+                339
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9516"
+            },
+            {
+              "name": "Paschal Walsh",
+              "party": "Fine Gael",
+              "first_pref": 270,
+              "counts": [
+                270
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9552"
+            },
+            {
+              "name": "Billy Dillon",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 247,
+              "counts": [
+                247
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9533"
+            },
+            {
+              "name": "Thomas Tierney",
+              "party": "Independent",
+              "first_pref": 240,
+              "counts": [
+                240
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1854"
+            },
+            {
+              "name": "Joe Fox",
+              "party": "Fine Gael",
+              "first_pref": 157,
+              "counts": [
+                157
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21397"
+            },
+            {
+              "name": "Peter Kenny",
+              "party": "Irish Labour",
+              "first_pref": 136,
+              "counts": [
+                136
+              ],
+              "status": "",
+              "sourcePersonId": "ie:13884"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5863
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 63
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5800
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 967
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 1 was the East and North Wards. Fintan Coogan was also elected in the West Ward (Galway No. 2) and chose this seat."
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-2.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (West Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=352&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Irish Press, 9 June 1979, p. 5",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19790609.1.5",
+          "accessed": "2026-12-08"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 11 candidates with their parties and first preferences, which add up to its valid poll of 4,465, and the 4 elected; IrelandElection.com has the same first preferences and every count. The Irish Press's first preferences, where seen, agree. It prints a total poll of 4,492 with 37 spoilt votes; 4,465 valid and 37 spoilt make 4,502, the figure that brings the three areas to the borough's official 13,521 votes and 113 invalid. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael \u00d3 hUiginn",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 705,
+              "counts": [
+                705
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10087"
+            },
+            {
+              "name": "Thomas Browne",
+              "party": "Independent",
+              "first_pref": 570,
+              "counts": [
+                570
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9543"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 565,
+              "counts": [
+                565
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Mary Byrne",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 602,
+              "counts": [
+                602
+              ],
+              "status": "Elected"
+            },
+            {
+              "name": "P\u00e1draig Conneely",
+              "party": "Fine Gael",
+              "first_pref": 443,
+              "counts": [
+                443
+              ],
+              "status": "",
+              "sourcePersonId": "ie:4916"
+            },
+            {
+              "name": "Joe Murray",
+              "party": "Irish Labour",
+              "first_pref": 388,
+              "counts": [
+                388
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9544"
+            },
+            {
+              "name": "Tony Coffey",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 306,
+              "counts": [
+                306
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1841"
+            },
+            {
+              "name": "Jimmy Horan",
+              "party": "Independent",
+              "first_pref": 229,
+              "counts": [
+                229
+              ],
+              "status": "",
+              "sourcePersonId": "ie:20829"
+            },
+            {
+              "name": "Martin O'Connell",
+              "party": "Fine Gael",
+              "first_pref": 249,
+              "counts": [
+                249
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9546"
+            },
+            {
+              "name": "Mairead Mullan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 226,
+              "counts": [
+                226
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9547"
+            },
+            {
+              "name": "Mary Keogh",
+              "party": "Independent",
+              "first_pref": 182,
+              "counts": [
+                182
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9548"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 4502
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 37
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 4465
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 894
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 2 was the West Ward. Fintan Coogan was also elected in the East and North Wards (Galway No. 1) and chose that seat, which left this one for the council to fill."
+    },
+    {
+      "batch": "galway-borough-1979-2026-12-08",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/galway-no-3.json",
+      "source": {
+        "title": "Galway Advertiser, 14 June 1979, p. 16",
+        "publisher": "Galway Advertiser",
+        "url": "http://archive.advertiser.ie/pages/view.php?ref=5880",
+        "accessed": "2026-12-08"
+      },
+      "additionalSources": [
+        {
+          "title": "Galway City Council: (South Ward) 1979 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=353&electype=5",
+          "accessed": "2026-10-29"
+        },
+        {
+          "title": "Connacht Tribune, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19790615.1.3",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "reason": "Imported with no candidates. The Galway Advertiser lists all 11 candidates with their parties and first preferences, which add up to its valid poll of 3,143, and the 3 elected; IrelandElection.com has the same first preferences and every count. The three areas' valid polls (5,800, 4,465 and 3,143) add up to the borough's 13,408 in the Department's Local Elections, 1979, p. 222. The electorate is left out: the papers' and IrelandElection.com's figures for the three areas do not add up to the book's 25,558.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Gerry Molloy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 534,
+              "counts": [
+                534
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9536"
+            },
+            {
+              "name": "Claude Toft",
+              "party": "Independent",
+              "first_pref": 431,
+              "counts": [
+                431
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9502"
+            },
+            {
+              "name": "Pat McNamara",
+              "party": "Fine Gael",
+              "first_pref": 343,
+              "counts": [
+                343
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9514"
+            },
+            {
+              "name": "Walter Regan",
+              "party": "Independent",
+              "first_pref": 417,
+              "counts": [
+                417
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9537"
+            },
+            {
+              "name": "Mary Bennett",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 388,
+              "counts": [
+                388
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9538"
+            },
+            {
+              "name": "Tom Monaghan",
+              "party": "Fine Gael",
+              "first_pref": 262,
+              "counts": [
+                262
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9539"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Independent",
+              "first_pref": 221,
+              "counts": [
+                221
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Martin Connolly",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 220,
+              "counts": [
+                220
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9540"
+            },
+            {
+              "name": "Jimmy Brick",
+              "party": "Sinn F\u00e9in (Workers' Party)",
+              "first_pref": 151,
+              "counts": [
+                151
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9519"
+            },
+            {
+              "name": "Mary Rodgers",
+              "party": "Irish Labour",
+              "first_pref": 133,
+              "counts": [
+                133
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9541"
+            },
+            {
+              "name": "Gerry Jordan",
+              "party": "Independent",
+              "first_pref": 43,
+              "counts": [
+                43
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9542"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 3156
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 13
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 3143
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 786
+        }
+      ],
+      "sourceNote": "An election to Galway Corporation, the borough council, not to Galway County Council, whose Galway area voted on the same day. Galway No. 3 was the South Ward (Salthill and the Claddagh)."
     }
   ]
 }
