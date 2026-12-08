@@ -1,5 +1,5 @@
 /**
- * The Seanad counts filed from the returning officers' certificates and the official result volumes (1973-1997,
+ * The Seanad counts filed from the returning officers' certificates and the official result volumes (1960-1997,
  * scripts/ingest/seanad/certificates.py): the rows in source-checked-fixes.json add up at every
  * count, seat the members held, and say which unit they are in.
  */
@@ -13,7 +13,7 @@ const records = new Map(read('data/elections/corrections/source-checked-fixes.js
   .filter((r) => r.batch === 'seanad-certificates-2026-12-07').map((r) => [r.sourceFile, r]));
 
 test('SC-01 every transcribed certificate is filed, once', () => {
-  assert.equal(records.size, 26);
+  assert.equal(records.size, 31);
   assert.deepEqual([...records.keys()].sort(), Object.keys(contests).sort());
 });
 
