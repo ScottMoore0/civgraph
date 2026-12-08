@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseCsv } from '../../packages/loader/src/ingest-registries.mjs';
+import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
 
 const STREET = 'Street|St|Road|Rd|Avenue|Ave|Terrace|Tce|Ter|Parks?|Gardens?|Gdns|Drive|Place|Row|Lane|Crescent|Cres|Square|Sq|Grove|Parade|Villas?|Cottages?|View|Close|Court|Heights|Quay|Walk|Mews|Pass|End';
 const MONTH = String.raw`(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\b`;
