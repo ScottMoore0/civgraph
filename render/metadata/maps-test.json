@@ -2412,7 +2412,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -2435,7 +2435,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -2533,18 +2538,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -2570,7 +2574,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -2593,7 +2597,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -2691,18 +2700,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -2728,7 +2736,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -2751,7 +2759,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -2849,18 +2862,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -2886,7 +2898,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -2909,7 +2921,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -3007,18 +3024,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3044,7 +3060,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -3067,7 +3083,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -3165,18 +3186,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3202,7 +3222,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -3233,6 +3253,10 @@
         {
           "label": "Census of Population of Northern Ireland 1926: County of Down",
           "note": "Part I, p. vii, item (d), and table notes: Portaferry, Quintin and part of Ardkeen DEDs (Portaferry Dispensary District) transferred from Downpatrick RD on 1 Apr 1924."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -3332,18 +3356,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3369,7 +3392,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1924-06-01/metadata.json",
       "sourceLayer": "admin_areas_1924_06_01",
@@ -3394,13 +3417,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 153 (Urban County District of Bangor: confirmation (with modifications) of Down County Council order of 25 Jan 1924)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/153/page/815",
-          "note": "30 May 1924, page 815. Made 29 May 1924. Confirms the county council order extending Bangor UD; boundaries of the district and of its five wards (Ballyholme, Castle, Clifton, Dufferin, Princetown) are those on Maps 1 and 2. The notice does not print the day the extension took effect. Edition link inferred, not verified."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: General Report",
-          "note": "Changes since 1911, p. xviii, item (s): portion of Newtownards RD transferred to Bangor UD (1 Jun 1924). Confirms the day the Gazette reference infers."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -3500,18 +3518,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "bytes": 903394,
+        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "bytes": 903408,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "dd1afdd90f69de52cff8103993ff6d9433a7c1f73a387a517421340cbc92d79c",
+        "sourceSha256": "3c770a7fe4d570ff556be877e407ac9ab888d2a2e521723cbe3ccdf8c30aeb16",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3537,7 +3554,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1924-06-01/metadata.json",
       "sourceLayer": "admin_areas_1924_06_01",
@@ -3579,6 +3596,10 @@
           "label": "Belfast Gazette, issue 174, 24 October 1924, p. 999",
           "url": "https://www.thegazette.co.uk/Belfast/issue/174/page/999",
           "note": "Ministry certificate (21 Oct 1924) that no petition was received and the Downpatrick Urban District Order, 1924 has taken effect (UD from 1 Apr 1925)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -3678,18 +3699,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "bytes": 903394,
+        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "bytes": 903408,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "dd1afdd90f69de52cff8103993ff6d9433a7c1f73a387a517421340cbc92d79c",
+        "sourceSha256": "3c770a7fe4d570ff556be877e407ac9ab888d2a2e521723cbe3ccdf8c30aeb16",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3715,7 +3735,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1924-06-01/metadata.json",
       "sourceLayer": "admin_areas_1924_06_01",
@@ -3740,13 +3760,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 153 (Urban County District of Bangor: confirmation (with modifications) of Down County Council order of 25 Jan 1924)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/153/page/815",
-          "note": "30 May 1924, page 815. Made 29 May 1924. Confirms the county council order extending Bangor UD; boundaries of the district and of its five wards (Ballyholme, Castle, Clifton, Dufferin, Princetown) are those on Maps 1 and 2. The notice does not print the day the extension took effect. Edition link inferred, not verified."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: General Report",
-          "note": "Changes since 1911, p. xviii, item (s): portion of Newtownards RD transferred to Bangor UD (1 Jun 1924). Confirms the day the Gazette reference infers."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -3846,18 +3861,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "bytes": 903394,
+        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "bytes": 903408,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "dd1afdd90f69de52cff8103993ff6d9433a7c1f73a387a517421340cbc92d79c",
+        "sourceSha256": "3c770a7fe4d570ff556be877e407ac9ab888d2a2e521723cbe3ccdf8c30aeb16",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -3883,7 +3897,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1924-06-01/metadata.json",
       "sourceLayer": "admin_areas_1924_06_01",
@@ -3920,6 +3934,10 @@
           "label": "Belfast Gazette, issue 289, 7 January 1927, p. 15",
           "url": "https://www.thegazette.co.uk/Belfast/issue/289/page/15",
           "note": "Ministry certificate that the Whitehead Urban District Order, 1926 has taken effect (from 1 Apr 1927)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -4019,18 +4037,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "bytes": 903394,
+        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "bytes": 903408,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "dd1afdd90f69de52cff8103993ff6d9433a7c1f73a387a517421340cbc92d79c",
+        "sourceSha256": "3c770a7fe4d570ff556be877e407ac9ab888d2a2e521723cbe3ccdf8c30aeb16",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -4056,7 +4073,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1928-01-23/metadata.json",
       "sourceLayer": "admin_areas_1928_01_23",
@@ -4081,8 +4098,8 @@
       },
       "references": [
         {
-          "label": "Census of Population of Northern Ireland 1937: Preliminary Report",
-          "note": "Changes in administrative areas since 1926, p. vi, item (b): Bangor UD made a municipal borough (23 Jan 1928)."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -4182,18 +4199,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "bytes": 903571,
+        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "bytes": 903590,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d01c906a966b4f5ba54e6e9e54315b3d25609836ee9c486ce5e9314575877d07",
+        "sourceSha256": "df5f81d5a57eb6eeb076ce8d4e81d91aa75e107a246d534569db2f165972c8de",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -4219,7 +4235,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1928-01-23/metadata.json",
       "sourceLayer": "admin_areas_1928_01_23",
@@ -4244,8 +4260,8 @@
       },
       "references": [
         {
-          "label": "Census of Population of Northern Ireland 1937: Preliminary Report",
-          "note": "Changes in administrative areas since 1926, p. vi, item (b): Bangor UD made a municipal borough (23 Jan 1928)."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -4345,18 +4361,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "bytes": 903571,
+        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "bytes": 903590,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d01c906a966b4f5ba54e6e9e54315b3d25609836ee9c486ce5e9314575877d07",
+        "sourceSha256": "df5f81d5a57eb6eeb076ce8d4e81d91aa75e107a246d534569db2f165972c8de",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -4382,7 +4397,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1928-01-23/metadata.json",
       "sourceLayer": "admin_areas_1928_01_23",
@@ -4409,6 +4424,10 @@
         {
           "label": "Census of Population of Northern Ireland 1937: Preliminary Report",
           "note": "Changes in administrative areas since 1926, p. vi, item (c): Coleraine UD made a municipal borough (23 Jan 1929)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -4508,18 +4527,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "bytes": 903571,
+        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "bytes": 903590,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d01c906a966b4f5ba54e6e9e54315b3d25609836ee9c486ce5e9314575877d07",
+        "sourceSha256": "df5f81d5a57eb6eeb076ce8d4e81d91aa75e107a246d534569db2f165972c8de",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles"
       },
       "categoryId": "historic",
       "conversionStatus": "convertedAlias",
@@ -4607,6 +4625,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -4918,22 +4940,21 @@
         "pbfFiles": 758,
         "maxTileBytes": 37103
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
-        "bytes": 1589864,
+        "localPath": "render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+        "bytes": 1589629,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T15:15:34.580Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "a20cd76e677325f7bf5e6864947b61634b7ad4ab0598cc0b8afca93c14059494",
+        "sourceSha256": "9361b04683a946b927315ec3619d504e801b6823448c008d21e28400b7d94010",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1930-04-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T20:48:28.830Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles"
       }
     },
     {
@@ -40035,6 +40056,10 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -40268,25 +40293,24 @@
         "pbfFiles": 758,
         "maxTileBytes": 191276
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
-        "bytes": 5295780,
+        "localPath": "render/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 5295190,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "5529e5d8137b62553d7930eb108643fa84d28f6fc762319fd31802829eb366e6",
+        "sourceSha256": "1b332030d648c58a09b579a9ba6a642928cad721be6086174d9db97151bebe18",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1930-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1930-04-01-vector-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1930-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1930-04-01-vector-2026-12-07.labels.geojson"
     },
     {
       "id": "deds-ni-1926-vector",
@@ -40327,6 +40351,14 @@
         "weight": 2
       },
       "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Census of Population of Northern Ireland 1926: County of Antrim",
+          "note": "Larne Urban District 599a 2r 33p: Central D.E.D. 35a 0r 20p, Curran D.E.D. 174a 1r 39p; the townland of Curran and Drumaliss is divided between the D.E.D.s of Curran, Townparks and Kilwaughter."
+        },
         {
           "label": "OSNI County Series six-inch (1:10,560), County Down sheet 4, Edition 5 (revised 1931)",
           "note": "Shows the county borough boundary (\"Co. Boro. Bdy.\") in a straight line from the Inner Lighthouse at the tip of the East Twin to a boundary post on the railway at Tillysburn; Edition 3 (1902) and Edition 4 (1920-21) show the same line. The pre-1958 Belfast line in the lough east of the lighthouse is traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
@@ -40575,22 +40607,21 @@
         "pbfFiles": 758,
         "maxTileBytes": 189131
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
-        "bytes": 5597255,
+        "localPath": "render/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+        "url": "/render/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+        "bytes": 5596497,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T15:15:34.580Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/deds-ni-1926/{z}/{x}/{y}.pbf",
-        "sourceSha256": "f0af6f144e00b0b70c85f1cc5a4707b57098c6658fefc12e6af8d54e5f73cbd4",
+        "sourceSha256": "b43529764e7da94807eac263c97e6a957f229f04f19e4f4b8b5ac9a6007c19dc",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/deds-ni-1926-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T20:48:28.830Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/deds-ni-1926-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/deds-ni-1926-vector.pmtiles"
       }
     },
     {
@@ -261688,7 +261719,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1928-01-23/metadata.json",
       "sourceLayer": "admin_areas_1928_01_23",
@@ -261715,6 +261746,10 @@
         {
           "label": "Census of Population of Northern Ireland 1937: Preliminary Report",
           "note": "Changes in administrative areas since 1926, p. vi, item (b): Bangor UD made a municipal borough (23 Jan 1928)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -261811,18 +261846,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "bytes": 903571,
+        "localPath": "render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "bytes": 903590,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1928-01-23/{z}/{x}/{y}.pbf",
-        "sourceSha256": "d01c906a966b4f5ba54e6e9e54315b3d25609836ee9c486ce5e9314575877d07",
+        "sourceSha256": "df5f81d5a57eb6eeb076ce8d4e81d91aa75e107a246d534569db2f165972c8de",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1928-01-23-vector.pmtiles"
       },
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/admin-areas-1928-01-23-vector.labels.geojson"
     },
@@ -261843,7 +261877,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1924-06-01/metadata.json",
       "sourceLayer": "admin_areas_1924_06_01",
@@ -261870,11 +261904,15 @@
         {
           "label": "Belfast Gazette issue 153 (Urban County District of Bangor: confirmation (with modifications) of Down County Council order of 25 Jan 1924)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/153/page/815",
-          "note": "30 May 1924, page 815. Made 29 May 1924. Confirms the county council order extending Bangor UD; boundaries of the district and of its five wards (Ballyholme, Castle, Clifton, Dufferin, Princetown) are those on Maps 1 and 2. The notice does not print the day the extension took effect. Edition link inferred, not verified."
+          "note": "30 May 1924, page 815. Made 29 May 1924. Confirms the county council order extending Bangor UD; boundaries of the district and of its five wards (Ballyholme, Castle, Clifton, Dufferin, Princetown) are those on Maps 1 and 2. The Ministry's order puts it in force for rating from 1 Apr 1925 and for all other purposes from 1 Jun 1924 (paragraph 3), the date of this edition; checked against the printed page."
         },
         {
           "label": "Census of Population of Northern Ireland 1926: General Report",
           "note": "Changes since 1911, p. xviii, item (s): portion of Newtownards RD transferred to Bangor UD (1 Jun 1924). Confirms the day the Gazette reference infers."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -261971,18 +262009,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "bytes": 903394,
+        "localPath": "render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "bytes": 903408,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1924-06-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "dd1afdd90f69de52cff8103993ff6d9433a7c1f73a387a517421340cbc92d79c",
+        "sourceSha256": "3c770a7fe4d570ff556be877e407ac9ab888d2a2e521723cbe3ccdf8c30aeb16",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1924-06-01-vector.pmtiles"
       },
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/admin-areas-1924-06-01-vector.labels.geojson"
     },
@@ -262003,7 +262040,7 @@
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "tiles": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1921-05-03/metadata.json",
       "sourceLayer": "admin_areas_1921_05_03",
@@ -262026,7 +262063,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -262121,18 +262163,17 @@
       },
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "bytes": 897157,
+        "localPath": "render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "bytes": 897178,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-31T01:59:49.347Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/admin-areas-1921-05-03/{z}/{x}/{y}.pbf",
-        "sourceSha256": "43d50adde4a8c03c9f2d48e4b6bae7050be7e1a299845c0b7f7897e321d09848",
+        "sourceSha256": "b6f1759b3d5402d3e50e97aed868aa642d73d11078c0380f6f5c9ca1bfbd97af",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-31T17:11:52.674Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1921-05-03-vector.pmtiles"
       },
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/admin-areas-1921-05-03-vector.labels.geojson"
     },
@@ -264080,6 +264121,10 @@
         {
           "label": "Census of Population of Northern Ireland 1926: Topographical Index",
           "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -264229,22 +264274,21 @@
         "pbfFiles": 758,
         "maxTileBytes": 68617
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/county-ed-1924-06-20-vector.labels.geojson"
     },
@@ -264291,6 +264335,10 @@
           "label": "Belfast Gazette, issue 482, 19 September 1930, pp. 1089–1090",
           "url": "https://www.thegazette.co.uk/Belfast/issue/482/page/1089",
           "note": "Warrenpoint UD alteration, in force 1 Apr 1930."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -264443,22 +264491,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -264507,17 +264554,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -264670,22 +264708,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -264734,17 +264771,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -264897,22 +264925,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -264961,17 +264988,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -265124,22 +265142,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -265188,17 +265205,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -265351,22 +265359,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -265415,17 +265422,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -265578,22 +265576,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -265642,17 +265639,8 @@
       },
       "references": [
         {
-          "label": "Belfast Gazette issue 128 (county electoral division schemes for the six counties)",
-          "url": "https://www.thegazette.co.uk/Belfast/issue/128/page/536",
-          "note": "7 Dec 1923, pages 536-540. Orders of the Ministry of Home Affairs made 3 Dec (Tyrone) and 5 Dec 1923 under section 7 of the Local Government Act (Northern Ireland) 1922, each dividing a county into county electoral divisions made up of urban districts and named district electoral divisions. Transcribed from the OCR text, checked against the page scans for Armagh (Breagh) and Londonderry (Portstewart)."
-        },
-        {
-          "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
-          "note": "The DED lines the divisions are joined from (Paddy Matthews), with Newcastle as one DED."
-        },
-        {
-          "label": "Census of Population of Northern Ireland 1926: Topographical Index",
-          "note": "Introduction, p. vi: the county electoral divisions were reconstituted in 1923 and now number 129."
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -265805,22 +265793,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -265882,6 +265869,10 @@
           "label": "Belfast Gazette, issue 196, 27 March 1925, p. 112",
           "url": "https://www.thegazette.co.uk/Belfast/issue/196/page/112",
           "note": "Whitehead adopts the Towns Improvement (Ireland) Act 1854 from 1 Apr 1925."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -266034,22 +266025,21 @@
         "aliasOf": "county-ed-1924-06-20",
         "targetLayerId": "county-ed-1924-06-20-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "bytes": 2672725,
+        "localPath": "render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "bytes": 2672474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T03:26:02.916Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "15386d08c766c24fd0e2edb377522a18bcb4fc60a58a44ef0be139109ec2c17e",
+        "sourceSha256": "5e80ab4f6fad6bb5f416a50b7ed88e5500485cb81a194724c310b40002fbd150",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T11:50:17.039Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-06-20-vector.pmtiles"
       },
       "categoryId": "wards",
       "conversionStatus": "convertedAlias",
@@ -277210,6 +277200,10 @@
           "label": "Belfast Gazette, issue 174, 24 October 1924, p. 999",
           "url": "https://www.thegazette.co.uk/Belfast/issue/174/page/999",
           "note": "certificate that the Downpatrick UD Order 1924 took effect (UD from 1 Apr 1925)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -277442,26 +277436,25 @@
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1925-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
-        "bytes": 5280226,
+        "localPath": "render/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 5279661,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:19:46.290Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1925-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "b6e63d3332aa6e5cbe64781bb03df2a83fdfd101835e7bc1102e2127d87b84c8",
+        "sourceSha256": "520a1fa80b3c7bce090cbd3f8488579af91a080586c9131d7c877fea2ab356da",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:23:53.032Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-04-01-vector-2026-12-07.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1925-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-04-01-vector-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1924-06-20-vector",
@@ -277510,6 +277503,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -277742,26 +277739,25 @@
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1924-06-20/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
-        "bytes": 5280211,
+        "localPath": "render/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+        "bytes": 5279636,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T17:33:42.974Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1924-06-20/{z}/{x}/{y}.pbf",
-        "sourceSha256": "2ad2d1fe4293e8b74c912b189ce07a75d99dd4c0a770de837ff5cfbac1246cc4",
+        "sourceSha256": "a430d0f761dada46cbcef9316bb2266030a5d62fbfe9a726661925f122a98dfb",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1924-06-20-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T17:33:59.425Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1924-06-20-vector-2026-12-07.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-06-20-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-06-20-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-06-20-vector-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1924-04-01-vector",
@@ -278027,6 +278023,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -278259,26 +278259,25 @@
         "pbfFiles": 758,
         "maxTileBytes": 173773
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "bytes": 5247718,
+        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 5247138,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T17:33:42.974Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "14bdcca626305132e3314a684b3dd309229e8840731c9fdafbd71faa6fca85f7",
+        "sourceSha256": "18b106276b4aa39615967c55ffbf5598bb206c5ff7db28ed03fad3dfa9c37abd",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T17:33:59.425Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1924-06-01-alias",
@@ -278331,6 +278330,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -278562,22 +278565,21 @@
         "aliasOf": "ded-1924-04-01",
         "targetLayerId": "ded-1924-04-01-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "bytes": 5247718,
+        "localPath": "render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 5247138,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T17:33:42.974Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "14bdcca626305132e3314a684b3dd309229e8840731c9fdafbd71faa6fca85f7",
+        "sourceSha256": "18b106276b4aa39615967c55ffbf5598bb206c5ff7db28ed03fad3dfa9c37abd",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T17:33:59.425Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1924-04-01-vector-2026-12-07.pmtiles"
       },
       "conversionStatus": "convertedAlias",
       "aliasOf": "ded-1924-04-01",
@@ -278586,7 +278588,7 @@
       "categoryId": "wards",
       "featureIndexUrl": "/render/metadata/feature-indexes/ded-1924-04-01-vector.json",
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1924-04-01-vector-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1930-11-25-vector",
@@ -285697,6 +285699,10 @@
         {
           "label": "Census of Population of Northern Ireland 1926: Topographical Index",
           "note": "Introduction, p. vi: the county electoral divisions in Northern Ireland were reconstituted in 1923 and now number 129."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -285854,22 +285860,21 @@
         "pbfFiles": 758,
         "maxTileBytes": 87251
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "bytes": 2652724,
+        "localPath": "render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 2652474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T17:33:42.974Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "c7974206d12d9bd5d5acea6d8d1adc37297b4640e88eaee9740a4f1b395e5f2b",
+        "sourceSha256": "68882e6949aab1b59e7a3c888ab1498983121b44da168e9c56c8c09664037541",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T17:33:59.425Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/county-ed-1924-04-01-vector.json",
       "featureIndexIdFromFid": true,
@@ -285913,7 +285918,12 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "references": [],
+      "references": [
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        }
+      ],
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
@@ -286068,22 +286078,21 @@
         "aliasOf": "county-ed-1924-04-01",
         "targetLayerId": "county-ed-1924-04-01-vector"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/county-ed-1924-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "bytes": 2652724,
+        "localPath": "render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "bytes": 2652474,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T17:33:42.974Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/county-ed-1924-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "c7974206d12d9bd5d5acea6d8d1adc37297b4640e88eaee9740a4f1b395e5f2b",
+        "sourceSha256": "68882e6949aab1b59e7a3c888ab1498983121b44da168e9c56c8c09664037541",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/county-ed-1924-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T17:33:59.425Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/county-ed-1924-04-01-vector-2026-12-07.pmtiles"
       },
       "conversionStatus": "convertedAlias",
       "aliasOf": "county-ed-1924-04-01",
@@ -288728,6 +288737,10 @@
         {
           "label": "Census of Population of Northern Ireland 1937: Supplement to the 1926 Topographical Index",
           "note": "Changes in administrative areas, pp. viii-ix: no DED change between 24 Jun 1925 and 1 Apr 1930 other than the Newry urban DED transfer of 22 Aug 1929."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -288982,22 +288995,21 @@
         "aliasOf": "ded-1925-06-24",
         "targetLayerId": "ded-1925-06-24-alias"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
       "categoryId": "wards",
@@ -289005,7 +289017,7 @@
       "aliasOf": "ded-1925-06-24",
       "cloneOf": "ded-1925-06-24",
       "aliasTargetLayerId": "ded-1925-06-24-alias",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1929-01-01-alias",
@@ -289053,6 +289065,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The same DED map (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -289307,22 +289323,21 @@
         "aliasOf": "ded-1925-06-24",
         "targetLayerId": "ded-1925-06-24-alias"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
       "categoryId": "wards",
@@ -289330,7 +289345,7 @@
       "aliasOf": "ded-1925-06-24",
       "cloneOf": "ded-1925-06-24",
       "aliasTargetLayerId": "ded-1925-06-24-alias",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1928-04-17-alias",
@@ -289378,6 +289393,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The same DED map (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -289632,22 +289651,21 @@
         "aliasOf": "ded-1925-06-24",
         "targetLayerId": "ded-1925-06-24-alias"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
       "categoryId": "wards",
@@ -289655,7 +289673,7 @@
       "aliasOf": "ded-1925-06-24",
       "cloneOf": "ded-1925-06-24",
       "aliasTargetLayerId": "ded-1925-06-24-alias",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1928-01-23-alias",
@@ -289703,6 +289721,10 @@
         {
           "label": "Census of Population of Northern Ireland 1937: Supplement to the 1926 Topographical Index",
           "note": "Changes in administrative areas, pp. viii-ix: no DED change between 24 Jun 1925 and 1 Apr 1930 other than the Newry urban DED transfer of 22 Aug 1929."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -289957,22 +289979,21 @@
         "aliasOf": "ded-1925-06-24",
         "targetLayerId": "ded-1925-06-24-alias"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
       "categoryId": "wards",
@@ -289980,7 +290001,7 @@
       "aliasOf": "ded-1925-06-24",
       "cloneOf": "ded-1925-06-24",
       "aliasTargetLayerId": "ded-1925-06-24-alias",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1927-04-01-alias",
@@ -290038,6 +290059,10 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The same DED map (Paddy Matthews)."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -290292,22 +290317,21 @@
         "aliasOf": "ded-1925-06-24",
         "targetLayerId": "ded-1925-06-24-alias"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
       "categoryId": "wards",
@@ -290315,7 +290339,7 @@
       "aliasOf": "ded-1925-06-24",
       "cloneOf": "ded-1925-06-24",
       "aliasTargetLayerId": "ded-1925-06-24-alias",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "ded-1925-06-24-alias",
@@ -290368,6 +290392,10 @@
         {
           "label": "Census of Population of Northern Ireland 1937: Supplement to the 1926 Topographical Index",
           "note": "Changes in administrative areas, pp. viii-ix: no DED change between 24 Jun 1925 and 1 Apr 1930 other than the Newry urban DED transfer of 22 Aug 1929."
+        },
+        {
+          "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
+          "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline of Central D.E.D., the urban district boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
         }
       ],
       "sourceDownloads": [
@@ -290619,25 +290647,24 @@
         "pbfFiles": 758,
         "maxTileBytes": 191276
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
       "tilesFallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "url": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "bytes": 5640823,
+        "localPath": "render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "url": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "bytes": 5640356,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-22T22:52:34.261Z",
+        "generatedAt": "2026-12-08T00:01:01.903Z",
         "fallback": "/render/tiles/generated/ded-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "85e2166f5a360f2c7530411f4cfa5960f183b77d235a0749df56c854196ae074",
+        "sourceSha256": "6646bb21441401d3fd071b93e6afe268b2585d4c512074917a8189079f7bc821",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-22T22:52:41.703Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ded-1925-06-24-alias-2026-12-07.pmtiles"
       },
       "featureIndexIdFromFid": true,
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ded-1925-06-24-alias-2026-12-07.labels.geojson"
     },
     {
       "id": "county-ed-1969-04-02-alias",

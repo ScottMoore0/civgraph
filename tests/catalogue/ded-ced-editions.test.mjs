@@ -28,7 +28,7 @@ test('every drawn edition has a file, a label property and a /test layer', () =>
     const layer = layerBySource.get(m.id);
     assert.ok(layer, `${m.id} has a /test layer`);
     // This batch's files (dated NI_DEDs_ / NI_County_Electoral_Divisions_ files) carry civ_fid.
-    if (/^NI_(DEDs|County_Electoral_Divisions)_\d{4}-\d\d-\d\d(_v2|_partial|_v2_partial)?\.fgb$/.test(fileOf(m)) && !fileOf(m).includes('1924-06-20')) {
+    if (/^NI_(DEDs|County_Electoral_Divisions)_\d{4}-\d\d-\d\d(_v[23])?(_partial)?\.fgb$/.test(fileOf(m)) && !fileOf(m).includes('1924-06-20')) {
       assert.equal(layer.promoteId, 'civ_fid', `${m.id} promoteId`);
     }
   }
@@ -39,7 +39,7 @@ test('an edition that shares another edition\'s file says which', () => {
   for (const m of drawn) {
     const f = fileOf(m);
     if (!m.cloneOf) {
-      assert.ok(!owner.has(f) || f === 'NI_County_Electoral_Divisions_1924-06-20.fgb', `${f} drawn by ${owner.get(f)} and ${m.id}`);
+      assert.ok(!owner.has(f) || f === 'NI_County_Electoral_Divisions_1924-06-20_v2.fgb', `${f} drawn by ${owner.get(f)} and ${m.id}`);
       owner.set(f, m.id);
     }
   }
@@ -53,7 +53,7 @@ test('the 1925-29 DED editions say they are the 1930 map unchanged, and keep its
   const pre30 = drawn.filter((m) => m.id.startsWith('ded-') && m.date < '1930-04-01' && m.date > '1925-04-01');
   assert.equal(pre30.length, 6);
   for (const m of pre30) {
-    assert.equal(fileOf(m), 'NI_DEDs_1930.fgb', m.id);
+    assert.equal(fileOf(m), 'NI_DEDs_1930_v2.fgb', m.id);
     assert.equal(m.incomplete, undefined, `${m.id} incomplete`);
     if (m.id !== 'ded-1925-06-24') assert.equal(m.cloneOf, 'ded-1925-06-24', m.id);
     assert.match(m.changeNote, /Not drawn for this date: this edition shows the 1 Apr 1930 DED map/, m.id);
@@ -72,7 +72,7 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   assert.ok(from1930.length >= 41, `DED editions from 1 Apr 1930: ${from1930.length}`);
   for (const m of from1930) {
     assert.ok(m.changeNote.includes(`Not in this edition's file: ${NEWRY}`), m.id);
-    assert.match(fileOf(m), m.id === 'ded-1930-04-01' ? /^NI_DEDs_1930-04-01_partial\.fgb$/ : /_v2_partial\.fgb$/, m.id);
+    assert.match(fileOf(m), /_v2_partial\.fgb$/, m.id);
   }
   const d1930 = byId.get('ded-1930-04-01');
   assert.equal(d1930.incomplete, true);
@@ -80,7 +80,7 @@ test('Newry North and South Urban are left out of every DED edition from 22 Aug 
   assert.doesNotMatch(d1930.changeNote, /Civgraph geometry/);
   // ded-1925-04-01: district names as at 1 Apr 1925, Newry kept
   const d1925 = byId.get('ded-1925-04-01');
-  assert.equal(fileOf(d1925), 'NI_DEDs_1925-04-01_v2_partial.fgb');
+  assert.equal(fileOf(d1925), 'NI_DEDs_1925-04-01_v3_partial.fgb');
   assert.doesNotMatch(d1925.changeNote, /Newry \(from/);
   const layer1925 = layerBySource.get('ded-1925-04-01');
   for (const name of ['Bangor Municipal Borough', 'Coleraine Municipal Borough']) {
