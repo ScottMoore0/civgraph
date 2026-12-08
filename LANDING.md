@@ -1,35 +1,41 @@
-# LANDING: w50-stats-ni
+# LANDING: w50-stats-island
 
-Branch `w50-stats-ni`, from main 10a17506f5, with `w50-stats-ui` (c0f3b1ec7f) merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-ni.md`.
+Branch `w50-stats-island`, with `w50-stats-ui` (d7b3f58ad2), `w50-stats-ni` and `w50-stats-roi` merged in. Report: `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-island.md`.
 
 ## What lands
-- `data/database/data-entries/ni.json`: 831 maps of 56 topics, and 37 of those topics' changes.
-- `scripts/ingest/census/`: `build_ni_stats.py` (step `ni-stats` of the census plugin), `ni_stats_sources.py`, `ni_stats_topics.py`, `verify_ni_stats.py`, `ni-stats-breaks.mjs`, and three data files.
-- The ni-stats unit test.
+- `data/database/data-entries/island.json`: 96 census maps of the whole island (16 topics, 3 sizes of area, 2021 with 2022 and 2011 with 2011).
+- `scripts/ingest/census/`: `build_island_stats.py` (step `island-stats` of the census plugin), `island-stats-breaks.mjs`, and three data files.
+- `tests/unit/island-census-maps.test.mjs`.
 
-The 101 CSVs are not in git: `data/census/` is ignored. Their hashes and sums are in `ni-stats-checks.json`.
+The 18 new CSVs are not in git: `data/census/` is ignored. Their hashes are in `island-stats-report.json`.
 
 ## Order
-1. Land `w50-stats-ui` first.
-2. Class limits. Some topics are also in `existing.json`, which gives them no `breaks`, and one topic must have one set at an area type. So 50 maps in `ni.json` have no limits yet. Add `breaks` to 63 entries of `existing.json` from `D:/civgraph-intake/wave50-2026-12-08/reports/w50-stats-ni-existing-breaks.json` (id to limits), then run `python -P scripts/ingest/census/build_ni_stats.py`, which fills in ours. Tried here and undone: the rules and tests pass. Without this step all the maps work, but on those 50 the same colour can mean different figures in different censuses.
-3. `npm run build:data-entries`.
-4. **R2 upload, needs the owner's yes.** The maps read their CSVs from R2. Files: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-ni/` (101 files, 10.6 MB). Keys, SHA-256 and sizes: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-ni-upload.tsv`. All 101 keys answered 404 on 8 Dec 2026: nothing is overwritten. Upload before publishing.
+1. Land `w50-stats-ui`, `w50-stats-ni` and `w50-stats-roi` first. This branch contains all three, so their own landing notes still apply.
+2. `catalogue.json` on this branch is the ui branch's copy. Rebuild it, don't merge it by hand.
+3. `npm run build:data-entries`, `npm run i18n:build`, `npm run catalogue:build`, and the site figures. Build the app bundle too: one built before `w50-stats-ui` draws only the Republic's half of these maps.
+4. **R2 upload, needs the owner's yes.** 18 files, 4.4 MB, in `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-island/`. Keys, SHA-256 and sizes: `D:/civgraph-intake/wave50-2026-12-08/r2/w50-stats-island-upload.tsv`. All 18 keys answered 404 on 8 Dec 2026, so nothing is overwritten. The maps also read CSVs of the NI and Republic streams, so those uploads must be done too, before publishing.
+5. **Owner's yes to the new map `roi-lea-cso-2022`** (Republic stream). The 16 maps by LEA and DEA for 2021-2022 are drawn on it.
+6. **Sign-off of the 96 maps.** None was added here.
 
 ## With the other streams
-`joinedErrors` gives no errors over `existing`, `ni`, `roi`, `beyond` and `history` as they stood on 8 Dec.
+`joinedErrors` gives no errors over `existing`, `ni`, `roi`, `island`, `beyond` and `history` together (1,684 entries, 8 Dec).
 
 ## Checks
-`npm run check:stream`: static checks pass; **1 unit test fails**, "every retired contest slug is gone from the sitemap" (`armagh-county-council-1967-06-01-killyman`). It fails the same way on `w50-stats-ui` and `w50-stats-beyond`. No full rebuild was run.
+`npm run check:stream`: static checks pass. As committed, **2 unit tests fail**, both because generated files are not rebuilt on the branch for `roi-lea-cso-2022`:
+- "on the catalogue: a hidden copy, version or part opens the map it links to" (`catalogue.json`);
+- "A5: English, Irish and Ulster-Scots build exactly as committed" (`data/i18n/map-names.overlay.json`).
+
+With step 3's first three commands run, both pass and one other fails: "the stamped map figure is the catalogue's", which needs the site figures stamped. The retired contest slug in the sitemap no longer fails. No full rebuild and no browser test suite was run.
 
 ## Architecture rules
-- Rules touched: R12 (joins and totals are tested); R13 (new ids only)
+- Rules touched: R12 (joins, totals and class limits are tested); R13 (new ids only)
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
-- R2 no copies: yes (class limits come from `@civgraph/map/statistic-classes.mjs`)
+- R2 no copies: yes (class limits come from `@civgraph/map/statistic-classes.mjs`; the readers are the NI and Republic streams')
 - R3 real seams, no new dependencies: yes
 - R4 one data door: yes (no page code)
 - R8 cleanup beyond listeners (maps, workers, timers): not applicable
 - R10 text keyed: not applicable (no interface text)
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: no, the list is private and in the main checkout; the report names the files to add
+- New sources recorded in the holdings list: no new source; the joint tables are in the CSO mirror already held
 - Prototype deferrals (R14): none
