@@ -27,6 +27,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { loadRecords, placeable } from '../../build/catalogue/records.mjs';
+import { withStatistics } from '../../build/catalogue/statistics.mjs';
 import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
@@ -64,7 +65,7 @@ import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs'
 const ROOT = process.cwd();
 const read = (/** @type {string} */ p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
 /** @type {CatalogueSource} */
-const source = read('data/catalogue/catalogue.source.json');
+const source = withStatistics(read('data/catalogue/catalogue.source.json'), read('data/database/data-entries.json').dataEntries);
 /** @type {BuiltCatalogue} */
 const built = read('data/catalogue/catalogue.json');
 const { records: mapById } = loadRecords(ROOT);

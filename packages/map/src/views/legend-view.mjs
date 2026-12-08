@@ -36,10 +36,15 @@ import { MAP_COLOURS } from './colours.mjs';
  * A census statistic on the map, keyed by its classes (the map controller's getCensusOverlayLegend).
  * @typedef {object} CensusLegend
  * @property {string} id
- * @property {{ name: string, source?: { url?: string, title?: string }, legendNote?: string, noFigureNote?: string }} entry
+ * @property {string} name its full name
+ * @property {string} title its short name: topic and year
+ * @property {string} [unit] what the ranges count, where they do not say
+ * @property {string} [credit] who published it
+ * @property {string[]} [notes] what a reader needs to know not to misread it
+ * @property {boolean} [estimate]
  * @property {{ colour: string, label: string, count: number }[]} classes
- * @property {{ url?: string, short?: string, name?: string } | null} [licence]
  * @property {number} [areaCount]
+ * @property {boolean} [noFigure] some areas have no figure, and are outlined, not shaded
  */
 /** @typedef {{ id: string, name: string, colour: string, role: string | null }} LegendLayer */
 /** @typedef {{ name: string, colour: string, note: string }} ApproximateLegend */
@@ -96,27 +101,8 @@ export function legendBodyHtml({ election, statistics, layers, showLayers, appro
     if (election.seats) parts.push('<p class="test2-map-legend__note"><span class="test2-map-legend__dots" aria-hidden="true"><i></i><i></i><i></i></span>One dot per seat, in the colour of the party that won it</p>');
     else if (election.bars) parts.push('<p class="test2-map-legend__note">Bars: each party\'s share of the vote</p>');
   }
-  for (const stat of statistics) {
-    const entry = stat.entry;
-    const source = entry.source || {};
-    const sourceHtml = source.url
-      ? `<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title || 'Source')}</a>`
-      : esc(source.title || '');
-    const licenceHtml = stat.licence
-      ? (stat.licence.url ? `<a href="${esc(stat.licence.url)}" target="_blank" rel="noopener">${esc(stat.licence.short || stat.licence.name)}</a>` : esc(stat.licence.short || stat.licence.name))
-      : '';
-    // The summary already names a lone statistic; a heading is needed only to tell several apart.
-    const titled = election || statistics.length > 1;
-    parts.push(`<div class="test2-map-legend__statistic" data-census-legend="${esc(stat.id)}">`
-      + (titled ? `<p class="test2-map-legend__heading">${esc(entry.name)}</p>` : '')
-      + `<ul class="test2-map-legend__list test2-map-legend__list--classes">${stat.classes.map((cls) => `<li><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span><span class="test2-map-legend__count" title="Areas in this class">${cls.count}</span></li>`).join('')}`
-      + (entry.noFigureNote ? '<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:' + MAP_COLOURS.legendLine + '" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>' : '')
-      + '</ul>'
-      + (entry.legendNote ? `<p class="test2-map-legend__note">${esc(entry.legendNote)}</p>` : '')
-      + (entry.noFigureNote ? `<p class="test2-map-legend__note">${esc(entry.noFigureNote)}</p>` : '')
-      + ((sourceHtml || licenceHtml) ? `<p class="test2-map-legend__note test2-map-legend__source">Source: ${sourceHtml}${sourceHtml && licenceHtml ? ', ' : ''}${licenceHtml}</p>` : '')
-      + '</div>');
-  }
+  // The summary already names a lone statistic; a heading is needed only to tell several apart.
+  for (const stat of statistics) parts.push(statisticKeyHtml(stat, Boolean(election) || statistics.length > 1));
   if (showLayers) {
     // Two editions of one series: the older is drawn grey and dashed (updateEditionRoles).
     /** @param {LegendLayer} layer */
@@ -131,6 +117,27 @@ export function legendBodyHtml({ election, statistics, layers, showLayers, appro
   // The election map as a Wikipedia-style SVG of this view, areas in their party colours.
   if (electionMapId && !partyStrip) parts.push(`<button type="button" class="test2-map-legend__export" data-map-image-export="${esc(electionMapId)}"><span data-export-label>Download map (SVG)</span></button>`);
   return parts.join('');
+}
+
+/**
+ * A statistic's key: its classes, then one line with who published it, the notes a reader needs
+ * (folded) and its Details page, which has the source table and the licence.
+ * @param {CensusLegend} stat
+ * @param {boolean} titled
+ * @returns {string}
+ */
+function statisticKeyHtml({ id, name, title, unit, credit, notes = [], estimate, classes, noFigure }, titled) {
+  const areas = (/** @type {number} */ n) => `${n} ${n === 1 ? 'area' : 'areas'}`;
+  return `<div class="test2-map-legend__statistic" data-census-legend="${esc(id)}">`
+    + (titled ? `<p class="test2-map-legend__heading">${esc(title)}</p>` : '')
+    + (unit ? `<p class="test2-map-legend__unit">${esc(unit)}</p>` : '')
+    + `<ul class="test2-map-legend__list test2-map-legend__list--classes">${classes.map((cls) => `<li title="${areas(cls.count)}"><span class="test2-map-legend__swatch" style="background:${esc(cls.colour)}" aria-hidden="true"></span><span class="test2-map-legend__name">${esc(cls.label)}</span></li>`).join('')}`
+    + (noFigure ? `<li><span class="test2-map-legend__swatch test2-map-legend__swatch--line" style="border-color:${MAP_COLOURS.legendLine}" aria-hidden="true"></span><span class="test2-map-legend__name">No figure</span></li>` : '')
+    + '</ul>'
+    + `<div class="test2-map-legend__foot">${credit ? `<span class="test2-map-legend__credit">${esc(credit)}</span>` : ''}`
+    + `<button type="button" class="test2-map-legend__link" data-legend-details="${esc(id)}" aria-label="Details of ${esc(name)}">Details</button>`
+    + (notes.length ? `<details class="test2-map-legend__notes"><summary>${estimate ? 'Estimate' : 'Notes'}</summary>${notes.map((note) => `<p>${esc(note)}</p>`).join('')}</details>` : '')
+    + '</div></div>';
 }
 
 /**
@@ -187,7 +194,7 @@ export function electionKeptInBox(election) {
 export function legendSummaryText(election, statistics) {
   return election
     ? `Legend: ${election.title}`
-    : statistics.length === 1 ? `Legend: ${/** @type {CensusLegend} */ (statistics[0]).entry.name}` : 'Legend';
+    : statistics.length === 1 ? /** @type {CensusLegend} */ (statistics[0]).title : 'Legend';
 }
 
 /**

@@ -37,6 +37,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
+import { withStatistics } from './statistics.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
 
@@ -130,8 +131,9 @@ const CHECK = process.argv.includes('--check');
 /** The most characters of a map's change note the pane document keeps (a longer note ends at a sentence). */
 const NOTE_LIMIT = 1200;
 
+// The curator's arrangement, with the statistics no row lists placed by topic (statistics.mjs).
 /** @type {CatalogueSource} */
-const source = read('data/catalogue/catalogue.source.json');
+const source = withStatistics(read('data/catalogue/catalogue.source.json'), read('data/database/data-entries.json').dataEntries);
 // A row's other names, which search indexes (alt-names.mjs): Irish names, and the names of the
 // rows merged into it or renamed to it.
 const ALT = {

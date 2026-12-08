@@ -44,6 +44,7 @@ import { CATALOGUE_TAB, followSeriesRedirect } from './route-state.mjs';
 import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
+import { statisticCsvs } from '../census-overlay.mjs';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
@@ -1695,7 +1696,7 @@ export class CatalogueNext {
       // The dialog opens in the catalogue element it was asked from (a row, or the Details page's
       // actions, outside the list), so it is shown and takes the catalogue's tokens.
       case 'edit': this.suggestEdit(id, /** @type {HTMLElement | null} */ (el.closest('.cn')) || undefined); break;
-      case 'downloads': openMenu(el, this.downloadsFor(id), { label: 'Download' }); break;
+      case 'downloads': dataService.ensureStatistics(id).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
       case 'copy-link': this.copyLink(id, el); break;
       case 'cite': this.cite(id, this.seriesById.get(/** @type {string} */ (el.dataset['series'])), el); break;
       case 'row-link': this.copyRowLink(el.dataset['series'], el); break;
@@ -2086,7 +2087,7 @@ export class CatalogueNext {
     if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
     // The statistics CSVs are on the data bucket (data/census/ is not in the Pages build).
-    if (full.isDataEntry && full.csv) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(/** @type {string} */ (full.csv)), download: true });
+    if (full.isDataEntry) for (const file of statisticCsvs(/** @type {{ csv?: string, parts?: { csv?: string }[] }} */ (full))) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(file), download: true });
     // The map drawn as a Wikipedia-style locator map of the current view (packages/map/app/map-image-export.js):
     // any map with a vector data file of its own or in its members.
     if (images) out.push(...this.mapImagesFor(id));
