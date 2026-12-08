@@ -13,7 +13,7 @@ const records = new Map(read('data/elections/corrections/source-checked-fixes.js
   .filter((r) => r.batch === 'seanad-certificates-2026-12-07').map((r) => [r.sourceFile, r]));
 
 test('SC-01 every transcribed certificate is filed, once', () => {
-  assert.equal(records.size, 30);
+  assert.equal(records.size, 31);
   assert.deepEqual([...records.keys()].sort(), Object.keys(contests).sort());
 });
 

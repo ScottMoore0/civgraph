@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, the universities of 1993, every contest of 1997 and the by-elections of 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
+ "description": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: the counts on the returning officers' certificates of the result of the poll (for the panels of 1989, the universities of 1993, every contest of 1997 and the by-elections of 1988, 1996 and 1997, the official result volume), as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a person already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
  "contests": {
   "data/elections-source/data/elections/seanad-eireann/1997-09-17/university-of-dublin.json": {
    "election": "1997-09-17",
@@ -4631,6 +4631,168 @@
      "party": "Non party/Independent",
      "sourcePersonId": "ei:266",
      "totals": [505, 546, 557, 570, 584, 622, 651, 683, 753, 880]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1988-12-19/industrial-and-commercial-panel.json": {
+   "election": "1988-12-19",
+   "contest": "Industrial and Commercial Panel",
+   "seats": 1,
+   "quota": 108001,
+   "validPoll": 216000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL039112: Seanad General Election, August 1989, and Bye-Election to 1987-89 Seanad (Dublin: Stationery Office), p. 68 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20160304003733/https://opac.oireachtas.ie/AWData/Library3/Library2/DL039112.pdf",
+    "accessed": "2026-12-08"
+   },
+   "nonTransferable": [0],
+   "candidates": [
+    {
+     "printed": "Olga Bennett",
+     "name": "Olga Bennett",
+     "candidateId": "2",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Jack Bourke",
+     "name": "Jack Bourke",
+     "candidateId": "3",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Niamh Breathnach",
+     "name": "Niamh Breathnach",
+     "candidateId": "4",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [25000]
+    },
+    {
+     "printed": "John A. (Tony) Bromell",
+     "name": "Tony Bromell",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [113000]
+    },
+    {
+     "printed": "Seamus Cleere",
+     "name": "Seamus Cleere",
+     "candidateId": "5",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Donal J. Counihan",
+     "name": "Donal J. Counihan",
+     "candidateId": "6",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Jim Doolan",
+     "name": "Jim Doolan",
+     "candidateId": "7",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Ted Fitzgerald",
+     "name": "Ted Fitzgerald",
+     "candidateId": "8",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Mary Hanafin",
+     "name": "Mary Hanafin",
+     "candidateId": "9",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [3000]
+    },
+    {
+     "printed": "Michael Howard",
+     "name": "Michael Howard",
+     "candidateId": "10",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [68000]
+    },
+    {
+     "printed": "Elizabeth Lydon",
+     "name": "Elizabeth Lydon",
+     "candidateId": "11",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Desmond Andrew McCarthy",
+     "name": "Desmond Andrew McCarthy",
+     "candidateId": "12",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Ed McDonald",
+     "name": "Ed McDonald",
+     "candidateId": "13",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Paul Bernard McNulty",
+     "name": "Paul Bernard McNulty",
+     "candidateId": "14",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Louis J. Maguire",
+     "name": "Louis J. Maguire",
+     "candidateId": "15",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Michael Antoin Martin",
+     "name": "Michael Antoin Martin",
+     "candidateId": "16",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [0]
+    },
+    {
+     "printed": "Ambrós Breandán O'Tighearnaigh",
+     "name": "Ambrós Breandán O'Tighearnaigh",
+     "candidateId": "17",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
+    },
+    {
+     "printed": "Colette Anne Rooney",
+     "name": "Colette Anne Rooney",
+     "candidateId": "18",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [1000]
     }
    ]
   }

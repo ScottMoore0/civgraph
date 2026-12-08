@@ -76,7 +76,7 @@
     "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll.",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
-    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
+    "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987."
   },
   "records": [
     {
@@ -450077,6 +450077,280 @@
               "Total_Votes": "11",
               "Status": "",
               "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1988-12-19/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL039112: Seanad General Election, August 1989, and Bye-Election to 1987-89 Seanad (Dublin: Stationery Office), p. 68 of the scan",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20160304003733/https://opac.oireachtas.ie/AWData/Library3/Library2/DL039112.pdf",
+        "accessed": "2026-12-08",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 1 member elected; the one count and the 17 other candidates are from the official result volume, where every count adds up to the valid poll and the same 1 is elected. It prints no parties, so the other candidates have none.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "216000"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "108001"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 216 valid papers make a valid poll of 216,000, and every figure is a value, not a number of papers. The small value lost to fractions at some counts is in no row."
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Tony",
+              "Surname": "Bromell",
+              "candidateName": "Tony Bromell",
+              "Party_Name": "Fianna F\u00e1il",
+              "Candidate_First_Pref_Votes": "113000",
+              "Transfers": "",
+              "Total_Votes": "113000",
+              "Status": "Elected",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "10",
+              "Count_Number": "1",
+              "Firstname": "Michael",
+              "Surname": "Howard",
+              "candidateName": "Michael Howard",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "68000",
+              "Transfers": "",
+              "Total_Votes": "68000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "Niamh",
+              "Surname": "Breathnach",
+              "candidateName": "Niamh Breathnach",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "25000",
+              "Transfers": "",
+              "Total_Votes": "25000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "9",
+              "Count_Number": "1",
+              "Firstname": "Mary",
+              "Surname": "Hanafin",
+              "candidateName": "Mary Hanafin",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "3000",
+              "Transfers": "",
+              "Total_Votes": "3000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Olga",
+              "Surname": "Bennett",
+              "candidateName": "Olga Bennett",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "Jack",
+              "Surname": "Bourke",
+              "candidateName": "Jack Bourke",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "1",
+              "Firstname": "Jim",
+              "Surname": "Doolan",
+              "candidateName": "Jim Doolan",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "11",
+              "Count_Number": "1",
+              "Firstname": "Elizabeth",
+              "Surname": "Lydon",
+              "candidateName": "Elizabeth Lydon",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "15",
+              "Count_Number": "1",
+              "Firstname": "Louis J.",
+              "Surname": "Maguire",
+              "candidateName": "Louis J. Maguire",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "17",
+              "Count_Number": "1",
+              "Firstname": "Ambr\u00f3s Breand\u00e1n",
+              "Surname": "O'Tighearnaigh",
+              "candidateName": "Ambr\u00f3s Breand\u00e1n O'Tighearnaigh",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "18",
+              "Count_Number": "1",
+              "Firstname": "Colette Anne",
+              "Surname": "Rooney",
+              "candidateName": "Colette Anne Rooney",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1000",
+              "Transfers": "",
+              "Total_Votes": "1000",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Seamus",
+              "Surname": "Cleere",
+              "candidateName": "Seamus Cleere",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "1",
+              "Firstname": "Donal J.",
+              "Surname": "Counihan",
+              "candidateName": "Donal J. Counihan",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "8",
+              "Count_Number": "1",
+              "Firstname": "Ted",
+              "Surname": "Fitzgerald",
+              "candidateName": "Ted Fitzgerald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "12",
+              "Count_Number": "1",
+              "Firstname": "Desmond Andrew",
+              "Surname": "McCarthy",
+              "candidateName": "Desmond Andrew McCarthy",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "13",
+              "Count_Number": "1",
+              "Firstname": "Ed",
+              "Surname": "McDonald",
+              "candidateName": "Ed McDonald",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "14",
+              "Count_Number": "1",
+              "Firstname": "Paul Bernard",
+              "Surname": "McNulty",
+              "candidateName": "Paul Bernard McNulty",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "16",
+              "Count_Number": "1",
+              "Firstname": "Michael Antoin",
+              "Surname": "Martin",
+              "candidateName": "Michael Antoin Martin",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
             }
           ]
         }

@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parents[3]
 FIXES = REPO / 'data' / 'elections' / 'corrections' / 'source-checked-fixes.json'
 BATCH = 'seanad-certificates-2026-12-07'
 REPLACES = {BATCH, 'ei-seanad-2026-11-29'}
-DESCRIPTION = ("Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, "
+DESCRIPTION = ("Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, "
                'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every '
                'contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.')
 

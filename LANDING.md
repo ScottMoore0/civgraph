@@ -3,17 +3,20 @@
 Seanad counts from archived Oireachtas library scans (owner, 8 Dec 2026). Cut from main a1bc2bf51a.
 
 ## What changes
-- `data/elections/seanad-certificates.json`: four more contests (30 in all): the University of Dublin by-elections filed under 1960-05-13
-  and 1979-12-11 (returning officers' certificates), and both university contests of 1993 (official result volume). The five
+- `data/elections/seanad-certificates.json`: five more contests (31 in all): the University of Dublin by-elections filed under 1960-05-13
+  and 1979-12-11 (returning officers' certificates), the by-election of 1988-12-19 (the official 1989 volume), and both university contests
+  of 1993 (official 1993 volume). The five
   1993 panels gain their electorate, 965.
 - `source-checked-fixes.json`: the same contests, batch `seanad-certificates-2026-12-07`. The two 1993 university records replace
   `ei-seanad-2026-11-29` ones.
-- `scripts/ingest/seanad/certificates.py` (descriptions only) and `tests/unit/seanad-certificates.test.mjs` (30 contests).
+- `scripts/ingest/seanad/certificates.py` (descriptions only) and `seanad-certificates.test.mjs` (31 contests).
+- `label-blanked-identity-keys.csv`: one row (Jim Doolan, 1988): the name alone is ambiguous, as in 1996.
 
 ## At landing
 1. If `source-checked-fixes.json` conflicts, take the other side, then run `python scripts/ingest/seanad/certificates.py`.
-2. Person-id re-stamp and records build. Two new people (C. Lloyd and E. O'Mahony, 1960), given 173983 and 173984 in the dry run:
-   issue them again at landing. `check:stream` compared with the published database: 2 new ids, none redirected, lost or changed.
+2. Person-id re-stamp and records build. 19 new people: C. Lloyd and E. O'Mahony (1960) and the 17 defeated candidates of 1988. The dry
+   run's ids start at 173983: issue them again at landing. `check:stream` compared with the published database: no published id is
+   redirected, lost or changed.
 3. Contest arithmetic still reports 1993 Cultural and Educational (count 16), as before; the contest has a note.
 
 ## Open question
