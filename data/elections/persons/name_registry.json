@@ -7,10 +7,10 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33606,
+  "names": 33616,
   "tokens": 8362,
-  "attestations": 40086,
-  "namesSharedBySeveralPersons": 4246,
+  "attestations": 40101,
+  "namesSharedBySeveralPersons": 4250,
   "namesWithNoKnownPerson": 28
  },
  "names": [
@@ -28989,6 +28989,27 @@
    ]
   },
   {
+   "id": "n-anna-mchugh",
+   "string": "Anna McHugh",
+   "normalised": "anna mchugh",
+   "tokens": [
+    "Anna",
+    "McHugh"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174005
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fine Gael"
+   ]
+  },
+  {
    "id": "n-anna-moore",
    "string": "Anna Moore",
    "normalised": "anna moore",
@@ -53785,6 +53806,27 @@
    ]
   },
   {
+   "id": "n-billy-dillon",
+   "string": "Billy Dillon",
+   "normalised": "billy dillon",
+   "tokens": [
+    "Billy",
+    "Dillon"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174006
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Sinn Féin (Workers' Party)"
+   ]
+  },
+  {
    "id": "n-billy-donaldson",
    "string": "Billy Donaldson",
    "normalised": "billy donaldson",
@@ -58154,7 +58196,7 @@
     "Brendan",
     "Holland"
    ],
-   "candidacies": 5,
+   "candidacies": 6,
    "persons": [
     133130
    ],
@@ -64545,7 +64587,7 @@
     "Bridie",
     "O'Flaherty"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     122034,
     157153
@@ -91255,12 +91297,12 @@
     "Claude",
     "Toft"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     157164
    ],
    "firstYear": 1967,
-   "lastYear": 1967,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ],
@@ -177614,7 +177656,7 @@
     "Fintan",
     "Coogan"
    ],
-   "candidacies": 23,
+   "candidacies": 26,
    "persons": [
     112295,
     112564
@@ -215699,6 +215741,27 @@
    ]
   },
   {
+   "id": "n-gerry-jordan",
+   "string": "Gerry Jordan",
+   "normalised": "gerry jordan",
+   "tokens": [
+    "Gerry",
+    "Jordan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174013
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ]
+  },
+  {
    "id": "n-gerry-kelly",
    "string": "Gerry Kelly",
    "normalised": "gerry kelly",
@@ -216350,18 +216413,22 @@
     "Gerry",
     "Molloy"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    109359
+    109359,
+    174007
    ],
-   "firstYear": 2016,
+   "firstYear": 1979,
    "lastYear": 2016,
    "bodies": [
-    "dail-eireann"
+    "dail-eireann",
+    "ireland-local"
    ],
    "parties": [
+    "Fianna Fáil",
     "Renua"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-gerry-mullally",
@@ -234420,11 +234487,11 @@
     "Henry",
     "O'Connor"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     118847
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 1999,
    "bodies": [
     "ireland-local"
@@ -288239,7 +288306,9 @@
    "bodies": [
     "dungannon-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Independent Labour"
+   ]
   },
   {
    "id": "n-james-j-mohan",
@@ -312014,7 +312083,7 @@
     "Jimmy",
     "Brick"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     138448,
     156030
@@ -312026,6 +312095,7 @@
    ],
    "parties": [
     "Sinn Féin (Official)",
+    "Sinn Féin (Workers' Party)",
     "Workers' Party"
    ],
    "sharedByPersons": 2
@@ -312729,18 +312799,20 @@
     "Jimmy",
     "Horan"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    129405
+    129405,
+    174001
    ],
-   "firstYear": 2014,
+   "firstYear": 1979,
    "lastYear": 2014,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
     "Independent"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-jimmy-houlihan",
@@ -316429,11 +316501,12 @@
     "Joe",
     "Fox"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     109607,
     127631,
-    128682
+    128682,
+    174002
    ],
    "firstYear": 1974,
    "lastYear": 2024,
@@ -316446,7 +316519,7 @@
     "Fianna Fáil",
     "Fine Gael"
    ],
-   "sharedByPersons": 3
+   "sharedByPersons": 4
   },
   {
    "id": "n-joe-gallagher",
@@ -318000,11 +318073,11 @@
     "Joe",
     "Murray"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     138456
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -329889,7 +329962,7 @@
     "John",
     "King"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     157157
    ],
@@ -349925,6 +349998,7 @@
     "Fianna Fáil",
     "Fine Gael",
     "Independent",
+    "Independent Labour",
     "Irish Parliamentary"
    ],
    "sharedByPersons": 6
@@ -406580,6 +406654,27 @@
    ]
   },
   {
+   "id": "n-mairead-mullan",
+   "string": "Mairead Mullan",
+   "normalised": "mairead mullan",
+   "tokens": [
+    "Mairead",
+    "Mullan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174017
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ]
+  },
+  {
    "id": "n-mairead-nestor",
    "string": "Mairead Nestor",
    "normalised": "mairead nestor",
@@ -419020,13 +419115,13 @@
     "Martin",
     "Connolly"
    ],
-   "candidacies": 5,
+   "candidacies": 6,
    "persons": [
     107038,
     122099,
     157701
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 2024,
    "bodies": [
     "ireland-local",
@@ -422318,11 +422413,11 @@
     "Martin",
     "O'Connell"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     138497
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -424033,6 +424128,27 @@
    ]
   },
   {
+   "id": "n-mary-bennett",
+   "string": "Mary Bennett",
+   "normalised": "mary bennett",
+   "tokens": [
+    "Mary",
+    "Bennett"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174009
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ]
+  },
+  {
    "id": "n-mary-bergin",
    "string": "Mary Bergin",
    "normalised": "mary bergin",
@@ -424369,7 +424485,7 @@
     "Mary",
     "Byrne"
    ],
-   "candidacies": 6,
+   "candidacies": 7,
    "persons": [
     109998,
     138500,
@@ -426401,6 +426517,27 @@
     "SDLP"
    ],
    "sharedByPersons": 2
+  },
+  {
+   "id": "n-mary-keogh",
+   "string": "Mary Keogh",
+   "normalised": "mary keogh",
+   "tokens": [
+    "Mary",
+    "Keogh"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174018
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ]
   },
   {
    "id": "n-mary-kerr-conlon",
@@ -428453,18 +428590,22 @@
     "Mary",
     "Rodgers"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    106402
+    106402,
+    174012
    ],
-   "firstYear": 1997,
+   "firstYear": 1979,
    "lastYear": 1997,
    "bodies": [
+    "ireland-local",
     "local-government"
    ],
    "parties": [
+    "Irish Labour",
     "SDLP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-mary-rose-desmond",
@@ -439354,7 +439495,7 @@
     "Michael",
     "Higgins"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     100313
    ],
@@ -445862,12 +446003,12 @@
     "Michael",
     "Leahy"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     102017,
     118211
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 2024,
    "bodies": [
     "dail-eireann",
@@ -450195,7 +450336,7 @@
     "Michael",
     "hUiginn"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     131307
    ],
@@ -471843,6 +471984,27 @@
    ]
   },
   {
+   "id": "n-noel-heaney",
+   "string": "Noel Heaney",
+   "normalised": "noel heaney",
+   "tokens": [
+    "Noel",
+    "Heaney"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174004
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ]
+  },
+  {
    "id": "n-noel-heavey",
    "string": "Noel Heavey",
    "normalised": "noel heavey",
@@ -481468,7 +481630,7 @@
     "warrenpoint-urban-district-council"
    ],
    "parties": [
-    "Independent Labour"
+    "Irish Labour"
    ],
    "sharedByPersons": 2
   },
@@ -492707,6 +492869,27 @@
    ]
   },
   {
+   "id": "n-padraig-conneely-2",
+   "string": "Pádraig Conneely",
+   "normalised": "padraig conneely",
+   "tokens": [
+    "Pádraig",
+    "Conneely"
+   ],
+   "candidacies": 1,
+   "persons": [
+    118800
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fine Gael"
+   ]
+  },
+  {
    "id": "n-padraig-cosgrove",
    "string": "Padraig Cosgrove",
    "normalised": "padraig cosgrove",
@@ -494894,12 +495077,12 @@
     "Paschal",
     "Walsh"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     156032
    ],
    "firstYear": 1967,
-   "lastYear": 1974,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ],
@@ -497504,18 +497687,21 @@
     "Pat",
     "McNamara"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    122286
+    122286,
+    174003
    ],
-   "firstYear": 1991,
+   "firstYear": 1979,
    "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
+    "Fine Gael",
     "Independent"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-pat-mcnamee",
@@ -500193,7 +500379,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Nationalist Party"
+   ]
   },
   {
    "id": "n-patrick-arthur",
@@ -506550,6 +506738,7 @@
    ],
    "parties": [
     "Fianna Fáil",
+    "Independent Labour",
     "Nationalist Party",
     "No party recorded",
     "Sinn Féin"
@@ -527445,7 +527634,7 @@
     "Peter",
     "Kenny"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     124918,
     131830,
@@ -609127,11 +609316,11 @@
     "Sheila",
     "Jordan"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     173977
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -635907,11 +636096,11 @@
     "Thomas",
     "Browne"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     138611
    ],
-   "firstYear": 1985,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -650875,6 +651064,7 @@
    ],
    "parties": [
     "Clann na Talmhan",
+    "Irish Labour",
     "Sinn Féin"
    ],
    "sharedByPersons": 3
@@ -652567,13 +652757,13 @@
     "Thomas",
     "Tierney"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     110831,
     156918
    ],
    "firstYear": 1967,
-   "lastYear": 1969,
+   "lastYear": 1979,
    "bodies": [
     "dail-eireann",
     "ireland-local"
@@ -661389,6 +661579,27 @@
    ]
   },
   {
+   "id": "n-tom-monaghan",
+   "string": "Tom Monaghan",
+   "normalised": "tom monaghan",
+   "tokens": [
+    "Tom",
+    "Monaghan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174010
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fine Gael"
+   ]
+  },
+  {
    "id": "n-tom-moore",
    "string": "Tom Moore",
    "normalised": "tom moore",
@@ -665433,7 +665644,7 @@
     "Tony",
     "Coffey"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     110880,
     130969
@@ -689374,6 +689585,27 @@
    ],
    "parties": [
     "Home Rule"
+   ]
+  },
+  {
+   "id": "n-walter-regan",
+   "string": "Walter Regan",
+   "normalised": "walter regan",
+   "tokens": [
+    "Walter",
+    "Regan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174008
+   ],
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
    ]
   },
   {
@@ -723988,7 +724220,7 @@
    "id": "t-john",
    "token": "John",
    "names": 1977,
-   "candidacies": 6519,
+   "candidacies": 6520,
    "persons": 2901,
    "kind": "word",
    "identifying": false
@@ -724015,7 +724247,7 @@
    "id": "t-michael",
    "token": "Michael",
    "names": 756,
-   "candidacies": 2841,
+   "candidacies": 2844,
    "persons": 1153,
    "kind": "word",
    "identifying": false
@@ -724024,7 +724256,7 @@
    "id": "t-thomas",
    "token": "Thomas",
    "names": 966,
-   "candidacies": 2581,
+   "candidacies": 2583,
    "persons": 1261,
    "kind": "word",
    "identifying": false
@@ -724105,7 +724337,7 @@
    "id": "t-henry",
    "token": "Henry",
    "names": 421,
-   "candidacies": 1026,
+   "candidacies": 1027,
    "persons": 440,
    "kind": "word",
    "identifying": false
@@ -724114,7 +724346,7 @@
    "id": "t-martin",
    "token": "Martin",
    "names": 323,
-   "candidacies": 908,
+   "candidacies": 910,
    "persons": 397,
    "kind": "word",
    "identifying": false
@@ -724131,9 +724363,9 @@
   {
    "id": "t-tom",
    "token": "Tom",
-   "names": 223,
-   "candidacies": 813,
-   "persons": 286,
+   "names": 224,
+   "candidacies": 814,
+   "persons": 287,
    "kind": "word",
    "identifying": false
   },
@@ -724150,7 +724382,7 @@
    "id": "t-peter",
    "token": "Peter",
    "names": 302,
-   "candidacies": 784,
+   "candidacies": 785,
    "persons": 389,
    "kind": "word",
    "identifying": false
@@ -724177,17 +724409,17 @@
    "id": "t-joe",
    "token": "Joe",
    "names": 196,
-   "candidacies": 747,
-   "persons": 252,
+   "candidacies": 749,
+   "persons": 253,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-mary",
    "token": "Mary",
-   "names": 262,
-   "candidacies": 719,
-   "persons": 310,
+   "names": 264,
+   "candidacies": 723,
+   "persons": 313,
    "kind": "word",
    "identifying": false
   },
@@ -724249,8 +724481,8 @@
    "id": "t-pat",
    "token": "Pat",
    "names": 173,
-   "candidacies": 585,
-   "persons": 228,
+   "candidacies": 586,
+   "persons": 229,
    "kind": "word",
    "identifying": false
   },
@@ -724384,7 +724616,7 @@
    "id": "t-byrne",
    "token": "Byrne",
    "names": 124,
-   "candidacies": 441,
+   "candidacies": 442,
    "persons": 181,
    "kind": "word",
    "identifying": false
@@ -724408,6 +724640,15 @@
    "identifying": false
   },
   {
+   "id": "t-walsh",
+   "token": "Walsh",
+   "names": 116,
+   "candidacies": 401,
+   "persons": 184,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-arthur",
    "token": "Arthur",
    "names": 148,
@@ -724426,20 +724667,11 @@
    "identifying": false
   },
   {
-   "id": "t-walsh",
-   "token": "Walsh",
-   "names": 116,
-   "candidacies": 400,
-   "persons": 184,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-gerry",
    "token": "Gerry",
-   "names": 112,
-   "candidacies": 397,
-   "persons": 134,
+   "names": 113,
+   "candidacies": 399,
+   "persons": 136,
    "kind": "word",
    "identifying": false
   },
@@ -724455,9 +724687,9 @@
   {
    "id": "t-noel",
    "token": "Noel",
-   "names": 143,
-   "candidacies": 381,
-   "persons": 157,
+   "names": 144,
+   "candidacies": 382,
+   "persons": 158,
    "kind": "word",
    "identifying": false
   },
@@ -724483,7 +724715,7 @@
    "id": "t-brendan",
    "token": "Brendan",
    "names": 123,
-   "candidacies": 350,
+   "candidacies": 351,
    "persons": 140,
    "kind": "word",
    "identifying": false
@@ -724546,7 +724778,7 @@
    "id": "t-o-connor",
    "token": "O'Connor",
    "names": 114,
-   "candidacies": 327,
+   "candidacies": 328,
    "persons": 158,
    "kind": "word",
    "identifying": false
@@ -724687,20 +724919,20 @@
    "identifying": false
   },
   {
+   "id": "t-tony",
+   "token": "Tony",
+   "names": 106,
+   "candidacies": 268,
+   "persons": 127,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-kevin",
    "token": "Kevin",
    "names": 129,
    "candidacies": 267,
    "persons": 143,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-tony",
-   "token": "Tony",
-   "names": 106,
-   "candidacies": 267,
-   "persons": 127,
    "kind": "word",
    "identifying": false
   },
@@ -724741,20 +724973,20 @@
    "identifying": false
   },
   {
+   "id": "t-browne",
+   "token": "Browne",
+   "names": 71,
+   "candidacies": 254,
+   "persons": 89,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mccarthy",
    "token": "McCarthy",
    "names": 79,
    "candidacies": 254,
    "persons": 102,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-browne",
-   "token": "Browne",
-   "names": 71,
-   "candidacies": 253,
-   "persons": 89,
    "kind": "word",
    "identifying": false
   },
@@ -724876,6 +725108,15 @@
    "identifying": false
   },
   {
+   "id": "t-jimmy",
+   "token": "Jimmy",
+   "names": 77,
+   "candidacies": 217,
+   "persons": 86,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-philip",
    "token": "Philip",
    "names": 99,
@@ -724903,20 +725144,11 @@
    "identifying": false
   },
   {
-   "id": "t-jimmy",
-   "token": "Jimmy",
-   "names": 77,
-   "candidacies": 215,
-   "persons": 85,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-billy",
    "token": "Billy",
-   "names": 66,
-   "candidacies": 214,
-   "persons": 75,
+   "names": 67,
+   "candidacies": 215,
+   "persons": 76,
    "kind": "word",
    "identifying": false
   },
@@ -724957,6 +725189,15 @@
    "identifying": false
   },
   {
+   "id": "t-connolly",
+   "token": "Connolly",
+   "names": 75,
+   "candidacies": 212,
+   "persons": 96,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-donal",
    "token": "Donal",
    "names": 75,
@@ -724966,19 +725207,10 @@
    "identifying": false
   },
   {
-   "id": "t-connolly",
-   "token": "Connolly",
-   "names": 75,
-   "candidacies": 211,
-   "persons": 96,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-murray",
    "token": "Murray",
    "names": 87,
-   "candidacies": 211,
+   "candidacies": 212,
    "persons": 123,
    "kind": "word",
    "identifying": false
@@ -725113,7 +725345,7 @@
    "id": "t-o-connell",
    "token": "O'Connell",
    "names": 62,
-   "candidacies": 183,
+   "candidacies": 184,
    "persons": 75,
    "kind": "word",
    "identifying": false
@@ -725236,20 +725468,20 @@
    "identifying": false
   },
   {
+   "id": "t-higgins",
+   "token": "Higgins",
+   "names": 48,
+   "candidacies": 169,
+   "persons": 56,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-cecil",
    "token": "Cecil",
    "names": 62,
    "candidacies": 168,
    "persons": 70,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-higgins",
-   "token": "Higgins",
-   "names": 48,
-   "candidacies": 168,
-   "persons": 56,
    "kind": "word",
    "identifying": false
   },
@@ -725470,6 +725702,15 @@
    "identifying": false
   },
   {
+   "id": "t-walter",
+   "token": "Walter",
+   "names": 64,
+   "candidacies": 148,
+   "persons": 70,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-albert",
    "token": "Albert",
    "names": 61,
@@ -725493,15 +725734,6 @@
    "names": 38,
    "candidacies": 147,
    "persons": 52,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-walter",
-   "token": "Walter",
-   "names": 63,
-   "candidacies": 147,
-   "persons": 69,
    "kind": "word",
    "identifying": false
   },
@@ -725551,20 +725783,20 @@
    "identifying": false
   },
   {
+   "id": "t-kenny",
+   "token": "Kenny",
+   "names": 50,
+   "candidacies": 142,
+   "persons": 64,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-simpson",
    "token": "Simpson",
    "names": 53,
    "candidacies": 142,
    "persons": 66,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-kenny",
-   "token": "Kenny",
-   "names": 50,
-   "candidacies": 141,
-   "persons": 64,
    "kind": "word",
    "identifying": false
   },
@@ -725779,8 +726011,8 @@
    "id": "t-molloy",
    "token": "Molloy",
    "names": 48,
-   "candidacies": 131,
-   "persons": 48,
+   "candidacies": 132,
+   "persons": 49,
    "kind": "word",
    "identifying": false
   },
@@ -725875,20 +726107,20 @@
    "identifying": false
   },
   {
+   "id": "t-fox",
+   "token": "Fox",
+   "names": 44,
+   "candidacies": 124,
+   "persons": 58,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bt",
    "token": "bt",
    "names": 50,
    "candidacies": 124,
    "persons": 49,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-fox",
-   "token": "Fox",
-   "names": 44,
-   "candidacies": 123,
-   "persons": 57,
    "kind": "word",
    "identifying": false
   },
@@ -725974,6 +726206,15 @@
    "identifying": false
   },
   {
+   "id": "t-king",
+   "token": "King",
+   "names": 41,
+   "candidacies": 119,
+   "persons": 56,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-charlie",
    "token": "Charlie",
    "names": 31,
@@ -726006,15 +726247,6 @@
    "names": 40,
    "candidacies": 118,
    "persons": 54,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-king",
-   "token": "King",
-   "names": 41,
-   "candidacies": 118,
-   "persons": 56,
    "kind": "word",
    "identifying": false
   },
@@ -726055,18 +726287,18 @@
    "identifying": false
   },
   {
-   "id": "t-deirdre",
-   "token": "Deirdre",
-   "names": 49,
-   "candidacies": 114,
-   "persons": 49,
+   "id": "t-dillon",
+   "token": "Dillon",
+   "names": 39,
+   "candidacies": 115,
+   "persons": 50,
    "kind": "word",
    "identifying": false
   },
   {
-   "id": "t-dillon",
-   "token": "Dillon",
-   "names": 38,
+   "id": "t-deirdre",
+   "token": "Deirdre",
+   "names": 49,
    "candidacies": 114,
    "persons": 49,
    "kind": "word",
@@ -726208,6 +726440,15 @@
    "identifying": false
   },
   {
+   "id": "t-mchugh",
+   "token": "McHugh",
+   "names": 37,
+   "candidacies": 109,
+   "persons": 44,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-cathal",
    "token": "Cathal",
    "names": 41,
@@ -726217,11 +726458,11 @@
    "identifying": false
   },
   {
-   "id": "t-mchugh",
-   "token": "McHugh",
-   "names": 36,
-   "candidacies": 108,
-   "persons": 43,
+   "id": "t-mullan",
+   "token": "Mullan",
+   "names": 43,
+   "candidacies": 107,
+   "persons": 49,
    "kind": "word",
    "identifying": false
   },
@@ -726249,15 +726490,6 @@
    "names": 37,
    "candidacies": 106,
    "persons": 50,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mullan",
-   "token": "Mullan",
-   "names": 42,
-   "candidacies": 106,
-   "persons": 48,
    "kind": "word",
    "identifying": false
   },
@@ -726631,6 +726863,15 @@
    "identifying": false
   },
   {
+   "id": "t-rodgers",
+   "token": "Rodgers",
+   "names": 27,
+   "candidacies": 94,
+   "persons": 29,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-woods",
    "token": "Woods",
    "names": 43,
@@ -726690,15 +726931,6 @@
    "names": 33,
    "candidacies": 93,
    "persons": 35,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-rodgers",
-   "token": "Rodgers",
-   "names": 27,
-   "candidacies": 93,
-   "persons": 28,
    "kind": "word",
    "identifying": false
   },
@@ -727432,6 +727664,15 @@
    "identifying": false
   },
   {
+   "id": "t-bennett",
+   "token": "Bennett",
+   "names": 32,
+   "candidacies": 75,
+   "persons": 31,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-clements",
    "token": "Clements",
    "names": 38,
@@ -727482,15 +727723,6 @@
    "names": 27,
    "candidacies": 75,
    "persons": 26,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-bennett",
-   "token": "Bennett",
-   "names": 31,
-   "candidacies": 74,
-   "persons": 30,
    "kind": "word",
    "identifying": false
   },
@@ -727729,6 +727961,15 @@
    "identifying": false
   },
   {
+   "id": "t-jordan",
+   "token": "Jordan",
+   "names": 30,
+   "candidacies": 70,
+   "persons": 33,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-kearney",
    "token": "Kearney",
    "names": 38,
@@ -727824,15 +728065,6 @@
    "names": 29,
    "candidacies": 68,
    "persons": 31,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-jordan",
-   "token": "Jordan",
-   "names": 29,
-   "candidacies": 68,
-   "persons": 32,
    "kind": "word",
    "identifying": false
   },
@@ -727972,6 +728204,15 @@
    "identifying": false
   },
   {
+   "id": "t-monaghan",
+   "token": "Monaghan",
+   "names": 30,
+   "candidacies": 66,
+   "persons": 37,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-of",
    "token": "of",
    "names": 22,
@@ -728008,11 +728249,20 @@
    "identifying": false
   },
   {
-   "id": "t-monaghan",
-   "token": "Monaghan",
-   "names": 29,
+   "id": "t-fintan",
+   "token": "Fintan",
+   "names": 20,
    "candidacies": 65,
-   "persons": 36,
+   "persons": 23,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-leahy",
+   "token": "Leahy",
+   "names": 24,
+   "candidacies": 65,
+   "persons": 32,
    "kind": "word",
    "identifying": false
   },
@@ -728067,15 +728317,6 @@
    "names": 28,
    "candidacies": 64,
    "persons": 37,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-leahy",
-   "token": "Leahy",
-   "names": 24,
-   "candidacies": 64,
-   "persons": 32,
    "kind": "word",
    "identifying": false
   },
@@ -728175,15 +728416,6 @@
    "names": 25,
    "candidacies": 62,
    "persons": 31,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-fintan",
-   "token": "Fintan",
-   "names": 20,
-   "candidacies": 62,
-   "persons": 23,
    "kind": "word",
    "identifying": false
   },
@@ -728386,6 +728618,15 @@
    "identifying": false
   },
   {
+   "id": "t-tierney",
+   "token": "Tierney",
+   "names": 20,
+   "candidacies": 60,
+   "persons": 22,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-weir",
    "token": "Weir",
    "names": 25,
@@ -728436,15 +728677,6 @@
    "names": 25,
    "candidacies": 59,
    "persons": 21,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-tierney",
-   "token": "Tierney",
-   "names": 20,
-   "candidacies": 59,
-   "persons": 22,
    "kind": "word",
    "identifying": false
   },
@@ -728508,6 +728740,15 @@
    "names": 27,
    "candidacies": 58,
    "persons": 28,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-coffey",
+   "token": "Coffey",
+   "names": 23,
+   "candidacies": 57,
+   "persons": 25,
    "kind": "word",
    "identifying": false
   },
@@ -728589,15 +728830,6 @@
    "names": 24,
    "candidacies": 56,
    "persons": 19,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-coffey",
-   "token": "Coffey",
-   "names": 23,
-   "candidacies": 56,
-   "persons": 25,
    "kind": "word",
    "identifying": false
   },
@@ -728755,6 +728987,15 @@
    "identifying": false
   },
   {
+   "id": "t-keogh",
+   "token": "Keogh",
+   "names": 23,
+   "candidacies": 54,
+   "persons": 26,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-niamh",
    "token": "Niamh",
    "names": 27,
@@ -728872,15 +729113,6 @@
    "identifying": false
   },
   {
-   "id": "t-keogh",
-   "token": "Keogh",
-   "names": 22,
-   "candidacies": 53,
-   "persons": 25,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-mac",
    "token": "Mac",
    "names": 33,
@@ -728904,6 +729136,15 @@
    "names": 14,
    "candidacies": 53,
    "persons": 16,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-anna",
+   "token": "Anna",
+   "names": 26,
+   "candidacies": 52,
+   "persons": 26,
    "kind": "word",
    "identifying": false
   },
@@ -728994,15 +729235,6 @@
    "names": 13,
    "candidacies": 52,
    "persons": 14,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-anna",
-   "token": "Anna",
-   "names": 25,
-   "candidacies": 51,
-   "persons": 25,
    "kind": "word",
    "identifying": false
   },
@@ -729304,6 +729536,15 @@
    "identifying": false
   },
   {
+   "id": "t-sheila",
+   "token": "Sheila",
+   "names": 31,
+   "candidacies": 49,
+   "persons": 31,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-delaney",
    "token": "Delaney",
    "names": 33,
@@ -729408,15 +729649,6 @@
    "names": 12,
    "candidacies": 48,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-sheila",
-   "token": "Sheila",
-   "names": 31,
-   "candidacies": 48,
-   "persons": 31,
    "kind": "word",
    "identifying": false
   },
@@ -729543,6 +729775,15 @@
    "names": 13,
    "candidacies": 47,
    "persons": 14,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcnamara",
+   "token": "McNamara",
+   "names": 28,
+   "candidacies": 47,
+   "persons": 32,
    "kind": "word",
    "identifying": false
   },
@@ -729723,15 +729964,6 @@
    "names": 21,
    "candidacies": 46,
    "persons": 20,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcnamara",
-   "token": "McNamara",
-   "names": 28,
-   "candidacies": 46,
-   "persons": 31,
    "kind": "word",
    "identifying": false
   },
@@ -730294,6 +730526,15 @@
    "identifying": false
   },
   {
+   "id": "t-coogan",
+   "token": "Coogan",
+   "names": 8,
+   "candidacies": 41,
+   "persons": 10,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-dixon",
    "token": "Dixon",
    "names": 18,
@@ -730834,6 +731075,15 @@
    "identifying": false
   },
   {
+   "id": "t-regan",
+   "token": "Regan",
+   "names": 17,
+   "candidacies": 39,
+   "persons": 26,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-ronan",
    "token": "Ronan",
    "names": 24,
@@ -730893,15 +731143,6 @@
    "names": 2,
    "candidacies": 38,
    "persons": 0,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-coogan",
-   "token": "Coogan",
-   "names": 8,
-   "candidacies": 38,
-   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -731059,15 +731300,6 @@
    "identifying": false
   },
   {
-   "id": "t-regan",
-   "token": "Regan",
-   "names": 16,
-   "candidacies": 38,
-   "persons": 25,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-webb",
    "token": "Webb",
    "names": 18,
@@ -731190,6 +731422,15 @@
    "names": 15,
    "candidacies": 37,
    "persons": 17,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-paschal",
+   "token": "Paschal",
+   "names": 9,
+   "candidacies": 37,
+   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -731361,15 +731602,6 @@
    "names": 10,
    "candidacies": 36,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-paschal",
-   "token": "Paschal",
-   "names": 9,
-   "candidacies": 36,
-   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -731680,6 +731912,15 @@
    "identifying": false
   },
   {
+   "id": "t-padraig",
+   "token": "Pádraig",
+   "names": 17,
+   "candidacies": 34,
+   "persons": 16,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-quinlan",
    "token": "Quinlan",
    "names": 14,
@@ -731896,18 +732137,18 @@
    "identifying": false
   },
   {
-   "id": "t-padraic",
-   "token": "Padraic",
-   "names": 15,
+   "id": "t-o-flaherty",
+   "token": "O'Flaherty",
+   "names": 16,
    "candidacies": 33,
-   "persons": 15,
+   "persons": 16,
    "kind": "word",
    "identifying": false
   },
   {
-   "id": "t-padraig",
-   "token": "Pádraig",
-   "names": 16,
+   "id": "t-padraic",
+   "token": "Padraic",
+   "names": 15,
    "candidacies": 33,
    "persons": 15,
    "kind": "word",
@@ -732121,6 +732362,15 @@
    "identifying": false
   },
   {
+   "id": "t-horan",
+   "token": "Horan",
+   "names": 16,
+   "candidacies": 32,
+   "persons": 17,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-hubert",
    "token": "Hubert",
    "names": 14,
@@ -732214,15 +732464,6 @@
    "id": "t-noreen",
    "token": "Noreen",
    "names": 15,
-   "candidacies": 32,
-   "persons": 16,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-o-flaherty",
-   "token": "O'Flaherty",
-   "names": 16,
    "candidacies": 32,
    "persons": 16,
    "kind": "word",
@@ -732355,11 +732596,11 @@
    "identifying": false
   },
   {
-   "id": "t-horan",
-   "token": "Horan",
-   "names": 16,
+   "id": "t-holland",
+   "token": "Holland",
+   "names": 13,
    "candidacies": 31,
-   "persons": 16,
+   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -732612,15 +732853,6 @@
    "names": 7,
    "candidacies": 30,
    "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-holland",
-   "token": "Holland",
-   "names": 13,
-   "candidacies": 30,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -734218,6 +734450,15 @@
    "identifying": false
   },
   {
+   "id": "t-mairead",
+   "token": "Mairead",
+   "names": 15,
+   "candidacies": 25,
+   "persons": 16,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mccrory",
    "token": "McCrory",
    "names": 15,
@@ -734560,15 +734801,6 @@
    "identifying": false
   },
   {
-   "id": "t-mairead",
-   "token": "Mairead",
-   "names": 14,
-   "candidacies": 24,
-   "persons": 15,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-moriarty",
    "token": "Moriarty",
    "names": 9,
@@ -734862,6 +735094,15 @@
    "names": 13,
    "candidacies": 23,
    "persons": 16,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-heaney",
+   "token": "Heaney",
+   "names": 14,
+   "candidacies": 23,
+   "persons": 13,
    "kind": "word",
    "identifying": false
   },
@@ -735204,15 +735445,6 @@
    "names": 12,
    "candidacies": 22,
    "persons": 14,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-heaney",
-   "token": "Heaney",
-   "names": 13,
-   "candidacies": 22,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -737224,6 +737456,15 @@
    "identifying": false
   },
   {
+   "id": "t-bridie",
+   "token": "Bridie",
+   "names": 11,
+   "candidacies": 18,
+   "persons": 12,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-britton",
    "token": "Britton",
    "names": 6,
@@ -737751,15 +737992,6 @@
    "names": 5,
    "candidacies": 17,
    "persons": 6,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-bridie",
-   "token": "Bridie",
-   "names": 11,
-   "candidacies": 17,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -740878,6 +741110,15 @@
    "identifying": false
   },
   {
+   "id": "t-conneely",
+   "token": "Conneely",
+   "names": 7,
+   "candidacies": 13,
+   "persons": 6,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-convery",
    "token": "Convery",
    "names": 6,
@@ -741756,15 +741997,6 @@
    "names": 6,
    "candidacies": 12,
    "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-conneely",
-   "token": "Conneely",
-   "names": 6,
-   "candidacies": 12,
-   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -743650,6 +743882,15 @@
    "identifying": false
   },
   {
+   "id": "t-brick",
+   "token": "Brick",
+   "names": 2,
+   "candidacies": 10,
+   "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bridgett",
    "token": "Bridgett",
    "names": 6,
@@ -743754,6 +743995,15 @@
    "names": 6,
    "candidacies": 10,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-claude",
+   "token": "Claude",
+   "names": 6,
+   "candidacies": 10,
+   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -745108,15 +745358,6 @@
    "identifying": false
   },
   {
-   "id": "t-brick",
-   "token": "Brick",
-   "names": 2,
-   "candidacies": 9,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-brunt",
    "token": "Brunt",
    "names": 5,
@@ -745221,15 +745462,6 @@
    "names": 4,
    "candidacies": 9,
    "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-claude",
-   "token": "Claude",
-   "names": 6,
-   "candidacies": 9,
-   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -761623,6 +761855,15 @@
    "identifying": false
   },
   {
+   "id": "t-huiginn",
+   "token": "hUiginn",
+   "names": 2,
+   "candidacies": 4,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-st",
    "token": "st",
    "names": 2,
@@ -766753,6 +766994,15 @@
    "identifying": false
   },
   {
+   "id": "t-toft",
+   "token": "Toft",
+   "names": 2,
+   "candidacies": 3,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-tomas",
    "token": "Tomás",
    "names": 3,
@@ -767098,15 +767348,6 @@
    "id": "t-zappone",
    "token": "Zappone",
    "names": 1,
-   "candidacies": 3,
-   "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-huiginn",
-   "token": "hUiginn",
-   "names": 2,
    "candidacies": 3,
    "persons": 2,
    "kind": "word",
@@ -775686,15 +775927,6 @@
    "names": 1,
    "candidacies": 2,
    "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-toft",
-   "token": "Toft",
-   "names": 2,
-   "candidacies": 2,
-   "persons": 2,
    "kind": "word",
    "identifying": false
   },
@@ -814548,6 +814780,16 @@
    ]
   },
   {
+   "nameId": "n-anna-mchugh",
+   "personId": 174005,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-anna-moore",
    "personId": 103063,
    "candidacies": 2,
@@ -827351,6 +827593,16 @@
    ]
   },
   {
+   "nameId": "n-billy-dillon",
+   "personId": 174006,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-billy-donaldson",
    "personId": 99012,
    "candidacies": 2,
@@ -829649,7 +829901,7 @@
   {
    "nameId": "n-brendan-holland",
    "personId": 133130,
-   "candidacies": 5,
+   "candidacies": 6,
    "firstYear": 1967,
    "lastYear": 1985,
    "bodies": [
@@ -833004,7 +833256,7 @@
   {
    "nameId": "n-bridie-o-flaherty",
    "personId": 157153,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1967,
    "lastYear": 1985,
    "bodies": [
@@ -846824,9 +847076,9 @@
   {
    "nameId": "n-claude-toft",
    "personId": 157164,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1967,
-   "lastYear": 1967,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -892448,7 +892700,7 @@
   {
    "nameId": "n-fintan-coogan",
    "personId": 112295,
-   "candidacies": 15,
+   "candidacies": 18,
    "firstYear": 1967,
    "lastYear": 2004,
    "bodies": [
@@ -912626,6 +912878,16 @@
    ]
   },
   {
+   "nameId": "n-gerry-jordan",
+   "personId": 174013,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-gerry-kelly",
    "personId": 4594,
    "candidacies": 12,
@@ -912994,6 +913256,16 @@
    "lastYear": 2016,
    "bodies": [
     "dail-eireann"
+   ]
+  },
+  {
+   "nameId": "n-gerry-molloy",
+   "personId": 174007,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
    ]
   },
   {
@@ -922576,8 +922848,8 @@
   {
    "nameId": "n-henry-o-connor",
    "personId": 118847,
-   "candidacies": 3,
-   "firstYear": 1985,
+   "candidacies": 4,
+   "firstYear": 1979,
    "lastYear": 1999,
    "bodies": [
     "ireland-local"
@@ -968933,9 +969205,9 @@
   {
    "nameId": "n-jimmy-brick",
    "personId": 156030,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1974,
-   "lastYear": 1974,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -969292,6 +969564,16 @@
    "candidacies": 1,
    "firstYear": 2014,
    "lastYear": 2014,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-jimmy-horan",
+   "personId": 174001,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -971359,6 +971641,16 @@
    ]
   },
   {
+   "nameId": "n-joe-fox",
+   "personId": 174002,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-joe-gallagher",
    "personId": 121668,
    "candidacies": 1,
@@ -972234,8 +972526,8 @@
   {
    "nameId": "n-joe-murray",
    "personId": 138456,
-   "candidacies": 1,
-   "firstYear": 1985,
+   "candidacies": 2,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -980745,7 +981037,7 @@
   {
    "nameId": "n-john-f-king",
    "personId": 157157,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1967,
    "lastYear": 1985,
    "bodies": [
@@ -1026197,6 +1026489,16 @@
    ]
   },
   {
+   "nameId": "n-mairead-mullan",
+   "personId": 174017,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-mairead-nestor",
    "personId": 131557,
    "candidacies": 1,
@@ -1032537,8 +1032839,8 @@
   {
    "nameId": "n-martin-connolly",
    "personId": 122099,
-   "candidacies": 2,
-   "firstYear": 1985,
+   "candidacies": 3,
+   "firstYear": 1979,
    "lastYear": 1991,
    "bodies": [
     "ireland-local"
@@ -1034403,8 +1034705,8 @@
   {
    "nameId": "n-martin-o-connell",
    "personId": 138497,
-   "candidacies": 1,
-   "firstYear": 1985,
+   "candidacies": 2,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -1035390,6 +1035692,16 @@
    ]
   },
   {
+   "nameId": "n-mary-bennett",
+   "personId": 174009,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-mary-bergin",
    "personId": 121088,
    "candidacies": 1,
@@ -1035596,8 +1035908,8 @@
   {
    "nameId": "n-mary-byrne",
    "personId": 138500,
-   "candidacies": 1,
-   "firstYear": 1985,
+   "candidacies": 2,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -1036765,6 +1037077,16 @@
    ]
   },
   {
+   "nameId": "n-mary-keogh",
+   "personId": 174018,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-mary-kerr-conlon",
    "personId": 151714,
    "candidacies": 1,
@@ -1037893,6 +1038215,16 @@
    "lastYear": 1997,
    "bodies": [
     "local-government"
+   ]
+  },
+  {
+   "nameId": "n-mary-rodgers",
+   "personId": 174012,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
    ]
   },
   {
@@ -1044250,7 +1044582,7 @@
   {
    "nameId": "n-michael-d-higgins-2",
    "personId": 100313,
-   "candidacies": 4,
+   "candidacies": 5,
    "firstYear": 1974,
    "lastYear": 1985,
    "bodies": [
@@ -1048475,8 +1048807,8 @@
   {
    "nameId": "n-michael-leahy",
    "personId": 118211,
-   "candidacies": 4,
-   "firstYear": 1985,
+   "candidacies": 5,
+   "firstYear": 1979,
    "lastYear": 2004,
    "bodies": [
     "ireland-local"
@@ -1051663,7 +1051995,7 @@
   {
    "nameId": "n-michael-o-huiginn",
    "personId": 131307,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1979,
    "lastYear": 1979,
    "bodies": [
@@ -1063486,6 +1063818,16 @@
    ]
   },
   {
+   "nameId": "n-noel-heaney",
+   "personId": 174004,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-noel-heavey",
    "personId": 118711,
    "candidacies": 2,
@@ -1074746,6 +1075088,16 @@
    ]
   },
   {
+   "nameId": "n-padraig-conneely-2",
+   "personId": 118800,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-padraig-cosgrove",
    "personId": 128330,
    "candidacies": 3,
@@ -1075848,9 +1076200,9 @@
   {
    "nameId": "n-paschal-walsh",
    "personId": 156032,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1967,
-   "lastYear": 1974,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -1077442,6 +1077794,16 @@
    "candidacies": 1,
    "firstYear": 1991,
    "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-pat-mcnamara",
+   "personId": 174003,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -1096006,7 +1096368,7 @@
   {
    "nameId": "n-peter-kenny",
    "personId": 131830,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
@@ -1140991,8 +1141353,8 @@
   {
    "nameId": "n-sheila-jordan",
    "personId": 173977,
-   "candidacies": 1,
-   "firstYear": 1985,
+   "candidacies": 2,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -1154860,8 +1155222,8 @@
   {
    "nameId": "n-thomas-browne",
    "personId": 138611,
-   "candidacies": 1,
-   "firstYear": 1985,
+   "candidacies": 2,
+   "firstYear": 1979,
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
@@ -1165390,9 +1165752,9 @@
   {
    "nameId": "n-thomas-tierney",
    "personId": 156918,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1967,
-   "lastYear": 1967,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ]
@@ -1170383,6 +1170745,16 @@
    ]
   },
   {
+   "nameId": "n-tom-monaghan",
+   "personId": 174010,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-tom-moore",
    "personId": 49303,
    "candidacies": 6,
@@ -1172663,7 +1173035,7 @@
   {
    "nameId": "n-tony-coffey",
    "personId": 130969,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1974,
    "lastYear": 1979,
    "bodies": [
@@ -1185951,6 +1186323,16 @@
    "lastYear": 1872,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
+   ]
+  },
+  {
+   "nameId": "n-walter-regan",
+   "personId": 174008,
+   "candidacies": 1,
+   "firstYear": 1979,
+   "lastYear": 1979,
+   "bodies": [
+    "ireland-local"
    ]
   },
   {
