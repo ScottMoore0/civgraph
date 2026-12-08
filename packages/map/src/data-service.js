@@ -303,6 +303,12 @@ class DataService {
     return parent && parent !== id && this.getMapById(parent) ? parent : id;
   }
 
+  /** A statistic as a map, if its entry has been fetched (ensureStatistics). @param {string | null | undefined} id @returns {CatalogueMap | undefined} */
+  getStatistic(id) {
+    const entry = this.maps?.dataEntries?.find((e) => e.id === id);
+    return entry && dataEntryAsMap(entry);
+  }
+
   /**
    * Get a map by ID
    * Also searches within variants - if a variant is found, returns it merged with parent properties
@@ -319,9 +325,8 @@ class DataService {
     // Data entries — joined-CSV catalogue items that load a geography
     // and recolour by a numeric value. Returned with a synthetic
     // type marker so callers can branch.
-    const dataEntries = this.maps?.dataEntries || [];
-    const dataEntry = dataEntries.find(e => e.id === id);
-    if (dataEntry) return dataEntryAsMap(dataEntry);
+    const statistic = this.getStatistic(id);
+    if (statistic) return statistic;
 
     // Search within group variants and merge parent properties.
     for (const map of maps) {

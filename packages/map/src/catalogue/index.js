@@ -678,7 +678,7 @@ export class CatalogueNext {
   /** @param {string} id @returns {CatalogueMapRec} */
   rec(id) { return this.data.maps[id] || {}; }
   /** @param {string} id @returns {MapRecord | null} the record as the UI reads it (ui-controller-types.d.ts) */
-  full(id) { try { return /** @type {MapRecord | undefined} */ (dataService.getMapById(id)) || null; } catch { return null; } }
+  full(id) { try { return /** @type {MapRecord | undefined} */ (this.data?.maps[id]?.kind === 'statistic' ? dataService.getStatistic(id) : dataService.getMapById(id)) || null; } catch { return null; } }
   /**
    * A thumbnail, as the current pane draws it (same classes, so the same hover preview), but loaded
    * by observeThumbs: the current pane's loader watches the window, and the pane scrolls inside
@@ -1826,7 +1826,12 @@ export class CatalogueNext {
     btn.setAttribute('aria-expanded', String(open));
     const body = /** @type {HTMLElement | null | undefined} */ (btn.closest('.cn-shelf')?.querySelector('.cn-shelf__body'));
     if (body) setHidden(body, !open);
-    if (open && body) this.fitChips(body);
+    // A closed theme of the Statistics section has no rows drawn (view-maps.js shelfHtml).
+    if (open && body && !body.firstElementChild) {
+      const shelf = this.visibleShelves().find((x) => x.sh.id === id);
+      if (shelf) body.innerHTML = MapsView.flatHtml(this, shelf.subjects, shelf.sh);
+      this.afterDraw(body);
+    } else if (open && body) this.fitChips(body);
     this.saveStore();
   }
 
