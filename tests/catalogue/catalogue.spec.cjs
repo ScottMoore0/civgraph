@@ -47,7 +47,9 @@ const loaded = (page) => page.evaluate(() => window.__civgraphTest2.app.getLoade
 // Shelves start closed; most tests work inside them, so they start with every shelf open
 // (as a reader who had opened them this session) unless a test asks for the default.
 const ELECTION_SHELVES = ['dail', 'westminster', 'ni-devolved', 'ni-local', 'irish-local', 'pre-partition-local', 'european', 'referendum', 'presidential'];
-const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`)];
+// Every shelf's id, and every theme's: the Statistics section has a shelf for each (icons.js themeShelfId).
+const STATISTIC_THEMES = catalogue.subjects.find((s) => s.id === 'census-statistics').themes;
+const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_THEMES.map((t) => `statistics-${t.id}`)];
 const generals = catalogue.elections.filter((e) => e.kind !== 'by-election');
 // An election the election-bodies registry also lists under a second body has a row on that body's
 // shelf too (groups.alsoListed: the 1918 election on the Dáil and Westminster shelves).
@@ -641,14 +643,19 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   // Boundaries gathers its environment rows on one shelf; the key explains the chip dots.
   await expect(pane(page).locator('.cn-shelf__name', { hasText: /^Environment$/ })).toHaveCount(1);
   await expect(pane(page).locator('.cn-key')).toContainText('Incomplete');
-  // Historic lists its rows straight, as Statistics does.
+  // Historic lists its rows straight.
   await pane(page).locator('[data-cn-tab="historic"]').click();
   await expect(pane(page).locator('.cn-shelf__head, .cn-subject__head')).toHaveCount(0);
   await expect(pane(page).locator('.cn-row').first()).toBeVisible();
   // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
-  await expect(row(page, 'roads-and-traffic-psni-road-traffic-collisions')).toHaveCount(1);
+  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions keep theirs.
+  await expect(pane(page).locator('.cn-shelf__name')).toHaveText([...STATISTIC_THEMES.map((t) => t.name), 'Transport']);
+  const collisions = row(page, 'roads-and-traffic-psni-road-traffic-collisions');
+  await expect(collisions).toHaveCount(0);
+  await pane(page).locator('[data-cn-shelf="transport"]').click();
+  await expect(collisions).toBeVisible();
   // From there, a link to Provinces goes to Boundaries with its shelf and row open.
   await page.evaluate(() => { location.hash = 'cat=series/counties-provinces'; });
   await expect(pane(page).locator('[data-cn-tab="boundaries"]')).toHaveAttribute('aria-current', 'true');
@@ -1552,7 +1559,7 @@ const mapsIn = (s) => s.members.length + (s.local?.length || 0);
 test('N52 the Details page\'s Section line ends with the row\'s name when the row holds several maps, and only then', async ({ page }) => {
   const counties = catalogue.series.find((s) => s.id === 'counties-counties');
   const shelf = catalogue.shelves.find((s) => s.id === counties.shelf);
-  const single = catalogue.series.find((s) => s.id === 'census-statistics-median-age');
+  const single = catalogue.series.find((s) => s.subject === 'census-statistics' && mapsIn(s) === 1);
   expect(mapsIn(counties)).toBeGreaterThan(1);
   expect(mapsIn(single)).toBe(1);
   await open(page);
@@ -1562,7 +1569,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText('Statistics');
+  await expect(trail).toHaveText(`Statistics › ${STATISTIC_THEMES.find((t) => t.series.includes(single.id)).name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {

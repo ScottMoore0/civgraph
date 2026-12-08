@@ -89,17 +89,20 @@ test.describe('census statistic overlays', () => {
   });
 
   test('the statistics are fetched only when one is asked for', async ({ page }) => {
-    let fetched = 0;
-    page.on('request', (request) => { if (request.url().includes('/data-entries.json')) fetched += 1; });
+    const fetched = [];
+    page.on('request', (request) => { if (/data-entries\.json|database\/statistics\//.test(request.url())) fetched.push(new URL(request.url()).pathname); });
     await page.goto('/maps/');
     await page.waitForFunction(() => window.uiController?._catalogueNext?.seriesOfMap?.size, null, { timeout: 90000 });
     await page.waitForLoadState('networkidle');
-    expect(fetched).toBe(0);
+    expect(fetched).toEqual([]);
     await page.locator('[data-cn-tab="statistics"]').click();
+    await page.locator('[data-cn-shelf="statistics-age"]').click();
     const row = page.locator('[data-cn-series="census-statistics-median-age"]');
     await row.locator('[data-cn-act="details"]').click();
     await expect(page.locator('#catalogueDetailView')).toContainText('Small Area 2011');
-    expect(fetched).toBe(1);
+    // One small file of them (packages/core/src/statistic-files.mjs), never the whole list.
+    expect(fetched).toHaveLength(1);
+    expect(fetched[0]).toMatch(/^\/data\/database\/statistics\/\d{3}\.json$/);
   });
 
   test('clicking an area shows its value and the total it is a share of', async ({ page }) => {
@@ -160,6 +163,8 @@ test.describe('census statistic overlays', () => {
   test('a statistic on a grouped map is one map: four provinces, one legend, one switch', async ({ page }) => {
     // Made-up figures: each Electoral Division's OBJECTID, modulo 100.
     const id = 'roi-2022-made-up-ed';
+    // With its small file missing, the map reads the whole list instead.
+    await page.route('**/data/database/statistics/*.json', (route) => route.fulfill({ status: 404 }));
     await page.route('**/data/database/data-entries.json*', async (route) => {
       const doc = await (await route.fetch()).json();
       doc.dataEntries.push({
