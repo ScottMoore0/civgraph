@@ -68,6 +68,12 @@ export default definePlugin({
       outputs: [...LARNE_TILED.flatMap(([file, mapId]) => [file, `${CACHE}/${mapId}.fgb`]), ...LARNE_DISTRICTS.map((name) => `data/maps/${name}_v2.fgb`)],
       needs: [`${ED}/NI_DEDs_1930_v2.fgb`],
     },
+    'county-eds-1911-ids': {
+      title: 'Give the 122 county electoral divisions of 1911 without an id one of their own',
+      argv: ['python', 'scripts/ingest/tailte-osi/county_eds_1911_ids.py', '--src-dir', '{input:srcDir}'],
+      outputs: [`${ED}/County_Electoral_Divisions_1911_v3.fgb`, `${CACHE}/county-ed-1911.fgb`],
+      needs: [`${ED}/County_Electoral_Divisions_1911_v2.fgb`],
+    },
     'county-eds-1924': {
       title: 'Draw the county electoral divisions of the December 1923 schemes from the 1930 DEDs',
       argv: ['python', 'scripts/ingest/tailte-osi/ni_county_eds_1924.py'],
