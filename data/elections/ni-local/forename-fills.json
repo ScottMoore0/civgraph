@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3020,
+  "filled": 3019,
   "reviewed": 1291
  },
  "fills": {
@@ -2264,7 +2264,7 @@
    "I. G. Hawthorne": {
     "first": "Isaac",
     "rule": "same-person-forename",
-    "personId": 135575,
+    "personId": 103807,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/armagh-county-council/1949-06-02/breagh.json",
@@ -11074,7 +11074,7 @@
    "R. M'Bride, M.P.": {
     "first": "Robert",
     "rule": "same-person-forename",
-    "personId": 144348,
+    "personId": 103933,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/banbridge-rural-district-council/1924-06-05/loughans.json",
@@ -11230,7 +11230,7 @@
    "R. M'Bride, M.P.": {
     "first": "Robert",
     "rule": "same-person-forename",
-    "personId": 144348,
+    "personId": 103933,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/banbridge-rural-district-council/1924-06-05/loughans.json",
@@ -11605,7 +11605,7 @@
    "R. M'Bride": {
     "first": "Robert",
     "rule": "same-person-forename",
-    "personId": 144348,
+    "personId": 103933,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/banbridge-rural-district-council/1924-06-05/loughans.json",
@@ -13784,7 +13784,7 @@
    "J. Dobson": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 141543,
+    "personId": 104910,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/banbridge-urban-district-council/1964-05-20/west-ward.json",
@@ -14339,7 +14339,7 @@
    "T. Bailie": {
     "first": "Thomas",
     "rule": "reviewed-same-person",
-    "personId": 135314,
+    "personId": 103866,
     "evidence": [
      {
       "name": "Thomas Bailie",
@@ -14551,7 +14551,7 @@
    "T. Bailie": {
     "first": "Thomas",
     "rule": "reviewed-newspaper",
-    "personId": 142377,
+    "personId": 103866,
     "evidence": []
    },
    "W. Malcolm": {
@@ -15694,7 +15694,7 @@
    "R. Byrne": {
     "first": "Richard",
     "rule": "same-person-forename",
-    "personId": 134912,
+    "personId": 104080,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1926-01-15/smithfield.json",
@@ -15777,7 +15777,7 @@
    "W. F. Neill": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 139703,
+    "personId": 106169,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1946-09-18/duncairn.json",
@@ -15840,7 +15840,7 @@
    "T. L. Cole": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 137591,
+    "personId": 103851,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1946-09-18/victoria.json",
@@ -15916,7 +15916,7 @@
    "Sir W. Neill": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 139703,
+    "personId": 106169,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1946-09-18/duncairn.json",
@@ -15937,7 +15937,7 @@
    "T. G. Henderson": {
     "first": "Thomas",
     "rule": "reviewed-same-ward-record",
-    "personId": 134393,
+    "personId": 103824,
     "evidence": [
      {
       "name": "Thomas G. Henderson",
@@ -15964,12 +15964,18 @@
    "W. R. Boyd": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 139115,
+    "personId": 103805,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1954-06-03/court.json",
       "name": "William Robinson Boyd",
       "year": 1954,
+      "ward": "court"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1964-05-20/court.json",
+      "name": "William R. Boyd",
+      "year": 1964,
       "ward": "court"
      }
     ]
@@ -16048,7 +16054,7 @@
    "T. L. Cole": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 137591,
+    "personId": 103851,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1946-09-18/victoria.json",
@@ -16192,7 +16198,7 @@
    "T. Henderson": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 134393,
+    "personId": 103824,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1961-05-17/shankill.json",
@@ -16242,7 +16248,7 @@
    "C. McCullagh": {
     "first": "Crawford",
     "rule": "same-person-forename",
-    "personId": 134804,
+    "personId": 103925,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1923-01-15/cromac.json",
@@ -16514,23 +16520,10 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1920-01-15/shankill.json": {
-   "S. Kyle": {
-    "first": "Samuel",
-    "rule": "same-person-forename",
-    "personId": 134925,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/shankill.json",
-      "name": "Samuel Kyle",
-      "year": 1923,
-      "ward": "shankill"
-     }
-    ]
-   },
    "T. Henderson": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 134393,
+    "personId": 103824,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/shankill.json",
@@ -17180,7 +17173,7 @@
    "R. J. R. Harcourt": {
     "first": "Robert",
     "rule": "same-person-forename",
-    "personId": 138807,
+    "personId": 104434,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1933-01-16/court.json",
@@ -17680,7 +17673,7 @@
    "R. J. R. Harcourt": {
     "first": "Robert",
     "rule": "same-person-forename",
-    "personId": 138807,
+    "personId": 104434,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1954-04-29/court.json",
@@ -18367,7 +18360,7 @@
    "W. R. Boyd": {
     "first": "William",
     "rule": "reviewed-same-person",
-    "personId": 139115,
+    "personId": 103805,
     "evidence": [
      {
       "name": "William Robinson Boyd",
@@ -18535,12 +18528,18 @@
    "W. R. Boyd": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 139115,
+    "personId": 103805,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1954-06-03/court.json",
       "name": "William Robinson Boyd",
       "year": 1954,
+      "ward": "court"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1964-05-20/court.json",
+      "name": "William R. Boyd",
+      "year": 1964,
       "ward": "court"
      }
     ]
@@ -18640,7 +18639,7 @@
    "J. Cardwell": {
     "first": "Joshua",
     "rule": "reviewed-same-person",
-    "personId": 134008,
+    "personId": 41302,
     "evidence": [
      {
       "name": "Joshua Cardwell",
@@ -19200,7 +19199,7 @@
    "J. Cardwell": {
     "first": "Joshua",
     "rule": "reviewed-same-person",
-    "personId": 134008,
+    "personId": 41302,
     "evidence": [
      {
       "name": "Joshua Cardwell",
@@ -20484,7 +20483,7 @@
    "E. Paisley": {
     "first": "Eileen",
     "rule": "reviewed-same-person",
-    "personId": 134145,
+    "personId": 6116,
     "evidence": [
      {
       "name": "Eileen Emily Paisley",
@@ -24494,7 +24493,7 @@
    "D. Hall Christie": {
     "first": "Daniel",
     "rule": "reviewed-same-person",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
       "name": "Daniel H. Christie",
@@ -24827,7 +24826,7 @@
    "D. Hall Christie": {
     "first": "Daniel",
     "rule": "reviewed-same-person",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
       "name": "Daniel H. Christie",
@@ -28941,7 +28940,7 @@
    "J. M. Andrews": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 143990,
+    "personId": 103912,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/down-county-council/1936-06-04/comber.json",
@@ -28971,7 +28970,7 @@
    "J. M. Andrews": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 143990,
+    "personId": 103912,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/down-county-council/1936-06-04/comber.json",
@@ -29178,7 +29177,7 @@
    "J. M. Andrews": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 143990,
+    "personId": 103912,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/down-county-council/1936-06-04/comber.json",
@@ -29426,7 +29425,7 @@
    "J. M. Andrews": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 143990,
+    "personId": 103912,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/down-county-council/1936-06-04/comber.json",
@@ -29876,7 +29875,7 @@
    "J. M. Andrews": {
     "first": "John",
     "rule": "same-person-forename",
-    "personId": 143990,
+    "personId": 103912,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/down-county-council/1936-06-04/comber.json",
@@ -49591,7 +49590,7 @@
    "D. H. Christie": {
     "first": "Daniel",
     "rule": "same-person-forename",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1924-05-30/coleraine.json",
@@ -49684,7 +49683,7 @@
    "D. H. Christie": {
     "first": "Daniel",
     "rule": "same-person-forename",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1924-05-30/coleraine.json",
@@ -49744,12 +49743,18 @@
    "D. H. Christie": {
     "first": "Daniel",
     "rule": "same-person-forename",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1924-05-30/coleraine.json",
       "name": "Daniel H. Christie",
       "year": 1924,
+      "ward": "coleraine"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1946-10-31/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1946,
       "ward": "coleraine"
      }
     ]
@@ -49801,12 +49806,24 @@
    "D. Hall Christie": {
     "first": "Daniel",
     "rule": "same-person-forename",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1946-10-31/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1946,
+      "ward": "coleraine"
+     },
      {
       "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1924-05-30/coleraine.json",
       "name": "Daniel H. Christie",
       "year": 1924,
+      "ward": "coleraine"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1949-06-02/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1949,
       "ward": "coleraine"
      }
     ]
@@ -49860,12 +49877,24 @@
    "D. Hall Christie": {
     "first": "Daniel",
     "rule": "same-person-forename",
-    "personId": 138954,
+    "personId": 137985,
     "evidence": [
      {
-      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1924-05-30/coleraine.json",
-      "name": "Daniel H. Christie",
-      "year": 1924,
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1946-10-31/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1946,
+      "ward": "coleraine"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1949-06-02/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1949,
+      "ward": "coleraine"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-council/1952-06-05/coleraine.json",
+      "name": "Daniel Hall Christie",
+      "year": 1952,
       "ward": "coleraine"
      }
     ]
@@ -59625,7 +59654,7 @@
    "H. K. M'Aleer": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-rural-district-council/1930-06-04/mullaghslin.json",
@@ -59691,7 +59720,7 @@
    "H. K. M'Aleer, M.P.": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-rural-district-council/1930-06-04/mullaghslin.json",
@@ -61211,7 +61240,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1929-01-15/south-ward.json",
@@ -61396,7 +61425,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1929-01-15/south-ward.json",
@@ -61553,7 +61582,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1939-05-15/west-ward.json",
@@ -61740,7 +61769,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1939-05-15/west-ward.json",
@@ -61956,7 +61985,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1939-05-15/west-ward.json",
@@ -69105,7 +69134,7 @@
    "H. K. M'Aleer": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/carrickmore.json",
@@ -69141,7 +69170,7 @@
    "T. J. S. Harbison": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 147069,
+    "personId": 103825,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/coagh.json",
@@ -69200,7 +69229,7 @@
    "H. K. M'Aleer": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/carrickmore.json",
@@ -69281,7 +69310,7 @@
    "H. K. M'Aleer": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/carrickmore.json",
@@ -69407,7 +69436,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/omagh-urban.json",
@@ -69485,7 +69514,7 @@
    "H. K. M'Aleer": {
     "first": "Hugh",
     "rule": "same-person-forename",
-    "personId": 144309,
+    "personId": 103960,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/carrickmore.json",
@@ -69515,7 +69544,7 @@
    "J. F. Gamble": {
     "first": "James",
     "rule": "same-person-forename",
-    "personId": 144177,
+    "personId": 104156,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1936-06-03/castlederg.json",
@@ -69719,7 +69748,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1949-06-02/omagh-urban.json",
@@ -70028,7 +70057,7 @@
    "A. E. Donnelly": {
     "first": "Alexander",
     "rule": "same-person-forename",
-    "personId": 138930,
+    "personId": 103852,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1949-06-02/omagh-urban.json",
@@ -70361,7 +70390,7 @@
    "T. C. Gormley": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 144256,
+    "personId": 65292,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1958-06-05/douglas.json",
@@ -70679,7 +70708,7 @@
    "T. C. Gormley": {
     "first": "Thomas",
     "rule": "same-person-forename",
-    "personId": 144256,
+    "personId": 65292,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1958-06-05/douglas.json",
