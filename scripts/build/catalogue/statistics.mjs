@@ -28,8 +28,8 @@ const areaRank = (areaType) => {
   return i < 0 ? AREA_ORDER.length : i;
 };
 
-const SCOPES = new Map([['ni', 'Northern Ireland'], ['roi', 'Republic of Ireland']]);
-const SHORT = new Map([['ni', 'NI'], ['roi', 'ROI']]);
+const SCOPES = new Map([['ni', 'Northern Ireland'], ['roi', 'Republic of Ireland'], ['ireland', 'Ireland']]);
+const SHORT = new Map([['ni', 'NI'], ['roi', 'ROI'], ['ireland', 'All-island']]);
 
 /** "2021", "1971–1981". @param {Statistic} e */
 const when = (e) => String(e.year || e.period || '');

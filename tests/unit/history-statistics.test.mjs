@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '../../packages/map/src/census-overlay.mjs';
-import { REPO_ROOT } from '@civgraph/registries/index.mjs';
+import { REPO_PATHS, REPO_ROOT } from '@civgraph/config/node';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
 const rowsOf = (name) => parseCsv(read(`data/census/derived/${name}`)).rows;
@@ -39,4 +39,43 @@ test('county populations: 32 counties, the published totals, Antrim, Down and Be
   const [antrim, down] = ['ANTRIM', 'DOWN'].map((c) => ({ ...rows.find((r) => r.COUNTY === c), COUNTY: '' }));
   assert.deepEqual(antrim, down);
   assert.equal(antrim.Population_1971, String(355716 + 311876 + 362082));
+});
+
+const PROVINCES = ['connacht', 'leinster', 'munster', 'ulster'];
+
+test('DEDs of 1911: every one on its map, once, and the totals of the census', () => {
+  const rows = rowsOf('ireland-1911-ded.csv');
+  assert.equal(rows.length, 3673);
+  const perProvince = PROVINCES.map((p) => rows.filter((r) => r[`fid_${p}`] !== ''));
+  assert.deepEqual(perProvince.map((own) => own.length), [646, 1016, 1072, 939]);
+  PROVINCES.forEach((p, i) => assert.equal(new Set(perProvince[i].map((r) => r[`fid_${p}`])).size, perProvince[i].length, p));
+  assert.equal(sum(rows, 'Population_1911'), 4390219);
+  assert.equal(['Catholic', 'ChurchOfIreland', 'Presbyterian', 'Methodist', 'OtherReligion'].reduce((n, c) => n + sum(rows, c), 0), 4390219);
+  assert.equal(rows.filter((r) => r.Population_1891 === '').length, 90);
+  assert.ok(rows.every((r) => (r.Population_1891 === '') === (r.Change_1891_1911_pct === '') && (r.Acres === '') === (r.People_per_km2 === '')), 'a missing figure stays blank');
+});
+
+test('DEDs of 1911: the row numbers still name the same DEDs in the map files', () => {
+  // civ_fid is the feature's row: a rebuilt map file with another order would move every figure.
+  // Munster and Connacht of 1911 have no feature index to check against.
+  const rows = rowsOf('ireland-1911-ded.csv');
+  const letters = (name) => name.toUpperCase().replace(/\s+/g, '');
+  for (const [key, index] of [['fid_ulster', 'eds-ulster-1911-vector'], ['fid_leinster', 'eds-leinster-1910-vector']]) {
+    const names = new Map(JSON.parse(read(`${path.dirname(REPO_PATHS.layerMetadata)}/feature-indexes/${index}.json`)).items.map((item) => [String(item.id), item.name]));
+    const moved = rows.filter((r) => r[key] !== '' && letters(names.get(r[key]) || '') !== letters(r.Geography));
+    assert.deepEqual(moved.map((r) => [r[key], r.Geography, names.get(r[key])]), [], index);
+  }
+  const larne = rows.filter((r) => r.DED === 'AM05001' || r.DED === 'AM14011');
+  assert.deepEqual(larne.map((r) => [r.Geography, r.Population_1911]), [['Larne', '8036'], ['Kilwaughter', '1876']]);
+});
+
+test('DEDs of 1926: one row a CSO_ID, and the totals of the census', () => {
+  const rows = rowsOf('roi-1926-ded.csv');
+  assert.equal(rows.length, 3046);
+  assert.equal(new Set(rows.map((r) => r.CSO_ID)).size, 3046);
+  assert.ok(rows.every((r) => /^\d{5}$/.test(r.CSO_ID)));
+  assert.equal(rows.flatMap((r) => r.DED.split(' ')).length, 3048);
+  assert.deepEqual(['Population_1911', 'Population_1926', 'Catholic', 'ChurchOfIreland', 'Irish_speakers_1926'].map((c) => sum(rows, c)), [3139688, 2971992, 2751269, 164215, 543511]);
+  assert.deepEqual(rows.filter((r) => r.DED.includes(' ')).map((r) => r.Geography).sort(), ['Blackrock and Douglas together', 'Howth Urban and Howth Rural together']);
+  assert.equal(rows.filter((r) => r.Irish_speakers_1911 === '' && r.Irish_speakers_change_points === '').length, 11);
 });
