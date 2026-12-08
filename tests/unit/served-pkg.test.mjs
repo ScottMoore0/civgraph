@@ -50,6 +50,7 @@ const SERVED = [
   'pkg/core/src/register-addresses.mjs',
   'pkg/core/src/seat-projection.mjs',
   'pkg/core/src/state-machine.mjs',
+  'pkg/core/src/statistic-source-slug.mjs',
   'pkg/core/src/stv-model.mjs',
   'pkg/core/src/stv-stages.mjs',
   'pkg/core/src/turnout.mjs',

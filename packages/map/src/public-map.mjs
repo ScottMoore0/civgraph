@@ -142,7 +142,7 @@ export function statisticCsvs(entry) {
 /**
  * The catalogue pane's document (data/catalogue/catalogue.json, scripts/build/catalogue/build-catalogue.mjs)
  * as far as the map figures read it.
- * @typedef {{ series?: Array<{ kind?: string, members?: Array<{ id?: string }>, local?: Array<{ id?: string }>, todo?: Array<{ id?: string }> }> }} CatalogueDocument
+ * @typedef {{ maps?: Record<string, { kind?: string }>, series?: Array<{ members?: Array<{ id?: string }>, local?: Array<{ id?: string }>, todo?: Array<{ id?: string }> }> }} CatalogueDocument
  */
 
 /**
@@ -152,19 +152,19 @@ export function statisticCsvs(entry) {
  * About said 909 by the rule above while the catalogue's sections added up to 820, because 139
  * of those maps are listed there as still to be added and 42 are kept out by the catalogue's
  * review, while the sections also hold maps the rule does not count (the 3D terrain and the point
- * clouds). The sections' own counts (packages/map/src/catalogue/index.js tabCounts), the Statistics
- * one left out, add up to this same number.
+ * clouds). The sections' own counts (packages/map/src/catalogue/index.js tabCounts),
+ * add up to this number and the statistics.
  *
  * scripts/build/build-site-stats.mjs computes the figure with this, and check:site-figures holds
  * every page that states it to that.
  *
- * The statistics (the series of kind 'Statistics') are counted apart since 8 Dec 2026 (owner):
+ * The statistics (the maps of kind 'statistic') are counted apart since 8 Dec 2026 (owner):
  * a statistic is drawn on a map and is not one, and there are twice as many of them.
  * @param {CatalogueDocument | null | undefined} catalogue
  * @returns {Set<string>}
  */
 export function catalogueMapIds(catalogue) {
-  return idsIn((catalogue?.series || []).filter((series) => series.kind !== 'Statistics'));
+  return shownIds(catalogue, (id) => catalogue?.maps?.[id]?.kind !== 'statistic');
 }
 
 /**
@@ -173,14 +173,14 @@ export function catalogueMapIds(catalogue) {
  * @returns {Set<string>}
  */
 export function catalogueStatisticIds(catalogue) {
-  return idsIn((catalogue?.series || []).filter((series) => series.kind === 'Statistics'));
+  return shownIds(catalogue, (id) => catalogue?.maps?.[id]?.kind === 'statistic');
 }
 
-/** @param {NonNullable<CatalogueDocument['series']>} list @returns {Set<string>} */
-function idsIn(list) {
+/** @param {CatalogueDocument | null | undefined} catalogue @param {(id: string) => boolean} wanted @returns {Set<string>} */
+function shownIds(catalogue, wanted) {
   const ids = new Set();
-  for (const series of list) {
-    for (const map of [...(series.members || []), ...(series.local || [])]) if (map?.id) ids.add(map.id);
+  for (const series of catalogue?.series || []) {
+    for (const map of [...(series.members || []), ...(series.local || [])]) if (map?.id && wanted(map.id)) ids.add(map.id);
   }
   return ids;
 }

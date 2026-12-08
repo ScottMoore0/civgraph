@@ -3,7 +3,7 @@
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { settle } from './state-machines.js';
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { statisticOfSourceSlug } from '../pkg/core/src/entity-slug-aliases.js';
+import { statisticOfSourceSlug } from '../pkg/core/src/statistic-source-slug.mjs';
 import { slugify } from '../pkg/core/src/format.js';
 import { PAGE_TYPE_IDS, PAGE_TYPES } from '../pkg/ui/src/page-types.mjs';
 import { listCsvAddress, listPage } from './browse-api.js';

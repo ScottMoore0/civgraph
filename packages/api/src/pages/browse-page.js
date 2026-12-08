@@ -74,7 +74,8 @@ import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
 import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
-import { resolveEntitySlugAlias, statisticOfSourceSlug } from '@civgraph/core/entity-slug-aliases.js';
+import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
+import { statisticOfSourceSlug } from '@civgraph/core/statistic-source-slug.mjs';
 import { retiredPersonTarget } from '@civgraph/core/retired-person-ids.mjs';
 import { SITE, binding } from '@civgraph/config';
 import { asStore } from '@civgraph/storage/d1.js';

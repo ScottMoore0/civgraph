@@ -207,7 +207,7 @@ const LABELS = {
 /** @type {Record<string, string>} */
 const PROVENANCE = {
   publicMaps: 'data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)',
-  statistics: "data/catalogue/catalogue.json :: the maps of the series of kind 'Statistics' (src/public-map.mjs catalogueStatisticIds)",
+  statistics: "data/catalogue/catalogue.json :: maps of kind 'statistic' (src/public-map.mjs catalogueStatisticIds)",
   mapsToBeAdded: 'data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)',
   electionContests: `${ELECTION_DIR}/*.json :: count of results[] across ${electionFiles} elections`,
   candidacies: `${ELECTION_DIR}/*.json :: total results[].candidates[] entries`,
