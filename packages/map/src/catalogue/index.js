@@ -899,7 +899,7 @@ export class CatalogueNext {
   seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
     if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
-    if (f.scope && s.scope !== f.scope && !s.scopes?.includes(f.scope)) return false;
+    if (f.scope && !(s.scopes || [s.scope]).includes(f.scope)) return false;
     if (!ignoreProviders && !passesProviders(this.providersOf(s), f.providers)) return false;
     if (!ignoreSection && s.kind !== KIND_OF_SECTION[this.section]) return false;
     if (!ignoreYears && this.yearRange('maps').narrowed && !s.members.some((m) => this.editionInYears(m.id))) return false;

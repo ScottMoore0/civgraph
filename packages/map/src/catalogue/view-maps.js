@@ -271,7 +271,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const single = actsOn === 'map';
   const open = drawable && c.expanded.has(s.id);
   // A row with no scope finds no short name.
-  const meta = [SCOPE_SHORT[/** @type {string} */ (s.scope)] || s.scope, span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
+  const meta = [(s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', '), span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
   // Dated editions of one map count "32 Counties · 6 editions" from the latest complete edition.
   const counted = rowCount(s, (id) => c.rec(id));
   const tally = [

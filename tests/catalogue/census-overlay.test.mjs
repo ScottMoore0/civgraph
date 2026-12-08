@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   classCounts, classIndexFor, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
-  overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor
+  overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
 } from '@civgraph/map/census-overlay.mjs';
 
 const entries = JSON.parse(readFileSync(new URL('../../data/database/data-entries.json', import.meta.url), 'utf8')).dataEntries;
@@ -108,6 +108,19 @@ test('a statistic on several boundary maps: one set of classes, each area counte
   assert.equal(overlayParts(byId('data-2021-no-car-lgd')).length, 1);
   assert.deepEqual(parseOverlayPartId(overlayPartId(entry.id, 'eds-munster-2022')), { entryId: entry.id, geography: 'eds-munster-2022' });
   assert.equal(parseOverlayPartId(entry.id), null);
+});
+
+test('a class that holds zero is grey, not the near-white of an area with no figure', () => {
+  const classes = overlayClasses({ ...byId('data-population-change-1971-1981-ward1972'), breaks: [-7, -5, -3] }, [-8, -6, -4, -2, 1]);
+  assert.equal(classes.at(-1).colour.toUpperCase(), '#BDBDBD');
+});
+
+test('a unit that opens the note goes on the legend, not in the notes', () => {
+  const entry = { ...byId('data-2021-no-car-lgd'), legendNote: 'Percentage points. Shared ownership is not included.', noFigureNote: undefined };
+  assert.equal(statisticUnit(entry), 'percentage points');
+  assert.deepEqual(statisticNotes(entry), ['Shared ownership is not included.']);
+  assert.deepEqual(statisticNotes({ legendNote: 'Percentage points.' }), []);
+  assert.deepEqual(statisticNotes({ legendNote: 'Per cent.' }), []);
 });
 
 test('figures either side of zero take the change ramp, neutral at zero', () => {

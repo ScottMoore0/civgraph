@@ -310,14 +310,14 @@
        "#8C510A",
        "#BF812D",
        "#DFC27D",
-       "#F5F5F5",
+       "#BDBDBD",
        "#80CDC1",
        "#35978F",
        "#01665E",
        "#003C30"
       ]
      },
-     "note": "The census overlay's ramps (src/census-overlay.mjs): Matplotlib samples, as the Leaflet loader had them (archive/leaflet/js/colour-palettes.js), less the repeated last stop three of them carried, which made the top two classes one colour. 'protestant-catholic' diverges: blue at 0 %, grey at 50 %, green at 100 %. 'change' diverges at zero, brown below and teal above (ColorBrewer BrBG, readable to colour-blind readers), for figures either side of zero."
+     "note": "The census overlay's ramps (src/census-overlay.mjs): Matplotlib samples, as the Leaflet loader had them (archive/leaflet/js/colour-palettes.js), less the repeated last stop three of them carried, which made the top two classes one colour. 'protestant-catholic' diverges: blue at 0 %, grey at 50 %, green at 100 %. 'change' diverges at zero, brown below and teal above (ColorBrewer BrBG, readable to colour-blind readers), with a grey middle that cannot be taken for an area with no figure, for figures either side of zero."
     },
     "censusNoData": {
      "value": "rgba(0,0,0,0)",
