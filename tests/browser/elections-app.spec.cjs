@@ -134,8 +134,12 @@ test.describe('Civgraph Elections', () => {
   // applies, counted from the page's own data (lib/limits.js electionCoverageLimits).
   test('coverage: partial elections say what is on file, with figures counted from the records', async ({ page }) => {
     // The Republic's local elections: N of M areas, or N where M is not on file.
-    await page.goto('/elections/ireland-local-1979-06-07/');
+    await page.goto('/elections/ireland-local-1974-06-18/');
     await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ of the \d+ local electoral areas that voted in this election\./);
+    // 1979 is complete since 8 Dec 2026 (152 areas), so it says nothing of the kind.
+    await page.goto('/elections/ireland-local-1979-06-07/');
+    await expect(page.locator('h1')).toContainText('1979');
+    await expect(page.locator('[data-limit="areas"]')).toHaveCount(0);
     await page.goto('/elections/ireland-local-1942-08-19/');
     await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ local electoral areas\. How many areas voted in this election is not on file\./);
     // STV contests with a poll but no stage-by-stage count (Dáil 1992; until
