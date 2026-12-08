@@ -82,7 +82,7 @@ test('every map says both years and both providers, and an estimate says so', ()
     const [ni, roi] = e.year === 2011 ? [2011, 2011] : [2021, 2022];
     assert.ok(e.legendNote.startsWith(`NISRA ${ni}, CSO ${roi}.`), e.id);
     assert.ok(e.source.title.includes(`NISRA, Census ${ni}`) && e.source.title.includes(`CSO, Census ${roi}`), e.id);
-    assert.equal(e.provider, 'NISRA and CSO');
+    assert.deepEqual(e.provider, ['NISRA', 'CSO']);
     assert.equal(Boolean(e.estimate), /estimate/.test(e.legendNote), e.id);
     if (e.estimate) assert.ok(e.year === 2011 && /lgd$|dea$/.test(e.id), e.id);
   }

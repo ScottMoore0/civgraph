@@ -298,7 +298,7 @@ def entry_for(topic, year, size, csvs, limits, domain, note, estimate):
     if topic.get('base'):
         out['denominator'] = {'column': topic['base'], 'label': topic['of']}
     out.update({'topic': topic['topic'], 'topicLabel': topic['label'], 'theme': topic['theme'], **when, 'areaType': area_type, 'jurisdiction': 'ireland',
-                'provider': 'NISRA and CSO', 'table': f"{topic['niTable'][year]}; {topic['roiTable']}", 'unit': topic['unit']})
+                'provider': ['NISRA', 'CSO'], 'table': f"{topic['niTable'][year]}; {topic['roiTable']}", 'unit': topic['unit']})
     if estimate:
         out['estimate'] = True
     return out
