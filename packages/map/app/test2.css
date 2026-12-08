@@ -4393,20 +4393,6 @@ body.test2-party-strip-open {
   border-left: 1px solid var(--border);
 }
 
-.test2-party-strip__note {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 5px;
-  padding-left: 4px;
-  white-space: nowrap;
-}
-
-.test2-party-strip__note .test2-map-legend__swatch {
-  min-width: 18px;
-  height: 14px;
-}
-
 .test2-party-strip__export {
   display: inline-flex;
   flex: 0 0 auto;
@@ -4426,6 +4412,39 @@ body.test2-party-strip-open {
 .test2-party-strip__export:hover,
 .test2-party-strip__export:focus-visible {
   border-color: var(--focus-ring);
+}
+
+.test2-party-strip__key .test2-map-legend__swatch {
+  min-width: 16px;
+  height: 12px;
+}
+
+/* A key and its notes, over the map above a strip (app/strip-popup.js; the top layer: nothing clips it). */
+.test2-statistic-key {
+  position: fixed;
+  inset: auto auto 0 0;
+  box-sizing: border-box;
+  width: min(300px, calc(100vw - 16px));
+  max-height: 60vh;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.test2-statistic-key__name {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.test2-statistic-key p {
+  margin: 4px 0;
 }
 
 @media (max-width: 768px) {

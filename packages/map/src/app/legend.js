@@ -8,7 +8,8 @@
 
 import layerTypes from '../../../registries/src/browser/layer-types.mjs';
 import uiController from '../ui-controller.js';
-import { partyStripHtml } from '../views/party-strip-view.mjs';
+import { electionNotesHtml, partyStripHtml } from '../views/party-strip-view.mjs';
+import { stripPopUp } from './strip-popup.js';
 
 // Layers with no vector features to colour, so no swatch: rasters, images, terrain and point
 // clouds (the layer-types registry's rasterSource and threeD types).
@@ -98,6 +99,8 @@ export class LegendMethods {
       strip.dataset['html'] = html;
       const list = strip.querySelector('.test2-party-strip__list');
       if (list) list.scrollLeft = scroll;
+      const key = /** @type {HTMLElement | null} */ (strip.querySelector('[data-election-notes]'));
+      key?.addEventListener('click', () => { if (model) stripPopUp('electionPartyStrip', electionNotesHtml(model), 'Map key', key); });
       this.bindMapImageExport(strip);
     }
     document.body.classList.add('test2-party-strip-open');

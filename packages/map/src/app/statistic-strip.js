@@ -5,6 +5,7 @@
  * wanted (legend.js), so a single boundary map pays nothing for it.
  */
 import uiController from '../ui-controller.js';
+import { stripPopUp } from './strip-popup.js';
 import { compareControlsHtml } from '../views/compare-controls.mjs';
 import { approximateNotesHtml, mapKeyHtml } from '../views/map-key.mjs';
 import { statisticKeyHtml, statisticStripHtml } from '../views/statistic-strip.mjs';
@@ -150,10 +151,6 @@ button.map-key__map { min-height: 28px; text-decoration: underline; text-underli
     & .compare-controls__series { display: none; }
   }
 }
-/* Its key and notes, over the map above the strip (the top layer: nothing clips it). */
-.test2-statistic-key { position: fixed; inset: auto auto 0 0; box-sizing: border-box; width: min(300px, calc(100vw - 16px)); max-height: 60vh; margin: 0; padding: 10px 12px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md); color: var(--text); font-size: 13px; line-height: 1.35; }
-.test2-statistic-key__name { margin: 0 0 4px; font-size: 14px; }
-.test2-statistic-key p { margin: 4px 0; }
 `;
 
 export class StatisticStrip {
@@ -287,7 +284,7 @@ export class StatisticStrip {
         fold: this.open && strip.offsetWidth < ONE_LINE ? () => this.fold(true) : null,
       });
       if (statisticKey) this.openKey(statisticKey, button);
-      if (button.hasAttribute('data-approximate-legend')) this.popUp(approximateNotesHtml(this.app.mapKey.approximate), 'Approximate boundary', button);
+      if (button.hasAttribute('data-approximate-legend')) stripPopUp('statisticStrip', approximateNotesHtml(this.app.mapKey.approximate), 'Approximate boundary', button);
     });
     // Its height follows its width and what it says; the map and the results pane follow it.
     let height = 0;
@@ -313,31 +310,6 @@ export class StatisticStrip {
   openKey(id, anchor) {
     const statistic = this.statistics.find((s) => s.id === id);
     // A browser without popovers has the same facts on the Details page.
-    if (statistic && !this.popUp(statisticKeyHtml(statistic), `${statistic.title}: key and notes`, anchor)) this.app.openMapDetails(id);
-  }
-
-  /** A small panel over the map, above the strip; false where the browser has none. @param {string} html @param {string} label @param {HTMLElement} [anchor] */
-  popUp(html, label, anchor) {
-    const strip = document.getElementById('statisticStrip');
-    const key = document.createElement('div');
-    if (!strip || !key.showPopover) return false;
-    key.className = 'test2-statistic-key';
-    key.popover = 'auto';
-    key.tabIndex = -1;
-    key.setAttribute('role', 'dialog');
-    key.setAttribute('aria-label', label);
-    key.innerHTML = html;
-    const at = strip.getBoundingClientRect();
-    key.style.left = `${at.left + 8}px`;
-    key.style.bottom = `${window.innerHeight - at.top + 6}px`;
-    key.addEventListener('toggle', (event) => {
-      if (/** @type {ToggleEvent} */ (event).newState !== 'closed') return;
-      if (key.contains(document.activeElement) || document.activeElement === document.body) (anchor?.isConnected ? anchor : /** @type {HTMLElement | null} */ (strip.querySelector('[data-statistic-key]')))?.focus({ preventScroll: true });
-      key.remove();
-    });
-    document.body.appendChild(key);
-    key.showPopover();
-    key.focus({ preventScroll: true });
-    return true;
+    if (statistic && !stripPopUp('statisticStrip', statisticKeyHtml(statistic), `${statistic.title}: key and notes`, anchor)) this.app.openMapDetails(id);
   }
 }

@@ -10,9 +10,6 @@ import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
 /** A party's colour in the map's Republic of Ireland palette (the registry's mapRoi part): each entry is [name, colour]. */
 const roi = (/** @type {string} */ party) => /** @type {string} */ ((partyPalettes.mapRoi.find(([name]) => name === party) || [party, MAP_COLOURS.partyGrey])[1]);
 
-/** The four parties of the results and trends samples. */
-const SAMPLE_PARTIES = [['fianna fail', 'Fianna Fáil'], ['sinn fein', 'Sinn Féin'], ['fine gael', 'Fine Gael'], ['labour', 'Labour Party']].map(([party = '', name = '']) => ({ party, name }));
-
 /**
  * The boundary maps' key (packages/map/src/views/map-key.mjs mapKeyHtml): two editions of one series
  * and an approximate stretch.
@@ -54,6 +51,9 @@ export const PARTY_STRIP_SAMPLE = {
   bars: false,
   electionMapId: 'election-dil-ireann-2024-11-29',
 };
+
+/** The four parties of the trends and transfers samples: the strip's largest. */
+const SAMPLE_PARTIES = (PARTY_STRIP_SAMPLE.groups[0]?.items ?? []).filter((item) => item.party !== 'independent').slice(0, 4);
 
 /**
  * The constituency hover card (packages/map/src/views/election-hover-card.mjs constituencyCardHtml): a

@@ -138,6 +138,10 @@ test('areas whose results are missing or incomplete are hatched, and the legend 
   for (const key of expected.slice(0, 5)) expect(state.hatch).toContain(JSON.stringify(key));
   const legend = await page.evaluate(() => window.__civgraphTest2.elections.legendModel());
   expect(legend.keyNotes.some((note) => note.kind === 'hatch' && /not available or incomplete/.test(note.text))).toBe(true);
+  // The strip's Key button says what the hatching means, over the map.
+  await page.locator('#electionPartyStrip [data-election-notes]').click();
+  await expect(page.getByRole('dialog', { name: 'Map key' })).toContainText('Results not available or incomplete');
+  await page.keyboard.press('Escape');
   // The pane opens a hatched area with its reason.
   await page.evaluate((key) => {
     const view = window.__civgraphTest2.elections.niLocal;

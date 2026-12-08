@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { partyStripGroup, partyStripHtml, partyChipText, partyStripCountLabel, legendCount } = await import('@civgraph/map/views/party-strip-view.mjs');
+const { electionNotesHtml, partyStripGroup, partyStripHtml, partyChipText, partyStripCountLabel, legendCount } = await import('@civgraph/map/views/party-strip-view.mjs');
 const { PARTY_STRIP_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
 
 const NAMES = { ff: ['FF', 'Fianna Fáil', '#66bb66'], sf: ['SF', 'Sinn Féin', '#326760'], fg: ['FG', 'Fine Gael', '#6699ff'], ind: ['Ind', 'Independent', '#dddddd'] };
@@ -75,13 +75,13 @@ test('a grouped entry: a labelled group a member', () => {
   assert.deepEqual([...html.matchAll(/test2-party-strip__group-label">([^<]+)</g)].map((m) => m[1]), ['Panel A', 'Panel B']);
 });
 
-test('the strip has the keys that are not a party: the colour scale first, the swatches last', () => {
+test('the strip has the keys that are not a party: the colour scale first, the rest behind a button', () => {
   const ramp = { title: 'Turnout', low: '35%', high: '80%', gradient: 'linear-gradient(90deg, red, blue)' };
   const notes = [{ kind: 'note', text: 'Deeper colour: a larger share of the vote' }, { kind: 'hatch', text: 'Results not available or incomplete', count: 2 }];
   const html = partyStripHtml({ ...PARTY_STRIP_SAMPLE, ramp, notes, coloured: 'Areas coloured by party holding the seats' });
   assert.match(html, /^<p class="test2-party-strip__ramp"><b>Turnout<\/b> <span>35%<\/span>/);
-  assert.ok(html.lastIndexOf('data-party=') < html.indexOf('Deeper colour'));
-  assert.match(html, /swatch--hatch" aria-hidden="true"><\/span><span>Results not available or incomplete<\/span> <span class="test2-party-strip__count">2</);
+  assert.match(html, /data-election-notes[^>]*>(?:<i class="test2-map-legend__swatch test2-map-legend__swatch--hatch" aria-hidden="true"><\/i>)<span>Key</);
+  assert.match(electionNotesHtml({ ...PARTY_STRIP_SAMPLE, notes }), /Results not available or incomplete<\/span><span class="test2-map-legend__count">2</);
   assert.match(html, /title="Areas coloured by party holding the seats\. One dot per seat/);
   // A scale with no seats: the scale and the download alone.
   const alone = partyStripHtml({ groups: [], ramp, seatDots: false, bars: false, electionMapId: 'x' });
