@@ -38,7 +38,7 @@ export const CATALOGUE_CSS = `
 
 /* Section bar: the current pane's, reused (.catalogue-flat__sections); counts and Tables added. */
 /* The five sections and the filter button share one line at every width (owner, 28 Nov 2026): side
-   by side with their counts on a pane over 660px, icon over name below that, names smaller below 330px;
+   by side with their counts on a pane over 690px, icon over name below that, names smaller below 330px;
    the counts go below 430px. Only a pane narrower still scrolls the row, the filter pinned at its end. */
 .cn-tabs.catalogue-flat__sections { margin: 8px 0 6px; display: flex; flex-wrap: nowrap; gap: 4px; overflow: visible; }
 .cn-tabs .cn-tab { flex: 1 1 auto; white-space: nowrap; justify-content: center; gap: 5px; padding: 6px 7px; }
@@ -54,7 +54,7 @@ export const CATALOGUE_CSS = `
   box-shadow: 0 0 0 2px var(--cn-raised); font-variant-numeric: tabular-nums; }
 /* A phone or a narrow pane: all five sections on one row, icon over the section's name. A pane too
    narrow even for that scrolls the row sideways rather than squeeze a label. */
-@container (max-width: 660px) {
+@container (max-width: 690px) {
   .cn-tabs.catalogue-flat__sections { overflow-x: auto; scrollbar-width: none; gap: 3px; margin: 4px 0; padding: 3px; }
   .cn-tabs.catalogue-flat__sections::-webkit-scrollbar { display: none; }
   .cn-tabs .cn-tab.catalogue-flat__section-tab { flex: 1 0 auto; flex-direction: column; gap: 3px; min-height: 42px; padding: 4px 3px; font-size: 11px; }

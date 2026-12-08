@@ -105,3 +105,11 @@ test('search finds a subject by everyday words, and Details lists its areas in o
     await expect(card(page, id).first(), words).toBeVisible({ timeout: 15000 });
   }
 });
+
+test('a link to a statistic\'s Details opens it before the catalogue has loaded', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.route(/data\/catalogue\/catalogue[^/]*\.json/, async (route) => { await new Promise((done) => { setTimeout(done, 4000); }); await route.continue(); });
+  await page.goto('/maps/#detail=data-2021-religion-catholic-lgd');
+  await expect(page.locator('#catalogueDetailView [data-statistic-ranks]')).toBeVisible({ timeout: 60000 });
+  await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText('Religion: Catholic, NI 2021, by council', { timeout: 30000 });
+});

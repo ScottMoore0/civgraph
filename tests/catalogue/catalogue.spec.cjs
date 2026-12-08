@@ -1226,7 +1226,7 @@ test('N42 the Details page: its actions, and no Style, Data File or Keywords', a
   const fgb = emptyFlatGeobuf({ COUNTY: 'Stand-in' });
   await page.route('https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-ireland-vector-test.pmtiles*', (r) => fulfillBytes(r, archive));
   await page.route('https://data.civgraph.net/data/maps/baronies-parishes/Counties_Ireland.fgb*', (r) => fulfillBytes(r, fgb));
-  await page.route('https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson*', (r) => r.fulfill({ contentType: 'application/geo+json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' }));
+  await page.route('https://data.civgraph.net/data/maps/labels/counties-ireland-vector*.labels.geojson*', (r) => r.fulfill({ contentType: 'application/geo+json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' }));
   // A stand-in's response has no server address; one from the network has.
   const answered = [];
   page.on('response', (response) => {

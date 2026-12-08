@@ -104,6 +104,7 @@ export class MapDetailsMethods {
         // ("Ireland" under "Townlands": Phelim Birch's review, owner-approved 20 Nov 2026). The
         // classic pane, a map in no row, and a page drawn before the catalogue has loaded (it is
         // drawn again then) keep the map's own record.
+        const drawnCatalogue = nextCatalogue && this._catalogueNext?.data ? this._catalogueNext : null;
         const names = nextCatalogue ? this._catalogueNext?.detailNames?.(map.id) || null : null;
         const title = names?.title || map.name;
         const color = names?.colour || map.style?.color || MAP_COLOURS.swatch;
@@ -226,7 +227,7 @@ export class MapDetailsMethods {
 
             ${descriptionHtml}
 
-            ${nextCatalogue && this._catalogueNext?.detailActionsHtml ? this._catalogueNext.detailActionsHtml(map.id) : this.renderMapActionStrip(map, {
+            ${drawnCatalogue?.detailActionsHtml ? drawnCatalogue.detailActionsHtml(map.id) : this.renderMapActionStrip(map, {
             isLoaded,
             isVisible: this.onCheckMapVisible ? this.onCheckMapVisible(map.id) : isLoaded,
             buttonSize: 'sm',
@@ -292,7 +293,7 @@ export class MapDetailsMethods {
             backLink.addEventListener('click', () => this.showCatalogueListView());
         }
 
-        if (nextCatalogue && this._catalogueNext?.bindDetailActions) this._catalogueNext.bindDetailActions(/** @type {HTMLElement | null} */ (detailView.querySelector('[data-cn-detail-actions]')));
+        if (drawnCatalogue?.bindDetailActions) drawnCatalogue.bindDetailActions(/** @type {HTMLElement | null} */ (detailView.querySelector('[data-cn-detail-actions]')));
         else this.bindMapActionStrip(detailView, map, { activeClassTarget: detailView, variantsHost: detailView });
 
         // The variants and members listed are the map's parts, which have no pages of their own
