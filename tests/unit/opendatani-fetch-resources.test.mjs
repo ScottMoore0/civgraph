@@ -37,6 +37,7 @@ test('refusals are told apart from missing files', () => {
 
 test('an ArcGIS hub "being generated" note is not taken for the export', () => {
   assert.equal(isPendingExport('{"message":"Up to date download file is being generated. Please check back again later.","status":"InProgress"}'), true);
+  assert.equal(isPendingExport('{"message":"Up to date download file is being generated. Please check back again later.","status":"Pending"}'), true);
   assert.equal(isPendingExport('{"type":"FeatureCollection","features":[]}'), false);
   assert.equal(isPendingExport('a,b\n1,2\n'), false);
 });

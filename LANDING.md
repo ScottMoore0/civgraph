@@ -9,7 +9,7 @@ Branch `w52-odni-fetch`, based on main 2da787bde4. Report: `D:/civgraph-intake/w
 - `scripts/ingest/opendatani/plugin.mjs`: a `fetch-resources` step (network), the OpenDataNI source, `resource-files.mjs` as a helper.
 - `scripts/intake/tsconfig.json`: both new files join the strict intake type check.
 - `opendatani-fetch-resources.test.mjs` (unit): two resources whose URLs end in the same `data.csv` are fetched from a local server into two files with their own contents and sidecars; an ArcGIS hub "being generated" note is not kept as the file; a 403 stops the host (the next row on it is not requested); a rerun holds without asking again; naming and refusal cases.
-- An ArcGIS hub export that answers `{"status":"InProgress", ...}` instead of the file is recorded as failed (fetch again later), not kept: found on the first DAERA run, where 3 of 20 exports came back as that note.
+- An ArcGIS hub export that answers `{"message":"... being generated ...","status":"InProgress"}` (or `"Pending"`) instead of the file is recorded as failed (fetch again later), not kept: found on the first DAERA run, where 8 of 20 exports came back as that note.
 
 ## Used already
 The wave 52 re-fetch into `D:\opendatani-2026-12-09\` ran this code (the first lists ran an earlier copy: without the `FetchStatus` JSDoc union and the pending-export check; the pending notes it kept were found, deleted and fetched again with this version).
