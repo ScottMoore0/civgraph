@@ -35,7 +35,8 @@ export const LISTING = Object.freeze([
   { path: '/apps/library-search/', indexed: false, status: 200, why: 'its static shell' },
   { path: '/lawmakers/', indexed: true, status: 200, why: 'Lawmakers: public (owner, 28 Nov 2026)' },
   { path: '/lawmakers/dail/speeches?q=housing', indexed: false, status: 200, why: 'a speech search result page' },
-  { path: '/apps/words/', indexed: true, status: 200, why: 'Words in parliament: public' },
+  { path: '/lawmakers/words', indexed: true, status: 200, why: 'the word counts: public (Words in parliament until 9 Dec 2026)' },
+  { path: '/apps/words/?q=partition', indexed: true, status: 200, why: 'the old Words in parliament address: a 301 to /lawmakers/words, followed (owner, 9 Dec 2026)' },
   { path: '/pages/privacy', indexed: false, status: 200, why: 'draft until the owner approves it' },
   { path: '/pages/downloads', indexed: false, status: 200, why: 'draft until the owner approves it' },
   { path: '/pages/accessibility', indexed: false, status: 200, why: 'draft until the owner approves it' }

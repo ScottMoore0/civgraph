@@ -403,3 +403,11 @@
 # every /lawmakers/ URL and its client routes the rest (site/apps/lawmakers/route.js).
 /lawmakers    /apps/lawmakers/  200
 /lawmakers/*  /apps/lawmakers/  200
+
+# Words in parliament, its own app at /apps/words/ until 9 Dec 2026, is Lawmakers' word counts
+# (owner, 9 Dec 2026). Every old address goes to /lawmakers/words. Pages keeps the query, and the
+# query reads the same there (site/apps/lawmakers/words-url-state.js), so a shared chart opens as
+# it was (words-redirect.test.mjs). The app's files moved to /apps/lawmakers/.
+/apps/words    /lawmakers/words  301
+/apps/words/   /lawmakers/words  301
+/apps/words/*  /lawmakers/words  301

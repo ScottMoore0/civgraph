@@ -2,6 +2,8 @@
  * Lawmakers (/lawmakers/): the legislatures that have made law for Ireland and Northern Ireland, a
  * page for each (what Civgraph holds and under what rights, terms, members, divisions, word
  * counts) and, where the text may be published, a speech search with each speech in its debate.
+ * The word counts (words.js, Words in parliament until 9 Dec 2026) chart words and phrases by year,
+ * chamber and party, for every chamber at /lawmakers/words or one at /lawmakers/<chamber>/words.
  *
  * This file only wires: the addresses are route.js, the reads api.js, the markup views.js, the
  * derivations lib.js, the states state-machines.js, the legislatures config.js. Each view gets an
@@ -11,12 +13,14 @@
 import * as api from './api.js';
 import { APP_NAME, legislature } from './config.js';
 import { ROUTE, RESULTS } from './state-machines.js';
-import { chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery } from './route.js';
+import { chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, wordsPath } from './route.js';
 import { chamberTerms, highlightTerms, termsFrom } from './lib.js';
 import { escapeHtml } from '../../pkg/core/src/html.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, missingPage, resultHtml, searchPage, speechPage, statusText, termsHtml,
 } from './views.js';
+import { wordsPage } from './words-view.js';
+import { mountWords } from './words.js';
 
 /** @typedef {import('./config.js').Legislature} Legislature */
 /** @typedef {import('./route.js').SearchState} SearchState */
@@ -110,8 +114,28 @@ function showChamber(l, year, signal) {
     const q = String(new FormData(/** @type {HTMLFormElement} */ (e.target)).get('q') || '').trim();
     void navigate(searchPath(l.id, { ...emptySearch(), q }));
   }, { signal });
+  // The chamber page's words form opens its word counts in the app.
+  root.querySelector('[data-lm-words]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = String(new FormData(/** @type {HTMLFormElement} */ (e.target)).get('q') || '').trim();
+    void navigate(wordsPath(l.id, q));
+  }, { signal });
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   return l.name;
+}
+
+/* ============================== word counts ============================== */
+
+/**
+ * The word counts: every chamber (l null) or one chamber's. words.js runs them; it stops when the
+ * signal aborts.
+ * @param {Legislature | null} l @param {AbortSignal} signal
+ */
+function showWords(l, signal) {
+  if (l && !l.words) return null;
+  root.innerHTML = String(wordsPage(l));
+  mountWords({ chamber: l ? l.words : null, signal });
+  return l ? `Words in ${l.theName}` : 'Words in parliament';
 }
 
 /* ============================== speech search ============================== */
@@ -233,6 +257,7 @@ async function render({ keepScroll = false } = {}) {
     let title = APP_NAME;
     if (route.view === 'home') root.innerHTML = String(homePage());
     else if (route.view === 'missing') title = null;
+    else if (route.view === 'words') title = showWords(route.chamber === null ? null : legislature(route.chamber) || null, mine.signal);
     else {
       const l = /** @type {Legislature} */ (legislature(route.chamber));
       if (route.view === 'chamber') title = showChamber(l, route.year, mine.signal);

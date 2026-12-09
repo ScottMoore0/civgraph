@@ -120,8 +120,8 @@ diff --git a/scripts/build/build-sitemap.mjs b/scripts/build/build-sitemap.mjs
 index c5f8917730..3b1e738a75 100644
 --- a/scripts/build/build-sitemap.mjs
 +++ b/scripts/build/build-sitemap.mjs
-@@ -115,2 +115,3 @@ export const TOP_LEVEL_PAGES = [
-   '/apps/words/',
+@@ -114,2 +114,3 @@ export const TOP_LEVEL_PAGES = [
+   '/apps/',
 +  '/elections/',
    '/lawmakers/',
 @@ -135,2 +136,3 @@ export function pageSource(page) {
@@ -406,7 +406,7 @@ diff --git a/tests/unit/share-meta.test.mjs b/tests/unit/share-meta.test.mjs
 index 0ad80651e8..b898773ea2 100644
 --- a/tests/unit/share-meta.test.mjs
 +++ b/tests/unit/share-meta.test.mjs
-@@ -67,2 +67,3 @@ const STATIC_PAGES = [
-   ['site/apps/words/index.html', 'https://civgraph.net/apps/words/'],
+@@ -66,2 +66,3 @@ const STATIC_PAGES = [
+   ['site/apps/index.html', 'https://civgraph.net/apps/'],
 +  ['site/apps/elections/index.html', 'https://civgraph.net/elections/', ELECTIONS_SHARE_IMAGE],
    ['site/apps/proni-search/index.html', 'https://civgraph.net/proni'],

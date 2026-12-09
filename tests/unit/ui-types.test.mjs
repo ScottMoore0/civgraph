@@ -27,7 +27,7 @@ export const UI_TYPES_PENDING = new Map([]);
 const CHECKED_SINCE_TS_UI_1 = [
   'site/browse/browse.js',
   'site/apps/proni-search/app.js',
-  'site/apps/words/words.js',
+  'site/apps/lawmakers/words.js',
   'packages/ui/assets/gallery/gallery.js',
 ];
 const EXPECT_ERROR_BUDGET = 0;
@@ -83,9 +83,9 @@ const FLAGS_SINCE_R2_UI = ['strictFunctionTypes', 'strictBindCallApply', 'noImpl
   'useUnknownInCatchVariables', 'noImplicitReturns', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters',
   'strictNullChecks', 'noImplicitAny'];
 const STRICT_SINCE_R2_UI = ['packages/ui/assets/state/machine.js', 'packages/ui/assets/state/theme.js', 'site/browse/state-machines.js',
-  'site/apps/proni-search/state-machines.js', 'site/apps/words/state-machines.js', 'packages/ui/assets/gallery/gallery.js'];
+  'site/apps/proni-search/state-machines.js', 'site/apps/lawmakers/state-machines.js', 'packages/ui/assets/gallery/gallery.js'];
 // The apps that met noImplicitAny in the 8 Nov 2026 review (S5c) and so check under full strict.
-const STRICT_SINCE_NIA_S5C = ['site/apps/proni-search/app.js', 'site/apps/words/words.js'];
+const STRICT_SINCE_NIA_S5C = ['site/apps/proni-search/app.js', 'site/apps/lawmakers/words.js'];
 // Browse joined on 12 Nov 2026 (stream rf8-types).
 const STRICT_SINCE_RF8 = ['site/browse/browse.js'];
 // The modules refactor R8c split out of browse.js (5 Dec 2026), and its JSDoc types module.
@@ -108,14 +108,14 @@ const RETIRED_UI_STRICT = [
   'site/apps/proni-search/state-machines.js', 'packages/ui/src/templates/proni/record-view.js',
   'packages/ui/search-app/catalogue-views.js', 'packages/ui/search-app/controller.js',
   'packages/ui/search-app/state-machines.js', 'packages/ui/search-app/templates.js',
-  'packages/ui/search-app/url-state.js', 'site/apps/words/state-machines.js', 'site/apps/words/url-state.js',
+  'packages/ui/search-app/url-state.js', 'site/apps/lawmakers/words-view.js', 'site/apps/lawmakers/words-url-state.js',
   'packages/ui/assets/gallery/gallery.js', 'site/apps/proni-search/app.js', 'site/apps/qub-catalogue/app.js',
   'site/apps/qub-catalogue/api.js', 'site/apps/qub-catalogue/config.js', 'site/apps/qub-catalogue/state-machines.js',
   'site/apps/qub-catalogue/url-state.js', 'site/apps/qub-catalogue/views.js',
   'site/apps/qub-catalogue/gallery-specimens.js', 'site/apps/library-search/app.js',
   'site/apps/library-search/api.js', 'site/apps/library-search/config.js',
   'site/apps/library-search/state-machines.js', 'site/apps/library-search/url-state.js',
-  'site/apps/library-search/views.js', 'site/apps/library-search/gallery-specimens.js', 'site/apps/words/words.js',
+  'site/apps/library-search/views.js', 'site/apps/library-search/gallery-specimens.js', 'site/apps/lawmakers/words.js',
   'site/apps/lawmakers/app.js', 'site/apps/lawmakers/api.js', 'site/apps/lawmakers/config.js',
   'site/apps/lawmakers/lib.js', 'site/apps/lawmakers/route.js', 'site/apps/lawmakers/state-machines.js',
   'site/apps/lawmakers/views.js', 'site/apps/elections/app.js', 'site/apps/elections/gallery-specimens.js',

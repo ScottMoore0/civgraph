@@ -394,7 +394,7 @@ prose	- how to find maps, fetch geometry, and compute feature correspondence (te
 prose	- overview for automated clients
 prose	- slim catalogue: every layer with a direct FlatGeobuf geometry link
 prose	, a faster way into all
-prose	, how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.
+prose	, each legislature’s members and divisions, and how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.
 prose	, line up with some ward edges exactly, so those edges can be reused instead of traced.
 prose	, the service run by Ordnance Survey of Northern Ireland (OSNI). Spatial NI publishes maps produced by public bodies, which excludes maps made by citizens, so the 1984 council ward map we digitised could not appear there. On Civgraph they sit alongside everything else.
 prose	: credited to their creators by name, with the original's rights recorded separately from the digitisation.
@@ -408,7 +408,6 @@ prose	baronies of Ireland
 prose	Boundaries move between censuses, so a figure for "the same place" in two years often needs re-basing. Northern Ireland as a whole needs none. The council and small-area comparisons below say which values are as published and which are
 prose	can be read on this page from Civgraph's copy.
 prose	catalogue entries and
-prose	Chart how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and by Irish and Northern Ireland members at Westminster, from 1803 to 2026, by chamber and party, and see who said them most.
 prose	Civgraph is a home for the digitising, scanning and research of volunteer contributors to coexist alongside the original sources, always clearly distinguished from them. Many of our maps are scanned and digitised by our volunteers where no official digitised version existed, mirrored and backed up for the years to come, and made available in full.
 prose	Civgraph is built by a small group of volunteers and the work carries on regardless, but we're always looking for people to join, and you can contribute as much or as little as you want. There's no need to know your way around GIS.
 prose	Civgraph showing the 1984 Northern Ireland ward boundaries, 552 named wards outlined in red, with a date slider reading 1984.
@@ -577,7 +576,7 @@ data	Taoiseach
 # 4 Dec 2026 (w40-refactor-r5): the last lines still to key. Their wholes are keyed where they are interface text.
 # The static pages' paragraphs are prose as their neighbours are (above: four are the new wordings of lines that were there).
 prose	gives citations for a record, a map, a dataset snapshot or the API.
-prose	The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern Ireland and Westminster: what Civgraph holds for each, their terms, members and divisions, and a search of the debates where the text may be published.
+prose	The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern Ireland and Westminster: what Civgraph holds for each, their terms, members and divisions, word counts by year, party and speaker, and a search of the debates where the text may be published.
 # Parts: the timeline's list of names ("A, B and C"), its "Changes since" lead (patterns.txt keys each whole), the
 # changes key's last word before the renamed swatch ("line gone" is keyed), a source's count of contests ("cited for
 # {n} contests", "cited for 1 contest"), the list download's row limit ("Download this list (CSV, the first {n} rows)"),

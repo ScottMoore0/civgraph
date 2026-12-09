@@ -2,7 +2,8 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
 const fs = require('fs');
 const path = require('path');
 
-// Words in parliament (apps/words/) reads its shards from data.civgraph.net/data/parliament/words/.
+// The word counts in Lawmakers (/lawmakers/words and /lawmakers/<chamber>/words; Words in parliament
+// at /apps/words/ until 9 Dec 2026) read their shards from data.civgraph.net/data/parliament/words/.
 // Here those requests are answered from tests/browser/fixtures/words/ -- a few real terms cut
 // from the full tree by scripts/build/words-fixture.mjs -- or, when WORDS_STATIC_DIR
 // names a full copy of the static tree, from that. The .json.gz files are served as stored
@@ -10,7 +11,7 @@ const path = require('path');
 // page's own gzip handling is what is tested.
 const STATIC = process.env.WORDS_STATIC_DIR || path.join(__dirname, 'fixtures', 'words');
 const PREFIX = 'https://data.civgraph.net/data/parliament/words/';
-const PAGE = '/apps/words/';
+const PAGE = '/lawmakers/words';
 
 async function routeWords(page, { fail = null } = {}) {
   await page.route('https://data.civgraph.net/**', async (route) => {
@@ -28,7 +29,7 @@ async function routeWords(page, { fail = null } = {}) {
   });
 }
 
-test.describe('Words in parliament', () => {
+test.describe('Word counts (Words in parliament)', () => {
   test.skip(!fs.existsSync(path.join(STATIC, 'meta.json')), 'needs the words fixture (scripts/build/words-fixture.mjs)');
 
   test('charts two terms, lists speakers with Browse links and compares parties', async ({ page }) => {
@@ -161,11 +162,11 @@ test.describe('Words in parliament', () => {
   test('says why a term is missing, and offers a retry when loading fails', async ({ page }) => {
     await routeWords(page, { fail: /^terms\/en\/2\// });
     await page.goto(PAGE + '?q=housing,zzqxv,a+long+phrase+here,home+rule');
-    const warn = page.locator('#notices .notice.warn');
+    const warn = page.locator('#notices .cg-notice--warning');
     await expect(warn).toContainText('“zzqxv”');
     await expect(warn).toContainText('only single words and two-word phrases');
-    await expect(page.locator('#notices .notice.err')).toContainText('home rule');
-    await expect(page.locator('#notices .notice.err button')).toHaveText('Try again');
+    await expect(page.locator('#notices .cg-notice--danger')).toContainText('home rule');
+    await expect(page.locator('#notices .cg-notice--danger button')).toHaveText('Try again');
     // The term that did load is still charted.
     await expect(page.locator('#panels .legend, #panels svg').first()).toBeVisible();
   });
@@ -190,6 +191,97 @@ test.describe('Words in parliament', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/q=partition,housing/);
   });
+
+  test('a chamber\'s word counts: its own address, the chamber chosen, others to add', async ({ page }) => {
+    await routeWords(page);
+    await page.goto('/lawmakers/ni-assembly/words?q=housing');
+    await expect(page.locator('h1')).toHaveText('Words in the Northern Ireland Assembly');
+    await expect(page).toHaveTitle(/^Words in the Northern Ireland Assembly – Lawmakers – Civgraph$/);
+    await expect(page.locator('.lm-crumbs')).toContainText('Northern Ireland Assembly');
+    await expect(page.locator('#panels svg path.ln').first()).toBeVisible();
+    await expect(page.locator('#b-nia')).toBeChecked();
+    await expect(page.locator('#b-dail')).not.toBeChecked();
+    // The chamber is the address's default: nothing about it is written.
+    await page.selectOption('#split', 'party');
+    await expect(page).toHaveURL(/\/lawmakers\/ni-assembly\/words\?q=housing&split=party$/);
+    await expect(page.locator('#pb')).toHaveValue('nia');
+    await expect(page.locator('#panels .legend')).toContainText('Democratic Unionist Party');
+    // Another chamber added to compare is.
+    await page.selectOption('#split', 'none');
+    await page.check('#b-dail', { force: true });
+    await expect(page).toHaveURL(/[?&]b=dail,nia/);
+    // Every chamber's counts are a link away.
+    await page.locator('a', { hasText: 'Word counts for every chamber' }).click();
+    await expect(page).toHaveURL(/\/lawmakers\/words$/);
+    await expect(page.locator('h1')).toHaveText('Words in parliament');
+    await expect(page.locator('#bodyChips input:checked')).toHaveCount(5);
+  });
+
+  test('a chamber page\'s words form opens its word counts; Stormont has none', async ({ page }) => {
+    await routeWords(page);
+    await page.route('**/_api/**', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not mocked"}' }));
+    await page.goto('/lawmakers/dail/');
+    await page.fill('#lm-words-q', 'partition');
+    await page.locator('[data-lm-words] button').click();
+    await expect(page).toHaveURL(/\/lawmakers\/dail\/words\?q=partition$/);
+    await expect(page.locator('#status')).toContainText('partition');
+    await expect(page.locator('#panels svg path.ln').first()).toBeVisible();
+    // Back to the chamber page, and forward again to the same chart.
+    await page.goBack();
+    await expect(page.locator('h1')).toHaveText('Dáil Éireann');
+    await page.goForward();
+    await expect(page.locator('#panels svg path.ln').first()).toBeVisible();
+    await page.goto('/lawmakers/stormont/words');
+    await expect(page.locator('h1')).toHaveText('Not found');
+  });
+
+  // An old link: site/_redirects answers /apps/words/ with a 301 to /lawmakers/words, and Pages
+  // keeps the query. The test server applies only the file's 200 rewrites, so here the 301 is
+  // answered from the rule in the file itself (words-redirect.test.mjs checks the rules as Pages
+  // applies them).
+  async function routeOldAddress(page) {
+    const rule = fs.readFileSync(path.join(__dirname, '..', '..', 'site', '_redirects'), 'utf8').split('\n')
+      .map((l) => l.split('#')[0].trim().split(/\s+/)).find((p) => p.length === 3 && p[0] === '/apps/words/');
+    expect(rule && rule[2]).toBe('301');
+    await page.route((url) => url.pathname === '/apps/words/' || url.pathname === '/apps/words', (route) => {
+      const u = new URL(route.request().url());
+      return route.fulfill({ status: 301, headers: { location: rule[1] + u.search } });
+    });
+  }
+
+  for (const [old, check] of [
+    ['/apps/words/?b=dail&q=partition', async (page) => {
+      await expect(page.locator('#b-dail')).toBeChecked();
+      await expect(page.locator('#bodyChips input:checked')).toHaveCount(1);
+      await expect(page.locator('#panels .legend li, #panels svg').first()).toBeVisible();
+    }],
+    ['/apps/words/?q=housing,partition&split=party&pb=nia&sm=2', async (page) => {
+      await expect(page.locator('#split')).toHaveValue('party');
+      await expect(page.locator('#pb')).toHaveValue('nia');
+      await expect(page.locator('#sm')).toHaveValue('2');
+      await expect(page.locator('#panels .legend').first()).toContainText('Democratic Unionist Party');
+    }],
+    ['/apps/words/?q=gaeilge&lang=ga', async (page) => {
+      await expect(page.locator('input[name="speech"][value="ga"]')).toBeChecked();
+      await expect(page.locator('#status')).toContainText('(in Irish)');
+    }],
+  ]) {
+    test(`an old link opens the same chart in Lawmakers: ${old}`, async ({ page }) => {
+      await routeWords(page);
+      await routeOldAddress(page);
+      await page.goto(old);
+      const search = new URL(old, 'https://civgraph.net').search;
+      // The chart's own address: /lawmakers/words with the old query, read the same (the view writes
+      // it back in its own order, and an old ?lang=ga as ?speech=ga).
+      await expect(page).toHaveURL(/\/lawmakers\/words\?/);
+      const now = new URL(page.url()).searchParams;
+      const was = new URL(old, 'https://civgraph.net').searchParams;
+      expect(now.get('q')).toBe(was.get('q'));
+      for (const k of ['b', 'split', 'pb', 'sm']) expect(now.get(k)).toBe(was.get(k));
+      await expect(page.locator('h1')).toHaveText('Words in parliament');
+      await check(page);
+    });
+  }
 
   test('fits a phone screen', async ({ page }) => {
     await routeWords(page);

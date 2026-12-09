@@ -28,7 +28,7 @@ const PAGES = [
   { name: 'cite', url: '/pages/cite.html' },
   { name: 'downloads', url: '/pages/downloads.html' },
   { name: 'apps', url: '/apps/' },
-  { name: 'words', url: '/apps/words/' },
+  { name: 'words', url: '/lawmakers/words' },
   { name: 'census-explorer', url: '/pages/census-explorer.html' },
   { name: 'browse', url: '/browse/' },
   { name: 'records', url: '/records/' },

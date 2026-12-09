@@ -112,9 +112,10 @@ export const TOP_LEVEL_PAGES = [
   '/records/',
   '/catalogue/',
   '/apps/',
-  '/apps/words/',
   '/elections/',
   '/lawmakers/',
+  // The word counts, Words in parliament at /apps/words/ until 9 Dec 2026 (site/_redirects).
+  '/lawmakers/words',
   '/proni',
   '/qub',
   '/pages/about',
@@ -137,6 +138,7 @@ export function pageSource(page) {
     '/elections/': 'site/apps/elections/index.template.html',   // the app's shell (index.html is built from it)
     '/proni': 'site/apps/proni-search/index.html',     // the shell packages/api/src/handlers/proni/shell.js serves
     '/qub': 'site/apps/qub-catalogue/index.html',      // the shell packages/api/src/handlers/qub/page.js serves
+    '/lawmakers/words': 'site/apps/lawmakers/words-view.js',   // the word counts' page (the shell is the app's)
   };
   if (named[page]) return /** @type {string} */ (named[page]);
   if (page.endsWith('/')) return `site${page}index.html`;

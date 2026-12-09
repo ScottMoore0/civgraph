@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=ee8f308dd46f',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=8ae5ab117276">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=0605e3b05739">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
@@ -302,27 +302,15 @@
                 <span class="app-card__cta">Open app →</span>
             </a>
 
-            <!-- Lawmakers (owner, 28 Nov 2026): a page for each legislature (site/apps/lawmakers/, at /lawmakers/),
-                 linking into Words in parliament for its word counts. -->
+            <!-- Lawmakers (owner, 28 Nov 2026): a page for each legislature (site/apps/lawmakers/, at /lawmakers/).
+                 Its word counts were the Words in parliament app until 9 Dec 2026 (owner). -->
             <a class="app-card" href="/lawmakers/">
                 <h2 class="app-card__title">Lawmakers</h2>
                 <p class="app-card__desc">
                     The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern
                     Ireland and Westminster: what Civgraph holds for each, their terms, members and
-                    divisions, and a search of the debates where the text may be published.
-                </p>
-                <span class="app-card__cta">Open app →</span>
-            </a>
-
-            <!-- Words in parliament: word and phrase counts from the Dáil, Seanad, NI Assembly
-                 and Irish/NI members at Westminster, read from Civgraph's shards on R2
-                 (data/parliament/words/). Counts only; no debate text. -->
-            <a class="app-card" href="/apps/words/">
-                <h2 class="app-card__title">Words in parliament</h2>
-                <p class="app-card__desc">
-                    Chart how often words and phrases were used in the Dáil, the Seanad, the
-                    Northern Ireland Assembly and by Irish and Northern Ireland members at
-                    Westminster, from 1803 to 2026, by chamber and party, and see who said them most.
+                    divisions, word counts by year, party and speaker, and a search of the debates
+                    where the text may be published.
                 </p>
                 <span class="app-card__cta">Open app →</span>
             </a>

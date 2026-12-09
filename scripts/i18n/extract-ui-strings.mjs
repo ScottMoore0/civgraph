@@ -35,8 +35,9 @@ export const SURFACES = {
   browse: browseSourceFiles(),
   // The search apps, /proni, /qub and /libraries, and the code they share (28 Nov 2026).
   search: ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/index.html', 'site/apps/proni-search/app.js', 'packages/api/src/handlers/proni/shell.js', 'site/apps/qub-catalogue/index.html', 'site/apps/qub-catalogue/app.js', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/config.js', 'packages/api/src/handlers/qub/page.js', 'packages/ui/search-app/catalogue-views.js', 'site/apps/library-search/index.html', 'site/apps/library-search/app.js', 'site/apps/library-search/views.js', 'packages/api/src/handlers/libraries/page.js'],
-  // The Words in Parliament app, /apps/words/ (28 Nov 2026).
-  words: ['site/apps/words/index.html', 'site/apps/words/words.js']
+  // The word counts in Lawmakers, /lawmakers/words (the Words in Parliament app at /apps/words/
+  // from 28 Nov to 9 Dec 2026): their markup and their script.
+  words: ['site/apps/lawmakers/words-view.js', 'site/apps/lawmakers/words.js']
 };
 
 /**

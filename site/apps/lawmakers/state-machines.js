@@ -3,7 +3,7 @@
  * (assets/ui/state/machine.js). app.js runs them; the unit test lawmakers-app.test.mjs walks every
  * forbidden move.
  */
-import { defineMachine } from '../../assets/ui/state/machine.js';
+import { defineMachine, defineToggle } from '../../assets/ui/state/machine.js';
 import { resultsSpec } from '../../pkg/ui/search-app/state-machines.js';
 
 /**
@@ -29,3 +29,9 @@ export const ROUTE = defineMachine({
  *   idle -> loading -> idle (more may follow) | done (the last page) | failed; a new search -> idle.
  */
 export const RESULTS = defineMachine(resultsSpec('lawmakers speech results'));
+
+/**
+ * A word-count chart's year tooltip (words.js; Words in parliament's until it moved here, 9 Dec 2026):
+ * hidden until a pointer or arrow key picks a year, hidden when the pointer leaves.
+ */
+export const TOOLTIP = defineToggle('words chart tooltip', ['hidden', 'shown']);

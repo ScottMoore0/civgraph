@@ -46,7 +46,6 @@ const PAGES = [
   'site/catalogue/index.html',
   'site/records/index.html',
   'site/apps/index.html',
-  'site/apps/words/index.html',
   'site/apps/lawmakers/index.html',
   'site/apps/elections/index.html',
   'site/pages/about.html',

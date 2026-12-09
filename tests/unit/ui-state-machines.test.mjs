@@ -1,6 +1,6 @@
 /**
  * The state machines of Browse, the PRONI Search app, Words and the Elections app
- * (browse/state-machines.js, apps/proni-search/state-machines.js, apps/words/state-machines.js,
+ * (browse/state-machines.js, apps/proni-search/state-machines.js, apps/lawmakers/state-machines.js (the word counts' tooltip),
  * apps/elections/state-machines.js; REFACTOR-PLAN.md section 11, catalogue stream 7):
  * every table allows exactly the moves it lists, the moves the pages make are walks the tables
  * allow, and the moves they must never make are refused. The pages themselves are driven by
@@ -18,7 +18,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import * as browse from '../../site/browse/state-machines.js';
 import * as proni from '../../site/apps/proni-search/state-machines.js';
-import * as words from '../../site/apps/words/state-machines.js';
+import * as words from '../../site/apps/lawmakers/state-machines.js';
 import * as elections from '../../site/apps/elections/state-machines.js';
 import { THEME_PREFERENCE } from '@civgraph/ui/assets/state/theme.js';
 
