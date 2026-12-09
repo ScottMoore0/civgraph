@@ -20,7 +20,7 @@ import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { crawlHeaders } from '@civgraph/config/node';
-import { planPaths, refusalOf } from './resource-files.mjs';
+import { isPendingExport, planPaths, refusalOf } from './resource-files.mjs';
 
 /** @typedef {import('./resource-files.mjs').OdniResource & { licence: string, size: number }} ListedResource */
 /**
@@ -177,6 +177,12 @@ async function fetchOne(r, dest, row) {
     const refusal = refusalOf({ status: res.status, contentType, format: r.format || '', head });
     if (refusal) { rmSync(part, { force: true }); row.status = 'refused'; row.error = refusal; return; }
     row.error = `served as ${contentType}`;
+  }
+  if (bytes < 4096 && isPendingExport(readFileSync(part, 'utf8'))) {
+    rmSync(part, { force: true });
+    row.status = 'failed';
+    row.error = 'hub export still being generated: fetch again later';
+    return;
   }
   rmSync(dest, { force: true });
   renameSync(part, dest);

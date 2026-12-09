@@ -77,6 +77,22 @@ export function planPaths(resources) {
   return byId;
 }
 
+/**
+ * Whether a body is an ArcGIS hub's "being generated" note in place of the export it was asked
+ * for (`{"message":"Up to date download file is being generated...","status":"InProgress"}`):
+ * not the file, so it is not kept.
+ * @param {string} body
+ * @returns {boolean}
+ */
+export function isPendingExport(body) {
+  try {
+    const j = JSON.parse(body);
+    return !!j && typeof j === 'object' && !Array.isArray(j) && /** @type {{ status?: unknown }} */ (j).status === 'InProgress';
+  } catch {
+    return false;
+  }
+}
+
 const BOT_MARKERS = /captcha|are you a robot|request rejected|access denied|cf-chl|challenge-platform|bot check|unusual traffic/i;
 const CERT_CODES = /CERT|SELF_SIGNED|UNABLE_TO_VERIFY|ERR_TLS|HOSTNAME_MISMATCH/;
 
