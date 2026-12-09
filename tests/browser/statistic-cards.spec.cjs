@@ -226,7 +226,7 @@ test('the Statistics tab counts its subjects, as the list shows them, not every 
   test.setTimeout(120000);
   await page.goto('/maps/');
   await openCatalogue(page, false);
-  const [subjects, maps] = await page.evaluate(() => { const rows = window.uiController._catalogueNext.data.series.filter((s) => s.kind === 'statistic'); return [rows.length, rows.reduce((n, s) => n + s.members.length, 0)]; });
+  const [subjects, maps] = await page.evaluate(() => { const rows = window.uiController._catalogueNext.data.series.filter((s) => s.kind === 'Statistics'); return [rows.length, rows.reduce((n, s) => n + s.members.length, 0)]; });
   expect(maps).toBeGreaterThan(subjects * 5);
   await expect(page.locator('[data-cn-tab="statistics"] .cn-tab__count')).toHaveText(subjects.toLocaleString('en-GB'));
   await page.locator('[data-cn-tab="statistics"]').click();
