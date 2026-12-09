@@ -658,10 +658,12 @@ export class CatalogueNext {
     const searching = this.searching;
     /** @type {Record<string, number>} */
     const out = { elections: this.visibleElections().length, books: searching ? this.bookHits?.size || 0 : this.books?.books?.length || 0 };
-    // Each section counts its maps (every map a row can add: editions, versions, council maps), not its rows.
+    // Each section counts its maps (every map a row can add: editions, versions, council maps), not its rows;
+    // Statistics counts its subjects, the rows its list shows (owner, 9 Dec 2026), as each has a map for
+    // every place, year and area.
     /** @param {CatalogueRow} s */
     const mapsIn = (s) => (searching ? (this.searchHits?.get(s.id)?.members?.length || s.members.length) : s.members.length + (s.local?.length || 0));
-    for (const [id, kind] of /** @type {Array<[string, string]>} */ (SECTIONS)) out[id] = this.data.series.filter((s) => s.kind === kind && (!searching || this.searchHits?.has(s.id))).reduce((n, s) => n + mapsIn(s), 0);
+    for (const [id, kind] of /** @type {Array<[string, string]>} */ (SECTIONS)) out[id] = this.data.series.filter((s) => s.kind === kind && (!searching || this.searchHits?.has(s.id))).reduce((n, s) => n + (id === 'statistics' ? 1 : mapsIn(s)), 0);
     return out;
   }
 
