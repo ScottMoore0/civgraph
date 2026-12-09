@@ -61,7 +61,7 @@
     "status": "partial",
     "what": "Every count of 644 of the 654 local election contests of 2004-2019 and of 22 European contests, and the presidential results by constituency; ROI local (1974-2024), referendum and Dáil official results imported as contests",
     "counts": {
-     "provenanceCitations": 3242
+     "provenanceCitations": 3897
     },
     "targets": [
      "data/elections-source/data/elections/",
@@ -645,7 +645,7 @@
    },
    "remaining": "Many tables are mirrored but not modelled.",
    "nextStep": "Prioritise NI small-area tables for the census explorer.",
-   "lastChecked": "2026-12-07",
+   "lastChecked": "2026-12-09",
    "match": {
     "hosts": [
      "nisra.gov.uk"
@@ -678,7 +678,7 @@
    },
    "remaining": "None known.",
    "nextStep": "Refresh when NISRA releases new tables.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-09"
   },
   {
    "id": "nisra-wayback",
@@ -820,7 +820,7 @@
    },
    "remaining": "Not all tables are joined to the DZ/SA/OA layers.",
    "nextStep": "Join the 2021 flexible-table outputs to the DZ and SDZ layers.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-09"
   },
   {
    "id": "irish-digitised-boundaries",
@@ -850,7 +850,7 @@
    },
    "remaining": "Later deliveries (1911/1926 EDs, Leinster ward/DED series 1941-85, NI DEDs 1921) are only partly integrated; the 4 Aug 2026 delivery manifest covers EDs only.",
    "nextStep": "Finish integrating the 24 Oct 2026 series and record full manifests.",
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-09"
   },
   {
    "id": "tailte-cso-boundaries",
@@ -1696,7 +1696,7 @@
     "status": "partial",
     "what": "Dáil, European, presidential and local results and its candidate ids imported; other results checked against it; gaps filled from it, each cited to its page",
     "counts": {
-     "provenanceCitations": 3201
+     "provenanceCitations": 3204
     },
     "targets": [
      "D1 civgraph-records"

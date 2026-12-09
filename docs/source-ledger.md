@@ -4,13 +4,13 @@
 
 Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). An archive Civgraph only links to, and takes no facts from, is listed as such, with the date that listing was decided; a link to it is not a citation. Sources held or consulted under any other terms are tracked privately and are not listed here.
 
-53 sources. Mirrored: partial 24, complete 22, none 7. Extracted: partial 29, complete 9, not-started 8, reference-only 7.
+53 sources. Mirrored: complete 24, partial 23, none 6. Extracted: partial 29, complete 10, not-started 8, reference-only 6.
 
 ## elections
 
 | Source | Rights | Mirrored | Extracted | Remaining |
 |---|---|---|---|---|
-| [Irish election result books and open data (Department of Housing)](https://opendata.housing.gov.ie) | CC-BY-SA | partial (local, the local election volumes of 13 rounds (1936-2024), the European volumes of all ten elections (1979-2024) and the presidential results by constituency (1945-2025)) | partial (provenanceCitations 3,242) | Ten local election sheets of 2004-2019 are misprinted or disputed and left out; the counts of 1974-1999 are still to be read; the European counts of 1999, 2004 and 2009 rest on another compilation. |
+| [Irish election result books and open data (Department of Housing)](https://opendata.housing.gov.ie) | CC-BY-SA | partial (local, the local election volumes of 13 rounds (1936-2024), the European volumes of all ten elections (1979-2024) and the presidential results by constituency (1945-2025)) | partial (provenanceCitations 3,897) | Ten local election sheets of 2004-2019 are misprinted or disputed and left out; the counts of 1974-1999 are still to be read; the European counts of 1999, 2004 and 2009 rest on another compilation. |
 | [Oireachtas Library catalogue: printed election result books](https://web.archive.org/web/20231202064548/https://opac.oireachtas.ie/) | PSI-open | partial (local, the Dáil volumes of every general election from 1954 to 2024) | partial (provenanceCitations 845) | Three sheets are misprinted, one is cut off in the scan and one page is missing; the volume with the 1998-99 by-elections is not held. |
 | [Electoral Office for Northern Ireland result sheets (incl. archived 1973-2005 sheets)](https://www.eoni.org.uk) | OGL-3.0 | partial (r2, local, 414 objects, 0.18 GB on R2 (data/sources/eoni-result-sheets/): the 2022 Assembly, 2023 council and 2024 Westminster sheets on eoni.org.uk and 330 earlier sheets and booklets (1973-2021) from Internet Archive captures, with a manifest; a further set recovered from the Internet Archive on 11 Nov 2026 is held locally, awaiting upload) | partial (provenanceCitations 2,129) | 61 figures where the sheets and Civgraph disagree await a decision; Assembly 1998 and 2003, Forum 1996 and European 1979-1999 are rotated scans not yet compared; of the sheets recovered on 11 Nov 2026, 58 of the 2011 council sheets (most of them scans), 19 scanned 2019 council sheets (Derry City and Strabane, Lisburn and Castlereagh, Newry, Mourne and Down) and 7 of the 2007 Assembly slides still need checking by eye, and the by-election results are not yet compared. For Westminster 2010-2019 EONI published results pages, not sheets. |
 | [Electoral Commission (UK) results and reports](https://www.electoralcommission.org.uk) | OGL-3.0 | partial (r2, local, 31 objects, 0.02 GB on R2 (data/sources/uk-electoral-commission/): NI results spreadsheets for Westminster, Assembly, European, local and the 2011 and 2016 referendums, with a manifest) | partial (provenanceCitations 106) | The Commission's web pages answer automated requests with a browser challenge, so files were taken from direct links or archive captures; 27 figures where its spreadsheets and Civgraph disagree await a decision. |
@@ -19,7 +19,7 @@ Published with the site, so it lists only sources whose content Civgraph may mak
 | [Civgraph NI election results compilation (own work)](https://civgraph.net) | own-work | complete (local, d1) | complete | Continuing source checks against official sheets and gazette notices. |
 | [ElectionsNI open election data (ODI Belfast at NICVA)](https://github.com/NICVA/electionsni) | ODbL | partial (local, the project repository pinned at commit 2dba8e5 (2019-06-04), held offline as reference) | reference-only (provenanceCitations 0) | Its 2016 Assembly datasets are not compared with Civgraph's records. |
 | [ARK Northern Ireland Elections](https://www.ark.ac.uk/elections/) | used-with-credit (owner, 2026-11-29) | partial (local, the count spreadsheets for 1973-2011 and the result pages read for checks) | partial (provenanceCitations 3,409) | Results after 2011 and Westminster before 1974 not yet compared with its pages. |
-| [ElectionsIreland.org](https://electionsireland.org/) | used-with-credit (owner, 2026-11-29) | partial (local, the result and candidate pages read for imports and checks) | partial (provenanceCitations 3,201) | Some Seanad, by-election and local results not yet compared with its pages. |
+| [ElectionsIreland.org](https://electionsireland.org/) | used-with-credit (owner, 2026-11-29) | partial (local, the result and candidate pages read for imports and checks) | partial (provenanceCitations 3,204) | Some Seanad, by-election and local results not yet compared with its pages. |
 | [Democracy Club candidates, NI](https://democracyclub.org.uk) | CC-BY-4.0 | partial (local, an export of Northern Ireland candidates, 2,993 rows) | partial | Northern Ireland candidates only. |
 
 ## parliaments
@@ -30,7 +30,7 @@ Published with the site, so it lists only sources whose content Civgraph may mak
 | [Oireachtas open data API (members, constituencies, parties, votes, legislation)](https://api.oireachtas.ie) | PSI-open | complete (local, about 5 GB) | partial (provenanceCitations 531) | Structured data beyond member ids (votes, questions, legislation) is not integrated; not on R2 or IA. |
 | [Northern Ireland Assembly open data (members, Hansard, questions, register of interests)](https://data.niassembly.gov.uk) | OGL-3.0 | partial (local, the data service as harvested to 8 August 2026 (about 5.4 GB); membership lists for 71 dates) | partial (provenanceCitations 2) | Membership is held for 71 dates, not for every sitting; Hansard, plenary business and questions are not integrated; nothing after 8 August 2026. |
 | [Parliament of Northern Ireland Hansard, 1921-1945](https://archive.org/details/civgraph-ni-hansard-1921-1945) | crown-copyright-expired | complete (r2, internet-archive, 0.38 GB, 79 objects on R2 (data/books/)) | complete | Volumes after 1945 are not held; per-item provenance for the scans is still to be recorded. |
-| [Words in parliament: word and phrase counts (Civgraph-derived)](https://civgraph.net/apps/words/) | own-work | complete (r2, local, 0.42 GB (15,051 objects under data/parliament/words/)) | complete (objects 15,051, provenanceCitations 0) | Rebuild when new debates are added; the counts cover the debates held at the 3 Nov 2026 build. |
+| [Words in parliament: word and phrase counts (Civgraph-derived)](https://civgraph.net/lawmakers/words) | own-work | complete (r2, local, 0.42 GB (15,051 objects under data/parliament/words/)) | complete (objects 15,051, provenanceCitations 0) | Rebuild when new debates are added; the counts cover the debates held at the 3 Nov 2026 build. |
 
 ## gazettes
 
@@ -62,7 +62,7 @@ Published with the site, so it lists only sources whose content Civgraph may mak
 | [Irish Digitised Boundaries (contributed digitisations: EDs, DEDs, wards, constituencies, townlands)](https://civgraph.net) | own-work | complete (local, r2, three deliveries 2026 (about 5 GB)) | partial | Later deliveries (1911/1926 EDs, Leinster ward/DED series 1941-85, NI DEDs 1921) are only partly integrated; the 4 Aug 2026 delivery manifest covers EDs only. |
 | [Tailte Éireann and CSO official boundaries (constituencies, LEAs, EDs, counties, small areas)](https://data-osi.opendata.arcgis.com) | CC-BY-4.0 | complete (r2, local) | partial (provenanceCitations 0) | Older ungeneralised series not all published. |
 | [OSNI and NISRA boundaries (wards, DEAs, LGDs, constituencies, OA/SA/SOA, DZ/SDZ, townlands)](https://www.opendatani.gov.uk) | OGL-3.0 | complete (r2, local) | partial | Duplicated local copies not reconciled; some historical vintages (1966-1993 LGDs, 1930 DEDs) still being traced. |
-| [OSNI historical six-inch maps, Editions 1-2](https://www.opendatani.gov.uk) | OGL-3.0 | none | reference-only | Not confirmed as part of the OpenDataNI mirror. |
+| [OSNI historical six-inch maps, Editions 1-2](https://www.opendatani.gov.uk) | OGL-3.0 | complete (local, 29.82 GB, 70 files) | complete | No second copy of the originals. |
 
 ## archives
 
@@ -100,7 +100,7 @@ Published with the site, so it lists only sources whose content Civgraph may mak
 
 | Source | Rights | Mirrored | Extracted | Remaining |
 |---|---|---|---|---|
-| [OSNI place names gazetteer](https://www.opendatani.gov.uk) | OGL-3.0 | partial (local, a small extract) | reference-only | Only a small extract is held. |
+| [OSNI place names gazetteer](https://www.opendatani.gov.uk) | OGL-3.0 | complete (local, about 77 kB) | reference-only | None (the 1:50k gazetteer is licensed, not open). |
 
 ## reference
 
