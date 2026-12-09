@@ -1,0 +1,1656 @@
+{
+ "dataEntries": [
+  {
+   "id": "ireland-1851-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1851 (by county)",
+   "slug": "ireland-1851-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1851_pct",
+   "valueLabel": "Irish speakers 1851 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1851",
+    "Speakers_1851",
+    "Total_1851",
+    "Speakers_1851_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1851"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1851,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1851",
+   "denominator": {
+    "column": "Total_1851",
+    "label": "people"
+   },
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1861-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1861 (by county)",
+   "slug": "ireland-1861-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1861_pct",
+   "valueLabel": "Irish speakers 1861 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1861",
+    "Speakers_1861",
+    "Total_1861",
+    "Speakers_1861_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1861"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1861,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1861",
+   "denominator": {
+    "column": "Total_1861",
+    "label": "people"
+   },
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1871-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1871 (by county)",
+   "slug": "ireland-1871-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1871_pct",
+   "valueLabel": "Irish speakers 1871 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1871",
+    "Speakers_1871",
+    "Total_1871",
+    "Speakers_1871_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1871"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1871,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1871",
+   "denominator": {
+    "column": "Total_1871",
+    "label": "people"
+   },
+   "legendNote": "Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1881-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1881 (by county)",
+   "slug": "ireland-1881-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1881_pct",
+   "valueLabel": "Irish speakers 1881 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1881",
+    "Speakers_1881",
+    "Total_1881",
+    "Speakers_1881_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1881"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1881,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1881",
+   "denominator": {
+    "column": "Total_1881",
+    "label": "people"
+   },
+   "legendNote": "Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1891-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1891 (by county)",
+   "slug": "ireland-1891-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1891_pct",
+   "valueLabel": "Irish speakers 1891 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1891",
+    "Speakers_1891",
+    "Total_1891",
+    "Speakers_1891_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1891"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1891,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1891",
+   "denominator": {
+    "column": "Total_1891",
+    "label": "people"
+   },
+   "legendNote": "Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1901-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1901 (by county)",
+   "slug": "ireland-1901-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1901_pct",
+   "valueLabel": "Irish speakers 1901 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1901",
+    "Speakers_1901",
+    "Total_1901",
+    "Speakers_1901_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1901"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1901,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1901",
+   "denominator": {
+    "column": "Total_1901",
+    "label": "people"
+   },
+   "legendNote": "Antrim, Down and Belfast are counted as one area, because Belfast grew across both counties: both counties show the figure for all three. Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "ireland-1911-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1911 (by county)",
+   "slug": "ireland-1911-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1911_pct",
+   "valueLabel": "Irish speakers 1911 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1911",
+    "Speakers_1911",
+    "Total_1911",
+    "Speakers_1911_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1911"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ireland",
+   "csv": "data/census/derived/irish-speakers-county-1851-1911.csv",
+   "joinKey": "COUNTY",
+   "areaType": "County",
+   "jurisdiction": "ireland",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1911,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1911",
+   "denominator": {
+    "column": "Total_1911",
+    "label": "people"
+   },
+   "legendNote": "Each census counts a county within its boundaries at the time."
+  },
+  {
+   "id": "roi-1926-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1926 (by county or county borough)",
+   "slug": "roi-1926-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1926_pct",
+   "valueLabel": "Irish speakers 1926 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1926",
+    "Speakers_1926",
+    "Total_1926",
+    "Speakers_1926_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1926"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1921",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1926,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1926",
+   "denominator": {
+    "column": "Total_1926",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1936-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1936 (by county or county borough)",
+   "slug": "roi-1936-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1936_pct",
+   "valueLabel": "Irish speakers 1936 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1936",
+    "Speakers_1936",
+    "Total_1936",
+    "Speakers_1936_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1936"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1931",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1936,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1936",
+   "denominator": {
+    "column": "Total_1936",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1946-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1946 (by county or county borough)",
+   "slug": "roi-1946-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1946_pct",
+   "valueLabel": "Irish speakers 1946 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1946",
+    "Speakers_1946",
+    "Total_1946",
+    "Speakers_1946_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1946"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1944",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1946,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1946",
+   "denominator": {
+    "column": "Total_1946",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1961-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1961 (by county or county borough)",
+   "slug": "roi-1961-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1961_pct",
+   "valueLabel": "Irish speakers 1961 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1961",
+    "Speakers_1961",
+    "Total_1961",
+    "Speakers_1961_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1961"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1957",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1961,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1961",
+   "denominator": {
+    "column": "Total_1961",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1971-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1971 (by county or county borough)",
+   "slug": "roi-1971-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1971_pct",
+   "valueLabel": "Irish speakers 1971 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1971",
+    "Speakers_1971",
+    "Total_1971",
+    "Speakers_1971_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1971"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1966",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1971,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1971",
+   "denominator": {
+    "column": "Total_1971",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1981-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1981 (by county or county borough)",
+   "slug": "roi-1981-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1981_pct",
+   "valueLabel": "Irish speakers 1981 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1981",
+    "Speakers_1981",
+    "Total_1981",
+    "Speakers_1981_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1981"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1980",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1981,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1981",
+   "denominator": {
+    "column": "Total_1981",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1986-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1986 (by county or county borough)",
+   "slug": "roi-1986-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1986_pct",
+   "valueLabel": "Irish speakers 1986 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1986",
+    "Speakers_1986",
+    "Total_1986",
+    "Speakers_1986_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1986"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1986",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1986,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1986",
+   "denominator": {
+    "column": "Total_1986",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1991-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1991 (by county or county borough)",
+   "slug": "roi-1991-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1991_pct",
+   "valueLabel": "Irish speakers 1991 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1991",
+    "Speakers_1991",
+    "Total_1991",
+    "Speakers_1991_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1991"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1986",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1991,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1991",
+   "denominator": {
+    "column": "Total_1991",
+    "label": "people aged 3 and over"
+   },
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-1996-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1996 (by county or county borough)",
+   "slug": "roi-1996-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1996_pct",
+   "valueLabel": "Irish speakers 1996 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1996",
+    "Speakers_1996",
+    "Total_1996",
+    "Speakers_1996_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1996"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1994",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1996,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1996",
+   "denominator": {
+    "column": "Total_1996",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-2002-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2002 (by county or city)",
+   "slug": "roi-2002-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2002_pct",
+   "valueLabel": "Irish speakers 2002 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2002",
+    "Speakers_2002",
+    "Total_2002",
+    "Speakers_2002_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2002"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2002",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or city 2002",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2002,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2002",
+   "denominator": {
+    "column": "Total_2002",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-2006-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2006 (by county or city)",
+   "slug": "roi-2006-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2006_pct",
+   "valueLabel": "Irish speakers 2006 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2006",
+    "Speakers_2006",
+    "Total_2006",
+    "Speakers_2006_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2006"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2002",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or city 2002",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2006,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2006",
+   "denominator": {
+    "column": "Total_2006",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-2011-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2011 (by county or city)",
+   "slug": "roi-2011-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2011_pct",
+   "valueLabel": "Irish speakers 2011 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2011",
+    "Speakers_2011",
+    "Total_2011",
+    "Speakers_2011_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2011"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2008",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or city 2008",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2011,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2011",
+   "denominator": {
+    "column": "Total_2011",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-2016-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2016 (by county or city)",
+   "slug": "roi-2016-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2016_pct",
+   "valueLabel": "Irish speakers 2016 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2016",
+    "Speakers_2016",
+    "Total_2016",
+    "Speakers_2016_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2016"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2014",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENGLISH",
+   "areaType": "County or city 2014",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2016,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2016",
+   "denominator": {
+    "column": "Total_2016",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "roi-2022-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2022 (by county or city)",
+   "slug": "roi-2022-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2022_pct",
+   "valueLabel": "Irish speakers 2022 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2022",
+    "Speakers_2022",
+    "Total_2022",
+    "Speakers_2022_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2022"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2024",
+   "csv": "data/census/derived/irish-speakers-roi-1926-2022.csv",
+   "joinKey": "ENG_NAME_VALUE",
+   "areaType": "County or city 2019",
+   "jurisdiction": "roi",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2022,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2022",
+   "denominator": {
+    "column": "Total_2022",
+    "label": "people aged 3 and over"
+   },
+   "legendNote": "Of those who answered: “not stated” is left out. Fingal, South Dublin and Dún Laoghaire–Rathdown each show the figure for County Dublin outside the city.",
+   "csvKeyColumn": "Authority"
+  },
+  {
+   "id": "ni-1991-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 1991 (by county)",
+   "slug": "ni-1991-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_1991_pct",
+   "valueLabel": "Irish speakers 1991 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_1991",
+    "Speakers_1991",
+    "Total_1991",
+    "Speakers_1991_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "1991"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ni-1915",
+   "csv": "data/census/derived/irish-speakers-ni-1991-2021.csv",
+   "joinKey": "CountyName",
+   "areaType": "County",
+   "jurisdiction": "ni",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 1991,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_1991",
+   "denominator": {
+    "column": "Total_1991",
+    "label": "people aged 3 and over"
+   }
+  },
+  {
+   "id": "ni-2001-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2001 (by county)",
+   "slug": "ni-2001-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2001_pct",
+   "valueLabel": "Irish speakers 2001 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2001",
+    "Speakers_2001",
+    "Total_2001",
+    "Speakers_2001_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2001"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ni-1915",
+   "csv": "data/census/derived/irish-speakers-ni-1991-2021.csv",
+   "joinKey": "CountyName",
+   "areaType": "County",
+   "jurisdiction": "ni",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2001,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2001",
+   "denominator": {
+    "column": "Total_2001",
+    "label": "people aged 3 and over"
+   }
+  },
+  {
+   "id": "ni-2011-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2011 (by county)",
+   "slug": "ni-2011-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2011_pct",
+   "valueLabel": "Irish speakers 2011 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2011",
+    "Speakers_2011",
+    "Total_2011",
+    "Speakers_2011_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2011"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ni-1915",
+   "csv": "data/census/derived/irish-speakers-ni-1991-2021.csv",
+   "joinKey": "CountyName",
+   "areaType": "County",
+   "jurisdiction": "ni",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2011,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2011",
+   "denominator": {
+    "column": "Total_2011",
+    "label": "people aged 3 and over"
+   }
+  },
+  {
+   "id": "ni-2021-irish-speakers-by-county",
+   "type": "data-entry",
+   "name": "Irish speakers 2021 (by county)",
+   "slug": "ni-2021-irish-speakers-by-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Speakers_2021_pct",
+   "valueLabel": "Irish speakers 2021 (%)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Area_2021",
+    "Speakers_2021",
+    "Total_2021",
+    "Speakers_2021_pct"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "irish language",
+    "irish speakers",
+    "county",
+    "2021"
+   ],
+   "source": {
+    "title": "Phelim Birch, Irish speakers by county (irish.xlsx), from the census reports",
+    "url": "",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "counties-ni-1915",
+   "csv": "data/census/derived/irish-speakers-ni-1991-2021.csv",
+   "joinKey": "CountyName",
+   "areaType": "County",
+   "jurisdiction": "ni",
+   "theme": "language",
+   "provider": "Phelim Birch",
+   "year": 2021,
+   "topic": "irish-speakers-by-county",
+   "topicLabel": "Irish speakers by county",
+   "table": "irish.xlsx",
+   "unit": "percent",
+   "ramp": "viridis",
+   "domain": [
+    0,
+    100
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    25,
+    50,
+    75
+   ],
+   "numeratorColumn": "Speakers_2021",
+   "denominator": {
+    "column": "Total_2021",
+    "label": "people aged 3 and over"
+   }
+  }
+ ]
+}

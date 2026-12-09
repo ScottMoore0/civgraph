@@ -66,7 +66,7 @@ export default definePlugin({
   // research scripts whose outputs stay outside the repository; run by hand with --out.
   // verify_ni_stats.py and ni-stats-breaks.mjs go with the ni-stats step and are run by hand too. So are
   // the Republic's SAPS maps (build_roi_*) and the county and DED series (history_*): held files in, CSVs out.
-  research: ['build_roi_saps.py', 'build_roi_lea_cso_2022.py', 'history_counties.py', 'history_ded_join.py', 'history_deds_1911.py', 'history_deds_1926.py', 'history_entries.py',
+  research: ['build_roi_saps.py', 'build_roi_lea_cso_2022.py', 'history_counties.py', 'irish_county.py', 'history_ded_join.py', 'history_deds_1911.py', 'history_deds_1926.py', 'history_entries.py',
     'verify_ni_stats.py', 'ni-stats-breaks.mjs', 'island-stats-breaks.mjs', 'probe-nisra-throttle.mjs', 'hist_census_1926.py', 'hist_census_ocr.py', 'hist_census_parse.py',
     'hist_census_religion.py', 'hist_census_crosswalk.py', 'hist_census_1971.py', 'hist_census_1981_towns.py',
     'hist_census_1991_2011.py', 'hist_census_series.py', 'hist_census_stock_series.py', 'hist_census_stock_test.py',
