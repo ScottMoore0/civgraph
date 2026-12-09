@@ -211,7 +211,7 @@ export function footer() {
     '</div>',
     '<div class="ftr__rule"></div>',
     '<div class="ftr__bottom">',
-    '<p class="ftr__tagline">All the data on Ireland’s history, geography, politics and demographics.</p>',
+    '<p class="ftr__tagline">Joining up the data on Ireland’s history, geography, politics and demographics.</p>',
     `<div class="ftr__meta">${footerMeta()}</div>`,
     '</div>',
     '</div>',
