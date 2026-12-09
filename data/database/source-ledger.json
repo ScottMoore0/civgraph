@@ -928,20 +928,24 @@
    "rights": "OGL-3.0",
    "access": "open",
    "mirrored": {
-    "status": "none",
-    "where": [],
-    "approxSize": null,
-    "asOf": null
+    "status": "complete",
+    "where": [
+     "local"
+    ],
+    "approxSize": "29.82 GB, 70 files",
+    "asOf": "2026-12-09"
    },
    "extracted": {
-    "status": "reference-only",
-    "what": "Consulted for boundary tracing",
+    "status": "complete",
+    "what": "Tiled and published as two map layers",
     "counts": {},
-    "targets": []
+    "targets": [
+     "data/maps/historic/"
+    ]
    },
-   "remaining": "Not confirmed as part of the OpenDataNI mirror.",
-   "nextStep": "Check the OpenDataNI mirror for these sheets; mirror them if missing.",
-   "lastChecked": "2026-11-09"
+   "remaining": "No second copy of the originals.",
+   "nextStep": "Make a second copy.",
+   "lastChecked": "2026-12-09"
   },
   {
    "id": "proni-ecatalogue",
@@ -1241,12 +1245,12 @@
    "rights": "OGL-3.0",
    "access": "open",
    "mirrored": {
-    "status": "partial",
+    "status": "complete",
     "where": [
      "local"
     ],
-    "approxSize": "a small extract",
-    "asOf": "2026-12-07"
+    "approxSize": "about 77 kB",
+    "asOf": "2026-12-09"
    },
    "extracted": {
     "status": "reference-only",
@@ -1254,9 +1258,9 @@
     "counts": {},
     "targets": []
    },
-   "remaining": "Only a small extract is held.",
-   "nextStep": "Download the full gazetteer and load it as a place-name layer.",
-   "lastChecked": "2026-12-07"
+   "remaining": "None (the 1:50k gazetteer is licensed, not open).",
+   "nextStep": "None",
+   "lastChecked": "2026-12-09"
   },
   {
    "id": "open-library-works-dump",
@@ -1532,7 +1536,7 @@
    "name": "Words in parliament: word and phrase counts (Civgraph-derived)",
    "category": "parliaments",
    "publisher": "Civgraph (from the Oireachtas, NI Assembly and Parliament of Northern Ireland debates)",
-   "url": "https://civgraph.net/apps/words/",
+   "url": "https://civgraph.net/lawmakers/words",
    "rights": "own-work",
    "access": "open",
    "mirrored": {
@@ -1553,7 +1557,7 @@
     },
     "targets": [
      "R2 data/parliament/words/",
-     "apps/words/"
+     "apps/lawmakers/"
     ]
    },
    "remaining": "Rebuild when new debates are added; the counts cover the debates held at the 3 Nov 2026 build.",
