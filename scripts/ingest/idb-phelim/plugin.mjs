@@ -18,10 +18,18 @@ export default definePlugin({
   title: "Phelim Birch's Irish boundary deliveries",
   kinds: ['maps'],
   personalData: { contains: false, handling: 'none' },
-  sources: [{ id: 'phelim-birch-deliveries', title: "Phelim Birch's Irish administrative boundary files and ED build-spec notes", rights: 'owner-permission', note: 'Delivered to the owner for publication on Civgraph.' }],
+  sources: [
+    { id: 'phelim-birch-deliveries', title: "Phelim Birch's Irish administrative boundary files and ED build-spec notes", rights: 'owner-permission', note: 'Delivered to the owner for publication on Civgraph.' },
+    { id: 'tailte-townlands-dublin', title: 'Townlands of County Dublin (Tailte Eireann), the townland lines used to move whole townlands between DEDs', rights: 'CC-BY', licence: 'CC BY 4.0' },
+  ],
   inputs: {
     notesDir: { description: "the folder of Phelim's per-year ED notes from a delivery's media" },
     leaSheet: { description: "Phelim's Local Electoral Areas spreadsheet, exported as .xlsx" },
+    srcDir: { default: 'data/maps/electoral-divisions', description: 'folder holding Leinster1926EDs.fgb and Wards_DEDs_Leinster_1910_April_29_2026-11-23.fgb' },
+    cacheDir: { default: 'render/source-cache/vector-intake', description: 'folder holding eds-leinster-1926-area-ids-2026-12-08.fgb' },
+    townlands: { default: 'data/maps/townlands/Townlands_Dublin.fgb', description: 'the Dublin townland layer (Tailte Eireann)' },
+    phelim1921: { description: "Phelim's '1921 10 01 ROI.fgb' (Drive, 24 Oct 2026)" },
+    reviewDir: { description: 'folder outside the repo for the Drogheda review candidates' },
   },
   steps: {
     'lods-20260525': {
@@ -38,6 +46,13 @@ export default definePlugin({
       title: 'Transcribe the Local Electoral Areas spreadsheet into data/intake/2026-11-23-phelim-lea-sheet.json',
       argv: ['node', 'scripts/ingest/idb-phelim/import-lea-sheet.mjs', '{input:leaSheet}'],
       outputs: ['data/intake/2026-11-23-phelim-lea-sheet.json'],
+    },
+    'ded-error-note-2026-10-24': {
+      title: "Apply what still stands of Phelim's note on the 1911 and 1926 DED maps to the 1 Oct 1921 Leinster file (Wicklow Urban one DED; Clonskeagh, Conyngham Road and Roebuck in their own DEDs); write Drogheda candidates for review",
+      argv: ['python', 'scripts/ingest/idb-phelim/ded_error_note_2026_10_24.py', '--src-dir', '{input:srcDir}', '--cache-dir', '{input:cacheDir}',
+        '--townlands', '{input:townlands}', '--phelim-1921', '{input:phelim1921}', '--review-dir', '{input:reviewDir}'],
+      outputs: ['data/maps/electoral-divisions/Leinster1926EDs_2026-12-09.fgb', 'render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb'],
+      needs: ['data/maps/electoral-divisions/Leinster1926EDs.fgb', 'render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb'],
     },
   },
 });
