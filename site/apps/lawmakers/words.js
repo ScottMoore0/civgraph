@@ -1,43 +1,44 @@
 /*
- * Words in parliament (apps/words/).
+ * Word counts in Lawmakers: /lawmakers/words (every chamber) and /lawmakers/<chamber>/words (one
+ * chamber chosen). Until 9 Dec 2026 this was its own app, Words in parliament, at /apps/words/;
+ * site/_redirects sends those addresses here with their query, which this view reads the same way.
  *
- * Reads Civgraph's static word-count shards on R2 (data/parliament/words/): meta.json holds
- * the words spoken per chamber, year, party and language (the denominators); each term lives
- * in one gzip JSON bucket chosen by md5(term), holding its uses per chamber, year and party
- * and its top speakers. Nothing else is fetched except this page's own parties.json (party
- * labels folded to Civgraph's party records, built by scripts/build/words-parties.mjs).
+ * Reads Civgraph's static word-count shards on R2 (data/parliament/words/), through api.js:
+ * meta.json holds the words spoken per chamber, year, party and language (the denominators); each
+ * term lives in one gzip JSON bucket chosen by md5(term), holding its uses per chamber, year and
+ * party and its top speakers. The party labels fold to Civgraph's party records through
+ * words-parties.json (built by scripts/build/words-parties.mjs).
  *
- * ?data=<origin> points the page at another copy of the bucket, as on the Census Explorer.
- * ?speech=ga counts Irish-language speech; ?lang= is only the interface language (url-state.js).
+ * ?data=<origin> points the view at another copy of the bucket, as on the Census Explorer.
+ * ?speech=ga counts Irish-language speech; ?lang= is only the interface language. The address is
+ * read and written by words-url-state.js (pure, tested).
  *
- * An ES module (its imports are versioned by the import map in apps/words/index.html).
+ * app.js draws the view's markup (words-view.js) and calls mountWords() with the view's signal:
+ * when the reader leaves, the signal aborts, and a late answer, the resize observer and the
+ * document listener stop with it (rule R8).
  */
 import { SITE } from '../../pkg/config/src/config.js';
 import { TOOLTIP } from './state-machines.js';
-import { readSpeech, speechParts } from './url-state.js';
+import { parseQuery, readWordsState, tokens, wordsDataRoot, wordsQuery } from './words-url-state.js';
+import { WORDS, WORDS_CHAMBERS } from './config.js';
+import { wordsFile, wordsParties } from './api.js';
 import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
 
-(function () {
+/**
+ * Run the word counts in the view app.js has drawn (words-view.js).
+ * @param {{ chamber: string | null, signal: AbortSignal }} opts the chamber's code in the counts
+ *   (a legislature's `words` key) on a chamber's page, or null for every chamber; the view's signal
+ */
+export function mountWords(opts) {
   'use strict';
 
-  // The page's lifetime (R8): the listeners boot() puts on window pass its signal.
-  var pageLifetime = new AbortController();
-
-  var CDN = SITE.dataOrigin + '/';
-  var DATA = (function () {
-    var m = /[?&]data=([^&#]+)/.exec(location.search);
-    return (m ? decodeURIComponent(/** @type {string} */ (m[1])).replace(/\/?$/, '/') : CDN) + 'data/parliament/words/';
-  })();
-  var MAX_TERMS = 7;
-  var LOW_WORDS = 100000;
-  var RATE_FLOOR = 20000;
-  var BODIES = [
-    { code: 'dail', label: 'Dáil', name: 'Dáil Éireann', slot: 1 },
-    { code: 'seanad', label: 'Seanad', name: 'Seanad Éireann', slot: 2 },
-    { code: 'commons', label: 'Commons', name: 'House of Commons (Irish and NI members)', slot: 3 },
-    { code: 'nia', label: 'NI Assembly', name: 'Northern Ireland Assembly', slot: 4 },
-    { code: 'lords', label: 'Lords', name: 'House of Lords (NI-linked peers)', slot: 5 }
-  ];
+  var HOME = opts.chamber;
+  var signal = opts.signal;
+  var DATA = wordsDataRoot(location.search, SITE.dataOrigin);
+  var MAX_TERMS = WORDS.maxTerms;
+  var LOW_WORDS = WORDS.lowWords;
+  var RATE_FLOOR = WORDS.rateFloor;
+  var BODIES = WORDS_CHAMBERS;
   /** @typedef {typeof BODIES[number]} WordsBody a chamber shown on the page */
   /** The chambers by code. @type {Record<string, WordsBody>} */
   var BODY = {}; BODIES.forEach(function (b) { BODY[b.code] = b; });
@@ -83,11 +84,9 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
   var PARTIES = null;
   /** speakers.json rows, once loaded. @type {WordsSpeaker[] | null} */
   var SPEAKERS = null;
-  /** url -> its parsed file. @type {Partial<Record<string, Promise<Json>>>} */
-  var fileCache = {};
   /** @type {WordsResult[]} */
   var RESULTS = [];
-  var S = defaults();
+  var S = readWordsState('', HOME, false);
   var renderToken = 0;
 
   // ------------------------------------------------------------------ helpers
@@ -223,108 +222,20 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
   /** @param {string} term @param {number} n its number of words */
   function bucketOf(term, n) { return parseInt(md5hex(term).slice(0, 8), 16) % /** @type {number} */ (META.buckets[String(n)]); }
 
-  // The shards are gzip JSON. R2 serves them either as stored bytes (decompressed here) or
-  // with Content-Encoding: gzip (already decompressed by the browser); both are handled.
+  // The shards, through the app's one data door (api.js), which caches each file for the page's life.
   /** @param {string} path @param {{ missingOk?: boolean }} [opts] missingOk: a 404 answers null @returns {Promise<Json>} */
-  function fetchData(path, opts) {
-    var url = DATA + path;
-    if (fileCache[url]) return /** @type {Promise<Json>} */ (fileCache[url]);
-    var p = fetch(url).then(function (r) {
-      if (r.status === 404 && opts && opts.missingOk) return null;
-      if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + path);
-      return r.arrayBuffer().then(function (buf) {
-        var b = new Uint8Array(buf);
-        if (b.length > 1 && b[0] === 0x1f && b[1] === 0x8b) {
-          if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot read compressed files.');
-          return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(JSON.parse);
-        }
-        return JSON.parse(new TextDecoder().decode(b));
-      });
-    });
-    fileCache[url] = p;
-    p.catch(function () { delete fileCache[url]; });
-    return p;
-  }
-
-  // Tokenise as the counts did: letters and digits, inner apostrophes kept, lower case.
-  /** @param {string} raw */
-  function tokens(raw) {
-    var s = String(raw || '').normalize('NFC').replace(/[‘’ʼ]/g, "'").toLowerCase();
-    return s.match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || [];
-  }
-  /** @param {string} raw comma-separated terms @returns {WordsQueryItem[]} */
-  function parseQuery(raw) {
-    /** @type {Record<string, number>} */
-    var seen = {};
-    /** @type {WordsQueryItem[]} */
-    var out = [];
-    String(raw || '').split(',').forEach(function (part) {
-      var t = tokens(part);
-      if (!t.length) return;
-      var term = t.join(' ');
-      if (seen[term]) return;
-      seen[term] = 1; out.push({ term: term, n: t.length });
-    });
-    return out;
-  }
+  function fetchData(path, opts) { return wordsFile(DATA + path, opts); }
 
   // ------------------------------------------------------------------ state <-> URL
-  /**
-   * The page's state, as the URL carries it.
-   * @typedef {{ q: string[], b: string[], split: string, pb: string, lang: string, sm: number,
-   *   from: number | null, to: number | null, t: number, sort: string, sb: string, cb: string }} WordsState
-   */
-  /** @returns {WordsState} */
-  function defaults() {
-    return { q: [], b: BODIES.map(function (b) { return b.code; }), split: 'none', pb: 'dail', lang: 'en', sm: 0, from: null, to: null, t: 0, sort: 'uses', sb: '', cb: 'dail' };
-  }
   /** Whether the interface-language runtime is on this page (then ?lang= is the interface's). */
   function interfaceRuntime() {
     return Boolean(/** @type {{ civgraphI18n?: unknown }} */ (window).civgraphI18n || document.querySelector('script[data-i18n-runtime]'));
   }
-  function readUrl() {
-    var p = new URLSearchParams(location.search);
-    var s = defaults();
-    var q = p.get('q'); if (q) s.q = parseQuery(q).map(function (x) { return x.term; });
-    var bs = p.get('b'); if (bs) { var b = bs.split(',').filter(function (c) { return BODY[c]; }); if (b.length) s.b = b; }
-    var split = p.get('split'); if (split === 'none' || split === 'body' || split === 'party') s.split = split;
-    var pb = p.get('pb'); if (pb !== null && BODY[pb]) s.pb = pb;
-    var cb = p.get('cb'); if (cb !== null && BODY[cb]) s.cb = cb; else s.cb = s.pb;
-    s.lang = readSpeech(p, interfaceRuntime()).speech;
-    var sm = Number(p.get('sm')); if ([1, 2, 3, 5].indexOf(sm) >= 0) s.sm = sm;
-    var f = Number(p.get('from')); if (f >= 1800 && f <= 2100) s.from = f;
-    var t = Number(p.get('to')); if (t >= 1800 && t <= 2100) s.to = t;
-    var ti = Number(p.get('t')); if (ti > 0 && ti < MAX_TERMS) s.t = ti;
-    if (p.get('sort') === 'rate') s.sort = 'rate';
-    var sb = p.get('sb'); if (sb !== null && BODY[sb]) s.sb = sb;
-    return s;
-  }
-  /** @param {string} v */
-  function enc(v) { return encodeURIComponent(v).replace(/%2C/g, ',').replace(/%20/g, '+'); }
-  /** @param {WordsState} s */
-  function urlFor(s) {
-    /** @type {string[]} */
-    var parts = [];
-    var now = new URLSearchParams(location.search);
-    var keep = now.get('data');
-    if (s.q.length) parts.push('q=' + enc(s.q.join(',')));
-    if (s.b.length !== BODIES.length) parts.push('b=' + s.b.join(','));
-    if (s.split !== 'none') parts.push('split=' + s.split);
-    if (s.split === 'party' && s.pb !== 'dail') parts.push('pb=' + s.pb);
-    if (s.cb !== 'dail') parts.push('cb=' + s.cb);
-    Array.prototype.push.apply(parts, speechParts(s.lang, now, interfaceRuntime()));
-    if (s.sm) parts.push('sm=' + s.sm);
-    if (s.from) parts.push('from=' + s.from);
-    if (s.to) parts.push('to=' + s.to);
-    if (s.t) parts.push('t=' + s.t);
-    if (s.sort !== 'uses') parts.push('sort=' + s.sort);
-    if (s.sb) parts.push('sb=' + s.sb);
-    if (keep) parts.push('data=' + encodeURIComponent(keep));
-    return location.pathname + (parts.length ? '?' + parts.join('&') : '');
-  }
+  function readUrl() { return readWordsState(location.search, HOME, interfaceRuntime()); }
   /** @param {boolean} push add a history entry (else replace this one) */
   function writeUrl(push) {
-    var u = urlFor(S);
+    if (signal.aborted) return;
+    var u = location.pathname + wordsQuery(S, HOME, location.search, interfaceRuntime());
     if (u === location.pathname + location.search) return;
     history[push ? 'pushState' : 'replaceState'](null, '', u);
   }
@@ -944,7 +855,8 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
     S.t = 0; S.sb = '';
     if (opts && opts.lang) S.lang = opts.lang;
     if (opts && opts.split) S.split = opts.split;
-    if (opts && opts.pb) { S.pb = opts.pb; S.cb = opts.pb; }
+    // On a chamber's page an example's parties are that chamber's.
+    if (opts && opts.pb) { S.pb = HOME || opts.pb; S.cb = S.pb; }
     run(true);
   }
 
@@ -1001,7 +913,7 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
     var missing = RESULTS.filter(function (r) { return !r.entry && !r.error; });
     var failed = RESULTS.filter(function (r) { return r.error; });
     if (missing.length) {
-      mount.appendChild(el('div', { class: 'notice warn' }, [
+      mount.appendChild(el('div', { class: 'cg-notice cg-notice--warning' }, [
         el('strong', { text: 'Not in the counts:' }),
         el('ul', {}, missing.map(function (r) {
           var ga = S.lang === 'ga';
@@ -1013,12 +925,12 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
       ]));
     }
     if (failed.length) {
-      mount.appendChild(el('div', { class: 'notice err', role: 'alert' }, [
+      mount.appendChild(el('div', { class: 'cg-notice cg-notice--danger', role: 'alert' }, [
         `Could not load the counts for ${failed.map(function (r) { return quote(r.term); }).join(', ')} (${/** @type {(typeof failed)[number]} */ (failed[0]).error}).`,
-        el('button', { type: 'button', class: 'btn', text: 'Try again', on: { click: function () { run(false); } } })
+        el('button', { type: 'button', class: 'cg-button', text: 'Try again', on: { click: function () { run(false); } } })
       ]));
     }
-    if (S.q.length > MAX_TERMS) mount.appendChild(el('div', { class: 'notice warn', text: `Only the first ${siteNumber(MAX_TERMS)} terms are shown.` }));
+    if (S.q.length > MAX_TERMS) mount.appendChild(el('div', { class: 'cg-notice cg-notice--warning', text: `Only the first ${siteNumber(MAX_TERMS)} terms are shown.` }));
   }
   function render() {
     var found = RESULTS.filter(function (r) { return r.entry; });
@@ -1057,27 +969,33 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
   function boot() {
     buildControls();
     S = readUrl();
+    // The address read again, as this view writes it (an old ?lang=ga link becomes ?speech=ga).
+    writeUrl(false);
     syncControls();
     setStatus('Loading the word totals…');
-    Promise.all([fetchData('meta.json'), fetch('/apps/words/parties.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })])
+    Promise.all([fetchData('meta.json'), wordsParties()])
       .then(function (out) {
+        if (signal.aborted) return;
         PARTIES = out[1]; META = indexMeta(out[0]);
         setStatus('');
         run(false);
       })
       .catch(function (e) {
+        if (signal.aborted) return;
         setStatus('');
-        clear($('notices')).appendChild(el('div', { class: 'notice err', role: 'alert' }, [
+        clear($('notices')).appendChild(el('div', { class: 'cg-notice cg-notice--danger', role: 'alert' }, [
           `The word counts could not be loaded (${e.message}).`,
-          el('button', { type: 'button', class: 'btn', text: 'Try again', on: { click: function () { location.reload(); } } })
+          el('button', { type: 'button', class: 'cg-button', text: 'Try again', on: { click: function () { location.reload(); } } })
         ]));
       });
-    window.addEventListener('popstate', function () { S = readUrl(); run(false); }, { signal: pageLifetime.signal });
+    // Going back or forward is app.js's: it draws the view again from the address.
     // The interface language changed (the language runtime, preview only). The charts' SVG is
     // drawn in it, so they are drawn again. The runtime writes the interface language in the
     // address as ?lang=, which the page keeps (its counts' language is ?speech=).
-    document.addEventListener('civgraph:langchange', function () { if (META) render(); }, { signal: pageLifetime.signal });
+    document.addEventListener('civgraph:langchange', function () { if (META) render(); }, { signal: signal });
+    // Leaving the view: a late answer draws nothing (renderToken) and the observer stops.
+    signal.addEventListener('abort', function () { renderToken++; if (resizeObs) resizeObs.disconnect(); resizeObs = null; }, { once: true });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
-})();
+  boot();
+}

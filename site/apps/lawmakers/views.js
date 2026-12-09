@@ -4,8 +4,8 @@
  */
 import { html, raw } from '../../pkg/core/src/html.js';
 import { dateText, numberText, safeUrl, yearSpan } from '../../pkg/core/src/format.js';
-import { HOME, LEGISLATURES, LICENCES, SECTIONS, SORTS, WORDS_APP } from './config.js';
-import { chamberPath, searchPath } from './route.js';
+import { HOME, LEGISLATURES, LICENCES, SECTIONS, SORTS, WORDS_HOME } from './config.js';
+import { chamberPath, searchPath, wordsPath } from './route.js';
 import { divisionOutcome, findTerms, memberSummary, paging, snippetRuns } from './lib.js';
 
 /** @typedef {import('./config.js').Legislature} Legislature */
@@ -21,7 +21,7 @@ import { divisionOutcome, findTerms, memberSummary, paging, snippetRuns } from '
 const outLink = (url, text) => html`<a href="${safeUrl(url)}" rel="noopener">${text}</a>`;
 
 /** @param {Array<[string, string]>} crumbs [href, text]; the last is the page itself (href '') */
-const breadcrumb = (crumbs) => html`<nav class="lm-crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([href, text]) => (href
+export const breadcrumb = (crumbs) => html`<nav class="lm-crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([href, text]) => (href
   ? html`<li><a href="${href}">${text}</a></li>` : html`<li><span aria-current="page">${text}</span></li>`))}</ol></nav>`;
 
 /** @param {keyof typeof LICENCES} key */
@@ -54,8 +54,8 @@ export function homePage() {
     <section class="lm-about" aria-labelledby="lm-about-h">
       <h2 id="lm-about-h">About this app</h2>
       <p>A person who sat in more than one chamber is one person here: each member links to their one page in
-        Civgraph’s register of people, which lists every seat they held. Word counts open in
-        <a href="${WORDS_APP}">Words in parliament</a> with the chamber chosen.</p>
+        Civgraph’s register of people, which lists every seat they held.</p>
+      <p>Each chamber’s page has its word counts. To compare the chambers: <a href="${WORDS_HOME}">Words in parliament</a>.</p>
     </section>`;
 }
 
@@ -86,10 +86,9 @@ function wordsHtml(l) {
       ? 'the 1921–45 volumes are scanned print, and the later debates are not held.' : 'this chamber’s debates are not counted.'}</p>`;
   }
   return html`
-    <p>How often a word or phrase was used in ${l.theName}${l.scope ? html` (${l.scope.toLowerCase()})` : ''}, year by year, by party and by speaker, in
-      <a href="${WORDS_APP}?b=${l.words}">Words in parliament</a>.</p>
-    <form class="cg-search lm-words" action="${WORDS_APP}" method="get" role="search">
-      <input type="hidden" name="b" value="${l.words}">
+    <p>How often a word or phrase was used in ${l.theName}, year by year, by party and by speaker.
+      <a href="${wordsPath(l.id)}">Open the word counts</a></p>
+    <form class="cg-search lm-words" action="${wordsPath(l.id)}" method="get" role="search" data-lm-words>
       <label class="visually-hidden" for="lm-words-q">Words or two-word phrases, separated by commas</label>
       <input type="search" id="lm-words-q" name="q" placeholder="e.g. partition, housing" autocomplete="off">
       <button type="submit" class="cg-button cg-button--primary">Count</button>

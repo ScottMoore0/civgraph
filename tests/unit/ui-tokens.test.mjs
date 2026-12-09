@@ -72,6 +72,8 @@ const ROLE_SHEETS = {
   'site/assets/pages/css/about.css': 'pages',
   'packages/ui/assets/components/party-chip.css': 'chip',
   'packages/ui/assets/components/dialog.css': 'dialog',
+  // The word counts' chart lines (Words in parliament's palette, moved here when it joined Lawmakers, 9 Dec 2026).
+  'site/apps/lawmakers/lawmakers.css': 'lawmakers',
 };
 const ROOT = path.join(UI, '..', '..', '..');
 
@@ -79,7 +81,7 @@ test('the role tokens: one raw colour each, by part, kind and theme, never overr
   assert.ok(roles.size > 100, `only ${roles.size} role tokens found`);
   const seen = new Map();
   for (const [name, value] of roles) {
-    const m = name.match(/^--(map|browse|proni|qub|chrome|pages|chip|dialog)-(ink|bg|line|shade|fill|stroke)(-dark)?-(\d+)$/);
+    const m = name.match(/^--(map|browse|proni|qub|chrome|pages|chip|dialog|lawmakers)-(ink|bg|line|shade|fill|stroke)(-dark)?-(\d+)$/);
     assert.ok(m, `${name}: --<part>-<kind>[-dark]-<n>`);
     const ref = value.match(/^var\((--raw-[0-9a-f]{6}(?:-a\d+)?)\)$/);
     assert.ok(ref && raw.has(ref[1]), `${name}: ${value} must read one raw palette colour`);

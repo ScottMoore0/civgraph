@@ -2,12 +2,13 @@
  * The Lawmakers app's config (architecture rule R6: one config.js per app): its addresses, its
  * limits and the legislatures it has a page for. A legislature is a row of LEGISLATURES: what
  * Civgraph holds for it and under what rights, and the keys the shared data files it on (the
- * Words in parliament shards, the divisions, the People list, the elections). A new chamber is a
+ * word-count shards, the divisions, the People list, the elections). A new chamber is a
  * new row. No DOM: the unit tests import it.
  *
  * Owner, 28 Nov 2026: one app, "Lawmakers" (not "Parliament"), with its own page for each
- * legislature. Words in parliament stays its own app at /apps/words/; each chamber page links into
- * it with that chamber chosen (its ?b= parameter) rather than copying its charts.
+ * legislature. Owner, 9 Dec 2026: Words in parliament, its own app at /apps/words/ until then, is
+ * folded in as the word counts, /lawmakers/words and /lawmakers/<chamber>/words (site/_redirects
+ * sends the old addresses there with their query).
  */
 
 export const APP_NAME = 'Lawmakers';
@@ -28,8 +29,33 @@ export const API = Object.freeze({
 /** Rows per page: speeches found, divisions, members. */
 export const PAGE = Object.freeze({ speeches: 20, divisions: 50, members: 50 });
 
-/** Words in parliament, which each chamber page links into. */
-export const WORDS_APP = '/apps/words/';
+/** The word counts for every chamber; a chamber's own are wordsPath(id) (route.js). */
+export const WORDS_HOME = '/lawmakers/words';
+
+/**
+ * The word counts (the shards on data.civgraph.net under `data`): at most `maxTerms` terms at once;
+ * a year with fewer than `lowWords` words is drawn dotted; the speakers' rate ranks only those with
+ * `rateFloor` words or more. `parties` folds the counts' party labels to Civgraph's party records.
+ */
+export const WORDS = Object.freeze({
+  data: 'data/parliament/words/',
+  parties: '/apps/lawmakers/words-parties.json',
+  maxTerms: 7,
+  lowWords: 100000,
+  rateFloor: 20000,
+});
+
+/**
+ * The chambers the word counts hold, by their code in the shards (a legislature's `words` key), in
+ * the order the view lists them; `slot` is the colour of the chamber's line.
+ */
+export const WORDS_CHAMBERS = Object.freeze([
+  { code: 'dail', label: 'Dáil', name: 'Dáil Éireann', slot: 1 },
+  { code: 'seanad', label: 'Seanad', name: 'Seanad Éireann', slot: 2 },
+  { code: 'commons', label: 'Commons', name: 'House of Commons (Irish and NI members)', slot: 3 },
+  { code: 'nia', label: 'NI Assembly', name: 'Northern Ireland Assembly', slot: 4 },
+  { code: 'lords', label: 'Lords', name: 'House of Lords (NI-linked peers)', slot: 5 },
+]);
 
 /** The licences the pages credit, by the publisher's name for each. */
 export const LICENCES = Object.freeze({
@@ -56,7 +82,7 @@ export const LICENCES = Object.freeze({
  * @property {string} years       the years it sat (or the years Civgraph's scope covers)
  * @property {string} scope       who is in scope, where that is not every member
  * @property {string} lede        one sentence on it
- * @property {string | null} words     its chamber code in the Words in parliament shards, or null
+ * @property {string | null} words     its chamber code in the word-count shards (WORDS_CHAMBERS), or null
  * @property {string | null} votes     its body in the divisions (/_api/votes), or null
  * @property {string | null} speeches  its body in the speech search (/_api/speeches), or null
  * @property {string | null} personsBody   its name in the People list's body filter (/_api/persons?body=), or null
@@ -76,7 +102,7 @@ export const LEGISLATURES = Object.freeze([
     textLicence: 'oireachtas',
     holdings: [
       { what: 'Official Report of debates, searchable', span: '1919–2026', rights: 'oireachtas', href: '/lawmakers/dail/speeches', note: '4,511,098 speeches on 8,886 sitting days, searchable by word, speaker, party and year. The 26,415 Oireachtas debate transcripts (both houses) are mirrored on data.civgraph.net.' },
-      { what: 'Word and phrase counts', span: '1919–2026', rights: 'oireachtas', note: '565.6 million spoken words, by year, party and speaker.', href: '/apps/words/?b=dail' },
+      { what: 'Word and phrase counts', span: '1919–2026', rights: 'oireachtas', note: '565.6 million spoken words, by year, party and speaker.', href: '/lawmakers/dail/words' },
       { what: 'Divisions (votes)', span: '1922–2026', rights: 'oireachtas', note: '10,021 divisions with how each member voted.' },
       { what: 'Members', span: '1918–2026', rights: 'oireachtas', note: 'Every member Civgraph’s register of people holds, with their elections.' },
     ],
@@ -88,7 +114,7 @@ export const LEGISLATURES = Object.freeze([
     textLicence: 'oireachtas',
     holdings: [
       { what: 'Official Report of debates, searchable', span: '1922–2026', rights: 'oireachtas', href: '/lawmakers/seanad/speeches', note: '958,034 speeches on 5,185 sitting days, searchable by word, speaker, party and year.' },
-      { what: 'Word and phrase counts', span: '1922–2026', rights: 'oireachtas', note: '183.8 million spoken words, by year, party and speaker.', href: '/apps/words/?b=seanad' },
+      { what: 'Word and phrase counts', span: '1922–2026', rights: 'oireachtas', note: '183.8 million spoken words, by year, party and speaker.', href: '/lawmakers/seanad/words' },
       { what: 'Divisions (votes)', span: '1923–2026', rights: 'oireachtas', note: '4,893 divisions with how each senator voted.' },
       { what: 'Members', span: '1922–2026', rights: 'oireachtas', note: 'Senators in Civgraph’s register of people. 308 Seanad-only speakers are known only by their Oireachtas member code so far.' },
     ],
@@ -99,7 +125,7 @@ export const LEGISLATURES = Object.freeze([
     words: 'nia', votes: 'niassembly', speeches: null, personsBody: 'Northern Ireland Assembly', electionsBody: 'northern-ireland-assembly',
     textLicence: 'ogl', textNote: 'from September 2012; the text before is Parliamentary copyright',
     holdings: [
-      { what: 'Word and phrase counts', span: '1998–2026', rights: 'ogl', note: '56.6 million spoken words. For July 1998 to August 2012 these are counts only: that text is Parliamentary copyright and is not reproduced.', href: '/apps/words/?b=nia' },
+      { what: 'Word and phrase counts', span: '1998–2026', rights: 'ogl', note: '56.6 million spoken words. For July 1998 to August 2012 these are counts only: that text is Parliamentary copyright and is not reproduced.', href: '/lawmakers/ni-assembly/words' },
       { what: 'Divisions (votes)', span: '2000–2026', rights: 'ogl', note: '1,326 divisions with how each member voted.' },
       { what: 'Members', span: '1998–2026', rights: 'ogl', note: 'Members in Civgraph’s register of people, with their elections.' },
     ],
@@ -129,7 +155,7 @@ export const LEGISLATURES = Object.freeze([
     textLicence: 'opl',
     holdings: [
       { what: 'Hansard speeches, searchable', span: '1803–2026', rights: 'opl', href: '/lawmakers/commons/speeches', note: '216,217 speeches by members for Irish and Northern Ireland seats on 17,496 sitting days, searchable by word, speaker, party and year.' },
-      { what: 'Word and phrase counts', span: '1803–2026', rights: 'opl', note: '46.2 million words spoken by Irish and Northern Ireland members. Before 1919 a lower bound: 167 Hansard volumes are missing and only speeches clearly by an Irish member are counted.', href: '/apps/words/?b=commons' },
+      { what: 'Word and phrase counts', span: '1803–2026', rights: 'opl', note: '46.2 million words spoken by Irish and Northern Ireland members. Before 1919 a lower bound: 167 Hansard volumes are missing and only speeches clearly by an Irish member are counted.', href: '/lawmakers/commons/words' },
       { what: 'Divisions (votes)', span: '1811–2026', rights: 'opl', note: '30,181 divisions, with the votes of the members for Irish and Northern Ireland seats.' },
       { what: 'Members', span: '1801–2026', rights: 'opl', note: 'Members for Irish and Northern Ireland seats in Civgraph’s register of people.' },
     ],
@@ -140,7 +166,7 @@ export const LEGISLATURES = Object.freeze([
     words: 'lords', votes: null, speeches: null, personsBody: null, electionsBody: null,
     textLicence: 'opl',
     holdings: [
-      { what: 'Word and phrase counts', span: '1999–2026', rights: 'opl', note: '2.76 million words spoken by 36 peers linked to Northern Ireland, with party from the UK Parliament Members API.', href: '/apps/words/?b=lords' },
+      { what: 'Word and phrase counts', span: '1999–2026', rights: 'opl', note: '2.76 million words spoken by 36 peers linked to Northern Ireland, with party from the UK Parliament Members API.', href: '/lawmakers/lords/words' },
     ],
     gaps: [
       'No Lords divisions are held.',

@@ -31,9 +31,9 @@ test('Census Explorer: the counts line and the loading panel hold their space', 
   await expect(page.locator('#loadNotice')).toBeHidden();
 });
 
-test('Words in parliament: the chamber chips and examples hold their space', async ({ page }) => {
+test('Word counts (Lawmakers): the chamber chips and examples hold their space', async ({ page }) => {
   await trackShifts(page);
-  await page.goto('/apps/words/');
+  await page.goto('/lawmakers/words');
   await page.waitForFunction(() => document.querySelectorAll('#bodyChips .chip').length > 0, null, { timeout: 30000 });
   await page.waitForTimeout(800);
   expect(await cls(page)).toBeLessThan(0.1);

@@ -83,8 +83,8 @@ test.describe('Lawmakers', () => {
     await page.selectOption('[data-lm-year]', '2025');
     await expect(page).toHaveURL(/year=2025/);
     await expect.poll(() => seen.some((u) => u.includes('/_api/votes') && u.includes('year=2025'))).toBe(true);
-    await expect(page.locator('#lm-words form')).toHaveAttribute('action', '/apps/words/');
-    await expect(page.locator('#lm-words input[name="b"]')).toHaveValue('seanad');
+    await expect(page.locator('#lm-words form')).toHaveAttribute('action', '/lawmakers/seanad/words');
+    await expect(page.locator('#lm-words a', { hasText: 'Open the word counts' })).toHaveAttribute('href', '/lawmakers/seanad/words');
   });
 
   test('a chamber without published text says so, and has no speech search', async ({ page }) => {

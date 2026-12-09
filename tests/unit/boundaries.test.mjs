@@ -34,7 +34,7 @@ test('boundaries: units and rules follow the plan table', () => {
 
 test('boundaries: the served pages are in units and reach packages only through the served shims', () => {
   assert.equal(unitOf('site/browse/browse.js'), 'site');
-  assert.equal(unitOf('site/apps/words/words.js'), 'site-apps');
+  assert.equal(unitOf('site/apps/lawmakers/words.js'), 'site-apps');
   assert.equal(unitOf('site/assets/ui/state/machine.js'), 'site-served');
   assert.equal(unitOf('src/libs/pako.min.js'), 'frontend');
   assert.equal(unitOf('packages/map/src/ui-controller.js'), 'map');

@@ -1,4 +1,5 @@
-// R10 for the Words in Parliament app, /apps/words/ (28 Nov 2026): its interface text is keyed in
+// R10 for the word counts in Lawmakers, /lawmakers/words (the Words in Parliament app at /apps/words/
+// from 28 Nov to 9 Dec 2026): their interface text is keyed in
 // data/i18n/strings/words.txt (en.json, with Irish drafts flagged for a fluent speaker's review in
 // data/i18n/review/strings-ga.tsv), every other string the scan finds in its files is triaged
 // (data, prose or code), and its numbers go through the shared formatter.
@@ -8,10 +9,10 @@ import test from 'node:test';
 import { SURFACES, TRIAGE_FILE, collect, parseTriage, unkeyed } from '../../scripts/i18n/extract-ui-strings.mjs';
 
 const read = (/** @type {string} */ rel) => readFileSync(rel, 'utf8');
-const APP = 'site/apps/words/words.js';
+const APP = 'site/apps/lawmakers/words.js';
 
 test('the words surface lists the app\'s files, and each exists', () => {
-  assert.deepEqual(SURFACES.words, ['site/apps/words/index.html', APP]);
+  assert.deepEqual(SURFACES.words, ['site/apps/lawmakers/words-view.js', APP]);
   for (const f of SURFACES.words) assert.ok(existsSync(f), f);
 });
 
@@ -19,7 +20,8 @@ test('every string of the Words app is keyed or triaged', () => {
   const en = JSON.parse(read('site/assets/i18n/en.json')).strings || {};
   const { classes } = parseTriage(read(TRIAGE_FILE));
   const ours = collect().filter((c) => c.surfaces.includes('words'));
-  assert.ok(ours.length > 150, `${ours.length} candidates`);
+  // 143 on 9 Dec 2026, when the page's head (its title and share text) went with the move into Lawmakers.
+  assert.ok(ours.length > 130, `${ours.length} candidates`);
   const left = unkeyed(ours, Object.values(en), new Set()).filter((c) => !classes.has(c.text)).map((c) => c.text);
   assert.deepEqual(left, [], 'key these in data/i18n/strings/words.txt or triage them');
 });

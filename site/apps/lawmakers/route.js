@@ -6,6 +6,11 @@
  *   /lawmakers/<chamber>/                           a chamber's page (?year= narrows its divisions)
  *   /lawmakers/<chamber>/speeches?q=&speaker=&party=&speech=&from=&to=&sort=   its speech search
  *   /lawmakers/<chamber>/speeches/<date>/spk_<n>[letter][-ga]                a speech in its debate
+ *   /lawmakers/words?q=&b=&split=…                  the word counts for every chamber
+ *   /lawmakers/<chamber>/words?q=…                  a chamber's word counts (its query: words-url-state.js)
+ *
+ * The word counts were Words in parliament at /apps/words/ until 9 Dec 2026; site/_redirects sends
+ * those addresses to /lawmakers/words with their query, which reads the same there.
  *
  * The app is served at /lawmakers/ (a site/_redirects rewrite to /apps/lawmakers/) and answers at
  * /apps/lawmakers/ too, so both prefixes route.
@@ -17,6 +22,9 @@
  * ?speech= (legacySearch). With the runtime on, ?lang= is the interface's.
  */
 import { BASES, legislature } from './config.js';
+
+/** The word counts' part of an address: /lawmakers/words, /lawmakers/<chamber>/words. */
+const WORDS_SEGMENT = 'words';
 
 /** The speech search's parameter for the speeches' language. */
 export const SPEECH_PARAM = 'speech';
@@ -31,7 +39,8 @@ export const INTERFACE_PARAM = 'lang';
 /**
  * @typedef {{ view: 'home' } | { view: 'chamber', chamber: string, year: string }
  *   | { view: 'search', chamber: string, search: SearchState }
- *   | { view: 'speech', chamber: string, id: string } | { view: 'missing', path: string }} Route
+ *   | { view: 'speech', chamber: string, id: string } | { view: 'words', chamber: string | null }
+ *   | { view: 'missing', path: string }} Route
  */
 
 /** @returns {SearchState} */
@@ -107,8 +116,11 @@ export function parseRoute(pathname, search = '', interfaceRuntime = false) {
     .filter((p) => p !== 'index.html');
   if (!parts.length) return { view: 'home' };
   const chamber = /** @type {string} */ (parts[0]);
+  if (chamber === WORDS_SEGMENT && parts.length === 1) return { view: 'words', chamber: null };
   if (!legislature(chamber)) return { view: 'missing', path: pathname };
   if (parts.length === 1) return { view: 'chamber', chamber, year: yearText(new URLSearchParams(search).get('year')) };
+  // A chamber the word counts do not hold (Stormont) has no words page.
+  if (parts[1] === WORDS_SEGMENT && parts.length === 2) return legislature(chamber)?.words ? { view: 'words', chamber } : { view: 'missing', path: pathname };
   if (parts[1] === 'speeches' && parts.length === 2) return { view: 'search', chamber, search: parseSearch(search, interfaceRuntime) };
   if (parts[1] === 'speeches' && parts.length === 4) {
     const id = speechIdOf(chamber, /** @type {string} */ (parts[2]), /** @type {string} */ (parts[3]));
@@ -137,6 +149,9 @@ export const robotsFor = (route) => (route.view === 'search' ? 'noindex, nofollo
 
 /** A chamber's page. @param {string} chamber @param {string} [year] its divisions' year */
 export const chamberPath = (chamber, year = '') => `/lawmakers/${chamber}/${year ? `?year=${year}` : ''}`;
+
+/** A chamber's word counts, with terms to count. @param {string} chamber @param {string} [q] */
+export const wordsPath = (chamber, q = '') => `/lawmakers/${chamber}/${WORDS_SEGMENT}${q ? `?q=${encodeURIComponent(q)}` : ''}`;
 
 /** A chamber's speech search. @param {string} chamber @param {SearchState} s */
 export const searchPath = (chamber, s) => `/lawmakers/${chamber}/speeches${searchQuery(s)}`;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Party labels for the Words in parliament explorer (apps/words/).
+ * Party labels for the word counts in Lawmakers (/lawmakers/words; Words in parliament until 9 Dec 2026).
  *
  * The parliament word counts carry party labels exactly as each source writes them:
  * "Democratic Unionist Party" from the Assembly and the Members API, "DUP" from Civgraph's
@@ -16,7 +16,7 @@
  * or a party Browse does not hold) are kept with their own name and no link.
  *
  * Input is the counts' meta.json (its `parties` list), from the static shard folder the
- * explorer reads on R2. Output: apps/words/parties.json, { label: [slug, name] }.
+ * explorer reads on R2. Output: site/apps/lawmakers/words-parties.json, { label: [slug, name] }.
  *
  *   node scripts/build/words-parties.mjs --meta <counts/static/meta.json>
  *   node scripts/build/words-parties.mjs --meta <...> --check
@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 const opt = (/** @type {string} */ name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const META = opt('--meta') || process.env['WORDS_META'];
 const CHECK = args.includes('--check');
-const OUT = 'site/apps/words/parties.json';
+const OUT = 'site/apps/lawmakers/words-parties.json';
 
 if (!META || !existsSync(META)) {
   console.error('Usage: node scripts/build/words-parties.mjs --meta <counts/static/meta.json> [--check]');

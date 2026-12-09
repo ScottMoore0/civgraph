@@ -84,7 +84,6 @@ const PAGES = new Map([
   ['site/catalogue/index.html', BROWSE_PAGE],
   ['site/records/index.html', BROWSE_PAGE],
   ['site/apps/index.html', SITE_PAGE],
-  ['site/apps/words/index.html', SITE_PAGE],
   // Lawmakers (28 Nov 2026), at /lawmakers/.
   ['site/apps/lawmakers/index.html', SITE_PAGE],
   // The Elections app (11 Nov 2026): public at /elections/.

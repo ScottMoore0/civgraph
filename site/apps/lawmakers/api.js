@@ -7,6 +7,7 @@
  *   terms      /_api/votes?view=terms                the chamber's terms from the legislature terms registry
  *   members    /_api/persons?body=&elected=yes       the People list, narrowed to the chamber
  *   elections  /_api/elections?body=                 a body's elections (its terms are between general elections)
+ *   word counts  the static shards on data.civgraph.net (config.js WORDS.data) and words-parties.json
  *
  * @typedef {import('../../../packages/types/index.js').ApiV1.SpeechesSearchResultsAnswer} SearchAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.SpeechesSpeechSpeechAnswer} SpeechAnswer
@@ -16,7 +17,7 @@
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsListAnswer} MembersAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsIndexOfBodyAnswer} ElectionsAnswer
  */
-import { API, PAGE } from './config.js';
+import { API, PAGE, WORDS } from './config.js';
 
 /**
  * GET a JSON answer; an HTTP error rejects with the answer's `error` text, and its status.
@@ -87,3 +88,42 @@ export async function terms(body, signal) {
 
 /** @param {string} bodySlug @param {AbortSignal} [signal] */
 export const elections = async (bodySlug, signal) => /** @type {ElectionsAnswer} */ (await getJson(`${API.elections}?body=${encodeURIComponent(bodySlug)}`, signal));
+
+/* ============================== word counts ============================== */
+
+/** Each shard read, by its URL, kept for the page's life (a failed read is forgotten, to be tried again). @type {Map<string, Promise<ReturnType<JSON['parse']>>>} */
+const wordsFiles = new Map();
+
+/**
+ * A word-count shard (gzip JSON or JSON). R2 serves the .gz files either as stored bytes
+ * (decompressed here) or with Content-Encoding: gzip (already decompressed by the browser); both
+ * are handled.
+ * @param {string} url
+ * @param {{ missingOk?: boolean }} [opts] missingOk: a 404 answers null
+ * @returns {Promise<ReturnType<JSON['parse']>>} the parsed file; the caller says which shard it is
+ */
+export function wordsFile(url, opts) {
+  const held = wordsFiles.get(url);
+  if (held) return held;
+  const p = fetch(url).then(async (r) => {
+    if (r.status === 404 && opts?.missingOk) return null;
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${url.slice(url.lastIndexOf(WORDS.data) + WORDS.data.length)}`);
+    const buf = await r.arrayBuffer();
+    const b = new Uint8Array(buf);
+    if (b.length > 1 && b[0] === 0x1f && b[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot read compressed files.');
+      return JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    }
+    return JSON.parse(new TextDecoder().decode(b));
+  });
+  wordsFiles.set(url, p);
+  p.catch(() => wordsFiles.delete(url));
+  return p;
+}
+
+/**
+ * The counts' party labels folded to Civgraph's party records (label -> [slug, name]); {} if the
+ * file cannot be read, so the labels show as they are.
+ * @returns {Promise<Record<string, [string, string]>>}
+ */
+export const wordsParties = () => fetch(WORDS.parties).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));

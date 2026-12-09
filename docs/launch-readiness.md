@@ -55,7 +55,7 @@ Unlisted means: not on the Apps page, not in the sitemap, `noindex` (meta tag or
 | Independent QUB Library Search, `/qub` | Listed on the Apps page and indexed (28 Nov 2026, commit bae74cd489) | `npm run audit:live` |
 | Irish University Libraries Search, `/libraries` | Unlisted and noindex; its database not bound, so it answers 404 (28 Nov) | `npm run audit:live` |
 | Lawmakers, `/lawmakers/` and chamber pages | Public (28 Nov 2026) and in the sitemap; each speech search result page noindex, nofollow, and blocked in `robots.txt` | `npm run audit:live`; https://civgraph.net/robots.txt |
-| Words in parliament, `/apps/words/` | Public, in the sitemap | `npm run audit:live` |
+| Word counts (Lawmakers), `/lawmakers/words` and `/lawmakers/<chamber>/words`; `/apps/words/` redirects (301) | Public, in the sitemap | `npm run audit:live` |
 | Draft pages: `/pages/privacy`, `/pages/downloads`, `/pages/accessibility` | Drafts: noindex, a draft banner, not linked, until the owner approves each | `npm run audit:live`; `npm run check:pages-assets` |
 | Developer pages: `/pkg/*`, `/data/elections-source/demo`, retired `sw.js` files | noindex | `site/_headers` |
 

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawmakers/config.js';
 import {
-  chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
+  chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf, wordsPath,
 } from '../../site/apps/lawmakers/route.js';
 import { chamberTerms, divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
@@ -40,6 +40,17 @@ test('routes: home, chamber, search and speech, from either base; anything else 
   assert.deepEqual(parseRoute('/lawmakers/seanad/speeches/2020-01-21/spk_4-ga'), { view: 'speech', chamber: 'seanad', id: 'seanad/2020-01-21/spk_4#ga' });
   assert.equal(parseRoute('/lawmakers/seanad/speeches/2020-01-21/x').view, 'missing');
   assert.equal(parseRoute('/lawmakers/westminster/').view, 'missing');
+  // The word counts (Words in parliament until 9 Dec 2026): every chamber, or one the counts hold.
+  assert.deepEqual(parseRoute('/lawmakers/words', '?q=partition&b=dail'), { view: 'words', chamber: null });
+  assert.deepEqual(parseRoute('/lawmakers/words/'), { view: 'words', chamber: null });
+  assert.deepEqual(parseRoute('/lawmakers/ni-assembly/words'), { view: 'words', chamber: 'ni-assembly' });
+  assert.deepEqual(parseRoute('/apps/lawmakers/dail/words/'), { view: 'words', chamber: 'dail' });
+  assert.equal(parseRoute('/lawmakers/stormont/words').view, 'missing', 'the counts hold no Stormont debates');
+  assert.equal(parseRoute('/lawmakers/words/dail').view, 'missing');
+  assert.equal(robotsFor(parseRoute('/lawmakers/words', '?q=partition')), '');
+  assert.equal(wordsPath('seanad'), '/lawmakers/seanad/words');
+  assert.equal(wordsPath('seanad', 'home rule, partition'), '/lawmakers/seanad/words?q=home%20rule%2C%20partition');
+  assert.ok(isAppHref('/lawmakers/words?q=x', 'https://civgraph.net'));
   assert.equal(speechIdOf('seanad', '2020-1-1', 'spk_1'), null);
   assert.deepEqual(parseRoute('/lawmakers/dail/speeches/1919-04-10/spk_22a'), { view: 'speech', chamber: 'dail', id: 'dail/1919-04-10/spk_22a' });
   assert.equal(speechIdOf('dail', '1919-04-10', 'spk_22ab'), null);
@@ -156,7 +167,8 @@ test('views: pages render escaped, with the rights and the credit', () => {
   const page = String(chamberPage(/** @type {any} */ (legislature('ni-assembly'))));
   assert.match(page, /Parliamentary copyright/);
   assert.match(page, /Open Government Licence v3\.0/);
-  assert.match(page, /\/apps\/words\/\?b=nia/);
+  assert.match(page, /href="\/lawmakers\/ni-assembly\/words"/);
+  assert.match(page, /action="\/lawmakers\/ni-assembly\/words"/);
   assert.doesNotMatch(page, /data-lm-search/, 'no speech search for the NI Assembly');
   assert.doesNotMatch(String(chamberPage(/** @type {any} */ (legislature('lords')))), /data-lm-slot="divisions"/);
   assert.match(String(termsHtml([{ from: '2020-03-30', to: '', election: 'seanad-eireann__2020-03-30', title: '2020 Seanad election' }], SEANAD)),
