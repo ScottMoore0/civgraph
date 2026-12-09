@@ -13,6 +13,7 @@
 /** Ordered rules: the first whose pattern matches the bare id decides. @type {ReadonlyArray<[BoundaryLevel, RegExp]>} */
 const RULES = Object.freeze([
   ['country', /^(ni-1921|roi-1938|ireland-island|osni-ni-outline)$/],
+  ['country', /^nuts-1-/],
   ['province', /^(provinces|tailte-province-)/],
   ['province', /^mep-/],
   ['province', /^(nuts-[23]|tailte-nuts[23])/],
