@@ -232,3 +232,97 @@ test('the Statistics tab counts its subjects, as the list shows them, not every 
   await page.locator('[data-cn-tab="statistics"]').click();
   await expect(page.locator('.cn-summary--count')).toContainText(`${subjects.toLocaleString('en-GB')} subjects`);
 });
+
+// Irish speakers by county (w52-stats, 9 Dec 2026): its CSVs are new, so until they are uploaded to the
+// data bucket the spec answers them from the working tree (data/census/derived/).
+const IRISH = /\/data\/census\/derived\/(irish-speakers-[a-z0-9-]+\.csv)$/;
+async function localIrishCsv(page) {
+  const path = require('node:path');
+  await page.route(IRISH, (route) => route.fulfill({ path: path.join(__dirname, '..', '..', 'data', 'census', 'derived', IRISH.exec(new URL(route.request().url()).pathname)[1]), contentType: 'text/csv' }));
+}
+const slider = (page) => page.evaluate(() => ({
+  shown: !document.getElementById('timelineSlider').classList.contains('hidden'),
+  max: document.getElementById('timelineRange').max,
+  value: document.getElementById('timelineRange').value,
+  label: document.getElementById('timelineLabel').textContent,
+  sublabel: document.getElementById('timelineSublabel').textContent,
+}));
+
+test('a statistic of several census years steps through them on the time slider, by keyboard too', async ({ page }) => {
+  test.setTimeout(180000);
+  await localIrishCsv(page);
+  await page.goto('/maps/#layers=roi-1926-irish-speakers-by-county');
+  await expect(strip(page).locator('[data-statistic-choice="year"] option:checked')).toHaveText('1926', { timeout: 90000 });
+  await expect.poll(() => slider(page), { timeout: 30000 }).toEqual({ shown: true, max: '13', value: '0', label: '1926', sublabel: 'Irish speakers by county' });
+  const range = page.locator('#timelineRange');
+  await expect(range).toHaveAttribute('aria-valuetext', '1926, Irish speakers by county');
+  // No playback and no boundary changes: its stops are years of figures, not maps.
+  await expect(page.locator('#timelinePlay')).toBeHidden();
+  await expect(page.locator('#timelineChangesGroup')).toBeHidden();
+  const before = await view(page);
+  await range.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['roi-2022-irish-speakers-by-county']);
+  await expect(strip(page).locator('[data-statistic-choice="year"] option:checked')).toHaveText('2022');
+  await expect(range).toBeFocused();
+  await expect(page.locator('#announcer')).toContainText('ROI 2022');
+  expect(await view(page)).toEqual(before);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['roi-2016-irish-speakers-by-county']);
+  await expect(range).toHaveAttribute('aria-valuetext', '2016, Irish speakers by county');
+  // The strip's place: the slider follows it, to Northern Ireland's four censuses.
+  await choice(strip(page), 'place').selectOption({ label: 'Northern Ireland' });
+  await expect.poll(() => slider(page), { timeout: 30000 }).toMatchObject({ shown: true, max: '3', label: '2021' });
+});
+
+test('a boundary series keeps the slider beside a statistic, and a statistic of one year has none', async ({ page }) => {
+  test.setTimeout(180000);
+  await localIrishCsv(page);
+  await page.goto('/maps/#layers=counties-ireland-1922,roi-1926-irish-speakers-by-county');
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 90000 });
+  await expect.poll(() => page.evaluate(() => window.__civgraphTest2.timeline.getItems().every((item) => item.mapId)), { timeout: 30000 }).toBe(true);
+  await page.goto('/maps/#layers=data-2021-population-lgd');
+  await expect(strip(page).locator('.test2-statistic-strip__scale')).toBeVisible({ timeout: 90000 });
+  await expect.poll(() => slider(page)).toMatchObject({ shown: false });
+});
+
+// Phones (Playwright's touch emulation, not a real phone or screen reader): the Statistics tab, the
+// strip, the slider and the key pass axe (WCAG 2.1 A and AA), with every control a finger's size.
+for (const [width, height] of [[375, 812], [390, 844]]) {
+  test.describe(`Irish speakers on a ${width} px phone`, () => {
+    test.use(touch(width, height));
+    test('the tab, the strip, the slider and the key pass axe', async ({ page }) => {
+      test.setTimeout(240000);
+      const AxeBuilder = require('@axe-core/playwright').default;
+      const axe = async (selector) => (await new AxeBuilder({ page }).include(selector).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze())
+        .violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+      await localIrishCsv(page);
+      await page.goto('/maps/');
+      await openCatalogue(page, true);
+      await page.locator('[data-cn-tab="statistics"]').click();
+      await page.locator('[data-cn-shelf="statistics-language"]').click();
+      const row = card(page, 'census-statistics-irish-speakers-by-county');
+      await expect(row).toBeVisible();
+      expect(await axe('#catalogueFlatView')).toEqual([]);
+      await row.locator('.cn-add').click();
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 60000 });
+      await expect.poll(() => slider(page), { timeout: 30000 }).toMatchObject({ shown: true });
+      await expectClear(page);
+      // The strip's controls and the slider's step buttons are 44 px for a finger; the reset, on the
+      // slider's second row, 36.
+      const sizes = async (selector) => Promise.all((await page.locator(selector).all()).map(async (control) => {
+        const box = await control.boundingBox();
+        return [await control.evaluate((el) => el.id || el.dataset.statisticChoice || el.className), Math.round(Math.min(box.height, box.width))];
+      }));
+      for (const [what, size] of await sizes('#statisticStrip select:visible, #statisticStrip button:visible, #timelinePrev, #timelineNext')) expect(size, what).toBeGreaterThanOrEqual(44);
+      for (const [what, size] of await sizes('#timelineSlider button:visible')) expect(size, what).toBeGreaterThanOrEqual(36);
+      expect(await axe('#statisticStrip')).toEqual([]);
+      expect(await axe('#timelineSlider')).toEqual([]);
+      await strip(page).locator('[data-statistic-key]').click();
+      const key = page.getByRole('dialog', { name: /key and notes/ });
+      await expect(key).toBeVisible();
+      expect(await axe('.test2-statistic-key')).toEqual([]);
+      await page.screenshot({ path: test.info().outputPath(`irish-speakers-${width}.png`) });
+    });
+  });
+}

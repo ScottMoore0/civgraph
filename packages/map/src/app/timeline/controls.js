@@ -6,6 +6,7 @@
  */
 
 import dataService from '../../data-service.js';
+import uiController from '../../ui-controller.js';
 import { compositeChildIds } from '../../map-relations.mjs';
 import { formatDisplayDate } from '../../../../core/src/date-format.mjs';
 import { parseTimelineDate, timelineSublabel, yearOnlyMapDate } from './dates.mjs';
@@ -14,6 +15,7 @@ import { setHidden } from '../../state-helpers.mjs';
 
 /** @typedef {import('../map-app').MapApp & TimelineControlMethods} TimelineControlApp */
 /** @typedef {import('../map-app').TimelineItem} TimelineItem */
+/** @typedef {import('../map-app').StatisticTimeline} StatisticTimeline */
 /** @typedef {import('../map-app').MapControllerView} MapControllerView */
 
 /**
@@ -590,14 +592,14 @@ export class TimelineControlMethods {
       chains.push(chain);
     }
     if (!chains.length) {
-      this.hideTimeline();
+      this.showStatisticTimeline();
       return;
     }
     const timestamps = (dataService.getApplicableDates?.(chains, activeIds) || [])
       .filter((timestamp) => Number.isFinite(Number(timestamp)))
       .sort((a, b) => a - b);
     if (timestamps.length < 2) {
-      this.hideTimeline();
+      this.showStatisticTimeline();
       return;
     }
     const referenceMapId = activeIds.length === 1 ? activeIds[0] : this.timelineAnimation.singleLayerReferenceId;
@@ -625,6 +627,44 @@ export class TimelineControlMethods {
       await this.applyTimelineTimestamp(item.timestamp, { fit: false });
     });
     this.syncTimelineChangesToShownEdition();
+  }
+
+  /**
+   * The years of the statistic on the map, from its strip (statistic-strip.js): the slider's stops
+   * when no boundary series or election has the timeline.
+   * @this {TimelineControlApp}
+   * @param {StatisticTimeline | null} next
+   */
+  setStatisticTimeline(next) {
+    const key = next ? `${next.id} ${next.name} ${next.years.map((y) => y.id).join(' ')}` : '';
+    if (key === (this.statisticTimeline ? this.statisticTimelineKey : '')) return;
+    /** @type {StatisticTimeline | null} */
+    this.statisticTimeline = next;
+    /** @type {string} */
+    this.statisticTimelineKey = key;
+    this.updateTimeline();
+  }
+
+  /**
+   * The slider for a statistic of several census years: a stop swaps the statistic on the map for
+   * that year's, as its strip's Year menu does, keeping the view; no playback and no boundary changes.
+   * @this {TimelineControlApp}
+   */
+  showStatisticTimeline() {
+    const shown = this.statisticTimeline;
+    if (!shown) {
+      this.hideTimeline();
+      return;
+    }
+    const items = shown.years.map((year) => ({
+      date: String(year.year), body: `statistic ${shown.name}`, label: year.label, displayLabel: year.label, sublabel: shown.name, statisticId: year.id
+    }));
+    this.setTimelineItems(items, shown.index, async (/** @type {TimelineItem} */ item) => {
+      // The statistic on the map when the stop is chosen, not when the slider was drawn.
+      const from = this.statisticTimeline?.id;
+      const id = String(item['statisticId']);
+      if (from && id !== from) await uiController.changeStatistic?.(id, from);
+    });
   }
 
   /**

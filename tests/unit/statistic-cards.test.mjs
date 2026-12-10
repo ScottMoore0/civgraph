@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove } from '@civgraph/map/views/statistic-choices.mjs';
+import { nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove, statisticYears } from '@civgraph/map/views/statistic-choices.mjs';
 import { censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
 
 const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
@@ -54,6 +54,28 @@ test('every choice of every card in the catalogue leads to a statistic of that c
     // Every statistic can be reached from another of its card.
     if (ids.size > 1) assert.deepEqual([...ids].filter((id) => !reached.has(id)), [], card.id);
   }
+});
+
+test('the time slider: the years of the figures in their place, oldest first, each where the Year menu leads', () => {
+  const years = statisticYears(statisticChoices(ITEMS, AREAS, 'ni21-ward'));
+  assert.deepEqual(years, { id: 'ni21-ward', index: 1, years: [{ id: 'ni01-council', label: '2001', year: 2001 }, { id: 'ni21-ward', label: '2021', year: 2021 }] });
+  // A change has no slider; nor has a place with one year.
+  assert.equal(statisticYears(statisticChoices(ITEMS, AREAS, 'ni-change')), null);
+  assert.equal(statisticYears(statisticChoices(ITEMS, AREAS, 'roi22-county')).years.length, 2);
+  assert.equal(statisticYears(statisticChoices([ITEMS[0], ITEMS[1]], AREAS, 'ni21-council')), null);
+  assert.equal(statisticYears(null), null);
+});
+
+test('Irish speakers by county: a slider of 7, 14 and 4 years, every stop a statistic of the card', () => {
+  const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const areas = doc.subjects.find((s) => s.id === 'census-statistics').areas.map((a) => [a.name, a.official, a.size]);
+  const card = doc.series.find((s) => s.id === 'census-statistics-irish-speakers-by-county');
+  const items = card.members.map((m) => ({ id: m.id, at: m.at }));
+  const slider = (id) => statisticYears(statisticChoices(items, areas, id));
+  assert.deepEqual(slider('ireland-1901-irish-speakers-by-county').years.map((y) => y.year), [1851, 1861, 1871, 1881, 1891, 1901, 1911]);
+  const roi = slider('roi-1926-irish-speakers-by-county');
+  assert.deepEqual([roi.years.length, roi.index, roi.years.at(-1).id], [14, 0, 'roi-2022-irish-speakers-by-county']);
+  assert.deepEqual(slider('ni-2021-irish-speakers-by-county').years.map((y) => y.year), [1991, 2001, 2011, 2021]);
 });
 
 test('Show replaces every other statistic, a change replaces its own, Compare keeps the last', () => {

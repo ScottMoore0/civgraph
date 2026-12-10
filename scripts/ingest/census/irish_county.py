@@ -228,7 +228,7 @@ def main(path):
     check_totals('ni', figures, ni, NI_YEARS, [(NI_SHEET, 'Northern Ireland')])
     write_csv('irish-speakers-ni-1991-2021.csv', ni)
 
-    OUT.write_text(json.dumps({'dataEntries': entries()}, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    OUT.write_text(json.dumps({'dataEntries': entries()}, ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
     print(f'{OUT.relative_to(REPO)}: {len(entries())} statistics')
 
 

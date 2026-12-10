@@ -99,6 +99,21 @@ export function statisticChoices(items, areas, id) {
 }
 
 /**
+ * The stops of the time slider for a statistic: the years of its figures in its place, oldest first,
+ * each leading where its Year menu does (statisticChoices). Null for a change, or a subject with
+ * fewer than two years there.
+ * @param {StatisticChoices | null | undefined} c
+ * @returns {{ id: string, years: { id: string, label: string, year: number }[], index: number } | null}
+ */
+export function statisticYears(c) {
+  const now = c?.years.find((y) => y.id === c.id);
+  if (!c || !now || now.change) return null;
+  const years = c.years.filter((y) => !y.change && y.id).map((y) => ({ id: y.id, label: y.label, year: endYear(y.label) }))
+    .sort((a, b) => a.year - b.year || a.label.localeCompare(b.label));
+  return years.length < 2 ? null : { id: c.id, years, index: years.findIndex((y) => y.id === c.id) };
+}
+
+/**
  * The statistics to take off the map when one is put on it. Show replaces every other; a change of
  * place, year or area replaces the one it was made from; Compare keeps the last one shown.
  * @param {string[]} loaded the statistics on the map, oldest first

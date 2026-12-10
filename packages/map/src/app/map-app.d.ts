@@ -26,6 +26,14 @@ export interface TimelineItem extends PlaybackItem {
   [key: string]: unknown;
 }
 
+/** The years of the statistic on the map, for the time slider (views/statistic-choices.mjs statisticYears, timeline/controls.js). */
+export interface StatisticTimeline {
+  id: string;
+  name: string;
+  years: { id: string; label: string; year: number }[];
+  index: number;
+}
+
 /** One pair of the boundary-change index (data/timeline-changes/index.json `pairs`). */
 export interface TimelineChangeIndexEntry {
   path?: string;
@@ -235,6 +243,10 @@ export interface MapApp {
   timelineItems: TimelineItem[];
   /** What a stop chosen on the slider does; null while no timeline is shown. */
   timelineOnSelect: ((...args: never[]) => unknown) | null;
+  /** The statistic whose years the slider shows when nothing else has the timeline (timeline/controls.js setStatisticTimeline). */
+  statisticTimeline?: StatisticTimeline | null | undefined;
+  /** What statisticTimeline was drawn from, to tell a new one. */
+  statisticTimelineKey?: string | undefined;
   /** The classic scripts asked for, by URL (lazy-runtime.js loadClassicScript). */
   classicScriptPromises: Map<string, Promise<unknown>>;
   /** The layer index (/_api/layers?view=index), made once the app starts. */
@@ -317,6 +329,10 @@ export interface MapApp {
   setTimelineRangeIndex(index: number): void;
   /** timeline/controls.js */
   updateTimeline(): void;
+  /** timeline/controls.js */
+  setStatisticTimeline(next: StatisticTimeline | null): void;
+  /** timeline/controls.js */
+  showStatisticTimeline(): void;
   /** timeline/controls.js */
   applyTimelineTimestamp(timestamp: unknown, options?: { fit?: boolean }): Promise<unknown>;
   /** layers.js */

@@ -97,7 +97,7 @@ test('the gallery draws the map components with the views renderers, from views/
   assert.ok(mapImports.length > 0);
   for (const spec of mapImports) assert.match(spec, /^@civgraph\/map\/views\//, `the gallery imports ${spec}: only views/ is open to ui`);
   const map = route.APP_SPECIMENS.filter((s) => s.app === 'map');
-  assert.deepEqual(map.map((s) => s.id), ['map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-stv-viewer', 'map-timeline', 'map-timeline-changes']);
+  assert.deepEqual(map.map((s) => s.id), ['map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-stv-viewer', 'map-timeline', 'map-statistic-strip', 'map-statistic-compare', 'map-statistic-key', 'map-timeline-changes']);
   const expect = {
     'map-party-strip': /<section id="electionPartyStrip" class="test2-party-strip"[^>]*><p class="test2-party-strip__heading"[\s\S]*<span>Seats won<\/span>[\s\S]*title="Fianna Fáil: 48 seats"/,
     'map-hover-card': /<div class="test2-hover-card" role="tooltip"[^>]*><p class="test2-hover-card__title">Longford Westmeath[\s\S]*<dt>Quota<\/dt>/,
@@ -107,6 +107,9 @@ test('the gallery draws the map components with the views renderers, from views/
     // The STV count viewer: the app's markup for it (renderAnimationNotice); its classic scripts draw in the browser.
     'map-stv-viewer': /<div id="electionAnimationContainer" class="election-animation-container"[\s\S]*<a href="#" id="pause-replay"[\s\S]*<div id="animation"><\/div>/,
     'map-timeline': /<div class="timeline-track"><input type="range" class="timeline-range"[^>]*><div class="timeline-ticks" aria-hidden="true"><span class="timeline-tick/,
+    'map-statistic-strip': /<section id="statisticStrip" class="test2-party-strip test2-statistic-strip"[^>]*><div class="test2-statistic-strip__items"><div class="test2-statistic-strip__item" data-census-legend="sample-2022-county"[\s\S]*data-statistic-choice="year"[\s\S]*class="test2-statistic-strip__bar"/,
+    'map-statistic-compare': /data-census-legend="sample-1926-county"[^>]*data-behind[\s\S]*<div class="compare-controls" role="group"[^>]*><button type="button" data-compare-flip[\s\S]*data-compare-fade[\s\S]*data-compare-end/,
+    'map-statistic-key': /<div class="test2-statistic-key" role="dialog"[^>]*><h2 class="test2-statistic-key__name">Sample subject 2022<\/h2>[\s\S]*75% and over/,
     'map-timeline-changes': /<section class="timeline-changes-panel" aria-label="Boundary changes">[\s\S]*Changes, 1985</,
   };
   for (const s of map) {
@@ -119,6 +122,9 @@ test('the gallery draws the map components with the views renderers, from views/
     const lazy = {
       'map-trends': ['app/src/election-trends.css'],
       'map-transfers': ['app/src/stv-transfers.css'],
+      'map-statistic-strip': ['app/src/statistic-strip.css'],
+      'map-statistic-compare': ['app/src/statistic-strip.css'],
+      'map-statistic-key': ['app/src/statistic-strip.css'],
       'map-stv-viewer': ['app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'],
     }[s.id] || [];
     assert.deepEqual(s.stylesheets, ['assets/css/main.css', 'app/src/test2.css', ...lazy], s.id);
