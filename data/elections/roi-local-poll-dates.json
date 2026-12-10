@@ -1,5 +1,5 @@
 {
- "about": "The polling day of each council in the Republic of Ireland local elections of 1934, 1955 and 1960, when councils polled on different days (owner decision OT28, 13 Nov 2026; research stream w52-local-stat-dates, owner's \"1\" of 10 Dec 2026). A day is filed (status settled) only when two independent sources agree, the owner's standing rule; probable is one source, held is not proved, no-election is a council the Department marks as having no election that year. Newspaper citations are from Irish Newspaper Archives search results (paper, date, page); facts only, no text copied.",
+ "about": "The polling day of each council in the Republic of Ireland local elections of 1934, 1955 and 1960, when councils polled on different days (owner decision OT28, 13 Nov 2026; research stream w52-local-stat-dates, owner's \"1\" of 10 Dec 2026, and its second round of the same day). A day is filed (status settled) only when two independent sources agree, the owner's standing rule; probable is one source, held is not proved, no-election is a council the Department marks as having no election that year. Newspaper citations are from Irish Newspaper Archives search results (paper, date, page); facts only, no text copied.",
  "years": [
   {
    "year": 1934,
@@ -20,6 +20,37 @@
     {
      "id": "mex-1934-06-22",
      "cite": "Munster Express, 22 June 1934, p. 5: a Waterford Corporation candidate's notice, polling day Tuesday, June 26"
+    },
+    {
+     "id": "lcma-1934",
+     "cite": "Limerick City Management Act, 1934 (No. 35 of 1934): a city election within three months of the Act, the whole city one electoral area, on a day the Minister fixes by order",
+     "url": "https://www.irishstatutebook.ie/1934/en/act/pub/0035/print.html"
+    },
+    {
+     "id": "lml-1934-11-03",
+     "cite": "Limerick Leader, 3 November 1934, p. 8: the votes in the Limerick municipal election will be cast on Thursday next, 8th inst."
+    },
+    {
+     "id": "knw-1934-11-09",
+     "cite": "Kerry News, 9 November 1934, p. 10: Limerick, Thursday: polling for the Limerick municipal elections under the new management Act took place today"
+    },
+    {
+     "id": "ccma-1929",
+     "cite": "Cork City Management Act, 1929 (No. 1 of 1929): a borough election every year, seven members, the borough one electoral area, on a day between 23 June and 1 July fixed by the Corporation",
+     "url": "https://www.irishstatutebook.ie/1929/en/act/pub/0001/print.html"
+    },
+    {
+     "id": "iex-1934-05-17",
+     "cite": "Irish Examiner, 17 May 1934, p. 8: county council polling June 26; for Cork Corporation polling on June 27"
+    },
+    {
+     "id": "eec-1934-06-28",
+     "cite": "Evening Echo (Cork), 28 June 1934, p. 1: the count of the votes recorded in the County Borough of Cork for the seven vacancies on the Corporation, after the close of the polling last evening"
+    },
+    {
+     "id": "lgda-1930",
+     "cite": "Local Government (Dublin) Act, 1930 (No. 27 of 1930): a city election in 1930 and in every third year thereafter and in no other year",
+     "url": "https://www.irishstatutebook.ie/1930/en/act/pub/0027/print.html"
     },
     {
      "id": "bnl-1934-06-23",
@@ -307,23 +338,36 @@
     {
      "name": "Cork",
      "kind": "county-borough",
-     "date": null,
-     "status": "held",
-     "note": "26 or 27 June 1934: not proved"
+     "date": "1934-06-27",
+     "status": "probable",
+     "sources": [
+      "ccma-1929",
+      "iex-1934-05-17",
+      "eec-1934-06-28"
+     ],
+     "note": "the annual election of seven members; one newspaper house (the Cork Examiner and Evening Echo) gives the day"
     },
     {
      "name": "Dublin",
      "kind": "county-borough",
      "date": null,
      "status": "held",
-     "note": "The Dublin Corporation polled on 27 June 1933 (Irish Press, 15 June 1933, p. 9); the row is most likely that election"
+     "sources": [
+      "lgda-1930"
+     ],
+     "note": "no Dublin City election in 1934 (the 1930 Act: 1930 and every third year); the row is most likely the poll of 27 June 1933, but its figures are not matched to that poll"
     },
     {
      "name": "Limerick",
      "kind": "county-borough",
-     "date": null,
-     "status": "held",
-     "note": "An election was fixed for 28 June 1934 (Limerick Leader, 11 April 1934, p. 3); no report of the poll found"
+     "date": "1934-11-08",
+     "status": "settled",
+     "sources": [
+      "lcma-1934",
+      "lml-1934-11-03",
+      "knw-1934-11-09"
+     ],
+     "note": "the first city election under the Limerick City Management Act, 1934; the register of 12,806 (Limerick Leader, 24 October 1934, p. 3) is the electorate given here"
     },
     {
      "name": "Waterford",
@@ -458,7 +502,19 @@
     },
     {
      "id": "wtp-1955-06-18",
-     "cite": "Western People, 18 June 1955, p. 11: Mayo, polling day on June 30th"
+     "cite": "Western People, 18 June 1955, p. 11: Co. Sligo, nomination day June 16th and polling day on June 30th"
+    },
+    {
+     "id": "mdl-1955-06-04",
+     "cite": "Midland Tribune, 4 June 1955, p. 5: an Offaly county council candidate's notice, 23rd June"
+    },
+    {
+     "id": "rch-1955-06-18",
+     "cite": "Roscommon Herald, 18 June 1955, p. 1: Thursday is polling day in the local elections in Roscommon"
+    },
+    {
+     "id": "mex-1955-06-10",
+     "cite": "Munster Express, 10 June 1955, p. 12: elections for (Tramore) town commissioners and (Waterford) county council due on the 23rd June"
     }
    ],
    "councils": [
@@ -645,14 +701,13 @@
     {
      "name": "Mayo",
      "kind": "county",
-     "status": "held",
+     "date": "1955-06-23",
+     "status": "settled",
      "sources": [
-      "eec-1955-06-23",
-      "ipr-1955-06-21",
       "bnh-1955-06-18",
-      "wtp-1955-06-18"
-     ],
-     "note": "sources disagree: Ballina Herald 18 June (\"Thursday next\") and the two exception lists give 23 June; Western People 18 June gives June 30th"
+      "ipr-1955-06-21",
+      "eec-1955-06-23"
+     ]
     },
     {
      "name": "Meath",
@@ -686,6 +741,7 @@
      "status": "settled",
      "sources": [
       "j-1955-06-18",
+      "mdl-1955-06-04",
       "ipr-1955-06-21",
       "eec-1955-06-23"
      ]
@@ -697,6 +753,7 @@
      "status": "settled",
      "sources": [
       "j-1955-06-18",
+      "rch-1955-06-18",
       "ipr-1955-06-21",
       "eec-1955-06-23"
      ]
@@ -709,6 +766,7 @@
      "sources": [
       "ipr-1955-06-27",
       "sch-1955-07-02",
+      "wtp-1955-06-18",
       "ipr-1955-06-21",
       "eec-1955-06-23"
      ]
@@ -744,6 +802,7 @@
      "status": "settled",
      "sources": [
       "j-1955-06-18",
+      "mex-1955-06-10",
       "ipr-1955-06-21",
       "eec-1955-06-23"
      ]
@@ -863,6 +922,10 @@
     {
      "id": "mex-1960-06-03",
      "cite": "Munster Express, 3 June 1960, p. 1: Waterford Corporation elections, polling day Thursday, June 23"
+    },
+    {
+     "id": "ehd-1960-06-29",
+     "cite": "Evening Herald, 29 June 1960, p. 1: polling today in Cavan, Clare, Cork, Donegal, Galway, Kerry, Laoighis, Leitrim, Longford, Mayo, Offaly, Roscommon, Sligo, N. Tipperary, Wexford, Wicklow and Westmeath; brisk early voting at Rosslare"
     },
     {
      "id": "tnt-1960-06-25",
@@ -1218,9 +1281,10 @@
      "status": "probable",
      "sources": [
       "ind-1960-06-21",
-      "ind-1960-06-24"
+      "ind-1960-06-24",
+      "ehd-1960-06-29"
      ],
-     "note": "one paper only (the Irish Independent, twice)"
+     "note": "one newspaper house only (the Irish Independent and Evening Herald)"
     },
     {
      "name": "Wicklow",
@@ -1241,7 +1305,7 @@
      "sources": [
       "iex-1960-06-29"
      ],
-     "note": "one source"
+     "note": "one newspaper house only (the Cork Examiner)"
     },
     {
      "name": "Dublin",

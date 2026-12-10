@@ -44,8 +44,27 @@ test.describe('Elections: statistics-only polling days of 1934, 1955 and 1960', 
     const section = page.locator('[data-council-statistics]');
     await expect(section.locator('[data-council-row]')).toHaveCount(24);
     await expect(section.locator('[data-poll-day-no-election]')).toHaveText('No election this year: Kilkenny, Laoighis, Tipperary S.R., Waterford.');
-    await expect(section.locator('[data-poll-day-unfiled]')).toContainText('Cork county borough, Dublin county borough, Limerick county borough');
-    await expect(section.locator('[data-poll-day-others]')).toHaveCount(0);
+    await expect(section.locator('[data-poll-day-unfiled]')).toContainText('Cork county borough, Dublin county borough.');
+    await expect(section.locator('[data-poll-day-others] a')).toHaveAttribute('href', '/elections/ireland-local-1934-11-08/');
+  });
+
+  test('1934, 8 November: Limerick county borough on its own day (round 2); the page asks for no summary and logs no console error', async ({ page }) => {
+    /** @type {string[]} */
+    const errors = [];
+    /** @type {string[]} */
+    const summaries = [];
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('pageerror', (error) => errors.push(String(error)));
+    page.on('request', (request) => { if (/[?&]view=summary/.test(request.url())) summaries.push(request.url()); });
+    await page.goto('/elections/ireland-local-1934-11-08/');
+    await expect(page.locator('h1')).toHaveText('1934 Irish local elections (8 November 1934)');
+    const section = page.locator('[data-council-statistics]');
+    await expect(section.locator('[data-council-row] th')).toHaveText(['Limerick']);
+    await expect(section.locator('[data-poll-day-sources]')).toContainText('Kerry News, 9 November 1934, p. 10');
+    await page.goto('/elections/ireland-local-1955-06-24/');
+    await expect(page.locator('[data-statistics-only]')).toBeVisible();
+    expect(summaries).toEqual([]);
+    expect(errors).toEqual([]);
   });
 
   test("the day's Browse record answers 200, titled, with no contests", async ({ page }) => {

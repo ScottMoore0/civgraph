@@ -112,7 +112,9 @@
       else if (name === 'body' && p.length === 2 && SLUG.test(p[1])) read = [API + '?body=' + p[1]];
       else if ((name === 'election' || name === 'contest') && p.every(function (s) { return SLUG.test(s); })) {
         read = [API + '?view=detail&key=' + p[0]];
-        read.push(name === 'election' ? API + '?view=summary&key=' + p[0] : API + '?key=' + p[0].replace(/-(\d{4}-\d\d-\d\d)/, '__$1') + '&contest=' + p[1]);
+        // A polling day of a staggered local year may have no summary (lists.lateSummary): not asked for here.
+        if (name === 'contest') read.push(API + '?key=' + p[0].replace(/-(\d{4}-\d\d-\d\d)/, '__$1') + '&contest=' + p[1]);
+        else if (!(lists.lateSummary && new RegExp(lists.lateSummary).test(p[0]))) read.push(API + '?view=summary&key=' + p[0]);
       }
       // lib/api.js takes these answers (its earlyAnswer); one that fails it asks for again.
       read.forEach(function (url) {

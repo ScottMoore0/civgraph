@@ -9,6 +9,7 @@
  * holds the page to them.
  */
 import { SITE } from '@civgraph/config';
+import { ROI_LOCAL_BODY_SLUG, ROI_STAGGERED_LOCAL_YEARS } from '@civgraph/core/roi-local-years.mjs';
 import { expectedImports, readServed, staticGraph } from './import-map.mjs';
 
 export const ELECTIONS_PAGE = 'apps/elections/index.html';
@@ -30,7 +31,10 @@ export function viewModules(source) {
 
 /**
  * The lists: `shell` and one per view (without the shell's), as positions in the sorted import map.
- * @returns {{ data: string, views: Record<string, number[]> }}
+ * `lateSummary`: the election slugs whose summary the page does not ask for early (a pattern), the
+ * polling days of the Republic's staggered local years, as one may be council statistics only, with
+ * no summary (w52-local-stat-dates-2): the view asks for it once the detail says it has contests.
+ * @returns {{ data: string, views: Record<string, number[]>, lateSummary: string }}
  */
 export function preloadLists() {
   const order = new Map(Object.keys(expectedImports(`${APP}app.js`)).map((file, i) => [file, i]));
@@ -46,7 +50,7 @@ export function preloadLists() {
     const all = new Set([file, ...(ALWAYS[view] || [])].flatMap((f) => [APP + f, ...staticGraph(APP + f)]));
     views[view] = at([...all].filter((f) => !shell.has(f)));
   }
-  return { data: SITE.dataOrigin, views };
+  return { data: SITE.dataOrigin, views, lateSummary: `^${ROI_LOCAL_BODY_SLUG}-(${ROI_STAGGERED_LOCAL_YEARS.join('|')})-` };
 }
 
 /** The page's block with its lists written in. @param {string} html */
