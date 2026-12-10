@@ -3,9 +3,9 @@
   "source": "data/database/maps.json",
   "testMetadata": "render/metadata/maps-test.json",
   "totals": {
-    "total": 1419,
-    "converted": 1371,
-    "convertedDirect": 1107,
+    "total": 1428,
+    "converted": 1380,
+    "convertedDirect": 1116,
     "convertedComposite": 37,
     "convertedAlias": 227,
     "needsVectorTileConversion": 0,
@@ -17364,6 +17364,447 @@
           "url": "https://civgraph.net/maps/#layers=lgd-1993"
         }
       ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-1-2024-2027",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 2024-27 Level 1",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "2024",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-1-2024-2027-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.9962842
+        ]
+      ],
+      "style": {
+        "color": "#6B5200",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_2024-2027.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-1-2003-2021",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 2003-21 Level 1",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "2003",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-1-2003-2021-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#6B5200",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_2003-2021.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-1-1999",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1999 Level 1",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1999",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-1-1999-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#6B5200",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_1999.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-1-1995",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1995 Level 1",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1995",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-1-1995-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#6B5200",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_1995.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-2-1995",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1995 Level 2",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1995",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-2-1995-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#8E6C00",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS2_Ireland_1995.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-3-1995",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1995 Level 3",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1995",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-3-1995-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#A38841",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS3_Ireland_1995.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-1-1981-1992",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1981-92 Level 1",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1981",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-1-1981-1992-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#6B5200",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_1981-1992.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-2-1981-1992",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1981-92 Level 2",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1981",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-2-1981-1992-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#8E6C00",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS2_Ireland_1981-1992.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-3-1981-1992",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1981-92 Level 3",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1981",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-3-1981-1992-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#A38841",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS3_Ireland_1981-1992.fgb"
+        }
+      ],
+      "references": [],
       "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null

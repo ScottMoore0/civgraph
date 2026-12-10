@@ -81,3 +81,37 @@ test('the Republic-only Tailte Eireann maps and the 2011 map are versions of the
   const all = read('data/catalogue/catalogue.source.json').series;
   for (const id of Object.keys(series.variantOf)) assert.equal(all.filter((s) => s.members.includes(id)).length, 1, `${id} is in one row`);
 });
+
+// Phelim Birch's NUTS maps of 1981-92, 1995 and 1999 (levels 1-3) and 2024-27 (level 1), added as he named
+// them, credited to him, CC BY 4.0 (owner, 9 Dec 2026). He wrote no per-map description, so there is none.
+// His 1999 levels 2-3 and 2024-27 levels 2-3 are the same areas as nuts-[23]-2003-2013 and
+// nuts-[23]-2016-2021, so they are not added twice.
+const PHELIM = {
+  'nuts-1-1981-1992': ['R7B', 'R8'],
+  'nuts-2-1981-1992': ['R7B', 'R8'],
+  'nuts-3-1981-1992': ['R7B', ...range('R800', 1, 9)],
+  'nuts-1-1995': ['IE', 'UKB'],
+  'nuts-2-1995': ['IE', 'UKB'],
+  'nuts-3-1995': ['UKB', ...range('IE00', 1, 8)],
+  'nuts-1-1999': ['IE', 'UKN'],
+  'nuts-1-2003-2021': ['IE', 'UKN'],
+  'nuts-1-2024-2027': ['IE'],
+};
+
+test("Phelim Birch's NUTS maps carry his names, his credit, CC BY 4.0, no description, and the codes of their version", () => {
+  for (const [id, codes] of Object.entries(PHELIM)) {
+    const m = maps.get(id);
+    assert.ok(m, id);
+    assert.match(m.name, /^NUTS (1981-92|1995|1999|2003-21|2024-27) Level [123]$/, id);
+    assert.deepEqual(m.provider, ['Phelim Birch'], id);
+    assert.equal(m.licence, 'CC-BY-4.0', id);
+    assert.equal(m.description, undefined, id);
+    assert.match(m.files.fgb, /^https:\/\/data\.civgraph\.net\/data\/maps\/census-areas\/NUTS[123]_Ireland_[0-9-]+\.fgb$/, id);
+    assert.equal(series.labels[id], m.name, id);
+    assert.ok(series.members.includes(id), id);
+    const layer = layers.get(`${id}-vector`);
+    assert.ok(layer, id);
+    assert.equal(layer.labelProperty, 'NUTS_NAME', id);
+    assert.deepEqual([...layer.categoricalValues.NUTS_ID].sort(), [...codes].sort(), id);
+  }
+});

@@ -157,6 +157,6 @@ test('every catalogue row and map keeps, collapsed, each person its full credit 
   for (const s of catalogue.series) check(s, s.id);
   for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
-  assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'TÉ, OSNI, CSO');
+  assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'TÉ, OSNI, CSO, Birch');
   assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
 });

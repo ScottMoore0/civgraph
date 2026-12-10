@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T13:56:55.646Z",
+  "generatedAt": "2026-12-09T23:42:46.141Z",
   "mode": "execute",
   "tools": {
     "ogr2ogr": "C:\\Program Files\\GDAL\\ogr2ogr.exe",
@@ -12,19 +12,19 @@
   "outputDirectory": "render/pmtiles/generated",
   "maxGithubBytes": 99614720,
   "totals": {
-    "candidates": 15,
-    "converted": 15,
+    "candidates": 9,
+    "converted": 9,
     "skipped": 0,
     "failed": 0,
-    "metadataPreferred": 15,
+    "metadataPreferred": 9,
     "oversizedArchives": 0
   },
   "converted": [
     {
-      "layerId": "eds-connacht-1919-vector",
-      "sourceMapId": "eds-connacht-1919",
-      "name": "Connacht District Electoral Divisions 1919",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-1-2024-2027-vector",
+      "sourceMapId": "nuts-1-2024-2027",
+      "name": "NUTS 2024-27 Level 1",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -33,15 +33,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-connacht-1919-vector.pmtiles",
-      "bytes": 4649232,
+      "output": "render/pmtiles/generated/nuts-1-2024-2027-vector.pmtiles",
+      "bytes": 1078545,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1931-vector",
-      "sourceMapId": "eds-leinster-1931",
-      "name": "Leinster District Electoral Divisions/Wards 1931",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-1-2003-2021-vector",
+      "sourceMapId": "nuts-1-2003-2021",
+      "name": "NUTS 2003-21 Level 1",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -50,15 +50,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1931-vector.pmtiles",
-      "bytes": 5325272,
+      "output": "render/pmtiles/generated/nuts-1-2003-2021-vector.pmtiles",
+      "bytes": 1429506,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1936-vector",
-      "sourceMapId": "eds-leinster-1936",
-      "name": "Leinster District Electoral Divisions/Wards 1936",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-1-1999-vector",
+      "sourceMapId": "nuts-1-1999",
+      "name": "NUTS 1999 Level 1",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -67,15 +67,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1936-vector.pmtiles",
-      "bytes": 5323014,
+      "output": "render/pmtiles/generated/nuts-1-1999-vector.pmtiles",
+      "bytes": 1424429,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1941-vector",
-      "sourceMapId": "eds-leinster-1941",
-      "name": "Leinster District Electoral Divisions/Wards 1941",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-1-1995-vector",
+      "sourceMapId": "nuts-1-1995",
+      "name": "NUTS 1995 Level 1",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -84,15 +84,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1941-vector.pmtiles",
-      "bytes": 5323668,
+      "output": "render/pmtiles/generated/nuts-1-1995-vector.pmtiles",
+      "bytes": 1424638,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1942-vector",
-      "sourceMapId": "eds-leinster-1942",
-      "name": "Leinster District Electoral Divisions/Wards 1942",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-2-1995-vector",
+      "sourceMapId": "nuts-2-1995",
+      "name": "NUTS 1995 Level 2",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -101,15 +101,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1942-vector.pmtiles",
-      "bytes": 5323469,
+      "output": "render/pmtiles/generated/nuts-2-1995-vector.pmtiles",
+      "bytes": 1461961,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1943-vector",
-      "sourceMapId": "eds-leinster-1943",
-      "name": "Leinster District Electoral Divisions/Wards 1943",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-3-1995-vector",
+      "sourceMapId": "nuts-3-1995",
+      "name": "NUTS 1995 Level 3",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -118,15 +118,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1943-vector.pmtiles",
-      "bytes": 5323583,
+      "output": "render/pmtiles/generated/nuts-3-1995-vector.pmtiles",
+      "bytes": 1780004,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1946-vector",
-      "sourceMapId": "eds-leinster-1946",
-      "name": "Leinster District Electoral Divisions/Wards 1946",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-1-1981-1992-vector",
+      "sourceMapId": "nuts-1-1981-1992",
+      "name": "NUTS 1981-92 Level 1",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -135,15 +135,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1946-vector.pmtiles",
-      "bytes": 5313700,
+      "output": "render/pmtiles/generated/nuts-1-1981-1992-vector.pmtiles",
+      "bytes": 1428371,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1949-vector",
-      "sourceMapId": "eds-leinster-1949",
-      "name": "Leinster District Electoral Divisions/Wards 1949",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-2-1981-1992-vector",
+      "sourceMapId": "nuts-2-1981-1992",
+      "name": "NUTS 1981-92 Level 2",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -152,15 +152,15 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1949-vector.pmtiles",
-      "bytes": 5313716,
+      "output": "render/pmtiles/generated/nuts-2-1981-1992-vector.pmtiles",
+      "bytes": 1469822,
       "exceedsGithubBudget": false
     },
     {
-      "layerId": "eds-leinster-1953-vector",
-      "sourceMapId": "eds-leinster-1953",
-      "name": "Leinster District Electoral Divisions/Wards 1953",
-      "sourceType": "pmtiles",
+      "layerId": "nuts-3-1981-1992-vector",
+      "sourceMapId": "nuts-3-1981-1992",
+      "name": "NUTS 1981-92 Level 3",
+      "sourceType": "mvt",
       "status": "converted",
       "profile": {
         "maxSize": "10000000",
@@ -169,110 +169,8 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "output": "render/pmtiles/generated/eds-leinster-1953-vector.pmtiles",
-      "bytes": 5328941,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-leinster-1954-vector",
-      "sourceMapId": "eds-leinster-1954",
-      "name": "Leinster District Electoral Divisions/Wards 1954",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-leinster-1954-vector.pmtiles",
-      "bytes": 5322842,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-leinster-1957-vector",
-      "sourceMapId": "eds-leinster-1957",
-      "name": "Leinster District Electoral Divisions/Wards 1957",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-leinster-1957-vector.pmtiles",
-      "bytes": 5324859,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-leinster-1963-vector",
-      "sourceMapId": "eds-leinster-1963",
-      "name": "Leinster District Electoral Divisions/Wards 1963",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-leinster-1963-vector.pmtiles",
-      "bytes": 5324797,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-ulster-1921-vector",
-      "sourceMapId": "eds-ulster-1921",
-      "name": "Ulster (ROI) Electoral Divisions 1921 (Cavan/Donegal/Monaghan)",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-ulster-1921-vector.pmtiles",
-      "bytes": 2498807,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-leinster-1910-vector",
-      "sourceMapId": "eds-leinster-1910",
-      "name": "Leinster District Electoral Divisions/Wards 29 Apr 1910",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-leinster-1910-vector.pmtiles",
-      "bytes": 5313072,
-      "exceedsGithubBudget": false
-    },
-    {
-      "layerId": "eds-leinster-1919-vector",
-      "sourceMapId": "eds-leinster-1919",
-      "name": "Leinster District Electoral Divisions/Wards 1919",
-      "sourceType": "pmtiles",
-      "status": "converted",
-      "profile": {
-        "maxSize": "10000000",
-        "maxFeatures": "10000000",
-        "simplification": "1",
-        "simplificationMaxZoom": "0",
-        "note": "Default correctness-first /test MVT profile."
-      },
-      "output": "render/pmtiles/generated/eds-leinster-1919-vector.pmtiles",
-      "bytes": 5312368,
+      "output": "render/pmtiles/generated/nuts-3-1981-1992-vector.pmtiles",
+      "bytes": 1716095,
       "exceedsGithubBudget": false
     }
   ],

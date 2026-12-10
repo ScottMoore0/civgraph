@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "mode": "execute",
-  "generatedAt": "2026-11-19T21:45:31.258Z",
+  "generatedAt": "2026-12-09T23:39:05.019Z",
   "tool": "ogr2ogr GDAL MVT",
   "tippecanoeAvailable": false,
   "perLayerTimeoutMs": 600000,
   "totals": {
-    "vectorRows": 2,
-    "feasibleLocalCandidates": 2,
+    "vectorRows": 9,
+    "feasibleLocalCandidates": 9,
     "skipped": 0,
-    "selected": 2,
-    "converted": 2,
+    "selected": 9,
+    "converted": 9,
     "skippedExisting": 0,
     "failed": 0
   },
@@ -21,49 +21,161 @@
   ],
   "candidates": [
     {
-      "sourceMapId": "plu-1881",
-      "name": "Poor Law Unions 3 Apr 1881",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1881.fgb",
-      "sourceBytes": 16209752,
-      "outputDirectory": "render/tiles/generated/plu-1881"
+      "sourceMapId": "nuts-1-2024-2027",
+      "name": "NUTS 2024-27 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2024-2027.fgb",
+      "sourceBytes": 2444360,
+      "outputDirectory": "render/tiles/generated/nuts-1-2024-2027"
     },
     {
-      "sourceMapId": "plu-1871",
-      "name": "Poor Law Unions 2 Apr 1871",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1871.fgb",
-      "sourceBytes": 16430056,
-      "outputDirectory": "render/tiles/generated/plu-1871"
+      "sourceMapId": "nuts-1-2003-2021",
+      "name": "NUTS 2003-21 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2003-2021.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-2003-2021"
+    },
+    {
+      "sourceMapId": "nuts-1-1999",
+      "name": "NUTS 1999 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1999.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1999"
+    },
+    {
+      "sourceMapId": "nuts-1-1995",
+      "name": "NUTS 1995 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1995.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1995"
+    },
+    {
+      "sourceMapId": "nuts-2-1995",
+      "name": "NUTS 1995 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1995.fgb",
+      "sourceBytes": 6386728,
+      "outputDirectory": "render/tiles/generated/nuts-2-1995"
+    },
+    {
+      "sourceMapId": "nuts-3-1995",
+      "name": "NUTS 1995 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1995.fgb",
+      "sourceBytes": 6862568,
+      "outputDirectory": "render/tiles/generated/nuts-3-1995"
+    },
+    {
+      "sourceMapId": "nuts-1-1981-1992",
+      "name": "NUTS 1981-92 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1981-1992.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1981-1992"
+    },
+    {
+      "sourceMapId": "nuts-2-1981-1992",
+      "name": "NUTS 1981-92 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1981-1992.fgb",
+      "sourceBytes": 6386736,
+      "outputDirectory": "render/tiles/generated/nuts-2-1981-1992"
+    },
+    {
+      "sourceMapId": "nuts-3-1981-1992",
+      "name": "NUTS 1981-92 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1981-1992.fgb",
+      "sourceBytes": 5465872,
+      "outputDirectory": "render/tiles/generated/nuts-3-1981-1992"
     }
   ],
   "selected": [
     {
-      "sourceMapId": "plu-1881",
-      "name": "Poor Law Unions 3 Apr 1881",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1881.fgb",
-      "sourceBytes": 16209752,
-      "outputDirectory": "render/tiles/generated/plu-1881"
+      "sourceMapId": "nuts-1-2024-2027",
+      "name": "NUTS 2024-27 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2024-2027.fgb",
+      "sourceBytes": 2444360,
+      "outputDirectory": "render/tiles/generated/nuts-1-2024-2027"
     },
     {
-      "sourceMapId": "plu-1871",
-      "name": "Poor Law Unions 2 Apr 1871",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1871.fgb",
-      "sourceBytes": 16430056,
-      "outputDirectory": "render/tiles/generated/plu-1871"
+      "sourceMapId": "nuts-1-2003-2021",
+      "name": "NUTS 2003-21 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2003-2021.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-2003-2021"
+    },
+    {
+      "sourceMapId": "nuts-1-1999",
+      "name": "NUTS 1999 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1999.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1999"
+    },
+    {
+      "sourceMapId": "nuts-1-1995",
+      "name": "NUTS 1995 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1995.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1995"
+    },
+    {
+      "sourceMapId": "nuts-2-1995",
+      "name": "NUTS 1995 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1995.fgb",
+      "sourceBytes": 6386728,
+      "outputDirectory": "render/tiles/generated/nuts-2-1995"
+    },
+    {
+      "sourceMapId": "nuts-3-1995",
+      "name": "NUTS 1995 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1995.fgb",
+      "sourceBytes": 6862568,
+      "outputDirectory": "render/tiles/generated/nuts-3-1995"
+    },
+    {
+      "sourceMapId": "nuts-1-1981-1992",
+      "name": "NUTS 1981-92 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1981-1992.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1981-1992"
+    },
+    {
+      "sourceMapId": "nuts-2-1981-1992",
+      "name": "NUTS 1981-92 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1981-1992.fgb",
+      "sourceBytes": 6386736,
+      "outputDirectory": "render/tiles/generated/nuts-2-1981-1992"
+    },
+    {
+      "sourceMapId": "nuts-3-1981-1992",
+      "name": "NUTS 1981-92 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1981-1992.fgb",
+      "sourceBytes": 5465872,
+      "outputDirectory": "render/tiles/generated/nuts-3-1981-1992"
     }
   ],
   "skippedExisting": [],
   "converted": [
     {
-      "sourceMapId": "plu-1881",
-      "name": "Poor Law Unions 3 Apr 1881",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1881.fgb",
-      "sourceBytes": 16209752,
-      "outputDirectory": "render/tiles/generated/plu-1881",
+      "sourceMapId": "nuts-1-2024-2027",
+      "name": "NUTS 2024-27 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2024-2027.fgb",
+      "sourceBytes": 2444360,
+      "outputDirectory": "render/tiles/generated/nuts-1-2024-2027",
       "profile": {
         "maxSize": "10000000",
         "maxFeatures": "10000000",
@@ -71,19 +183,19 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "sourceLayer": "plu_1881",
-      "files": 3919,
-      "pbfFiles": 3918,
-      "bytes": 7818397,
-      "maxTileBytes": 98045
+      "sourceLayer": "nuts_1_2024_2027",
+      "files": 3327,
+      "pbfFiles": 3326,
+      "bytes": 1654428,
+      "maxTileBytes": 25304
     },
     {
-      "sourceMapId": "plu-1871",
-      "name": "Poor Law Unions 2 Apr 1871",
-      "category": "Local Government Districts",
-      "sourceFile": "render/source-cache/vector-intake/plu-1871.fgb",
-      "sourceBytes": 16430056,
-      "outputDirectory": "render/tiles/generated/plu-1871",
+      "sourceMapId": "nuts-1-2003-2021",
+      "name": "NUTS 2003-21 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-2003-2021.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-2003-2021",
       "profile": {
         "maxSize": "10000000",
         "maxFeatures": "10000000",
@@ -91,11 +203,151 @@
         "simplificationMaxZoom": "0",
         "note": "Default correctness-first /test MVT profile."
       },
-      "sourceLayer": "plu_1871",
-      "files": 3919,
-      "pbfFiles": 3918,
-      "bytes": 7864323,
-      "maxTileBytes": 98327
+      "sourceLayer": "nuts_1_2003_2021",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2363760,
+      "maxTileBytes": 28956
+    },
+    {
+      "sourceMapId": "nuts-1-1999",
+      "name": "NUTS 1999 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1999.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1999",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_1_1999",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2344183,
+      "maxTileBytes": 28951
+    },
+    {
+      "sourceMapId": "nuts-1-1995",
+      "name": "NUTS 1995 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1995.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1995",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_1_1995",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2344183,
+      "maxTileBytes": 28951
+    },
+    {
+      "sourceMapId": "nuts-2-1995",
+      "name": "NUTS 1995 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1995.fgb",
+      "sourceBytes": 6386728,
+      "outputDirectory": "render/tiles/generated/nuts-2-1995",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_2_1995",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2539303,
+      "maxTileBytes": 29009
+    },
+    {
+      "sourceMapId": "nuts-3-1995",
+      "name": "NUTS 1995 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1995.fgb",
+      "sourceBytes": 6862568,
+      "outputDirectory": "render/tiles/generated/nuts-3-1995",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_3_1995",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2689713,
+      "maxTileBytes": 39094
+    },
+    {
+      "sourceMapId": "nuts-1-1981-1992",
+      "name": "NUTS 1981-92 Level 1",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-1-1981-1992.fgb",
+      "sourceBytes": 6386696,
+      "outputDirectory": "render/tiles/generated/nuts-1-1981-1992",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_1_1981_1992",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2363760,
+      "maxTileBytes": 28956
+    },
+    {
+      "sourceMapId": "nuts-2-1981-1992",
+      "name": "NUTS 1981-92 Level 2",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-2-1981-1992.fgb",
+      "sourceBytes": 6386736,
+      "outputDirectory": "render/tiles/generated/nuts-2-1981-1992",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_2_1981_1992",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2582165,
+      "maxTileBytes": 29021
+    },
+    {
+      "sourceMapId": "nuts-3-1981-1992",
+      "name": "NUTS 1981-92 Level 3",
+      "category": "Census Statistical Areas",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-1981-1992.fgb",
+      "sourceBytes": 5465872,
+      "outputDirectory": "render/tiles/generated/nuts-3-1981-1992",
+      "profile": {
+        "maxSize": "10000000",
+        "maxFeatures": "10000000",
+        "simplification": "1",
+        "simplificationMaxZoom": "0",
+        "note": "Default correctness-first /test MVT profile."
+      },
+      "sourceLayer": "nuts_3_1981_1992",
+      "files": 3913,
+      "pbfFiles": 3912,
+      "bytes": 2557925,
+      "maxTileBytes": 39994
     }
   ],
   "failed": [],
