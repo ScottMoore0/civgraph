@@ -10,6 +10,7 @@ import layerTypes from '../../../registries/src/browser/layer-types.mjs';
 import uiController from '../ui-controller.js';
 import { electionNotesHtml, partyStripHtml } from '../views/party-strip-view.mjs';
 import { stripPopUp } from './strip-popup.js';
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 
 // Layers with no vector features to colour, so no swatch: rasters, images, terrain and point
 // clouds (the layer-types registry's rasterSource and threeD types).
@@ -22,7 +23,8 @@ import { MAP_COLOURS } from '../views/colours.mjs';
 
 /** @param {LegendApp} app */
 async function drawStatisticStrip(app) {
-  const { StatisticStrip } = await import('./statistic-strip.js');
+  // Its rules come with it (packages/map/app/statistic-strip.css), before it is first drawn.
+  const [{ StatisticStrip }] = await Promise.all([import('./statistic-strip.js'), loadLazyStylesheet('statistic-strip')]);
   app.statisticStrip ||= new StatisticStrip(app);
   app.statisticStrip.update();
 }

@@ -67,7 +67,7 @@ const viewerAssetVersions = Object.fromEntries([
 // check:test2's "Entry CSS") and loaded with that code. Each is minified into chunks/ under a
 // content hash, like the JS chunks, so it can be served immutable (_headers /app/build/chunks/*).
 // Built before the bundle, which carries their URLs.
-const lazyStylesheets = await buildLazyStylesheets(['election-trends', 'stv-transfers']);
+const lazyStylesheets = await buildLazyStylesheets(['election-trends', 'stv-transfers', 'statistic-strip']);
 
 const result = await esbuild.build({
   entryPoints: ['packages/map/app/boot.js'],

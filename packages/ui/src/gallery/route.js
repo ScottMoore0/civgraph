@@ -31,11 +31,14 @@ import { createElectionRenderer, renderElectionSummaryFromViewModel } from '@civ
 import { VIEWER_COLOURS } from '@civgraph/map/views/colours.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
+import { statisticKeyHtml, statisticStripHtml } from '@civgraph/map/views/statistic-strip.mjs';
+import { compareControlsHtml } from '@civgraph/map/views/compare-controls.mjs';
 import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs';
 import { layoutTransfersBars, layoutTransfersFlow, transfersFrame } from '@civgraph/map/views/stv-transfers-layout.mjs';
 import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersShellHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
 import {
-  HOVER_CARD_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  COMPARE_SAMPLE, HOVER_CARD_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, STATISTIC_STRIP_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE,
+  TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
@@ -305,6 +308,8 @@ const MAP_SHEETS = ['assets/css/main.css', 'app/src/test2.css'];
  */
 const MAP_TRENDS_SHEETS = [...MAP_SHEETS, 'app/src/election-trends.css'];
 const MAP_TRANSFERS_SHEETS = [...MAP_SHEETS, 'app/src/stv-transfers.css'];
+/** The statistic strip's (packages/map/app/statistic-strip.css), loaded with the strip's code. */
+const MAP_STATISTIC_SHEETS = [...MAP_SHEETS, 'app/src/statistic-strip.css'];
 /** The STV count viewer's own stylesheets (packages/map/stv-viewer/), which the map page links. */
 const MAP_VIEWER_SHEETS = [...MAP_SHEETS, 'app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'];
 
@@ -338,6 +343,20 @@ function mapTimelineTicksMarkup() {
   const last = TIMELINE_ITEMS_SAMPLE.length - 1;
   return `<div class="timeline-track"><input type="range" class="timeline-range" min="0" max="${last}" value="${last}" aria-label="Timeline">`
     + `<div class="timeline-ticks" aria-hidden="true">${timelineTicksHtml(TIMELINE_ITEMS_SAMPLE, timelineSampleYear)}</div></div>`;
+}
+
+/** The statistic strip under the map, as statistic-strip.js makeStrip and update write it: one statistic, or two with the compare controls. */
+function mapStatisticStripMarkup(/** @type {boolean} */ compared) {
+  const items = statisticStripHtml(compared ? STATISTIC_STRIP_SAMPLE.pair : [STATISTIC_STRIP_SAMPLE.one]);
+  return `<section id="statisticStrip" class="test2-party-strip test2-statistic-strip" aria-label="Map key and comparison"><div class="test2-statistic-strip__items">${items}</div>`
+    + (compared ? `<div class="compare-controls" role="group" aria-label="Compare two maps">${compareControlsHtml(COMPARE_SAMPLE)}</div>` : '')
+    + '</section>';
+}
+
+/** A statistic's key and notes, as strip-popup.js opens it over the map (here in place, not fixed to the window). */
+function mapStatisticKeyMarkup() {
+  const { one } = STATISTIC_STRIP_SAMPLE;
+  return `<div class="test2-statistic-key" role="dialog" aria-label="${one.title}: key and notes" tabindex="0" style="position:relative">${statisticKeyHtml(one)}</div>`;
 }
 
 /** The list of boundary changes between two editions, as changes.js writes it into its panel over the map. */
@@ -522,6 +541,21 @@ export const APP_SPECIMENS = [
     id: 'map-timeline', title: 'Map: the timeline\'s ticks and years', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineTicksHtml'],
     stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.timelineBar,
     render: mapTimelineTicksMarkup,
+  },
+  {
+    id: 'map-statistic-strip', title: 'Map: the statistic strip under the map (place, year and area; colours)', app: 'map', source: 'packages/map/src/views/statistic-strip.mjs', functions: ['statisticStripHtml', 'statisticChoicesHtml'],
+    stylesheets: MAP_STATISTIC_SHEETS, frameClass: 'pane--map', frameStyle: MAP_FRAME.mapColumn,
+    render: () => mapStatisticStripMarkup(false),
+  },
+  {
+    id: 'map-statistic-compare', title: 'Map: two statistics compared (flip, fade and end)', app: 'map', source: 'packages/map/src/views/compare-controls.mjs', functions: ['compareControlsHtml', 'statisticStripHtml'],
+    stylesheets: MAP_STATISTIC_SHEETS, frameClass: 'pane--map', frameStyle: MAP_FRAME.mapColumn,
+    render: () => mapStatisticStripMarkup(true),
+  },
+  {
+    id: 'map-statistic-key', title: 'Map: a statistic’s key and notes', app: 'map', source: 'packages/map/src/views/statistic-strip.mjs', functions: ['statisticKeyHtml'],
+    stylesheets: MAP_STATISTIC_SHEETS, frameStyle: MAP_FRAME.overMap(320),
+    render: mapStatisticKeyMarkup,
   },
   {
     id: 'map-timeline-changes', title: 'Map: boundary changes between editions', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineChangesPanelHtml'],

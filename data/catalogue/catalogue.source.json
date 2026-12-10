@@ -857,6 +857,7 @@
       "roi-irish-speakers",
       "roi-irish-daily",
       "irish-speakers-historic",
+      "irish-speakers-by-county",
       "ulster-scots-knowledge",
       "main-language-not-english",
       "roi-other-language-home"
@@ -1421,6 +1422,16 @@
      "pick": "Irish speakers"
     },
     {
+     "topic": "irish-speakers-by-county",
+     "words": [
+      "irish speakers",
+      "gaeilge",
+      "irish language",
+      "speak irish",
+      "county"
+     ]
+    },
+    {
      "topic": "roi-irish-daily",
      "words": [
       "gaeltacht",
@@ -1729,6 +1740,18 @@
      "type": "County",
      "name": "County",
      "official": "Counties",
+     "size": 1
+    },
+    {
+     "type": "County or county borough",
+     "name": "County or county borough",
+     "official": "Administrative counties and county boroughs (local authority areas, 1921 to 1994)",
+     "size": 1
+    },
+    {
+     "type": "County or city 2002",
+     "name": "County or city",
+     "official": "Administrative counties and cities of 2002",
      "size": 1
     },
     {

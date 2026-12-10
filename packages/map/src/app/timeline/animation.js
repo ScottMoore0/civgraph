@@ -84,7 +84,9 @@ export class TimelineAnimationMethods {
     // The playback buttons animate boundary layers through time. An election has nothing to
     // animate, so canAnimateTimeline() always refuses while one is open; rather than sit
     // there greyed out, the pair is hidden until the election is closed.
-    play.parentElement?.classList.toggle('timeline-playback-group--hidden', Boolean(this.elections?.activeEntry));
+    // Nor has a statistic's timeline: its stops are years of figures, not maps.
+    const statistic = (this.timelineItems || []).length > 0 && this.timelineItems.every((item) => item?.['statisticId']);
+    play.parentElement?.classList.toggle('timeline-playback-group--hidden', Boolean(this.elections?.activeEntry) || statistic);
     const canAnimate = this.canAnimateTimeline();
     const { playing, paused, atEnd, originalLayerId } = this.timelineAnimation;
     play.disabled = !canAnimate;

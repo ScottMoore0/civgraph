@@ -3098,15 +3098,17 @@ body.test2-election-collapsed .election-pane__peek {
     height: 18px;
   }
 
+  /* Two rows: the 44 px step buttons beside the track, then the 36 px reset (w52-stats, 10 Dec
+     2026: they were 36 and 28 px, small for a finger now the slider also steps a statistic's years). */
   .app-shell {
-    --timeline-row-height: 70px;
+    --timeline-row-height: 90px;
   }
 
   /* Timeline on two rows: a full-width track between the step buttons, and under it what
      is selected, with the filter and reset. */
   .pane--map > #timelineSlider.timeline-slider {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) auto auto auto 36px;
+    grid-template-columns: 44px minmax(0, 1fr) auto auto auto 44px;
     grid-template-areas:
       "prev track track track track next"
       "info info changes play gen reset";
@@ -3129,8 +3131,8 @@ body.test2-election-collapsed .election-pane__peek {
   }
 
   .pane--map > #timelineSlider.timeline-slider .timeline-btn--nav {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 
   .pane--map > #timelineSlider.timeline-slider .timeline-track {
@@ -3201,8 +3203,8 @@ body.test2-election-collapsed .election-pane__peek {
   .pane--map > #timelineSlider.timeline-slider #timelineReset {
     grid-area: reset;
     justify-self: end;
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
   }
 
   /* Results header: the view tabs scroll sideways in their own strip, so the close and

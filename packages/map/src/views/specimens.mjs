@@ -4,8 +4,9 @@
  * pure renderer, shaped as the app hands it over; the colours come from the registries, as on the
  * map. Nothing in the app imports this module.
  */
-import { MAP_COLOURS } from './colours.mjs';
+import { CENSUS_RAMPS, MAP_COLOURS } from './colours.mjs';
 import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
+import { statisticChoices } from './statistic-choices.mjs';
 
 /** A party's colour in the map's Republic of Ireland palette (the registry's mapRoi part): each entry is [name, colour]. */
 const roi = (/** @type {string} */ party) => /** @type {string} */ ((partyPalettes.mapRoi.find(([name]) => name === party) || [party, MAP_COLOURS.partyGrey])[1]);
@@ -216,3 +217,47 @@ export const TRANSFERS_SAMPLE = (() => {
     },
   };
 })();
+
+/** A percentage with six limits, labelled as the map labels them, in seven colours taken evenly from the registry's
+ * viridis ramp (the map interpolates between its stops; a specimen need not). */
+const SAMPLE_RAMP = /** @type {string[]} */ (CENSUS_RAMPS['viridis']);
+const SAMPLE_CLASSES = ['<2%', '2–4.9%', '5–9.9%', '10–24.9%', '25–49.9%', '50–74.9%', '75%+'].map((label, i) => ({
+  label, from: ['', '2', '5', '10', '25', '50', '75'][i] || '', colour: String(SAMPLE_RAMP[Math.round((i * (SAMPLE_RAMP.length - 1)) / 6)]),
+}));
+/** A made-up card: one subject in two places, three census years and two area types. */
+const STATISTIC_AREAS = /** @type {import('./statistic-choices.mjs').StatisticArea[]} */ ([['County', 'Counties', 1], ['Electoral division', 'Electoral Divisions', 3]]);
+const STATISTIC_ITEMS = /** @type {import('./statistic-choices.mjs').StatisticItem[]} */ ([
+  { id: 'sample-1911-county', at: [2, '1911', 0, 0] }, { id: 'sample-1926-county', at: [1, '1926', 0, 0, 'Aged 3 and over'] },
+  { id: 'sample-2022-county', at: [1, '2022', 0, 0, 'Aged 3 and over'] }, { id: 'sample-2022-ed', at: [1, '2022', 1, 0, 'Aged 3 and over'] },
+]);
+
+/**
+ * A statistic on the map as the strip draws it (packages/map/src/views/statistic-strip.mjs
+ * statisticStripHtml, statisticKeyHtml): its classes, its card's choices and its publisher.
+ * @param {string} id @param {number[]} counts
+ * @returns {import('./statistic-strip.mjs').CensusLegend}
+ */
+function sampleStatistic(id, counts) {
+  const choices = /** @type {import('./statistic-choices.mjs').StatisticChoices} */ (statisticChoices(STATISTIC_ITEMS, STATISTIC_AREAS, id));
+  return {
+    id, name: `Sample subject (${id})`, title: `Sample subject ${choices.years.find((y) => y.id === id)?.label}`, unit: '%', credit: 'Sample publisher',
+    notes: ['A sample note about what is counted.'], noFigure: true, areaCount: counts.reduce((a, b) => a + b, 0),
+    classes: SAMPLE_CLASSES.map((c, i) => ({ colour: c.colour, label: c.label, count: Number(counts[i]), from: c.from })),
+    card: { choices, name: 'Sample subject' },
+  };
+}
+
+/** The statistic strip: one statistic, and two compared (the second is the one behind). */
+export const STATISTIC_STRIP_SAMPLE = {
+  one: sampleStatistic('sample-2022-county', [9, 8, 6, 3, 2, 1, 0]),
+  pair: [sampleStatistic('sample-2022-county', [9, 8, 6, 3, 2, 1, 0]), { ...sampleStatistic('sample-1926-county', [4, 3, 6, 6, 5, 4, 3]), behind: true }],
+};
+
+/**
+ * Two maps compared (packages/map/src/views/compare-controls.mjs compareControlsHtml), halfway.
+ * @type {import('./compare-controls.mjs').Comparison}
+ */
+export const COMPARE_SAMPLE = {
+  a: 'sample-1926-county', b: 'sample-2022-county', aLabel: 'Sample subject 1926', bLabel: 'Sample subject 2022', aShort: '1926', bShort: '2022',
+  value: 50, focus: false, fade: () => {}, end: () => {},
+};

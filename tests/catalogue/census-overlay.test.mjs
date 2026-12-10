@@ -76,8 +76,9 @@ test('the details give the value, the count and the total it is a share of', () 
   assert.equal(households.summary, '9,966 of 59,460 households');
 });
 
-test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO and figures joined with CSO figures are CC BY 4.0', () => {
-  for (const e of entries) assert.equal(licenceFor(e).short, [e.provider].flat().some((p) => p === 'Pobal' || p === 'CSO') ? 'CC BY 4.0' : 'OGL v3.0', e.id);
+test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures joined with CSO figures and Phelim Birch’s are CC BY 4.0', () => {
+  const ccby = new Set(['Pobal', 'CSO', 'Phelim Birch']);
+  for (const e of entries) assert.equal(licenceFor(e).short, [e.provider].flat().some((p) => ccby.has(p)) ? 'CC BY 4.0' : 'OGL v3.0', e.id);
   assert.equal(licenceFor({ source: { title: 'CSO Census 2022, table F1001' } }), LICENCES.ccby);
   assert.equal(licenceFor({ source: { title: 'NISRA Census 2021' } }), LICENCES.ogl);
 });
