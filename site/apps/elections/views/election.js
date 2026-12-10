@@ -5,6 +5,7 @@
  * previous election's detail for the change.
  */
 import { bodyElections, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
+import { ROI_LOCAL_BODY_SLUG, isRoiStaggeredRound } from '../../../pkg/core/src/roi-local-years.mjs';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, positive, summaryPollStatus, systemName,
@@ -64,16 +65,23 @@ export function partyColours(parties) {
   return new Map([...parties.flatMap((p) => (p.labels || []).map((l) => /** @type {[string, string]} */ ([l, p.colour]))), ...parties.map((p) => /** @type {[string, string]} */ ([p.party, p.colour]))]);
 }
 
+/** An ireland-local round's slug: its poll date. */
+const STAGGERED_DAY = /^ireland-local-(\d{4}-\d{2}-\d{2})$/;
+
 /** @param {HTMLElement} root @param {import('../lib/route.js').Route} route @param {import('../app.js').ViewContext} ctx */
 export async function render(root, route, ctx) {
   const slug = /** @type {string} */ (route.election);
   // The election literature about the election as a whole (w40-leaflets): none when the read fails.
-  // A polling day held as council statistics only has no summary (no contests): its own page.
-  const summaryRead = electionSummary(slug);
-  summaryRead.catch(() => {});
+  // A polling day of a staggered year (1928, 1934, 1955, 1960; core roi-local-years.mjs) may be held
+  // as council statistics only, with no summary (no contests): its summary is asked for only once its
+  // detail says it is not, so the page makes no request that answers 404. Every other election asks
+  // for both at once.
+  const staggered = isRoiStaggeredRound({ bodySlug: ROI_LOCAL_BODY_SLUG, date: STAGGERED_DAY.exec(slug)?.[1] || '' });
+  const summaryRead = staggered ? null : electionSummary(slug);
+  summaryRead?.catch(() => {});
   const [detail, literature] = await Promise.all([electionDetail(slug), electionLiterature(slug).catch(() => [])]);
   if (detail.statisticsOnly) return renderStatisticsOnly(root, detail);
-  const summary = await summaryRead;
+  const summary = await (summaryRead || electionSummary(slug));
   const index = await bodyElections(detail.bodySlug);
   const key = detail.key;
   const results = summary.results || [];

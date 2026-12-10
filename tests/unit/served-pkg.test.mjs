@@ -48,6 +48,7 @@ const SERVED = [
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
   'pkg/core/src/register-addresses.mjs',
+  'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',
   'pkg/core/src/state-machine.mjs',
   'pkg/core/src/statistic-source-slug.mjs',

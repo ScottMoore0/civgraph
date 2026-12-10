@@ -68,8 +68,24 @@ test('1934: the county councils on 26 June with Waterford county borough; the re
   assert.equal(names.filter((n) => n.startsWith('county|')).length, 23);
   assert.ok(names.includes('county-borough|Waterford'));
   assert.deepEqual(d.table.pollDay?.noElection, ['Kilkenny', 'Laoighis', 'Tipperary S.R.', 'Waterford']);
-  assert.deepEqual(d.table.pollDay?.unfiled, ['Cork county borough', 'Dublin county borough', 'Limerick county borough']);
-  assert.deepEqual(d.table.pollDay?.otherDays, []);
+  assert.deepEqual(d.table.pollDay?.unfiled, ['Cork county borough', 'Dublin county borough']);
+  assert.deepEqual(d.table.pollDay?.otherDays, [{ key: 'ireland-local__1934-11-08', date: '1934-11-08' }]);
+});
+
+test('1934, 8 November: Limerick county borough alone, its first election under the 1934 Act (round 2)', () => {
+  const d = days.find((x) => x.key === 'ireland-local__1934-11-08');
+  assert.ok(d);
+  const rows = d.table.groups.flatMap((g) => g.rows.map((r) => `${g.kind}|${r.name}|${r.electorate}`));
+  assert.deepEqual(rows, ['county-borough|Limerick|12806']);
+  assert.deepEqual(d.table.pollDay?.otherDays, [{ key: 'ireland-local__1934-06-26', date: '1934-06-26' }]);
+});
+
+test('1955 has every council on a proved day; 1960 keeps its two probables off the days (round 2)', () => {
+  const y55 = dates.years.find((/** @type {any} */ y) => y.year === 1955);
+  assert.ok(y55.councils.every((/** @type {any} */ c) => c.status === 'settled'));
+  assert.equal(y55.councils.find((/** @type {any} */ c) => c.name === 'Mayo').date, '1955-06-23');
+  const y60 = dates.years.find((/** @type {any} */ y) => y.year === 1960);
+  assert.deepEqual(y60.councils.filter((/** @type {any} */ c) => c.status !== 'settled').map((/** @type {any} */ c) => `${c.kind}|${c.name}`), ['county|Wexford', 'county-borough|Cork']);
 });
 
 test('a probable day is not filed', () => {
@@ -90,6 +106,6 @@ test('the page block: sources, links to the year\'s other days, councils not sho
   const d34 = /** @type {(typeof days)[number]} */ (days.find((x) => x.key === 'ireland-local__1934-06-26'));
   const html34 = pollDayHtml(d34.table.pollDay, f);
   assert.match(html34, /No election this year: Kilkenny, Laoighis, Tipperary S\.R\., Waterford\./);
-  assert.match(html34, /Not shown on any polling day, as their day is not proved by two sources: Cork county borough, Dublin county borough, Limerick county borough\./);
+  assert.match(html34, /Not shown on any polling day, as their day is not proved by two sources: Cork county borough, Dublin county borough\./);
   assert.match(html34, /<a href="https:\/\/www\.irishstatutebook\.ie\/eli\/1934\/si\/104\/made\/en\/print" rel="noopener">/);
 });

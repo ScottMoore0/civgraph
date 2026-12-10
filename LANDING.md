@@ -1,96 +1,57 @@
-# LANDING: w52-local-stat-dates
+# LANDING: w52-local-stat-dates-2
 
-Branch `w52-local-stat-dates`, based on main 69362f8a3c.
-Report: `D:/civgraph-intake/wave52-2026-12-09/reports/w52-local-stat-dates.md`.
-Owner decision: 10 Dec 2026, "1" (option (a)): research each council's polling day for 1934, 1955 and 1960, then file each council's Department statistics under its own day (OT28).
+Branch `w52-local-stat-dates-2`, based on main f4e0f5c0b2.
+Report: `D:/civgraph-intake/wave52-2026-12-09/reports/w52-local-stat-dates.md`, section "Round 2 (owner's clarification request)".
+Owner's request: in chat, 10 Dec 2026, "maximally disambiguate and clarify these through research".
 
 ## What lands
-- **9 statistics-only rounds**, one for each polling day proved by two independent sources, in the existing scheme `/elections/ireland-local-YYYY-MM-DD/`:
-  - 1934: 26 June.
-  - 1955: 23, 24, 28 and 30 June.
-  - 1960: 23, 28, 29 and 30 June.
-- **What each round's page holds:**
-  - The Department of Housing's figures for the councils that polled that day (CC BY-SA 4.0, credited).
-  - The day's sources, cited by paper, date and page, or by statutory instrument.
-  - Links to the year's other days.
-  - The councils with no election that year.
-  - The councils not filed on any day.
-  - A notice that Civgraph holds no contests, candidates or seats for the day.
-  - The year's printed totals are not shown, as they are not the day's.
-- **Not filed on any day** (probable or held; listed for the owner in the report):
-  - 1934: the Cork, Dublin and Limerick county boroughs.
-  - 1955: Mayo, where the sources disagree.
-  - 1960: Wexford, and the Cork county borough.
-- **No contests, candidates or seats were invented.**
-  - The rounds are Browse election records (`statisticsOnly: true`, 0 contests, no constituencies), not manifest rounds.
-  - Counts of elections, contests and seats in the manifest are unchanged.
-  - The graph gains the 9 election entities and no contest entities. The site figures move by 9 entities and 45 statements.
-- **The IrelandElection 1934, 1955 and 1960 contests (month null) are not imported.** The report lists the days that would let them be filed later.
-- **The OT28 year entry (`roi-local__YYYY`) is not wired.** It needs a new address (`/elections/roi-local-1955/` or `/browse/elections/roi-local__1955`). Per the brief the work stopped there; the report gives the owner's options.
-- **New public URLs:**
-  - The 9 Elections app pages: `/elections/ireland-local-1934-06-26/` and the rest.
-  - Their 9 Browse records: `/browse/elections/ireland-local-1934-06-26` and the rest. These are in the Browse sitemap.
-  - Browse answers them from their detail through a new lookup (`lookupStatisticsOnlyDay`). Without it they would be a 404.
-  - No existing URL changed.
+- **New day: 1934-11-08, Limerick county borough** (`/elections/ireland-local-1934-11-08/`). This is the first city election under the Limerick City Management Act, 1934.
+  - The day is settled by the Limerick Leader of 3 November 1934 and the Kerry News of 9 November 1934.
+  - The Department's electorate of 12,806 is the register the Limerick Leader printed on 24 October 1934.
+- **1955 Mayo is filed on 23 June 1955.**
+  - The Western People's "June 30th" was its Co. Sligo column. It is now cited for Sligo.
+  - Mayo's day rests on the Ballina Herald and the two lists of exceptions.
+  - 1955 now has every council on a proved day.
+- **1955 Offaly, Roscommon and Waterford county gain direct local sources:** the Midland Tribune, the Roscommon Herald and the Munster Express. Kerry still rests on the two lists.
+- **Still not filed:**
+  - 1934 Cork county borough: probable, 27 June 1934. Only the Cork Examiner house gives the day; the Cork City Management Act, 1929 sets an annual poll between 23 June and 1 July.
+  - 1934 Dublin county borough: held. The Local Government (Dublin) Act, 1930 allows no 1934 city election, so the row is most likely 27 June 1933, but its figures are unmatched.
+  - 1960 Wexford and the Cork county borough: probable, each from one newspaper house.
+- **Elections app fix (coordinator):** a polling day of a staggered year (1928, 1934, 1955, 1960) asks for its summary only after its detail shows it has contests. Statistics-only days no longer request `view=summary`, so the 404 console error is gone. Every other election still fetches both at once. The fix has two parts:
+  - The shell's early prefetch in `index.template.html` skips those slugs. The build writes the pattern into the page's `el-modules` lists as `lateSummary`, from core `ROI_STAGGERED_LOCAL_YEARS` (`scripts/lib/elections-preload.mjs`).
+  - The view (`views/election.js`) awaits the detail first for those slugs, through core `isRoiStaggeredRound`. The app reaches that module through a new `/pkg/` entry: `packages/served.json`, the shim `site/pkg/core/src/roi-local-years.mjs`, and the SERVED list in `served-pkg.test.mjs`.
+- **New public URLs:** `/elections/ireland-local-1934-11-08/` and `/browse/elections/ireland-local-1934-11-08`. No URL changed.
 
 ## Files
-- `data/elections/roi-local-poll-dates.json` (new): each council's day, status and source ids, and each source's citation.
-- `packages/core/src/council-statistics.mjs`: `pollDayKey` and `pollDayRounds`.
-- `scripts/build/browse-indexes/elections.mjs` and `scripts/build/build-browse-indexes.mjs`: these build the days' tables (`readCouncilStatistics`) and records (`buildStatisticsOnlyRounds`). `scripts/build/browse-indexes/types.mjs` adds `statisticsOnly`.
-- The day's view:
-  - `site/apps/elections/lib/council-statistics.js`: `pollDayHtml`, plus 7 new text keys.
-  - `site/apps/elections/views/election.js`: `renderStatisticsOnly` (no summary fetch is awaited for these days).
-- `data/i18n/strings/elections.txt`: 7 keys, `elections.council_statistics.{day_lead,statistics_only,day_heading,dated_by,other_days,no_election_year,unfiled}`.
-- `packages/api/src/pages/browse-page.js` and `packages/api/src/queries/pages.js`: the Browse head of a statistics-only day, read from `election_details`.
-- The contract:
-  - `packages/api/src/v1/contracts/v1.js`: optional `councilStatistics.pollDay` and `statisticsOnly`. Both are additions.
-  - Regenerated: `elections.schema.json`, `openapi.json`, `api-v1.d.ts`, `api-v1-contracts.baseline.json`.
-- Tests:
-  - `council-poll-days.test.mjs` (unit, new).
-  - `browse-pages.test.mjs` (functions; 3 checks added).
-  - `elections-council-poll-days.spec.cjs` (browser, new).
-- Build outputs:
-  - `data/elections/published-graph-ids.json`: 9 election ids.
-  - `data/database/site-stats.json` and `site/pages/about.html`: the graph figures.
-  - `data/database/sitemap-lastmod.tsv` and `site/sitemaps/browse-elections.xml`: 9 URLs.
+- `data/elections/roi-local-poll-dates.json`: the round-2 statuses and sources. Three statutes are cited with links to the Irish Statute Book.
+- `site/apps/elections/views/election.js`, `site/apps/elections/index.template.html`, `scripts/lib/elections-preload.mjs`, `packages/served.json` and `site/pkg/core/src/roi-local-years.mjs`: the summary fix.
+- Tests: `council-poll-days.test.mjs`, `elections-app-ux.test.mjs` and `served-pkg.test.mjs` (unit); `elections-council-poll-days.spec.cjs` (browser). The new browser test checks that the 1934-11-08 and 1955-06-24 pages make no summary request and log no console error.
+- Build outputs: the graph-id ledger (1 election id), the site figures, the sitemap and its lastmod.
 
 ## Lander
-- Plain merge, then `npm run rebuild`.
-  - The records build writes the 9 cards and details into `election_cards` and `election_details`.
-  - The publish delta carries them to D1 civgraph-records.
-  - No other D1 or R2 action is needed.
-- R2: nothing to upload.
-- Holdings list: the newspaper citations come from Irish Newspaper Archives search results (owner-cleared, 14 Nov), so there is no new holding. Nothing was downloaded.
+- Plain merge, then `npm run rebuild`. The records build writes the new day's card and detail, and the changed 1934, 1955 and 1960 details. The publish delta carries them to D1.
+- R2: nothing to upload. Holdings list: nothing new, since the citations are search-result snippets and statutes and nothing was downloaded.
 
 ## Tests run here
-- `npm run rebuild` (stream rebuild): every step ok. It was run twice; the second run follows the change that drops the councils as constituencies. A build slot was taken and released.
-  - check:fast: CHECKS OK, 88 steps.
-  - test:catalogue: 104 passed.
-  - The rebuild's browser step: 19 passed.
-- `npm run -s check:fast` again after the last edit: CHECKS OK, 88 steps.
-- Unit: `council-poll-days.test.mjs`, 5 pass; `council-statistics.test.mjs` and `elections-app-council-statistics.test.mjs`, 10 pass.
-- `browse-pages.test.mjs`: 85 checks pass. `api-v1-contracts.test.mjs`: 17 pass (baseline written for the additions).
-- Elections and Browse browser specs: 229 passed, 14 skipped, 0 failed.
-  - Specs run: `elections-council-poll-days` (4 new), `elections-council-statistics`, `elections-app`, `-app-fixes`, `-app-improve`, `-app-stv`, `-area-results`, `-benchmark-bugs`, `-benchmark-fixes`, `-bodies`, `-context`, `-ux`, and every `browse*.spec.cjs`.
-- `npm run -s check:architecture`: clean against the baseline. eslint is clean on the changed files.
-- Screenshots: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-local-stat-dates/`. They show the 1960-06-23 round, desktop and phone, light, and the 1955-06-24 Browse record.
+- `npm run rebuild`: exit 0. It ran records build and check, check-fast (CHECKS OK, 88 steps, test:unit included), catalogue tests (104 passed) and its browser set (19 passed).
+- `council-poll-days.test.mjs`: 7 passed. `elections-app-ux.test.mjs`: 10 passed. `served-pkg.test.mjs`: 6 passed.
+- Elections and Browse browser specs (`elections-app*`, `elections-bodies*`, `elections-ux*`, `elections-area-results*`, `elections-context*`, `elections-benchmark*`, `elections-council-poll-days.spec.cjs`, `browse*`): 230 passed, 14 skipped (they need the extracts or DuckDB).
+  - In an earlier run, `browse-search-lists.spec.cjs` "the Elections list…" timed out once under load. It passed on the rerun.
+- `npm run check:architecture`: clean against the baseline.
+- Screenshots: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-local-stat-dates-2/`.
 
 ## Architecture rules
 - Rules touched:
-  - R2: the day grouping is in `packages/core` (`pollDayRounds`). The view reuses the council table renderer.
-  - R4: the page reads the day through the existing `view=detail` answer. The Browse head query is a named query in `queries/pages.js`.
-  - R5: the v1 detail contract lists the new fields. They are additions, and the baseline is updated.
-  - R6: no vocabulary literals. The statuses are the data file's own values.
-  - R10: every fixed word is keyed in `elections.txt` and parity-tested.
-  - R12: the model and renderer are pure and unit-tested. The day page and the Browse record have browser-spec cases.
-  - R13: additions only; no URL changed.
+  - R2: the app reuses core `isRoiStaggeredRound` through `/pkg/` and has no copy of it.
+  - R4: no new data door. The summary read is only deferred.
+  - R12: the data rule has unit tests, and the page has a browser case (no summary request, no console error).
+  - R13: one new URL; no URL changed.
 - Exceptions added: none. Baseline entries added: none.
-- check:architecture: new findings 0; baseline unchanged.
 - R2 no copies: yes
 - R3 real seams, no new dependencies: yes
 - R4 one data door: yes
 - R8 cleanup beyond listeners (maps, workers, timers): yes (static markup only)
-- R10 text keyed: yes
+- R10 text keyed: yes (no new fixed words)
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: none (the INA search results are citations, not holdings; the Department's statistics are already held)
+- New sources recorded in the holdings list: none
 - Prototype deferrals (R14): none

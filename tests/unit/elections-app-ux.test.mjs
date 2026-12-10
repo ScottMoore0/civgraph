@@ -61,6 +61,13 @@ test('the page asks for each view\'s modules together: every view, every module 
   for (const view of ['swing', 'notional', 'compare']) assert.doesNotMatch(read(`site/apps/elections/${of[view]}`), /queryBodies|openDuckDb/, `${view} reads no extract with DuckDB`);
 });
 
+test('the page does not ask early for the summary of a staggered local year polling day (it may have none)', () => {
+  const late = new RegExp(preloadLists().lateSummary);
+  for (const slug of ['ireland-local-1934-11-08', 'ireland-local-1955-06-24', 'ireland-local-1960-06-23']) assert.match(slug, late);
+  for (const slug of ['ireland-local-1942-08-19', 'ireland-local-1999-06-11', 'dail-eireann-1955-06-23']) assert.doesNotMatch(slug, late);
+  assert.match(read('site/apps/elections/index.template.html'), /lists\.lateSummary && new RegExp\(lists\.lateSummary\)\.test\(p\[0\]\)/);
+});
+
 test('the shell: the boot script comes first, one stylesheet, and its messages are keyed for translation', () => {
   const html = read('site/apps/elections/index.template.html');
   assert.match(html, MODULES_BLOCK);
