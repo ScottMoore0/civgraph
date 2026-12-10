@@ -1,0 +1,1734 @@
+{
+ "schemaVersion": 1,
+ "about": "The Department of Housing, Local Government and Heritage's statistics of the Republic's local elections of 1934, 1942, 1950, 1955, 1960 and 1967 (open data portal, CC BY-SA 4.0): electorate and poll of each county council and county borough, as the Department gives them. The spreadsheets (1934, 1942, 1950) are copied as they are; the scanned typescripts (1955, 1960, 1967) were read from the page images, and every column was summed against the page's printed total (scripts/ingest/dhlgh-local/local_statistics.py checks it). Where a page was amended by hand, or a figure cannot be what is printed, the row's note says so. Civgraph holds rounds for 1942, 1950 and 1967 (election); the script compares each council's figures with the sum of the electoral areas Civgraph holds, and writes the comparison as citations (data/elections/web-checked-sources.json, batch w52-housing-local-stats-2026-12-10). No contest, candidate or seat is made from these figures.",
+ "publisher": "Department of Housing, Local Government and Heritage",
+ "licence": {
+  "id": "CC-BY-SA-4.0",
+  "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "rounds": [
+  {
+   "year": 1934,
+   "election": null,
+   "source": {
+    "title": "1934 Local Elections: Election Statistics (spreadsheet)",
+    "file": "1934-local-election-statistics.xlsx",
+    "bytes": 27762,
+    "sha256": "ff04a3de2fc9ccb40bd65a6918b305bd60e56344ecc83f32ade9691003afbfee",
+    "url": "https://opendata.housing.gov.ie/dataset/48c4f431-3f08-4ed1-a9aa-854492a7fc7e/resource/d0a66704-c4bb-409f-aa0d-a3d48ad318cc/download/1934-local-election-statistics.xlsx",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/48c4f431-3f08-4ed1-a9aa-854492a7fc7e",
+    "dataGovIe": "https://data.gov.ie/dataset/1934-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09"
+   },
+   "measure": {
+    "poll": "the spreadsheet's \"Poll\" (whether total or valid poll is not said)"
+   },
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "electorate": 12070,
+     "poll": 9485,
+     "printedPercent": 77.8
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "electorate": 30976,
+     "poll": 24770,
+     "printedPercent": 79.9
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "electorate": 36782,
+     "poll": 28718,
+     "printedPercent": 78
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "electorate": 98964,
+     "poll": 76788,
+     "printedPercent": 77.6
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "electorate": 50697,
+     "poll": 37095,
+     "printedPercent": 73.2
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "electorate": 38325,
+     "poll": 25954,
+     "printedPercent": 65.4
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "electorate": 58401,
+     "poll": 43104,
+     "printedPercent": 73.8
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "electorate": 48393,
+     "poll": 37099,
+     "printedPercent": 73.8
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "electorate": 19169,
+     "poll": 15134,
+     "printedPercent": 78.9
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "electorate": 22709,
+     "noElection": true
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "electorate": 17668,
+     "noElection": true
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "electorate": 21314,
+     "poll": 17034,
+     "printedPercent": 79.5
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "electorate": 35716,
+     "poll": 29955,
+     "printedPercent": 83.9
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "electorate": 14393,
+     "poll": 11823,
+     "printedPercent": 82.2
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "electorate": 22804,
+     "poll": 17979,
+     "printedPercent": 78.8
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "electorate": 55615,
+     "poll": 41799,
+     "printedPercent": 75.2
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "electorate": 23036,
+     "poll": 19114,
+     "printedPercent": 82.9
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "electorate": 23416,
+     "poll": 20094,
+     "printedPercent": 85.8
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "electorate": 17663,
+     "poll": 13308,
+     "printedPercent": 75.3
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "electorate": 31113,
+     "poll": 24477,
+     "printedPercent": 78.6
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "electorate": 25521,
+     "poll": 20472,
+     "printedPercent": 80.2
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "electorate": 20716,
+     "poll": 17630,
+     "printedPercent": 85.1
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "electorate": 27755,
+     "noElection": true
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "electorate": 17377,
+     "noElection": true
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "electorate": 19729,
+     "poll": 16074,
+     "printedPercent": 81.5
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "electorate": 32839,
+     "poll": 25538,
+     "printedPercent": 77.8
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "electorate": 21553,
+     "poll": 15867,
+     "printedPercent": 73.6
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "electorate": 28182,
+     "poll": 15962,
+     "printedPercent": 56.6
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "electorate": 269646,
+     "poll": 138942,
+     "printedPercent": 51.5
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "electorate": 12806,
+     "poll": 10171,
+     "printedPercent": 79.4
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "electorate": 8692,
+     "poll": 7241,
+     "printedPercent": 83.3
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils",
+     "electorate": 844714,
+     "poll": 589311,
+     "where": "sheet Overall",
+     "sumOf": [
+      "county"
+     ]
+    },
+    {
+     "what": "county boroughs",
+     "electorate": 49680,
+     "poll": 33374,
+     "where": "sheet Overall",
+     "sumOf": [
+      "county-borough"
+     ]
+    }
+   ],
+   "notes": [
+    "The sheet Overall gives the county boroughs as 49,680 electors and a poll of 33,374: Cork, Limerick and Waterford only. Dublin county borough (269,646 electors, poll 138,942) is in the county table but not in that total.",
+    "The printed turnout of four councils is not their poll over their electorate: Carlow 77.8 (78.6), Dublin 65.4 (67.7), Kerry 73.8 (76.7), Leitrim 79.5 (79.9)."
+   ]
+  },
+  {
+   "year": 1942,
+   "election": "ireland-local/1942-08-19",
+   "source": {
+    "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+    "file": "1942-local-election-statistics.xlsx",
+    "bytes": 27899,
+    "sha256": "e3746435803232958701a3a2b7d24f98fdf0727929a3aa5f47389b000cd17dce",
+    "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e/resource/f1292c86-8130-47ca-8cbc-fdab306f4f72/download/1942-local-election-statistics.xlsx",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+    "dataGovIe": "https://data.gov.ie/dataset/1942-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09"
+   },
+   "otherSources": [
+    {
+     "title": "Local Elections, 1942 (Department of Local Government and Public Health, typescript)",
+     "file": "1942-elections.pdf",
+     "bytes": 500429,
+     "sha256": "8c0bf01861f4ae3d870c2fd954c79e32174ab5b7bf675ebf06ae243ab230f64e",
+     "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e/resource/f5d22e47-e9db-4b53-a65d-861681119b06/download/1942-elections.pdf",
+     "portalPage": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+     "dataGovIe": "https://data.gov.ie/dataset/1942-local-elections-election-statistics",
+     "licence": "CC BY-SA 4.0",
+     "accessed": "2026-12-09",
+     "pages": "1-6"
+    }
+   ],
+   "measure": {
+    "poll": "the spreadsheet's \"Poll\""
+   },
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "electorate": 20704,
+     "poll": 11744,
+     "printedPercent": 56.7
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "electorate": 46534,
+     "poll": 24635,
+     "printedPercent": 52.9
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "noElection": true
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "electorate": 172783,
+     "poll": 96524,
+     "printedPercent": 55.9
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "electorate": 89296,
+     "poll": 43263,
+     "printedPercent": 48.5
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "noElection": true
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "electorate": 99162,
+     "poll": 57064,
+     "printedPercent": 57.5
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "electorate": 87412,
+     "poll": 52769,
+     "printedPercent": 60.4
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "electorate": 35720,
+     "poll": 15364,
+     "printedPercent": 43
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "electorate": 41110,
+     "poll": 18320,
+     "printedPercent": 44.5
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "electorate": 30669,
+     "poll": 16528,
+     "printedPercent": 53.9
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "electorate": 31215,
+     "poll": 20129,
+     "printedPercent": 64.5
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "electorate": 50205,
+     "poll": 38154,
+     "printedPercent": 63.4
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "electorate": 23498,
+     "poll": 14414,
+     "printedPercent": 61.3
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "electorate": 40151,
+     "poll": 23175,
+     "printedPercent": 57.7
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "electorate": 99713,
+     "poll": 48252,
+     "printedPercent": 48.4
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "electorate": 39932,
+     "poll": 20539,
+     "printedPercent": 51.4
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "electorate": 36090,
+     "poll": 21565,
+     "printedPercent": 59.7
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "electorate": 31664,
+     "poll": 10560,
+     "printedPercent": 33.4
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "electorate": 49099,
+     "poll": 32242,
+     "printedPercent": 65.6
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "electorate": 41159,
+     "poll": 28160,
+     "printedPercent": 68.4
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "electorate": 36181,
+     "poll": 21681,
+     "printedPercent": 59.9
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "electorate": 46805,
+     "poll": 25998,
+     "printedPercent": 55.5
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "electorate": 31461,
+     "poll": 12856,
+     "printedPercent": 40.9
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "electorate": 33173,
+     "poll": 19161,
+     "printedPercent": 57.7
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "electorate": 57813,
+     "poll": 27089,
+     "printedPercent": 45.6
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "electorate": 37160,
+     "poll": 18327,
+     "printedPercent": 49.3
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "electorate": 46620,
+     "poll": 22218,
+     "printedPercent": 47.7
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "electorate": 291660,
+     "poll": 120737,
+     "printedPercent": 41.4
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "electorate": 23693,
+     "poll": 15407,
+     "printedPercent": 65
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "electorate": 15975,
+     "poll": 9773,
+     "printedPercent": 61.2
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils",
+     "electorate": 1338709,
+     "poll": 718513,
+     "where": "sheet Overall",
+     "sumOf": [
+      "county"
+     ]
+    },
+    {
+     "what": "county boroughs",
+     "electorate": 377948,
+     "poll": 168135,
+     "where": "sheet Overall",
+     "sumOf": [
+      "county-borough"
+     ]
+    },
+    {
+     "what": "all councils (typescript, p. 1)",
+     "electorate": 1696697,
+     "totalPoll": 886648,
+     "seats": 712,
+     "where": "PDF page 1"
+    }
+   ],
+   "notes": [
+    "The county councils' electorates sum to 1,308,709; the sheet Overall prints 1,338,709, 30,000 more. Their polls sum to the printed 718,513.",
+    "The typescript (p. 1) gives an electorate of 1,696,697 and a total poll of 886,648 for the whole election; the spreadsheet's four totals come to 1,932,589 and 1,011,383, and its town commissioners' figures (25,000 and 17,500) are round numbers.",
+    "Printed turnout that is not poll over electorate: Limerick 63.4 (76.0), Wexford 45.6 (46.9)."
+   ]
+  },
+  {
+   "year": 1950,
+   "election": "ireland-local/1950-09-20",
+   "source": {
+    "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+    "file": "1950-local-election-statistics.xlsx",
+    "bytes": 22737,
+    "sha256": "3cde8ac93bc17ab2c9ff250e882e7484e2fbabfb7f19c9d0e2d813637ac2f98d",
+    "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd/resource/f2f072ae-f7e9-414b-be4e-0297fe477018/download/1950-local-election-statistics.xlsx",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+    "dataGovIe": "https://data.gov.ie/dataset/1950-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09"
+   },
+   "otherSources": [
+    {
+     "title": "Local Elections, September 1950 (typescript: urban districts and town commissioners)",
+     "file": "1950-local-election.pdf",
+     "bytes": 182310,
+     "sha256": "c934b82a0bf781149d61d2adf3199aa232b74f8c0600bbccc3e929756407ec9e",
+     "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd/resource/eb86f2b3-f085-43ef-833a-339e3df6881c/download/1950-local-election.pdf",
+     "portalPage": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+     "dataGovIe": "https://data.gov.ie/dataset/1950-local-elections-election-statistics",
+     "licence": "CC BY-SA 4.0",
+     "accessed": "2026-12-09",
+     "pages": "1-2"
+    }
+   ],
+   "measure": {
+    "validPoll": "valid poll"
+   },
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "electorate": 20001,
+     "validPoll": 11796,
+     "printedPercent": 58.9
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "electorate": 42718,
+     "validPoll": 29294,
+     "printedPercent": 68.5
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "electorate": 52936,
+     "validPoll": 38312,
+     "printedPercent": 72.3
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "electorate": 167134,
+     "validPoll": 108108,
+     "printedPercent": 64.4
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "electorate": 84556,
+     "validPoll": 51478,
+     "printedPercent": 60.8
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "noElection": true
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "electorate": 95028,
+     "validPoll": 58016,
+     "printedPercent": 61
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "noElection": true
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "electorate": 37936,
+     "validPoll": 21154,
+     "printedPercent": 55.7
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "electorate": 41033,
+     "validPoll": 21641,
+     "printedPercent": 52.7
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "electorate": 29486,
+     "validPoll": 17764,
+     "printedPercent": 60.2
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "electorate": 27705,
+     "validPoll": 19962,
+     "printedPercent": 72
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "electorate": 58220,
+     "validPoll": 37916,
+     "printedPercent": 65.1
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "electorate": 21689,
+     "validPoll": 16160,
+     "printedPercent": 74.5
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "electorate": 42127,
+     "validPoll": 24237,
+     "printedPercent": 57.5
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "electorate": 89406,
+     "validPoll": 51483,
+     "printedPercent": 57.5
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "electorate": 40455,
+     "validPoll": 22428,
+     "printedPercent": 55.4
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "electorate": 34616,
+     "validPoll": 23650,
+     "printedPercent": 68.3
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "electorate": 32318,
+     "validPoll": 17052,
+     "printedPercent": 52.7
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "electorate": 45106,
+     "validPoll": 30702,
+     "printedPercent": 68
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "electorate": 39127,
+     "validPoll": 25598,
+     "printedPercent": 65.4
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "electorate": 35265,
+     "validPoll": 23280,
+     "printedPercent": 66
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "electorate": 45625,
+     "validPoll": 29780,
+     "printedPercent": 65.2
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "electorate": 29878,
+     "validPoll": 15467,
+     "printedPercent": 51.7
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "electorate": 33028,
+     "validPoll": 21566,
+     "printedPercent": 65.2
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "electorate": 54758,
+     "validPoll": 30911,
+     "printedPercent": 56.4
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "electorate": 38043,
+     "validPoll": 21606,
+     "printedPercent": 56.7
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "electorate": 44936,
+     "validPoll": 23909,
+     "printedPercent": 53.2
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "electorate": 313227,
+     "validPoll": 122785,
+     "printedPercent": 39.2
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "electorate": 28455,
+     "validPoll": 17466,
+     "printedPercent": 61.2
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "electorate": 15430,
+     "validPoll": 10098,
+     "printedPercent": 65.4
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils and county boroughs",
+     "electorate": 1640242,
+     "validPoll": 943619,
+     "where": "the sheet's Total row",
+     "sumOf": [
+      "county",
+      "county-borough"
+     ]
+    }
+   ],
+   "notes": [
+    "Printed turnout that is not valid poll over electorate by more than 0.1: Cork 64.4 (64.7), Limerick county borough 61.2 (61.4)."
+   ]
+  },
+  {
+   "year": 1955,
+   "election": null,
+   "source": {
+    "title": "Local Election June, 1955: Electorate and Valid Votes (typescript)",
+    "file": "1955-local-elections.pdf",
+    "bytes": 316683,
+    "sha256": "553dd1b906ea6b25a407678b74933071b8d478afc929de3c45c95cdfd1d9e60a",
+    "url": "https://opendata.housing.gov.ie/dataset/181eb5ba-ad4d-4d7f-8403-6bbb38db7ef0/resource/248b16b0-6e84-495e-9193-91a6d5130757/download/1955-local-elections.pdf",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/181eb5ba-ad4d-4d7f-8403-6bbb38db7ef0",
+    "dataGovIe": "https://data.gov.ie/dataset/1955-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09",
+    "pages": "1-6"
+   },
+   "measure": {
+    "validPoll": "valid poll"
+   },
+   "transcribed": "pages 2-3 (county and county borough councils), read from the page images; page 1 totals",
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "electorate": 19929,
+     "validPoll": 13103,
+     "printedPercent": 66
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "electorate": 40388,
+     "validPoll": 30153,
+     "printedPercent": 75
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "electorate": 50582,
+     "validPoll": 37374,
+     "printedPercent": 74
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "electorate": 161410,
+     "validPoll": 110006,
+     "printedPercent": 68,
+     "note": "Amended on the page: 161,410: the last digit is written in by hand over the typed one."
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "electorate": 78440,
+     "validPoll": 48396,
+     "printedPercent": 62
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "electorate": 93829,
+     "validPoll": 39793,
+     "printedPercent": 42
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "electorate": 92954,
+     "validPoll": 58442,
+     "printedPercent": 63
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "electorate": 79072,
+     "validPoll": 51001,
+     "printedPercent": 65
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "electorate": 38382,
+     "validPoll": 22797,
+     "printedPercent": 59
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "electorate": 38914,
+     "validPoll": 25374,
+     "printedPercent": 65
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "electorate": 28716,
+     "validPoll": 19427,
+     "printedPercent": 68
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "electorate": 25746,
+     "validPoll": 19538,
+     "printedPercent": 76
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "electorate": 53846,
+     "validPoll": 39083,
+     "printedPercent": 73
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "electorate": 20924,
+     "validPoll": 16468,
+     "printedPercent": 79
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "electorate": 42659,
+     "validPoll": 27901,
+     "printedPercent": 65
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "electorate": 85265,
+     "validPoll": 50352,
+     "printedPercent": 59
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "electorate": 40147,
+     "validPoll": 26125,
+     "printedPercent": 65
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "electorate": 33234,
+     "validPoll": 25411,
+     "printedPercent": 76
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "electorate": 31585,
+     "validPoll": 20020,
+     "printedPercent": 63
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "electorate": 42686,
+     "validPoll": 30332,
+     "printedPercent": 71
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "electorate": 37047,
+     "validPoll": 26198,
+     "printedPercent": 71
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "electorate": 34433,
+     "validPoll": 24800,
+     "printedPercent": 72
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "electorate": 44307,
+     "validPoll": 31609,
+     "printedPercent": 71,
+     "note": "Amended on the page: 44,307: the 3 is written in by hand over a typed 2 (44,207)."
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "electorate": 29133,
+     "validPoll": 17320,
+     "printedPercent": 59
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "electorate": 32558,
+     "validPoll": 22159,
+     "printedPercent": 68
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "electorate": 53091,
+     "validPoll": 31690,
+     "printedPercent": 60,
+     "note": "Amended on the page: 53,091: written in by hand above the typed 53,065, which is struck through."
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "electorate": 37658,
+     "validPoll": 23320,
+     "printedPercent": 62
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "electorate": 47579,
+     "validPoll": 25011,
+     "printedPercent": 53
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "electorate": 326039,
+     "validPoll": 126039,
+     "printedPercent": 39,
+     "note": "Amended on the page: 326,039: the 3 is written in by hand over a typed 2 (326,029)."
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "electorate": 27662,
+     "validPoll": 18264,
+     "printedPercent": 66
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "electorate": 16354,
+     "validPoll": 11288,
+     "printedPercent": 69
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils",
+     "electorate": 1366935,
+     "validPoll": 888192,
+     "where": "p. 3 (electorate amended by hand from 1,367,011)",
+     "sumOf": [
+      "county"
+     ]
+    },
+    {
+     "what": "county and county borough councils",
+     "electorate": 1784569,
+     "validPoll": 1068794,
+     "where": "p. 3 (electorate amended by hand from 1,784,635)",
+     "sumOf": [
+      "county",
+      "county-borough"
+     ]
+    },
+    {
+     "what": "all councils (p. 1)",
+     "electorate": 1784569,
+     "validPoll": 1259619,
+     "uncontestedElectorate": 8504,
+     "where": "p. 1"
+    }
+   ],
+   "notes": [
+    "Page 1 gives 1,784,569 local government electors on the register, the same figure as the county and county borough total of page 3, and 1,259,619 valid votes, which includes the urban districts and town commissioners (pp. 4-6, not transcribed here).",
+    "Uncontested (p. 1): Castlebar U.D. 2,370, Clonakilty U.D. 1,484, Bantry T.C. 1,452, Boyle T.C. 1,059, Edenderry T.C. 1,447, Lismore T.C. 692; total 8,504 (checked)."
+   ]
+  },
+  {
+   "year": 1960,
+   "election": null,
+   "source": {
+    "title": "Local Elections 1960: Voting Analysis, Electorate and Valid Vote (typescript)",
+    "file": "1960-elections.pdf",
+    "bytes": 184736,
+    "sha256": "1b6242ee3f3ac909b4d7f8be82b548273d322af2dfc4b807e3a4ffd80f32d009",
+    "url": "https://opendata.housing.gov.ie/dataset/88502db9-0412-478b-985b-cb53ca828fd9/resource/bc6f2789-9226-4675-948c-83e30abd6b03/download/1960-elections.pdf",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/88502db9-0412-478b-985b-cb53ca828fd9",
+    "dataGovIe": "https://data.gov.ie/dataset/1960-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09",
+    "pages": "1-5"
+   },
+   "measure": {
+    "validPoll": "valid votes"
+   },
+   "transcribed": "pages 1-2 (county councils and county borough corporations), read from the page images",
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "electorate": 19118,
+     "validPoll": 12870,
+     "printedPercent": 67
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "electorate": 36693,
+     "validPoll": 24695,
+     "printedPercent": 67
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "electorate": 47354,
+     "validPoll": 33870,
+     "printedPercent": 72
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "electorate": 155236,
+     "validPoll": 98839,
+     "printedPercent": 64
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "electorate": 72523,
+     "validPoll": 42078,
+     "printedPercent": 58
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "electorate": 99360,
+     "validPoll": 33109,
+     "printedPercent": 33
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "electorate": 86837,
+     "validPoll": 51763,
+     "printedPercent": 60
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "electorate": 73730,
+     "validPoll": 44167,
+     "printedPercent": 60
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "electorate": 36811,
+     "validPoll": 19487,
+     "printedPercent": 53
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "electorate": 36715,
+     "validPoll": 24391,
+     "printedPercent": 66
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "electorate": 26933,
+     "validPoll": 16750,
+     "printedPercent": 62
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "electorate": 22909,
+     "validPoll": 17612,
+     "printedPercent": 77
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "electorate": 50591,
+     "validPoll": 32401,
+     "printedPercent": 64
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "electorate": 19177,
+     "validPoll": 14309,
+     "printedPercent": 75
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "electorate": 41324,
+     "validPoll": 22256,
+     "printedPercent": 54
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "electorate": 78018,
+     "validPoll": 40211,
+     "printedPercent": 52
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "electorate": 38225,
+     "validPoll": 22694,
+     "printedPercent": 59
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "electorate": 22901,
+     "validPoll": 16842,
+     "printedPercent": 74,
+     "note": "Printed under the figure: \"(3 areas only. 1 uncontested)\"."
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "electorate": 30049,
+     "validPoll": 15930,
+     "printedPercent": 53
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "electorate": 38836,
+     "validPoll": 26170,
+     "printedPercent": 67
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "electorate": 34673,
+     "validPoll": 22872,
+     "printedPercent": 66
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "electorate": 32607,
+     "validPoll": 21572,
+     "printedPercent": 66
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "electorate": 41664,
+     "validPoll": 30375,
+     "printedPercent": 73,
+     "note": "The third digit is faint; read as 41,664. With it the column sums to 1,286,518, one more than the printed total."
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "electorate": 27548,
+     "validPoll": 15030,
+     "printedPercent": 55,
+     "note": "Printed 115,030; the column total (769,890) requires 15,030."
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "electorate": 30333,
+     "validPoll": 19995,
+     "printedPercent": 66
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "electorate": 49965,
+     "validPoll": 29133,
+     "printedPercent": 58
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "electorate": 36388,
+     "validPoll": 20469,
+     "printedPercent": 56
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "electorate": 45775,
+     "validPoll": 22024,
+     "printedPercent": 48
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "electorate": 312380,
+     "validPoll": 89188,
+     "printedPercent": 29
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "electorate": 26915,
+     "validPoll": 15950,
+     "printedPercent": 59
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "electorate": 16151,
+     "validPoll": 10882,
+     "printedPercent": 67
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils",
+     "electorate": 1286517,
+     "validPoll": 769890,
+     "where": "p. 2",
+     "sumOf": [
+      "county"
+     ]
+    },
+    {
+     "what": "county boroughs",
+     "electorate": 401221,
+     "validPoll": 138044,
+     "where": "p. 2",
+     "sumOf": [
+      "county-borough"
+     ]
+    }
+   ],
+   "notes": [
+    "The urban districts and town commissioners (pp. 3-5) are not transcribed here."
+   ]
+  },
+  {
+   "year": 1967,
+   "election": "ireland-local/1967-06-28",
+   "source": {
+    "title": "Local Elections, 1967 (typescript tables A to C)",
+    "file": "1967-local-elections.pdf",
+    "bytes": 3116032,
+    "sha256": "10c15ca18db656d3e955eca42941e5c8350e06b26e2d84f156ad152203c7fe57",
+    "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40/resource/acb76447-0ed6-426f-9f79-1cf68740492a/download/1967-local-elections.pdf",
+    "portalPage": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+    "dataGovIe": "https://data.gov.ie/dataset/1967-local-elections-election-statistics",
+    "licence": "CC BY-SA 4.0",
+    "accessed": "2026-12-09",
+    "pages": "1-19"
+   },
+   "measure": {
+    "validPoll": "total valid poll",
+    "votesCast": "total votes cast"
+   },
+   "transcribed": "Table A (a) county councils and (b) county boroughs, pp. 1-2, and two rows of (c), read from the page images",
+   "rows": [
+    {
+     "name": "Carlow",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 19514,
+     "votesCast": 14599,
+     "invalid": 271,
+     "validPoll": 14328,
+     "printedPercent": 75
+    },
+    {
+     "name": "Cavan",
+     "kind": "county",
+     "seats": 25,
+     "electorate": 34460,
+     "votesCast": 26853,
+     "invalid": 337,
+     "validPoll": 26516,
+     "printedPercent": 78
+    },
+    {
+     "name": "Clare",
+     "kind": "county",
+     "seats": 31,
+     "electorate": 48419,
+     "votesCast": 35650,
+     "invalid": 405,
+     "validPoll": 35245,
+     "printedPercent": 74
+    },
+    {
+     "name": "Cork",
+     "kind": "county",
+     "seats": 46,
+     "electorate": 137250,
+     "votesCast": 101739,
+     "invalid": 1011,
+     "validPoll": 100728,
+     "printedPercent": 74
+    },
+    {
+     "name": "Donegal",
+     "kind": "county",
+     "seats": 28,
+     "electorate": 72039,
+     "votesCast": 50604,
+     "invalid": 805,
+     "validPoll": 49799,
+     "printedPercent": 71
+    },
+    {
+     "name": "Dublin",
+     "kind": "county",
+     "seats": 25,
+     "electorate": 128374,
+     "votesCast": 71059,
+     "invalid": 1632,
+     "validPoll": 69427,
+     "printedPercent": 58
+    },
+    {
+     "name": "Galway",
+     "kind": "county",
+     "seats": 31,
+     "electorate": 87877,
+     "votesCast": 61334,
+     "invalid": 1107,
+     "validPoll": 60227,
+     "printedPercent": 70
+    },
+    {
+     "name": "Kerry",
+     "kind": "county",
+     "seats": 26,
+     "electorate": 70414,
+     "votesCast": 51657,
+     "invalid": 735,
+     "validPoll": 50922,
+     "printedPercent": 73
+    },
+    {
+     "name": "Kildare",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 38345,
+     "votesCast": 25808,
+     "invalid": 510,
+     "validPoll": 25298,
+     "printedPercent": 67
+    },
+    {
+     "name": "Kilkenny",
+     "kind": "county",
+     "seats": 26,
+     "electorate": 36414,
+     "votesCast": 27610,
+     "invalid": 465,
+     "validPoll": 27145,
+     "printedPercent": 76
+    },
+    {
+     "name": "Laoighis",
+     "kind": "county",
+     "seats": 25,
+     "electorate": 26388,
+     "votesCast": 20058,
+     "invalid": 295,
+     "validPoll": 19763,
+     "printedPercent": 76
+    },
+    {
+     "name": "Leitrim",
+     "kind": "county",
+     "seats": 22,
+     "electorate": 20704,
+     "votesCast": 16463,
+     "invalid": 150,
+     "validPoll": 16313,
+     "printedPercent": 80
+    },
+    {
+     "name": "Limerick",
+     "kind": "county",
+     "seats": 27,
+     "electorate": 49644,
+     "votesCast": 38130,
+     "invalid": 340,
+     "validPoll": 37790,
+     "printedPercent": 77
+    },
+    {
+     "name": "Longford",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 18424,
+     "votesCast": 14177,
+     "invalid": 150,
+     "validPoll": 14027,
+     "printedPercent": 77
+    },
+    {
+     "name": "Louth",
+     "kind": "county",
+     "seats": 26,
+     "electorate": 41969,
+     "votesCast": 30587,
+     "invalid": 688,
+     "validPoll": 29899,
+     "printedPercent": 73
+    },
+    {
+     "name": "Mayo",
+     "kind": "county",
+     "seats": 31,
+     "electorate": 71366,
+     "votesCast": 49574,
+     "invalid": 580,
+     "validPoll": 48994,
+     "printedPercent": 70
+    },
+    {
+     "name": "Meath",
+     "kind": "county",
+     "seats": 29,
+     "electorate": 40237,
+     "votesCast": 29876,
+     "invalid": 449,
+     "validPoll": 29427,
+     "printedPercent": 74,
+     "note": "The council name is cut off in the scan; the row stands between Mayo and Monaghan."
+    },
+    {
+     "name": "Monaghan",
+     "kind": "county",
+     "seats": 20,
+     "electorate": 29284,
+     "votesCast": 22677,
+     "invalid": 309,
+     "validPoll": 22368,
+     "printedPercent": 77
+    },
+    {
+     "name": "Offaly",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 30035,
+     "votesCast": 22051,
+     "invalid": 499,
+     "validPoll": 21552,
+     "printedPercent": 73
+    },
+    {
+     "name": "Roscommon",
+     "kind": "county",
+     "seats": 26,
+     "electorate": 36528,
+     "votesCast": 27166,
+     "invalid": 333,
+     "validPoll": 26833,
+     "printedPercent": 74
+    },
+    {
+     "name": "Sligo",
+     "kind": "county",
+     "seats": 24,
+     "electorate": 32373,
+     "votesCast": 24169,
+     "invalid": 308,
+     "validPoll": 23861,
+     "printedPercent": 75
+    },
+    {
+     "name": "Tipperary N.R.",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 33116,
+     "votesCast": 25126,
+     "invalid": 345,
+     "validPoll": 24781,
+     "printedPercent": 76
+    },
+    {
+     "name": "Tipperary S.R.",
+     "kind": "county",
+     "seats": 26,
+     "electorate": 40728,
+     "votesCast": 32522,
+     "invalid": 500,
+     "validPoll": 32022,
+     "printedPercent": 80
+    },
+    {
+     "name": "Waterford",
+     "kind": "county",
+     "seats": 23,
+     "electorate": 27594,
+     "votesCast": 19726,
+     "invalid": 357,
+     "validPoll": 19369,
+     "printedPercent": 72
+    },
+    {
+     "name": "Westmeath",
+     "kind": "county",
+     "seats": 23,
+     "electorate": 30580,
+     "votesCast": 23246,
+     "invalid": 375,
+     "validPoll": 22871,
+     "printedPercent": 77
+    },
+    {
+     "name": "Wexford",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 50534,
+     "votesCast": 35105,
+     "invalid": 776,
+     "validPoll": 34329,
+     "printedPercent": 70
+    },
+    {
+     "name": "Wicklow",
+     "kind": "county",
+     "seats": 21,
+     "electorate": 37464,
+     "votesCast": 24888,
+     "invalid": 527,
+     "validPoll": 24361,
+     "printedPercent": 66
+    },
+    {
+     "name": "Cork",
+     "kind": "county-borough",
+     "seats": 31,
+     "electorate": 69437,
+     "votesCast": 43818,
+     "invalid": 427,
+     "validPoll": 43391,
+     "printedPercent": 63
+    },
+    {
+     "name": "Dublin",
+     "kind": "county-borough",
+     "seats": 45,
+     "electorate": 324303,
+     "votesCast": 167119,
+     "invalid": 2184,
+     "validPoll": 164935,
+     "printedPercent": 52,
+     "note": "324,303: the 4 is written in by hand."
+    },
+    {
+     "name": "Limerick",
+     "kind": "county-borough",
+     "seats": 17,
+     "electorate": 30204,
+     "votesCast": 21703,
+     "invalid": 190,
+     "validPoll": 21513,
+     "printedPercent": 72
+    },
+    {
+     "name": "Waterford",
+     "kind": "county-borough",
+     "seats": 15,
+     "electorate": 17628,
+     "votesCast": 12960,
+     "invalid": 92,
+     "validPoll": 12868,
+     "printedPercent": 74
+    },
+    {
+     "name": "Dun Laoghaire",
+     "kind": "borough-or-urban-district",
+     "seats": 15,
+     "electorate": 32431,
+     "votesCast": 17754,
+     "invalid": 396,
+     "validPoll": 17358,
+     "printedPercent": 55
+    },
+    {
+     "name": "Galway",
+     "kind": "borough-or-urban-district",
+     "seats": 12,
+     "electorate": 13764,
+     "votesCast": 9121,
+     "invalid": 177,
+     "validPoll": 8944,
+     "printedPercent": 66
+    }
+   ],
+   "printedTotals": [
+    {
+     "what": "county councils",
+     "seats": 687,
+     "electorate": 1290074,
+     "votesCast": 922454,
+     "invalid": 14259,
+     "validPoll": 908195,
+     "where": "p. 1",
+     "sumOf": [
+      "county"
+     ]
+    },
+    {
+     "what": "county boroughs",
+     "seats": 108,
+     "electorate": 441572,
+     "votesCast": 245600,
+     "invalid": 2893,
+     "validPoll": 242707,
+     "where": "p. 2",
+     "sumOf": [
+      "county-borough"
+     ]
+    }
+   ],
+   "notes": [
+    "Not transcribed: Table A (c) and (d) apart from two rows, the summary (e), Table B (party candidates, shares and seats) and the estimates by electoral area of votes after transfer (pp. 8-16), and Table C (invalid votes)."
+   ]
+  }
+ ]
+}

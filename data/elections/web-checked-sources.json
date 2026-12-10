@@ -97,6 +97,14 @@
   {
    "id": "w48-small-data-2026-12-07",
    "note": "Dáil bye-elections of 1940-49 compared with newspaper reports in the Irish Newspaper Archives (OCR text read, facts only). Five gained their later counts (data/elections/dail-wikipedia-counts/), each count summing to the valid poll; eight held with one count were confirmed as decided on the first count; Kerry South 1944 went to a second count whose printed figures are one paper short."
+  },
+  {
+   "id": "w52-housing-local-stats-2026-12-10",
+   "note": "Republic of Ireland local elections of 1942, 1950 and 1967: each council's electorate and poll from the Department of Housing, Local Government and Heritage's statistics (open data portal, CC BY-SA 4.0; data/elections/roi-local-department-statistics.json), compared with the sum of the electoral areas held here (scripts/ingest/dhlgh-local/local_statistics.py). Council totals only, so no contest is marked checked. Owner approval of 10 Dec 2026, stream w52-housing-elections."
+  },
+  {
+   "id": "w52-housing-limerick-2026-12-10",
+   "note": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections."
   }
  ],
  "records": [
@@ -162391,6 +162399,3583 @@
    ],
    "disagreements": [],
    "check": "First preferences are those after the recount. Decided on the second count, after O'Connell's exclusion: O'Donoghue 11,771, Horan 9,348. The second count is not filed, because its figures do not close: the one report that prints the non-transferable papers (Irish Press, 13 November 1944) gives 1,483, and the candidates' figures leave 1,484."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/bailieborough.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cavan County Council, not each area's. Its poll is 24,635; the valid polls of the 3 areas held here sum to 18,291; its electorate (46,534) is 11,395 more than theirs (35,139). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/belturbet.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cavan County Council, not each area's. Its poll is 24,635; the valid polls of the 3 areas held here sum to 18,291; its electorate (46,534) is 11,395 more than theirs (35,139). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/cavan.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cavan County Council, not each area's. Its poll is 24,635; the valid polls of the 3 areas held here sum to 18,291; its electorate (46,534) is 11,395 more than theirs (35,139). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/ballinasloe.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 99,162, sum of the areas here 98,073"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its poll of 57,064 is the sum of the valid polls of the 5 areas held here; its electorate (99,162) is 1,089 more than theirs (98,073)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/galway.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 99,162, sum of the areas here 98,073"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its poll of 57,064 is the sum of the valid polls of the 5 areas held here; its electorate (99,162) is 1,089 more than theirs (98,073)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/loughrea.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 99,162, sum of the areas here 98,073"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its poll of 57,064 is the sum of the valid polls of the 5 areas held here; its electorate (99,162) is 1,089 more than theirs (98,073)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/oughterard.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 99,162, sum of the areas here 98,073"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its poll of 57,064 is the sum of the valid polls of the 5 areas held here; its electorate (99,162) is 1,089 more than theirs (98,073)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/tuam.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 99,162, sum of the areas here 98,073"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its poll of 57,064 is the sum of the valid polls of the 5 areas held here; its electorate (99,162) is 1,089 more than theirs (98,073)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/ballinamore.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its poll is 20,129; the valid polls of the 3 areas held here sum to 16,065; its electorate (31,215) is 6,750 more than theirs (24,465). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/carrick-on-shannon.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its poll is 20,129; the valid polls of the 3 areas held here sum to 16,065; its electorate (31,215) is 6,750 more than theirs (24,465). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/manorhamilton.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its poll is 20,129; the valid polls of the 3 areas held here sum to 16,065; its electorate (31,215) is 6,750 more than theirs (24,465). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/ballina.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/castlebar.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/claremorris.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/killala.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/swinford.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/westport.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its poll of 48,252 is the sum of the valid polls of the 6 areas held here; its electorate of 99,713 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/dunshaughlin.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its poll of 20,539 is the sum of the valid polls of the 5 areas held here; its electorate of 39,932 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/kells.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its poll of 20,539 is the sum of the valid polls of the 5 areas held here; its electorate of 39,932 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/navan.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its poll of 20,539 is the sum of the valid polls of the 5 areas held here; its electorate of 39,932 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/slane.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its poll of 20,539 is the sum of the valid polls of the 5 areas held here; its electorate of 39,932 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/trim.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its poll of 20,539 is the sum of the valid polls of the 5 areas held here; its electorate of 39,932 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/castleblayney.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Monaghan County Council, not each area's. Its poll is 21,565; the valid polls of the 3 areas held here sum to 15,886; its electorate (36,090) is 9,077 more than theirs (27,013). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/clones.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Monaghan County Council, not each area's. Its poll is 21,565; the valid polls of the 3 areas held here sum to 15,886; its electorate (36,090) is 9,077 more than theirs (27,013). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/monaghan.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Monaghan County Council, not each area's. Its poll is 21,565; the valid polls of the 3 areas held here sum to 15,886; its electorate (36,090) is 9,077 more than theirs (27,013). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/birr.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Offaly County Council, not each area's. Its electorate is 31,664, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/edenderry.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Offaly County Council, not each area's. Its electorate is 31,664, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/ferbane.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Offaly County Council, not each area's. Its electorate is 31,664, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/tullamore.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Offaly County Council, not each area's. Its electorate is 31,664, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/elphin.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Roscommon County Council, not each area's. Its poll is 32,242; the valid polls of the 2 areas held here sum to 16,405; its electorate (49,099) is 24,202 more than theirs (24,897). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/roscommon.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Roscommon County Council, not each area's. Its poll is 32,242; the valid polls of the 2 areas held here sum to 16,405; its electorate (49,099) is 24,202 more than theirs (24,897). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/ballymote.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its poll of 28,160 is the sum of the valid polls of the 4 areas held here; its electorate of 41,159 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/dromore.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its poll of 28,160 is the sum of the valid polls of the 4 areas held here; its electorate of 41,159 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/sligo.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its poll of 28,160 is the sum of the valid polls of the 4 areas held here; its electorate of 41,159 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/tubbercurry.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its poll of 28,160 is the sum of the valid polls of the 4 areas held here; its electorate of 41,159 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/borrisokane.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its poll of 21,681 is the sum of the valid polls of the 4 areas held here; its electorate is 36,181, and 3 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/nenagh.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its poll of 21,681 is the sum of the valid polls of the 4 areas held here; its electorate is 36,181, and 3 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/templemore.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its poll of 21,681 is the sum of the valid polls of the 4 areas held here; its electorate is 36,181, and 3 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/thurles.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its poll of 21,681 is the sum of the valid polls of the 4 areas held here; its electorate is 36,181, and 3 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/athlone.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Westmeath County Council, not each area's. Its poll is 19,161; the valid polls of the 2 areas held here sum to 11,533; its electorate is 33,173, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1942-08-19/mullingar.json",
+   "title": "1942 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/3b27958a-5ffd-47a6-90ca-bb2cf735025e",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Westmeath County Council, not each area's. Its poll is 19,161; the valid polls of the 2 areas held here sum to 11,533; its electorate is 33,173, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/bailieborough.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 29,294 is the sum of the valid polls of the 4 areas held here; its electorate of 42,718 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ballyjamesduff.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 29,294 is the sum of the valid polls of the 4 areas held here; its electorate of 42,718 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/belturbet.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 29,294 is the sum of the valid polls of the 4 areas held here; its electorate of 42,718 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/cavan.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 29,294 is the sum of the valid polls of the 4 areas held here; its electorate of 42,718 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ballinasloe.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 95,028, sum of the areas here 95,008"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 58,016 is the sum of the valid polls of the 5 areas held here; its electorate (95,028) is 20 more than theirs (95,008)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/galway.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 95,028, sum of the areas here 95,008"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 58,016 is the sum of the valid polls of the 5 areas held here; its electorate (95,028) is 20 more than theirs (95,008)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/loughrea.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 95,028, sum of the areas here 95,008"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 58,016 is the sum of the valid polls of the 5 areas held here; its electorate (95,028) is 20 more than theirs (95,008)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/oughterard.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 95,028, sum of the areas here 95,008"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 58,016 is the sum of the valid polls of the 5 areas held here; its electorate (95,028) is 20 more than theirs (95,008)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/tuam.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 95,028, sum of the areas here 95,008"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 58,016 is the sum of the valid polls of the 5 areas held here; its electorate (95,028) is 20 more than theirs (95,008)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ballinamore.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its valid poll is 19,962; the valid polls of the 4 areas held here sum to 19,942; its electorate is 27,705, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/carrick-on-shannon.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its valid poll is 19,962; the valid polls of the 4 areas held here sum to 19,942; its electorate is 27,705, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/dromahair.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its valid poll is 19,962; the valid polls of the 4 areas held here sum to 19,942; its electorate is 27,705, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/manorhamilton.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Leitrim County Council, not each area's. Its valid poll is 19,962; the valid polls of the 4 areas held here sum to 19,942; its electorate is 27,705, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ballina.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/castlebar.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/claremorris.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/killala.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/swinford.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/westport.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 89,406, sum of the areas here 89,356"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll of 51,483 is the sum of the valid polls of the 6 areas held here; its electorate (89,406) is 50 more than theirs (89,356)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/dunshaughlin.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,455, sum of the areas here 41,866"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 22,428 is the sum of the valid polls of the 5 areas held here; its electorate (40,455) is 1,411 fewer than theirs (41,866)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/kells.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,455, sum of the areas here 41,866"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 22,428 is the sum of the valid polls of the 5 areas held here; its electorate (40,455) is 1,411 fewer than theirs (41,866)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/navan.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,455, sum of the areas here 41,866"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 22,428 is the sum of the valid polls of the 5 areas held here; its electorate (40,455) is 1,411 fewer than theirs (41,866)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/slane.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,455, sum of the areas here 41,866"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 22,428 is the sum of the valid polls of the 5 areas held here; its electorate (40,455) is 1,411 fewer than theirs (41,866)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/trim.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,455, sum of the areas here 41,866"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 22,428 is the sum of the valid polls of the 5 areas held here; its electorate (40,455) is 1,411 fewer than theirs (41,866)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/carrickmacross.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll of 23,650 is the sum of the valid polls of the 4 areas held here; its electorate of 34,616 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/castleblayney.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll of 23,650 is the sum of the valid polls of the 4 areas held here; its electorate of 34,616 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/clones.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll of 23,650 is the sum of the valid polls of the 4 areas held here; its electorate of 34,616 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/monaghan.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll of 23,650 is the sum of the valid polls of the 4 areas held here; its electorate of 34,616 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/birr.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,318, sum of the areas here 32,118"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 17,052 is the sum of the valid polls of the 4 areas held here; its electorate (32,318) is 200 more than theirs (32,118)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/edenderry.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,318, sum of the areas here 32,118"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 17,052 is the sum of the valid polls of the 4 areas held here; its electorate (32,318) is 200 more than theirs (32,118)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ferbane.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,318, sum of the areas here 32,118"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 17,052 is the sum of the valid polls of the 4 areas held here; its electorate (32,318) is 200 more than theirs (32,118)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/tullamore.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,318, sum of the areas here 32,118"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 17,052 is the sum of the valid polls of the 4 areas held here; its electorate (32,318) is 200 more than theirs (32,118)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/boyle.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 30,702 is the sum of the valid polls of the 4 areas held here; its electorate is 45,106, and 2 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/castlerea.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 30,702 is the sum of the valid polls of the 4 areas held here; its electorate is 45,106, and 2 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/elphin.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 30,702 is the sum of the valid polls of the 4 areas held here; its electorate is 45,106, and 2 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/roscommon.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 30,702 is the sum of the valid polls of the 4 areas held here; its electorate is 45,106, and 2 of them have an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/ballymote.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll is 25,598; the valid polls of the 3 areas held here sum to 17,636; its electorate (39,127) is 13,022 more than theirs (26,105). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/dromore.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll is 25,598; the valid polls of the 3 areas held here sum to 17,636; its electorate (39,127) is 13,022 more than theirs (26,105). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/tubbercurry.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll is 25,598; the valid polls of the 3 areas held here sum to 17,636; its electorate (39,127) is 13,022 more than theirs (26,105). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/borrisokane.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 35,265, sum of the areas here 35,543"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 23,280 is the sum of the valid polls of the 4 areas held here; its electorate (35,265) is 278 fewer than theirs (35,543)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/nenagh.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 35,265, sum of the areas here 35,543"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 23,280 is the sum of the valid polls of the 4 areas held here; its electorate (35,265) is 278 fewer than theirs (35,543)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/templemore.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 35,265, sum of the areas here 35,543"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 23,280 is the sum of the valid polls of the 4 areas held here; its electorate (35,265) is 278 fewer than theirs (35,543)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/thurles.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 35,265, sum of the areas here 35,543"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 23,280 is the sum of the valid polls of the 4 areas held here; its electorate (35,265) is 278 fewer than theirs (35,543)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/athlone.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 21,566 is the sum of the valid polls of the 4 areas held here; its electorate is 33,028, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/coole.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 21,566 is the sum of the valid polls of the 4 areas held here; its electorate is 33,028, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/kilbeggan.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 21,566 is the sum of the valid polls of the 4 areas held here; its electorate is 33,028, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1950-09-20/mullingar.json",
+   "title": "1950 Local Elections: Election Statistics (spreadsheet)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/0d890f9d-312f-4a83-8ab0-eb3f36976fcd",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 21,566 is the sum of the valid polls of the 4 areas held here; its electorate is 33,028, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/borris.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 14,599, sum of the areas here 14,613"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Carlow County Council, not each area's. Its valid poll of 14,328 is the sum of the valid polls of the 4 areas held here; its electorate of 19,514 is the sum of theirs; its votes cast (14,599) are 14 fewer than their total polls (14,613)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/carlow.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 14,599, sum of the areas here 14,613"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Carlow County Council, not each area's. Its valid poll of 14,328 is the sum of the valid polls of the 4 areas held here; its electorate of 19,514 is the sum of theirs; its votes cast (14,599) are 14 fewer than their total polls (14,613)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/mhuinebeag.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 14,599, sum of the areas here 14,613"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Carlow County Council, not each area's. Its valid poll of 14,328 is the sum of the valid polls of the 4 areas held here; its electorate of 19,514 is the sum of theirs; its votes cast (14,599) are 14 fewer than their total polls (14,613)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tullow.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 14,599, sum of the areas here 14,613"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Carlow County Council, not each area's. Its valid poll of 14,328 is the sum of the valid polls of the 4 areas held here; its electorate of 19,514 is the sum of theirs; its votes cast (14,599) are 14 fewer than their total polls (14,613)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/bailieborough.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 34,460, sum of the areas here 34,457"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 26,516 is the sum of the valid polls of the 4 areas held here; its 26,853 votes cast are the sum of their total polls; its electorate (34,460) is 3 more than theirs (34,457)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballyjamesduff.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 34,460, sum of the areas here 34,457"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 26,516 is the sum of the valid polls of the 4 areas held here; its 26,853 votes cast are the sum of their total polls; its electorate (34,460) is 3 more than theirs (34,457)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/belturbet.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 34,460, sum of the areas here 34,457"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 26,516 is the sum of the valid polls of the 4 areas held here; its 26,853 votes cast are the sum of their total polls; its electorate (34,460) is 3 more than theirs (34,457)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/cavan.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 34,460, sum of the areas here 34,457"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Cavan County Council, not each area's. Its valid poll of 26,516 is the sum of the valid polls of the 4 areas held here; its 26,853 votes cast are the sum of their total polls; its electorate (34,460) is 3 more than theirs (34,457)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/bandon.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/cork-rural.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kanturk.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/mallow.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/midleton.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/skibbereen.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Cork County Council, not each area's. Its valid poll is 100,728; the valid polls of the 6 areas held here sum to 91,429; its votes cast (101,739) are 9,504 more than their total polls (92,235); its electorate is 137,250, and 4 of them have an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/buncrana.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Donegal County Council, not each area's. Its valid poll is 49,799; the valid polls of the 5 areas held here sum to 50,604; its votes cast (50,604) are 805 fewer than their total polls (51,409); its electorate is 72,039, and 2 of them have an electorate here; the valid polls held here sum to its votes cast (50,604), not to its valid poll. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/donegal.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Donegal County Council, not each area's. Its valid poll is 49,799; the valid polls of the 5 areas held here sum to 50,604; its votes cast (50,604) are 805 fewer than their total polls (51,409); its electorate is 72,039, and 2 of them have an electorate here; the valid polls held here sum to its votes cast (50,604), not to its valid poll. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/glenties.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Donegal County Council, not each area's. Its valid poll is 49,799; the valid polls of the 5 areas held here sum to 50,604; its votes cast (50,604) are 805 fewer than their total polls (51,409); its electorate is 72,039, and 2 of them have an electorate here; the valid polls held here sum to its votes cast (50,604), not to its valid poll. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/letterkenny.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Donegal County Council, not each area's. Its valid poll is 49,799; the valid polls of the 5 areas held here sum to 50,604; its votes cast (50,604) are 805 fewer than their total polls (51,409); its electorate is 72,039, and 2 of them have an electorate here; the valid polls held here sum to its votes cast (50,604), not to its valid poll. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/milford.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Donegal County Council, not each area's. Its valid poll is 49,799; the valid polls of the 5 areas held here sum to 50,604; its votes cast (50,604) are 805 fewer than their total polls (51,409); its electorate is 72,039, and 2 of them have an electorate here; the valid polls held here sum to its votes cast (50,604), not to its valid poll. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-1-howth-clontarf-east-coolock-raheny.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-10-crumlin-kimmage.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-11-rathfarnham-rathmines-east-terenure.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-12-pembroke.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-2-clontarf-west-drumcondra.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-3-artane-finglas-santry.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-4-cabra-glasnevin.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-5-arran-quay-inns-quay-rotunda.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-6-ballybough-mountjoy-north-dock.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-7-mansion-house-rathmines-west-royal-exchange.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-8-merchants-quay-ushers-wood-quay.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/area-no-9-ballyfermot-kilmainham.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 167,119, sum of the areas here 167,135",
+    "electorate: Department 324,303, sum of the areas here 324,297"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Dublin City Council, not each area's. Its valid poll of 164,935 is the sum of the valid polls of the 12 areas held here; its votes cast (167,119) are 16 fewer than their total polls (167,135); its electorate (324,303) is 6 more than theirs (324,297)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/dun-laoghaire-borough.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Dublin County Council, not each area's. Its valid poll is 69,427; the valid polls of the 5 areas held here sum to 59,114; its votes cast (71,059) are 10,411 more than their total polls (60,648); its electorate (128,374) is 20,841 more than theirs (107,533). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/dundrum.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Dublin County Council, not each area's. Its valid poll is 69,427; the valid polls of the 5 areas held here sum to 59,114; its votes cast (71,059) are 10,411 more than their total polls (60,648); its electorate (128,374) is 20,841 more than theirs (107,533). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/lucan.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Dublin County Council, not each area's. Its valid poll is 69,427; the valid polls of the 5 areas held here sum to 59,114; its votes cast (71,059) are 10,411 more than their total polls (60,648); its electorate (128,374) is 20,841 more than theirs (107,533). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/swords.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Dublin County Council, not each area's. Its valid poll is 69,427; the valid polls of the 5 areas held here sum to 59,114; its votes cast (71,059) are 10,411 more than their total polls (60,648); its electorate (128,374) is 20,841 more than theirs (107,533). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tallaght.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Dublin County Council, not each area's. Its valid poll is 69,427; the valid polls of the 5 areas held here sum to 59,114; its votes cast (71,059) are 10,411 more than their total polls (60,648); its electorate (128,374) is 20,841 more than theirs (107,533). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/north-east-ward.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Galway urban district (in its table of borough and urban district councils), not each area's. Its valid poll of 8,944 is the sum of the valid polls of the 3 areas held here; its 9,121 votes cast are the sum of their total polls; its electorate is 13,764, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/south-ward.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Galway urban district (in its table of borough and urban district councils), not each area's. Its valid poll of 8,944 is the sum of the valid polls of the 3 areas held here; its 9,121 votes cast are the sum of their total polls; its electorate is 13,764, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/west-ward.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Galway urban district (in its table of borough and urban district councils), not each area's. Its valid poll of 8,944 is the sum of the valid polls of the 3 areas held here; its 9,121 votes cast are the sum of their total polls; its electorate is 13,764, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballinasloe.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 87,877, sum of the areas here 87,858"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 60,227 is the sum of the valid polls of the 5 areas held here; its 61,334 votes cast are the sum of their total polls; its electorate (87,877) is 19 more than theirs (87,858)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/galway.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 87,877, sum of the areas here 87,858"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 60,227 is the sum of the valid polls of the 5 areas held here; its 61,334 votes cast are the sum of their total polls; its electorate (87,877) is 19 more than theirs (87,858)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/loughrea.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 87,877, sum of the areas here 87,858"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 60,227 is the sum of the valid polls of the 5 areas held here; its 61,334 votes cast are the sum of their total polls; its electorate (87,877) is 19 more than theirs (87,858)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/oughterard.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 87,877, sum of the areas here 87,858"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 60,227 is the sum of the valid polls of the 5 areas held here; its 61,334 votes cast are the sum of their total polls; its electorate (87,877) is 19 more than theirs (87,858)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tuam.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 87,877, sum of the areas here 87,858"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Galway County Council, not each area's. Its valid poll of 60,227 is the sum of the valid polls of the 5 areas held here; its 61,334 votes cast are the sum of their total polls; its electorate (87,877) is 19 more than theirs (87,858)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/killarney.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 70,414, sum of the areas here 70,468"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kerry County Council, not each area's. Its valid poll of 50,922 is the sum of the valid polls of the 4 areas held here; its electorate (70,414) is 54 fewer than theirs (70,468)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/killorglin.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 70,414, sum of the areas here 70,468"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kerry County Council, not each area's. Its valid poll of 50,922 is the sum of the valid polls of the 4 areas held here; its electorate (70,414) is 54 fewer than theirs (70,468)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/listowel.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 70,414, sum of the areas here 70,468"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kerry County Council, not each area's. Its valid poll of 50,922 is the sum of the valid polls of the 4 areas held here; its electorate (70,414) is 54 fewer than theirs (70,468)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tralee.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 70,414, sum of the areas here 70,468"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kerry County Council, not each area's. Its valid poll of 50,922 is the sum of the valid polls of the 4 areas held here; its electorate (70,414) is 54 fewer than theirs (70,468)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/athy.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 25,298, sum of the areas here 25,303"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kildare County Council, not each area's. Its 25,808 votes cast are the sum of their total polls; its electorate of 38,345 is the sum of theirs; its valid poll is 25,298; the valid polls of the 4 areas held here sum to 25,303."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/clane.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 25,298, sum of the areas here 25,303"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kildare County Council, not each area's. Its 25,808 votes cast are the sum of their total polls; its electorate of 38,345 is the sum of theirs; its valid poll is 25,298; the valid polls of the 4 areas held here sum to 25,303."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kildare.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 25,298, sum of the areas here 25,303"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kildare County Council, not each area's. Its 25,808 votes cast are the sum of their total polls; its electorate of 38,345 is the sum of theirs; its valid poll is 25,298; the valid polls of the 4 areas held here sum to 25,303."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/naas.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 25,298, sum of the areas here 25,303"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kildare County Council, not each area's. Its 25,808 votes cast are the sum of their total polls; its electorate of 38,345 is the sum of theirs; its valid poll is 25,298; the valid polls of the 4 areas held here sum to 25,303."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballyragget.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 36,414, sum of the areas here 36,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kilkenny County Council, not each area's. Its valid poll of 27,145 is the sum of the valid polls of the 4 areas held here; its electorate (36,414) is 53 fewer than theirs (36,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kilkenny.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 36,414, sum of the areas here 36,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kilkenny County Council, not each area's. Its valid poll of 27,145 is the sum of the valid polls of the 4 areas held here; its electorate (36,414) is 53 fewer than theirs (36,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/piltown.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 36,414, sum of the areas here 36,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kilkenny County Council, not each area's. Its valid poll of 27,145 is the sum of the valid polls of the 4 areas held here; its electorate (36,414) is 53 fewer than theirs (36,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/thomastown.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 36,414, sum of the areas here 36,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Kilkenny County Council, not each area's. Its valid poll of 27,145 is the sum of the valid polls of the 4 areas held here; its electorate (36,414) is 53 fewer than theirs (36,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/luggacurren.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Laois County Council, not each area's. Its valid poll is 19,763; the valid polls of the 2 areas held here sum to 10,501; its votes cast (20,058) are 9,407 more than their total polls (10,651); its electorate (26,388) is 12,040 more than theirs (14,348). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/portlaoise.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Laois County Council, not each area's. Its valid poll is 19,763; the valid polls of the 2 areas held here sum to 10,501; its votes cast (20,058) are 9,407 more than their total polls (10,651); its electorate (26,388) is 12,040 more than theirs (14,348). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballinamore.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 16,313, sum of the areas here 16,316",
+    "electorate: Department 20,704, sum of the areas here 20,814"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Leitrim County Council, not each area's. Its 16,463 votes cast are the sum of their total polls; its valid poll is 16,313; the valid polls of the 4 areas held here sum to 16,316; its electorate (20,704) is 110 fewer than theirs (20,814)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/carrick-on-shannon.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 16,313, sum of the areas here 16,316",
+    "electorate: Department 20,704, sum of the areas here 20,814"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Leitrim County Council, not each area's. Its 16,463 votes cast are the sum of their total polls; its valid poll is 16,313; the valid polls of the 4 areas held here sum to 16,316; its electorate (20,704) is 110 fewer than theirs (20,814)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/dromahair.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 16,313, sum of the areas here 16,316",
+    "electorate: Department 20,704, sum of the areas here 20,814"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Leitrim County Council, not each area's. Its 16,463 votes cast are the sum of their total polls; its valid poll is 16,313; the valid polls of the 4 areas held here sum to 16,316; its electorate (20,704) is 110 fewer than theirs (20,814)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/manorhamilton.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "valid poll: Department 16,313, sum of the areas here 16,316",
+    "electorate: Department 20,704, sum of the areas here 20,814"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Leitrim County Council, not each area's. Its 16,463 votes cast are the sum of their total polls; its valid poll is 16,313; the valid polls of the 4 areas held here sum to 16,316; its electorate (20,704) is 110 fewer than theirs (20,814)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/limerick-ward-1.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick City Council, not each area's. Its valid poll of 21,513 is the sum of the valid polls of the 4 areas held here; its 21,703 votes cast are the sum of their total polls; its electorate is 30,204, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/limerick-ward-2.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick City Council, not each area's. Its valid poll of 21,513 is the sum of the valid polls of the 4 areas held here; its 21,703 votes cast are the sum of their total polls; its electorate is 30,204, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/limerick-ward-3.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick City Council, not each area's. Its valid poll of 21,513 is the sum of the valid polls of the 4 areas held here; its 21,703 votes cast are the sum of their total polls; its electorate is 30,204, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/limerick-ward-4.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick City Council, not each area's. Its valid poll of 21,513 is the sum of the valid polls of the 4 areas held here; its 21,703 votes cast are the sum of their total polls; its electorate is 30,204, and none of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/bruff.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick County Council, not each area's. Its valid poll of 37,790 is the sum of the valid polls of the 5 areas held here; its 38,130 votes cast are the sum of their total polls; its electorate of 49,644 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/castleconnell.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick County Council, not each area's. Its valid poll of 37,790 is the sum of the valid polls of the 5 areas held here; its 38,130 votes cast are the sum of their total polls; its electorate of 49,644 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kilmallock.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick County Council, not each area's. Its valid poll of 37,790 is the sum of the valid polls of the 5 areas held here; its 38,130 votes cast are the sum of their total polls; its electorate of 49,644 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/newcastle.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick County Council, not each area's. Its valid poll of 37,790 is the sum of the valid polls of the 5 areas held here; its 38,130 votes cast are the sum of their total polls; its electorate of 49,644 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/rathkeale.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Limerick County Council, not each area's. Its valid poll of 37,790 is the sum of the valid polls of the 5 areas held here; its 38,130 votes cast are the sum of their total polls; its electorate of 49,644 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballinalee.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Longford County Council, not each area's. Its valid poll of 14,027 is the sum of the valid polls of the 5 areas held here; its 14,177 votes cast are the sum of their total polls; its electorate of 18,424 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballymahon.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Longford County Council, not each area's. Its valid poll of 14,027 is the sum of the valid polls of the 5 areas held here; its 14,177 votes cast are the sum of their total polls; its electorate of 18,424 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/drumlish.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Longford County Council, not each area's. Its valid poll of 14,027 is the sum of the valid polls of the 5 areas held here; its 14,177 votes cast are the sum of their total polls; its electorate of 18,424 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/granard.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Longford County Council, not each area's. Its valid poll of 14,027 is the sum of the valid polls of the 5 areas held here; its 14,177 votes cast are the sum of their total polls; its electorate of 18,424 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/longford.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Longford County Council, not each area's. Its valid poll of 14,027 is the sum of the valid polls of the 5 areas held here; its 14,177 votes cast are the sum of their total polls; its electorate of 18,424 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballina.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll is 48,994; the valid polls of the 5 areas held here sum to 37,090; its electorate is 71,366, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/castlebar.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll is 48,994; the valid polls of the 5 areas held here sum to 37,090; its electorate is 71,366, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/killala.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll is 48,994; the valid polls of the 5 areas held here sum to 37,090; its electorate is 71,366, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/swinford.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll is 48,994; the valid polls of the 5 areas held here sum to 37,090; its electorate is 71,366, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/westport.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Mayo County Council, not each area's. Its valid poll is 48,994; the valid polls of the 5 areas held here sum to 37,090; its electorate is 71,366, and none of them has an electorate here. Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/dunshaughlin.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,237, sum of the areas here 40,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 29,427 is the sum of the valid polls of the 5 areas held here; its 29,876 votes cast are the sum of their total polls; its electorate (40,237) is 230 fewer than theirs (40,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kells.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,237, sum of the areas here 40,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 29,427 is the sum of the valid polls of the 5 areas held here; its 29,876 votes cast are the sum of their total polls; its electorate (40,237) is 230 fewer than theirs (40,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/navan.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,237, sum of the areas here 40,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 29,427 is the sum of the valid polls of the 5 areas held here; its 29,876 votes cast are the sum of their total polls; its electorate (40,237) is 230 fewer than theirs (40,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/slane.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,237, sum of the areas here 40,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 29,427 is the sum of the valid polls of the 5 areas held here; its 29,876 votes cast are the sum of their total polls; its electorate (40,237) is 230 fewer than theirs (40,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/trim.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 40,237, sum of the areas here 40,467"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Meath County Council, not each area's. Its valid poll of 29,427 is the sum of the valid polls of the 5 areas held here; its 29,876 votes cast are the sum of their total polls; its electorate (40,237) is 230 fewer than theirs (40,467)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/clones.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll is 22,368; the valid polls of the 2 areas held here sum to 11,151; its electorate (29,284) is 14,674 more than theirs (14,610). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/monaghan.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Not checked: The Department gives only the totals of Monaghan County Council, not each area's. Its valid poll is 22,368; the valid polls of the 2 areas held here sum to 11,151; its electorate (29,284) is 14,674 more than theirs (14,610). Whether every area of the council is held here is not known from this source."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/birr.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 21,552 is the sum of the valid polls of the 4 areas held here; its electorate of 30,035 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/edenderry.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 21,552 is the sum of the valid polls of the 4 areas held here; its electorate of 30,035 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ferbane.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 21,552 is the sum of the valid polls of the 4 areas held here; its electorate of 30,035 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tullamore.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Offaly County Council, not each area's. Its valid poll of 21,552 is the sum of the valid polls of the 4 areas held here; its electorate of 30,035 is the sum of theirs."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/boyle.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 26,833 is the sum of the valid polls of the 4 areas held here; its 27,166 votes cast are the sum of their total polls; its electorate is 36,528, and 1 of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/castlerea.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 26,833 is the sum of the valid polls of the 4 areas held here; its 27,166 votes cast are the sum of their total polls; its electorate is 36,528, and 1 of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/elphin.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 26,833 is the sum of the valid polls of the 4 areas held here; its 27,166 votes cast are the sum of their total polls; its electorate is 36,528, and 1 of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/roscommon.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)"
+   ],
+   "disagreements": [],
+   "check": "Partly checked: The Department gives only the totals of Roscommon County Council, not each area's. Its valid poll of 26,833 is the sum of the valid polls of the 4 areas held here; its 27,166 votes cast are the sum of their total polls; its electorate is 36,528, and 1 of them has an electorate here."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/ballymote.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,373, sum of the areas here 32,409"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll of 23,861 is the sum of the valid polls of the 4 areas held here; its electorate (32,373) is 36 fewer than theirs (32,409)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/dromore.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,373, sum of the areas here 32,409"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll of 23,861 is the sum of the valid polls of the 4 areas held here; its electorate (32,373) is 36 fewer than theirs (32,409)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/sligo.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,373, sum of the areas here 32,409"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll of 23,861 is the sum of the valid polls of the 4 areas held here; its electorate (32,373) is 36 fewer than theirs (32,409)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/tubbercurry.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 32,373, sum of the areas here 32,409"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Sligo County Council, not each area's. Its valid poll of 23,861 is the sum of the valid polls of the 4 areas held here; its electorate (32,373) is 36 fewer than theirs (32,409)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/borrisokane.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 33,116, sum of the areas here 33,088"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 24,781 is the sum of the valid polls of the 4 areas held here; its 25,126 votes cast are the sum of their total polls; its electorate (33,116) is 28 more than theirs (33,088)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/nenagh.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 33,116, sum of the areas here 33,088"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 24,781 is the sum of the valid polls of the 4 areas held here; its 25,126 votes cast are the sum of their total polls; its electorate (33,116) is 28 more than theirs (33,088)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/templemore.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 33,116, sum of the areas here 33,088"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 24,781 is the sum of the valid polls of the 4 areas held here; its 25,126 votes cast are the sum of their total polls; its electorate (33,116) is 28 more than theirs (33,088)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/thurles.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "electorate: Department 33,116, sum of the areas here 33,088"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Tipperary North Riding County Council, not each area's. Its valid poll of 24,781 is the sum of the valid polls of the 4 areas held here; its 25,126 votes cast are the sum of their total polls; its electorate (33,116) is 28 more than theirs (33,088)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/athlone.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 23,246, sum of the areas here 23,343",
+    "electorate: Department 30,580, sum of the areas here 30,625"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 22,871 is the sum of the valid polls of the 4 areas held here; its votes cast (23,246) are 97 fewer than their total polls (23,343); its electorate (30,580) is 45 fewer than theirs (30,625)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/coole.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 23,246, sum of the areas here 23,343",
+    "electorate: Department 30,580, sum of the areas here 30,625"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 22,871 is the sum of the valid polls of the 4 areas held here; its votes cast (23,246) are 97 fewer than their total polls (23,343); its electorate (30,580) is 45 fewer than theirs (30,625)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/kilbeggan.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 23,246, sum of the areas here 23,343",
+    "electorate: Department 30,580, sum of the areas here 30,625"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 22,871 is the sum of the valid polls of the 4 areas held here; its votes cast (23,246) are 97 fewer than their total polls (23,343); its electorate (30,580) is 45 fewer than theirs (30,625)."
+  },
+  {
+   "batch": "w52-housing-local-stats-2026-12-10",
+   "file": "ireland-local/1967-06-28/mullingar.json",
+   "title": "Local Elections, 1967 (typescript tables A to C)",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/2585c11b-7bd3-4485-908b-a428b9337e40",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "same section",
+   "checked": false,
+   "compared": [
+    "valid poll (council total)",
+    "votes cast (council total)",
+    "electorate (council total)"
+   ],
+   "disagreements": [
+    "votes cast: Department 23,246, sum of the areas here 23,343",
+    "electorate: Department 30,580, sum of the areas here 30,625"
+   ],
+   "check": "Partly checked: The Department gives only the totals of Westmeath County Council, not each area's. Its valid poll of 22,871 is the sum of the valid polls of the 4 areas held here; its votes cast (23,246) are 97 fewer than their total polls (23,343); its electorate (30,580) is 45 fewer than theirs (30,625)."
+  },
+  {
+   "batch": "w52-housing-limerick-2026-12-10",
+   "file": "limerick-mayor/2024-06-07/limerick-city-and-county.json",
+   "title": "Limerick Mayoral Election 2024: Results, Transfers of Votes and Statistics",
+   "publisher": "Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)",
+   "url": "https://opendata.housing.gov.ie/dataset/e5b89905-f062-4f9e-9b4e-c7b7deb4310c",
+   "accessed": "2026-12-09",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "first preferences",
+    "transfers",
+    "totals at each count",
+    "non-transferable papers",
+    "quota",
+    "total poll",
+    "invalid papers",
+    "valid poll"
+   ],
+   "disagreements": [],
+   "check": "Compared the 15 candidates' first preferences and every transfer and running total of counts 2 to 12, with the non-transferable papers (211 figures), the quota (39,873), total poll (81,668), invalid papers (1,923) and valid poll (79,745) with the Department's results sheet (pp. 6-7), Table A (p. 9) and its spreadsheet. All agree. The electorate, 157,672 (Table A), was not on file and is taken from it. The sheet prints Fahy's third-count transfer as +692 where his 692 votes were distributed: the other transfers of that count sum to 692."
   }
  ]
 }
