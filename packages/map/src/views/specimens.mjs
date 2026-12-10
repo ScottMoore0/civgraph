@@ -4,7 +4,7 @@
  * pure renderer, shaped as the app hands it over; the colours come from the registries, as on the
  * map. Nothing in the app imports this module.
  */
-import { MAP_COLOURS } from './colours.mjs';
+import { CENSUS_RAMPS, MAP_COLOURS } from './colours.mjs';
 import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
 import { statisticChoices } from './statistic-choices.mjs';
 
@@ -218,10 +218,12 @@ export const TRANSFERS_SAMPLE = (() => {
   };
 })();
 
-/** The census overlay's seven-colour ramp (viridis), as the map draws a percentage with six limits. */
-const VIRIDIS_7 = ['#440154', '#443983', '#31688e', '#21918c', '#35b779', '#90d743', '#fde725'];
-const SAMPLE_LIMITS = ['', '2', '5', '10', '25', '50', '75'];
-const SAMPLE_RANGES = ['Under 2%', '2–4.9%', '5–9.9%', '10–24.9%', '25–49.9%', '50–74.9%', '75% and over'];
+/** A percentage with six limits, labelled as the map labels them, in seven colours taken evenly from the registry's
+ * viridis ramp (the map interpolates between its stops; a specimen need not). */
+const SAMPLE_RAMP = /** @type {string[]} */ (CENSUS_RAMPS['viridis']);
+const SAMPLE_CLASSES = ['<2%', '2–4.9%', '5–9.9%', '10–24.9%', '25–49.9%', '50–74.9%', '75%+'].map((label, i) => ({
+  label, from: ['', '2', '5', '10', '25', '50', '75'][i] || '', colour: String(SAMPLE_RAMP[Math.round((i * (SAMPLE_RAMP.length - 1)) / 6)]),
+}));
 /** A made-up card: one subject in two places, three census years and two area types. */
 const STATISTIC_AREAS = /** @type {import('./statistic-choices.mjs').StatisticArea[]} */ ([['County', 'Counties', 1], ['Electoral division', 'Electoral Divisions', 3]]);
 const STATISTIC_ITEMS = /** @type {import('./statistic-choices.mjs').StatisticItem[]} */ ([
@@ -240,7 +242,7 @@ function sampleStatistic(id, counts) {
   return {
     id, name: `Sample subject (${id})`, title: `Sample subject ${choices.years.find((y) => y.id === id)?.label}`, unit: '%', credit: 'Sample publisher',
     notes: ['A sample note about what is counted.'], noFigure: true, areaCount: counts.reduce((a, b) => a + b, 0),
-    classes: VIRIDIS_7.map((colour, i) => ({ colour, label: String(SAMPLE_RANGES[i]), count: Number(counts[i]), from: String(SAMPLE_LIMITS[i]) })),
+    classes: SAMPLE_CLASSES.map((c, i) => ({ colour: c.colour, label: c.label, count: Number(counts[i]), from: c.from })),
     card: { choices, name: 'Sample subject' },
   };
 }

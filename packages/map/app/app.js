@@ -119,6 +119,11 @@ class Test2App {
     this.timelineApplying = false;
     // Nested timeline applies (begin/endTimelineApply): idle or held (MA-L).
     this.timelineApply = createHoldCount('timeline apply');
+    // The years of the one statistic on the map, for the slider when nothing else holds it
+    // (timeline/controls.js setStatisticTimeline).
+    /** @type {MapApp['statisticTimeline']} */
+    this.statisticTimeline = null;
+    this.statisticTimelineKey = '';
     /** @type {MapApp['timelineChangeIndex']} */
     this.timelineChangeIndex = null;
     /** @type {MapApp['timelineChangeCache']} */

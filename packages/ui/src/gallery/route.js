@@ -356,7 +356,7 @@ function mapStatisticStripMarkup(/** @type {boolean} */ compared) {
 /** A statistic's key and notes, as strip-popup.js opens it over the map (here in place, not fixed to the window). */
 function mapStatisticKeyMarkup() {
   const { one } = STATISTIC_STRIP_SAMPLE;
-  return `<div class="test2-statistic-key" role="dialog" aria-label="${one.title}: key and notes" tabindex="-1" style="position:relative">${statisticKeyHtml(one)}</div>`;
+  return `<div class="test2-statistic-key" role="dialog" aria-label="${one.title}: key and notes" tabindex="0" style="position:relative">${statisticKeyHtml(one)}</div>`;
 }
 
 /** The list of boundary changes between two editions, as changes.js writes it into its panel over the map. */

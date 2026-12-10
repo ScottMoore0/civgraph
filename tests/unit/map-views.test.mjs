@@ -109,7 +109,7 @@ test('the gallery draws the map components with the views renderers, from views/
     'map-timeline': /<div class="timeline-track"><input type="range" class="timeline-range"[^>]*><div class="timeline-ticks" aria-hidden="true"><span class="timeline-tick/,
     'map-statistic-strip': /<section id="statisticStrip" class="test2-party-strip test2-statistic-strip"[^>]*><div class="test2-statistic-strip__items"><div class="test2-statistic-strip__item" data-census-legend="sample-2022-county"[\s\S]*data-statistic-choice="year"[\s\S]*class="test2-statistic-strip__bar"/,
     'map-statistic-compare': /data-census-legend="sample-1926-county"[^>]*data-behind[\s\S]*<div class="compare-controls" role="group"[^>]*><button type="button" data-compare-flip[\s\S]*data-compare-fade[\s\S]*data-compare-end/,
-    'map-statistic-key': /<div class="test2-statistic-key" role="dialog"[^>]*><h2 class="test2-statistic-key__name">Sample subject 2022<\/h2>[\s\S]*75% and over/,
+    'map-statistic-key': /<div class="test2-statistic-key" role="dialog"[^>]*><h2 class="test2-statistic-key__name">Sample subject 2022<\/h2>[\s\S]*75%\+/,
     'map-timeline-changes': /<section class="timeline-changes-panel" aria-label="Boundary changes">[\s\S]*Changes, 1985</,
   };
   for (const s of map) {

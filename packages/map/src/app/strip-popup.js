@@ -11,7 +11,9 @@ export function stripPopUp(stripId, html, label, anchor) {
   if (!strip || !panel.showPopover) return false;
   panel.className = 'test2-statistic-key';
   panel.popover = 'auto';
-  panel.tabIndex = -1;
+  // In the tab order: a long key scrolls, and the keyboard scrolls it once it has the focus (axe
+  // scrollable-region-focusable, w52-stats).
+  panel.tabIndex = 0;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', label);
   panel.innerHTML = html;
