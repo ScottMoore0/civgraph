@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:34:05.085Z",
+  "generatedAt": "2026-12-10T01:22:37.407Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2736,8 +2736,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1722,
-          "complete": 1722,
+          "known": 1747,
+          "complete": 1747,
           "partial": 0,
           "notDrawn": 0,
           "versions": 5
@@ -3099,6 +3099,21 @@
             ],
             "known": 26,
             "complete": 26,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-irish-speakers-by-county",
+            "name": "Irish speakers by county",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1851,
+              2022
+            ],
+            "known": 25,
+            "complete": 25,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0

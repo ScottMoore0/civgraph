@@ -37,7 +37,7 @@ Plain merge. Rebuild `site/app/build` (`npm run build:test2:app`) and the catalo
   - `map-views.test.mjs`: gallery specimens.
   - `site-map-figure.test.mjs`.
 - Browser tests:
-  - `tests/browser/statistic-cards.spec.cjs`: 22 pass. New tests cover the slider (keyboard, announcement, view kept, place change), the slider giving way to a boundary series, and axe plus touch-target sizes at 375x812 and 390x844 on the Statistics tab, strip, slider and key.
+  - `statistic-cards.spec.cjs`: 22 pass. New tests cover the slider (keyboard, announcement, view kept, place change), the slider giving way to a boundary series, and axe plus touch-target sizes at 375x812 and 390x844 on the Statistics tab, strip, slider and key.
   - `site-shell.spec.cjs` gallery axe: 4 pass.
 - `npm run check:stream`: OK. `npm run test:catalogue`: 55 unit and 104 browser pass. `check:types:packages` and `check:types:ui`: clean. `extract-ui-strings --missing`: 0 still to key.
 - `npm run test:browser:maps`: 56 pass, 1 fails: `election-layout.spec.cjs:192`, a person's Election history. It waits for the person page's records build, which this worktree does not have; it does not touch statistics.
