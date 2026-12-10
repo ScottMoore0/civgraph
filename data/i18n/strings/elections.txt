@@ -1120,3 +1120,26 @@ parliamentary constituencies ¦ ¦
 @elections.lookup.places Townlands and electoral divisions ¦ ¦
 @elections.lookup.area_contests {body}, {years}: {n} contests ¦ ¦
 @elections.lookup.area_bodies {n} elected bodies ¦ ¦
+
+# The council table on a Republic local election's page, 1942, 1950 and 1967 (w52-local-stat-rounds;
+# site/apps/elections/lib/council-statistics.js). {printed} is a percentage as printed; {what} the printed total's name.
+@elections.council_statistics.heading Councils: electorate and poll ¦ ¦
+@elections.council_statistics.lead The Department of Housing, Local Government and Heritage gives these figures for each council as a whole. The contests below are the councils' electoral areas, as far as Civgraph holds them. ¦ ¦
+@elections.council_statistics.council Council ¦ ¦
+@elections.council_statistics.electorate Electorate ¦ ¦
+@elections.council_statistics.votes_cast Votes cast ¦ ¦
+@elections.council_statistics.valid_poll Valid poll ¦ ¦
+@elections.council_statistics.poll_as_given Poll (as given) ¦ ¦
+@elections.council_statistics.turnout Turnout ¦ ¦
+@elections.council_statistics.county County councils ¦ ¦
+@elections.council_statistics.county_borough County boroughs ¦ ¦
+@elections.council_statistics.borough_or_urban Borough and urban district councils (only these are transcribed) ¦ ¦
+@elections.council_statistics.no_election No election this year ¦ ¦
+@elections.council_statistics.misprint Turnout printed as {printed}%, which the two figures do not give: a misprint. ¦ ¦
+@elections.council_statistics.total_as_printed Total as printed: {what} ¦ ¦
+@elections.council_statistics.turnout_votes_cast Turnout is worked out here: the votes cast over the electorate. ¦ ¦
+@elections.council_statistics.turnout_valid_poll Turnout is worked out here: the valid poll over the electorate. Spoilt papers are not in the valid poll, so the figure is a little low. ¦ ¦
+@elections.council_statistics.turnout_as_given Turnout is worked out here: the poll over the electorate. The Department gives the poll without saying whether it is the total or the valid poll. ¦ ¦
+@elections.council_statistics.notes_heading Notes on the source ¦ ¦
+@elections.council_statistics.source Source ¦ ¦
+@elections.council_statistics.licence Licence ¦ ¦

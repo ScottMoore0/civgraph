@@ -28,6 +28,7 @@ import { areaResultsFrame, mountAreaResults } from './area-results.js';
 import { electedGenderFrame, mountElectedGender } from './elected-gender.js';
 import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
+import { councilStatisticsHtml } from '../lib/council-statistics.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -195,6 +196,7 @@ export async function render(root, route, ctx) {
     ${prevDetail && !referendum ? seatChangesFrame() : ''}
     ${outgoingFrame(detail)}
     ${electedGenderFrame(detail)}
+    ${councilStatisticsHtml(detail.councilStatistics, { esc, fmtInt, fmtPct })}
     <section aria-labelledby="el-contests"><h2 id="el-contests">Contests</h2>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-contests">
         <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Seats</th><th scope="col">Result</th><th scope="col" class="num">Valid poll</th><th scope="col" class="num">Turnout</th><th scope="col" class="num">${isStv(detail.votingSystem) ? 'Quota' : 'Majority'}</th></tr></thead>

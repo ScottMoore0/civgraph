@@ -98,6 +98,19 @@ const ELECTION_ROW = obj({
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
 const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str) }, ['party', 'seats', 'stood', 'votes', 'colour']);
+/** A council's row of the Department of Housing's statistics (packages/core/src/council-statistics.mjs CouncilRow). */
+const COUNCIL_ROW = obj({
+  name: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull, turnoutPct: numOrNull,
+  noElection: bool, printedPercent: numOrNull, misprint: bool, note: strOrNull,
+});
+/** A local election's table of councils (CouncilStatistics): who gives the figures, and the rows by kind of council. */
+const COUNCIL_STATISTICS = obj({
+  year: num, publisher: str, title: str, where: strOrNull, url: str, licence: str, licenceUrl: str,
+  pollBasis: { enum: ['valid-poll', 'as-given'] }, turnoutBasis: { enum: ['votes-cast', 'valid-poll', 'as-given'] }, votesCast: bool,
+  groups: arr(obj({ kind: { enum: ['county', 'county-borough', 'borough-or-urban-district'] }, rows: arr(COUNCIL_ROW) })),
+  totals: arr(obj({ what: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull })),
+  notes: arr(str),
+});
 /** An election's Browse detail item, at the fields its pages read. */
 const ELECTION_DETAIL = obj({
   key: str, slug: str, title: str, body: str, bodySlug: str, date: str, year: num, contestType: str,
@@ -113,6 +126,10 @@ const ELECTION_DETAIL = obj({
   // Added 6 Dec 2026 (w47-elections-bugs): the areas a nationwide vote was counted in, where the
   // election breaks one contest down by them (the President).
   areaResults: object,
+  // Added 10 Dec 2026 (w52-local-stat-rounds): the Republic's local elections of 1942, 1950 and
+  // 1967, each council's electorate, poll and turnout as the Department of Housing gives them
+  // (packages/core/src/council-statistics.mjs).
+  councilStatistics: COUNCIL_STATISTICS,
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are

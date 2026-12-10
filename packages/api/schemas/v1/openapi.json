@@ -951,6 +951,190 @@
                             },
                             "areaResults": {
                               "type": "object"
+                            },
+                            "councilStatistics": {
+                              "type": "object",
+                              "properties": {
+                                "year": {
+                                  "type": "number"
+                                },
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "where": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "licenceUrl": {
+                                  "type": "string"
+                                },
+                                "pollBasis": {
+                                  "enum": [
+                                    "valid-poll",
+                                    "as-given"
+                                  ]
+                                },
+                                "turnoutBasis": {
+                                  "enum": [
+                                    "votes-cast",
+                                    "valid-poll",
+                                    "as-given"
+                                  ]
+                                },
+                                "votesCast": {
+                                  "type": "boolean"
+                                },
+                                "groups": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "enum": [
+                                          "county",
+                                          "county-borough",
+                                          "borough-or-urban-district"
+                                        ]
+                                      },
+                                      "rows": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            },
+                                            "electorate": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "votesCast": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "poll": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "turnoutPct": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "noElection": {
+                                              "type": "boolean"
+                                            },
+                                            "printedPercent": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "misprint": {
+                                              "type": "boolean"
+                                            },
+                                            "note": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "name",
+                                            "electorate",
+                                            "votesCast",
+                                            "poll",
+                                            "turnoutPct",
+                                            "noElection",
+                                            "printedPercent",
+                                            "misprint",
+                                            "note"
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "rows"
+                                    ]
+                                  }
+                                },
+                                "totals": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "what": {
+                                        "type": "string"
+                                      },
+                                      "electorate": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "votesCast": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      },
+                                      "poll": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "what",
+                                      "electorate",
+                                      "votesCast",
+                                      "poll"
+                                    ]
+                                  }
+                                },
+                                "notes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "year",
+                                "publisher",
+                                "title",
+                                "where",
+                                "url",
+                                "licence",
+                                "licenceUrl",
+                                "pollBasis",
+                                "turnoutBasis",
+                                "votesCast",
+                                "groups",
+                                "totals",
+                                "notes"
+                              ]
                             }
                           },
                           "required": [

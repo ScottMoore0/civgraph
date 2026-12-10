@@ -8,6 +8,7 @@ import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
+import { councilStatisticsByElection } from '@civgraph/core/council-statistics.mjs';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -474,4 +475,23 @@ export function applyRoundCompleteness(parents, contests) {
   }
   const missing = Object.keys(rounds).filter((key) => !seen.has(key));
   if (missing.length) console.warn(`Round completeness lines with no Browse election: ${missing.join(', ')}`);
+}
+
+/**
+ * The Republic's local elections the Department of Housing's council statistics cover
+ * (data/elections/roi-local-department-statistics.json, CC BY-SA 4.0): each election's table of
+ * councils, by election key, for its Browse detail (councilStatistics), which the Elections app's
+ * round page shows above the contests (stream w52-local-stat-rounds, owner's "1. B" of 10 Dec
+ * 2026). A round with no election here is warned about and left out.
+ * @param {BrowseElection[]} parents
+ * @returns {Map<string, import('@civgraph/core/council-statistics.mjs').CouncilStatistics>}
+ */
+export function readCouncilStatistics(parents) {
+  const doc = /** @type {import('@civgraph/core/council-statistics.mjs').StatisticsDocument} */ (readJson('data/elections/roi-local-department-statistics.json', { publisher: '', licence: { name: '', url: '' }, rounds: [] }));
+  const byKey = councilStatisticsByElection(doc);
+  const keys = new Set(parents.map((parent) => parent.key));
+  const missing = [...byKey.keys()].filter((key) => !keys.has(key));
+  if (missing.length) console.warn(`Council statistics with no Browse election: ${missing.join(', ')}`);
+  for (const key of missing) byKey.delete(key);
+  return byKey;
 }

@@ -25,13 +25,15 @@
    "measure": {
     "poll": "the spreadsheet's \"Poll\" (whether total or valid poll is not said)"
    },
+   "rowsWhere": "sheet County Councils and Boroughs",
    "rows": [
     {
      "name": "Carlow",
      "kind": "county",
      "electorate": 12070,
      "poll": 9485,
-     "printedPercent": 77.8
+     "printedPercent": 77.8,
+     "printedPercentMisprint": true
     },
     {
      "name": "Cavan",
@@ -66,7 +68,8 @@
      "kind": "county",
      "electorate": 38325,
      "poll": 25954,
-     "printedPercent": 65.4
+     "printedPercent": 65.4,
+     "printedPercentMisprint": true
     },
     {
      "name": "Galway",
@@ -80,7 +83,8 @@
      "kind": "county",
      "electorate": 48393,
      "poll": 37099,
-     "printedPercent": 73.8
+     "printedPercent": 73.8,
+     "printedPercentMisprint": true
     },
     {
      "name": "Kildare",
@@ -106,7 +110,8 @@
      "kind": "county",
      "electorate": 21314,
      "poll": 17034,
-     "printedPercent": 79.5
+     "printedPercent": 79.5,
+     "printedPercentMisprint": true
     },
     {
      "name": "Limerick",
@@ -296,6 +301,7 @@
    "measure": {
     "poll": "the spreadsheet's \"Poll\""
    },
+   "rowsWhere": "sheet County Councils and Boroughs",
    "rows": [
     {
      "name": "Carlow",
@@ -382,7 +388,8 @@
      "kind": "county",
      "electorate": 50205,
      "poll": 38154,
-     "printedPercent": 63.4
+     "printedPercent": 63.4,
+     "printedPercentMisprint": true
     },
     {
      "name": "Longford",
@@ -473,7 +480,8 @@
      "kind": "county",
      "electorate": 57813,
      "poll": 27089,
-     "printedPercent": 45.6
+     "printedPercent": 45.6,
+     "printedPercentMisprint": true
     },
     {
      "name": "Wicklow",
@@ -575,6 +583,7 @@
    "measure": {
     "validPoll": "valid poll"
    },
+   "rowsWhere": "sheet 1950 elections",
    "rows": [
     {
      "name": "Carlow",
@@ -602,7 +611,8 @@
      "kind": "county",
      "electorate": 167134,
      "validPoll": 108108,
-     "printedPercent": 64.4
+     "printedPercent": 64.4,
+     "printedPercentMisprint": true
     },
     {
      "name": "Donegal",
@@ -780,7 +790,8 @@
      "kind": "county-borough",
      "electorate": 28455,
      "validPoll": 17466,
-     "printedPercent": 61.2
+     "printedPercent": 61.2,
+     "printedPercentMisprint": true
     },
     {
      "name": "Waterford",
@@ -824,6 +835,7 @@
    "measure": {
     "validPoll": "valid poll"
    },
+   "rowsWhere": "pp. 2-3",
    "transcribed": "pages 2-3 (county and county borough councils), read from the page images; page 1 totals",
    "rows": [
     {
@@ -1099,6 +1111,7 @@
    "measure": {
     "validPoll": "valid votes"
    },
+   "rowsWhere": "pp. 1-2",
    "transcribed": "pages 1-2 (county councils and county borough corporations), read from the page images",
    "rows": [
     {
@@ -1365,6 +1378,7 @@
     "validPoll": "total valid poll",
     "votesCast": "total votes cast"
    },
+   "rowsWhere": "Table A (a), (b) and (c), pp. 1-2",
    "transcribed": "Table A (a) county councils and (b) county boroughs, pp. 1-2, and two rows of (c), read from the page images",
    "rows": [
     {
