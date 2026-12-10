@@ -10,6 +10,12 @@
  * worked out from the two figures given (votes cast where the Department gives them, else the poll
  * as given); a printed turnout the source data marks as a misprint is carried, with the figure as
  * printed, so the page can say so.
+ *
+ * In 1934, 1955 and 1960 the councils polled on different days (OT28, roi-local-years.mjs).
+ * pollDayRounds files each council's row on its own polling day, a statistics-only round
+ * (ireland-local__YYYY-MM-DD), from data/elections/roi-local-poll-dates.json: only days proved by
+ * two independent sources (status "settled"); the rest are named on the page, not filed (stream
+ * w52-local-stat-dates, owner's "1" of 10 Dec 2026). Unit test council-poll-days.test.mjs.
  */
 
 /** The Department's kinds of council, in the order its tables give them. */
@@ -138,6 +144,90 @@ export function councilStatisticsByElection(doc) {
   for (const round of doc.rounds || []) {
     const key = statisticsElectionKey(round);
     if (key) out.set(key, councilStatisticsTable(round, doc));
+  }
+  return out;
+}
+
+/**
+ * A council's polling day in a year whose councils polled on different days (1934, 1955, 1960),
+ * from data/elections/roi-local-poll-dates.json (stream w52-local-stat-dates, owner's "1" of
+ * 10 Dec 2026). A day is filed only when two independent sources agree ('settled', the owner's
+ * standing rule); a 'probable' day (one source) and a council 'held' back are listed, not filed.
+ * @typedef {'settled' | 'probable' | 'held' | 'no-election'} PollDateStatus
+ * @typedef {{ id: string, cite: string, url?: string }} PollDateSource
+ * @typedef {{ name: string, kind: string, date?: string | null, status: PollDateStatus, sources?: string[], note?: string }} CouncilPollDate
+ * @typedef {{ year: number, sources: PollDateSource[], councils: CouncilPollDate[] }} PollDateYear
+ * @typedef {{ years: PollDateYear[] }} PollDatesDocument
+ */
+
+/**
+ * A polling day's place in its year: the day, the sources that date its councils, the year's
+ * other days, the councils that had no election that year, and those whose day is not filed.
+ * @typedef {{
+ *   date: string, sources: Array<{ cite: string, url: string | null }>,
+ *   otherDays: Array<{ key: string, date: string }>, noElection: string[], unfiled: string[]
+ * }} PollDay
+ * @typedef {CouncilStatistics & { pollDay?: PollDay }} DayStatistics
+ */
+
+/** The ireland-local key of a polling day: `ireland-local__1960-06-29`. @param {string} date */
+export const pollDayKey = (date) => `ireland-local__${date}`;
+
+/** @param {{ name: string, kind: string }} r */
+const councilId = (r) => `${r.kind}|${r.name}`;
+
+/**
+ * The statistics-only rounds of the staggered years: one per settled polling day, holding the
+ * councils that polled that day. A round the Department gives an election for already
+ * (`election` set) is not split. Days sorted; councils in the Department's order.
+ * @param {StatisticsDocument} doc
+ * @param {PollDatesDocument | null | undefined} datesDoc
+ * @returns {Array<{ key: string, date: string, year: number, table: DayStatistics }>}
+ */
+export function pollDayRounds(doc, datesDoc) {
+  /** @type {Array<{ key: string, date: string, year: number, table: DayStatistics }>} */
+  const out = [];
+  for (const dates of datesDoc?.years || []) {
+    const round = (doc.rounds || []).find((r) => r.year === dates.year && !statisticsElectionKey(r));
+    if (!round) continue;
+    const byId = new Map(dates.councils.map((c) => [councilId(c), c]));
+    const sourceById = new Map((dates.sources || []).map((s) => [s.id, s]));
+    /** @type {Map<string, StatisticsRow[]>} */
+    const byDate = new Map();
+    for (const row of round.rows) {
+      const dated = byId.get(councilId(row));
+      if (row.noElection || !dated || dated.status !== 'settled' || !/^\d{4}-\d{2}-\d{2}$/.test(String(dated.date || ''))) continue;
+      const date = /** @type {string} */ (dated.date);
+      if (!byDate.has(date)) byDate.set(date, []);
+      /** @type {StatisticsRow[]} */ (byDate.get(date)).push(row);
+    }
+    const days = [...byDate.keys()].sort();
+    const noElection = round.rows.filter((r) => r.noElection).map((r) => r.name);
+    const unfiled = round.rows.filter((r) => !r.noElection && byId.get(councilId(r))?.status !== 'settled')
+      .map((r) => (r.kind === 'county-borough' ? `${r.name} county borough` : r.name));
+    for (const date of days) {
+      const rows = /** @type {StatisticsRow[]} */ (byDate.get(date));
+      const ids = [...new Set(rows.flatMap((r) => byId.get(councilId(r))?.sources || []))];
+      const sources = ids.map((id) => sourceById.get(id)).filter((s) => s !== undefined)
+        .map((s) => ({ cite: /** @type {PollDateSource} */ (s).cite, url: /** @type {PollDateSource} */ (s).url || null }));
+      // The year's printed totals are for every council of the year, not this day's: left out.
+      const table = councilStatisticsTable({ ...round, rows, printedTotals: [] }, doc);
+      out.push({
+        key: pollDayKey(date),
+        date,
+        year: round.year,
+        table: {
+          ...table,
+          pollDay: {
+            date,
+            sources,
+            otherDays: days.filter((d) => d !== date).map((d) => ({ key: pollDayKey(d), date: d })),
+            noElection,
+            unfiled,
+          },
+        },
+      });
+    }
   }
   return out;
 }

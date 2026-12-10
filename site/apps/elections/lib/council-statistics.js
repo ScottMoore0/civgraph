@@ -5,6 +5,11 @@
  * owner's "1. B" of 10 Dec 2026). The rows come with the election's detail (councilStatistics,
  * packages/core/src/council-statistics.mjs); this module only writes them out. Pure: the unit test
  * elections-app-council-statistics.test.mjs.
+ *
+ * In 1934, 1955 and 1960 the councils polled on different days, and each proved polling day is a
+ * round of its own that holds only the Department's figures (statisticsOnly; stream
+ * w52-local-stat-dates, owner's "1" of 10 Dec 2026): its table says how the day is dated, links
+ * the year's other days and names the councils not shown.
  */
 import { fill } from './chart-data.js';
 
@@ -30,13 +35,22 @@ export const COUNCIL_STATS_TEXT = Object.freeze({
   notesHeading: 'Notes on the source',
   source: 'Source',
   licence: 'Licence',
+  dayLead: 'The councils that polled on this day. The Department of Housing, Local Government and Heritage gives these figures for each council as a whole.',
+  statisticsOnly: 'Only the council figures are on file for this polling day: Civgraph holds no contests, candidates or seats for it.',
+  dayHeading: 'This polling day',
+  datedBy: "Each council's day is dated by two or more independent sources among these:",
+  otherDays: "The year's other polling days:",
+  noElectionYear: 'No election this year: {councils}.',
+  unfiled: 'Not shown on any polling day, as their day is not proved by two sources: {councils}.',
 });
 
 /**
  * @typedef {NonNullable<import('./api.js').ElectionDetail['councilStatistics']>} CouncilStatistics
  * @typedef {CouncilStatistics['groups'][number]} CouncilGroup
  * @typedef {CouncilGroup['rows'][number]} CouncilRow
- * @typedef {{ esc: (s: unknown) => string, fmtInt: (v: unknown) => string, fmtPct: (v: unknown, digits?: number) => string }} Formatters
+ * @typedef {NonNullable<CouncilStatistics['pollDay']>} PollDay
+ * @typedef {{ esc: (s: unknown) => string, fmtInt: (v: unknown) => string, fmtPct: (v: unknown, digits?: number) => string,
+ *   fmtDate?: (d: string) => string, electionUrl?: (key: string) => string }} Formatters
  */
 
 /** @type {Record<CouncilGroup['kind'], string>} */
@@ -91,12 +105,35 @@ export function councilStatisticsHtml(stats, f) {
   const where = stats.where ? `, ${esc(stats.where)}` : '';
   return `<section aria-labelledby="el-councils" data-council-statistics>
       <h2 id="el-councils">${esc(COUNCIL_STATS_TEXT.heading)}</h2>
-      <p>${esc(COUNCIL_STATS_TEXT.lead)}</p>
+      <p>${esc(stats.pollDay ? COUNCIL_STATS_TEXT.dayLead : COUNCIL_STATS_TEXT.lead)}</p>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-councils">
         <thead>${head}</thead>${bodies}${totals ? `<tfoot>${totals}</tfoot>` : ''}
       </table></div>
       <p class="el-muted" data-council-turnout>${esc(turnoutSentence(stats))}</p>
+      ${pollDayHtml(stats.pollDay, f)}
       ${notes ? `<h3>${esc(COUNCIL_STATS_TEXT.notesHeading)}</h3><ul class="el-muted" data-council-notes>${notes}</ul>` : ''}
       <p data-council-source>${esc(COUNCIL_STATS_TEXT.source)}: ${esc(stats.publisher)}, <a href="${esc(stats.url)}" rel="noopener">${esc(stats.title)}</a>${where}. ${esc(COUNCIL_STATS_TEXT.licence)}: <a href="${esc(stats.licenceUrl)}" rel="noopener license">${esc(stats.licence)}</a>.</p>
     </section>`;
+}
+
+/**
+ * How a polling day of a staggered year is dated, and where the year's other councils are; ''
+ * for a round of one polling day.
+ * @param {PollDay | null | undefined} day
+ * @param {Formatters} f
+ * @returns {string}
+ */
+export function pollDayHtml(day, f) {
+  if (!day) return '';
+  const { esc } = f;
+  const date = (/** @type {string} */ d) => (f.fmtDate ? f.fmtDate(d) : d);
+  const sources = (day.sources || []).map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)}</li>`).join('');
+  const others = (day.otherDays || []).map((d) => (f.electionUrl ? `<a href="${esc(f.electionUrl(d.key))}">${esc(date(d.date))}</a>` : esc(date(d.date)))).join(', ');
+  return `<div data-poll-day>
+        <h3>${esc(COUNCIL_STATS_TEXT.dayHeading)}</h3>
+        ${sources ? `<p>${esc(COUNCIL_STATS_TEXT.datedBy)}</p><ul class="cg-citations" data-poll-day-sources>${sources}</ul>` : ''}
+        ${others ? `<p data-poll-day-others>${esc(COUNCIL_STATS_TEXT.otherDays)} ${others}.</p>` : ''}
+        ${day.noElection?.length ? `<p class="el-muted" data-poll-day-no-election>${esc(fill(COUNCIL_STATS_TEXT.noElectionYear, { councils: day.noElection.join(', ') }))}</p>` : ''}
+        ${day.unfiled?.length ? `<p class="el-muted" data-poll-day-unfiled>${esc(fill(COUNCIL_STATS_TEXT.unfiled, { councils: day.unfiled.join(', ') }))}</p>` : ''}
+      </div>`;
 }

@@ -8,7 +8,8 @@ import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
-import { councilStatisticsByElection } from '@civgraph/core/council-statistics.mjs';
+import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
+import { dateText } from '@civgraph/core/format.js';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -482,16 +483,74 @@ export function applyRoundCompleteness(parents, contests) {
  * (data/elections/roi-local-department-statistics.json, CC BY-SA 4.0): each election's table of
  * councils, by election key, for its Browse detail (councilStatistics), which the Elections app's
  * round page shows above the contests (stream w52-local-stat-rounds, owner's "1. B" of 10 Dec
- * 2026). A round with no election here is warned about and left out.
+ * 2026). In 1934, 1955 and 1960 the councils polled on different days: each settled polling day
+ * (data/elections/roi-local-poll-dates.json) is a round of its own, ireland-local__<date> (OT28),
+ * with only that day's councils (stream w52-local-stat-dates, owner's "1" of 10 Dec 2026). A
+ * table whose key has no Browse election and is no such day is warned about and left out.
  * @param {BrowseElection[]} parents
- * @returns {Map<string, import('@civgraph/core/council-statistics.mjs').CouncilStatistics>}
+ * @returns {{ byKey: Map<string, import('@civgraph/core/council-statistics.mjs').DayStatistics>, days: Array<{ key: string, date: string, year: number }> }}
  */
 export function readCouncilStatistics(parents) {
   const doc = /** @type {import('@civgraph/core/council-statistics.mjs').StatisticsDocument} */ (readJson('data/elections/roi-local-department-statistics.json', { publisher: '', licence: { name: '', url: '' }, rounds: [] }));
+  const datesDoc = /** @type {import('@civgraph/core/council-statistics.mjs').PollDatesDocument} */ (readJson('data/elections/roi-local-poll-dates.json', { years: [] }));
+  /** @type {Map<string, import('@civgraph/core/council-statistics.mjs').DayStatistics>} */
   const byKey = councilStatisticsByElection(doc);
   const keys = new Set(parents.map((parent) => parent.key));
   const missing = [...byKey.keys()].filter((key) => !keys.has(key));
   if (missing.length) console.warn(`Council statistics with no Browse election: ${missing.join(', ')}`);
   for (const key of missing) byKey.delete(key);
-  return byKey;
+  const days = [];
+  for (const day of pollDayRounds(doc, datesDoc)) {
+    // A day Civgraph already holds contests for keeps its election; its table is that day's.
+    byKey.set(day.key, day.table);
+    if (!keys.has(day.key)) days.push({ key: day.key, date: day.date, year: day.year });
+  }
+  return { byKey, days };
+}
+
+/**
+ * The statistics-only rounds: a polling day of 1934, 1955 or 1960 that Civgraph holds the
+ * Department's council figures for and no contests. Each is an election record of the
+ * ireland-local body at its own address (/elections/ireland-local-<date>/); it has no contests,
+ * no candidates and no seats, and says so (statisticsOnly).
+ * @param {Array<{ key: string, date: string, year: number }>} days
+ * @param {Map<string, import('@civgraph/core/council-statistics.mjs').DayStatistics>} byKey
+ * @returns {BrowseElection[]}
+ */
+export function buildStatisticsOnlyRounds(days, byKey) {
+  return days.map(({ key, date, year }) => {
+    const table = byKey.get(key);
+    const councils = (table?.groups || []).flatMap((group) => group.rows.map((row) => (group.kind === 'county-borough' ? `${row.name} county borough` : row.name)));
+    const title = `${year} Irish local elections (${dateText(date)})`;
+    return compactObject({
+      id: key,
+      key,
+      type: 'election',
+      entryKind: 'election',
+      title,
+      body: 'Irish local elections',
+      bodySlug: 'ireland-local',
+      date,
+      year,
+      decade: `${Math.floor(year / 10) * 10}s`,
+      subtitle: `Council statistics only: ${councils.length} council${councils.length === 1 ? '' : 's'}`,
+      description: `The councils that polled on ${dateText(date)} in the ${year} local elections, with each council's electorate and poll as the Department of Housing gives them. Civgraph holds no contests for this day.`,
+      provider: 'Irish local elections',
+      category: 'Elections',
+      geography: 'Ireland',
+      contestType: 'election',
+      kind: 'general',
+      statisticsOnly: true,
+      // No constituencies: the graph makes a contest of each one, and these days have none.
+      constituencies: [],
+      totalConstituencies: 0,
+      matchedCount: 0,
+      unmatchedCount: 0,
+      loadable: false,
+      placeholder: false,
+      status: 'metadata only',
+      resultEntryCount: 0,
+      browseUrl: `/browse/elections/${encodeURIComponent(key)}`
+    });
+  }).sort((a, b) => compareElectionsNewestFirst(a, b));
 }

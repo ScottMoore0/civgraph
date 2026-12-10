@@ -1272,6 +1272,72 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "pollDay": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string"
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "cite": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "cite",
+                          "url"
+                        ]
+                      }
+                    },
+                    "otherDays": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "date"
+                        ]
+                      }
+                    },
+                    "noElection": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "unfiled": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "sources",
+                    "otherDays",
+                    "noElection",
+                    "unfiled"
+                  ]
                 }
               },
               "required": [
@@ -1289,6 +1355,9 @@
                 "totals",
                 "notes"
               ]
+            },
+            "statisticsOnly": {
+              "type": "boolean"
             }
           },
           "required": [

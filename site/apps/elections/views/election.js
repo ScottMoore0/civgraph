@@ -28,7 +28,7 @@ import { areaResultsFrame, mountAreaResults } from './area-results.js';
 import { electedGenderFrame, mountElectedGender } from './elected-gender.js';
 import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
-import { councilStatisticsHtml } from '../lib/council-statistics.js';
+import { COUNCIL_STATS_TEXT, councilStatisticsHtml } from '../lib/council-statistics.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -68,7 +68,12 @@ export function partyColours(parties) {
 export async function render(root, route, ctx) {
   const slug = /** @type {string} */ (route.election);
   // The election literature about the election as a whole (w40-leaflets): none when the read fails.
-  const [detail, summary, literature] = await Promise.all([electionDetail(slug), electionSummary(slug), electionLiterature(slug).catch(() => [])]);
+  // A polling day held as council statistics only has no summary (no contests): its own page.
+  const summaryRead = electionSummary(slug);
+  summaryRead.catch(() => {});
+  const [detail, literature] = await Promise.all([electionDetail(slug), electionLiterature(slug).catch(() => [])]);
+  if (detail.statisticsOnly) return renderStatisticsOnly(root, detail);
+  const summary = await summaryRead;
   const index = await bodyElections(detail.bodySlug);
   const key = detail.key;
   const results = summary.results || [];
@@ -223,6 +228,30 @@ export async function render(root, route, ctx) {
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);
+  return detail.title;
+}
+
+/**
+ * A polling day of 1934, 1955 or 1960 held as council statistics only (w52-local-stat-dates): the
+ * Department's table for the councils that polled that day, how the day is dated, and the year's
+ * other days. No seats, contests or party table: none are on file.
+ * @param {HTMLElement} root
+ * @param {import('../lib/api.js').ElectionDetail} detail
+ * @returns {string}
+ */
+function renderStatisticsOnly(root, detail) {
+  const key = detail.key;
+  root.innerHTML = `
+    <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › ${esc(fmtDate(detail.date))}</nav>
+    <header class="el-head">
+      <h1>${esc(detail.title)}</h1>
+      <p class="el-lead">${[fmtDate(detail.date), detail.kind || ''].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
+    </header>
+    <p class="cg-notice" data-statistics-only>${esc(COUNCIL_STATS_TEXT.statisticsOnly)}</p>
+    <dl class="cg-facts el-stats">
+      <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a></dd></div>
+    </dl>
+    ${councilStatisticsHtml(detail.councilStatistics, { esc, fmtInt, fmtPct, fmtDate, electionUrl: appUrl.election })}`;
   return detail.title;
 }
 
