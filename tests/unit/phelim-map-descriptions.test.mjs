@@ -1,0 +1,155 @@
+/**
+ * Phelim Birch's per-map descriptions and source lists (owner, 10 Dec 2026): the reader of his
+ * document (scripts/ingest/idb-phelim/descriptions-docx.mjs), the matcher to the catalogue
+ * (map-description-match.mjs), the imported data, and how a map's Details page shows them
+ * (packages/map/src/catalogue/view-maps.js).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { catalogueRows, docxParagraphs, hasContent, isPlaceholder, isRed, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
+import { dateOnly, headingNames, keepSources, mapNamedBy, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
+
+const rels = '<Relationships><Relationship Id="rId9" Type="hyperlink" Target="https://example.org/a?x=1&amp;y=2" TargetMode="External"/></Relationships>';
+const p = (/** @type {string} */ inner, style = '') => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}${inner}</w:p>`;
+const r = (/** @type {string} */ text, colour = '') => `<w:r>${colour ? `<w:rPr><w:color w:val="${colour}"/></w:rPr>` : ''}<w:t xml:space="preserve">${text}</w:t></w:r>`;
+const link = (/** @type {string} */ text) => `<w:hyperlink r:id="rId9">${r(text, '1155cc')}</w:hyperlink>`;
+
+const doc = `<w:document><w:body>
+${p(r('Site text', 'ff0000'))}
+${p(r('Townlands'), 'Heading3')}
+${p(r('Row text.'))}
+${p(r('Sources:'))}
+${p(r('[1] ') + link('A portal') + r(': used for &amp; licensed.'))}
+${p(r('[2]'))}
+${p(r('Counties'), 'Heading3')}
+${p(r('Counties row text.'))}
+${p(r('1977 (current)'), 'Heading4')}
+${p(r('The current boundaries.'))}
+${p('')}
+${p(r('Second paragraph with '), '') }
+${p(r('Sources (Ungeneralised):'))}
+${p(r('[1] Counties, 1957'))}
+${p(r('1957'), 'Heading4')}
+${p(r('Partly '), '')}
+${p(r('An AI line.', 'FF0000'))}
+${p(r('Polities'), 'Heading3')}
+${p(r('(To be written by Scott)'))}
+${p(r('Northern Ireland'), 'Heading4')}
+${p(r('(To be written by Scott)'))}
+${p(r('Handy references'))}
+${p(r('After the end'), 'Heading3')}
+</w:body></w:document>`;
+
+const paragraphs = docxParagraphs(doc, rels);
+const rows = catalogueRows(paragraphs, { first: 'Townlands', stop: (x) => plain(x.runs).trim() === 'Handy references' });
+
+test('red is any strong red shade, not black, grey or the link blue', () => {
+  for (const red of ['ff0000', 'FF0000', 'cc0000', 'e06666', '980000']) assert.ok(isRed(red), red);
+  for (const not of ['000000', '1155cc', '434343', '666666', '', 'auto', 'ff9900']) assert.ok(!isRed(not), not);
+});
+
+test('the reader keeps the words, links, numbering and the red marks as written', () => {
+  assert.deepEqual(rows.map((x) => x.heading), ['Townlands', 'Counties', 'Polities'], 'from Townlands to Handy references; site texts before are not rows');
+  const [townlands, counties, polities] = /** @type {import('../../scripts/ingest/idb-phelim/descriptions-docx.mjs').DocRow[]} */ (rows);
+  assert.equal(plain(townlands.paragraphs[0] || []), 'Row text.');
+  assert.deepEqual(townlands.sources[0]?.items[0], { n: '1', segments: [{ text: 'A portal', url: 'https://example.org/a?x=1&y=2' }, { text: ': used for & licensed.' }] });
+  assert.deepEqual(townlands.sources[0]?.empty, ['2'], 'a number with nothing after it is counted, not kept');
+  const [now, older] = counties.maps;
+  assert.equal(now?.heading, '1977 (current)');
+  assert.deepEqual(now?.paragraphs.map(plain), ['The current boundaries.', 'Second paragraph with '], 'blank paragraphs are spacing; words are not trimmed or mended');
+  assert.equal(now?.sources[0]?.label, 'Ungeneralised');
+  assert.deepEqual(now?.red, []);
+  assert.deepEqual(older?.red, ['ff0000'], 'a map with any red run is marked');
+  assert.ok(isPlaceholder(/** @type {any} */ (polities.maps[0])));
+  assert.ok(hasContent(/** @type {any} */ (now)));
+});
+
+const catalogue = {
+  series: [
+    { id: 'counties', name: 'Counties', members: [{ id: 'c1977', label: '1977' }, { id: 'c1957', label: '1957' }, { id: 'c1957-gen', label: 'Generalised', of: 'c1957' }] },
+    { id: 'eds', name: 'Electoral Divisions', members: [{ id: 'eds-1997', label: '15 Feb 1997' }, { id: 'eds-1920a', label: '25 Jun 1920' }, { id: 'eds-1920b', label: '19 Jun 1920' }] },
+    { id: 'harbours', name: 'Harbours, Ferries & Piers', members: [{ id: 'piers', label: 'Piers – DLR' }, { id: 'ferries', label: 'Ferries' }] },
+    { id: 'admin-a', name: 'Administrative Counties', members: [{ id: 'a1', label: '1994' }] },
+    { id: 'admin-b', name: 'Administrative Counties', members: [{ id: 'b1', label: '1994' }] },
+  ],
+  maps: { c1977: { name: 'Counties 1977' }, 'eds-1997': { name: 'EDs 1997', date: '1997-02-15' }, 'eds-1920a': { date: '1920-06-25' }, 'eds-1920b': { date: '1920-06-19' }, piers: {}, ferries: {}, a1: {}, b1: {}, c1957: {}, 'c1957-gen': {} },
+};
+
+test('map headings: exact labels first, then status marks, case and dashes, dates, a year\'s one edition', () => {
+  const [counties, eds, harbours] = /** @type {any[]} */ (catalogue.series);
+  assert.equal(withoutCurrent('1977 (current)'), '1977');
+  assert.equal(withoutCurrent('1959 (unused)'), '1959');
+  assert.equal(matchMap('1977 (current)', counties, catalogue.maps).id, 'c1977');
+  assert.equal(matchMap('Counties 1977', counties, catalogue.maps).how, 'name');
+  assert.equal(matchMap('piers - dlr', harbours, catalogue.maps).id, 'piers');
+  assert.equal(matchMap('25 June 1920', eds, catalogue.maps).id, 'eds-1920a');
+  assert.equal(matchMap('1997', eds, catalogue.maps).id, 'eds-1997');
+  assert.equal(matchMap('1920', eds, catalogue.maps).id, null, 'two editions of 1920: not guessed');
+  assert.equal(matchMap('2003', counties, catalogue.maps).id, null);
+  assert.equal(dateOnly('Census 2021'), null);
+  assert.equal(dateOnly('Apr 2023'), dateOnly('01 Apr 2023'));
+});
+
+test('rows: by the text already on the site, else by name; a name two rows share is not guessed', () => {
+  const docRows = /** @type {any[]} */ ([
+    { heading: 'Counties (renamed)', paragraphs: [[{ text: 'Counties row text.' }]], maps: [], sources: [] },
+    { heading: 'Electoral Divisions (Republic of Ireland) [2019] / District Electoral Divisions/Wards [other maps]', paragraphs: [], maps: [], sources: [] },
+    { heading: 'Administrative Counties', paragraphs: [], maps: [], sources: [] },
+  ]);
+  const m = matchRows(docRows, /** @type {any} */ (catalogue), { rows: { counties: { text: ['Counties row text.'] } } });
+  assert.equal(m.get(docRows[0])?.id, 'counties');
+  assert.equal(m.get(docRows[0])?.how, 'row text');
+  assert.equal(m.get(docRows[1])?.id, null, 'no row is called by either of its names here');
+  assert.deepEqual(headingNames(docRows[1].heading).slice(1), ['Electoral Divisions (Republic of Ireland)', 'District Electoral Divisions/Wards']);
+  assert.equal(m.get(docRows[2])?.id, null);
+  assert.equal(m.get(docRows[2])?.candidates.length, 2);
+});
+
+test('a source that is wholly another map\'s name links to it; anything else stays text', () => {
+  const names = rowNameIndex(new Map(), /** @type {any} */ (catalogue));
+  const named = (/** @type {string} */ t) => mapNamedBy(t, names, /** @type {any} */ (catalogue));
+  assert.equal(named('Counties, 1977 (current)'), 'c1977');
+  assert.equal(named('Harbours, Ferries & Piers, Ferries'), 'ferries', 'a row name with a comma');
+  assert.equal(named('Administrative Counties, 1994'), null, 'two rows share the name');
+  assert.equal(named('Counties, 1977, page 4'), null);
+  const kept = keepSources([{ label: '', empty: ['3'], items: [{ n: '1', segments: [{ text: 'Counties, 1957' }] }, { n: '2', segments: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }], named);
+  assert.deepEqual(kept.groups, [{ items: [{ n: '1', text: 'Counties, 1957', map: 'c1957' }, { n: '2', text: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }]);
+});
+
+test('the Details page shows the words, links, numbers and credit, escaped', () => {
+  assert.equal(wordsHtml([{ text: 'A <b>', url: 'https://x.ie/?a=1&b=2' }, { text: ' & more' }]), '<a href="https://x.ie/?a=1&amp;b=2" target="_blank" rel="noopener">A &lt;b&gt;</a> &amp; more');
+  const html = mapAboutHtml({ text: ['First.', [{ text: 'Wiki', url: 'https://en.wikipedia.org/' }]], sources: [{ label: 'Ungeneralised', items: [{ n: '2', text: 'Counties, 1957', map: 'c1957' }] }], by: 'Phelim Birch' }, { heading: '1977' });
+  assert.match(html, /<span class="cn-label">1977<\/span><p>First\.<\/p><p><a href="https:\/\/en\.wikipedia\.org\/"/);
+  assert.match(html, /Sources \(Ungeneralised\)/);
+  assert.match(html, /<li value="2"><span class="cn-about__num">\[2\]<\/span> <a href="#detail=c1957" data-detail-map="c1957">Counties, 1957<\/a><\/li>/);
+  assert.match(html, /<p class="cn-about__by">Description: Phelim Birch<\/p><\/div>$/);
+  assert.equal(mapAboutHtml({ text: [] }), '', 'nothing to show, nothing drawn');
+  assert.match(mapAboutHtml({ text: [], sources: [{ items: [{ n: '1', text: 'Only a source' }] }] }), /Only a source/);
+  const row = { text: ['Row.'], sources: [{ items: [{ n: '1', text: 'S' }] }], by: 'Phelim Birch' };
+  assert.doesNotMatch(aboutHtml(row), /cn-about__sources/, 'the opened row does not list its sources');
+  assert.match(aboutHtml(row, { sources: true }), /cn-about__sources/);
+  assert.equal(sourcesHtml(undefined), '');
+});
+
+test('the imported descriptions: maps of the catalogue, built into it with the credit; the nine NUTS maps among them', () => {
+  const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const ids = Object.keys(desc.maps || {});
+  assert.ok(ids.length > 200, `${ids.length} map descriptions`);
+  for (const id of ids) {
+    const about = built.maps[id]?.about;
+    assert.ok(about, `${id} is built into the catalogue`);
+    assert.equal(about.by, 'Phelim Birch', `${id} is credited`);
+    assert.deepEqual(about.text, desc.maps[id].text, `${id}: the words as imported`);
+    for (const g of about.sources || []) for (const it of g.items) if (it.map) assert.ok(built.maps[it.map], `${id}: source map ${it.map} exists`);
+  }
+  for (const id of ['nuts-1-2024-2027', 'nuts-1-2003-2021', 'nuts-1-1999', 'nuts-1-1995', 'nuts-2-1995', 'nuts-3-1995', 'nuts-1-1981-1992', 'nuts-2-1981-1992', 'nuts-3-1981-1992']) assert.ok(desc.maps[id], `${id} has its description`);
+  // The rows credited to Scott Moore: none of their maps' texts is imported until the owner says whose they are.
+  const scottRows = Object.entries(desc.rows).filter(([, d]) => /** @type {any} */ (d).by === 'Scott Moore').map(([id]) => id);
+  for (const s of built.series.filter((/** @type {any} */ x) => scottRows.includes(x.id))) {
+    for (const m of [...s.members, ...(s.local || []), ...(s.todo || [])]) assert.ok(!desc.maps[m.id], `${m.id} (row ${s.id}) waits for its credit`);
+    assert.ok(!desc.rows[s.id].sources, `row ${s.id}'s sources wait for its credit`);
+  }
+});

@@ -1,0 +1,268 @@
+#!/usr/bin/env node
+/**
+ * Imports Phelim Birch's per-map descriptions and source lists, word for word, from his
+ * descriptions document exported as Word, into data/catalogue/descriptions.json: `maps`, keyed by
+ * map id, and the source lists under a row heading as its row's `sources` (owner, 10 Dec 2026:
+ * "Yes, please proceed").
+ *
+ *   node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]
+ *
+ * Without --write it only reports. --report writes the import's account into <dir>: what was taken,
+ * what was left out and why (map-descriptions-import.json, and unmatched.tsv for the owner).
+ *
+ * What is left out, never rewritten: anything red (his note: "Anything in red is AI-written and is
+ * to be rewritten manually"), a whole map's text if any of it is red; the texts under a row whose
+ * description another author wrote (the rows credited to Scott Moore), until the owner says whose
+ * they are; placeholders ("(To be written by Scott)"); headings that match no map, or more than one,
+ * or that two headings share (matcher: map-description-match.mjs). The import replaces what an
+ * earlier run wrote (`maps`, rows' `sources`), so a later export of the document re-imports cleanly.
+ */
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { catalogueRows, docxParagraphs, hasContent, isPlaceholder, plain } from './descriptions-docx.mjs';
+import { closestMap, keepParagraph, keepSources, mapNamedBy, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
+
+/** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
+/** @typedef {import('./descriptions-docx.mjs').DocMap} DocMap */
+/** @typedef {import('./map-description-match.mjs').CatalogueLike} CatalogueLike */
+/** @typedef {import('./map-description-match.mjs').KeptGroup} KeptGroup */
+/**
+ * A map's description as descriptions.json keeps it.
+ * @typedef {{ row: string, heading: string, text: (string | import('./descriptions-docx.mjs').Segment[])[], sources?: KeptGroup[] }} MapDescription
+ */
+
+const args = process.argv.slice(2);
+const opt = (/** @type {string} */ name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const DOCX = opt('--docx');
+const REPORT = opt('--report');
+const WRITE = args.includes('--write');
+if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]'); process.exit(2); }
+
+const ROOT = process.cwd();
+const DESCRIPTIONS = path.join(ROOT, 'data/catalogue/descriptions.json');
+
+/**
+ * The named files of a .docx (a zip), inflated.
+ * @param {Buffer} buf @param {string[]} names
+ * @returns {Map<string, string>}
+ */
+function readZipTexts(buf, names) {
+  let eocd = buf.length - 22;
+  while (eocd >= 0 && buf.readUInt32LE(eocd) !== 0x06054b50) eocd--;
+  if (eocd < 0) throw new Error('not a zip file');
+  const count = buf.readUInt16LE(eocd + 10);
+  let pos = buf.readUInt32LE(eocd + 16);
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(pos) !== 0x02014b50) throw new Error('bad zip directory');
+    const method = buf.readUInt16LE(pos + 10);
+    const size = buf.readUInt32LE(pos + 20);
+    const nameLen = buf.readUInt16LE(pos + 28);
+    const extraLen = buf.readUInt16LE(pos + 30);
+    const commentLen = buf.readUInt16LE(pos + 32);
+    const local = buf.readUInt32LE(pos + 42);
+    const name = buf.toString('utf8', pos + 46, pos + 46 + nameLen);
+    if (names.includes(name)) {
+      const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+      const data = buf.subarray(start, start + size);
+      out.set(name, (method === 8 ? zlib.inflateRawSync(data) : data).toString('utf8'));
+    }
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+
+const docxBytes = readFileSync(DOCX);
+const sha256 = createHash('sha256').update(docxBytes).digest('hex');
+const files = readZipTexts(docxBytes, ['word/document.xml', 'word/_rels/document.xml.rels']);
+const paragraphs = docxParagraphs(files.get('word/document.xml') || '', files.get('word/_rels/document.xml.rels') || '');
+
+// The catalogue part: from the first row (Townlands) to "Handy references", the note before the
+// elections (and, should that note go, the first general election).
+const rows = catalogueRows(paragraphs, {
+  first: 'Townlands',
+  stop: (p) => plain(p.runs).trim() === 'Handy references' || (p.style === 'Heading3' && /general election$/.test(plain(p.runs).trim())),
+});
+
+/** @type {CatalogueLike} */
+const catalogue = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/catalogue.json'), 'utf8'));
+const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
+/** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
+const descriptions = JSON.parse(descriptionsText);
+const author = String(descriptions.author || '').trim();
+
+const rowMatches = matchRows(rows, catalogue, descriptions);
+const names = rowNameIndex(rowMatches, catalogue);
+const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue);
+
+/** A row whose description another author wrote: its maps' texts wait for the owner's word. */
+const heldRow = (/** @type {string | null} */ id) => !!id && !!descriptions.rows[id]?.by && descriptions.rows[id]?.by !== author;
+
+/** @type {Record<string, MapDescription>} */
+const maps = {};
+/** @type {Map<string, DocMap[]>} */
+const claims = new Map();
+/** @type {Map<DocMap, { row: DocRow, id: string }>} */
+const taken = new Map();
+/** @type {Record<string, KeptGroup[]>} */
+const rowSources = {};
+/** The sources under a row of one map that has no description on the site: that map's. @type {{ row: DocRow, id: string, rowId: string }[]} */
+const soleMapSources = [];
+const account = {
+  document: { file: path.basename(DOCX), sha256, rows: rows.length, maps: rows.reduce((n, r) => n + r.maps.length, 0) },
+  /** @type {{ row: string, heading: string, why: string, candidates: string[], closest?: string }[]} */
+  unmatched: [],
+  /** @type {{ row: string, heading: string, colours: string[] }[]} */
+  red: [],
+  /** @type {{ row: string, rowId: string, by: string, heading: string, id: string | null }[]} */
+  held: [],
+  /** @type {{ row: string, heading: string }[]} */
+  empty: [],
+  /** @type {{ row: string, heading: string, text: string }[]} */
+  placeholders: [],
+  /** @type {{ row: string, heading: string, empty: string[] }[]} */
+  emptyNumbers: [],
+  /** @type {{ row: string, heading: string, text: string, map: string }[]} */
+  linked: [],
+  /** @type {{ row: string, heading: string, text: string }[]} */
+  unlinked: [],
+  /** @type {{ row: string, heading: string, text: string }[]} */
+  trailing: [],
+  /** @type {{ row: string, id: string | null, how: string, why?: string, candidates: string[] }[]} */
+  rows: [],
+  /** @type {{ row: string, rowId: string, why: string }[]} */
+  rowSourcesLeft: [],
+  /** @type {{ row: string, heading: string, id: string, rowId: string, how: string }[]} */
+  imported: [],
+};
+
+for (const row of rows) {
+  const rm = /** @type {import('./map-description-match.mjs').RowMatch} */ (rowMatches.get(row));
+  account.rows.push({ row: row.heading, id: rm.id, how: rm.how, ...(rm.why ? { why: rm.why } : {}), candidates: rm.candidates });
+  // The row's own source lists (its text is on the site already, rows).
+  if (row.sources.some((g) => g.items.length)) {
+    if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
+    else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
+    else if (heldRow(rm.id)) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
+    else if (!descriptions.rows[rm.id]) {
+      // A row of one map with no description on the site: its sources are that map's.
+      const s = catalogue.series.find((x) => x.id === rm.id);
+      const only = s && rowMaps(s).length === 1 ? /** @type {import('./map-description-match.mjs').CatalogueMember} */ (rowMaps(s)[0]) : null;
+      if (only && !row.maps.length) soleMapSources.push({ row, id: only.id, rowId: rm.id });
+      else account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: 'the row has no description on the site to carry them, and is not a row of one map' });
+    } else {
+      const kept = keepSources(row.sources, named);
+      rowSources[rm.id] = kept.groups;
+      for (const l of kept.linked) account.linked.push({ row: row.heading, heading: '', ...l });
+      for (const u of kept.unlinked) account.unlinked.push({ row: row.heading, heading: '', text: u });
+    }
+  }
+  for (const dm of row.maps) {
+    const where = { row: row.heading, heading: dm.heading };
+    for (const g of dm.sources) if (g.empty.length) account.emptyNumbers.push({ ...where, empty: g.empty.map((n) => `${g.label ? `(${g.label}) ` : ''}[${n}]`) });
+    for (const t of dm.trailing) account.trailing.push({ ...where, text: plain(t) });
+    if (isPlaceholder(dm)) { account.placeholders.push({ ...where, text: dm.paragraphs.map(plain).join(' ') }); continue; }
+    if (!hasContent(dm)) { account.empty.push(where); continue; }
+    const series = rm.id ? catalogue.series.find((s) => s.id === rm.id) : null;
+    // A heading under a row that matched none is matched nowhere (matchRows has tried its maps).
+    /** @type {import('./map-description-match.mjs').MapMatch} */
+    const mm = series ? matchMap(dm.heading, series, catalogue.maps) : { id: null, how: '', candidates: [], why: '' };
+    const rowId = series ? series.id : '';
+    if (heldRow(rm.id)) { account.held.push({ ...where, rowId, by: String(descriptions.rows[rowId]?.by), id: mm.id || null }); continue; }
+    if (dm.red.length) { account.red.push({ ...where, colours: dm.red }); continue; }
+    if (!mm.id) {
+      const pool = series ? rowMaps(series).map((m) => `${m.id} (${m.label})`) : [];
+      const near = series ? closestMap(dm.heading, series, catalogue.maps) : null;
+      account.unmatched.push({ ...where, why: series ? /** @type {string} */ (mm.why) : `row: ${rm.why}`, candidates: series ? (mm.candidates.length ? mm.candidates : [...new Set(pool)]) : rm.candidates, ...(near ? { closest: `${near.id} (${near.label}; ${near.share} of the words)` } : {}) });
+      continue;
+    }
+    claims.set(mm.id, [...(claims.get(mm.id) || []), dm]);
+    taken.set(dm, { row, id: mm.id });
+    account.imported.push({ ...where, id: mm.id, rowId, how: mm.how });
+  }
+}
+
+for (const { row, id, rowId } of soleMapSources) {
+  if (claims.has(id)) { account.rowSourcesLeft.push({ row: row.heading, rowId, why: `its one map ${id} has a text under another heading` }); continue; }
+  /** @type {DocMap} */
+  const dm = { heading: '', order: row.order, paragraphs: [], sources: row.sources, trailing: [], red: [] };
+  claims.set(id, [dm]);
+  taken.set(dm, { row, id });
+  account.imported.push({ row: row.heading, heading: '', id, rowId, how: 'the sources under a row of one map' });
+}
+
+// A map two headings name: neither is imported, unless what they say is the same word for word
+// (the document repeats a row under two sections), when it is imported once, from the first.
+const sameBody = (/** @type {DocMap} */ a, /** @type {DocMap} */ b) => JSON.stringify([a.paragraphs, a.sources.map((g) => [g.label, g.items])]) === JSON.stringify([b.paragraphs, b.sources.map((g) => [g.label, g.items])]);
+for (const [id, dms] of claims) {
+  if (dms.length < 2) continue;
+  const first = /** @type {DocMap} */ (dms[0]);
+  if (dms.every((dm) => sameBody(dm, first))) {
+    for (const dm of dms.slice(1)) taken.delete(dm);
+    account.imported = account.imported.filter((x, i, all) => x.id !== id || all.findIndex((y) => y.id === id) === i);
+    continue;
+  }
+  for (const dm of dms) {
+    const t = /** @type {{ row: DocRow, id: string }} */ (taken.get(dm));
+    taken.delete(dm);
+    account.unmatched.push({ row: t.row.heading, heading: dm.heading, why: `${dms.length} headings name map ${id}`, candidates: [id] });
+  }
+  account.imported = account.imported.filter((x) => x.id !== id);
+}
+
+for (const [dm, { row, id }] of [...taken].sort((a, b) => a[0].order - b[0].order)) {
+  const kept = keepSources(dm.sources, named);
+  for (const l of kept.linked) account.linked.push({ row: row.heading, heading: dm.heading, ...l });
+  for (const u of kept.unlinked) account.unlinked.push({ row: row.heading, heading: dm.heading, text: u });
+  maps[id] = { row: row.heading, heading: dm.heading, text: dm.paragraphs.map(keepParagraph), ...(kept.groups.length ? { sources: kept.groups } : {}) };
+}
+
+const summary = {
+  rows: rows.length,
+  rowsMatched: account.rows.filter((r) => r.id).length,
+  mapHeadings: account.document.maps,
+  imported: Object.keys(maps).length,
+  red: account.red.length,
+  held: account.held.length,
+  unmatched: account.unmatched.length,
+  empty: account.empty.length,
+  placeholders: account.placeholders.length,
+  rowSources: Object.keys(rowSources).length,
+  rowSourcesLeft: account.rowSourcesLeft.length,
+  sourcesLinkedToMaps: account.linked.length,
+};
+console.log(JSON.stringify(summary));
+
+if (REPORT) {
+  mkdirSync(REPORT, { recursive: true });
+  writeFileSync(path.join(REPORT, 'map-descriptions-import.json'), `${JSON.stringify({ summary, ...account }, null, 1)}\n`);
+  const tsv = ['heading\trow\twhy\tclosest map by shared words (a suggestion for the owner, not imported)\tcandidate ids', ...account.unmatched.map((u) => [u.heading, u.row, u.why, u.closest || '', u.candidates.join('; ')].join('\t'))].join('\n');
+  writeFileSync(path.join(REPORT, 'unmatched.tsv'), `${tsv}\n`);
+}
+
+if (WRITE) {
+  // `maps` after `rows`, in the document's order; the rows' sources replaced by this run's.
+  /** @type {Record<string, unknown>} */
+  const next = {};
+  for (const [k, v] of Object.entries(descriptions)) {
+    if (k === 'maps') continue;
+    if (k === 'rows') {
+      /** @type {Record<string, unknown>} */
+      const r = {};
+      for (const [id, d] of Object.entries(descriptions.rows)) {
+        const { sources: _old, ...rest } = d;
+        r[id] = rowSources[id] ? { ...rest, sources: rowSources[id] } : rest;
+      }
+      next[k] = r;
+      next['maps'] = maps;
+      continue;
+    }
+    next[k] = v;
+  }
+  const out = `${JSON.stringify(next, null, 1)}\n`;
+  if (out !== descriptionsText) writeFileSync(DESCRIPTIONS, out);
+  console.log(out === descriptionsText ? 'descriptions.json unchanged' : 'descriptions.json written');
+}

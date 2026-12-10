@@ -217,6 +217,14 @@ export const CATALOGUE_CSS = `
 .cn-about__links { font-size: 12.5px; color: var(--cn-muted); }
 .cn-about__links a { color: var(--cn-link); }
 .cn-about__by { font-size: 12.5px; color: var(--cn-muted); }
+/* Numbered sources under a description (view-maps.js sourcesHtml), each with the number it was given. */
+.cn-about a { color: var(--cn-link, var(--color-link, var(--color-primary))); overflow-wrap: anywhere; }
+.cn-about__sources { margin: 8px 0 6px; font-size: 12.5px; }
+.cn-about__sources-title { display: block; font-weight: 600; margin-bottom: 2px; }
+.cn-about__list { list-style: none; margin: 0; padding: 0; }
+.cn-about__list li { margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; }
+.cn-about__num { color: var(--cn-muted, var(--color-text-muted)); }
+.cn-about--map { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cn-line, var(--color-border)); }
 /* A map's own description, at the head of its facts in the opened row (view-maps.js mapDescriptionHtml). */
 .cn-mapdesc { font-size: 13px; line-height: 1.5; color: var(--cn-text); max-width: 68ch; }
 .cn-mapdesc p { margin: 0 0 6px; }

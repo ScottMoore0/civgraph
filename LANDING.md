@@ -1,57 +1,81 @@
-# LANDING: w52-local-stat-dates-2
+# LANDING: w52-phelim-map-descriptions
 
-Branch `w52-local-stat-dates-2`, based on main f4e0f5c0b2.
-Report: `D:/civgraph-intake/wave52-2026-12-09/reports/w52-local-stat-dates.md`, section "Round 2 (owner's clarification request)".
-Owner's request: in chat, 10 Dec 2026, "maximally disambiguate and clarify these through research".
+Branch `w52-phelim-map-descriptions`, from main 4b1897c074. Report:
+`D:/civgraph-intake/wave52-2026-12-09/reports/w52-phelim-map-descriptions.md` (with the import's
+account and the owner's table of unmatched headings beside it, in the folder of the same name).
+
+Owner, in chat, 10 Dec 2026: "Yes, please proceed" to importing Phelim Birch's per-map
+descriptions and source lists, word for word, credited to him.
 
 ## What lands
-- **New day: 1934-11-08, Limerick county borough** (`/elections/ireland-local-1934-11-08/`). This is the first city election under the Limerick City Management Act, 1934.
-  - The day is settled by the Limerick Leader of 3 November 1934 and the Kerry News of 9 November 1934.
-  - The Department's electorate of 12,806 is the register the Limerick Leader printed on 24 October 1934.
-- **1955 Mayo is filed on 23 June 1955.**
-  - The Western People's "June 30th" was its Co. Sligo column. It is now cited for Sligo.
-  - Mayo's day rests on the Ballina Herald and the two lists of exceptions.
-  - 1955 now has every council on a proved day.
-- **1955 Offaly, Roscommon and Waterford county gain direct local sources:** the Midland Tribune, the Roscommon Herald and the Munster Express. Kerry still rests on the two lists.
-- **Still not filed:**
-  - 1934 Cork county borough: probable, 27 June 1934. Only the Cork Examiner house gives the day; the Cork City Management Act, 1929 sets an annual poll between 23 June and 1 July.
-  - 1934 Dublin county borough: held. The Local Government (Dublin) Act, 1930 allows no 1934 city election, so the row is most likely 27 June 1933, but its figures are unmatched.
-  - 1960 Wexford and the Cork county borough: probable, each from one newspaper house.
-- **Elections app fix (coordinator):** a polling day of a staggered year (1928, 1934, 1955, 1960) asks for its summary only after its detail shows it has contests. Statistics-only days no longer request `view=summary`, so the 404 console error is gone. Every other election still fetches both at once. The fix has two parts:
-  - The shell's early prefetch in `index.template.html` skips those slugs. The build writes the pattern into the page's `el-modules` lists as `lateSummary`, from core `ROI_STAGGERED_LOCAL_YEARS` (`scripts/lib/elections-preload.mjs`).
-  - The view (`views/election.js`) awaits the detail first for those slugs, through core `isRoiStaggeredRound`. The app reaches that module through a new `/pkg/` entry: `packages/served.json`, the shim `site/pkg/core/src/roi-local-years.mjs`, and the SERVED list in `served-pkg.test.mjs`.
-- **New public URLs:** `/elections/ireland-local-1934-11-08/` and `/browse/elections/ireland-local-1934-11-08`. No URL changed.
+- `data/catalogue/descriptions.json`: a new `maps` part, 286 entries keyed by map id, each with
+  Phelim Birch's paragraphs and numbered sources as written (links kept; a source that is wholly
+  another Civgraph map's name, 99 of them, carries that map's id); and `sources` on 22 rows (the
+  source lists under a row's heading). `about` and `source` say so. No row or election text changed.
+  Source: his Google Doc as exported 23:00 10 Dec 2026, `Civgraph Descriptions & Sources.docx`,
+  sha256 02536d67c42329c57f49e0f38a1bb1c27b9d7a681563e8157ccbeb0efde53cbb.
+- Not imported: nothing in the catalogue part of the document is red (his AI mark; the red is all in
+  the site texts before it, which are out of scope); 47 texts under the rows credited to Scott Moore
+  (held for the owner's word on their credit); 346 headings that match no map or more than one;
+  42 headings with nothing under them. The old per-map `description` fields in maps.json stay hidden.
+- `scripts/ingest/idb-phelim/descriptions-docx.mjs` (reads the .docx XML: headings, runs, colours,
+  links, "Sources:" lists), `map-description-match.mjs` (headings to rows and maps, only exact or
+  unambiguous matches), `import-map-descriptions.mjs` (the importer; re-runnable, replaces what an
+  earlier run wrote): `node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file> [--write] [--report <dir>]`.
+- `scripts/build/catalogue/build-catalogue.mjs`: a map's description is built into its catalogue
+  record as `about`, credited like the rows' ("Description: Phelim Birch"). catalogue.json grows by
+  about 193 KB (27 KB gzipped).
+- `scripts/check/rules/catalogue.mjs`: a map description names a catalogue map, has words or
+  sources, its links are http(s), a source's map exists, and it is built.
+- Details page (`packages/map/src/ui/map-details.js`, `catalogue/index.js` `mapAboutHtml`,
+  `catalogue/view-maps.js` `mapAboutHtml`/`sourcesHtml`/`wordsHtml`, `styles.js`): under the row's
+  description, the map's own (headed by its name in the row), its numbered sources and the credit.
+  The row's source lists show on the Details page only, not in the opened row. A source naming a
+  map opens that map's Details page.
+- `data/i18n/strings/catalogue.txt`: the pattern "Sources ({name})" (no Irish yet).
+- `config/tsconfig.pipeline-strict.json`: the three new scripts join the strict check.
+- `scripts/ingest/idb-phelim/plugin.mjs`: the step `map-descriptions` (input `descriptionsDocx`) and the
+  two helpers; `scripts/ingest/parity.json`: its parity, proved (1 file identical from main's
+  descriptions.json).
+- `data/database/status.json`, `site/pages/status.html`: regenerated (check:status asked for it).
 
-## Files
-- `data/elections/roi-local-poll-dates.json`: the round-2 statuses and sources. Three statutes are cited with links to the Irish Statute Book.
-- `site/apps/elections/views/election.js`, `site/apps/elections/index.template.html`, `scripts/lib/elections-preload.mjs`, `packages/served.json` and `site/pkg/core/src/roi-local-years.mjs`: the summary fix.
-- Tests: `council-poll-days.test.mjs`, `elections-app-ux.test.mjs` and `served-pkg.test.mjs` (unit); `elections-council-poll-days.spec.cjs` (browser). The new browser test checks that the 1934-11-08 and 1955-06-24 pages make no summary request and log no console error.
-- Build outputs: the graph-id ledger (1 election id), the site figures, the sitemap and its lastmod.
+## Tests and results
+- New: phelim-map-descriptions.test.mjs (7 pass), map-descriptions.spec.cjs (2 pass).
+- `npm run rebuild` in a build slot: catalogue build and catalogue:check OK, bundle OK, records-again,
+  records-check OK.
+- check:architecture: clean against the baseline. Strict pipeline typecheck OK. test:intake 122 pass.
+- test:catalogue: 55 unit pass; 106 browser pass, 0 fail.
+- check:fast: 1 failure caused by this branch, NOT fixed here, for a decision:
+  catalogue-pane-split.test.mjs "the core ... is a third smaller" asserts /maps/'s first-load core is
+  under 75% of the pane document. Main is at 74.83%; the map descriptions add 193 KB (27 KB gzipped)
+  to the core, 76.48%. Either the owner accepts the larger first load (the assertion becomes a byte
+  budget or a higher ratio) or a follow-up serves map descriptions as a third pane document read when
+  a Details page opens. The test was not changed.
+- Screens: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-phelim-map-descriptions/`.
 
-## Lander
-- Plain merge, then `npm run rebuild`. The records build writes the new day's card and detail, and the changed 1934, 1955 and 1960 details. The publish delta carries them to D1.
-- R2: nothing to upload. Holdings list: nothing new, since the citations are search-result snippets and statutes and nothing was downloaded.
-
-## Tests run here
-- `npm run rebuild`: exit 0. It ran records build and check, check-fast (CHECKS OK, 88 steps, test:unit included), catalogue tests (104 passed) and its browser set (19 passed).
-- `council-poll-days.test.mjs`: 7 passed. `elections-app-ux.test.mjs`: 10 passed. `served-pkg.test.mjs`: 6 passed.
-- Elections and Browse browser specs (`elections-app*`, `elections-bodies*`, `elections-ux*`, `elections-area-results*`, `elections-context*`, `elections-benchmark*`, `elections-council-poll-days.spec.cjs`, `browse*`): 230 passed, 14 skipped (they need the extracts or DuckDB).
-  - In an earlier run, `browse-search-lists.spec.cjs` "the Elections list…" timed out once under load. It passed on the rerun.
-- `npm run check:architecture`: clean against the baseline.
-- Screenshots: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-local-stat-dates-2/`.
+## Lander's actions
+1. Settle the pane-size test above first (it fails on this branch).
+2. Merge; `npm run rebuild` (catalogue, bundle, checks). catalogue.json is rebuilt from
+   descriptions.json, so a main whose catalogue moved on only needs the rebuild.
+3. Owner decisions before anything else is imported (report): the credit of the 47 held texts and
+   3 row source lists under the Scott Moore rows; the unmatched table; whether to email Phelim the
+   proposed changes listed in the report.
+4. Publish only on the owner's word.
 
 ## Architecture rules
-- Rules touched:
-  - R2: the app reuses core `isRoiStaggeredRound` through `/pkg/` and has no copy of it.
-  - R4: no new data door. The summary read is only deferred.
-  - R12: the data rule has unit tests, and the page has a browser case (no summary request, no console error).
-  - R13: one new URL; no URL changed.
-- Exceptions added: none. Baseline entries added: none.
-- R2 no copies: yes
-- R3 real seams, no new dependencies: yes
+- Rules touched: R1 (new files in scripts/ingest/idb-phelim, the scripts unit; node:* only in the
+  importer), R4 (the Details page reads the catalogue document it already has; no new fetch), R6
+  (no vocabulary literals), R10 (the one new interface pattern keyed), R11 (the new scripts join
+  tsconfig.pipeline-strict; the view code stays in its checked config), R12 (reader, matcher and
+  rendering pure, with unit tests; the Details page has a browser spec), R13 (addition only:
+  catalogue.json gains `about` on map records; no URL or id changed)
+- Exceptions added: none; baseline entries added: none
+- check:architecture: new findings 0; baseline unchanged
+- R2 no copies: yes (the importer's small zip reader is its own; no package has one)
+- R3 real seams, no new dependencies: yes (node:zlib, no zip package)
 - R4 one data door: yes
-- R8 cleanup beyond listeners (maps, workers, timers): yes (static markup only)
-- R10 text keyed: yes (no new fixed words)
+- R8 cleanup beyond listeners (maps, workers, timers): yes (the source links' listeners are on elements of the Details page, replaced with it)
+- R10 text keyed: yes ("Sources ({name})"; "Sources" and "Description: {name}" were keyed)
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: none
+- New sources recorded in the holdings list: none used (Phelim's document is the one the site's descriptions already come from)
 - Prototype deferrals (R14): none

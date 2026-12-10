@@ -132,11 +132,14 @@ export class MapDetailsMethods {
         // A map's own description where the catalogue shows one (a census statistic's says what it
         // measures and over which areas: catalogue/row-model.mjs ownDescription), the same text its
         // row shows when opened.
+        // Then the map's own description and numbered sources from Phelim Birch's document
+        // (descriptions.json `maps`, owner 10 Dec 2026), credited, under its row's.
         const ownText = ownDescription(map);
+        const catalogueAbout = nextCatalogue ? `${this._catalogueNext?.rowAboutHtml?.(map.id) || ''}${this._catalogueNext?.mapAboutHtml?.(map.id) || ''}` : '';
         const descriptionHtml = ownText
             ? `<div class="catalogue-detail__description">${this.escapeHtml(ownText)}</div>`
             : nextCatalogue
-            ? (this._catalogueNext?.rowAboutHtml?.(map.id) ? `<div class="catalogue-detail__description">${this._catalogueNext.rowAboutHtml(map.id)}</div>` : '')
+            ? (catalogueAbout ? `<div class="catalogue-detail__description">${catalogueAbout}</div>` : '')
             : (map.description ? `<div class="catalogue-detail__description">${this.escapeHtml(map.description)}</div>` : '');
 
         // Build references HTML (Wikipedia-style numbered list)
@@ -303,6 +306,11 @@ export class MapDetailsMethods {
         detailView.querySelectorAll('[data-statistic-boundary]').forEach((a) => a.addEventListener('click', (event) => {
             event.preventDefault();
             this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['statisticBoundary']));
+        }));
+        // So does a source that is another Civgraph map (catalogue/view-maps.js sourcesHtml).
+        detailView.querySelectorAll('[data-detail-map]').forEach((a) => a.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['detailMap']));
         }));
 
         const ranks = /** @type {HTMLDetailsElement | null} */ (detailView.querySelector('[data-statistic-ranks]'));

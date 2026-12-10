@@ -852,7 +852,18 @@ export class CatalogueNext {
   rowAboutHtml(mapId) {
     // A map in no row finds no row.
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
-    return s?.about ? MapsView.aboutHtml(s.about, { heading: s.name }) : '';
+    return s?.about ? MapsView.aboutHtml(s.about, { heading: s.name, sources: true }) : '';
+  }
+
+  /** The map's own description and sources (descriptions.json `maps`), for its Details page under
+   * its row's, headed by the map's name in its row; '' when it has none. @param {string} mapId */
+  mapAboutHtml(mapId) {
+    const about = this.data?.maps[mapId]?.about;
+    if (!about) return '';
+    // A row of one map has the row's name for its map, which already heads the row's description.
+    const label = this.labelOf(mapId);
+    const row = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
+    return MapsView.mapAboutHtml(about, { heading: label === row?.name ? '' : label });
   }
 
   /** @param {FilterKey} key */

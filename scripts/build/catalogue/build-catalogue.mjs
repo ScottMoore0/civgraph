@@ -81,7 +81,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   bounds?: number[], features?: number, geometry?: string, description?: string, note?: string,
  *   orders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[], ordersSource?: unknown, licence?: string,
  *   download?: boolean, kind?: string, keywords?: string[], color?: string, parts?: Labelled[], years?: number[],
- *   counties?: Labelled[], unit?: string
+ *   counties?: Labelled[], unit?: string, about?: unknown
  * }} MapOut
  */
 /** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt }} Member */
@@ -145,7 +145,7 @@ const ALT = {
 };
 // What a row or an election is, in a few sentences with their links (Phelim Birch's
 // descriptions document): shown when it is opened, on a map's Details page and on Browse.
-/** @type {{ rows?: Record<string, unknown>, elections?: Record<string, unknown>, author?: unknown }} */
+/** @type {{ rows?: Record<string, unknown>, maps?: Record<string, { text?: unknown, sources?: unknown }>, elections?: Record<string, unknown>, author?: unknown }} */
 const descriptions = read('data/catalogue/descriptions.json');
 /** Who wrote the descriptions (descriptions.json `author`), '' when it names nobody. */
 const descriptionAuthor = typeof descriptions.author === 'string' ? descriptions.author.trim() : '';
@@ -353,6 +353,11 @@ function addMap(id) {
   const drawn = layer || defaultVariantLayer(m);
   if (drawn?.geometryType) rec.geometry = drawn.geometryType;
   if (m.description) rec.description = formatDatesInText(String(m.description)).slice(0, 600);
+  // The map's own description and numbered sources from Phelim Birch's document (descriptions.json
+  // `maps`), word for word, credited like the rows' (owner, 10 Dec 2026); its `row` and `heading`
+  // say where in his document it stands and are not shown.
+  const own = descriptions.maps?.[id];
+  if (own) rec.about = describedBy({ text: own.text, ...(own.sources ? { sources: own.sources } : {}) });
   // The note on what changed since the edition before: whole up to NOTE_LIMIT characters, else
   // cut at the end of a sentence (Phelim Birch's review, #5: notes stopped mid-word at 300).
   if (m.changeNote) rec.note = cutNote(m.changeNote, NOTE_LIMIT);
