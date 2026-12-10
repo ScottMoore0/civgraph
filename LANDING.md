@@ -1,35 +1,65 @@
-# LANDING: w52-odni-fetch
+# LANDING: w52-stats
 
-Branch `w52-odni-fetch`, based on main 2da787bde4. Report: `D:/civgraph-intake/wave52-2026-12-09/reports/w52-odni-fetch.md`.
+Branch `w52-stats`, based on main 9bc2e9c6fd. Report: `D:/civgraph-intake/wave52-2026-12-09/reports/w52-stats.md`. Screens: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-stats/`.
 
 ## What lands
-- A fixed OpenDataNI downloader (owner, 9 Dec 2026, gap audit B item 1). The April 2026 mirror (`scripts/mirror_opendatani.py`, archived out of the repository on 6 Nov) named each file from the URL's last part only, so resources sharing one overwrote each other while its manifest said "ok": 221 files in 52 datasets were lost (161 Belfast Bikes monthly JSON and XML calls saved as one `BelfastBikes`, PxStat CSV and XLSX both as `en`, and others).
-- `scripts/ingest/opendatani/resource-files.mjs` (pure): a resource's path is always `<dataset>/<resource id>/<file name>`, so two resources can never share a file; `planPaths()` refuses a list in which two rows would; `refusalOf()` tells a refusal (401, 403, 429, certificate error, bot-check page) from a missing file.
-- `scripts/ingest/opendatani/fetch-resources.mjs` (CLI): fetches a TSV list (the gap audit's `B-odni-*.tsv` layout) one request at a time, at least 2 s apart, with `crawlHeaders()` (no User-Agent of ours); stops asking a host after it refuses; writes a `.sha256` sidecar per file and a manifest CSV (dataset, resource id, url, local path, bytes, sha256, licence, R2 key, status, ...); a rerun skips a file whose sidecar agrees.
-- `scripts/ingest/opendatani/plugin.mjs`: a `fetch-resources` step (network), the OpenDataNI source, `resource-files.mjs` as a helper.
-- `scripts/intake/tsconfig.json`: both new files join the strict intake type check.
-- `opendatani-fetch-resources.test.mjs` (unit): two resources whose URLs end in the same `data.csv` are fetched from a local server into two files with their own contents and sidecars; an ArcGIS hub "being generated" note is not kept as the file; a 403 stops the host (the next row on it is not requested); a rerun holds without asking again; naming and refusal cases.
-- An ArcGIS hub export that answers `{"message":"... being generated ...","status":"InProgress"}` (or `"Pending"`) instead of the file is recorded as failed (fetch again later), not kept: found on the first DAERA run, where 8 of 20 exports came back as that note.
+- **Irish speakers by county** (owner's approval of 9 Dec 2026): 25 statistics from Phelim Birch's `irish.xlsx` (CC BY 4.0, provider `Phelim Birch`), one subject `irish-speakers-by-county` under Language, its own card beside "Irish language".
+  - 1851-1911 (7 censuses) on `counties-ireland`; Antrim and Down carry "Antrim, Down and Belfast together" in 1851, 1861 and 1901.
+  - 1926-2022 (14 censuses) on the Republic's local-authority edition of each census (`local-authorities-1921` ... `-2024`).
+  - Northern Ireland 1991, 2001, 2011 and 2021 on `counties-ni-1915`.
+  - Two new catalogue areas: "County or county borough" (1921 to 1994 editions) and "County or city 2002".
+  - No description: the title, unit, source line and Phelim's own labels only. Legend notes are factual statements of what each figure is: as-then boundaries, the joined Belfast row, the answered-only base from 1996, and Dublin's three councils sharing one figure.
+- `scripts/ingest/census/irish_county.py` (research step in the census plugin) writes the three CSVs (`data/census/derived/irish-speakers-*.csv`, force-added like the others) and `data/database/data-entries/irish-county.json`. It stops if a sum of unique areas misses the workbook's total, apart from three known gaps in the workbook (1871 and 1881 island totals; Northern Ireland 1991), which are listed in the report.
+- **A time slider for a statistic of several census years**, using the timeline's own slider (`setTimelineItems`).
+  - It is shown when exactly one statistic is on the map and no election or boundary series holds the slider.
+  - Stepping it swaps the statistic through `changeStatistic` and keeps the view. It has no playback and no boundary changes.
+  - Pure part: `statisticYears()` in `packages/map/src/views/statistic-choices.mjs`.
+- **Phone and accessibility:**
+  - The phone timeline's step buttons are 44 px (were 36) and its reset is 36 px (was 28); `--timeline-row-height` on phones is 90 px.
+  - The statistic key popover is in the tab order (`tabindex=0`), so a long key can be scrolled by keyboard (axe `scrollable-region-focusable`).
+  - The strip's styles move to a lazy stylesheet (`packages/map/app/statistic-strip.css`, built by `app-bundle.mjs`).
+- **Design gallery:** three new specimens: `map-statistic-strip`, `map-statistic-compare` and `map-statistic-key`.
+- Site figure: 1,707 statistics (`site-stats.json`, `site/index.html`, `site/pages/about.html`). The graph figures were kept from main; this worktree has no graph build.
 
-## Used already
-The wave 52 re-fetch into `D:\opendatani-2026-12-09\` ran this code (the first lists ran an earlier copy: without the `FetchStatus` JSDoc union and the pending-export check; the pending notes it kept were found, deleted and fetched again with this version).
+## Owner or lander actions before publishing
+1. **Sign-off:** `node scripts/check/rules/catalogue.mjs` lists the 25 new statistics with no sign-off. I did not add the signedOff row; it is the owner's (or a reviewer's) to add after review.
+2. **R2:** the three new CSVs must be uploaded to the data bucket before the statistics draw on the live site. The browser tests answer them from the working tree.
+3. **Holdings list:** `irish.xlsx` and `D:\civgraph-intake\phelim-drive-2026-12-09\` are not in `.claude/holdings/sources.json`. It is read-only to streams, so it is not edited here.
+4. The open questions about the workbook (units, gaps, labels) are listed in the report for the owner. None was guessed silently; each choice made is named there.
 
 ## Merge
-Plain merge; no build output changes. `npm run rebuild -- --plan` asks for nothing beyond the checks.
+Plain merge. Rebuild `site/app/build` (`npm run build:test2:app`) and the catalogue (`npm run rebuild` plans this: catalogue, records, site figures).
 
 ## Tests run here
-- `opendatani-fetch-resources.test.mjs`, `ingest-plugins.test.mjs`, `ingest-typecheck.test.mjs` (node --test): 11 pass.
-- `npm run check:types:intake`: pass. `npm run check:architecture`: clean against the baseline. `npm run check:dir-names`: 388 (unchanged). `npm run check:stream`: OK.
+- Unit tests:
+  - `irish-county-statistics.test.mjs` (6): State and island totals, keys against the feature indexes.
+  - `statistic-cards.test.mjs`: slider years.
+  - `map-views.test.mjs`: gallery specimens.
+  - `site-map-figure.test.mjs`.
+- Browser tests:
+  - `tests/browser/statistic-cards.spec.cjs`: 22 pass. New tests cover the slider (keyboard, announcement, view kept, place change), the slider giving way to a boundary series, and axe plus touch-target sizes at 375x812 and 390x844 on the Statistics tab, strip, slider and key.
+  - `site-shell.spec.cjs` gallery axe: 4 pass.
+- `npm run check:stream`: OK. `npm run test:catalogue`: 55 unit and 104 browser pass. `check:types:packages` and `check:types:ui`: clean. `extract-ui-strings --missing`: 0 still to key.
+- `npm run test:browser:maps`: 56 pass, 1 fails: `election-layout.spec.cjs:192`, a person's Election history. It waits for the person page's records build, which this worktree does not have; it does not touch statistics.
+- `statistic-cards.spec.cjs:200` ("quick changes of area") failed in two full parallel runs. It failed the same way with the slider hook switched off, and passed 3 of 3 alone and in the last full run. It is a timing-sensitive test that already existed, not a regression from this branch.
 
 ## Architecture rules
-- Rules touched: R1 (new files in the `scripts/ingest/opendatani` plugin folder, each named by the plugin), R6 (headers from `crawlHeaders()`, no User-Agent spelled out), R7 (the row outcome is a JSDoc union, `FetchStatus`), R11 (both files in the strict intake tsconfig, inputs and outputs typed), R12 (naming and refusal logic pure and tested)
+- Rules touched:
+  - R1: the new script is in the census ingest plugin, and the new stylesheet is a lazy sheet beside its siblings.
+  - R2: the slider reuses the timeline's `setTimelineItems`; no second slider.
+  - R6: the areas, editions and year-to-map choices are data (`irish-county.json`, catalogue source); each Python constant is in the script's tables and is documented.
+  - R9: gallery specimens for the strip, compare controls and key. The specimen's colours come from the registry's viridis ramp via `views/colours.mjs`, not literals; a C8 finding on the first version was fixed.
+  - R10: no new interface text outside existing keyed strings; `--missing` reports 0 still to key.
+  - R11: `map-app.d.ts` types the new fields and methods.
+  - R12: `statisticYears()` is pure and unit-tested, with a browser spec for the slider.
+  - R13: only new ids are added; none is changed.
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
-- R2 no copies: yes (facts/polite-fetch.mjs retries 429 and reads text only, so it does not fit a binary fetch that must stop on 429; nothing copied from it)
-- R3 real seams, no new dependencies: yes
-- R4 one data door: n/a (no records read)
-- R8 cleanup beyond listeners (maps, workers, timers): n/a (a CLI; each fetch carries a timeout signal)
-- R10 text keyed: n/a (no interface text)
+- R2 no copies: yes
+- R3 real seams, no new dependencies: yes (axe and Playwright were already dev dependencies)
+- R4 one data door: yes (the CSVs load through the census overlay like every statistic)
+- R8 cleanup beyond listeners (maps, workers, timers): yes. No new listeners or timers; the popover is removed on close as before.
+- R10 text keyed: yes
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: none added here (the downloads' facts are in the report for the coordinator)
+- New sources recorded in the holdings list: no. `irish.xlsx` (Phelim Birch, delivered via Drive, copy of 22 Jul 2026) needs an entry; the holdings list is read-only to this stream.
 - Prototype deferrals (R14): none
