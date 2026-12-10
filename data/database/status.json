@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T21:15:55.427Z",
+  "generatedAt": "2026-12-10T00:34:05.085Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2736,8 +2736,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1713,
-          "complete": 1713,
+          "known": 1722,
+          "complete": 1722,
           "partial": 0,
           "notDrawn": 0,
           "versions": 5
@@ -3494,6 +3494,21 @@
             "versions": 0
           },
           {
+            "id": "census-nuts-2-regions",
+            "name": "NUTS Regions",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1981,
+              2024
+            ],
+            "known": 13,
+            "complete": 13,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 3
+          },
+          {
             "id": "census-statistics-roi-age-15-24",
             "name": "Aged 15–24",
             "scope": "Republic of Ireland",
@@ -3792,21 +3807,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
-          },
-          {
-            "id": "census-nuts-2-regions",
-            "name": "NUTS Regions",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2003,
-              2021
-            ],
-            "known": 4,
-            "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 3
           },
           {
             "id": "census-statistics-recorded-crime",
