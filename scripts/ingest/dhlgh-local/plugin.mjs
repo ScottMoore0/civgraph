@@ -23,5 +23,11 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/dhlgh-local/scan_counts.py', '{input:booksDir}', '--write'],
       note: 'Without --write it only checks. Then the records build.',
     },
+    statistics: {
+      title: "The Department's council statistics of 1934-1967 (data/elections/roi-local-department-statistics.json): check each column against its printed total, and cite them on the 1942, 1950 and 1967 contests, compared with the areas held",
+      argv: ['python', 'scripts/ingest/dhlgh-local/local_statistics.py', '--write'],
+      outputs: ['data/elections/web-checked-sources.json'],
+      note: 'Without --write it only checks and compares. Then the records build.',
+    },
   },
 });
