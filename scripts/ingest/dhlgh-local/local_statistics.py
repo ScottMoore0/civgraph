@@ -191,6 +191,15 @@ def records(rounds):
     return out, summary
 
 
+def replace_in_place(items, ours, fresh):
+    """Put fresh where this step's entries first stood (at the end the first time), so a second run changes nothing."""
+    at = next((i for i, x in enumerate(items) if ours(x)), None)
+    rest = [x for x in items if not ours(x)]
+    if at is None:
+        return rest + fresh
+    return rest[:at] + fresh + rest[at:]
+
+
 def main():
     with open(STATS, encoding='utf-8') as fh:
         rounds = json.load(fh)['rounds']
@@ -202,8 +211,8 @@ def main():
     if '--write' in sys.argv:
         with open(WEB_CHECKED, encoding='utf-8') as fh:
             doc = json.load(fh)
-        doc['batches'] = [b for b in doc['batches'] if b['id'] != BATCH] + [{'id': BATCH, 'note': BATCH_NOTE}]
-        doc['records'] = [x for x in doc['records'] if x.get('batch') != BATCH] + new
+        doc['batches'] = replace_in_place(doc['batches'], lambda b: b['id'] == BATCH, [{'id': BATCH, 'note': BATCH_NOTE}])
+        doc['records'] = replace_in_place(doc['records'], lambda x: x.get('batch') == BATCH, new)
         with open(WEB_CHECKED, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
         print(f'wrote {len(new)} records to {os.path.relpath(WEB_CHECKED, REPO)}')
