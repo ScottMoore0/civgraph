@@ -110,7 +110,17 @@ const COUNCIL_STATISTICS = obj({
   groups: arr(obj({ kind: { enum: ['county', 'county-borough', 'borough-or-urban-district'] }, rows: arr(COUNCIL_ROW) })),
   totals: arr(obj({ what: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull })),
   notes: arr(str),
-});
+  // Added 10 Dec 2026 (w52-local-stat-dates): a polling day of 1934, 1955 or 1960, whose councils
+  // polled on different days: the sources that date it, the year's other days, the councils with
+  // no election that year and those whose day is not filed.
+  pollDay: obj({
+    date: str,
+    sources: arr(obj({ cite: str, url: strOrNull })),
+    otherDays: arr(obj({ key: str, date: str })),
+    noElection: arr(str),
+    unfiled: arr(str),
+  }),
+}, ['year', 'publisher', 'title', 'where', 'url', 'licence', 'licenceUrl', 'pollBasis', 'turnoutBasis', 'votesCast', 'groups', 'totals', 'notes']);
 /** An election's Browse detail item, at the fields its pages read. */
 const ELECTION_DETAIL = obj({
   key: str, slug: str, title: str, body: str, bodySlug: str, date: str, year: num, contestType: str,
@@ -130,6 +140,9 @@ const ELECTION_DETAIL = obj({
   // 1967, each council's electorate, poll and turnout as the Department of Housing gives them
   // (packages/core/src/council-statistics.mjs).
   councilStatistics: COUNCIL_STATISTICS,
+  // Added 10 Dec 2026 (w52-local-stat-dates): a polling day held as council statistics only, with
+  // no contests, candidates or seats on file.
+  statisticsOnly: bool,
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are

@@ -14,7 +14,7 @@ import { ensureUniqueSlugs, normalizeArray, compactObject, slugify } from './bro
 import { readJson, writeJson } from './browse-indexes/json-io.mjs';
 import { readThumbnailManifest } from './browse-indexes/thumbnails.mjs';
 import { buildMaps, buildMapClassInfo } from './browse-indexes/maps.mjs';
-import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness, readCouncilStatistics } from './browse-indexes/elections.mjs';
+import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness, readCouncilStatistics, buildStatisticsOnlyRounds } from './browse-indexes/elections.mjs';
 import { buildFeatureGroups } from './browse-indexes/features.mjs';
 import { buildParties, addListFacets } from './browse-indexes/parties.mjs';
 import { buildPersons } from './browse-indexes/persons.mjs';
@@ -113,11 +113,13 @@ function main() {
   // The pre-1973 Northern Ireland council rounds, one entry a year in the list and in search
   // (src/ni-local-groups.mjs); each round keeps its own record, page and address.
   const niLocalGroupRecords = buildNiLocalGroupRecords(parentElections);
-  elections = [...parentElections, ...niLocalGroupRecords, ...electionResultEntries];
+  // The Department of Housing's council statistics, on the detail only (not the list cards), and
+  // the polling days of 1934, 1955 and 1960 Civgraph holds those figures for and no contests.
+  const { byKey: councilStatistics, days: statisticsDays } = readCouncilStatistics(parentElections);
+  const statisticsOnlyRounds = buildStatisticsOnlyRounds(statisticsDays, councilStatistics);
+  elections = [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds, ...electionResultEntries];
   applyGazetteElectionExtras(parentElections, electionResultEntries);
   applyRoundCompleteness(parentElections, electionResultEntries);
-  // The Department of Housing's council statistics, on the detail only (not the list cards).
-  const councilStatistics = readCouncilStatistics(parentElections);
   const featureGroups = buildFeatureGroups(spatialIndex, maps, parentElections);
   const { parties, partyDetails, partyNames, folds: partyFolds } = buildParties(partyIds, electionDetails);
   reportPartyLabelFolds(partyFolds);
@@ -241,7 +243,7 @@ function main() {
       ? rawDataEntriesById.get(record.id)
       : rawMapsById.get(/** @type {string} */ (record.id))   // a map record has its id
   }));
-  writeDetailFiles('elections', [...parentElections, ...niLocalGroupRecords], (record) => ({
+  writeDetailFiles('elections', [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds], (record) => ({
     councilStatistics: councilStatistics.get(/** @type {string} */ (record.key)),
     rawMetadata: compactObject({
       manifest: rawElectionsByKey.get(record.parentElectionKey || record.key),

@@ -265,8 +265,25 @@ export interface ElectionsDetailAnswer {
         [key: string]: unknown;
       }>;
       notes: string[];
+      pollDay?: {
+        date: string;
+        sources: Array<{
+          cite: string;
+          url: string | null;
+          [key: string]: unknown;
+        }>;
+        otherDays: {
+          key: string;
+          date: string;
+          [key: string]: unknown;
+        }[];
+        noElection: string[];
+        unfiled: string[];
+        [key: string]: unknown;
+      };
       [key: string]: unknown;
     };
+    statisticsOnly?: boolean;
     [key: string]: unknown;
   };
   [key: string]: unknown;

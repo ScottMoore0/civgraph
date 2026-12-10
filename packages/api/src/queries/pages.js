@@ -10,6 +10,12 @@ export const ELECTION_PAGES = Object.freeze({
   /** [slug] -> { card }: a grouped local-election year's Browse card */
   groupedYear: 'SELECT card FROM election_cards WHERE slug = ?1 LIMIT 1',
   /**
+   * [slug] -> { slug, title, description }: a polling day held only as council statistics (1934,
+   * 1955, 1960; core council-statistics.mjs pollDayRounds), which has a detail but no r_elections row
+   */
+  statisticsOnlyDay: "SELECT slug, json_extract(detail, '$.title') AS title, json_extract(detail, '$.description') AS description "
+    + "FROM election_details WHERE slug = ?1 AND json_extract(detail, '$.statisticsOnly') = 1 LIMIT 1",
+  /**
    * [slug] -> the election a page slug belongs to: its key or slug, or the longest slug that
    * prefixes it. A prefix test by substr, not LIKE: D1 refuses a LIKE whose pattern is a column.
    */

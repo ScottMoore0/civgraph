@@ -359,6 +359,27 @@ export async function lookupGroupedYear(source, slug) {
 }
 
 /**
+ * A polling day of 1934, 1955 or 1960 held only as council statistics (stream w52-local-stat-dates):
+ * an election card and detail with no r_elections row and no contests. Its head only: there is no
+ * server-rendered election page for it (no electionKey), so Browse serves its shell, and the
+ * Elections app's page shows the council table. Null when there is no such day.
+ * @param {RecordStore} db
+ * @param {string} slug
+ * @returns {Promise<RecordHead | null>}
+ */
+async function lookupStatisticsOnlyDay(db, slug) {
+  const row = /** @type {{ slug: string, title: string | null, description: string | null } | null} */ (
+    await db.first(ELECTION_PAGES.statisticsOnlyDay, [slug]));
+  if (!row) return null;
+  return {
+    title: row.title || row.slug,
+    description: clip(row.description || ''),
+    slug: row.slug,
+    appPath: `/elections/${encodeURIComponent(row.slug)}/`,
+  };
+}
+
+/**
  * @param {RecordStore | D1Database} source
  * @param {string} slug
  * @returns {Promise<RecordHead | null>}
@@ -375,7 +396,7 @@ export async function lookupElection(source, slug) {
   // the contest's own (contests.slug), so the election is the longest slug that prefixes it.
   const election = /** @type {{ key: string, slug: string | null, title: string | null, body: string | null, date: string | null, votingSystem: string | null, meta: string | null } | null} */ (
     await db.first(ELECTION_PAGES.electionOfSlug, [wanted]));
-  if (!election) return null;
+  if (!election) return lookupStatisticsOnlyDay(db, wanted);
   const meta = /** @type {{ constituencies?: unknown, description?: string }} */ (parseJson(election.meta || '') || {});
   const electionTitle = election.title || election.key;
   const electionSlug = election.slug || slugify(election.key);

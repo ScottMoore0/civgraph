@@ -136,6 +136,10 @@ transaction(sqlite, () => {
     const [key, seq] = id.split('#');
     rows.forEach((row, i) => c.add({ election_key: key, contest_seq: Number(seq), ord: i, name: row.name, party_label: row.party, elected: row.elected, first_prefs: 1000 - i, meta: '{}' }));
   }
+  // A polling day held only as council statistics (w52-local-stat-dates): a detail, no r_elections row.
+  const DAY = { key: 'ireland-local__1960-06-23', title: '1960 Irish local elections (23 June 1960)', description: 'The councils that polled on 23 June 1960.', statisticsOnly: true };
+  new TableWriter(sqlite, 'election_details').add({ slug: 'ireland-local-1960-06-23', election_key: DAY.key, detail: JSON.stringify(DAY), contests: '[]' });
+  new TableWriter(sqlite, 'election_details').add({ slug: 'ireland-local-1960-06-24', election_key: 'ireland-local__1960-06-24', detail: JSON.stringify({ title: 'Not statistics only' }), contests: '[]' });
   // An entity page (Browse phases 2 and 3): a constituency, from browse_entities.
   const CORK = { slug: 'dail-eireann-cork-north-central', title: 'Cork North Central', body: { slug: 'dail-eireann', name: 'Dáil Éireann' }, seats: { min: 4, max: 5 }, firstYear: 1981, lastYear: 2024, contestCount: 14 };
   new TableWriter(sqlite, 'browse_entities').add({ type: 'constituencies', slug: CORK.slug, title: CORK.title, ord: 0, year_from: 1981, year_to: 2024, card: JSON.stringify({ slug: CORK.slug, title: CORK.title, body: 'Dáil Éireann', bodySlug: 'dail-eireann', contestCount: 14 }), detail: JSON.stringify(CORK) });
@@ -278,6 +282,10 @@ check('types: the sitemap and the pages route the same types',
 
   check('lookup: absent contest is null (404)', (await lookupBrowseRecord(env, 'elections', 'dail-eireann-2024-11-29-atlantis')) === null);
   check('lookup: absent election is null (404)', (await lookupBrowseRecord(env, 'elections', 'no-such-body-1900-01-01')) === null);
+  const day = await lookupBrowseRecord(env, 'elections', 'ireland-local-1960-06-23');
+  check('lookup: a statistics-only polling day is found from its detail, with no election page to render',
+    day?.title === '1960 Irish local elections (23 June 1960)' && day.slug === 'ireland-local-1960-06-23' && day.appPath === '/elections/ireland-local-1960-06-23/' && !day.electionKey, JSON.stringify(day));
+  check('lookup: a detail not marked statistics-only is no election (404)', (await lookupBrowseRecord(env, 'elections', 'ireland-local-1960-06-24')) === null);
 
   const map = await lookupBrowseRecord(env, 'maps', 'wards-1984');
   check('lookup: map from map_cards', map?.title === '1984 council wards');
@@ -310,6 +318,8 @@ check('types: the sitemap and the pages route the same types',
   const contestHtml = await contest.text();
   check('page: contest has its title', contest.status === 200 && titleOf(contestHtml) === 'Cork North Central – 2024 Irish general election – Civgraph', `${contest.status} ${titleOf(contestHtml)}`);
 
+  const day = await get('elections', '/browse/elections/ireland-local-1960-06-23');
+  check('page: a statistics-only polling day answers 200 with its title', day.status === 200 && titleOf(await day.text()) === '1960 Irish local elections (23 June 1960) – Civgraph', String(day.status));
   const missing = await get('persons', '/browse/persons/nobody-1');
   const missingHtml = await missing.text();
   check('page: absent record answers 404', missing.status === 404, String(missing.status));
