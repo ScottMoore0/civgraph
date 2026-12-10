@@ -214,6 +214,14 @@
                       "number",
                       "null"
                     ]
+                  },
+                  "stagesRecorded": {
+                    "type": "string",
+                    "enum": [
+                      "recorded",
+                      "first-count",
+                      "missing"
+                    ]
                   }
                 },
                 "required": [
@@ -345,6 +353,256 @@
           ]
         }
       },
+      "outgoing": {
+        "when": {
+          "view": "outgoing"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "held": {
+              "type": "boolean"
+            },
+            "previous": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "membershipOn": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sitting": {
+              "type": "number"
+            },
+            "lost": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "personId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "personSlug": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "party": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "colour": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "contest": {
+                    "type": "string"
+                  },
+                  "contestSlug": {
+                    "type": "string"
+                  },
+                  "byElection": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replacement": {
+                    "type": "boolean"
+                  },
+                  "stoodIn": {
+                    "type": "object",
+                    "properties": {
+                      "contest": {
+                        "type": "string"
+                      },
+                      "slug": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "contest",
+                      "slug"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "personId",
+                  "personSlug",
+                  "party",
+                  "colour",
+                  "contest",
+                  "contestSlug",
+                  "byElection",
+                  "replacement",
+                  "stoodIn"
+                ]
+              }
+            },
+            "notStanding": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "personId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "personSlug": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "party": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "colour": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "contest": {
+                    "type": "string"
+                  },
+                  "contestSlug": {
+                    "type": "string"
+                  },
+                  "byElection": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replacement": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "personId",
+                  "personSlug",
+                  "party",
+                  "colour",
+                  "contest",
+                  "contestSlug",
+                  "byElection",
+                  "replacement"
+                ]
+              }
+            },
+            "unknown": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "contest": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "contest"
+                ]
+              }
+            },
+            "unsure": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "key",
+            "held",
+            "previous",
+            "membershipOn",
+            "sitting",
+            "lost",
+            "notStanding",
+            "unknown",
+            "unsure"
+          ]
+        }
+      },
+      "elected-gender": {
+        "when": {
+          "view": "elected-gender"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "held": {
+              "type": "boolean"
+            },
+            "members": {
+              "type": "number"
+            },
+            "counts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "gender": {
+                    "type": "string"
+                  },
+                  "members": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "gender",
+                  "members"
+                ]
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "key",
+            "held",
+            "members",
+            "counts",
+            "sources"
+          ]
+        }
+      },
       "list": {
         "when": {
           "view": "list"
@@ -446,6 +704,9 @@
                   "type": "string"
                 },
                 "layerId": {
+                  "type": "string"
+                },
+                "sourceMapId": {
                   "type": "string"
                 },
                 "interactiveUrl": {
@@ -563,6 +824,210 @@
                       "label"
                     ]
                   }
+                },
+                "completenessNote": {
+                  "type": "string"
+                },
+                "localElectoralAreas": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "total"
+                  ]
+                },
+                "areaResults": {
+                  "type": "object"
+                },
+                "councilStatistics": {
+                  "type": "object",
+                  "properties": {
+                    "year": {
+                      "type": "number"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "where": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "licence": {
+                      "type": "string"
+                    },
+                    "licenceUrl": {
+                      "type": "string"
+                    },
+                    "pollBasis": {
+                      "enum": [
+                        "valid-poll",
+                        "as-given"
+                      ]
+                    },
+                    "turnoutBasis": {
+                      "enum": [
+                        "votes-cast",
+                        "valid-poll",
+                        "as-given"
+                      ]
+                    },
+                    "votesCast": {
+                      "type": "boolean"
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "county",
+                              "county-borough",
+                              "borough-or-urban-district"
+                            ]
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "electorate": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "votesCast": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "poll": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "turnoutPct": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "noElection": {
+                                  "type": "boolean"
+                                },
+                                "printedPercent": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "misprint": {
+                                  "type": "boolean"
+                                },
+                                "note": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "electorate",
+                                "votesCast",
+                                "poll",
+                                "turnoutPct",
+                                "noElection",
+                                "printedPercent",
+                                "misprint",
+                                "note"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "rows"
+                        ]
+                      }
+                    },
+                    "totals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "what": {
+                            "type": "string"
+                          },
+                          "electorate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "votesCast": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "poll": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "what",
+                          "electorate",
+                          "votesCast",
+                          "poll"
+                        ]
+                      }
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "year",
+                    "publisher",
+                    "title",
+                    "where",
+                    "url",
+                    "licence",
+                    "licenceUrl",
+                    "pollBasis",
+                    "turnoutBasis",
+                    "votesCast",
+                    "groups",
+                    "totals",
+                    "notes"
+                  ]
                 }
               },
               "required": [
@@ -797,6 +1262,84 @@
                   "citations"
                 ]
               }
+            },
+            "literature": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "electionKey": {
+                    "type": "string"
+                  },
+                  "seq": {
+                    "type": "number"
+                  },
+                  "constituency": {
+                    "type": "string"
+                  },
+                  "literature": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "published": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "kind": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "archive": {
+                          "type": "string"
+                        },
+                        "candidates": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "personId"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "url",
+                        "candidates"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "electionKey",
+                  "seq",
+                  "constituency",
+                  "literature"
+                ]
+              }
             }
           },
           "required": [
@@ -920,6 +1463,61 @@
                   "checkNote",
                   "accessed",
                   "urlDead"
+                ]
+              }
+            },
+            "literature": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "published": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "archive": {
+                    "type": "string"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "personId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "personId"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "url",
+                  "candidates"
                 ]
               }
             }
@@ -1050,6 +1648,61 @@
                   "urlDead"
                 ]
               }
+            },
+            "literature": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "published": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "archive": {
+                    "type": "string"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "personId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "personId"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "url",
+                  "candidates"
+                ]
+              }
             }
           },
           "required": [
@@ -1134,6 +1787,61 @@
                   "contests",
                   "archiveUrl",
                   "urlDead"
+                ]
+              }
+            },
+            "literature": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "published": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "archive": {
+                    "type": "string"
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "personId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "personId"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "url",
+                  "candidates"
                 ]
               }
             }
@@ -1374,6 +2082,18 @@
                             "null"
                           ]
                         },
+                        "partyId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "partyName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "seats": {
                           "type": [
                             "number",
@@ -1480,6 +2200,25 @@
                   "reason"
                 ]
               }
+            },
+            "shareAlike": {
+              "type": "object",
+              "properties": {
+                "licence": {
+                  "type": "string"
+                },
+                "contests": {
+                  "type": "number"
+                },
+                "json": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "licence",
+                "contests",
+                "json"
+              ]
             },
             "contests": {
               "type": "array",
@@ -1617,6 +2356,9 @@
                   "sha256": {
                     "type": "string"
                   },
+                  "licence": {
+                    "type": "string"
+                  },
                   "rows": {
                     "type": "number"
                   }
@@ -1627,6 +2369,109 @@
                   "sha256"
                 ]
               }
+            },
+            "shareAlike": {
+              "type": "object",
+              "properties": {
+                "licence": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "credit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "url",
+                    "credit"
+                  ]
+                },
+                "attribution": {
+                  "type": "object",
+                  "properties": {
+                    "credits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "statements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "credits",
+                    "statements"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "licence": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "bulk": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "bytes": {
+                        "type": "number"
+                      },
+                      "sha256": {
+                        "type": "string"
+                      },
+                      "licence": {
+                        "type": "string"
+                      },
+                      "rows": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "bytes",
+                      "sha256"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "licence",
+                "attribution",
+                "sources",
+                "bulk"
+              ]
             },
             "elections": {
               "type": "array",
@@ -1657,6 +2502,9 @@
                   "contests": {
                     "type": "number"
                   },
+                  "shareAlike": {
+                    "type": "number"
+                  },
                   "withheld": {
                     "type": "number"
                   },
@@ -1677,6 +2525,7 @@
                   "bodySlug",
                   "date",
                   "contests",
+                  "shareAlike",
                   "withheld",
                   "files"
                 ]
@@ -1691,6 +2540,7 @@
             "baseUrl",
             "totals",
             "bulk",
+            "shareAlike",
             "elections"
           ]
         }
@@ -1740,6 +2590,40 @@
                   "county",
                   "ed",
                   "district"
+                ]
+              }
+            },
+            "areas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "contests": {
+                    "type": "number"
+                  },
+                  "bodies": {
+                    "type": "number"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "firstYear": {
+                    "type": "number"
+                  },
+                  "lastYear": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "slug",
+                  "name",
+                  "contests"
                 ]
               }
             },
@@ -1917,6 +2801,40 @@
                   "county",
                   "ed",
                   "district"
+                ]
+              }
+            },
+            "areas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "contests": {
+                    "type": "number"
+                  },
+                  "bodies": {
+                    "type": "number"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "firstYear": {
+                    "type": "number"
+                  },
+                  "lastYear": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "slug",
+                  "name",
+                  "contests"
                 ]
               }
             },
@@ -2542,6 +3460,12 @@
                   "contestSlug": {
                     "type": "string"
                   },
+                  "nameAsPrinted": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "party": {
                     "type": [
                       "string",
@@ -2564,6 +3488,24 @@
                     "type": "boolean"
                   },
                   "colour": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "partyAsPrinted": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "partyId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "partyName": {
                     "type": [
                       "string",
                       "null"
@@ -3889,6 +4831,42 @@
                   },
                   "noes": {
                     "type": "integer"
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "publisher": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "page": {
+                          "type": "string"
+                        },
+                        "citation": {
+                          "type": "string"
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "title"
+                      ]
+                    }
                   }
                 },
                 "required": [
@@ -3930,6 +4908,126 @@
             "total",
             "divisions",
             "years"
+          ]
+        }
+      },
+      "terms": {
+        "when": {
+          "view": "terms"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "terms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "house": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "pollingDay": {
+                    "type": "string"
+                  },
+                  "election": {
+                    "type": "string"
+                  },
+                  "firstMeeting": {
+                    "type": "string"
+                  },
+                  "dissolution": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "dissolutionFrom": {
+                    "type": "string"
+                  },
+                  "openingDivisions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "division": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "debate": {
+                          "type": "string"
+                        },
+                        "question": {
+                          "type": "string"
+                        },
+                        "outcome": {
+                          "type": "string"
+                        },
+                        "ta": {
+                          "type": "integer"
+                        },
+                        "nil": {
+                          "type": "integer"
+                        },
+                        "staon": {
+                          "type": "integer"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "division",
+                        "date",
+                        "outcome",
+                        "ta",
+                        "nil",
+                        "staon"
+                      ]
+                    }
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "house",
+                  "name",
+                  "firstMeeting",
+                  "dissolution",
+                  "citations"
+                ]
+              }
+            }
+          },
+          "required": [
+            "body",
+            "name",
+            "terms"
           ]
         }
       },
@@ -3989,6 +5087,42 @@
             },
             "votes": {
               "type": "array"
+            },
+            "citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "title"
+                ]
+              }
             }
           },
           "required": [

@@ -14,7 +14,7 @@ import { ensureUniqueSlugs, normalizeArray, compactObject, slugify } from './bro
 import { readJson, writeJson } from './browse-indexes/json-io.mjs';
 import { readThumbnailManifest } from './browse-indexes/thumbnails.mjs';
 import { buildMaps, buildMapClassInfo } from './browse-indexes/maps.mjs';
-import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness } from './browse-indexes/elections.mjs';
+import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness, readCouncilStatistics } from './browse-indexes/elections.mjs';
 import { buildFeatureGroups } from './browse-indexes/features.mjs';
 import { buildParties, addListFacets } from './browse-indexes/parties.mjs';
 import { buildPersons } from './browse-indexes/persons.mjs';
@@ -116,6 +116,8 @@ function main() {
   elections = [...parentElections, ...niLocalGroupRecords, ...electionResultEntries];
   applyGazetteElectionExtras(parentElections, electionResultEntries);
   applyRoundCompleteness(parentElections, electionResultEntries);
+  // The Department of Housing's council statistics, on the detail only (not the list cards).
+  const councilStatistics = readCouncilStatistics(parentElections);
   const featureGroups = buildFeatureGroups(spatialIndex, maps, parentElections);
   const { parties, partyDetails, partyNames, folds: partyFolds } = buildParties(partyIds, electionDetails);
   reportPartyLabelFolds(partyFolds);
@@ -240,6 +242,7 @@ function main() {
       : rawMapsById.get(/** @type {string} */ (record.id))   // a map record has its id
   }));
   writeDetailFiles('elections', [...parentElections, ...niLocalGroupRecords], (record) => ({
+    councilStatistics: councilStatistics.get(/** @type {string} */ (record.key)),
     rawMetadata: compactObject({
       manifest: rawElectionsByKey.get(record.parentElectionKey || record.key),
       result: record.resultMetadata || null,

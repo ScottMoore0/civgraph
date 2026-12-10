@@ -230,6 +230,43 @@ export interface ElectionsDetailAnswer {
     areaResults?: {
       [key: string]: unknown;
     };
+    councilStatistics?: {
+      year: number;
+      publisher: string;
+      title: string;
+      where: string | null;
+      url: string;
+      licence: string;
+      licenceUrl: string;
+      pollBasis: "valid-poll" | "as-given";
+      turnoutBasis: "votes-cast" | "valid-poll" | "as-given";
+      votesCast: boolean;
+      groups: Array<{
+        kind: "county" | "county-borough" | "borough-or-urban-district";
+        rows: Array<{
+          name: string;
+          electorate: number | null;
+          votesCast: number | null;
+          poll: number | null;
+          turnoutPct: number | null;
+          noElection: boolean;
+          printedPercent: number | null;
+          misprint: boolean;
+          note: string | null;
+          [key: string]: unknown;
+        }>;
+        [key: string]: unknown;
+      }>;
+      totals: Array<{
+        what: string;
+        electorate: number | null;
+        votesCast: number | null;
+        poll: number | null;
+        [key: string]: unknown;
+      }>;
+      notes: string[];
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;
