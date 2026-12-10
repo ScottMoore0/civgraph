@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { COUNCIL_STATS_TEXT, councilStatisticsHtml, turnoutSentence } from '../../site/apps/elections/lib/council-statistics.js';
-import { councilStatisticsByElection } from '../../packages/core/src/council-statistics.mjs';
+import { councilStatisticsByElection } from '@civgraph/core/council-statistics.mjs';
 
 const doc = JSON.parse(readFileSync(new URL('../../data/elections/roi-local-department-statistics.json', import.meta.url), 'utf8'));
 const byKey = councilStatisticsByElection(doc);

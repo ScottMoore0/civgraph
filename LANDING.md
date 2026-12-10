@@ -19,7 +19,7 @@ Branch `w52-local-stat-rounds`, based on main c4f24f75ed. Report: `D:/civgraph-i
 - `scripts/build/browse-indexes/elections.mjs` (`readCouncilStatistics`) and `scripts/build/build-browse-indexes.mjs`: the table goes on the election's Browse detail (`councilStatistics`), detail files only.
 - `site/apps/elections/lib/council-statistics.js` (new) and `site/apps/elections/views/election.js` (one line): the section.
 - `data/i18n/strings/elections.txt`: 20 keys, `elections.council_statistics.*`.
-- `packages/api/src/v1/contracts/v1.js`: `ELECTION_DETAIL` gains the optional `councilStatistics` (an addition). Regenerated outputs: `packages/api/schemas/v1/elections.schema.json`, `openapi.json`, `packages/types/generated/api-v1.d.ts`, `tests/functions/api-v1-contracts.baseline.json`.
+- `packages/api/src/v1/contracts/v1.js`: `ELECTION_DETAIL` gains the optional `councilStatistics` (an addition). Regenerated outputs: `packages/api/schemas/v1/elections.schema.json`, `openapi.json`, `packages/types/generated/api-v1.d.ts`, `api-v1-contracts.baseline.json`.
 - Tests: `council-statistics.test.mjs`, `elections-app-council-statistics.test.mjs` (unit), `elections-council-statistics.spec.cjs` (browser).
 - Build outputs: `data/database/sitemap-lastmod.tsv`, `site/sitemaps/browse-elections.xml` (3 lastmod lines).
 
