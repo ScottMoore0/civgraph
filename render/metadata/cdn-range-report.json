@@ -1,18 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T21:24:43.264Z",
+  "generatedAt": "2026-12-10T00:24:13.770Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 969,
-    "ok": 969,
+    "assets": 978,
+    "ok": 978,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "roi-lea-cso-2022-vector"
+      "nuts-1-2024-2027-vector",
+      "nuts-1-2003-2021-vector",
+      "nuts-1-1999-vector",
+      "nuts-1-1995-vector",
+      "nuts-2-1995-vector",
+      "nuts-3-1995-vector",
+      "nuts-1-1981-1992-vector",
+      "nuts-2-1981-1992-vector",
+      "nuts-3-1981-1992-vector"
     ],
-    "checked": 1
+    "checked": 9
   },
   "results": [
     {
@@ -12762,6 +12770,132 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-08T21:24:42.976Z"
+    },
+    {
+      "layerId": "nuts-1-1981-1992-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-1-1981-1992-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1428371",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:12.468Z"
+    },
+    {
+      "layerId": "nuts-1-1995-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-1-1995-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1424638",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:12.694Z"
+    },
+    {
+      "layerId": "nuts-1-1999-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-1-1999-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1424429",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:12.943Z"
+    },
+    {
+      "layerId": "nuts-1-2003-2021-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-1-2003-2021-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1429506",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.064Z"
+    },
+    {
+      "layerId": "nuts-1-2024-2027-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-1-2024-2027-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1078545",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.197Z"
+    },
+    {
+      "layerId": "nuts-2-1981-1992-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-2-1981-1992-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1469822",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.342Z"
+    },
+    {
+      "layerId": "nuts-2-1995-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-2-1995-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1461961",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.449Z"
+    },
+    {
+      "layerId": "nuts-3-1981-1992-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-1981-1992-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1716095",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.559Z"
+    },
+    {
+      "layerId": "nuts-3-1995-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-1995-vector.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1780004",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-10T00:24:13.666Z"
     }
   ]
 }
