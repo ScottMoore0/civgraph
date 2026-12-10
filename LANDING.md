@@ -56,7 +56,7 @@ D:/civgraph-intake/wave52-2026-12-09/r2/w52-phelim-nuts-files.tsv.
 - `node scripts/check/rules/catalogue.mjs`, `npm run test:catalogue` (55 pass), `check:vector-promote-id`, `check:polygon-labels`, tile budgets: pass.
 - `scripts/check/rules/cdn-manifest.mjs`: fails only for the nine layers (no byte-range verification until uploaded); step 3 above.
 - tests/unit/credits.test.mjs: the NUTS row's short credit is now "TÉ, OSNI, CSO, Birch". site-stats.json and the index/about figures: 724 public maps.
-- Browser: see the commit after this one for test:browser:maps.
+- `npm run test:browser:maps`: 56 passed, 1 failed: election-layout.spec.cjs:192 (a person's Election history Date menu; the candidate-history table never fills). Not a map test; this worktree has no records build (tmp/records), which that page reads. Not compared against main. The new layers cannot be looked at in a browser until their files are on R2.
 
 ## Architecture rules
 - Rules touched: R6 (maps are data in maps.json/catalogue, no code per map); R12 (new maps tested in tests/unit/nuts-layers.test.mjs); R13 (ids only added).
