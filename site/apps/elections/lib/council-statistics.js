@@ -42,6 +42,7 @@ export const COUNCIL_STATS_TEXT = Object.freeze({
   otherDays: "The year's other polling days:",
   noElectionYear: 'No election this year: {councils}.',
   unfiled: 'Not shown on any polling day, as their day is not proved by two sources: {councils}.',
+  held: '{council} is not shown on any polling day: {note}.',
 });
 
 /**
@@ -135,5 +136,6 @@ export function pollDayHtml(day, f) {
         ${others ? `<p data-poll-day-others>${esc(COUNCIL_STATS_TEXT.otherDays)} ${others}.</p>` : ''}
         ${day.noElection?.length ? `<p class="el-muted" data-poll-day-no-election>${esc(fill(COUNCIL_STATS_TEXT.noElectionYear, { councils: day.noElection.join(', ') }))}</p>` : ''}
         ${day.unfiled?.length ? `<p class="el-muted" data-poll-day-unfiled>${esc(fill(COUNCIL_STATS_TEXT.unfiled, { councils: day.unfiled.join(', ') }))}</p>` : ''}
+        ${(day.held || []).map((h) => `<p class="el-muted" data-poll-day-held>${esc(fill(COUNCIL_STATS_TEXT.held, { council: h.council, note: h.note }))}</p>`).join('')}
       </div>`;
 }

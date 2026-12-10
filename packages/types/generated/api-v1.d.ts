@@ -279,6 +279,11 @@ export interface ElectionsDetailAnswer {
         }[];
         noElection: string[];
         unfiled: string[];
+        held: {
+          council: string;
+          note: string;
+          [key: string]: unknown;
+        }[];
         [key: string]: unknown;
       };
       [key: string]: unknown;

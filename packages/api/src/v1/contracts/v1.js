@@ -119,6 +119,8 @@ const COUNCIL_STATISTICS = obj({
     otherDays: arr(obj({ key: str, date: str })),
     noElection: arr(str),
     unfiled: arr(str),
+    // Added 10 Dec 2026: a council held back for a stated reason (Dublin county borough, 1934).
+    held: arr(obj({ council: str, note: str })),
   }),
 }, ['year', 'publisher', 'title', 'where', 'url', 'licence', 'licenceUrl', 'pollBasis', 'turnoutBasis', 'votesCast', 'groups', 'totals', 'notes']);
 /** An election's Browse detail item, at the fields its pages read. */

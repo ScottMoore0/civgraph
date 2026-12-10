@@ -1329,6 +1329,24 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "held": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "council": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "council",
+                          "note"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -1336,7 +1354,8 @@
                     "sources",
                     "otherDays",
                     "noElection",
-                    "unfiled"
+                    "unfiled",
+                    "held"
                   ]
                 }
               },

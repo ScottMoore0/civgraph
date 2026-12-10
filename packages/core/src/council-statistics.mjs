@@ -165,7 +165,8 @@ export function councilStatisticsByElection(doc) {
  * other days, the councils that had no election that year, and those whose day is not filed.
  * @typedef {{
  *   date: string, sources: Array<{ cite: string, url: string | null }>,
- *   otherDays: Array<{ key: string, date: string }>, noElection: string[], unfiled: string[]
+ *   otherDays: Array<{ key: string, date: string }>, noElection: string[], unfiled: string[],
+ *   held?: Array<{ council: string, note: string }>
  * }} PollDay
  * @typedef {CouncilStatistics & { pollDay?: PollDay }} DayStatistics
  */
@@ -203,8 +204,14 @@ export function pollDayRounds(doc, datesDoc) {
     }
     const days = [...byDate.keys()].sort();
     const noElection = round.rows.filter((r) => r.noElection).map((r) => r.name);
-    const unfiled = round.rows.filter((r) => !r.noElection && byId.get(councilId(r))?.status !== 'settled')
-      .map((r) => (r.kind === 'county-borough' ? `${r.name} county borough` : r.name));
+    /** @param {StatisticsRow} r */
+    const label = (r) => (r.kind === 'county-borough' ? `${r.name} county borough` : r.name);
+    // A council "held" back for a reason other than its day (e.g. Dublin 1934: no election that
+    // year) is named with that reason rather than in the not-proved list (owner, 10 Dec 2026).
+    const isHeld = (/** @type {StatisticsRow} */ r) => byId.get(councilId(r))?.status === 'held' && !!byId.get(councilId(r))?.note;
+    const unfiled = round.rows.filter((r) => !r.noElection && !isHeld(r) && byId.get(councilId(r))?.status !== 'settled').map(label);
+    const held = round.rows.filter((r) => !r.noElection && isHeld(r))
+      .map((r) => ({ council: label(r), note: String(byId.get(councilId(r))?.note) }));
     for (const date of days) {
       const rows = /** @type {StatisticsRow[]} */ (byDate.get(date));
       const ids = [...new Set(rows.flatMap((r) => byId.get(councilId(r))?.sources || []))];
@@ -224,6 +231,7 @@ export function pollDayRounds(doc, datesDoc) {
             otherDays: days.filter((d) => d !== date).map((d) => ({ key: pollDayKey(d), date: d })),
             noElection,
             unfiled,
+            ...(held.length ? { held } : {}),
           },
         },
       });
