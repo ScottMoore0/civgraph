@@ -22,11 +22,22 @@ descriptions and source lists, word for word, credited to him.
   links, "Sources:" lists), `map-description-match.mjs` (headings to rows and maps, only exact or
   unambiguous matches), `import-map-descriptions.mjs` (the importer; re-runnable, replaces what an
   earlier run wrote): `node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file> [--write] [--report <dir>]`.
-- `scripts/build/catalogue/build-catalogue.mjs`: a map's description is built into its catalogue
-  record as `about`, credited like the rows' ("Description: Phelim Birch"). catalogue.json grows by
-  about 193 KB (27 KB gzipped).
+- `scripts/build/catalogue/build-catalogue.mjs`: writes a new document, `data/catalogue/map-about.json`
+  (200 KB, 27 KB gzipped): each map's description, credited like the rows' ("Description: Phelim
+  Birch"), and the rows' source lists. catalogue.json is byte for byte main's: /maps/'s first load
+  (pane-core) does not grow (74.83% of the whole, as on main).
+- Loaded on demand (coordinator, option (b)): `/_api/catalogue?view=map-about`, like ?view=contests:
+  stored by the records load (`packages/loader/src/ingest-maps.mjs` MAP_SOURCES.documents), named in
+  `CATALOGUE_VIEWS` (`packages/api/src/handlers/_maps.js`), a v1 contract variant `map-about`
+  (contracts baseline, schemas, openapi and `packages/types/generated/api-v1.d.ts` regenerated; the
+  records fixture records-mini.jsonl gains the document, cut as its builder cuts). The pane asks for
+  it when a map's Details page first opens (`CatalogueNext.ensureMapAbout`, `flag.js`
+  CATALOGUE_MAP_ABOUT_URL) and keeps it; until it comes the page shows "Loading..." (an existing
+  string); if it fails the page shows the row's description and nothing more, and the next Details
+  page asks again.
 - `scripts/check/rules/catalogue.mjs`: a map description names a catalogue map, has words or
-  sources, its links are http(s), a source's map exists, and it is built.
+  sources, its links are http(s), a source's map exists, and it is built into map-about.json; a
+  row's sources are built there too, and catalogue.json carries none.
 - Details page (`packages/map/src/ui/map-details.js`, `catalogue/index.js` `mapAboutHtml`,
   `catalogue/view-maps.js` `mapAboutHtml`/`sourcesHtml`/`wordsHtml`, `styles.js`): under the row's
   description, the map's own (headed by its name in the row), its numbered sources and the credit.
@@ -40,41 +51,40 @@ descriptions and source lists, word for word, credited to him.
 - `data/database/status.json`, `site/pages/status.html`: regenerated (check:status asked for it).
 
 ## Tests and results
-- New: phelim-map-descriptions.test.mjs (7 pass), map-descriptions.spec.cjs (2 pass).
-- `npm run rebuild` in a build slot: catalogue build and catalogue:check OK, bundle OK, records-again,
-  records-check OK.
-- check:architecture: clean against the baseline. Strict pipeline typecheck OK. test:intake 122 pass.
-- test:catalogue: 55 unit pass; 106 browser pass, 0 fail.
-- check:fast: 1 failure caused by this branch, NOT fixed here, for a decision:
-  catalogue-pane-split.test.mjs "the core ... is a third smaller" asserts /maps/'s first-load core is
-  under 75% of the pane document. Main is at 74.83%; the map descriptions add 193 KB (27 KB gzipped)
-  to the core, 76.48%. Either the owner accepts the larger first load (the assertion becomes a byte
-  budget or a higher ratio) or a follow-up serves map descriptions as a third pane document read when
-  a Details page opens. The test was not changed.
+- New: phelim-map-descriptions.test.mjs (7 pass), map-descriptions.spec.cjs (4 pass: M01-M02 the
+  descriptions, sources, links and credit; M03 the first load of /maps/ does not ask for
+  ?view=map-about, the first Details page asks once and shows "Loading..." until it comes, the next
+  draws at once; M04 a failed answer leaves the row's description, no loading line, no error).
+- `npm run rebuild` in a build slot: catalogue build and check OK, bundle OK, records (32,944 files,
+  with map-about.json) OK, records-check OK.
+- check:fast: CHECKS OK, 88 steps, catalogue-pane-split.test.mjs included (unchanged, 75% ratio).
+- test:catalogue: 55 unit pass; 108 browser pass, 0 fail.
+- api-v1-contracts.test.mjs and maps.test.mjs pass (fixture and records build answer ?view=map-about).
+- check:architecture: clean against the baseline. test:intake 122 pass.
 - Screens: `D:/civgraph-intake/wave52-2026-12-09/screens/w52-phelim-map-descriptions/`.
 
 ## Lander's actions
-1. Settle the pane-size test above first (it fails on this branch).
-2. Merge; `npm run rebuild` (catalogue, bundle, checks). catalogue.json is rebuilt from
+1. Merge; `npm run rebuild` (catalogue, bundle, checks). catalogue.json is rebuilt from
    descriptions.json, so a main whose catalogue moved on only needs the rebuild.
-3. Owner decisions before anything else is imported (report): the credit of the 47 held texts and
+2. Owner decisions before anything else is imported (report): the credit of the 47 held texts and
    3 row source lists under the Scott Moore rows; the unmatched table; whether to email Phelim the
    proposed changes listed in the report.
-4. Publish only on the owner's word.
+3. Publish only on the owner's word: the publish's records load stores map-about.json in D1;
+   until then the live API answers ?view=map-about with 404 and Details pages show no map description.
 
 ## Architecture rules
 - Rules touched: R1 (new files in scripts/ingest/idb-phelim, the scripts unit; node:* only in the
-  importer), R4 (the Details page reads the catalogue document it already has; no new fetch), R6
+  importer), R4 (the catalogue pane fetches ?view=map-about itself, as it fetches ?view=contests; the API reads the stored document through the storage adapter), R6
   (no vocabulary literals), R10 (the one new interface pattern keyed), R11 (the new scripts join
   tsconfig.pipeline-strict; the view code stays in its checked config), R12 (reader, matcher and
-  rendering pure, with unit tests; the Details page has a browser spec), R13 (addition only:
-  catalogue.json gains `about` on map records; no URL or id changed)
+  rendering pure, with unit tests; the Details page has a browser spec), R13 (addition only: a new
+  view and v1 contract variant, baseline extended; catalogue.json unchanged; no URL or id changed)
 - Exceptions added: none; baseline entries added: none
 - check:architecture: new findings 0; baseline unchanged
 - R2 no copies: yes (the importer's small zip reader is its own; no package has one)
 - R3 real seams, no new dependencies: yes (node:zlib, no zip package)
 - R4 one data door: yes
-- R8 cleanup beyond listeners (maps, workers, timers): yes (the source links' listeners are on elements of the Details page, replaced with it)
+- R8 cleanup beyond listeners (maps, workers, timers): yes (one delegated listener on the description box, replaced with the page; a late answer for a page no longer shown is dropped)
 - R10 text keyed: yes ("Sources ({name})"; "Sources" and "Description: {name}" were keyed)
 - R12 logic pure and tested: yes
 - New sources recorded in the holdings list: none used (Phelim's document is the one the site's descriptions already come from)

@@ -82,8 +82,6 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
   licence?: string;
   orders?: CatalogueOrder[];
   ordersSource?: string;
-  /** the map's own description and sources (descriptions.json `maps`), shown on its Details page */
-  about?: CatalogueAbout;
 }
 
 /** An edition, version or council map of a row. */
@@ -286,4 +284,16 @@ export interface CatalogueApp {
   dismissMobileCatalogueAfterLoad?(label: string): void;
   buildLayerShareUrl?(mapId: string): string;
   getLoadedLayerIds?(): string[];
+}
+
+/**
+ * The maps' own descriptions and the rows' source lists (data/catalogue/map-about.json,
+ * /_api/catalogue?view=map-about), which a map's Details page asks for when it opens.
+ */
+export interface CatalogueMapAboutDocument {
+  schemaVersion: number;
+  /** map id -> its own description and numbered sources (descriptions.json `maps`), credited */
+  maps: Record<string, CatalogueAbout>;
+  /** row (series) id -> the source lists under the row's heading */
+  rows: Record<string, CatalogueSourceGroup[]>;
 }

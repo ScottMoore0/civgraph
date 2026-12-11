@@ -7021,7 +7021,7 @@
       "get": {
         "operationId": "catalogue",
         "summary": "The map catalogue",
-        "description": "The answer of /_api/catalogue, which stays as an alias. Variants: pane (view=pane); pane-core (view=pane-core); contests (view=contests); places (view=places); people (view=people); agent (view=agent); record-by-id (id=…); record-by-slug (slug=…); category (category=…); document (the default).",
+        "description": "The answer of /_api/catalogue, which stays as an alias. Variants: pane (view=pane); pane-core (view=pane-core); contests (view=contests); map-about (view=map-about); places (view=places); people (view=people); agent (view=agent); record-by-id (id=…); record-by-slug (slug=…); category (category=…); document (the default).",
         "parameters": [
           {
             "name": "id",
@@ -7140,6 +7140,33 @@
                       "required": [
                         "schemaVersion",
                         "contestIndex"
+                      ]
+                    },
+                    {
+                      "title": "map-about (view=map-about)",
+                      "description": "The maps' own descriptions and sources and the rows' source lists (read when a map's Details page opens)",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "maps": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object"
+                          }
+                        },
+                        "rows": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "maps",
+                        "rows"
                       ]
                     },
                     {

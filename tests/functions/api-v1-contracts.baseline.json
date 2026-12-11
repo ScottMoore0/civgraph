@@ -5751,6 +5751,36 @@
           ]
         }
       },
+      "map-about": {
+        "when": {
+          "view": "map-about"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number"
+            },
+            "maps": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object"
+              }
+            },
+            "rows": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array"
+              }
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "maps",
+            "rows"
+          ]
+        }
+      },
       "places": {
         "when": {
           "view": "places"

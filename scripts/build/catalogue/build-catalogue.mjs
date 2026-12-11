@@ -17,6 +17,9 @@
  *   data/catalogue/catalogue.json          what the pane loads: arrangement + derived fields
  *   data/catalogue/places.json             place names -> maps, loaded when a search needs it
  *   data/catalogue/people.json             everyone who stood, for person search, loaded likewise
+ *   data/catalogue/map-about.json          the maps' own descriptions and the rows' source lists
+ *                                          (descriptions.json `maps`, rows' `sources`), loaded when a
+ *                                          Details page opens, so /maps/'s first load stays as it was
  *
  * Nothing the pane shows is typed twice. A series' years come from its maps' dates, its
  * jurisdiction from its scope, an edition's label from its date, a thumbnail only from a file
@@ -81,7 +84,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   bounds?: number[], features?: number, geometry?: string, description?: string, note?: string,
  *   orders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[], ordersSource?: unknown, licence?: string,
  *   download?: boolean, kind?: string, keywords?: string[], color?: string, parts?: Labelled[], years?: number[],
- *   counties?: Labelled[], unit?: string, about?: unknown
+ *   counties?: Labelled[], unit?: string
  * }} MapOut
  */
 /** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt }} Member */
@@ -353,11 +356,6 @@ function addMap(id) {
   const drawn = layer || defaultVariantLayer(m);
   if (drawn?.geometryType) rec.geometry = drawn.geometryType;
   if (m.description) rec.description = formatDatesInText(String(m.description)).slice(0, 600);
-  // The map's own description and numbered sources from Phelim Birch's document (descriptions.json
-  // `maps`), word for word, credited like the rows' (owner, 10 Dec 2026); its `row` and `heading`
-  // say where in his document it stands and are not shown.
-  const own = descriptions.maps?.[id];
-  if (own) rec.about = describedBy({ text: own.text, ...(own.sources ? { sources: own.sources } : {}) });
   // The note on what changed since the edition before: whole up to NOTE_LIMIT characters, else
   // cut at the end of a sentence (Phelim Birch's review, #5: notes stopped mid-word at 300).
   if (m.changeNote) rec.note = cutNote(m.changeNote, NOTE_LIMIT);
@@ -440,6 +438,11 @@ function kindOf(s, recs) {
 
 /** @type {SeriesOut[]} */
 const seriesOut = [];
+// What a map's Details page adds when it opens (data/catalogue/map-about.json): each map's own
+// description and numbered sources from Phelim Birch's document (descriptions.json `maps`), word
+// for word, credited like the rows' (owner, 10 Dec 2026), and each row's source lists.
+/** @type {{ schemaVersion: number, maps: Record<string, unknown>, rows: Record<string, unknown> }} */
+const aboutDoc = { schemaVersion: 1, maps: {}, rows: {} };
 /** @type {Set<string>} */
 const slugsSeen = new Set();
 for (const s of source.series) {
@@ -595,7 +598,13 @@ for (const s of source.series) {
   const alt = altNames(entry, { irishNames: ALT.irishNames, mapIrish: (id) => ALT.overlay[id]?.ga, oldIds: ALT.oldIds.get(s.id) || [], subjectIds: ALT.subjectIds });
   if (alt.length) entry.alt = alt;
   if (s.description) entry.description = s.description;
-  if (descriptions.rows?.[s.id]) entry.about = describedBy(descriptions.rows[s.id]);
+  // A row's source lists are not in the pane: they go with the maps' descriptions (map-about.json).
+  const rowAbout = descriptions.rows?.[s.id];
+  if (rowAbout) {
+    const { sources: rowSources, ...shown } = /** @type {{ sources?: unknown }} */ (rowAbout);
+    entry.about = describedBy(shown);
+    if (rowSources) aboutDoc.rows[s.id] = rowSources;
+  }
   seriesOut.push(entry);
 }
 for (const sub of source.subjects) for (const id of sub.toBeAdded || []) addMap(id);
@@ -894,8 +903,13 @@ const catalogue = {
   seriesRedirects: source.seriesRedirects || {},
 };
 const placesDoc = { schemaVersion: 1, maps: placeMaps, places };
+// A map's description goes in only when the map is in the pane (its `row` and `heading` say where
+// in his document it stands and are not shown).
+for (const [id, own] of Object.entries(descriptions.maps || {})) {
+  if (out.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.sources ? { sources: own.sources } : {}) });
+}
 /** @type {[string, unknown][]} */
-const files = [['data/catalogue/catalogue.json', catalogue], ['data/catalogue/places.json', placesDoc]];
+const files = [['data/catalogue/catalogue.json', catalogue], ['data/catalogue/places.json', placesDoc], ['data/catalogue/map-about.json', aboutDoc]];
 if (peopleDoc) files.push(['data/catalogue/people.json', peopleDoc]);
 let stale = false;
 for (const [p, doc] of files) {

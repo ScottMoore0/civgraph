@@ -225,6 +225,7 @@ export const CATALOGUE_CSS = `
 .cn-about__list li { margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; }
 .cn-about__num { color: var(--cn-muted, var(--color-text-muted)); }
 .cn-about--map { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cn-line, var(--color-border)); }
+.cn-about__loading { margin: 8px 0 0; font-size: 12.5px; color: var(--cn-muted, var(--color-text-muted)); }
 /* A map's own description, at the head of its facts in the opened row (view-maps.js mapDescriptionHtml). */
 .cn-mapdesc { font-size: 13px; line-height: 1.5; color: var(--cn-text); max-width: 68ch; }
 .cn-mapdesc p { margin: 0 0 6px; }

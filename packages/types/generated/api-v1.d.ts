@@ -1600,6 +1600,20 @@ export interface CatalogueContestsAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/catalogue (view=map-about): The maps' own descriptions and sources and the rows' source lists (read when a map's Details page opens) */
+export interface CatalogueMapAboutAnswer {
+  schemaVersion: number;
+  maps: {
+    [key: string]: {
+      [key: string]: unknown;
+    };
+  };
+  rows: {
+    [key: string]: unknown[];
+  };
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/catalogue (view=places): The catalogue's places */
 export interface CataloguePlacesAnswer {
   schemaVersion: number;
@@ -2525,6 +2539,7 @@ export interface V1Routes {
       pane: CataloguePaneAnswer;
       "pane-core": CataloguePaneCoreAnswer;
       contests: CatalogueContestsAnswer;
+      "map-about": CatalogueMapAboutAnswer;
       places: CataloguePlacesAnswer;
       people: CataloguePeopleAnswer;
       agent: CatalogueAgentAnswer;

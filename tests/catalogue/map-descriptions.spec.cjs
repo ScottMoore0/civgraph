@@ -1,6 +1,7 @@
 // Phelim Birch's per-map descriptions and numbered sources on a map's Details page, under its row's,
 // credited "Description: Phelim Birch" (owner, 10 Dec 2026). The texts are his, word for word, from
 // data/catalogue/descriptions.json `maps`; a source that is another Civgraph map opens its page.
+// They are not in /maps/'s first load: the first Details page asks for them (?view=map-about).
 const { test, expect } = require('../browser/helpers/no-tile-network.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -57,6 +58,47 @@ test('M02 the NUTS maps published on 9 Dec and the electoral divisions carry the
   const none = 'habitat-heath';
   expect(descriptions.maps[none]).toBeUndefined();
   await openDetails(page, none);
+  await expect(page.locator('#catalogueDetailView [data-map-about-loading]')).toHaveCount(0);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__description .cn-about')).toHaveCount(1);
   await expect(page.locator('#catalogueDetailView [data-map-about]')).toHaveCount(0);
+});
+
+const ABOUT = '**/_api/catalogue?view=map-about*';
+
+test('M03 the first load does not ask for the descriptions; the first Details page does, once, showing "Loading..." until they come', async ({ page }) => {
+  const asked = [];
+  page.on('request', (r) => { if (r.url().includes('view=map-about')) asked.push(r.url()); });
+  /** @type {() => void} */
+  let release = () => {};
+  const held = new Promise((resolve) => { release = () => resolve(undefined); });
+  await page.route(ABOUT, async (route) => { await held; await route.continue(); });
+  await page.goto('/maps/');
+  await expect.poll(() => page.evaluate(() => Boolean(window.uiController?._catalogueNext?.data)), { timeout: 45000 }).toBe(true);
+  await page.waitForLoadState('networkidle');
+  expect(asked).toEqual([]);
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('nuts-1-1995'));
+  const view = page.locator('#catalogueDetailView');
+  await expect(view.locator('[data-map-about-loading]')).toHaveText('Loading...');
+  await expect(view.locator('[data-map-about]')).toHaveCount(0);
+  release();
+  await expect(view.locator('[data-map-about]')).toContainText(words(descriptions.maps['nuts-1-1995'].text[0]));
+  await expect(view.locator('[data-map-about-loading]')).toHaveCount(0);
+  // Kept: the next Details page draws its description at once, without asking again.
+  await page.evaluate(() => window.uiController.showCatalogueDetailView('eds-1997'));
+  await expect(view.locator('[data-map-about]')).toContainText(words(descriptions.maps['eds-1997'].text[0]));
+  await expect(view.locator('[data-map-about-loading]')).toHaveCount(0);
+  expect(asked).toHaveLength(1);
+});
+
+test("M04 when the descriptions cannot be had, the Details page shows its row's description and nothing more, no error", async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.route(ABOUT, (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }));
+  await openDetails(page, 'nuts-1-1995');
+  const view = page.locator('#catalogueDetailView');
+  await expect(view.locator('[data-map-about-loading]')).toHaveCount(0);
+  await expect(view.locator('[data-map-about]')).toHaveCount(0);
+  await expect(view.locator('.catalogue-detail__description .cn-about')).toHaveCount(1);
+  await expect(view.locator('.catalogue-detail__description')).not.toContainText(/error|failed/i);
+  expect(errors).toEqual([]);
 });

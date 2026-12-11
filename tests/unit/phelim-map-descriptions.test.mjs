@@ -133,14 +133,20 @@ test('the Details page shows the words, links, numbers and credit, escaped', () 
   assert.equal(sourcesHtml(undefined), '');
 });
 
-test('the imported descriptions: maps of the catalogue, built into it with the credit; the nine NUTS maps among them', () => {
+test('the imported descriptions: maps of the catalogue, built with the credit into map-about.json and not into the first load; the nine NUTS maps among them', () => {
   const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
   const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const aboutDoc = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8'));
+  // The pane's first load carries none of it: no map description, no row source list.
+  assert.ok(Object.values(built.maps).every((/** @type {any} */ m) => !m.about), 'no map description in catalogue.json');
+  assert.ok(built.series.every((/** @type {any} */ s) => !s.about?.sources), 'no row source list in catalogue.json');
+  for (const [id, d] of Object.entries(desc.rows)) if (/** @type {any} */ (d).sources && built.series.some((/** @type {any} */ s) => s.id === id)) assert.deepEqual(aboutDoc.rows[id], /** @type {any} */ (d).sources, `row ${id}'s sources`);
   const ids = Object.keys(desc.maps || {});
   assert.ok(ids.length > 200, `${ids.length} map descriptions`);
   for (const id of ids) {
-    const about = built.maps[id]?.about;
-    assert.ok(about, `${id} is built into the catalogue`);
+    assert.ok(built.maps[id], `${id} is a map of the catalogue`);
+    const about = aboutDoc.maps[id];
+    assert.ok(about, `${id} is built into map-about.json`);
     assert.equal(about.by, 'Phelim Birch', `${id} is credited`);
     assert.deepEqual(about.text, desc.maps[id].text, `${id}: the words as imported`);
     for (const g of about.sources || []) for (const it of g.items) if (it.map) assert.ok(built.maps[it.map], `${id}: source map ${it.map} exists`);

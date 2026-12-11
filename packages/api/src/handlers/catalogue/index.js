@@ -13,6 +13,8 @@
  *                                          (data/catalogue/catalogue.json, places.json, people.json)
  *   GET /_api/catalogue?view=pane-core     the pane document without contestIndex (/maps/'s first load)
  *   GET /_api/catalogue?view=contests      { schemaVersion, contestIndex }, read when search needs it
+ *   GET /_api/catalogue?view=map-about     { schemaVersion, maps, rows }: the maps' own descriptions and
+ *                                          the rows' source lists, read when a Details page opens
  *   GET /_api/catalogue?view=agent         the slim agent index (agent/maps-index.json)
  *
  * The document shape is the one dataService already expects, so its 68 synchronous readers of

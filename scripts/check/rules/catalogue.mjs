@@ -266,13 +266,20 @@ if (existsSync(peoplePath)) {
   };
   for (const [id, d] of Object.entries(desc.rows || {})) { if (!seriesIds.has(id)) fail(`descriptions: row ${id} is not a catalogue series`); checkOne(`row ${id}`, d); checkSources(`row ${id}`, /** @type {{ sources?: unknown }} */ (d).sources); }
   // A map's own description (descriptions.json `maps`): a map of the catalogue, its paragraphs, its
-  // sources, at least one of the two; built into its record as `about`.
+  // sources, at least one of the two; built into map-about.json, which a Details page loads when
+  // it opens, with the rows' source lists (and nothing of them left in the pane's first load).
+  const aboutPath = 'data/catalogue/map-about.json';
+  /** @type {{ maps?: Record<string, unknown>, rows?: Record<string, unknown> }} */
+  const aboutDoc = existsSync(path.join(ROOT, aboutPath)) ? read(aboutPath) : {};
+  if (!existsSync(path.join(ROOT, aboutPath)) && (Object.keys(desc.maps || {}).length || Object.values(desc.rows || {}).some((d) => /** @type {{ sources?: unknown }} */ (d).sources))) fail(`${aboutPath} is missing (run build-catalogue.mjs)`);
+  for (const [id, d] of Object.entries(desc.rows || {})) if (/** @type {{ sources?: unknown }} */ (d).sources && seriesIds.has(id) && !aboutDoc.rows?.[id]) fail(`descriptions: row ${id}'s sources are not built into ${aboutPath} (run build-catalogue.mjs)`);
+  for (const s of /** @type {{ id: string, about?: { sources?: unknown } }[]} */ (built.series || [])) if (s.about?.sources) fail(`catalogue.json: row ${s.id} carries its source lists, which belong in ${aboutPath}`);
   for (const [id, d] of Object.entries(/** @type {Record<string, { text?: unknown[], sources?: unknown }>} */ (desc.maps || {}))) {
     if (!built.maps[id]) fail(`descriptions: map ${id} is not a map of the catalogue`);
     if (!Array.isArray(d?.text) || !d.text.every(wordsOk)) fail(`descriptions: map ${id} has a paragraph with no words`);
     if (!d?.text?.length && !d?.sources) fail(`descriptions: map ${id} has neither text nor sources`);
     checkSources(`map ${id}`, d?.sources);
-    if (built.maps[id] && !/** @type {{ about?: unknown }} */ (built.maps[id]).about) fail(`descriptions: map ${id} is not built into the catalogue (run build-catalogue.mjs)`);
+    if (built.maps[id] && !aboutDoc.maps?.[id]) fail(`descriptions: map ${id} is not built into ${aboutPath} (run build-catalogue.mjs)`);
   }
   for (const [key, d] of Object.entries(desc.elections || {})) { if (!electionKeys.has(key)) fail(`descriptions: election ${key} does not exist`); checkOne(`election ${key}`, d); }
   for (const key of source.electionsHidden || []) if (!electionKeys.has(key)) fail(`electionsHidden names election ${key}, which does not exist`);

@@ -133,13 +133,18 @@ export class MapDetailsMethods {
         // measures and over which areas: catalogue/row-model.mjs ownDescription), the same text its
         // row shows when opened.
         // Then the map's own description and numbered sources from Phelim Birch's document
-        // (descriptions.json `maps`, owner 10 Dec 2026), credited, under its row's.
+        // (descriptions.json `maps`, owner 10 Dec 2026), credited, under its row's, with the row's
+        // source lists. Those are not in the first load: the first Details page asks for them
+        // (?view=map-about) and shows "Loading..." until they come, or nothing if they don't.
         const ownText = ownDescription(map);
-        const catalogueAbout = nextCatalogue ? `${this._catalogueNext?.rowAboutHtml?.(map.id) || ''}${this._catalogueNext?.mapAboutHtml?.(map.id) || ''}` : '';
+        const catalogue = nextCatalogue && !ownText ? this._catalogueNext : null;
+        const awaitingAbout = Boolean(catalogue?.ensureMapAbout && !catalogue.mapAboutLoaded);
+        const catalogueAbout = catalogue ? `${catalogue.rowAboutHtml?.(map.id) || ''}${catalogue.mapAboutHtml?.(map.id) || ''}` : '';
+        const aboutLoading = awaitingAbout ? '<p class="cn-about__loading" role="status" data-map-about-loading>Loading...</p>' : '';
         const descriptionHtml = ownText
             ? `<div class="catalogue-detail__description">${this.escapeHtml(ownText)}</div>`
             : nextCatalogue
-            ? (catalogueAbout ? `<div class="catalogue-detail__description">${catalogueAbout}</div>` : '')
+            ? (catalogueAbout || aboutLoading ? `<div class="catalogue-detail__description" data-catalogue-about>${catalogueAbout}${aboutLoading}</div>` : '')
             : (map.description ? `<div class="catalogue-detail__description">${this.escapeHtml(map.description)}</div>` : '');
 
         // Build references HTML (Wikipedia-style numbered list)
@@ -307,11 +312,23 @@ export class MapDetailsMethods {
             event.preventDefault();
             this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['statisticBoundary']));
         }));
-        // So does a source that is another Civgraph map (catalogue/view-maps.js sourcesHtml).
-        detailView.querySelectorAll('[data-detail-map]').forEach((a) => a.addEventListener('click', (event) => {
+        // So does a source that is another Civgraph map (catalogue/view-maps.js sourcesHtml), also
+        // once the descriptions have come and been drawn in.
+        const aboutBox = /** @type {HTMLElement | null} */ (detailView.querySelector('[data-catalogue-about]'));
+        aboutBox?.addEventListener('click', (event) => {
+            const a = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-detail-map]'));
+            if (!a) return;
             event.preventDefault();
-            this.showCatalogueDetailView(String(/** @type {HTMLElement} */ (a).dataset['detailMap']));
-        }));
+            this.showCatalogueDetailView(String(a.dataset['detailMap']));
+        });
+        if (aboutBox && catalogue && awaitingAbout) {
+            void catalogue.ensureMapAbout().then(() => {
+                if (!aboutBox.isConnected) return;
+                const html = `${catalogue.rowAboutHtml?.(map.id) || ''}${catalogue.mapAboutHtml?.(map.id) || ''}`;
+                if (html) aboutBox.innerHTML = html;
+                else aboutBox.remove();
+            });
+        }
 
         const ranks = /** @type {HTMLDetailsElement | null} */ (detailView.querySelector('[data-statistic-ranks]'));
         if (ranks && statistic) ranks.addEventListener('toggle', () => { if (ranks.open) fillStatisticRanks(ranks, statistic); });
