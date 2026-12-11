@@ -28,10 +28,37 @@ export interface CatalogueOrder {
   purposes?: Array<[string, string]>;
 }
 
-/** What a row or an election is (data/catalogue/descriptions.json): its paragraphs, then its links. */
+/** A stretch of a description's words, with the address it links to where it is a link. */
+export interface CatalogueSegment {
+  text: string;
+  url?: string;
+}
+
+/** A paragraph, or a source's words: text, or text with links (Phelim Birch's own, as written). */
+export type CatalogueWords = string | CatalogueSegment[];
+
+/** One numbered source of a description: its number as written, its words, and the map it names. */
+export interface CatalogueSource {
+  n: string;
+  text: CatalogueWords;
+  /** the Civgraph map the source is, when the whole source names one ("Counties, 1977 (current)") */
+  map?: string;
+}
+
+/** A "Sources:" list, or a labelled one ("Sources (Ungeneralised):" has the label "Ungeneralised"). */
+export interface CatalogueSourceGroup {
+  label?: string;
+  items: CatalogueSource[];
+}
+
+/**
+ * What a row, a map or an election is (data/catalogue/descriptions.json): its paragraphs, then its
+ * links, its numbered sources (a map's, or those under a row's heading), and who wrote it.
+ */
 export interface CatalogueAbout {
-  text?: string[];
+  text?: CatalogueWords[];
   links?: Array<{ url: string; label: string }>;
+  sources?: CatalogueSourceGroup[];
   /** who wrote it (descriptions.json `author`), credited under it */
   by?: string;
 }
@@ -257,4 +284,16 @@ export interface CatalogueApp {
   dismissMobileCatalogueAfterLoad?(label: string): void;
   buildLayerShareUrl?(mapId: string): string;
   getLoadedLayerIds?(): string[];
+}
+
+/**
+ * The maps' own descriptions and the rows' source lists (data/catalogue/map-about.json,
+ * /_api/catalogue?view=map-about), which a map's Details page asks for when it opens.
+ */
+export interface CatalogueMapAboutDocument {
+  schemaVersion: number;
+  /** map id -> its own description and numbered sources (descriptions.json `maps`), credited */
+  maps: Record<string, CatalogueAbout>;
+  /** row (series) id -> the source lists under the row's heading */
+  rows: Record<string, CatalogueSourceGroup[]>;
 }

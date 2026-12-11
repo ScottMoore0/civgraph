@@ -48,6 +48,9 @@ export const initialCatalogueRoute = () => INITIAL;
 // answers the whole document.
 export const CATALOGUE_DATA_URL = '/_api/catalogue?view=pane-core';
 export const CATALOGUE_CONTESTS_URL = '/_api/catalogue?view=contests';
+// The maps' own descriptions and the rows' source lists: asked for when a map's Details page
+// first opens (CatalogueNext.ensureMapAbout), never by the first load.
+export const CATALOGUE_MAP_ABOUT_URL = '/_api/catalogue?view=map-about';
 /** @type {Promise<Response> | null} */
 let prefetched = null;
 export function prefetchCatalogueData() {

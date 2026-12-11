@@ -36,6 +36,13 @@
       "summary": "The contest index of the catalogue pane: each constituency name and the elections it was contested in"
     },
     {
+      "name": "map-about",
+      "when": {
+        "view": "map-about"
+      },
+      "summary": "The maps' own descriptions and sources and the rows' source lists (read when a map's Details page opens)"
+    },
+    {
       "name": "places",
       "when": {
         "view": "places"
@@ -92,6 +99,9 @@
     },
     {
       "$ref": "#/$defs/contests"
+    },
+    {
+      "$ref": "#/$defs/map-about"
     },
     {
       "$ref": "#/$defs/places"
@@ -182,6 +192,32 @@
       "required": [
         "schemaVersion",
         "contestIndex"
+      ]
+    },
+    "map-about": {
+      "description": "The maps' own descriptions and sources and the rows' source lists (read when a map's Details page opens)",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "maps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "rows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "maps",
+        "rows"
       ]
     },
     "places": {

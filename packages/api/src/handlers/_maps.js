@@ -231,6 +231,9 @@ export const CATALOGUE_VIEWS = {
   'pane-core': PANE_CORE_DOCUMENT,
   contests: PANE_CONTESTS_DOCUMENT,
   places: 'catalogue/places.json',
+  // The maps' own descriptions and the rows' source lists, which a map's Details page asks for
+  // when it opens (build-catalogue.mjs).
+  'map-about': 'catalogue/map-about.json',
   people: 'catalogue/people.json',
   agent: 'agent/maps-index.json',
 };

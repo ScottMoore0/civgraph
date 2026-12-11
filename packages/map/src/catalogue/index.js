@@ -24,7 +24,7 @@ import { AddressGeocoder, parsePostcode } from './geocoder.js';
 import { CATALOGUE_CSS } from './styles.js';
 import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
-import { CATALOGUE_CONTESTS_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
+import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
@@ -276,6 +276,12 @@ export class CatalogueNext {
     this.placesReady = false;
     // The contest index is not in the first load (?view=pane-core): ensureContests asks for it.
     this.contestsReady = false;
+    // The maps' own descriptions and the rows' source lists (?view=map-about), not in the first
+    // load either: ensureMapAbout asks for them when a Details page opens, once.
+    /** @type {import('./catalogue-types').CatalogueMapAboutDocument | null} */
+    this.mapAbout = null;
+    /** @type {Promise<void> | undefined} */
+    this.mapAboutPromise = undefined;
     /** @type {CatalogueCompare | null} */
     this.compare = null;
     this.picking = false;
@@ -852,7 +858,42 @@ export class CatalogueNext {
   rowAboutHtml(mapId) {
     // A map in no row finds no row.
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
-    return s?.about ? MapsView.aboutHtml(s.about, { heading: s.name }) : '';
+    if (!s?.about) return '';
+    // The row's source lists come with the maps' descriptions (ensureMapAbout), on Details only.
+    const sources = this.mapAbout?.rows[s.id];
+    return MapsView.aboutHtml(sources ? { ...s.about, sources } : s.about, { heading: s.name, sources: true });
+  }
+
+  /** Whether the maps' descriptions have come (or a Details page need not wait for them). */
+  get mapAboutLoaded() {
+    return this.mapAbout !== null;
+  }
+
+  /**
+   * The maps' own descriptions and the rows' source lists (?view=map-about), which the first load
+   * leaves out: asked for when a map's Details page opens, and kept. Never rejects: a failed answer
+   * leaves the page without them, and the next Details page asks again.
+   * @returns {Promise<void>}
+   */
+  ensureMapAbout() {
+    if (this.mapAbout) return Promise.resolve();
+    this.mapAboutPromise ||= fetch(CATALOGUE_MAP_ABOUT_URL).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`map-about: ${r.status}`))))
+      .then((/** @type {import('./catalogue-types').CatalogueMapAboutDocument} */ doc) => {
+        this.mapAbout = { schemaVersion: doc.schemaVersion, maps: doc.maps || {}, rows: doc.rows || {} };
+      })
+      .catch(() => { this.mapAboutPromise = undefined; });
+    return this.mapAboutPromise;
+  }
+
+  /** The map's own description and sources (descriptions.json `maps`), for its Details page under
+   * its row's, headed by the map's name in its row; '' when it has none or they have not come. @param {string} mapId */
+  mapAboutHtml(mapId) {
+    const about = this.mapAbout?.maps[mapId];
+    if (!about) return '';
+    // A row of one map has the row's name for its map, which already heads the row's description.
+    const label = this.labelOf(mapId);
+    const row = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
+    return MapsView.mapAboutHtml(about, { heading: label === row?.name ? '' : label });
   }
 
   /** @param {FilterKey} key */

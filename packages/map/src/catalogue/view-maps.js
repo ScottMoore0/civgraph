@@ -446,15 +446,54 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
 
 /**
  * What a row or an election is (data/catalogue/descriptions.json): its paragraphs, then its links,
- * then who wrote it ("Description: Phelim Birch").
+ * then who wrote it ("Description: Phelim Birch"). The source lists under a row's heading are shown
+ * where `sources` is asked for: on a map's Details page, not in the opened row.
  * @param {CatalogueAbout | undefined} about
- * @param {{ heading?: string }} [options]
+ * @param {{ heading?: string, sources?: boolean }} [options]
  */
-export function aboutHtml(about, { heading = '' } = {}) {
+export function aboutHtml(about, { heading = '', sources = false } = {}) {
   if (!about?.text?.length) return '';
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${esc(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${by}</div>`;
+  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
+}
+
+/**
+ * A description's words as written: plain text, or text with its links (each opening in a new tab).
+ * @param {import('./catalogue-types.d.ts').CatalogueWords} words
+ */
+export function wordsHtml(words) {
+  if (typeof words === 'string') return esc(words);
+  return words.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : esc(s.text))).join('');
+}
+
+/**
+ * Numbered source lists (Phelim Birch's "Sources:" and "Sources (Ungeneralised):"), each source
+ * with the number he gave it. A source that is another Civgraph map opens that map's Details page
+ * (data-detail-map, wired by map-details.js).
+ * @param {import('./catalogue-types.d.ts').CatalogueSourceGroup[] | undefined} groups
+ */
+export function sourcesHtml(groups) {
+  if (!groups?.length) return '';
+  return groups.map((g) => `<div class="cn-about__sources"><span class="cn-about__sources-title">${esc(g.label ? `Sources (${g.label})` : 'Sources')}</span><ol class="cn-about__list">${g.items.map((it) => {
+    const words = it.map && typeof it.text === 'string'
+      ? `<a href="#detail=${encodeURIComponent(it.map)}" data-detail-map="${esc(it.map)}">${esc(it.text)}</a>`
+      : wordsHtml(it.text);
+    return `<li value="${esc(it.n)}"><span class="cn-about__num">[${esc(it.n)}]</span> ${words}</li>`;
+  }).join('')}</ol></div>`).join('');
+}
+
+/**
+ * A map's own description on its Details page (descriptions.json `maps`): its paragraphs, its
+ * sources and who wrote it, under the map's name in its row. '' when it has none. A map with sources
+ * but no paragraphs shows its sources.
+ * @param {CatalogueAbout | undefined} about
+ * @param {{ heading?: string }} [options]
+ */
+export function mapAboutHtml(about, { heading = '' } = {}) {
+  if (!about?.text?.length && !about?.sources?.length) return '';
+  const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
+  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
 }
 
 /**

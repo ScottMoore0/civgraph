@@ -6,7 +6,7 @@
  *   data/database/maps.json             -> maps, catalogue_parts
  *   render/metadata/maps-test.json      -> layers, layer_parts, layer_aliases
  *   render/metadata/feature-indexes/    -> layers.duplicates (the duplicate-feature-id sidecars)
- *   data/catalogue/{catalogue,places,people}.json, agent/maps-index.json -> document_parts (verbatim)
+ *   data/catalogue/{catalogue,places,people,map-about}.json, agent/maps-index.json -> document_parts (verbatim)
  *   data/catalogue/catalogue.json, split (core/src/catalogue-pane.mjs) -> document_parts
  *                                       'catalogue/catalogue-core.json', 'catalogue/contests.json'
  *   <browse>/maps.json, details/maps/, features.json (the Browse build) -> map_cards, feature_groups
@@ -43,6 +43,7 @@ export const MAP_SOURCES = {
     'catalogue/catalogue.json': 'data/catalogue/catalogue.json',
     'catalogue/places.json': 'data/catalogue/places.json',
     'catalogue/people.json': 'data/catalogue/people.json',
+    'catalogue/map-about.json': 'data/catalogue/map-about.json',
     'agent/maps-index.json': 'site/agent/maps-index.json',
   },
 };

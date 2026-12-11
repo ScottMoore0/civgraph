@@ -1,5 +1,6 @@
 // Phelim Birch's Irish boundary deliveries: LODs for the 25 May 2026 delivery, his per-year
-// ED build-spec notes and his Local Electoral Areas spreadsheet.
+// ED build-spec notes, his Local Electoral Areas spreadsheet, and his per-map descriptions and
+// sources (the Google Doc "Civgraph Descriptions & Sources", exported as .docx).
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
 const LOD_TARGETS = [
@@ -16,13 +17,15 @@ const LOD_TARGETS = [
 export default definePlugin({
   id: 'idb-phelim',
   title: "Phelim Birch's Irish boundary deliveries",
-  kinds: ['maps'],
+  kinds: ['maps', 'catalogue'],
   personalData: { contains: false, handling: 'none' },
   sources: [{ id: 'phelim-birch-deliveries', title: "Phelim Birch's Irish administrative boundary files and ED build-spec notes", rights: 'owner-permission', note: 'Delivered to the owner for publication on Civgraph.' }],
   inputs: {
     notesDir: { description: "the folder of Phelim's per-year ED notes from a delivery's media" },
     leaSheet: { description: "Phelim's Local Electoral Areas spreadsheet, exported as .xlsx" },
+    descriptionsDocx: { description: "Phelim's Google Doc of descriptions and sources, exported as .docx" },
   },
+  helpers: ['descriptions-docx.mjs', 'map-description-match.mjs'],
   steps: {
     'lods-20260525': {
       title: 'Write the -lod0 and -lod1 FGBs of the 25 May 2026 delivery\'s eight layers',
@@ -38,6 +41,11 @@ export default definePlugin({
       title: 'Transcribe the Local Electoral Areas spreadsheet into data/intake/2026-11-23-phelim-lea-sheet.json',
       argv: ['node', 'scripts/ingest/idb-phelim/import-lea-sheet.mjs', '{input:leaSheet}'],
       outputs: ['data/intake/2026-11-23-phelim-lea-sheet.json'],
+    },
+    'map-descriptions': {
+      title: 'Import his per-map descriptions and source lists, word for word, into data/catalogue/descriptions.json',
+      argv: ['node', 'scripts/ingest/idb-phelim/import-map-descriptions.mjs', '--docx', '{input:descriptionsDocx}', '--write'],
+      outputs: ['data/catalogue/descriptions.json'],
     },
   },
 });

@@ -37,7 +37,10 @@
     "../scripts/dev/**/*.cjs",
     "../scripts/*.mjs",
     "../tools/**/*.mjs",
-    "../packages/maps-pipeline/src/thumbnails/*.mjs"
+    "../packages/maps-pipeline/src/thumbnails/*.mjs",
+    "../scripts/ingest/idb-phelim/descriptions-docx.mjs",
+    "../scripts/ingest/idb-phelim/map-description-match.mjs",
+    "../scripts/ingest/idb-phelim/import-map-descriptions.mjs"
   ],
   "//exclude": "Gitignored local one-off scripts that the scripts/*.mjs glob would otherwise reach in a working checkout (not in the repository, so not in CI's or check:clean's export).",
   "exclude": [
