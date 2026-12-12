@@ -60,7 +60,7 @@ export default definePlugin({
     // person page shows none, occupations, office names, peerages and Privy Council swearings. After
     // 'journal-offices', whose persons it links to.
     'journal-person-facts': {
-      title: 'Load the person facts of the journal articles (reference-dates, -occupations, -offices, honours, data/offices/tenures/journal-person-facts.json)',
+      title: 'Load the person facts of the journal articles (reference-dates, -occupations, -offices with peerages, data/offices/tenures/journal-person-facts.json)',
       argv: ['python', 'scripts/ingest/facts/import_journal_person_facts.py', '--stage2', '{input:journalStage2}', '--stage3', '{input:journalStage3}',
         '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
         '--ip-links', '{input:irishParliamentLinks}', '--report', '{input:journalPersonFactsReport}', '--write'],

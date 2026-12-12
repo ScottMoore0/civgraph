@@ -76,6 +76,11 @@ test('the committed files: every journal date, occupation, office, peerage and P
     assert.match(t.citations[0].url, /^https:\/\/doi\.org\/10\./);
     assert.ok(t.matchedBy);
   }
-  const peerages = readJson('data/elections/persons/honours.json').honours.filter((h) => h.citations.some((c) => /^https:\/\/doi\.org\//.test(c.url || '') && c.fact));
-  assert.ok(peerages.every((h) => h.kind === 'peerage' && h.matchedBy && /^Created /.test(h.title)));
+  // peerages are reference offices ("Created ... (peerage of Ireland)", from its year), never honours.json,
+  // whose every entry cites Elliott & Flackes and a second source
+  const offices = Object.values(readJson('data/elections/persons/reference-offices.json').people).flat();
+  const peerages = offices.filter((/** @type {{ value: string, source: { doi?: string } }} */ r) => r.source?.doi && /^Created .* \(peerage of Ireland\)$/.test(r.value));
+  assert.ok(peerages.length > 0 && peerages.every((/** @type {{ start?: string }} */ r) => /^\d{4}$/.test(r.start ?? '')));
+  const honours = readJson('data/elections/persons/honours.json').honours;
+  assert.ok(!honours.some((/** @type {{ citations: { url?: string, fact?: string }[] }} */ h) => h.citations.some((c) => c.fact && /^https:\/\/doi\.org\//.test(c.url ?? ''))));
 });

@@ -40,7 +40,11 @@ test('HIV-01 every contest read against the volume exists, and only agreement ma
 });
 
 test('HIV-02 occupations: one cited phrase a TD, every person in the registry', () => {
-  const doc = json('data/elections/persons/reference-occupations.json');
+  const all = json('data/elections/persons/reference-occupations.json');
+  // the volume's rows only: the file also holds journal articles' occupations (w53-core-persons, 12 Dec 2026)
+  const hiv = (/** @type {{ source?: { title?: string } }} */ row) => row.source?.title === 'How Ireland Voted 2020: The End of an Era';
+  const doc = { ...all, people: Object.fromEntries(Object.entries(all.people)
+    .map(([id, rows]) => [id, /** @type {any[]} */ (rows).filter(hiv)]).filter(([, rows]) => rows.length)) };
   const ids = Object.keys(doc.people);
   assert.equal(ids.length, 159);
   for (const id of ids) {

@@ -673,21 +673,27 @@ def write_files(out, cat):
         'schemaVersion': 1,
         'description': 'Members of the Privy Council of Ireland, each from the day a journal article gives for his swearing in (the Chief Secretaries, Hughes, Irish Historical Studies 8, 1952), where Civgraph held no tenure of the office for him. The end is not given. Facts only, cited to the article and page. Written by scripts/ingest/facts/import_journal_person_facts.py. Schema: data/schemas/tenures.schema.json.',
         'tenures': sorted(tenures, key=lambda t: (t['start'], t['id']))})
+    # peerages go to the reference offices, not honours.json, whose every entry cites Elliott & Flackes
+    # and a second source; an earlier run's journal peerages are taken out of honours.json
     hon = json.load(open(HONOURS_FILE, encoding='utf-8'))
     mine = {h[3]['fact_id'] for h in out['honours']}
-    hon['honours'] = [h for h in hon['honours'] if not any(c.get('fact') in mine for c in h.get('citations') or [])]
-    have = {h['id'] for h in hon['honours']}
+    kept = [h for h in hon['honours'] if not any(c.get('fact') in mine for c in h.get('citations') or [])]
+    if len(kept) != len(hon['honours']):
+        hon['honours'] = kept
+        dump(HONOURS_FILE, hon)
+    have = {h['id'] for h in kept}
+    doc = json.load(open(OFF_FILE, encoding='utf-8'))
+    people = {pid: [x for x in rows if (x.get('source') or {}).get('fact') not in mine] for pid, rows in doc['people'].items()}
     for pid, title, y, r, ev in out['honours']:
-        hid = f'{pid}:peerage:{y}'
-        if hid in have:
+        if f'{pid}:peerage:{y}' in have:
             review[r['fact_id']]['verdict'] = 'held: a peerage of that year already'
             continue
-        have.add(hid)
-        hon['honours'].append({'id': hid, 'personId': pid, 'kind': 'peerage', 'title': f'Created {title[0].upper() + title[1:]} (peerage of Ireland)',
-                               'body': 'Irish House of Lords', 'start': y, 'startPrecision': 'year', 'end': None, 'endPrecision': None,
-                               'matchedBy': ev, 'citations': [academic(cat.work(r['fname'], r['doi_norm']), clean_page(r['page']), r['fact_id'])]})
+        have.add(f'{pid}:peerage:{y}')
+        people.setdefault(pid, []).append({'value': f'Created {title[0].upper() + title[1:]} (peerage of Ireland)', 'start': y,
+                                           'source': citation_source(cat.work(r['fname'], r['doi_norm']), clean_page(r['page']) or r['page'], r['fact_id'])})
         review[r['fact_id']]['verdict'] = 'added: peerage'
-    dump(HONOURS_FILE, hon)
+    doc['people'] = dict(sorted(((k, v) for k, v in people.items() if v), key=lambda kv: int(kv[0])))
+    dump(OFF_FILE, doc)
     for row in out['review']:
         if row['verdict'].startswith('pending'):
             row['verdict'] = 'listed: not placed'

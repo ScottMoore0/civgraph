@@ -13,7 +13,7 @@ import {
   DATA_ORIGIN, DUCKDB_VERSION, MAPLIBRE_VERSION, PMTILES_VERSION, R2_PREFIX, SOURCES, VENDOR, sourceFor,
 } from '../../site/apps/elections/config.js';
 import { PAGES_MAX_BYTES, checkVendor, r2KeyOf } from '../../scripts/build/elections-app/vendor.mjs';
-import { PRIVATE_VALUE_PATTERNS, PUBLISHABLE_COLUMNS, publicationProblems } from '../../scripts/build/elections-app/data.mjs';
+import { PRIVATE_VALUE_PATTERNS, PUBLISHABLE_COLUMNS, publicationProblems, tableProblems } from '../../scripts/build/elections-app/data.mjs';
 import { EXTRACT_COLUMNS } from '../../scripts/build/elections-app/model.mjs';
 import { isPublishable, listedPrefixes, loadAllowlist } from '../../scripts/lib/r2-publication-gate.mjs';
 
@@ -101,6 +101,13 @@ test('extracts: the private-value scan catches postcodes, Eircodes, emails, phon
   }
   const rows = new Map([['x', { rows: [{ candidate: 'A Person', area: 'Somewhere', party: 'p', election: 'e', body: 'b', kind: 'k', voting_system: 'fptp', outcome: 'elected' }, { candidate: 'B, 4 Main Street', area: 'X' }] }]]);
   assert.equal(publicationProblems(rows).length, 1);
+});
+
+test('tables: a journal article\'s DOI is a citation, not a phone number; a phone number in a note still is', () => {
+  const source = { title: "J. Coakley, 'The Senate Election of 1925', Irish Political Studies 20(3) (2005), p. 247 (doi:10.1080/07907180500359327)",
+    url: 'https://doi.org/10.1080/07907180500359327' };
+  assert.deepEqual(tableProblems({ records: { most: [{ source }] } }), []);
+  assert.equal(tableProblems({ records: { most: [{ note: 'ring 028 9012 3456' }] } }).length, 1);
 });
 
 test('embedding is off by default: the widget may be framed by this site only, everything else by nobody', () => {
