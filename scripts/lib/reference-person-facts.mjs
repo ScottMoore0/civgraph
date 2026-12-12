@@ -16,7 +16,8 @@
 const COMMONS = 'House of Commons of the United Kingdom';
 
 /**
- * @typedef {{ title?: string, author?: string, edition?: string, year?: number | string, page?: string | number, entry?: string }} ReferenceSource
+ * @typedef {{ title?: string, author?: string, edition?: string, year?: number | string, page?: string | number, entry?: string, doi?: string }} ReferenceSource
+ *   (a journal article: `title` is the article's title, journal, volume and issue; `doi` its DOI)
  * @typedef {{ value?: string, start?: string | number, end?: string | number, body?: string, constituency?: string, person?: string | number, source?: ReferenceSource }} ReferenceRow
  *   one row of reference-offices.json (value = the office) or reference-relations.json
  *   (value = the relation, person = the other Civgraph person id)
@@ -33,7 +34,7 @@ export function referenceCitation(source) {
   const pages = page ? (/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`) : '';
   const work = [source.author, source.title].filter(Boolean).join(', ');
   const edition = [source.edition, source.year].filter(Boolean).join(', ');
-  return [`${work}${edition ? ` (${edition})` : ''}`, pages, source.entry ? `s.v. ${source.entry}` : '']
+  return [`${work}${edition ? ` (${edition})` : ''}`, pages, source.entry ? `s.v. ${source.entry}` : '', source.doi ? `doi:${source.doi}` : '']
     .filter(Boolean).join(', ');
 }
 

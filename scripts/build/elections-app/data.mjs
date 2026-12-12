@@ -378,6 +378,9 @@ function tableFiles(db) {
   });
 }
 
+/** The text with every DOI (10.<registrant>/<suffix>) taken out, before the private-value scan. @param {string} text */
+export const withoutDois = (text) => text.replace(/\b10\.\d{4,9}\/[^\s"')]+/g, 'DOI');
+
 /**
  * Private-looking values in the tables' text (names, areas, causes and notes): the extracts' rule.
  * @param {Record<string, unknown>} tables
@@ -388,7 +391,9 @@ export function tableProblems(tables) {
   const problems = [];
   const visit = (/** @type {unknown} */ v, /** @type {string} */ where) => {
     if (typeof v === 'string') {
-      for (const [what, re] of PRIVATE_VALUE_PATTERNS) if (re.test(v)) problems.push(`${where}: "${v}" looks like a ${what}`);
+      // a journal article's DOI (10.1080/07907180500359327) is a citation, not a phone number
+      const text = withoutDois(v);
+      for (const [what, re] of PRIVATE_VALUE_PATTERNS) if (re.test(text)) problems.push(`${where}: "${v}" looks like a ${what}`);
     } else if (Array.isArray(v)) v.forEach((x, i) => visit(x, `${where}[${i}]`));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) visit(x, `${where}.${k}`);
   };

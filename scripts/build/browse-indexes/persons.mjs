@@ -455,7 +455,8 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const work = r && referenceDates.sources?.[r.source];
     if (!r?.[field] || !work) return null;
     const page = String(r.pages?.[field] || r.page);
-    const book = `${work.title} (${[work.edition, work.year].filter(Boolean).join(', ')}), ${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}`;
+    // a journal article's work names its DOI (the journal-person-facts import)
+    const book = `${work.title} (${[work.edition, work.year].filter(Boolean).join(', ')}), ${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}${work.doi ? `, doi:${work.doi}` : ''}`;
     // Elliott & Flackes dates are added only where a second source gives the same date
     // (checkedAgainst); where the book is wrong (bookGives), the second sources are the
     // citation and the book's reading is named beside them.

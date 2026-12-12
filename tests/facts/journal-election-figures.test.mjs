@@ -1,0 +1,61 @@
+// The journal-articles election figures check (scripts/ingest/facts/check_journal_election_figures.py; the
+// owner's go of 12 Dec 2026): how an article's party and candidate are matched to the held ones, how a
+// printed share is compared, and the shape of what it wrote: agreeing citations only, each naming its
+// article by DOI, never a changed figure.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+const ROOT = path.resolve('.');
+const CHECKER = path.join(ROOT, 'scripts', 'ingest', 'facts', 'check_journal_election_figures.py');
+const hasPython = spawnSync('python', ['--version']).status === 0;
+const skip = !hasPython && 'python is not installed';
+
+/** Run Python with the checker loaded (its main() does not run) and return the JSON it prints. @param {string} code */
+function py(code) {
+  const r = spawnSync('python', ['-c', `import json, runpy, sys\nm = runpy.run_path(sys.argv[1])\n${code}`, CHECKER], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout);
+}
+
+test('parties: whole labels only; a joint or unknown label, independents and others are not compared', { skip }, () => {
+  const out = py(`print(json.dumps([m['party_key'](p) for p in [
+    'OUP', 'Official Unionist Party', "NI Women's Coalition", 'Republican Clubs', 'Pro-Treaty Sinn Féin',
+    'Fianna Fáil, Fine Gael', 'Independent', 'Others', 'women candidates']]))`);
+  assert.deepEqual(out, ['uup', 'uup', 'niwc', 'wp', 'sfpro', null, null, null, null]);
+});
+
+test('candidates: a middle name, a particle or a letter\'s spelling agrees; another forename does not', { skip }, () => {
+  const out = py(`t = lambda n: m['tokens'](n)[0]
+print(json.dumps([m['same_forename'](t(a), t(b)) for a, b in [
+  ('Pearson Longbottom', 'Abraham Pearson Longbottom'), ('De Cobain', 'Edward de Cobain'), ('Gerard Callaghan', 'Gerrard Callaghan'),
+  ('John Nolan', 'Joseph Nolan'), ('Henry Baldwin', 'Herbert Baldwin')]]))`);
+  assert.deepEqual(out, [true, true, true, false, false]);
+});
+
+test('a share printed whole is compared to the half point; one printed to two places to the half hundredth', { skip }, () => {
+  const out = py(`print(json.dumps([m['decimals'](x) for x in ['68.0', '68', '21.99', '0.5']]))`);
+  assert.deepEqual(out, [0, 0, 2, 1]);
+});
+
+test('the committed records: agreeing citations of journal articles by DOI, for a contest or a whole election', () => {
+  const doc = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/web-checked-sources.json'), 'utf8'));
+  assert.ok(doc.batches.some((/** @type {{ id: string }} */ b) => b.id === 'journal-figures-2026-12-12'));
+  const mine = doc.records.filter((/** @type {{ batch: string }} */ r) => r.batch === 'journal-figures-2026-12-12');
+  assert.ok(mine.length > 0);
+  const seen = new Set();
+  for (const r of mine) {
+    assert.equal(r.kind, 'academic');
+    assert.equal(r.checked, true);
+    assert.deepEqual(r.disagreements, []);
+    assert.match(r.url, /^https:\/\/doi\.org\/10\./);
+    assert.ok(r.title.includes(`doi:${r.url.slice('https://doi.org/'.length)}`), r.title);
+    assert.ok(['this contest', 'this election'].includes(r.scope));
+    assert.ok(r.compared.length > 0 && r.check.length < 700, r.file);
+    const key = `${r.url} ${r.file} ${r.scope}`;
+    assert.ok(!seen.has(key), key);
+    seen.add(key);
+  }
+});
