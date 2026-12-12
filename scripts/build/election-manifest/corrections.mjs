@@ -157,6 +157,19 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
     addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
     addWalkerCorrection(r.sourceFile, 'electorateSource', 'Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973); the same figure in David Boothroyd, Northern Ireland House of Commons Election Results', true);
   })],
+  // Electorates from Walker's tables of the Irish electorate (Irish Historical Studies, 1973), for
+  // the 1868-1915 contests that hold none after every source above: only records marked applied
+  // (the others agree with, or differ from, the figure held, which stays). The table and page are
+  // named in the panel's Electorate note.
+  ['walker-1973-electorates.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED)
+    .forEach((r) => {
+      if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
+      addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
+      // A medium-confidence figure had scan digits repaired from the table's totals: the note says so.
+      const repaired = r.confidence === 'medium' ? "; digits repaired from the table's totals" : '';
+      addWalkerCorrection(r.sourceFile, 'electorateSource', `B. M. Walker, Irish Historical Studies 18 (1973), Table ${r.table}, p. ${r.page}${repaired}`, true);
+    })],
   // By-election causes from Wikipedia's lists, for contests whose files record none.
   ['wikipedia-byelection-causes.json', (doc) => (doc.records || [])
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'cause', `${r.cause} (Wikipedia, ${r.source?.title || 'list of by-elections'})`, true))],

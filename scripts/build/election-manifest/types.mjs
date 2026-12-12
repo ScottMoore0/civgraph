@@ -231,6 +231,8 @@
  *   contested?: boolean,
  *   date?: string,
  *   page?: unknown,
+ *   table?: string,
+ *   confidence?: string,
  *   candidate?: string
  * }} WalkerRecord
  */
