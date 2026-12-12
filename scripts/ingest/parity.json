@@ -50,6 +50,7 @@
     "idb-phelim/ed-notes": { "proved": "rf9-ingest, from a copy of the 22 ED build-spec notes of the 26 July 2026 delivery (EDs/*.txt); 1 file identical" },
     "idb-phelim/lea-sheet": { "proved": "w23-lea-import, from the 23 Nov 2026 export of the sheet: data/intake/2026-11-23-phelim-lea-sheet.json" },
     "idb-phelim/map-descriptions": { "proved": "w52-phelim-map-descriptions, from the 10 Dec 2026 export of the Google Doc (sha256 02536d67…bb) over main's descriptions.json (4b1897c074): 1 file identical" },
+    "idb-phelim/ded-error-note-2026-10-24": { "proved": "w52-phelim-deds, from the published Leinster1926EDs.fgb, eds-leinster-1926-area-ids-2026-12-08.fgb and Townlands_Dublin.fgb; run twice, 4 files identical" },
     "irish-election-literature/match": { "proved": "w40-leaflets: the first command line is the plugin step itself; replayed through intake parity on the 4 Dec 2026 harvest and the records build of 5375ea7c87, it rewrote data/elections/election-literature.json byte for byte (parity: nothing changed, nothing to compare)" },
     "ni-assembly-opendata/register-interests": { "proved": "rf-ingest (128 files)" },
     "ni-local/round-status": { "proved": "rf-ingest" },
