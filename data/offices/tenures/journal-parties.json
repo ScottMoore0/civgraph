@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "description": "Party-leader tenures from journal articles the owner holds (owner's go of 12 December 2026): Coakley's minor parties (Irish Political Studies 25, 2010), the Irish political data yearbooks and the European Journal of Political Research Political Data Yearbook, and Laffan (Irish Historical Studies 17, 1971) on Sinn Féin in 1917. Facts only, each cited to the article and page. Written by scripts/ingest/facts/import_journal_parties.py. Schema: data/schemas/tenures.schema.json.",
+ "tenures": [
+  {
+   "id": "aontacht-eireann-leader:100307:1971",
+   "personId": "100307",
+   "officeId": "aontacht-eireann-leader",
+   "start": "1971",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Kevin-Boland.D.1957-03-20); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "526",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#5"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-poblachta-leader:113236:1946",
+   "personId": "113236",
+   "officeId": "clann-na-poblachta-leader",
+   "start": "1946",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-MacBride.D.1947-10-29); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#26"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-leader:100486:2011-01-26",
+   "personId": "100486",
+   "officeId": "fianna-fail-leader",
+   "start": "2011-01-26",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Elected by the parliamentary party over Mary Hanafin, Éamon Ó Cuív and Brian Lenihan.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Micheál-Martin.D.1989-06-29); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 51(1) (2012), pp. 141-152",
+     "page": "146",
+     "url": "https://doi.org/10.1111/j.2047-8852.2012.00016.x",
+     "fact": "j.2047-8852.2012.00016.x#11"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-leader:101178:2017-06-02",
+   "personId": "101178",
+   "officeId": "fine-gael-leader",
+   "start": "2017-06-02",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Defeated Simon Coveney.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Leo-Varadkar.D.2007-06-14); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "COURTNEY, MICHAEL; O'MALLEY, EOIN, 'Ireland: Political development and data for 2017', European Journal of Political Research Political Data Yearbook 57(1) (2018), pp. 142-147",
+     "page": "145",
+     "url": "https://doi.org/10.1111/2047-8852.12228",
+     "fact": "2047-8852.12228#22"
+    }
+   ]
+  },
+  {
+   "id": "irish-labour-deputy-leader:100637:2014-07",
+   "personId": "100637",
+   "officeId": "irish-labour-deputy-leader",
+   "start": "2014-07",
+   "startPrecision": "month",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Alan-Kelly.S.2007-07-23); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 54(1) (2015), pp. 147-153",
+     "page": "149",
+     "url": "https://doi.org/10.1111/2047-8852.12092",
+     "fact": "2047-8852.12092#22"
+    }
+   ]
+  },
+  {
+   "id": "libertas-leader:109012:by-2009",
+   "personId": "109012",
+   "officeId": "libertas-leader",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2009",
+   "matchedBy": "name, party and membership in the period (the seats the records hold for the person); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#72"
+    }
+   ]
+  },
+  {
+   "id": "national-league-leader:103138:1926",
+   "personId": "103138",
+   "officeId": "national-league-leader",
+   "start": "1926",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code William-Archer-Redmond.D.1923-09-19); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#66"
+    }
+   ]
+  },
+  {
+   "id": "sinn-fein-president:100204:2018-02-10",
+   "personId": "100204",
+   "officeId": "sinn-fein-president",
+   "start": "2018-02-10",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Mary-Lou-McDonald.D.2011-03-09); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "ARLOW, JONATHAN; O'MALLEY, EOIN, 'Ireland: Political Developments and Data in 2018', European Journal of Political Research Political Data Yearbook 58(1) (2019), pp. 136-142",
+     "page": "141",
+     "url": "https://doi.org/10.1111/2047-8852.12265",
+     "fact": "2047-8852.12265#17"
+    }
+   ]
+  },
+  {
+   "id": "sinn-fein-president:112666:1917-10",
+   "personId": "112666",
+   "officeId": "sinn-fein-president",
+   "start": "1917-10",
+   "startPrecision": "month",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Elected unanimously at the annual convention after Arthur Griffith and Count Plunkett stood down.",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Eamon-de-Valera.D.1919-01-21); named in the party facts of the article",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Laffan, Michael, 'The unification of Sinn Fein in 1917', Irish Historical Studies 17(67) (1971), pp. 353-379",
+     "page": "376",
+     "url": "https://doi.org/10.1017/s0021121400113495",
+     "fact": "s0021121400113495#13"
+    }
+   ]
+  }
+ ]
+}

@@ -3,6 +3,22 @@
  "description": "Dated events in a party's life (founded, dissolved, renamed, split, merged, began organising in Northern Ireland ...), each cited. Party ids are data/elections/parties/party_registry.json ids. These complement the narrative events of party-lineage.json and relabel no candidacy. Schema: data/schemas/party-events.schema.json.",
  "events": [
   {
+   "id": "ailtiri-na-haiseirghe:founded:1942-04",
+   "partyId": "ailtiri-na-haiseirghe",
+   "date": "1942-04",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "526",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#1"
+    }
+   ]
+  },
+  {
    "id": "alliance:founded:1970-04",
    "partyId": "alliance",
    "date": "1970-04",
@@ -43,6 +59,22 @@
    ]
   },
   {
+   "id": "aontacht-eireann:founded:1971-09",
+   "partyId": "aontacht-eireann",
+   "date": "1971-09",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "526",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#3"
+    }
+   ]
+  },
+  {
    "id": "aontacht-eireann:founded:1971-09-19",
    "partyId": "aontacht-eireann",
    "date": "1971-09-19",
@@ -70,6 +102,22 @@
      "publisher": "History Ireland",
      "url": "https://historyireland.com/?p=32747",
      "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "aontacht-eireann:registered:1971-11-02",
+   "partyId": "aontacht-eireann",
+   "date": "1971-11-02",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "526",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#4"
     }
    ]
   },
@@ -221,6 +269,206 @@
    ]
   },
   {
+   "id": "clann-eireann:founded:1926-01",
+   "partyId": "clann-eireann",
+   "date": "1926-01",
+   "precision": "month",
+   "type": "founded",
+   "name": "People's Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#23"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-poblachta:founded:1946-07",
+   "partyId": "clann-na-poblachta",
+   "date": "1946-07",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#25"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-poblachta:registered:1963-12-14",
+   "partyId": "clann-na-poblachta",
+   "date": "1963-12-14",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#27"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-poblachta:dissolved:1965-07",
+   "partyId": "clann-na-poblachta",
+   "date": "1965-07",
+   "precision": "month",
+   "type": "dissolved",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#27"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-talmhan:founded:1939",
+   "partyId": "clann-na-talmhan",
+   "date": "1939",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#29"
+    }
+   ]
+  },
+  {
+   "id": "clann-na-talmhan:registered:1963-12-14",
+   "partyId": "clann-na-talmhan",
+   "date": "1963-12-14",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#30"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:founded:1991-04",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1991-04",
+   "precision": "month",
+   "type": "founded",
+   "name": "Christian Principles Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#18"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:registered:1992-10",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1992-10",
+   "precision": "month",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "461",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#43"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:renamed:1992-10",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1992-10",
+   "precision": "month",
+   "type": "renamed",
+   "name": "Christian Centrist Party",
+   "formerName": "Christian Principles Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#19"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:renamed:1992-10-23",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1992-10-23",
+   "precision": "day",
+   "type": "renamed",
+   "name": "Christian Centrist Party",
+   "formerName": "Christian Principles Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "212",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#102"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:registered:1992-10-29",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1992-10-29",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#21"
+    }
+   ]
+  },
+  {
+   "id": "comhar-criostai-christian-solidarity:renamed:1994-10",
+   "partyId": "comhar-criostai-christian-solidarity",
+   "date": "1994-10",
+   "precision": "month",
+   "type": "renamed",
+   "name": "Comhar Críostaí–Christian Solidarity Party",
+   "formerName": "Christian Centrist Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "528",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#20"
+    }
+   ]
+  },
+  {
    "id": "communist-ni:merged-into:1970-03-15",
    "partyId": "communist-ni",
    "date": "1970-03-15",
@@ -267,6 +515,22 @@
    ]
   },
   {
+   "id": "communist-party-of-ireland:earlier-founding:1921-09",
+   "partyId": "communist-party-of-ireland",
+   "date": "1921-09",
+   "precision": "month",
+   "type": "earlier-founding",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#32"
+    }
+   ]
+  },
+  {
    "id": "communist-party-of-ireland:earlier-founding:1933-06",
    "partyId": "communist-party-of-ireland",
    "date": "1933-06",
@@ -287,6 +551,29 @@
      "publisher": "Communist Party of Ireland",
      "url": "https://www.communistpartyofireland.ie/pairti.html",
      "accessed": "2026-11-29"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#34"
+    }
+   ]
+  },
+  {
+   "id": "communist-party-of-ireland:reunited:1970-03",
+   "partyId": "communist-party-of-ireland",
+   "date": "1970-03",
+   "precision": "month",
+   "type": "reunited",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#36"
     }
    ]
   },
@@ -358,6 +645,38 @@
    ]
   },
   {
+   "id": "communist-party-of-ireland:registered:1975-12-16",
+   "partyId": "communist-party-of-ireland",
+   "date": "1975-12-16",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#38"
+    }
+   ]
+  },
+  {
+   "id": "community-democrats-of-ireland:registered:1979-05-03",
+   "partyId": "community-democrats-of-ireland",
+   "date": "1979-05-03",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#39"
+    }
+   ]
+  },
+  {
    "id": "conservative:began-organising-in-ni:1989-10-10",
    "partyId": "conservative",
    "date": "1989-10-10",
@@ -376,6 +695,22 @@
    ]
   },
   {
+   "id": "coras-na-poblachta:founded:1940-03",
+   "partyId": "coras-na-poblachta",
+   "date": "1940-03",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#40"
+    }
+   ]
+  },
+  {
    "id": "democratic-left:founded:1992",
    "partyId": "democratic-left",
    "date": "1992",
@@ -388,6 +723,20 @@
      "page": "461",
      "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
      "fact": "j.1475-6765.1993.tb00398.x#41"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Shea, Mary, 'The 1999 local government elections in the Republic of Ireland', Irish Political Studies 15(1) (2000), pp. 143-151",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907180008406619",
+     "fact": "07907180008406619#51"
+    },
+    {
+     "kind": "academic",
+     "title": "McDaid, Shaun; Rekawek, Kacper, 'From Mainstream to Minor and Back: The Irish Labour Party, 1987–1992', Irish Political Studies 25(4) (2010), pp. 625-642",
+     "page": "635",
+     "url": "https://doi.org/10.1080/07907184.2010.518702",
+     "fact": "07907184.2010.518702#63"
     }
    ]
   },
@@ -412,6 +761,31 @@
      "page": "224",
      "citation": "Elliott & Flackes (1999), p. 224",
      "fact": "dB-0095"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#42"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:renamed:1992-03",
+   "partyId": "democratic-left",
+   "date": "1992-03",
+   "precision": "month",
+   "type": "renamed",
+   "name": "Democratic Left",
+   "formerName": "New Agenda",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#43"
     }
    ]
   },
@@ -436,6 +810,110 @@
    ]
   },
   {
+   "id": "democratic-left:registered:1992-05-08",
+   "partyId": "democratic-left",
+   "date": "1992-05-08",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#44"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:convention:1998-12",
+   "partyId": "democratic-left",
+   "date": "1998-12",
+   "precision": "month",
+   "type": "convention",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "joint conference with"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#44"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; O'MALLEY, Eoin, 'Ireland', European Journal of Political Research 36(3-4) (1999), pp. 423-427",
+     "page": "425-426",
+     "url": "https://doi.org/10.1111/j.1475-6765.1999.tb00720.x",
+     "fact": "j.1475-6765.1999.tb00720.x#1"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:convention:1998-12-12",
+   "partyId": "democratic-left",
+   "date": "1998-12-12",
+   "precision": "day",
+   "type": "convention",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "joint conference with"
+    }
+   ],
+   "note": "Special conference, held jointly with the Labour Party, that approved the merger.",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Lyons, Pat, 'Irish political data 1999', Irish Political Studies 14(1) (1999), pp. 191-256",
+     "page": "254",
+     "url": "https://doi.org/10.1080/07907189908406609",
+     "fact": "07907189908406609#235"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:merged-into:1999",
+   "partyId": "democratic-left",
+   "date": "1999",
+   "precision": "year",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'Shea, Mary, 'The 1999 local government elections in the Republic of Ireland', Irish Political Studies 15(1) (2000), pp. 143-151",
+     "page": "147",
+     "url": "https://doi.org/10.1080/07907180008406619",
+     "fact": "07907180008406619#50"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; O'MALLEY, Eoin, 'Ireland', European Journal of Political Research 36(3-4) (1999), pp. 423-427",
+     "page": "426",
+     "url": "https://doi.org/10.1111/j.1475-6765.1999.tb00720.x",
+     "fact": "j.1475-6765.1999.tb00720.x#2"
+    },
+    {
+     "kind": "academic",
+     "title": "O'malley, Eoin; Marsh, Michael, 'Ireland', European Journal of Political Research 38(3-4) (2000), pp. 420-424",
+     "page": "423",
+     "url": "https://doi.org/10.1023/a:1010999631180",
+     "fact": "a%3A1010999631180#1"
+    }
+   ]
+  },
+  {
    "id": "democratic-left:merged-into:1999-01",
    "partyId": "democratic-left",
    "date": "1999-01",
@@ -456,6 +934,74 @@
      "page": "225",
      "citation": "Elliott & Flackes (1999), p. 225",
      "fact": "dB-0099"
+    },
+    {
+     "kind": "academic",
+     "title": "Mitchell, Paul, 'Fianna Fail still dominant in the coalition era: The Irish general election of May 2002', West European Politics 26(2) (2003), pp. 174-183",
+     "page": "180",
+     "url": "https://doi.org/10.1080/01402380512331341171",
+     "fact": "01402380512331341171#29"
+    },
+    {
+     "kind": "academic",
+     "title": "McDaid, Shaun; Rekawek, Kacper, 'From Mainstream to Minor and Back: The Irish Labour Party, 1987–1992', Irish Political Studies 25(4) (2010), pp. 625-642",
+     "page": "635",
+     "url": "https://doi.org/10.1080/07907184.2010.518702",
+     "fact": "07907184.2010.518702#64"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:merged-into:1999-01-23",
+   "partyId": "democratic-left",
+   "date": "1999-01-23",
+   "precision": "day",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Murphy, Ronan J.; Totten, Kelly, 'Irish political data 2000', Irish Political Studies 15(1) (2000), pp. 249-335",
+     "page": "255",
+     "url": "https://doi.org/10.1080/07907180008406628",
+     "fact": "07907180008406628#74"
+    }
+   ]
+  },
+  {
+   "id": "democratic-socialist:founded:1981-10",
+   "partyId": "democratic-socialist",
+   "date": "1981-10",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#46"
+    }
+   ]
+  },
+  {
+   "id": "democratic-socialist:registered:1982-04-20",
+   "partyId": "democratic-socialist",
+   "date": "1982-04-20",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "530",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#47"
     }
    ]
   },
@@ -503,6 +1049,22 @@
    ]
   },
   {
+   "id": "fine-gael:founded:1933",
+   "partyId": "fine-gael",
+   "date": "1933",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "McDaid, Shaun; Rekawek, Kacper, 'From Mainstream to Minor and Back: The Irish Labour Party, 1987–1992', Irish Political Studies 25(4) (2010), pp. 625-642",
+     "page": "628",
+     "url": "https://doi.org/10.1080/07907184.2010.518702",
+     "fact": "07907184.2010.518702#57"
+    }
+   ]
+  },
+  {
    "id": "fine-gael:founded:1933-09-08",
    "partyId": "fine-gael",
    "date": "1933-09-08",
@@ -524,6 +1086,75 @@
      "title": "Wikipedia, \"Fine Gael\"",
      "url": "https://en.wikipedia.org/wiki/Fine_Gael",
      "accessed": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "id": "green-ie:founded:1981-12",
+   "partyId": "green-ie",
+   "date": "1981-12",
+   "precision": "month",
+   "type": "founded",
+   "name": "Ecology Party of Ireland",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "531",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#54"
+    }
+   ]
+  },
+  {
+   "id": "green-ie:renamed:1983",
+   "partyId": "green-ie",
+   "date": "1983",
+   "precision": "year",
+   "type": "renamed",
+   "name": "Green Alliance / Comhaontas Glas",
+   "formerName": "Ecology Party of Ireland",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "531",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#55"
+    }
+   ]
+  },
+  {
+   "id": "green-ie:registered:1984-04-12",
+   "partyId": "green-ie",
+   "date": "1984-04-12",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "531",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#57"
+    }
+   ]
+  },
+  {
+   "id": "green-ie:renamed:1987",
+   "partyId": "green-ie",
+   "date": "1987",
+   "precision": "year",
+   "type": "renamed",
+   "name": "Green Party",
+   "formerName": "Green Alliance / Comhaontas Glas",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "531",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#56"
     }
    ]
   },
@@ -580,6 +1211,57 @@
    ]
   },
   {
+   "id": "irish-national-league:founded:1882-10-17",
+   "partyId": "irish-national-league",
+   "date": "1882-10-17",
+   "precision": "day",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'Brien, Conor Cruise, 'The machinery of the Irish parliamentary party, 1880-85', Irish Historical Studies 5(17) (1946), pp. 55-85",
+     "page": "63",
+     "url": "https://doi.org/10.1017/s0021121400026821",
+     "fact": "s0021121400026821#1"
+    }
+   ]
+  },
+  {
+   "id": "irish-unionist-alliance:founded:1885-05",
+   "partyId": "irish-unionist-alliance",
+   "date": "1885-05",
+   "precision": "month",
+   "type": "founded",
+   "name": "Irish Loyal and Patriotic Union",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Savage, D.C., 'The origins of the Ulster unionist party, 1885–6', Irish Historical Studies 12(47) (1961), pp. 185-208",
+     "page": "194",
+     "url": "https://doi.org/10.1017/s002112140002770x",
+     "fact": "s002112140002770x#2"
+    }
+   ]
+  },
+  {
+   "id": "irish-workers-party:renamed:1962-03",
+   "partyId": "irish-workers-party",
+   "date": "1962-03",
+   "precision": "month",
+   "type": "renamed",
+   "name": "Irish Workers' Party",
+   "formerName": "Irish Workers' League",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "529",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#35"
+    }
+   ]
+  },
+  {
    "id": "irish-workers-party:merged-into:1970-03-15",
    "partyId": "irish-workers-party",
    "date": "1970-03-15",
@@ -631,6 +1313,29 @@
      "page": "302",
      "citation": "Elliott & Flackes (1999), p. 302",
      "fact": "dC-0094"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#69"
+    }
+   ]
+  },
+  {
+   "id": "irsp:registered:1975-05-22",
+   "partyId": "irsp",
+   "date": "1975-05-22",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#70"
     }
    ]
   },
@@ -689,6 +1394,92 @@
    ]
   },
   {
+   "id": "libertas:founded:2009-04",
+   "partyId": "libertas",
+   "date": "2009-04",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#71"
+    }
+   ]
+  },
+  {
+   "id": "libertas:registered:2009-04-29",
+   "partyId": "libertas",
+   "date": "2009-04-29",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#73"
+    }
+   ]
+  },
+  {
+   "id": "monetary-reform-party:dissolved:1952",
+   "partyId": "monetary-reform-party",
+   "date": "1952",
+   "precision": "year",
+   "type": "dissolved",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#75"
+    }
+   ]
+  },
+  {
+   "id": "national-centre-party:founded:1933-01",
+   "partyId": "national-centre-party",
+   "date": "1933-01",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "533",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#80"
+    }
+   ]
+  },
+  {
+   "id": "national-centre-party:merged-into:1933-09",
+   "partyId": "national-centre-party",
+   "date": "1933-09",
+   "precision": "month",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "fine-gael",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "533",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#81"
+    }
+   ]
+  },
+  {
    "id": "national-democratic-party:founded:1965",
    "partyId": "national-democratic-party",
    "date": "1965",
@@ -725,6 +1516,82 @@
    ]
   },
   {
+   "id": "national-labour:split-from:1944-01",
+   "partyId": "national-labour",
+   "date": "1944-01",
+   "precision": "month",
+   "type": "split-from",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "split from"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "534",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#91"
+    }
+   ]
+  },
+  {
+   "id": "national-labour:merged-into:1950-06",
+   "partyId": "national-labour",
+   "date": "1950-06",
+   "precision": "month",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "534",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#92"
+    }
+   ]
+  },
+  {
+   "id": "national-league:founded:1926-08",
+   "partyId": "national-league",
+   "date": "1926-08",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#65"
+    }
+   ]
+  },
+  {
+   "id": "national-league:dissolved:1931",
+   "partyId": "national-league",
+   "date": "1931",
+   "precision": "year",
+   "type": "dissolved",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "532",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#67"
+    }
+   ]
+  },
+  {
    "id": "national-party-1995:founded:1995-12",
    "partyId": "national-party-1995",
    "date": "1995-12",
@@ -757,6 +1624,22 @@
    ]
   },
   {
+   "id": "national-party-1995:registered:1997-03-11",
+   "partyId": "national-party-1995",
+   "date": "1997-03-11",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "527",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#17"
+    }
+   ]
+  },
+  {
    "id": "national-political-front:founded:1964-04-19",
    "partyId": "national-political-front",
    "date": "1964-04-19",
@@ -781,6 +1664,44 @@
    ]
   },
   {
+   "id": "national-progressive-democrat:founded:1958-05",
+   "partyId": "national-progressive-democrat",
+   "date": "1958-05",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "534",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#94"
+    }
+   ]
+  },
+  {
+   "id": "national-progressive-democrat:merged-into:1963-11",
+   "partyId": "national-progressive-democrat",
+   "date": "1963-11",
+   "precision": "month",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "irish-labour",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "534",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#95"
+    }
+   ]
+  },
+  {
    "id": "natural-law-party:founded:1992-03",
    "partyId": "natural-law-party",
    "date": "1992-03",
@@ -795,6 +1716,22 @@
      "page": "364",
      "citation": "Elliott & Flackes (1999), p. 364",
      "fact": "dD-0161"
+    }
+   ]
+  },
+  {
+   "id": "natural-law-party:registered:1994-05-04",
+   "partyId": "natural-law-party",
+   "date": "1994-05-04",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "534",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#97"
     }
    ]
   },
@@ -940,6 +1877,22 @@
    ]
   },
   {
+   "id": "pbp:founded:2005",
+   "partyId": "pbp",
+   "date": "2005",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "535",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#98"
+    }
+   ]
+  },
+  {
    "id": "pbp:founded:2005-10-21",
    "partyId": "pbp",
    "date": "2005-10-21",
@@ -952,6 +1905,22 @@
      "title": "Socialist Democracy, \"Left unity in Ireland: so good they did it twice!\" (3 November 2005)",
      "url": "http://web.archive.org/web/20241005194144/https://socialistdemocracy.org/News&AnalysisIreland/News&AnalysisIreLeftUnityInIrelandSoGoodTheyDidItTwice.html",
      "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "pbp:registered:2007-07-10",
+   "partyId": "pbp",
+   "date": "2007-07-10",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "535",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#98"
     }
    ]
   },
@@ -984,6 +1953,22 @@
    ]
   },
   {
+   "id": "progressive-democrats:founded:1985",
+   "partyId": "progressive-democrats",
+   "date": "1985",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Collins, Neil, 'The 1985 local government elections in the republic of Ireland', Irish Political Studies 1(1) (1986), pp. 97-102",
+     "page": "101",
+     "url": "https://doi.org/10.1080/07907188608406428",
+     "fact": "07907188608406428#94"
+    }
+   ]
+  },
+  {
    "id": "progressive-democrats:founded:1985-12",
    "partyId": "progressive-democrats",
    "date": "1985-12",
@@ -1004,6 +1989,69 @@
      "page": "398",
      "citation": "Elliott & Flackes (1999), p. 398",
      "fact": "dE-0003"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "535",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#100"
+    }
+   ]
+  },
+  {
+   "id": "progressive-democrats:registered:1986-03-25",
+   "partyId": "progressive-democrats",
+   "date": "1986-03-25",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "535",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#103"
+    }
+   ]
+  },
+  {
+   "id": "progressive-democrats:meeting:2008-11",
+   "partyId": "progressive-democrats",
+   "date": "2008-11",
+   "precision": "month",
+   "type": "meeting",
+   "note": "The national executive voted to begin winding up the party.",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "535",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#103"
+    },
+    {
+     "kind": "academic",
+     "title": "O'Malley, Eoin, 'Ireland', European Journal of Political Research 48(7-8) (2009), pp. 986-991",
+     "page": "988",
+     "url": "https://doi.org/10.1111/j.1475-6765.2009.01860.x",
+     "fact": "j.1475-6765.2009.01860.x#12"
+    }
+   ]
+  },
+  {
+   "id": "progressive-democrats:dissolved:2009-12-11",
+   "partyId": "progressive-democrats",
+   "date": "2009-12-11",
+   "precision": "day",
+   "type": "dissolved",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'malley, Eoin, 'Ireland', European Journal of Political Research 49(7-8) (2010), pp. 1017-1024",
+     "page": "1017",
+     "url": "https://doi.org/10.1111/j.1475-6765.2010.01957.x",
+     "fact": "j.1475-6765.2010.01957.x#1"
     }
    ]
   },
@@ -1120,6 +2168,41 @@
    ]
   },
   {
+   "id": "renua:launched:2015-01",
+   "partyId": "renua",
+   "date": "2015-01",
+   "precision": "month",
+   "type": "launched",
+   "name": "Reboot Ireland",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 55(1) (2016), pp. 134-139",
+     "page": "137",
+     "url": "https://doi.org/10.1111/2047-8852.12127",
+     "fact": "2047-8852.12127#2"
+    }
+   ]
+  },
+  {
+   "id": "renua:renamed:2015-03",
+   "partyId": "renua",
+   "date": "2015-03",
+   "precision": "month",
+   "type": "renamed",
+   "name": "Renua Ireland",
+   "formerName": "Reboot Ireland",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 55(1) (2016), pp. 134-139",
+     "page": "137",
+     "url": "https://doi.org/10.1111/2047-8852.12127",
+     "fact": "2047-8852.12127#3"
+    }
+   ]
+  },
+  {
    "id": "renua:launched:2015-03-13",
    "partyId": "renua",
    "date": "2015-03-13",
@@ -1196,6 +2279,13 @@
      "page": "372",
      "citation": "Elliott & Flackes (1999), p. 372",
      "fact": "dD-0209"
+    },
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "536",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#110"
     }
    ]
   },
@@ -1264,6 +2354,22 @@
    ]
   },
   {
+   "id": "sinn-fein:founded:1905",
+   "partyId": "sinn-fein",
+   "date": "1905",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Laffan, Michael, 'The unification of Sinn Fein in 1917', Irish Historical Studies 17(67) (1971), pp. 353-379",
+     "page": "356",
+     "url": "https://doi.org/10.1017/s0021121400113495",
+     "fact": "s0021121400113495#5"
+    }
+   ]
+  },
+  {
    "id": "sinn-fein:convention:1905-11-28",
    "partyId": "sinn-fein",
    "date": "1905-11-28",
@@ -1288,6 +2394,22 @@
    "name": "National Council"
   },
   {
+   "id": "sinn-fein:registered:1987-01-21",
+   "partyId": "sinn-fein",
+   "date": "1987-01-21",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "536",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#111"
+    }
+   ]
+  },
+  {
    "id": "social-democrats:launched:2015-07-15",
    "partyId": "social-democrats",
    "date": "2015-07-15",
@@ -1300,6 +2422,155 @@
      "page": "137",
      "url": "https://doi.org/10.1111/2047-8852.12127",
      "fact": "2047-8852.12127#4"
+    }
+   ]
+  },
+  {
+   "id": "socialist:founded:1996-10",
+   "partyId": "socialist",
+   "date": "1996-10",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#125"
+    }
+   ]
+  },
+  {
+   "id": "socialist:registered:1997-02-18",
+   "partyId": "socialist",
+   "date": "1997-02-18",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#126"
+    }
+   ]
+  },
+  {
+   "id": "socialist-labour-party:founded:1977-10",
+   "partyId": "socialist-labour-party",
+   "date": "1977-10",
+   "precision": "month",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "536",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#119"
+    }
+   ]
+  },
+  {
+   "id": "socialist-labour-party:registered:1978-12-18",
+   "partyId": "socialist-labour-party",
+   "date": "1978-12-18",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "536",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#120"
+    }
+   ]
+  },
+  {
+   "id": "socialist-labour-party:dissolved:1982-08",
+   "partyId": "socialist-labour-party",
+   "date": "1982-08",
+   "precision": "month",
+   "type": "dissolved",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "536",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#120"
+    }
+   ]
+  },
+  {
+   "id": "socialist-workers:founded:1971",
+   "partyId": "socialist-workers",
+   "date": "1971",
+   "precision": "year",
+   "type": "founded",
+   "name": "Socialist Workers' Movement",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#128"
+    }
+   ]
+  },
+  {
+   "id": "socialist-workers:renamed:1995",
+   "partyId": "socialist-workers",
+   "date": "1995",
+   "precision": "year",
+   "type": "renamed",
+   "name": "Socialist Workers' Party",
+   "formerName": "Socialist Workers' Movement",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#128"
+    }
+   ]
+  },
+  {
+   "id": "socialist-workers:registered:1997-03-11",
+   "partyId": "socialist-workers",
+   "date": "1997-03-11",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#129"
+    }
+   ]
+  },
+  {
+   "id": "solidarity-pbp:renamed:2017-03-27",
+   "partyId": "solidarity-pbp",
+   "date": "2017-03-27",
+   "precision": "day",
+   "type": "renamed",
+   "name": "Solidarity–People Before Profit",
+   "formerName": "Anti-Austerity Alliance–People Before Profit",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "COURTNEY, MICHAEL; O'MALLEY, EOIN, 'Ireland: Political development and data for 2017', European Journal of Political Research Political Data Yearbook 57(1) (2018), pp. 142-147",
+     "page": "145",
+     "url": "https://doi.org/10.1111/2047-8852.12228",
+     "fact": "2047-8852.12228#24"
     }
    ]
   },
@@ -1440,6 +2711,22 @@
      "publisher": "legislation.gov.uk",
      "url": "https://www.legislation.gov.uk/ukpga/1996/11/schedule/1/enacted",
      "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "ukup:split:1998",
+   "partyId": "ukup",
+   "date": "1998",
+   "precision": "year",
+   "type": "split",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Lyons, Pat, 'Irish political data 1999', Irish Political Studies 14(1) (1999), pp. 191-256",
+     "page": "196",
+     "url": "https://doi.org/10.1080/07907189908406609",
+     "fact": "07907189908406609#78"
     }
    ]
   },
@@ -1815,6 +3102,22 @@
    ]
   },
   {
+   "id": "united-unionist-coalition:founded:1998",
+   "partyId": "united-unionist-coalition",
+   "date": "1998",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Wilder, Paul, 'A Pluralist Parliament for a Pluralist People? The New Northern Ireland Assembly Elections, 25 June 1998', Representation 35(2-3) (1998), pp. 97-105",
+     "page": "101",
+     "url": "https://doi.org/10.1080/00344899808523026",
+     "fact": "00344899808523026#62"
+    }
+   ]
+  },
+  {
    "id": "united-unionist-coalition:founded:1998-09-14",
    "partyId": "united-unionist-coalition",
    "date": "1998-09-14",
@@ -2101,6 +3404,28 @@
    ]
   },
   {
+   "id": "workers-party:split-from:1970-01",
+   "partyId": "workers-party",
+   "date": "1970-01",
+   "precision": "month",
+   "type": "split-from",
+   "relatedParties": [
+    {
+     "partyId": "sinn-fein",
+     "relation": "split from"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#113"
+    }
+   ]
+  },
+  {
    "id": "workers-party:split-from:1970-01-11",
    "partyId": "workers-party",
    "date": "1970-01-11",
@@ -2132,6 +3457,90 @@
      "publisher": "CAIN",
      "url": "https://cain.ulster.ac.uk/othelem/chron/ch70.htm",
      "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:renamed:1977",
+   "partyId": "workers-party",
+   "date": "1977",
+   "precision": "year",
+   "type": "renamed",
+   "name": "Sinn Féin The Workers' Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#114"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:renamed:1982",
+   "partyId": "workers-party",
+   "date": "1982",
+   "precision": "year",
+   "type": "renamed",
+   "name": "Workers' Party",
+   "formerName": "Sinn Féin The Workers' Party",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#115"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:split:1992",
+   "partyId": "workers-party",
+   "date": "1992",
+   "precision": "year",
+   "type": "split",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538",
+     "page": "537",
+     "url": "https://doi.org/10.1080/07907184.2010.518695",
+     "fact": "07907184.2010.518695#116"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:convention:1992-02-15",
+   "partyId": "workers-party",
+   "date": "1992-02-15",
+   "precision": "day",
+   "type": "convention",
+   "note": "Special conference; the motion to reconstitute the party did not win the two-thirds majority it needed.",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "204",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#100"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:split:1992-02-22",
+   "partyId": "workers-party",
+   "date": "1992-02-22",
+   "precision": "day",
+   "type": "split",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "171",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#95"
     }
    ]
   }
