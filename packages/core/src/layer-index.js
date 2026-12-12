@@ -82,6 +82,8 @@ export const COMPACT_LAYER_FIELDS = [
   'idProperty',
   // the spatial index's id property, where it is not promoteId (config/spatial-index-sources.json)
   'spatialIdProperty',
+  // retired feature ids and the ids they became (data/database/retired-feature-ids.json; url-compat.mjs followFeatureIdRedirect)
+  'featureIdRedirects',
   'sourceFile',
   'sourceDatasetLayer',
   'featureIndexUrl',

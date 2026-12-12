@@ -5,6 +5,7 @@ import { boundsToMapLibre } from '../src/renderer/utils.js';
 import { waitForMapSettle } from './settle.js';
 import { compositeChildIds } from '../src/map-relations.mjs';
 import { cdnUrl } from '../src/cdn-url.js';
+import { followFeatureIdRedirect } from '../src/app/url-compat.mjs';
 import { CHOOSABLE_BASE_MAPS, CHOOSABLE_STYLE_BASE_MAPS, resolveBaseMapId } from '../src/renderer/basemap.mjs';
 import { overlayConfig } from '../src/renderer/overlays.mjs';
 import {
@@ -1530,7 +1531,8 @@ export class Test2MapLibreMainAdapter {
     }
     this.ensurePartialFeatureState(state);
     const properties = { name: featureName || featureId };
-    const requestedId = normalizeFeatureId(featureId);
+    // A retired id (an area joined into another) is read as the id it became.
+    const requestedId = currentFeatureId(this.renderer?.layers.get(state.testLayerId)?.config, featureId);
     let existing = this.findRenderedFeature(mainId, requestedId, featureName);
     const id = requestedId || normalizeFeatureId(existing?.id) || normalizeFeatureId(featureName);
     if (existing?.properties) Object.assign(properties, existing.properties);
@@ -2100,7 +2102,7 @@ export class Test2MapLibreMainAdapter {
     const record = this.renderer?.layers.get(/** @type {string} */ (state?.testLayerId));
     const queryLayers = this.getQueryableLayerIds(record);
     if (!queryLayers.length) return null;
-    const targetId = normalizeFeatureId(featureId);
+    const targetId = currentFeatureId(record?.config, featureId);
     const targetName = normalizeSearchValue(featureName);
     const features = this.map.queryRenderedFeatures({ layers: queryLayers });
     const spatialId = record?.config?.spatialIdProperty;
@@ -2293,6 +2295,17 @@ function normalizeFeatureId(value) {
   const text = String(value ?? '').trim();
   if (text !== '' && /^-?\d+(?:\.\d+)?$/.test(text)) return Number(text);
   return text;
+}
+
+/**
+ * A feature id from a link or a page, through the layer's retired ids (featureIdRedirects,
+ * url-compat.mjs followFeatureIdRedirect): an area joined into another answers as the one it joined.
+ * @param {{ featureIdRedirects?: Record<string, string> } | null | undefined} layer
+ * @param {unknown} featureId
+ */
+function currentFeatureId(layer, featureId) {
+  const id = normalizeFeatureId(featureId);
+  return id === '' || !layer?.featureIdRedirects ? id : normalizeFeatureId(followFeatureIdRedirect(layer.featureIdRedirects, id));
 }
 
 /** @param {unknown} value */

@@ -107,6 +107,7 @@ import { outlineFromFragments } from './selection-outline.mjs';
  *   tilesFallback?: string | null,
  *   promoteId?: string,
  *   spatialIdProperty?: string,
+ *   featureIdRedirects?: Record<string, string>,
  *   demEncoding?: 'terrarium' | 'mapbox' | 'custom',
  *   imageUrl?: string,
  *   url?: string,

@@ -11678,6 +11678,16 @@
           "label": "Ulster Electoral Divisions 1911 (Paddy Matthews, original file)",
           "url": "https://data.civgraph.net/data/maps/electoral-divisions/UlsterElectoralDivisions1911.fgb",
           "type": "FlatGeobuf"
+        },
+        {
+          "label": "Local Government Board Order 29/04/1912, Cavan (transcript)",
+          "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1912-04-29-cavan.pdf",
+          "type": "PDF"
+        },
+        {
+          "label": "Local Government Board Order 29/04/1912, Fermanagh (transcript)",
+          "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1912-04-29-fermanagh.pdf",
+          "type": "PDF"
         }
       ],
       "changeNote": "Ulster corrected 1 Nov 2026 against the 1911 census (Table VI of each Ulster county volume). Paddy Matthews's Ulster 1911 file (957 features) showed later ward subdivisions of Bangor (5), Larne (5), Newtownards (5), Dungannon (3) and Omagh (3), split Ballymoney into urban and rural, had a Lambeg DED cut from Derryaghy, lacked Aghory, and named the Belfast and Londonderry county-borough wards bare (FALLS, EAST); the 1911 census has one DED for each of those towns, Aghory as a DED, Belfast's 15 wards and Londonderry No. 1-5 Urban. The Ulster layer is now Phelim Birch's 1912 Ulster map, which matches the census one for one, with Cuilcagh and Gortahurk (Fermanagh) and Killinagh and Esky (Cavan) taken from Paddy Matthews's file, because the Local Government Board order of 29 Apr 1912 altered them after the census (their printed 1911 areas match his shapes). 939 features: Antrim 119, Belfast 15, Armagh 69, Cavan 93, Donegal 147, Down 120, Fermanagh 89, Londonderry 77, Londonderry county borough 5, Monaghan 70, Tyrone 135. Each carries its 1911 name as printed, Table VII number, county district, union, and census acreage and population. Paddy Matthews's original file stays downloadable. Bangor Urban and Bangor Rural redrawn on 7 Nov 2026 with Phelim Birch's corrected line: Bangor Urban now has the boundary it had from 1904 to 1924 (932 acres, against 912.67 acres in the 1911 census; the pre-1904 line drawn before gave 851 acres), and the 81 acres added came from Bangor Rural (16,160 acres, against 16,190.68 in the census). At Larne harbour the shore and the boundary of Larne D.E.D. are traced from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port is no longer drawn in Larne D.E.D., which is 606 acres (772 before; 1911 Census 599a 2r 33p). The quay and station are in Kilwaughter D.E.D., as in the 1911 census.",
@@ -11690,6 +11700,16 @@
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the urban district boundary (\"U.D. Bdy\") on the landward side of the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore and boundary. The shoreline, the boundary at the quay and the outline of the quay are traced from this sheet. Viewed in PRONI's Historical Maps Viewer (OSNI)."
+        },
+        {
+          "label": "Local Government Board Order 29/04/1912, Cavan (transcript)",
+          "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1912-04-29-cavan.pdf",
+          "note": "Taken from the 10/05/1912 Dublin Gazette; transcribed by Phelim Birch."
+        },
+        {
+          "label": "Local Government Board Order 29/04/1912, Fermanagh (transcript)",
+          "url": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1912-04-29-fermanagh.pdf",
+          "note": "Taken from the 10/05/1912 Dublin Gazette; transcribed by Phelim Birch."
         }
       ]
     },
@@ -14701,7 +14721,7 @@
           "label": "Leinster",
           "description": "Electoral Divisions in Leinster province",
           "files": {
-            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Leinster1926EDs.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Leinster1926EDs_2026-12-09.fgb"
           },
           "useLOD": true
         },
@@ -14748,7 +14768,15 @@
           ]
         }
       ],
-      "boundaryOrdersSource": "Local Government Board for Ireland order (Dublin Gazette, 6 Jan 1922), transcribed by Phelim Birch"
+      "boundaryOrdersSource": "Local Government Board for Ireland order (Dublin Gazette, 6 Jan 1922), transcribed by Phelim Birch",
+      "downloads": [
+        {
+          "label": "Leinster Electoral Divisions 1926 (Paddy Matthews, original file)",
+          "url": "https://data.civgraph.net/data/maps/electoral-divisions/Leinster1926EDs.fgb",
+          "type": "FlatGeobuf"
+        }
+      ],
+      "changeNote": "Leinster corrected 12 Dec 2026 from Phelim Birch's note of 24 Oct 2026: Wicklow Urban is one DED (783.81 acres), where Paddy Matthews's file had its three wards (Castle, Kilmantin, Abbey) as separate areas with one OBJECTID and CSO_ID; the townland of Clonskeagh (barony of Uppercross) moved from Rathmines and Rathgar East to Donnybrook, Conyngham Road from Arran Quay to New Kilmainham, and Roebuck (barony of Dublin) from Dundrum to Pembroke East, along Tailte Éireann's townland lines, as in Phelim Birch's 29 Apr 1910 and 1 Oct 1921 maps. Paddy Matthews's original Leinster file stays downloadable."
     },
     {
       "id": "civil-parishes-by-province",
@@ -26466,7 +26494,7 @@
         "Paddy Matthews"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Leinster1926EDs.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/Leinster1926EDs_2026-12-09.fgb"
       },
       "style": {
         "color": "#CD853F",

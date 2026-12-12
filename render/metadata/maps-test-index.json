@@ -40777,12 +40777,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1926",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1926/metadata.json",
       "style": {
@@ -40812,9 +40812,14 @@
       "promoteId": "area_id",
       "idProperty": "area_id",
       "spatialIdProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb",
-      "sourceDatasetLayer": "eds-leinster-1926-area-ids-2026-12-08",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-area-ids-2026-12-08.labels.geojson",
+      "featureIdRedirects": {
+        "875-wicklow-urban-castle": "875",
+        "875-wicklow-urban-kilmantin": "875",
+        "875-wicklow-urban-abbey": "875"
+      },
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb",
+      "sourceDatasetLayer": "eds-leinster-1926-2026-12-09",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-2026-12-09.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
