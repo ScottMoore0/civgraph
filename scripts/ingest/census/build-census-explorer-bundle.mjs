@@ -564,22 +564,27 @@ function roiGeoKey(dimLabel, years) {
 }
 const ROI_GEO_RANK = ['ROI_SA2022', 'ROI_SA2011', 'ROI_ED2022', 'ROI_ED2006', 'ROI_ED1986', 'ROI_LEA2019', 'ROI_LEA2014', 'ROI_LEA2008', 'ROI_DAIL2023', 'ROI_DAIL2017', 'ROI_DAIL2013', 'ROI_DAIL2005', 'ROI_LPA', 'ROI_GAELTACHT', 'ROI_LA2019', 'ROI_LA2014', 'ROI_COUNTY', 'ROI_PROVINCE', 'ROI_TOWN'];
 
+/** @param {string} folder @param {string} code @returns {string} */
+const cubeFile = (folder, code) => path.join(folder, code.slice(0, 3), `${code}.json`);
 /**
  * Where each cube's JSON-stat is: the copy of 29 Apr 2026, the cubes new on 9 Dec 2026, or the
  * 9 Dec 2026 edition of a revised cube, whose April copy is its earlier edition (`earlier`).
- * @type {{ base: string, label: string, earlier?: number, local: (code: string) => string }[]}
+ * @type {{ base: string, label: string, earlier?: number }[]}
  */
 const ROI_EDITIONS = [
-  { base: 'data/cso-pxstat/', label: 'Civgraph copy of 29 Apr 2026', local: (code) => path.join(PXSTAT, code.slice(0, 3), `${code}.json`) },
-  { base: 'data/cso-pxstat/2026-12-09/', label: 'Civgraph copy of 9 Dec 2026', local: (code) => path.join(PXSTAT_UPDATE, 'new', code.slice(0, 3), `${code}.json`) },
-  { base: 'data/cso-pxstat/revisions/2026-12-09/', label: 'Revised edition, Civgraph copy of 9 Dec 2026', earlier: 0, local: (code) => path.join(PXSTAT_UPDATE, 'revisions', code.slice(0, 3), `${code}.json`) },
+  { base: 'data/cso-pxstat/', label: 'Civgraph copy of 29 Apr 2026' },
+  { base: 'data/cso-pxstat/2026-12-09/', label: 'Civgraph copy of 9 Dec 2026' },
+  { base: 'data/cso-pxstat/revisions/2026-12-09/', label: 'Revised edition, Civgraph copy of 9 Dec 2026', earlier: 0 },
 ];
-/** @param {string} code @returns {number} the index in ROI_EDITIONS */
+/** @param {string} code @returns {{ edition: number, file: string }} the index in ROI_EDITIONS and the held file */
 function roiEdition(code) {
-  if (!PXSTAT_UPDATE) return 0;
-  if (existsSync(ROI_EDITIONS[1].local(code))) return 1;
-  if (existsSync(ROI_EDITIONS[2].local(code))) return 2;
-  return 0;
+  if (PXSTAT_UPDATE) {
+    const fresh = cubeFile(path.join(PXSTAT_UPDATE, 'new'), code);
+    if (existsSync(fresh)) return { edition: 1, file: fresh };
+    const revised = cubeFile(path.join(PXSTAT_UPDATE, 'revisions'), code);
+    if (existsSync(revised)) return { edition: 2, file: revised };
+  }
+  return { edition: 0, file: cubeFile(PXSTAT, code) };
 }
 
 /** @returns {RoiSummary | null} */
@@ -611,8 +616,7 @@ function buildRoi() {
     const dims = it.id.filter((d) => d !== timeId && d !== 'STATISTIC').map((d) => ({ id: d, label: /** @type {PxDimension} */ (it.dimension[d]).label }));
     const geoKeys = dims.map((d) => roiGeoKey(d.label, years)).filter(Boolean);
     const geo = ROI_GEO_RANK.find((k) => geoKeys.includes(k)) || null;
-    const edition = roiEdition(code);
-    const file = ROI_EDITIONS[edition].local(code);
+    const { edition, file } = roiEdition(code);
     let bytes = null;
     try { bytes = statSync(file).size; } catch { /* not mirrored */ }
     const title = String(it.label || code).replace(/\s+/g, ' ').trim();
@@ -640,7 +644,7 @@ function buildRoi() {
     about: 'Census of Population cubes published by the CSO on PxStat, as mirrored on R2 (JSON-stat 2.0): a cube is at editions[edition].base + <first 3 characters>/<code>.json. c = [code, title, census years, dimension names, geography key, size in KB, topic, edition]. Only cubes with a census-year time dimension (or a census-family code whose years are all census years) are listed; the agricultural census and projections are excluded.',
     licence: LICENCES.cso, source: { label: 'CSO PxStat', url: 'https://data.cso.ie/' },
     tableUrlPrefix: 'https://data.cso.ie/table/', dataBase: 'data/cso-pxstat/',
-    editions: ROI_EDITIONS.map(({ base, label, earlier }) => (earlier === undefined ? { base, label } : { base, label, earlier })),
+    editions: ROI_EDITIONS,
     summary, fields: ['code', 'title', 'years', 'dims', 'geo', 'kb', 'topic', 'edition'], cubes, large,
   };
   writeFileSync(OUT_ROI, JSON.stringify(roi));
