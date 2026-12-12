@@ -105,6 +105,10 @@
   {
    "id": "w52-housing-limerick-2026-12-10",
    "note": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections."
+  },
+  {
+   "id": "w53-core-popbound-2026-12-12",
+   "note": "Electorates in journal articles from the core-PDFs extraction (stage 2, owner-approved 3 Dec 2026) compared with the contests they give figures for: Drogheda 1847 (McHugh) and Co. Down 1841 (Jupp). Subscription works: cited by author, title, journal, volume, year, page and DOI; figures only."
   }
  ],
  "records": [
@@ -165976,6 +165980,36 @@
    ],
    "disagreements": [],
    "check": "Compared the 15 candidates' first preferences and every transfer and running total of counts 2 to 12, with the non-transferable papers (211 figures), the quota (39,873), total poll (81,668), invalid papers (1,923) and valid poll (79,745) with the Department's results sheet (pp. 6-7), Table A (p. 9) and its spreadsheet. All agree. The electorate, 157,672 (Table A), was not on file and is taken from it. The sheet prints Fahy's third-count transfer as +692 where his 692 votes were distributed: the other transfers of that count sum to 692."
+  },
+  {
+   "batch": "w53-core-popbound-2026-12-12",
+   "file": "house-of-commons-of-the-united-kingdom/1847-07-29/drogheda.json",
+   "title": "Ned McHugh, 'The Drogheda Parliamentary Election of 1847 and Its Aftermath', Journal of the County Louth Archaeological and Historical Society 21(3) (1987), pp. 297 ff., at p. 300 (doi:10.2307/27729638)",
+   "publisher": "Journal of the County Louth Archaeological and Historical Society",
+   "url": "https://doi.org/10.2307/27729638",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate: the article gives 734 registered electors on the register of 1 Feb 1847, as here."
+  },
+  {
+   "batch": "w53-core-popbound-2026-12-12",
+   "file": "house-of-commons-of-the-united-kingdom/1841-06-29/down.json",
+   "title": "Peter Jupp, 'County Down elections 1783-1831', Irish Historical Studies 18(70) (1972), pp. 177-206, at p. 179 (doi:10.1017/S0021121400027863)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400027863",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate: the article gives 2,215 electors in 1841, as here."
   }
  ]
 }
