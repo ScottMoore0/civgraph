@@ -442,7 +442,9 @@
       var m = /[?&]data=([^&#]+)/.exec(location.search);
       return m ? decodeURIComponent(m[1]).replace(/\/?$/, '/') : 'https://data.civgraph.net/';
     })();
-    var BUNDLE = 'data/census/explorer-bundle.json';
+    // Dated: R2 keys are never overwritten, so a rebuilt bundle takes a new name
+    // (scripts/ingest/census/build-census-explorer-bundle.mjs, EDITION).
+    var BUNDLE = 'data/census/explorer-bundle-2026-12-09.json';
     var PAGE_SIZE = 48;
     var ROW_LIMIT = 300;
     var LARGE_BYTES = 5 * 1024 * 1024;
@@ -855,7 +857,7 @@
         ROI = r;
         ROI.list = r.cubes.map(function (c) {
           var ys = c[2].split(',').map(Number);
-          return { code: c[0], title: c[1], years: ys, dims: c[3] ? c[3].split('|') : [], geo: c[4], kb: c[5], topic: c[6], hay: (c[0] + ' ' + c[1] + ' ' + c[3].replace(/\|/g, ' ') + ' ' + c[2]).toLowerCase() };
+          return { code: c[0], title: c[1], years: ys, dims: c[3] ? c[3].split('|') : [], geo: c[4], kb: c[5], topic: c[6], ed: c[7] || 0, hay: (c[0] + ' ' + c[1] + ' ' + c[3].replace(/\|/g, ' ') + ' ' + c[2]).toLowerCase() };
         });
         ROI.byCode = {}; ROI.list.forEach(function (c) { ROI.byCode[c.code] = c; });
         return ROI;
@@ -1024,15 +1026,26 @@
         });
       });
     }
+    // A cube's copy on R2: its edition's folder (the April 2026 copy, the 9 Dec 2026 copy, or the
+    // 9 Dec 2026 edition of a revised cube), or the one folder of a list from before editions.
+    function roiEdition(ed) { return ROI.editions ? ROI.editions[ed] : null; }
+    function roiPath(c, ed) {
+      var e = roiEdition(ed);
+      return (e ? e.base : ROI.dataBase) + c.code.slice(0, 3) + '/' + c.code + '.json';
+    }
     function viewRoi(code) {
       var c = ROI.byCode[code];
       if (!c) return Promise.reject(new Error(code + ' is not a census table in the list'));
       var body = viewerShell({ code: c.code, years: yearsSummary(c.years), title: c.title, sub: c.dims.length ? 'By ' + c.dims.join(', ') : '' });
-      var url = DATA + ROI.dataBase + c.code.slice(0, 3) + '/' + c.code + '.json';
+      var path = roiPath(c, c.ed);
+      var url = DATA + path;
+      var edition = roiEdition(c.ed);
+      var earlier = edition && edition.earlier != null ? roiEdition(edition.earlier) : null;
       var common = {
         name: c.code,
-        cite: 'Central Statistics Office (CSO), Census of Population, table ' + c.code + ' "' + c.title + '", https://data.cso.ie/table/' + c.code + '. Licensed under CC BY 4.0. Civgraph copy: ' + url + ' (retrieved ' + new Date().toISOString().slice(0, 10) + ').',
-        links: [el('a', { href: ROI.tableUrlPrefix + encodeURIComponent(c.code), text: 'Open on CSO PxStat' }), el('a', { href: url, text: 'JSON-stat (' + (c.kb ? kb(c.kb) : 'size unknown') + ')' }), c.geo ? mapLink(c.geo) : null]
+        cite: 'Central Statistics Office (CSO), Census of Population, table ' + c.code + ' "' + c.title + '", https://data.cso.ie/table/' + c.code + '. Licensed under CC BY 4.0. Civgraph copy' + (edition ? ' (' + edition.label + ')' : '') + ': ' + url + (earlier ? '; earlier edition (' + earlier.label + '): ' + DATA + roiPath(c, edition.earlier) : '') + ' (retrieved ' + new Date().toISOString().slice(0, 10) + ').',
+        links: [el('a', { href: ROI.tableUrlPrefix + encodeURIComponent(c.code), text: 'Open on CSO PxStat' }), el('a', { href: url, text: 'JSON-stat (' + (c.kb ? kb(c.kb) : 'size unknown') + (edition ? ', ' + edition.label : '') + ')' }),
+          earlier ? el('a', { href: DATA + roiPath(c, edition.earlier), text: 'Earlier edition (' + earlier.label + ')' }) : null, c.geo ? mapLink(c.geo) : null]
       };
       var bytes = (c.kb || 0) * 1024;
       if (bytes > LARGE_BYTES && ROI.large && ROI.large[c.code]) {
@@ -1053,13 +1066,13 @@
           var vf = Object.keys(choice).filter(function (k) { return choice[k] !== ''; }).map(function (k) { return k + '.' + choice[k]; }).join(',');
           set({ vf: vf });
           clear(body).appendChild(el('p', { class: 'loading', text: 'Loading ' + kb(c.kb) + '…' }));
-          fetchJson(ROI.dataBase + c.code.slice(0, 3) + '/' + c.code + '.json').then(function (j) { clear(body); renderCube(body, cubeFromJsonStat(j), common); })
+          fetchJson(path).then(function (j) { clear(body); renderCube(body, cubeFromJsonStat(j), common); })
             .catch(function (e) { clear(body).appendChild(retry('Could not load the table: ' + e.message, function () { openViewer(S.open); })); });
         } } }));
         return Promise.resolve();
       }
       var status = el('p', { class: 'loading', text: 'Loading ' + (c.kb ? kb(c.kb) : '') + '…' }); body.appendChild(status);
-      return fetchJson(ROI.dataBase + c.code.slice(0, 3) + '/' + c.code + '.json').then(function (j) { status.remove(); renderCube(body, cubeFromJsonStat(j), common); });
+      return fetchJson(path).then(function (j) { status.remove(); renderCube(body, cubeFromJsonStat(j), common); });
     }
     function viewFtb(file) {
       var m = /^(PEOPLE|HOUSEHOLD)__(?:(LGD14|DEA14|SDZ21|DZ21)~)?(.+)\.csv\.gz$/.exec(file);

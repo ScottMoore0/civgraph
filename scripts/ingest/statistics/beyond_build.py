@@ -6,6 +6,8 @@ import re
 import shutil
 from pathlib import Path
 
+from beyond_lib import EDITIONS, UPDATE_DATE, pxstat_url
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DERIVED = ROOT / 'data/census/derived'
@@ -166,6 +168,13 @@ def topic(slug, label, theme, unit, column, value_label):
 class Builder:
     def __init__(self):
         self.tables, self.entries, self.values, self.checks = {}, [], {}, []
+        # {matrix: 'april' | 'new' | 'revised'}: which copy of each CSO cube was read
+        self.cube_editions = {}
+
+    def updated_cubes(self, table, source):
+        """The CSO cubes an entry names (its table and its source) that were read from the fetch of 9 Dec 2026."""
+        named = re.findall(r'[A-Z][A-Z0-9]{2,}', f'{table} {source}')
+        return [m for m in dict.fromkeys(named) if self.cube_editions.get(m, 'april') != 'april']
 
     def column(self, file, area, name, figures):
         columns = self.tables.setdefault(file, {'area': area, 'columns': {}})['columns']
@@ -178,7 +187,9 @@ class Builder:
         """One statistic. count is (column, figures); base is (column, figures, label)."""
         geography, area_type = AREAS[area]
         entry_id = f"{jurisdiction}-{when['id']}-{t['topic']}-{area}"
-        file = f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}.csv"
+        updated = self.updated_cubes(table, source) if provider == 'CSO' else []
+        # A CSV with figures from the fetch of 9 Dec 2026 is a new file: the April-based one stays on R2.
+        file = f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}{f'.cso-{UPDATE_DATE}' if updated else ''}.csv"
         columns = ['Geography']
         for name, part in [*([base[:2]] if base else []), *([count] if count else []), *(extra or {}).items(), (t['column'], figures)]:
             columns.append(self.column(file, area, name, part))
@@ -204,6 +215,15 @@ class Builder:
             **{k: when[k] for k in ('year', 'period') if k in when},
             'areaType': area_type, 'jurisdiction': jurisdiction, 'provider': provider, 'table': table, 'unit': t['unit'],
         }
+        if updated:
+            entry['references'] = [{'label': source, 'url': entry['source']['url'], 'note': f"Licence: {CCBY['name']}"}]
+            for matrix in updated:
+                edition = self.cube_editions[matrix]
+                entry['references'].append({'label': f"CSO PxStat {matrix}, {EDITIONS[edition]['label']}", 'url': pxstat_url(matrix, edition),
+                                            'note': 'The figures shown.'})
+                if edition == 'revised':
+                    entry['references'].append({'label': f"CSO PxStat {matrix}, earlier edition, {EDITIONS['april']['label']}",
+                                                'url': pxstat_url(matrix, 'april')})
         if count:
             entry['numeratorColumn'] = count[0]
         if base:

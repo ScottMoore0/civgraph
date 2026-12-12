@@ -44,6 +44,9 @@ const argOf = (name, fallback) => {
 
 const CATALOGUE = argOf('--catalogue');
 const OUT = /** @type {string} */ (argOf('--out', 'cso-pxstat-gap-records.json'));
+// The tranche the records belong to: cat1-cso-pxstat-completion for the 214 of August 2026,
+// cat1-cso-pxstat-2026-12-09 for the 785 cubes of the collection fetched on 9 December 2026.
+const BATCH = /** @type {string} */ (argOf('--batch', 'cat1-cso-pxstat-completion'));
 const SHARD_DIR = 'data/database/approved-publication-sources-shards';
 
 if (!CATALOGUE) {
@@ -122,7 +125,7 @@ for (const item of items) {
     approval: {
       stagingId: `cso-pxstat-${matrix.toLowerCase()}`,
       recommendedAction: 'publish',
-      batchId: 'cat1-cso-pxstat-completion',
+      batchId: BATCH,
       reviewState: 'approval-ready',
       sourceResolutionStatus: 'resolved-cso-pxstat',
       sourceResolutionConfidence: 'high',

@@ -5,12 +5,34 @@ import json
 from pathlib import Path
 
 
-class PxCube:
-    """One PxStat cube as the CSO's API gave it (JSON-stat 2.0), read by code."""
+# The CSO PxStat copies on R2 (data.civgraph.net): the copy of 29 April 2026, and the fetch of
+# 9 December 2026, which holds the cubes new since April and the 9 Dec edition of revised ones.
+PXSTAT_R2 = 'https://data.civgraph.net/data/cso-pxstat/'
+EDITIONS = {
+    'april': {'prefix': '', 'label': 'Civgraph copy of 29 Apr 2026'},
+    'new': {'prefix': '2026-12-09/', 'label': 'Civgraph copy of 9 Dec 2026', 'folder': 'new'},
+    'revised': {'prefix': 'revisions/2026-12-09/', 'label': 'revised edition, Civgraph copy of 9 Dec 2026', 'folder': 'revisions'},
+}
+UPDATE_DATE = '2026-12-09'
 
-    def __init__(self, matrix, folder):
+
+def pxstat_url(matrix, edition):
+    """Where Civgraph's copy of one edition of a cube is on R2."""
+    return f"{PXSTAT_R2}{EDITIONS[edition]['prefix']}{matrix[:3]}/{matrix}.json"
+
+
+class PxCube:
+    """One PxStat cube as the CSO's API gave it (JSON-stat 2.0), read by code: from the fetch of
+    9 Dec 2026 (`update`) where it holds the cube, else from the April 2026 copy (`folder`)."""
+
+    def __init__(self, matrix, folder, update=None):
         self.matrix = matrix
+        self.edition = 'april'
         path = Path(folder) / matrix[:3] / f'{matrix}.json'
+        for edition in ('new', 'revised'):
+            candidate = Path(update or '') / EDITIONS[edition]['folder'] / matrix[:3] / f'{matrix}.json'
+            if update and candidate.exists():
+                path, self.edition = candidate, edition
         self.data = json.loads(path.read_text(encoding='utf8'))
         self.ids = self.data['id']
         self.index = {}

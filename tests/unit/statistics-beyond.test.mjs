@@ -70,9 +70,11 @@ test('the areas add up to the published totals', () => {
   // PSNI: the same total by council (PRCLGD) and by District Electoral Area (PRCDEA).
   assert.equal(sum('ni-2025-26-recorded-crime-lgd', 'AllCrime'), 93601);
   assert.equal(sum('ni-2025-26-recorded-crime-dea', 'AllCrime'), 93601);
-  // The State figures of CSO table CJQ01.
+  // CJQ06 as fetched on 9 Dec 2026 (last updated by the CSO on 25 Jun 2026). The April 2026 copies of
+  // CJQ06 and CJQ01 agreed exactly with the State (9,461 and 73,335); CJQ01 of 1 Oct 2026 gives 9,460
+  // and 73,564, a later revision than this CJQ06.
   assert.equal(sum('roi-2022-burglary-garda-division', 'Burglary'), 9461);
-  assert.equal(sum('roi-2025-theft-garda-division', 'Theft'), 73335);
+  assert.equal(sum('roi-2025-theft-garda-division', 'Theft'), 73666);
 });
 
 test('Garda division populations add up to the State, before and after Laytown moved', () => {
@@ -91,5 +93,23 @@ test("the CSO's redrawn 2022 electoral areas stay blank on the 2019 map", () => 
     const rows = rowsOf(entry.csv);
     assert.equal(rows.length, 139, id);
     assert.ok(!rows.some((row) => /^(Lucan|Palmerstown-Fonthill),/.test(row.Geography)), id);
+  }
+});
+
+test('a map from a CSO cube revised since April 2026 cites the 9 Dec 2026 edition, keeps the April copy as the earlier one, and has a new CSV', () => {
+  const revised = ['PEA04', 'LRM15', 'HPA02', 'CJQ06', 'EDA57', 'ED111', 'ED126'];
+  const fromRevised = dataEntries.filter((e) => e.provider === 'CSO' && revised.some((m) => e.table.includes(m)));
+  assert.equal(fromRevised.length, 20);
+  for (const entry of fromRevised) {
+    assert.match(entry.csv, /\.cso-2026-12-09\.csv$/, entry.id);
+    const urls = entry.references.map((r) => r.url);
+    for (const m of revised.filter((code) => entry.table.includes(code))) {
+      assert.ok(urls.includes(`https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/${m.slice(0, 3)}/${m}.json`), `${entry.id} ${m}`);
+      assert.ok(urls.includes(`https://data.civgraph.net/data/cso-pxstat/${m.slice(0, 3)}/${m}.json`), `${entry.id} ${m} earlier`);
+    }
+  }
+  for (const entry of dataEntries.filter((e) => !fromRevised.includes(e))) {
+    assert.ok(!entry.csv.includes('.cso-2026-12-09'), entry.id);
+    assert.equal(entry.references, undefined, entry.id);
   }
 });

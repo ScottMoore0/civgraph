@@ -3,12 +3,14 @@
  * Build the data files behind the Census Explorer (pages/census-explorer.html).
  *
  * Every output lands under data/census/ (gitignored) and is published to R2 at the same
- * key under https://data.civgraph.net/, which is where the page reads it from:
+ * key under https://data.civgraph.net/, which is where the page reads it from. R2 keys are never
+ * overwritten, so the bundle and the ROI list carry a date (EDITION): a rebuild that changes them
+ * takes a new date here and in the page's BUNDLE (site/pages/census-explorer.html).
  *
- *   data/census/explorer-bundle.json        concepts, the NI table list (2001, 2011, 2021),
+ *   data/census/explorer-bundle-<EDITION>.json  concepts, the NI table list (2001, 2011, 2021),
  *                                           the geography -> map-layer registry, NI totals and
  *                                           council comparisons, and pointers to the files below
- *   data/census/explorer-roi.json           the ROI census cubes (CSO PxStat), with years, the
+ *   data/census/explorer-roi-<EDITION>.json  the ROI census cubes (CSO PxStat), with years, the
  *                                           dimension names that search reads, and map links
  *   data/census/explorer-dz-series.json     small-area series on the 2021 Data Zone frame
  *                                           (1971-2021, mostly ESTIMATED; each year says how)
@@ -24,14 +26,23 @@
  *   R2 manifests (fetched once into --cache):  data/census/{2001,2011}-cleaned/manifest.json and
  *                                              data/census/nisra-ftb/manifest.json (70 MB)
  *   R2 cleaned tables (into --cache):          the NI- and district-level files the totals use
- *   --pxstat <dir>                             the CSO PxStat mirror (default D:/cso-pxstat):
+ *   --pxstat <dir>                             the CSO PxStat mirror of 29 Apr 2026 (R2 data/cso-pxstat/):
  *                                              _catalogue.json plus <3>/<code>.json for sizes
+ *   --pxstat-update <dir>                      the fetch of 9 Dec 2026 (R2 data/cso-pxstat/2026-12-09/ and
+ *                                              data/cso-pxstat/revisions/2026-12-09/): its _catalogue.json
+ *                                              (13,313 cubes) lists the cubes; new/<3>/<code>.json are the
+ *                                              785 cubes new since April, revisions/<3>/<code>.json the
+ *                                              9 Dec edition of 1,315 revised ones (the April copy stays
+ *                                              as the earlier edition). Each cube names its edition.
+ *   --roi-only <bundle>                        rebuild only the ROI list: the rest of the bundle is
+ *                                              taken from <bundle> (the published one), unchanged
  *
  * Every outside request carries the User-Agent "civgraph-research (+https://civgraph.net)" and
  * goes only to data.civgraph.net (Civgraph's own bucket).
  *
  * Usage:
  *   node scripts/ingest/census/build-census-explorer-bundle.mjs [--cache <dir>] [--pxstat <dir>]
+ *        [--pxstat-update <dir>] [--roi-only <bundle>]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -48,7 +59,7 @@ import { SITE } from '@civgraph/config/node';
  * @typedef {{ id: string, label: string, unit: string, note?: string, y2001?: [string, RegExp, RegExp?], y2011?: [string, RegExp, RegExp?], y2021?: [string, string, string?] }} Indicator
  * @typedef {Record<string, { name: string, v: Record<string, Record<number, number | null | (number | null)[]>> }>} AreaValues
  * @typedef {{ pop: number, cb: number, cbw: number }} Accumulator
- * @typedef {{ count: number, multiYear: number, years: number[], droppedNonCensus: number, catalogueCubes: number, large: number }} RoiSummary
+ * @typedef {{ count: number, multiYear: number, years: number[], droppedNonCensus: number, catalogueCubes: number, large: number, byEdition?: number[] }} RoiSummary
  * @typedef {{ label: string, category?: { index?: string[] } }} PxDimension
  * @typedef {{ extension?: { matrix?: string }, id: string[], label?: string, dimension: Record<string, PxDimension> }} PxItem
  * @typedef {{ id: string[], dimension: Record<string, { label: string, category: { index: string[] | Record<string, number>, label?: Record<string, string> } }> }} PxCube
@@ -59,7 +70,9 @@ const args = process.argv.slice(2);
 /** @param {string} name @param {string} dflt */
 const argVal = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? /** @type {string} checked just before */ (args[i + 1]) : dflt; };
 const CACHE = argVal('--cache', existsSync('E:/') ? 'E:/civgraph-census-explorer/r2cache' : path.join(os.tmpdir(), 'civgraph-census-explorer'));
-const PXSTAT = argVal('--pxstat', 'D:/cso-pxstat');
+const PXSTAT = argVal('--pxstat', 'E:/from-D/cso-pxstat');
+const PXSTAT_UPDATE = argVal('--pxstat-update', 'D:/cso-pxstat-2026-12-09');
+const ROI_ONLY = argVal('--roi-only', '');
 const R2 = `${SITE.dataOrigin}/`;
 const UA = SITE.userAgent;
 
@@ -67,8 +80,10 @@ const CENSUS = 'data/census';
 const CLEANED = `${CENSUS}/cleaned`;
 const DERIVED = `${CENSUS}/derived`;
 const INPUTS = 'scripts/ingest/census/explorer';
-const OUT_BUNDLE = `${CENSUS}/explorer-bundle.json`;
-const OUT_ROI = `${CENSUS}/explorer-roi.json`;
+// The date in the names of the files this writes (see the header): new R2 keys, never overwritten.
+const EDITION = '2026-12-09';
+const OUT_BUNDLE = `${CENSUS}/explorer-bundle-${EDITION}.json`;
+const OUT_ROI = `${CENSUS}/explorer-roi-${EDITION}.json`;
 const OUT_DZ = `${CENSUS}/explorer-dz-series.json`;
 const OUT_FTB = `${CENSUS}/explorer/ftb`;
 
@@ -549,9 +564,32 @@ function roiGeoKey(dimLabel, years) {
 }
 const ROI_GEO_RANK = ['ROI_SA2022', 'ROI_SA2011', 'ROI_ED2022', 'ROI_ED2006', 'ROI_ED1986', 'ROI_LEA2019', 'ROI_LEA2014', 'ROI_LEA2008', 'ROI_DAIL2023', 'ROI_DAIL2017', 'ROI_DAIL2013', 'ROI_DAIL2005', 'ROI_LPA', 'ROI_GAELTACHT', 'ROI_LA2019', 'ROI_LA2014', 'ROI_COUNTY', 'ROI_PROVINCE', 'ROI_TOWN'];
 
+/** @param {string} folder @param {string} code @returns {string} */
+const cubeFile = (folder, code) => path.join(folder, code.slice(0, 3), `${code}.json`);
+/**
+ * Where each cube's JSON-stat is: the copy of 29 Apr 2026, the cubes new on 9 Dec 2026, or the
+ * 9 Dec 2026 edition of a revised cube, whose April copy is its earlier edition (`earlier`).
+ * @type {{ base: string, label: string, earlier?: number }[]}
+ */
+const ROI_EDITIONS = [
+  { base: 'data/cso-pxstat/', label: 'Civgraph copy of 29 Apr 2026' },
+  { base: 'data/cso-pxstat/2026-12-09/', label: 'Civgraph copy of 9 Dec 2026' },
+  { base: 'data/cso-pxstat/revisions/2026-12-09/', label: 'Revised edition, Civgraph copy of 9 Dec 2026', earlier: 0 },
+];
+/** @param {string} code @returns {{ edition: number, file: string }} the index in ROI_EDITIONS and the held file */
+function roiEdition(code) {
+  if (PXSTAT_UPDATE) {
+    const fresh = cubeFile(path.join(PXSTAT_UPDATE, 'new'), code);
+    if (existsSync(fresh)) return { edition: 1, file: fresh };
+    const revised = cubeFile(path.join(PXSTAT_UPDATE, 'revisions'), code);
+    if (existsSync(revised)) return { edition: 2, file: revised };
+  }
+  return { edition: 0, file: cubeFile(PXSTAT, code) };
+}
+
 /** @returns {RoiSummary | null} */
 function buildRoi() {
-  const catFile = path.join(PXSTAT, '_catalogue.json');
+  const catFile = path.join(PXSTAT_UPDATE || PXSTAT, '_catalogue.json');
   if (!existsSync(catFile)) {
     console.warn(`  ROI: ${catFile} not found; keeping the existing ${OUT_ROI}`);
     // the ROI file this script wrote before
@@ -559,7 +597,7 @@ function buildRoi() {
   }
   // the PxStat catalogue (JSON-stat collection)
   const cat = /** @type {{ link: { item: PxItem[] } }} */ (readJson(catFile));
-  const cubes = /** @type {[string, string, string, string, string | null, number | null, string][]} */ ([]); const large = /** @type {Record<string, { id: string, label: string, n: number, cats: string[][] | null }[]>} */ ({});
+  const cubes = /** @type {[string, string, string, string, string | null, number | null, string, number][]} */ ([]); const large = /** @type {Record<string, { id: string, label: string, n: number, cats: string[][] | null }[]>} */ ({});
   let dropped = 0;
   for (const it of cat.link.item) {
     const code = it.extension?.matrix;
@@ -578,18 +616,19 @@ function buildRoi() {
     const dims = it.id.filter((d) => d !== timeId && d !== 'STATISTIC').map((d) => ({ id: d, label: /** @type {PxDimension} */ (it.dimension[d]).label }));
     const geoKeys = dims.map((d) => roiGeoKey(d.label, years)).filter(Boolean);
     const geo = ROI_GEO_RANK.find((k) => geoKeys.includes(k)) || null;
+    const { edition, file } = roiEdition(code);
     let bytes = null;
-    try { bytes = statSync(path.join(PXSTAT, code.slice(0, 3), `${code}.json`)).size; } catch { /* not mirrored */ }
+    try { bytes = statSync(file).size; } catch { /* not mirrored */ }
     const title = String(it.label || code).replace(/\s+/g, ' ').trim();
     const subjectDims = dims.filter((d) => !roiGeoKey(d.label, years) && !/^(sex|state|ireland and northern ireland)$/i.test(d.label)).map((d) => d.label).join(' ');
     let topic = topicOf(title);
     if (topic === 'population' || topic === 'other') { const t2 = topicOf(subjectDims); if (t2 !== 'other') topic = t2; }
-    cubes.push([code, title, years.join(','), dims.map((d) => d.label).join('|'), geo, bytes ? Math.round(bytes / 1024) : null, topic]);
+    cubes.push([code, title, years.join(','), dims.map((d) => d.label).join('|'), geo, bytes ? Math.round(bytes / 1024) : null, topic, edition]);
     if (bytes && bytes > 5 * 1024 * 1024) {
       // Large cubes: ship their dimension categories so a reader can pick a slice before
       // committing to the download. Very long lists (thousands of small areas) are named only.
       // a JSON-stat 2.0 dataset
-      const full = /** @type {PxCube} */ (readJson(path.join(PXSTAT, code.slice(0, 3), `${code}.json`)));
+      const full = /** @type {PxCube} */ (readJson(file));
       large[code] = full.id.map((d) => {
         const c = /** @type {{ label: string; category: { index: string[] | Record<string, number>; label?: Record<string, string>; }; }} */ (full.dimension[d]).category; const idx = Array.isArray(c.index) ? c.index : Object.keys(c.index);
         return { id: d, label: /** @type {{ label: string; category: { index: string[] | Record<string, number>; label?: Record<string, string>; }; }} */ (full.dimension[d]).label, n: idx.length, cats: idx.length <= 400 ? idx.map((k) => [k, c.label?.[k] ?? k]) : null };
@@ -599,16 +638,37 @@ function buildRoi() {
   cubes.sort((a, b) => Number(b[2].split(',').pop()) - Number(a[2].split(',').pop()) || a[0].localeCompare(b[0], 'en', { numeric: true }));
   const years = [...new Set(cubes.flatMap((c) => c[2].split(',').map(Number)))].sort((a, b) => b - a);
   const multi = cubes.filter((c) => c[2].includes(',')).length;
-  const summary = { count: cubes.length, multiYear: multi, years, droppedNonCensus: dropped, catalogueCubes: cat.link.item.length, large: Object.keys(large).length };
+  const byEdition = ROI_EDITIONS.map((_, i) => cubes.filter((c) => c[7] === i).length);
+  const summary = { count: cubes.length, multiYear: multi, years, droppedNonCensus: dropped, catalogueCubes: cat.link.item.length, large: Object.keys(large).length, byEdition };
   const roi = {
-    about: 'Census of Population cubes published by the CSO on PxStat, as mirrored on R2 at data/cso-pxstat/<first 3 characters>/<code>.json (JSON-stat 2.0). c = [code, title, census years, dimension names, geography key, size in KB, topic]. Only cubes with a census-year time dimension (or a census-family code whose years are all census years) are listed; the agricultural census and projections are excluded.',
+    about: 'Census of Population cubes published by the CSO on PxStat, as mirrored on R2 (JSON-stat 2.0): a cube is at editions[edition].base + <first 3 characters>/<code>.json. c = [code, title, census years, dimension names, geography key, size in KB, topic, edition]. Only cubes with a census-year time dimension (or a census-family code whose years are all census years) are listed; the agricultural census and projections are excluded.',
     licence: LICENCES.cso, source: { label: 'CSO PxStat', url: 'https://data.cso.ie/' },
     tableUrlPrefix: 'https://data.cso.ie/table/', dataBase: 'data/cso-pxstat/',
-    summary, fields: ['code', 'title', 'years', 'dims', 'geo', 'kb', 'topic'], cubes, large,
+    editions: ROI_EDITIONS,
+    summary, fields: ['code', 'title', 'years', 'dims', 'geo', 'kb', 'topic', 'edition'], cubes, large,
   };
   writeFileSync(OUT_ROI, JSON.stringify(roi));
-  console.log(`  ROI: ${cubes.length} census cubes (${multi} span several censuses; ${dropped} non-census cubes left out), ${Object.keys(large).length} over 5 MB`);
+  console.log(`  ROI: ${cubes.length} census cubes (${multi} span several censuses; ${dropped} non-census cubes left out), ${Object.keys(large).length} over 5 MB; by edition ${byEdition.join(' / ')}`);
   return summary;
+}
+
+// A local filesystem path or staging id must never reach a shipped file.
+const LOCAL = /(?:[A-Z]:\\|\\\\|C:\/Users\/|[A-Z]:\/(?:cso|civgraph|Users)|local_archive|data\/downloads\/)/i;
+
+if (ROI_ONLY) {
+  // Only the ROI list changes: everything else is the published bundle's, as it was.
+  const bundle = /** @type {{ generatedAt: string, counts: Record<string, unknown>, roi: Record<string, unknown> }} */ (readJson(ROI_ONLY));
+  const roi = buildRoi();
+  if (!roi || !PXSTAT_UPDATE) throw new Error('--roi-only needs the catalogue and --pxstat-update');
+  bundle.generatedAt = new Date().toISOString().slice(0, 10);
+  bundle.counts = { ...bundle.counts, roiCubes: roi.count, roiMultiYear: roi.multiYear };
+  bundle.roi = { file: OUT_ROI, count: roi.count, multiYear: roi.multiYear, years: roi.years };
+  writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
+  for (const f of [OUT_BUNDLE, OUT_ROI]) {
+    if (LOCAL.test(readFileSync(f, 'utf8'))) throw new Error(`${f} leaked a local filesystem path`);
+  }
+  console.log(`Wrote ${OUT_BUNDLE} and ${OUT_ROI} (ROI only).`);
+  process.exit(0);
 }
 
 // ---------------------------------------------------------------------------------------
@@ -960,8 +1020,7 @@ const bundle = {
 writeFileSync(OUT_BUNDLE, JSON.stringify(bundle) + '\n');
 console.log(`Wrote ${OUT_BUNDLE} (${(JSON.stringify(bundle).length / 1e3).toFixed(0)} KB): ${concepts.length} concepts, ${tables.length} NI tables ${JSON.stringify(bundle.counts.tablesByYear)}, ${bundle.counts.tablesWithData} with data on R2`);
 
-// Guard: never leak a local filesystem path or staging id into a shipped file.
-const LOCAL = /(?:[A-Z]:\\|\\\\|C:\/Users\/|[A-Z]:\/(?:cso|civgraph|Users)|local_archive|data\/downloads\/)/i;
+// Guard: never leak a local filesystem path or staging id into a shipped file (LOCAL, above).
 for (const f of [OUT_BUNDLE, OUT_ROI, OUT_DZ, `${OUT_FTB}/index.json`]) {
   if (existsSync(f) && LOCAL.test(readFileSync(f, 'utf8'))) throw new Error(`${f} leaked a local filesystem path`);
 }

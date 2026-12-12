@@ -38,7 +38,7 @@ const failures = [];
  *   sourceDownloadRecords?: BucketCount, openDataSourceRecords?: BucketCount,
  *   variantSourceRecords?: BucketCount, censusHistoricalReports?: BucketCount,
  *   csoPxstatBacklog?: BucketCount, openDataIePortal?: BucketCount, nisraPublications?: BucketCount,
- *   openDataNiPortal?: BucketCount, csoPxstatCompletion?: BucketCount
+ *   openDataNiPortal?: BucketCount, csoPxstatCompletion?: BucketCount, csoPxstat20261209?: BucketCount
  * }} ApprovedCounts
  */
 /** @typedef {{ url?: string }} SourceLink */
@@ -192,6 +192,10 @@ function validateApprovedSources(validationReport, approvedSources) {
   // licence as the other CSO tranches -- no new rights decision, see
   // scripts/ingest/census/cso-emit-pxstat-gap-records.mjs.
   const csoPxstatCompletion = approvedSources.counts?.csoPxstatCompletion?.publish || 0;
+  // csoPxstat20261209 = the PxStat cubes of the collection fetched on 9 December 2026 (13,313
+  // cubes) that no earlier tranche reached: 536 of the 785 new to the mirror (the other 249 were
+  // already in csoPxstatBacklog). Same emitter and collection licence (owner's go, 12 Dec 2026).
+  const csoPxstat20261209 = approvedSources.counts?.csoPxstat20261209?.publish || 0;
   assert(censusCso === 6560, `Expected 6,560 approved CSO census records, found ${censusCso}.`);
   assert(censusNisra === 645, `Expected 645 approved NISRA census records, found ${censusNisra}.`);
   assert(censusCsoNiCarveout === 35, `Expected 35 approved CSO NI-carveout census records, found ${censusCsoNiCarveout}.`);
@@ -207,10 +211,11 @@ function validateApprovedSources(validationReport, approvedSources) {
   assert(nisraPublications === 3013, `Expected 3,013 approved NISRA publication records, found ${nisraPublications}.`);
   assert(openDataNiPortal === 951, `Expected 951 approved Open Data NI portal records, found ${openDataNiPortal}.`);
   assert(csoPxstatCompletion === 214, `Expected 214 approved CSO PxStat completion records, found ${csoPxstatCompletion}.`);
+  assert(csoPxstat20261209 === 536, `Expected 536 approved CSO PxStat records from the collection of 9 Dec 2026, found ${csoPxstat20261209}.`);
   const expectedTotal = 6679 + censusCso + censusNisra + censusCsoNiCarveout + localAuthoritySources
     + localAuthoritySourcesHeld + transportPublicAssets + sourceDownloadRecords + openDataSourceRecords + variantSourceRecords
     + censusHistoricalReports + csoPxstatBacklog + openDataIePortal + nisraPublications + openDataNiPortal
-    + csoPxstatCompletion;
+    + csoPxstatCompletion + csoPxstat20261209;
   assert(approvedSources.counts?.total === expectedTotal, `Expected ${expectedTotal} approved source records, found ${approvedSources.counts?.total}.`);
   assert(Array.isArray(approvedSources.sources) && approvedSources.sources.length === expectedTotal, `Expected ${expectedTotal} approved source records in sources array, found ${approvedSources.sources?.length}.`);
   // Records whose source has gone from its publisher are kept and marked, not deleted: the

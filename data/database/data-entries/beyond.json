@@ -3012,7 +3012,7 @@
    "category": "data-population",
    "description": "",
    "geography": "nuts-3-2016-2021",
-   "csv": "data/census/derived/beyond-roi-population-nuts3-2015.csv",
+   "csv": "data/census/derived/beyond-roi-population-nuts3-2015.cso-2026-12-09.csv",
    "joinKey": "NUTS_ID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3053,6 +3053,22 @@
    "provider": "CSO",
    "table": "PEA04",
    "unit": "count",
+   "references": [
+    {
+     "label": "CSO, Population and migration estimates, table PEA04",
+     "url": "https://data.cso.ie/table/PEA04",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat PEA04, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/PEA/PEA04.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat PEA04, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/PEA/PEA04.json"
+    }
+   ],
    "legendNote": "Published to the nearest hundred.",
    "noFigureNote": "The CSO table covers the Republic only.",
    "breaks": [
@@ -3069,7 +3085,7 @@
    "category": "data-population",
    "description": "",
    "geography": "nuts-3-2016-2021",
-   "csv": "data/census/derived/beyond-roi-population-nuts3-2025.csv",
+   "csv": "data/census/derived/beyond-roi-population-nuts3-2025.cso-2026-12-09.csv",
    "joinKey": "NUTS_ID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3110,6 +3126,22 @@
    "provider": "CSO",
    "table": "PEA04",
    "unit": "count",
+   "references": [
+    {
+     "label": "CSO, Population and migration estimates, table PEA04",
+     "url": "https://data.cso.ie/table/PEA04",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat PEA04, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/PEA/PEA04.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat PEA04, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/PEA/PEA04.json"
+    }
+   ],
    "legendNote": "Published to the nearest hundred.",
    "noFigureNote": "The CSO table covers the Republic only.",
    "breaks": [
@@ -3604,7 +3636,7 @@
    "category": "data-population",
    "description": "",
    "geography": "counties-ireland",
-   "csv": "data/census/derived/beyond-roi-benefits-county-2022.csv",
+   "csv": "data/census/derived/beyond-roi-benefits-county-2022.cso-2026-12-09.csv",
    "joinKey": "GUID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3647,6 +3679,22 @@
    "provider": "CSO",
    "table": "LRM15",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Live Register, table LRM15; population Census 2022, SAP2022T1T1ACTY",
+     "url": "https://data.cso.ie/table/LRM15",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat LRM15, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/LRM/LRM15.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat LRM15, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/LRM/LRM15.json"
+    }
+   ],
    "numeratorColumn": "LiveRegister",
    "denominator": {
     "column": "Aged15to64",
@@ -3668,7 +3716,7 @@
    "category": "data-population",
    "description": "",
    "geography": "counties-ireland",
-   "csv": "data/census/derived/beyond-roi-benefits-county-2025.csv",
+   "csv": "data/census/derived/beyond-roi-benefits-county-2025.cso-2026-12-09.csv",
    "joinKey": "GUID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3711,6 +3759,22 @@
    "provider": "CSO",
    "table": "LRM15",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Live Register, table LRM15; population Census 2022, SAP2022T1T1ACTY",
+     "url": "https://data.cso.ie/table/LRM15",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat LRM15, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/LRM/LRM15.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat LRM15, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/LRM/LRM15.json"
+    }
+   ],
    "numeratorColumn": "LiveRegister",
    "denominator": {
     "column": "Aged15to64",
@@ -3835,7 +3899,7 @@
    "category": "data-population",
    "description": "",
    "geography": "counties-ireland",
-   "csv": "data/census/derived/beyond-roi-house-prices-county-2015.csv",
+   "csv": "data/census/derived/beyond-roi-house-prices-county-2015.cso-2026-12-09.csv",
    "joinKey": "GUID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3877,6 +3941,22 @@
    "provider": "CSO",
    "table": "HPA02",
    "unit": "euro",
+   "references": [
+    {
+     "label": "CSO, Residential dwelling property transactions, table HPA02",
+     "url": "https://data.cso.ie/table/HPA02",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat HPA02, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/HPA/HPA02.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat HPA02, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/HPA/HPA02.json"
+    }
+   ],
    "numeratorColumn": "Sales",
    "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation.",
    "breaks": [
@@ -3894,7 +3974,7 @@
    "category": "data-population",
    "description": "",
    "geography": "counties-ireland",
-   "csv": "data/census/derived/beyond-roi-house-prices-county-2025.csv",
+   "csv": "data/census/derived/beyond-roi-house-prices-county-2025.cso-2026-12-09.csv",
    "joinKey": "GUID",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -3936,6 +4016,22 @@
    "provider": "CSO",
    "table": "HPA02",
    "unit": "euro",
+   "references": [
+    {
+     "label": "CSO, Residential dwelling property transactions, table HPA02",
+     "url": "https://data.cso.ie/table/HPA02",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat HPA02, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/HPA/HPA02.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat HPA02, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/HPA/HPA02.json"
+    }
+   ],
    "numeratorColumn": "Sales",
    "legendNote": "Market purchases by households, new and existing homes, by the year stamp duty was filed. The mix of homes sold differs between years and areas; not adjusted for inflation.",
    "breaks": [
@@ -4075,7 +4171,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4118,6 +4214,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Burglary",
    "denominator": {
     "column": "Population",
@@ -4139,7 +4251,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4182,6 +4294,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Burglary",
    "denominator": {
     "column": "Population",
@@ -4203,7 +4331,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4246,6 +4374,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Theft",
    "denominator": {
     "column": "Population",
@@ -4267,7 +4411,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4310,6 +4454,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Theft",
    "denominator": {
     "column": "Population",
@@ -4331,7 +4491,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4374,6 +4534,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Assaults",
    "denominator": {
     "column": "Population",
@@ -4382,9 +4558,9 @@
    "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
    "estimate": true,
    "breaks": [
-    3,
     4,
-    5
+    5,
+    6
    ]
   },
   {
@@ -4395,7 +4571,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4438,6 +4614,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "Assaults",
    "denominator": {
     "column": "Population",
@@ -4446,9 +4638,9 @@
    "legendNote": "Division populations are our estimate: Census 2022 Small Areas added up within the 2011 Garda boundaries. Laytown moved from Meath to Louth in January 2024: it is counted in Louth, but the map draws it in Meath. The CSO says the data may be revised; it has removed the \"under reservation\" label from recorded crime.",
    "estimate": true,
    "breaks": [
-    3,
     4,
-    5
+    5,
+    6
    ]
   },
   {
@@ -4459,7 +4651,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2022.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4502,6 +4694,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "DrugOffences",
    "denominator": {
     "column": "Population",
@@ -4523,7 +4731,7 @@
    "category": "data-population",
    "description": "",
    "geography": "roi-garda-divisions",
-   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.csv",
+   "csv": "data/census/derived/beyond-roi-crime-garda-division-2025.cso-2026-12-09.csv",
    "joinKey": "DIVISION",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4566,6 +4774,22 @@
    "provider": "CSO",
    "table": "CJQ06",
    "unit": "rate",
+   "references": [
+    {
+     "label": "CSO, Recorded crime incidents, table CJQ06; population Census 2022, SAP2022T1T1SA",
+     "url": "https://data.cso.ie/table/CJQ06",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat CJQ06, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/CJQ/CJQ06.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat CJQ06, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/CJQ/CJQ06.json"
+    }
+   ],
    "numeratorColumn": "DrugOffences",
    "denominator": {
     "column": "Population",
@@ -4587,7 +4811,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4630,6 +4854,22 @@
    "provider": "CSO",
    "table": "EDA57",
    "unit": "ratio",
+   "references": [
+    {
+     "label": "Department of Education and Youth, National school pupils, hosted by the CSO, table EDA57",
+     "url": "https://data.cso.ie/table/EDA57",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat EDA57, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/EDA/EDA57.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat EDA57, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/EDA/EDA57.json"
+    }
+   ],
    "numeratorColumn": "MainstreamPupils",
    "denominator": {
     "column": "MainstreamClasses",
@@ -4651,7 +4891,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4694,6 +4934,31 @@
    "provider": "CSO",
    "table": "ED111, EDA57",
    "unit": "percent",
+   "references": [
+    {
+     "label": "Department of Education and Youth, Primary school pupils who are taught through Irish, hosted by the CSO, table ED111; all pupils EDA57",
+     "url": "https://data.cso.ie/table/ED111",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat ED111, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/ED1/ED111.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat ED111, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/ED1/ED111.json"
+    },
+    {
+     "label": "CSO PxStat EDA57, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/EDA/EDA57.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat EDA57, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/EDA/EDA57.json"
+    }
+   ],
    "numeratorColumn": "ThroughIrish",
    "denominator": {
     "column": "MainstreamPupils",
@@ -4715,7 +4980,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2017-18.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4758,6 +5023,22 @@
    "provider": "CSO",
    "table": "ED126",
    "unit": "percent",
+   "references": [
+    {
+     "label": "Department of Education and Youth, Pupils attending mainstream primary schools, hosted by the CSO, table ED126",
+     "url": "https://data.cso.ie/table/ED126",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat ED126, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/ED1/ED126.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat ED126, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/ED1/ED126.json"
+    }
+   ],
    "numeratorColumn": "CatholicEthosPupils",
    "denominator": {
     "column": "PrimaryPupils",
@@ -4779,7 +5060,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4822,6 +5103,22 @@
    "provider": "CSO",
    "table": "EDA57",
    "unit": "ratio",
+   "references": [
+    {
+     "label": "Department of Education and Youth, National school pupils, hosted by the CSO, table EDA57",
+     "url": "https://data.cso.ie/table/EDA57",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat EDA57, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/EDA/EDA57.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat EDA57, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/EDA/EDA57.json"
+    }
+   ],
    "numeratorColumn": "MainstreamPupils",
    "denominator": {
     "column": "MainstreamClasses",
@@ -4843,7 +5140,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4886,6 +5183,31 @@
    "provider": "CSO",
    "table": "ED111, EDA57",
    "unit": "percent",
+   "references": [
+    {
+     "label": "Department of Education and Youth, Primary school pupils who are taught through Irish, hosted by the CSO, table ED111; all pupils EDA57",
+     "url": "https://data.cso.ie/table/ED111",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat ED111, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/ED1/ED111.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat ED111, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/ED1/ED111.json"
+    },
+    {
+     "label": "CSO PxStat EDA57, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/EDA/EDA57.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat EDA57, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/EDA/EDA57.json"
+    }
+   ],
    "numeratorColumn": "ThroughIrish",
    "denominator": {
     "column": "MainstreamPupils",
@@ -4907,7 +5229,7 @@
    "category": "data-population",
    "description": "",
    "geography": "local-authorities-2024",
-   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.csv",
+   "csv": "data/census/derived/beyond-roi-schools-la-2024-25.cso-2026-12-09.csv",
    "joinKey": "ENG_NAME_VALUE",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -4950,6 +5272,22 @@
    "provider": "CSO",
    "table": "ED126",
    "unit": "percent",
+   "references": [
+    {
+     "label": "Department of Education and Youth, Pupils attending mainstream primary schools, hosted by the CSO, table ED126",
+     "url": "https://data.cso.ie/table/ED126",
+     "note": "Licence: Creative Commons Attribution 4.0 International"
+    },
+    {
+     "label": "CSO PxStat ED126, revised edition, Civgraph copy of 9 Dec 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/revisions/2026-12-09/ED1/ED126.json",
+     "note": "The figures shown."
+    },
+    {
+     "label": "CSO PxStat ED126, earlier edition, Civgraph copy of 29 Apr 2026",
+     "url": "https://data.civgraph.net/data/cso-pxstat/ED1/ED126.json"
+    }
+   ],
    "numeratorColumn": "CatholicEthosPupils",
    "denominator": {
     "column": "PrimaryPupils",

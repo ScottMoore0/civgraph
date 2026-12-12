@@ -62,8 +62,13 @@ const CORPORA = [
   // ---- on R2, public ----
   { id: 'cso-pxstat', title: 'CSO PxStat statistical cubes', provider: 'CSO', jurisdiction: 'IE',
     store: 'r2', access: 'public', r2Prefix: 'data/cso-pxstat/',
-    measured: { files: 25060, gigabytes: 7.9 },
-    note: 'Complete: all 12,528 matrices in the live PxStat catalogue, as JSON-stat plus release metadata.' },
+    // The copy of 29 April 2026 (12,528 cubes, 25,060 files, 7.9 GB, measured 31 Aug) and the
+    // fetch of 9 December 2026 (4,203 keys, 0.78 GB, w52-roi-fetch), new keys only.
+    measured: { measuredAt: '2026-12-10', files: 29263, gigabytes: 8.7 },
+    note: 'All 13,313 matrices in the PxStat collection of 9 Dec 2026, as JSON-stat plus release metadata: '
+      + '12,528 copied on 29 Apr 2026 at data/cso-pxstat/<first 3 characters>/<code>.json; the 785 new since then '
+      + 'at data/cso-pxstat/2026-12-09/; the 9 Dec 2026 edition of 1,315 revised cubes at '
+      + 'data/cso-pxstat/revisions/2026-12-09/, their April copies kept as the earlier edition.' },
   { id: 'datagovie', title: 'data.gov.ie mirror (Open Data Portal Ireland)', provider: 'data.gov.ie', jurisdiction: 'IE',
     // 'both', and the newer note: the Internet Archive upload finished on 2026-09-03 and
     // the committed index was updated by hand to say so, while this table was not. The
