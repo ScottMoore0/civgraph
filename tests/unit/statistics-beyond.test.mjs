@@ -110,6 +110,12 @@ test('a map from a CSO cube revised since April 2026 cites the 9 Dec 2026 editio
   }
   for (const entry of dataEntries.filter((e) => !fromRevised.includes(e))) {
     assert.ok(!entry.csv.includes('.cso-2026-12-09'), entry.id);
-    assert.equal(entry.references, undefined, entry.id);
+    // A NISRA portal table's later edition (its CSV named -revised-<date>) cites only the edition it
+    // replaces (beyond-revised-portal.test.mjs); no other entry has references.
+    if (/-revised-\d{4}-\d{2}-\d{2}\.csv$/.test(entry.csv)) {
+      assert.deepEqual(entry.references.map((r) => r.label.startsWith('Earlier edition: NISRA')), [true], entry.id);
+    } else {
+      assert.equal(entry.references, undefined, entry.id);
+    }
   }
 });
