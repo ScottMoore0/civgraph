@@ -65,6 +65,14 @@ export default definePlugin({
         '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
         '--ip-links', '{input:irishParliamentLinks}', '--report', '{input:journalPersonFactsReport}', '--write'],
     },
+    // The election figures of the same articles, compared with the held contests (owner's go of 12 Dec
+    // 2026): where every figure an article gives for a contest agrees, the article is cited for it in
+    // web-checked-sources.json; a figure that differs is listed for the owner and changes nothing.
+    'journal-election-figures': {
+      title: 'Compare the election figures of the journal articles with the held contests (data/elections/web-checked-sources.json, batch journal-figures-2026-12-12)',
+      argv: ['python', 'scripts/ingest/facts/check_journal_election_figures.py', '--stage2', '{input:journalStage2}', '--stage4', '{input:journalStage4}',
+        '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}', '--report', '{input:journalPersonFactsReport}', '--write'],
+    },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
     'life-references': {
