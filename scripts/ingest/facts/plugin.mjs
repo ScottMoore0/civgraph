@@ -29,6 +29,8 @@ export default definePlugin({
     journalStage3: { env: 'CIVGRAPH_JOURNAL_STAGE3', description: 'the staged extraction of the Irish political data yearbooks (core-pdfs-catalogue stage3: facts.csv, import/)' },
     journalStage4: { env: 'CIVGRAPH_JOURNAL_STAGE4', description: 'the staged OCR extraction of the stage-4 articles (core-pdfs-catalogue stage4)' },
     journalOfficesReport: { env: 'CIVGRAPH_JOURNAL_OFFICES_REPORT', description: 'where the unclear person matches, links and new persons are written for review' },
+    journalStage2: { env: 'CIVGRAPH_JOURNAL_STAGE2', description: 'the staged extraction of the other journal articles (core-pdfs-catalogue stage2: facts.csv, comparison.csv)' },
+    journalPartiesReport: { env: 'CIVGRAPH_JOURNAL_PARTIES_REPORT', description: 'where every party fact and what became of it, and the conflicts for the owner, are written' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -51,6 +53,14 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/facts/import_journal_offices.py', '--stage3', '{input:journalStage3}', '--irish-parliament', '{input:irishParliamentFacts}',
         '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
         '--report', '{input:journalOfficesReport}', '--write'],
+    },
+    // The party facts of the same articles (owner's go of 12 Dec 2026): after journal-offices, whose
+    // party facts it leaves alone. A conflict with a held fact is listed for the owner, never written.
+    'journal-parties': {
+      title: 'Load the party facts of the journal articles (party events, five label parties, party-leader tenures in data/offices/tenures/journal-parties.json, affiliations)',
+      argv: ['python', 'scripts/ingest/facts/import_journal_parties.py', '--stage2', '{input:journalStage2}', '--stage3', '{input:journalStage3}',
+        '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
+        '--report', '{input:journalPartiesReport}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
