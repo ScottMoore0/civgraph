@@ -14,12 +14,13 @@ export default definePlugin({
   inputs: {
     portal: { description: 'the folder of cleaned NISRA portal tables (<table>.csv.gz)' },
     pxstat: { description: 'the folder of CSO PxStat cubes (<first three letters>/<matrix>.json)' },
+    revised: { description: 'the folder of updated NISRA portal tables as PxStat CSV (<table>.csv; R2 data/nisra-portal/revisions/<date>/)' },
     boundaries: { description: 'the folder with the Small Area and Garda boundary FGBs' },
   },
   steps: {
     'area-keys': { title: 'The join keys in the published boundary tiles (area-keys.json)', argv: ['node', 'scripts/ingest/statistics/read-area-keys.mjs'], network: true },
     'garda-population': { title: 'Garda division populations from Census 2022 Small Areas', argv: ['python', 'scripts/ingest/statistics/garda_division_population.py', '--boundaries', '{input:boundaries}', '--pxstat', '{input:pxstat}'] },
-    beyond: { title: 'The CSVs and data/database/data-entries/beyond.json', argv: ['python', 'scripts/ingest/statistics/build_beyond.py', '--portal', '{input:portal}', '--pxstat', '{input:pxstat}'], outputs: ['data/census/derived/'] },
+    beyond: { title: 'The CSVs and data/database/data-entries/beyond.json', argv: ['python', 'scripts/ingest/statistics/build_beyond.py', '--portal', '{input:portal}', '--pxstat', '{input:pxstat}', '--revised', '{input:revised}'], outputs: ['data/census/derived/'] },
   },
   helpers: ['beyond_build.py', 'beyond_lib.py', 'beyond_ni.py', 'beyond_roi.py'],
   data: ['area-keys.json', 'garda-division-population.json'],

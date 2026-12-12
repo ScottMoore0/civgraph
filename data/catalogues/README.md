@@ -16,3 +16,31 @@ the NISRA Data Portal (structured PxStat cubes — a separate system, ingested t
 `data/nisra-portal/cleaned/`) and any file linked only from a `/statistics/`
 theme page. The census bulk ZIPs, NIMDM `.xls`, and historical-census files
 already ingested elsewhere are a subset of this inventory.
+
+## Files fetched on 9-10 December 2026
+
+Fetched from www.nisra.gov.uk and the portal's data service after the gap audit
+of 9 Dec 2026 found what the July mirror missed (it took only links under
+`/files/nisra/`, not `/system/files/statistics/`). Each file is on R2 under a key
+of its own; no earlier copy was replaced. Crown copyright, Open Government
+Licence v3.0.
+
+- `nisra-files-2026-12-09.csv` — **636 website files**: 310 census files under
+  `data/census/ni-2026-12-09/` (285 commissioned tables of 2011 and 2021, 9 ad hoc
+  EXT tables, the settlements-and-wards bulk download as re-issued in August 2026,
+  the veterans tables, the Grid Square product, and 10 methodology files and
+  bulletins) and 326 others under `data/nisra-files/2026-12-09/` (publications
+  since July 2026, and 19 files the July inventory listed but never fetched).
+  Per file: title, file name, format, the publication page it was found on and
+  that page's date, bytes, sha256, the R2 copy (`mirror`) and NISRA's address.
+- `nisra-portal-2026-12-09.csv` — **416 portal tables** as PxStat CSV: 200 new
+  (`data/nisra-portal/2026-12-09/new/`) and 216 updated since the copies of
+  16 Jul 2026 (`data/nisra-portal/revisions/2026-12-09/`). For an updated table
+  the earlier copy (`earlier_copy`, `data/nisra-portal/cleaned/`) stays where it
+  was, and the row says what changed: cells compared, figures changed, the
+  periods they are in, and periods added. A figure counts as unchanged when the
+  new one, rounded to the earlier copy's decimals, equals it. `cells_compared` 0
+  means the table's labels changed, so no cell could be matched.
+
+Built by `scripts/ingest/census/build_nisra_fetch_index.py` (census plugin step
+`nisra-fetch-index`).

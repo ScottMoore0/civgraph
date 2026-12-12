@@ -7,11 +7,18 @@ LABEL, CODE = 'Geography Label', 'Geography Code'
 PEOPLE = {'lgd': ('MYE01T04', LGD), 'dea': ('MYE01T010', DEA), 'sdz': ('MYE01T012', SDZ)}
 VIOLENCE = ('Violence with injury (including homicide & death/serious injury by unlawful driving)', 'Violence without injury', 'Stalking and harassment')
 CAUTION = 'The Department advises caution in comparing areas and years: each figure has a margin of error.'
+# Portal tables updated since the held copies of 16 Jul 2026 whose new edition a map uses: the date the copy was
+# taken (R2 data/nisra-portal/revisions/<date>/), the date the portal gives for the update, and the periods read
+# from it. LPSHPI01: Land & Property Services revised the first quarter of 2026; 2016 and 2021 are unchanged
+# (data/catalogues/nisra-portal-2026-12-09.csv), so those maps keep the held copy and only the 2026 map changes.
+REVISED = {'LPSHPI01': ('2026-12-09', '2 Dec 2026', ('2026Q1',))}
+EARLIER = 'https://data.civgraph.net/data/nisra-portal/cleaned/'
 
 
-def northern_ireland(b, portal):
+def northern_ireland(b, portal, revised=None):
     def pick(table, area, column, when, **where):
-        return joined(area, portal_pick(table, portal, area=column, period=when, **where))
+        folder = revised if revised and when in REVISED.get(table, ('', '', ()))[2] else portal
+        return joined(area, portal_pick(table, folder, area=column, period=when, **where))
 
     def people(area, y, band='All'):
         table, column = PEOPLE[area]
@@ -20,7 +27,7 @@ def northern_ireland(b, portal):
     population(b, pick, people)
     births_and_deaths(b, pick, people)
     benefits(b, pick, people)
-    house_prices(b, pick)
+    house_prices(b, pick, bool(revised))
     crime(b, pick, people)
     health(b, pick)
     schools(b, pick)
@@ -98,14 +105,20 @@ def benefits(b, pick, people):
                     note='Claimants in February 2025, rounded to the nearest 10 by the Department; people at mid-2024.')
 
 
-def house_prices(b, pick):
+def house_prices(b, pick, revised=False):
     lps = {'jurisdiction': 'ni', 'provider': 'Land & Property Services', 'sums': False}
     t = topic('house-price-standardised', 'Standardised house price', 'house-prices', 'pounds', 'StandardisedPrice', 'Standardised price (£)')
+    copied, updated, _ = REVISED['LPSHPI01']
     for y in ('2016', '2021', '2026'):
         price, index = (pick('LPSHPI01', 'lgd', LABEL, f'{y}Q1', Statistic=s) for s in ('Standardised Price', 'House Price Index (Q1 2023=100)'))
+        new = revised and y == '2026'
         b.entry(t, 'lgd', year(y, f'first quarter of {y}'), rounded(price, 0), extra={'HousePriceIndex': index}, table='LPSHPI01',
-                source='Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01',
-                note='The index price of a standard property, not an average of sales. Not adjusted for inflation.', **lps)
+                source='Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01'
+                + (f', as updated on {updated}' if new else ''),
+                note='The index price of a standard property, not an average of sales. Not adjusted for inflation.',
+                edition=copied if new else None,
+                earlier={'label': 'Earlier edition: NISRA data portal table LPSHPI01 as copied on 16 Jul 2026', 'url': f'{EARLIER}LPSHPI01.csv.gz',
+                         'note': f'Its first-quarter 2026 figures were revised in the update of {updated}.'} if new else None, **lps)
     t = topic('median-sale-price', 'Median house sale price', 'house-prices', 'pounds', 'MedianPrice', 'Median sale price (£)')
     for area, table, name in (('lgd', 'NIDHPSATLGD', LABEL), ('ward', 'NIDHPSATWARD', CODE)):
         price, sales = (pick(table, area, name, '2024', Accommodation_type='All', Statistic=s) for s in ('Median sale price', 'Verified sales'))

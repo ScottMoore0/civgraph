@@ -6,6 +6,8 @@ Held files (official, Open Government Licence v3.0):
   SOURCES/lookups                 the commissioned tables for the 2014 boundaries (EXT20170927A and B, CT0167NI, CT0168NI)
   SOURCES/ftb                     Census 2021 Flexible Table Builder, one variable a file
   MAIN_STATISTICS                 Census 2021 Main Statistics, the "all tables" zips of phases 1 to 3
+  FETCHED                         the NISRA files fetched on 9-10 Dec 2026, under their nisra.gov.uk paths
+                                  (R2 data/census/ni-2026-12-09/): the commissioned tables of LATER_TABLES
 """
 import csv
 import functools
@@ -23,6 +25,7 @@ import pandas as pd
 
 SOURCES = os.environ.get('NI_STATS_SOURCES', '')
 MAIN_STATISTICS = os.environ.get('NI_STATS_2021', '')
+FETCHED = os.environ.get('NI_STATS_2026', '')
 CACHE = os.environ.get('NI_STATS_CACHE', 'tmp/ni-stats-cache')
 
 # The sheet that holds an area type, by census.
@@ -169,6 +172,32 @@ def commissioned(year, kind, area):
     if area == 'lgd':
         frame = frame.drop(columns='Name').groupby(lambda code: f'N09{int(code[3:7]):06d}').sum()
     return frame
+
+
+# Commissioned tables that count 2011 inside later boundaries (the 2021 Data Zones and Super Data Zones, and
+# the 2014 wards), and CT0125, the exact 2021 ward counts beside 2011's: (path under FETCHED, publication).
+LATER_TABLES = {
+    'CT0609NI': ('system/files/statistics/2025-05/census-2011-commissioned-table-ct0609ni-v2.xlsx', 'ct0609ni-households'),
+    'CT0610NI': ('system/files/statistics/2025-05/census-2011-commissioned-table-ct0610ni-v2.xlsx', 'ct0610ni-usual-resident-population'),
+    'CT0125': ('system/files/statistics/census-2021-commissioned-table-ct0125.xlsx', 'ct0125-usual-resident-population-census-2021-census-2011'),
+    'CT0616NI': ('system/files/statistics/2025-07/census-2011-commissioned-table-ct0616NI.xlsx', 'ct0616ni-usual-resident-population-religion'),
+}
+
+
+@cached
+def later_table(table, sheet):
+    """A commissioned table of LATER_TABLES, one sheet (named for its area type, or for the table)."""
+    rows = workbook_sheet(f'{FETCHED}/{LATER_TABLES[table][0]}', sheet)
+    return None if rows is None else sheet_frame(rows)
+
+
+@functools.lru_cache(maxsize=None)
+def later_title(table):
+    """The table's own title: "CT0610NI: Usual resident population [note 1]" is "Usual resident population"."""
+    book = openpyxl.load_workbook(f'{FETCHED}/{LATER_TABLES[table][0]}', read_only=True)
+    sheet = next(name for name in book.sheetnames if name not in ('Cover_sheet', 'Notes'))
+    first = next(row[0] for row in book[sheet].iter_rows(values_only=True) if row and row[0])
+    return words(re.sub(r'^[A-Z]+\d+[A-Z]*: ', '', str(first)))
 
 
 @cached

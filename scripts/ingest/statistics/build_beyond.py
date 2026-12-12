@@ -6,9 +6,11 @@ Reads only tables already held, joins every area to the boundary map's own key (
   data/database/data-entries/beyond.json                               (the part file)
 
 Held inputs: the cleaned NISRA data portal tables (R2 data/nisra-portal/cleaned/<table>.csv.gz) and
-the CSO PxStat cubes (R2 data/cso-pxstat/<first three letters>/<matrix>.json). Each entry names its table.
+the CSO PxStat cubes (R2 data/cso-pxstat/<first three letters>/<matrix>.json). Each entry names its table. With
+--revised, the portal tables listed in beyond_ni.REVISED are read from their updated copies (R2
+data/nisra-portal/revisions/<date>/<table>.csv) instead.
 
-  python scripts/ingest/statistics/build_beyond.py --portal DIR --pxstat DIR [--copy DIR] [--checks FILE]
+  python scripts/ingest/statistics/build_beyond.py --portal DIR --pxstat DIR [--revised DIR] [--copy DIR] [--checks FILE]
 """
 import argparse
 import json
@@ -22,12 +24,13 @@ from beyond_roi import republic
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--portal', required=True, type=Path, help='folder of cleaned NISRA portal tables')
+    parser.add_argument('--revised', type=Path, help='folder of updated portal tables as PxStat CSV (<table>.csv; beyond_ni.REVISED)')
     parser.add_argument('--pxstat', required=True, type=Path, help='folder of CSO PxStat cubes')
     parser.add_argument('--copy', type=Path, help='also copy the CSVs here (for the R2 upload)')
     parser.add_argument('--checks', type=Path, help='write each sum of areas beside the published total, as JSON')
     args = parser.parse_args()
     b = Builder()
-    northern_ireland(b, args.portal)
+    northern_ireland(b, args.portal, args.revised)
     republic(b, args.pxstat)
     b.write(args.copy)
     if args.checks:

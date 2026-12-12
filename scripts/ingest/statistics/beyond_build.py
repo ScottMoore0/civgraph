@@ -174,11 +174,13 @@ class Builder:
         return name
 
     def entry(self, t, area, when, figures, *, jurisdiction, provider, table, source, count=None, base=None, extra=None,
-              note=None, missing=None, estimate=False, sums=True):
-        """One statistic. count is (column, figures); base is (column, figures, label)."""
+              note=None, missing=None, estimate=False, sums=True, edition=None, earlier=None):
+        """One statistic. count is (column, figures); base is (column, figures, label). A figure from a later edition
+        of a table goes in a CSV named for that edition (a published CSV is never replaced), and `earlier` is a
+        reference to the edition it replaces."""
         geography, area_type = AREAS[area]
         entry_id = f"{jurisdiction}-{when['id']}-{t['topic']}-{area}"
-        file = f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}.csv"
+        file = f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}{f'-revised-{edition}' if edition else ''}.csv"
         columns = ['Geography']
         for name, part in [*([base[:2]] if base else []), *([count] if count else []), *(extra or {}).items(), (t['column'], figures)]:
             columns.append(self.column(file, area, name, part))
@@ -214,6 +216,8 @@ class Builder:
             entry['noFigureNote'] = missing
         if estimate:
             entry['estimate'] = True
+        if earlier:
+            entry['references'] = [earlier]
         self.entries.append(entry)
         self.values.setdefault((t['topic'], area_type), []).append(shown)
 

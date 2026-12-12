@@ -1651,7 +1651,7 @@
    "category": "data-population",
    "description": "",
    "geography": "lgd-2012",
-   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2026.csv",
+   "csv": "data/census/derived/beyond-ni-house-prices-lgd-2026-revised-2026-12-09.csv",
    "joinKey": "LGDCode",
    "csvKeyColumn": "GeographyCode",
    "areaNameColumn": "Geography",
@@ -1676,7 +1676,7 @@
     "lgd 2014"
    ],
    "source": {
-    "title": "Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01",
+    "title": "Land & Property Services, Northern Ireland House Price Index, NISRA data portal table LPSHPI01, as updated on 2 Dec 2026",
     "url": "https://data.nisra.gov.uk/table/LPSHPI01",
     "licence": {
      "name": "Open Government Licence v3.0",
@@ -1694,6 +1694,13 @@
    "table": "LPSHPI01",
    "unit": "pounds",
    "legendNote": "The index price of a standard property, not an average of sales. Not adjusted for inflation.",
+   "references": [
+    {
+     "label": "Earlier edition: NISRA data portal table LPSHPI01 as copied on 16 Jul 2026",
+     "url": "https://data.civgraph.net/data/nisra-portal/cleaned/LPSHPI01.csv.gz",
+     "note": "Its first-quarter 2026 figures were revised in the update of 2 Dec 2026."
+    }
+   ],
    "breaks": [
     110000,
     130000,

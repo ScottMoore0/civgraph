@@ -94,13 +94,27 @@ const CORPORA = [
   { id: 'books', title: 'NI Hansard, Acts and boundary reports', provider: 'Parliament of Northern Ireland', jurisdiction: 'NI',
     store: 'both', access: 'public', r2Prefix: 'data/books/',
     iaIdentifiers: ['civgraph-ni-hansard-1921-1945', 'civgraph-ni-acts-sro-1921-1932'] },
+  // The 9 Dec 2026 R2 listing (gap audit C) plus the files fetched on 9-10 Dec 2026, which went
+  // under new keys: data/nisra-files/2026-12-09/ (326 files, 0.18 GB) and, for the portal,
+  // 2026-12-09/new/ (200 tables) and revisions/2026-12-09/ (216 updated tables, 0.42 GB together).
   { id: 'nisra-files', title: 'NISRA source mirror', provider: 'NISRA', jurisdiction: 'NI',
     store: 'both', access: 'public', r2Prefix: 'data/nisra-files/',
-    measured: { files: 33593, gigabytes: 7.52 },
-    iaIdentifiers: ['civgraph-nisra-statistics-csv-tables'] },
+    measured: { files: 33919, gigabytes: 7.70, measuredAt: '2026-12-10' },
+    iaIdentifiers: ['civgraph-nisra-statistics-csv-tables'],
+    note: 'Originals and cleaned tables of the July 2026 mirror, plus 326 files fetched on 9-10 Dec 2026 '
+      + 'under data/nisra-files/2026-12-09/<NISRA path>, listed in data/catalogues/nisra-files-2026-12-09.csv.' },
   { id: 'nisra-portal', title: 'NISRA portal tables, cleaned', provider: 'NISRA', jurisdiction: 'NI',
     store: 'r2', access: 'public', r2Prefix: 'data/nisra-portal/',
-    measured: { files: 1115, gigabytes: 0.05 } },
+    measured: { files: 1531, gigabytes: 0.47, measuredAt: '2026-12-10' },
+    note: '1,115 cleaned tables of 16 Jul 2026 (cleaned/), plus, as PxStat CSV, 200 tables new on 9 Dec 2026 '
+      + '(2026-12-09/new/) and 216 updated since July (revisions/2026-12-09/; the cleaned copies are kept). '
+      + 'Listed in data/catalogues/nisra-portal-2026-12-09.csv.' },
+  { id: 'nisra-census-2026-12-09', title: 'NISRA census files fetched 9-10 Dec 2026', provider: 'NISRA', jurisdiction: 'NI',
+    store: 'r2', access: 'public', r2Prefix: 'data/census/ni-2026-12-09/',
+    measured: { files: 310, gigabytes: 0.15, measuredAt: '2026-12-10' },
+    note: '285 commissioned tables of 2011 and 2021, 9 ad hoc tables, the settlements-and-wards bulk download '
+      + 're-issued in August 2026, the veterans tables, the Grid Square product and 10 methodology files and bulletins, '
+      + 'at their NISRA paths. Listed in data/catalogues/nisra-files-2026-12-09.csv (group census).' },
   { id: 'deprivation', title: 'NI Multiple Deprivation Measure originals', provider: 'NISRA', jurisdiction: 'NI',
     store: 'r2', access: 'public', r2Prefix: 'data/deprivation/',
     measured: { files: 6, gigabytes: 0.007 } },
@@ -196,11 +210,16 @@ const allEntries = [...CORPORA, ...privateCorpora].map((corpus) => {
   };
   if (corpus.coverage) entry.coverage = corpus.coverage;
 
+  // A corpus under an allowlisted prefix (data/census/ni-2026-12-09/ under data/census/) is covered
+  // by that entry: the nearest enclosing prefix gives its rights.
+  const allowedBy = corpus.r2Prefix
+    ? [...rightsByPrefix.keys()].filter((p) => corpus.r2Prefix.startsWith(p)).sort((a, b) => b.length - a.length)[0]
+    : undefined;
   if (corpus.r2Prefix) {
     entry.r2 = {
       prefix: corpus.r2Prefix,
       baseUrl: R2_BASE + corpus.r2Prefix,
-      allowlisted: rightsByPrefix.has(corpus.r2Prefix),
+      allowlisted: Boolean(allowedBy),
       listVia: corpus.access === 'public'
         ? `${SITE.origin}/_api/data-index?prefix=${encodeURIComponent(corpus.r2Prefix)}`
         : `${SITE.origin}/_api/contributions/r2-index?prefix=${encodeURIComponent(corpus.r2Prefix)}`,
@@ -215,7 +234,7 @@ const allEntries = [...CORPORA, ...privateCorpora].map((corpus) => {
       bulk: `ia download ${identifier}`,
     }));
   }
-  const rights = corpus.licence || (corpus.r2Prefix ? rightsByPrefix.get(corpus.r2Prefix) : undefined);
+  const rights = corpus.licence || (allowedBy ? rightsByPrefix.get(allowedBy) : undefined);
   if (rights) entry.rights = rights;
   // A corpus may carry its own measuredAt. datagovie was re-measured on 2026-09-03 when the
   // Internet Archive upload finished, after the sweep that produced MEASURED_AT, and stamping
