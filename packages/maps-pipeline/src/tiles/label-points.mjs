@@ -20,7 +20,10 @@
  * point has `id` (the layer's promoteId value, or the row number for civ_fid layers), `area_m2`,
  * `label_rank` (round(10 log10 area), 0 to 100) and `label_name` / `label_name_ga` (NFC), the
  * last two for native symbol labels later (plan Phase 2). data/database/label-points.json
- * records each file's level, count, size and SHA-256.
+ * records each file's level, count, size and SHA-256, and the source it was built from (its path,
+ * size and SHA-256): a layer whose tiles move to another source, or whose source changes, needs
+ * its label points built again under a new --version, or its labels keep the old names and places
+ * (label-point-sources.test.mjs holds the path; --stale checks the bytes).
  *
  *   node packages/maps-pipeline/src/tiles/label-points.mjs [--ids a,b] [--source-root <checkout>] [--version <name>]
  *       build the files (sources read under --source-root, default this checkout). --version writes
@@ -30,16 +33,19 @@
  *       labelPointsUrl in render/metadata/maps-test.json (and take it from any other layer)
  *   node packages/maps-pipeline/src/tiles/label-points.mjs --plan
  *       list the layers that would get a file, and which have no source on disk
+ *   node packages/maps-pipeline/src/tiles/label-points.mjs --stale [--ids a,b] [--source-root <checkout>]
+ *       list the files on record whose source is not the one the layer reads now, or has changed
+ *       since (fails when any is); the remedy is a build of those --ids with a new --version
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
 import { boundaryLevelOf } from '../boundary-levels.mjs';
 import { describeClashes, idClashes } from '../area-ids.mjs';
-import { centreInIreland, labelPointColumns } from '../label-data.mjs';
+import { centreInIreland, labelPointColumns, labelPointSourcePaths } from '../label-data.mjs';
 import { readAreaRows } from './area-rows.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -63,7 +69,8 @@ const VERSION = argValue('--version');
  *   sourceFile?: string, sourceDatasetLayer?: string, promoteId?: string, labelProperty?: string | null,
  *   aliasOf?: string, aliasTargetLayerId?: string, cloneOf?: string, hidden?: boolean, labelPointsUrl?: string }} Layer
  */
-/** @typedef {{ level: string, features: number, bytes: number, gzipBytes: number, sha256: string, version?: string }} Built */
+/** @typedef {{ level: string, features: number, bytes: number, gzipBytes: number, sha256: string, version?: string,
+ *   source?: string, sourceBytes?: number, sourceSha256?: string }} Built */
 
 /** @type {{ layers: Layer[] }} */
 const metadata = JSON.parse(readFileSync(METADATA_PATH, 'utf8'));
@@ -84,12 +91,24 @@ for (const map of /** @type {{ maps?: Array<{ id?: string, files?: { fgb?: strin
  * @returns {string | null}
  */
 function sourceOnDisk(layer) {
-  const own = layer.sourceFile ? resolve(SOURCE_ROOT, String(layer.sourceFile).replace(/^\//, '')) : '';
-  if (own && existsSync(own)) return own;
-  const url = publishedFgb.get(String(layer.sourceMapId || '')) || '';
-  const origin = `${SITE.dataOrigin}/`;
-  const mirrored = url.startsWith(origin) ? resolve(SOURCE_ROOT, url.slice(origin.length)) : '';
-  return mirrored && existsSync(mirrored) ? mirrored : null;
+  const paths = labelPointSourcePaths(layer, publishedFgb.get(String(layer.sourceMapId || '')) || '', SITE.dataOrigin);
+  return paths.map((path) => resolve(SOURCE_ROOT, path)).find((file) => existsSync(file)) || null;
+}
+
+/** A source's path under the source root, with forward slashes, as the record keeps it. @param {string} file */
+const sourcePath = (file) => relative(SOURCE_ROOT, file).replace(/\\/g, '/');
+
+/** The SHA-256 of a file, read in pieces (a source can be several hundred MB). @param {string} file */
+function fileSha256(file) {
+  const hash = createHash('sha256');
+  const buffer = Buffer.alloc(8 * 1024 * 1024);
+  const fd = openSync(file, 'r');
+  try {
+    for (let n = readSync(fd, buffer); n > 0; n = readSync(fd, buffer)) hash.update(buffer.subarray(0, n));
+  } finally {
+    closeSync(fd);
+  }
+  return hash.digest('hex');
 }
 
 /** @param {Layer} layer */
@@ -150,6 +169,26 @@ if (args.includes('--apply')) {
   writeFileSync(METADATA_PATH, `${JSON.stringify(metadata, null, 2)}\n`);
   console.log(`labelPointsUrl set on ${set} layer(s), cleared on ${cleared}.`);
   process.exit(0);
+}
+
+if (args.includes('--stale')) {
+  /** @type {string[]} */
+  const stale = [];
+  let unknown = 0;
+  let current = 0;
+  for (const [id, built] of Object.entries(record.layers)) {
+    if (ONLY.size && !ONLY.has(id)) continue;
+    const layer = metadata.layers.find((l) => l.id === id);
+    const source = layer ? sourceOnDisk(layer) : null;
+    if (!layer || !source || !built.source) { unknown += 1; continue; }
+    const why = built.source !== sourcePath(source) ? `built from ${built.source}, the layer reads ${sourcePath(source)}`
+      : built.sourceBytes !== statSync(source).size || built.sourceSha256 !== fileSha256(source) ? `${built.source} has changed since the build` : '';
+    if (why) stale.push(`${id}: ${why}`); else current += 1;
+  }
+  console.log(`${current} label-point file(s) built from their layer's source as it is; ${stale.length} stale; ${unknown} not known (no layer, no source on disk, or no source on record).`);
+  for (const line of stale) console.error(`  STALE ${line}`);
+  if (stale.length) process.exitCode = 1;
+  process.exit();
 }
 
 const layers = selectedLayers();
@@ -224,7 +263,10 @@ for (const layer of layers) {
     bytes: statSync(fileFor(layer.id)).size,
     gzipBytes: gzipSync(body).length,
     sha256: createHash('sha256').update(body).digest('hex'),
-    ...(versionOf(layer.id) && { version: versionOf(layer.id) })
+    ...(versionOf(layer.id) && { version: versionOf(layer.id) }),
+    source: sourcePath(source),
+    sourceBytes: statSync(source).size,
+    sourceSha256: fileSha256(source)
   };
   built += 1;
   console.log(`${layer.id}: ${points.length} label points${outside.length ? ` (${outside.length} off the island left out)` : ''}`);

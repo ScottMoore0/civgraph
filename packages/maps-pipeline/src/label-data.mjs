@@ -1,6 +1,7 @@
 /**
  * Shared rules for the names and anchor points the map shows: where a feature index puts a
- * feature's centre, and which label text counts as damaged.
+ * feature's centre, which label text counts as damaged, and which files a layer's label points
+ * may be built from.
  *
  * - Centres are lon/lat (EPSG:4326). A source in another CRS has its centre transformed; before
  *   11 Nov 2026 it was not, and dail-1998-vector (TM65 / Irish Grid, EPSG:29902) shipped centres
@@ -63,6 +64,25 @@ export function labelPointColumns(epsg) {
     `${known ? `SUM(ST_Area(${lonLat}, 1))` : '0'} AS area_m2`,
     `${point} AS geometry`
   ];
+}
+
+/**
+ * The files a layer's label points may be built from, as paths under the checkout: its
+ * sourceFile, then its map's published FlatGeobuf in the local map mirror (data/maps/ repeats
+ * the data origin's keys), as tiles/label-points.mjs reads them. A label-point file whose
+ * recorded source is neither was built from a source the layer no longer draws from: its
+ * names and points can disagree with the tiles (eds-leinster-1910 to 1963 kept the names of
+ * the source the 23 Nov 2026 tiles replaced, found 12 Dec 2026).
+ * @param {{ sourceFile?: unknown }} layer
+ * @param {string} publishedFgbUrl the map's files.fgb in data/database/maps.json, '' for none
+ * @param {string} dataOrigin
+ * @returns {string[]}
+ */
+export function labelPointSourcePaths(layer, publishedFgbUrl, dataOrigin) {
+  const own = typeof layer.sourceFile === 'string' ? layer.sourceFile.replace(/^\/+/, '') : '';
+  const origin = `${dataOrigin.replace(/\/+$/, '')}/`;
+  const mirrored = publishedFgbUrl.startsWith(origin) ? publishedFgbUrl.slice(origin.length) : '';
+  return [own, mirrored].filter(Boolean);
 }
 
 /**
