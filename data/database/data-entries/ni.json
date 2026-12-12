@@ -33493,6 +33493,535 @@
    "unit": "percent"
   },
   {
+   "id": "ni-2011-population-ward",
+   "type": "data-entry",
+   "name": "Usual resident population (Census 2011, by Ward 2014)",
+   "slug": "ni-2011-population-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-population-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population",
+   "ramp": "viridis",
+   "domain": [
+    2170.0,
+    11449.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "usual resident population",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0125 (Usual resident population (Census 2021, Census 2011))",
+    "url": "https://www.nisra.gov.uk/publications/ct0125-usual-resident-population-census-2021-census-2011",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    3000,
+    3300,
+    3600,
+    4000,
+    4750
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2014 wards.",
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "year": 2011,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0125",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2011-religion-catholic-ward",
+   "type": "data-entry",
+   "name": "Religion: Catholic (Census 2011, by Ward 2014)",
+   "slug": "ni-2011-religion-catholic-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-identity-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Catholic_pct",
+   "ramp": "protestant-catholic",
+   "domain": [
+    0,
+    100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "Catholic",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "religion: catholic",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0616NI (Usual resident population by religion)",
+    "url": "https://www.nisra.gov.uk/publications/ct0616ni-usual-resident-population-religion",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "legendNote": "NISRA’s 2011 count inside the 2014 wards. Blue towards 0%, green towards 100% Catholic; grey near half.",
+   "topic": "religion-catholic",
+   "topicLabel": "Religion: Catholic",
+   "theme": "religion",
+   "year": 2011,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI",
+   "unit": "percent"
+  },
+  {
+   "id": "ni-2011-religion-presbyterian-ward",
+   "type": "data-entry",
+   "name": "Religion: Presbyterian Church in Ireland (Census 2011, by Ward 2014)",
+   "slug": "ni-2011-religion-presbyterian-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-identity-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Presbyterian_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    56.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "Presbyterian",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "religion: presbyterian church in ireland",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0616NI (Usual resident population by religion)",
+    "url": "https://www.nisra.gov.uk/publications/ct0616ni-usual-resident-population-religion",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2014 wards.",
+   "topic": "religion-presbyterian",
+   "topicLabel": "Religion: Presbyterian Church in Ireland",
+   "theme": "religion",
+   "year": 2011,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI",
+   "unit": "percent"
+  },
+  {
+   "id": "ni-2011-religion-church-of-ireland-ward",
+   "type": "data-entry",
+   "name": "Religion: Church of Ireland (Census 2011, by Ward 2014)",
+   "slug": "ni-2011-religion-church-of-ireland-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-identity-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "ChurchOfIreland_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    45.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "ChurchOfIreland",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "religion: church of ireland",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0616NI (Usual resident population by religion)",
+    "url": "https://www.nisra.gov.uk/publications/ct0616ni-usual-resident-population-religion",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    4,
+    10,
+    14,
+    18,
+    22
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2014 wards.",
+   "topic": "religion-church-of-ireland",
+   "topicLabel": "Religion: Church of Ireland",
+   "theme": "religion",
+   "year": 2011,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI",
+   "unit": "percent"
+  },
+  {
+   "id": "ni-2011-no-religion-ward",
+   "type": "data-entry",
+   "name": "No religion (Census 2011, by Ward 2014)",
+   "slug": "ni-2011-no-religion-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-identity-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "NoReligion_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    28.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "NoReligion",
+    "NoReligion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "no religion",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0616NI (Usual resident population by religion)",
+    "url": "https://www.nisra.gov.uk/publications/ct0616ni-usual-resident-population-religion",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
+   "legendNote": "Religion not stated: 6.8% in 2011, 1.6% in 2021. NISRA’s 2011 count inside the 2014 wards.",
+   "topic": "no-religion",
+   "topicLabel": "No religion",
+   "theme": "religion",
+   "year": 2011,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI",
+   "unit": "percent"
+  },
+  {
+   "id": "ni-2011-population-sdz",
+   "type": "data-entry",
+   "name": "Usual resident population (Census 2011, by Super Data Zone)",
+   "slug": "ni-2011-population-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/ni-2011-population-sdz.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population",
+   "ramp": "viridis",
+   "domain": [
+    514.0,
+    3792.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "usual resident population",
+    "super data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0610NI (Usual resident population)",
+    "url": "https://www.nisra.gov.uk/publications/ct0610ni-usual-resident-population",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    1600,
+    1900,
+    2200,
+    2500,
+    2900
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2021 Super Data Zones.",
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "year": 2011,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0610NI",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2011-households-sdz",
+   "type": "data-entry",
+   "name": "Total households (Census 2011, by Super Data Zone)",
+   "slug": "ni-2011-households-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/ni-2011-households-sdz.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Households",
+   "ramp": "viridis",
+   "domain": [
+    162.0,
+    1313.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "total households",
+    "super data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0609NI (Households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0609ni-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    700,
+    800,
+    900,
+    975,
+    1100
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2021 Super Data Zones.",
+   "topic": "households",
+   "topicLabel": "Total households",
+   "theme": "households",
+   "year": 2011,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0609NI",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2011-population-dz",
+   "type": "data-entry",
+   "name": "Usual resident population (Census 2011, by Data Zone)",
+   "slug": "ni-2011-population-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-population-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    1577.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "usual resident population",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0610NI (Usual resident population)",
+    "url": "https://www.nisra.gov.uk/publications/ct0610ni-usual-resident-population",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0610NI",
+   "unit": "count"
+  },
+  {
+   "id": "ni-2011-households-dz",
+   "type": "data-entry",
+   "name": "Total households (Census 2011, by Data Zone)",
+   "slug": "ni-2011-households-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-households-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Households",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    420.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "total households",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0609NI (Households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0609ni-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    160,
+    180,
+    200,
+    220,
+    250
+   ],
+   "legendNote": "NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "households",
+   "topicLabel": "Total households",
+   "theme": "households",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0609NI",
+   "unit": "count"
+  },
+  {
    "id": "ni-2001-population-lgd",
    "type": "data-entry",
    "name": "Usual resident population (Census 2001, by LGD)",
@@ -50140,6 +50669,556 @@
    "estimate": true
   },
   {
+   "id": "ni-2011-2021-population-change-ward",
+   "type": "data-entry",
+   "name": "Change: usual resident population (2011–2021, by Ward 2014)",
+   "slug": "ni-2011-2021-population-change-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-2021-change-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population_change_pct",
+   "ramp": "change",
+   "domain": [
+    -13.0,
+    68.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2011",
+    "Population_2021",
+    "Population_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "usual resident population",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0125, and Census 2021, CT0125",
+    "url": "https://www.nisra.gov.uk/publications/ct0125-usual-resident-population-census-2021-census-2011",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "valueLabel": "Change (%)",
+   "topic": "population-change",
+   "topicLabel": "Change: usual resident population",
+   "theme": "population",
+   "period": "2011–2021",
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0125",
+   "unit": "change"
+  },
+  {
+   "id": "ni-2011-2021-religion-catholic-change-ward",
+   "type": "data-entry",
+   "name": "Change, religion: Catholic (2011–2021, by Ward 2014)",
+   "slug": "ni-2011-2021-religion-catholic-change-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-2021-change-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Catholic_change",
+   "ramp": "change",
+   "domain": [
+    -6.0,
+    16.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Catholic_2011_pct",
+    "Catholic_2021_pct",
+    "Catholic_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "religion: catholic",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0616NI, and Census 2021, MS-B19",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "legendNote": "Percentage points. Estimate: NISRA built the ward figures from grid squares.",
+   "valueLabel": "Percentage points",
+   "topic": "religion-catholic-change",
+   "topicLabel": "Change, religion: Catholic",
+   "theme": "religion",
+   "period": "2011–2021",
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI and MS-B19",
+   "unit": "change",
+   "estimate": true
+  },
+  {
+   "id": "ni-2011-2021-religion-presbyterian-change-ward",
+   "type": "data-entry",
+   "name": "Change, religion: Presbyterian Church in Ireland (2011–2021, by Ward 2014)",
+   "slug": "ni-2011-2021-religion-presbyterian-change-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-2021-change-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Presbyterian_change",
+   "ramp": "change",
+   "domain": [
+    -12.5,
+    2.6
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Presbyterian_2011_pct",
+    "Presbyterian_2021_pct",
+    "Presbyterian_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "religion: presbyterian church in ireland",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0616NI, and Census 2021, MS-B19",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -6,
+    -4,
+    -2,
+    0,
+    2
+   ],
+   "legendNote": "Percentage points. Estimate: NISRA built the ward figures from grid squares.",
+   "valueLabel": "Percentage points",
+   "topic": "religion-presbyterian-change",
+   "topicLabel": "Change, religion: Presbyterian Church in Ireland",
+   "theme": "religion",
+   "period": "2011–2021",
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI and MS-B19",
+   "unit": "change",
+   "estimate": true
+  },
+  {
+   "id": "ni-2011-2021-religion-church-of-ireland-change-ward",
+   "type": "data-entry",
+   "name": "Change, religion: Church of Ireland (2011–2021, by Ward 2014)",
+   "slug": "ni-2011-2021-religion-church-of-ireland-change-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-2021-change-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "ChurchOfIreland_change",
+   "ramp": "change",
+   "domain": [
+    -13.6,
+    2.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ChurchOfIreland_2011_pct",
+    "ChurchOfIreland_2021_pct",
+    "ChurchOfIreland_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "religion: church of ireland",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0616NI, and Census 2021, MS-B19",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -6,
+    -4,
+    -2,
+    0,
+    2
+   ],
+   "legendNote": "Percentage points. Estimate: NISRA built the ward figures from grid squares.",
+   "valueLabel": "Percentage points",
+   "topic": "religion-church-of-ireland-change",
+   "topicLabel": "Change, religion: Church of Ireland",
+   "theme": "religion",
+   "period": "2011–2021",
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI and MS-B19",
+   "unit": "change",
+   "estimate": true
+  },
+  {
+   "id": "ni-2011-2021-no-religion-change-ward",
+   "type": "data-entry",
+   "name": "Change: no religion (2011–2021, by Ward 2014)",
+   "slug": "ni-2011-2021-no-religion-change-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2011-2021-change-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "NoReligion_change",
+   "ramp": "change",
+   "domain": [
+    1.1,
+    16.3
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "NoReligion_2011_pct",
+    "NoReligion_2021_pct",
+    "NoReligion_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "no religion",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0616NI, and Census 2021, MS-B19",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    0,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "legendNote": "Percentage points. Religion not stated: 6.8% in 2011, 1.6% in 2021. Estimate: NISRA built the ward figures from grid squares.",
+   "valueLabel": "Percentage points",
+   "topic": "no-religion-change",
+   "topicLabel": "Change: no religion",
+   "theme": "religion",
+   "period": "2011–2021",
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0616NI and MS-B19",
+   "unit": "change",
+   "estimate": true
+  },
+  {
+   "id": "ni-2011-2021-population-change-sdz",
+   "type": "data-entry",
+   "name": "Change: usual resident population (2011–2021, by Super Data Zone)",
+   "slug": "ni-2011-2021-population-change-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-sdz.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population_change_pct",
+   "ramp": "change",
+   "domain": [
+    -18.0,
+    345.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2011",
+    "Population_2021",
+    "Population_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "usual resident population",
+    "super data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0610NI, and Census 2021, MS-A01",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "valueLabel": "Change (%)",
+   "topic": "population-change",
+   "topicLabel": "Change: usual resident population",
+   "theme": "population",
+   "period": "2011–2021",
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0610NI and MS-A01",
+   "unit": "change"
+  },
+  {
+   "id": "ni-2011-2021-households-change-sdz",
+   "type": "data-entry",
+   "name": "Change: total households (2011–2021, by Super Data Zone)",
+   "slug": "ni-2011-2021-households-change-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-sdz.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Households_change_pct",
+   "ramp": "change",
+   "domain": [
+    -14.0,
+    435.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households_2011",
+    "Households_2021",
+    "Households_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "total households",
+    "super data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0609NI, and Census 2021, MS-E01",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "valueLabel": "Change (%)",
+   "topic": "households-change",
+   "topicLabel": "Change: total households",
+   "theme": "households",
+   "period": "2011–2021",
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0609NI and MS-E01",
+   "unit": "change"
+  },
+  {
+   "id": "ni-2011-2021-population-change-dz",
+   "type": "data-entry",
+   "name": "Change: usual resident population (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-population-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population_change_pct",
+   "ramp": "change",
+   "domain": [
+    -54.0,
+    17100.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2011",
+    "Population_2021",
+    "Population_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "usual resident population",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0610NI, and Census 2021, MS-A01",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -50,
+    0,
+    50,
+    100,
+    200
+   ],
+   "valueLabel": "Change (%)",
+   "topic": "population-change",
+   "topicLabel": "Change: usual resident population",
+   "theme": "population",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0610NI and MS-A01",
+   "unit": "change",
+   "noFigureNote": "No rate of change where the 2011 count is 0."
+  },
+  {
+   "id": "ni-2011-2021-households-change-dz",
+   "type": "data-entry",
+   "name": "Change: total households (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-households-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Households_change_pct",
+   "ramp": "change",
+   "domain": [
+    -44.0,
+    13800.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households_2011",
+    "Households_2021",
+    "Households_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "total households",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0609NI, and Census 2021, MS-E01",
+    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    0,
+    50,
+    100,
+    200
+   ],
+   "valueLabel": "Change (%)",
+   "topic": "households-change",
+   "topicLabel": "Change: total households",
+   "theme": "households",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0609NI and MS-E01",
+   "unit": "change",
+   "noFigureNote": "No rate of change where the 2011 count is 0."
+  },
+  {
    "id": "ni-2001-2021-population-change-lgd",
    "type": "data-entry",
    "name": "Change: usual resident population (2001–2021, by LGD)",
@@ -52451,11 +53530,11 @@
     }
    },
    "breaks": [
-    -20,
     -10,
+    -5,
     0,
-    10,
-    20
+    5,
+    10
    ],
    "legendNote": "Estimate: NISRA built the ward figures from grid squares.",
    "valueLabel": "Change (%)",

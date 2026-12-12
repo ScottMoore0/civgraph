@@ -24,8 +24,8 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ni_stats_sources import (COMMISSIONED_TABLES, commissioned, flexible_table, key_statistics,  # noqa: E402
-                              main_statistics, table_title, variable_title)
+from ni_stats_sources import (COMMISSIONED_TABLES, LATER_TABLES, commissioned, flexible_table, key_statistics,  # noqa: E402
+                              later_table, later_title, main_statistics, table_title, variable_title)
 from ni_stats_topics import TOPICS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,9 +52,25 @@ AREAS = {
     'oa': ('oa-2001', 'Output Area 2001', 'Output Area', 'OA_CODE', 'GeographyCode', 5022, 'small'),
 }
 YEAR_AREAS = {2021: ['lgd', 'dea', 'ward', 'settlement', 'sdz', 'dz'],
-              2011: ['lgd', 'dea', 'lgd1993', 'ward1993', 'settlement', 'soa', 'sa'],
+              2011: ['lgd', 'dea', 'lgd1993', 'ward1993', 'settlement', 'soa', 'sa', 'ward', 'sdz', 'dz'],
               2001: ['lgd', 'dea', 'ward', 'lgd1993', 'ward1993', 'soa', 'oa']}
-CHANGE_AREAS = {'2001–2011': ['ward1993'], '2011–2021': ['lgd', 'dea'], '2001–2021': ['lgd', 'dea', 'ward']}
+CHANGE_AREAS = {'2001–2011': ['ward1993'], '2011–2021': ['lgd', 'dea', 'ward', 'sdz', 'dz'], '2001–2021': ['lgd', 'dea', 'ward']}
+# 2011 inside later boundaries, from NISRA's commissioned tables of 2024-25 (fetched 9-10 Dec 2026): the 2021
+# Super Data Zones and Data Zones (CT0609NI, CT0610NI) and the 2014 wards (CT0125, CT0616NI). Only these.
+LATER_AREAS = ('ward', 'sdz', 'dz')
+LATER = {
+    ('population', 'sdz'): ('CT0610NI', 'SDZ', '^All usual residents$'),
+    ('population', 'dz'): ('CT0610NI', 'DZ', '^All usual residents$'),
+    ('households', 'sdz'): ('CT0609NI', 'SDZ', '^All households$'),
+    ('households', 'dz'): ('CT0609NI', 'DZ', '^All households$'),
+    ('population', 'ward'): ('CT0125', 'CT0125', '^Census 2011$'),
+}
+LATER_RELIGION = {'religion-catholic': '^Catholic$', 'religion-presbyterian': '^Presbyterian Church in Ireland$',
+                  'religion-church-of-ireland': '^Church of Ireland$', 'no-religion': '^No religion$'}
+LATER_NOTES = {'sdz': 'NISRA’s 2011 count inside the 2021 Super Data Zones.', 'dz': 'NISRA’s 2011 count inside the 2021 Data Zones.',
+               'ward': 'NISRA’s 2011 count inside the 2014 wards.'}
+# Counts NISRA made for the boundaries themselves, not fitted to them: never marked as estimates.
+EXACT_KINDS = ('exact', 'ct')
 ESTIMATES = {
     (2001, 'lgd'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
     (2001, 'dea'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
@@ -96,7 +112,7 @@ def add(frame, patterns):
 
 
 def names_of(year, area):
-    if year == 2021:
+    if year == 2021 or (year == 2011 and area in LATER_AREAS):
         return main_statistics('a01', area)['Name']
     if year == 2001 and area == 'ward':
         return commissioned(2001, 'people', 'ward')['Name']
@@ -154,6 +170,27 @@ def exact(topic, year, area):
     return None
 
 
+def later(topic, year, area):
+    """NISRA's 2011 counts inside the later boundaries (LATER), or None."""
+    if year != 2011 or area not in LATER_AREAS:
+        return None
+    if (topic['slug'], area) in LATER:
+        table, sheet, column = LATER[(topic['slug'], area)]
+        frame = later_table(table, sheet)
+        return {'n': frame[pick(frame, column)[0]], 'd': None, 'table': table, 'kind': 'ct'}
+    if area == 'ward' and topic['slug'] in LATER_RELIGION:
+        frame = later_table('CT0616NI', 'CT0616NI')
+        return {'n': frame[pick(frame, LATER_RELIGION[topic['slug']])[0]], 'd': frame[list(frame.columns[1:])].sum(axis=1),
+                'table': 'CT0616NI', 'kind': 'ct'}
+    return None
+
+
+def exact_wards_2021():
+    """NISRA's exact 2021 ward counts (CT0125), beside the approximated ones of the Main Statistics."""
+    frame = later_table('CT0125', 'CT0125')
+    return {'n': frame[pick(frame, '^Census 2021$')[0]], 'd': None, 'table': 'CT0125', 'kind': 'ct'}
+
+
 def figures(topic, year, area):
     """{'n', 'd', 'table', 'kind'} for a topic in a census at an area type ('ni' too), or None if NISRA has none."""
     source = topic['sources'].get(year)
@@ -162,8 +199,11 @@ def figures(topic, year, area):
     known = exact(topic, year, area)
     if known:
         return {'n': known[0], 'd': known[1], 'table': known[2], 'kind': 'exact'}
+    found = later(topic, year, area)
+    if found:
+        return found
     if year < 2021:
-        if area == 'ward' or (year == 2001 and area == 'dea' and source['t'] in MISALIGNED):
+        if area in LATER_AREAS or (year == 2001 and area == 'dea' and source['t'] in MISALIGNED):
             return None
         found = from_tables(lambda table: key_statistics(year, table, area), source)
         return found and {'n': found[0], 'd': found[1], 'table': source['t'].upper(), 'kind': 'ks'}
@@ -250,6 +290,9 @@ def source_of(topic, year, found):
         phase = PHASES.get(number) or PHASES[number[0]]
         return {'title': f'NISRA Census 2021, Main Statistics Phase {phase}, {table} ({table_title(2021, number)})',
                 'url': f'{SITE}publications/census-2021-main-statistics-for-northern-ireland-phase-{phase}', 'licence': LICENCE}
+    if found['kind'] == 'ct':
+        return {'title': f'NISRA Census {year}, commissioned table {table} ({later_title(table)})',
+                'url': f'{SITE}publications/{LATER_TABLES[table][1]}', 'licence': LICENCE}
     if found['kind'] == 'exact':
         page = '2001-census-headcount-and-household-estimates' if year == 2001 else '2011-census-population-and-household-estimates-district-electoral-areas-northern'
         what = 'households' if table in ('EXT20170927B', 'CT0168NI') else 'usual residents by broad age band and sex'
@@ -319,13 +362,15 @@ def change_figures(topic, period, area):
     a, b = figures(topic, before, area), figures(topic, after, area)
     if a is None or b is None:
         return None
+    if (period, area, topic['slug']) == ('2011–2021', 'ward', 'population'):
+        b = exact_wards_2021()  # 2011 is CT0125's too; 2001–2021 keeps the Main Statistics figure it was published with
     column = topic['column']
     if topic['unit'] == 'percent':
         first, second = percent(a), percent(b)
         value = (100 * b['n'] / b['d'] - 100 * a['n'] / a['d']).round(2)
         columns = {f'{column}_{before}_pct': first, f'{column}_{after}_pct': second, f'{column}_change': value}
     elif topic['unit'] == 'count':
-        value = (100 * (b['n'] / a['n'] - 1)).round(2)
+        value = (100 * (b['n'] / a['n'].where(a['n'] > 0) - 1)).round(2)  # no rate of change from nobody
         columns = {f'{column}_{before}': whole(a['n']), f'{column}_{after}': whole(b['n']), f'{column}_change_pct': value}
     else:
         value = (b['n'] - a['n']).round(2)
@@ -388,8 +433,9 @@ def build(limits):
                 shared = pool(topic, area, values)
                 if (topic['slug'], year, AREAS[area][1]) in published:
                     continue
-                estimate = ESTIMATES.get((year, area)) if found['kind'] != 'exact' else None
-                notes = [note for note in (topic['notes'].get((year, area), topic['notes'].get(year)), estimate) if note]
+                estimate = ESTIMATES.get((year, area)) if found['kind'] not in EXACT_KINDS else None
+                inside = LATER_NOTES[area] if found['kind'] == 'ct' else None
+                notes = [note for note in (topic['notes'].get((year, area), topic['notes'].get(year)), inside, estimate) if note]
                 entries.append(entry(topic, year, area, f'{DERIVED}/{csv}.csv', value, columns, values, source_of(topic, year, found),
                                      found['table'], shared, bool(estimate), notes, denominator))
             for csv, frame in frames.items():
@@ -409,7 +455,7 @@ def build(limits):
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)
-                ends = [ESTIMATES.get((int(year), area)) for year, part in zip((period[:4], period[-4:]), pair) if part['kind'] != 'exact']
+                ends = [ESTIMATES.get((int(year), area)) for year, part in zip((period[:4], period[-4:]), pair) if part['kind'] not in EXACT_KINDS]
                 ends = [note for note in ends if note] if area != 'ward1993' else []
                 estimate = bool(ends)
                 notes = ['Percentage points.'] if topic['unit'] == 'percent' else []
@@ -419,6 +465,8 @@ def build(limits):
                 title = f"NISRA Census {period[:4]}, {pair[0]['table']}, and Census {period[-4:]}, {pair[1]['table']}"
                 source = {'title': title, 'url': source_of(topic, int(period[-4:]), pair[1])['url'], 'licence': LICENCE}
                 entries.append(entry(topic, period, area, f'{DERIVED}/{csv}.csv', value, ['Geography', *columns], values, source, tables, shared, estimate, notes))
+                if topic['unit'] == 'count' and values.isna().any():
+                    entries[-1]['noFigureNote'] = f'No rate of change where the {before} count is 0.'
             path, facts = write(frame, csv)
             checks[path] = {**facts, 'sums': {}}
     return entries, checks, pools, wanted

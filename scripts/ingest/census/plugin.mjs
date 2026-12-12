@@ -52,7 +52,9 @@ export default definePlugin({
     'merge-pilot': { title: 'Merge a census candidate file into the gate under a named counts bucket', argv: ['node', 'scripts/ingest/census/merge-census-pilot.mjs', '{input:candidates}'] },
     'nisra-publication-records': { title: 'Catalogue records for NISRA non-census publications', argv: ['node', 'scripts/ingest/census/emit-nisra-publication-records.mjs', '{input:harvest}'], outputs: [CANDIDATES] },
     'opendatani-records': { title: 'Catalogue records for Open Data NI datasets not yet on Civgraph', argv: ['node', 'scripts/ingest/census/emit-opendatani-catalogue-records.mjs', '{input:harvest}'], outputs: [CANDIDATES] },
+    'nisra-fetch-index': { title: 'List the NISRA files fetched on 9-10 Dec 2026 (website, census and portal) with their R2 copies (give the manifest, the publication-page crawl, the portal collection and the held portal folder after --)', argv: ['python', 'scripts/ingest/census/build_nisra_fetch_index.py'], outputs: ['data/catalogues/'] },
     'nisra-files-enrich': { title: 'Give the NISRA publication records that have none their download links', argv: ['node', 'scripts/ingest/census/enrich-nisra-records-with-files.mjs', '{input:files}'] },
+    'nisra-r2-copies': { title: 'Add the Civgraph copy of each NISRA file fetched on 9-10 Dec 2026 beside the NISRA link on its publication record', argv: ['node', 'scripts/ingest/census/enrich-nisra-records-with-r2-copies.mjs'], needs: ['data/catalogues/nisra-files-2026-12-09.csv'] },
     'opendatani-ia-enrich': { title: 'Add each Open Data NI file\'s Internet Archive copy to its record', argv: ['node', 'scripts/ingest/census/reenrich-opendatani-with-ia.mjs'] },
     // Crawls and mirrors (outside writes: the Internet Archive uploads need the owner's approval).
     'nisra-publications': { title: 'Enumerate the NISRA publications catalogue', argv: ['node', 'scripts/ingest/census/crawl-nisra-publications.mjs'], network: true },

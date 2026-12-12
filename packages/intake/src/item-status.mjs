@@ -96,6 +96,7 @@ export const SCRIPT_VOCABULARIES = Object.freeze({
   'census/mirror-nisra-files-to-ia.mjs': { status: MIRROR_ITEM },
   'census/mirror-opendatani-to-ia.mjs': { status: MIRROR_ITEM },
   'census/reenrich-opendatani-with-ia.mjs': { status: MIRROR_ITEM },
+  'census/enrich-nisra-records-with-r2-copies.mjs': { status: MIRROR_ITEM },
   'internet-archive/build-agency-ia-mirror.mjs': { status: AGENCY_MIRROR_ITEM },
   'census/scrape-cso-historical-reports.mjs': { status: CSO_REPORT_ITEM },
   'census/wayback-nisra-recover.mjs': { status: WAYBACK_ITEM },

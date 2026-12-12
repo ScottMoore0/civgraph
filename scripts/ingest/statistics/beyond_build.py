@@ -183,13 +183,17 @@ class Builder:
         return name
 
     def entry(self, t, area, when, figures, *, jurisdiction, provider, table, source, count=None, base=None, extra=None,
-              note=None, missing=None, estimate=False, sums=True):
-        """One statistic. count is (column, figures); base is (column, figures, label)."""
+              note=None, missing=None, estimate=False, sums=True, edition=None, earlier=None):
+        """One statistic. count is (column, figures); base is (column, figures, label). A figure from a later edition
+        of a table goes in a CSV named for that edition (a published CSV is never replaced), and `earlier` is a
+        reference to the edition it replaces."""
         geography, area_type = AREAS[area]
         entry_id = f"{jurisdiction}-{when['id']}-{t['topic']}-{area}"
         updated = self.updated_cubes(table, source) if provider == 'CSO' else []
-        # A CSV with figures from the fetch of 9 Dec 2026 is a new file: the April-based one stays on R2.
-        file = f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}{f'.cso-{UPDATE_DATE}' if updated else ''}.csv"
+        # A CSV with figures from the fetch of 9 Dec 2026, or from a later edition of a NISRA table, is a new file:
+        # the one it replaces stays on R2.
+        file = (f"beyond-{jurisdiction}-{t['theme']}-{area}-{when['id']}{f'-revised-{edition}' if edition else ''}"
+                f"{f'.cso-{UPDATE_DATE}' if updated else ''}.csv")
         columns = ['Geography']
         for name, part in [*([base[:2]] if base else []), *([count] if count else []), *(extra or {}).items(), (t['column'], figures)]:
             columns.append(self.column(file, area, name, part))
@@ -234,6 +238,8 @@ class Builder:
             entry['noFigureNote'] = missing
         if estimate:
             entry['estimate'] = True
+        if earlier:
+            entry['references'] = [earlier]
         self.entries.append(entry)
         self.values.setdefault((t['topic'], area_type), []).append(shown)
 

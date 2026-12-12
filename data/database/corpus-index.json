@@ -16,7 +16,7 @@
     }
   },
   "counts": {
-    "r2": 7,
+    "r2": 8,
     "both": 3,
     "internet-archive": 4,
     "local-only": 5
@@ -227,10 +227,11 @@
       ],
       "rights": "Crown copyright under Open Government Licence v3.0. Not a new determination: 4,044 approved-publication records already credit NISRA under OGL v3.0, and the censusNisraOgl tranche (645 records) rests on the same basis. This extends that licence from the catalogue records to the mirrored source files they describe -- an inference, but the same material under the same licence.",
       "measured": {
-        "measuredAt": "2026-08-31",
-        "files": 33593,
-        "gigabytes": 7.52
-      }
+        "measuredAt": "2026-12-10",
+        "files": 33919,
+        "gigabytes": 7.7
+      },
+      "note": "Originals and cleaned tables of the July 2026 mirror, plus 326 files fetched on 9-10 Dec 2026 under data/nisra-files/2026-12-09/<NISRA path>, listed in data/catalogues/nisra-files-2026-12-09.csv."
     },
     {
       "id": "nisra-portal",
@@ -247,10 +248,32 @@
       },
       "rights": "Crown copyright under Open Government Licence v3.0, same basis as data/nisra-files/. Cleaning and gzipping do not change the licence; OGL v3.0 permits adaptation with attribution.",
       "measured": {
-        "measuredAt": "2026-08-31",
-        "files": 1115,
-        "gigabytes": 0.05
-      }
+        "measuredAt": "2026-12-10",
+        "files": 1531,
+        "gigabytes": 0.47
+      },
+      "note": "1,115 cleaned tables of 16 Jul 2026 (cleaned/), plus, as PxStat CSV, 200 tables new on 9 Dec 2026 (2026-12-09/new/) and 216 updated since July (revisions/2026-12-09/; the cleaned copies are kept). Listed in data/catalogues/nisra-portal-2026-12-09.csv."
+    },
+    {
+      "id": "nisra-census-2026-12-09",
+      "title": "NISRA census files fetched 9-10 Dec 2026",
+      "provider": "NISRA",
+      "jurisdiction": "NI",
+      "store": "r2",
+      "access": "public",
+      "r2": {
+        "prefix": "data/census/ni-2026-12-09/",
+        "baseUrl": "https://data.civgraph.net/data/census/ni-2026-12-09/",
+        "allowlisted": true,
+        "listVia": "https://civgraph.net/_api/data-index?prefix=data%2Fcensus%2Fni-2026-12-09%2F"
+      },
+      "rights": "Irish and Northern Irish official statistics. CSO material is published under CC BY 4.0; NISRA material under OGL. Derived and OCR products inherit those terms.",
+      "measured": {
+        "measuredAt": "2026-12-10",
+        "files": 310,
+        "gigabytes": 0.15
+      },
+      "note": "285 commissioned tables of 2011 and 2021, 9 ad hoc tables, the settlements-and-wards bulk download re-issued in August 2026, the veterans tables, the Grid Square product and 10 methodology files and bulletins, at their NISRA paths. Listed in data/catalogues/nisra-files-2026-12-09.csv (group census)."
     },
     {
       "id": "deprivation",
