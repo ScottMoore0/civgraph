@@ -44,7 +44,7 @@ LAYERS = {
            'leinster': ('Wards_DEDs_Leinster_1910_April_29_2026-11-23.fgb', 'ENGLISH'),
            'munster': ('MunsterElectoralDivisions1911.fgb', 'ED_NAME'),
            'ulster': ('Wards_DEDs_Ulster_1911_census_v3.fgb', 'name')},
-    1926: {'connacht': ('Connacht1926EDs.fgb', 'ED_NAME'), 'leinster': ('Leinster1926EDs.fgb', 'ED_NAME'),
+    1926: {'connacht': ('Connacht1926EDs.fgb', 'ED_NAME'), 'leinster': ('Leinster1926EDs_2026-12-09.fgb', 'ED_NAME'),
            'munster': ('Munster1926EDs.fgb', 'ED_NAME'), 'ulster': ('Ulster1926EDs.fgb', 'ED_NAME')}}
 TABLE = {1911: 'HCA04', 1926: 'HCA25'}
 COUNTY = {"KING'S": 'OFFALY', 'KINGS COUNTY': 'OFFALY', "KING'S COUNTY": 'OFFALY', "QUEEN'S": 'LAOIS', 'QUEENS COUNTY': 'LAOIS',
@@ -70,8 +70,6 @@ STATED = {1911: {
     **CORK_WARDS,
     **{('DUBLIN', f'DUN LAOGHAIRE NO {i} {ward}'): (f'DB0400{i}', 'The same number and ward name; printed as "Dun Laoghaire No 1 (Monkstown Ward)".')
        for i, ward in enumerate(['MONKSTOWN', 'EAST', 'WEST', 'GLASTHULE'], 1)},
-    **{('WICKLOW', f'WICKLOW URBAN {ward}'): ('WW03001', 'HCA25 has the town as one DED of 765 acres; the map has three wards, 784 acres, with one CSO_ID.')
-       for ward in ('CASTLE', 'KILMANTIN', 'ABBEY')},
     ('DONEGAL', 'BUNDORAN URBAN'): ('DL02001', 'The one DED of Bundoran Urban District, printed as Bundoran.'),
     ('CAVAN', 'ESKEY'): ('CN08005', 'Printed as Esky. Its boundary had changed since 1911, so no 1911 population to match; every other Cavan DED is joined on both sides.'),
 }}
@@ -222,7 +220,7 @@ def join(year):
                 and max(alike(solid(name), solid(printed)), alike(solid(name), solid(left.name[i]))) > 0.55}
         if len(hits) == 1:
             found[i] = (hits.pop(), 'population')
-    taken = [code for code, how in found.values() if code != 'WW03001']
+    taken = [code for code, how in found.values()]
     assert len(taken) == len(set(taken)), [c for c in set(taken) if taken.count(c) > 1]
     # The same name twice or three times in a county.
     for rows, codes in repeated:

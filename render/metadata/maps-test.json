@@ -84407,6 +84407,11 @@
       "sourceLayer": "eds_leinster_1926",
       "promoteId": "area_id",
       "spatialIdProperty": "OBJECTID",
+      "featureIdRedirects": {
+        "875-wicklow-urban-castle": "875",
+        "875-wicklow-urban-kilmantin": "875",
+        "875-wicklow-urban-abbey": "875"
+      },
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -84466,8 +84471,8 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb",
-      "sourceDatasetLayer": "eds-leinster-1926-area-ids-2026-12-08",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb",
+      "sourceDatasetLayer": "eds-leinster-1926-2026-12-09",
       "idProperty": "area_id",
       "popupProperties": [
         "OBJECTID",
@@ -84730,24 +84735,24 @@
         "pbfFiles": 947,
         "maxTileBytes": 302276
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
-        "url": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
-        "bytes": 7207206,
+        "localPath": "render/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
+        "url": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
+        "bytes": 7206142,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-12-08T15:08:00.000Z",
+        "generatedAt": "2026-12-12T19:05:05.000Z",
         "fallback": "/render/tiles/generated/eds-leinster-1926/{z}/{x}/{y}.pbf",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
-        "localUrl": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-08.pmtiles",
-        "sourceSha256": "fb5569fc50248ace4baa9d2d8b0310e12d7530c2cea7d7bbbe2e10ae5df66884",
-        "byteRangeVerifiedAt": "2026-12-08T18:00:13.246Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
+        "localUrl": "/render/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles",
+        "sourceSha256": "b20755cadc3b1eb24c2dd5c32bd5e7e5b4087fa7185579a448aa1b2cb0e9d0e1",
+        "byteRangeVerifiedAt": "2026-12-12T19:06:51.491Z"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-area-ids-2026-12-08.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1926-vector-2026-12-09.labels.geojson"
     },
     {
       "id": "eds-leinster-1931-vector",

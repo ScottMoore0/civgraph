@@ -8,7 +8,7 @@
 
 import uiController from '../ui-controller.js';
 import dataService from '../data-service.js';
-import { renameElectionDatesInParams, resolveLegacyLayerId } from './url-compat.mjs';
+import { followFeatureIdRedirect, renameElectionDatesInParams, resolveLegacyLayerId } from './url-compat.mjs';
 import { pageParamOf, parsePageParam } from './helpers.mjs';
 import featureLoader from '../feature-loader.js';
 import { featureBoundsFromIndex, featureBoundsFromSpatial } from './feature-bounds.mjs';
@@ -557,7 +557,11 @@ export class UrlStateMethods {
             isolate: true,
             smooth: false,
             // The layer's config, which may name its feature index.
-            resolveBounds: hasViewport ? null : (layerConfig) => this.resolveFeatureBounds(mapConfig, featureIdParam, featureNameParam, /** @type {{ featureIndexUrl?: string } | null} */ (layerConfig))
+            // A retired id (an area joined into another) is looked for as the id it became.
+            resolveBounds: hasViewport ? null : (layerConfig) => {
+              const layer = /** @type {{ featureIndexUrl?: string, featureIdRedirects?: Record<string, string> } | null} */ (layerConfig);
+              return this.resolveFeatureBounds(mapConfig, followFeatureIdRedirect(layer?.featureIdRedirects, featureIdParam), featureNameParam, layer);
+            }
           });
         }
       }

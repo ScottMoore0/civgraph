@@ -6,6 +6,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { areaIds, areaNameKey, describeClashes, idClashes } from '@civgraph/maps-pipeline/area-ids.mjs';
+import { followFeatureIdRedirect } from '@civgraph/map/src/app/url-compat.mjs';
+import { COMPACT_LAYER_FIELDS, compactLayer } from '@civgraph/core/layer-index.js';
+
+/** @type {{ layers: Array<{ id: string, featureIdRedirects?: Record<string, string>, [field: string]: unknown }> }} */
+const render = JSON.parse(readFileSync(new URL('../../render/metadata/maps-test.json', import.meta.url), 'utf8'));
 
 test('an id that covers two counties is a clash', () => {
   const rows = [{ id: 3, name: 'KILDARE' }, { id: 3, name: 'ARMAGH' }, { id: 9, name: 'CORK' }];
@@ -37,9 +42,56 @@ test('only an area whose id clashes or is missing gets a new id', () => {
 });
 
 test('the county map knows each county by its name, and still answers to the old number', () => {
-  const { layers } = JSON.parse(readFileSync(new URL('../../render/metadata/maps-test.json', import.meta.url), 'utf8'));
-  const layer = layers.find((/** @type {{ id: string }} */ l) => l.id === 'counties-ireland-vector');
+  const layer = render.layers.find((/** @type {{ id: string }} */ l) => l.id === 'counties-ireland-vector');
   assert.equal(layer.promoteId, 'COUNTY');
   assert.equal(layer.spatialIdProperty, 'OBJECTID');
   assert.equal(new Set(layer.categoricalValues.COUNTY).size, 32);
+});
+
+// Retired area ids (R13): an id a map published, whose area was then joined into another, answers as
+// the id it became. The ledger (data/database/retired-feature-ids.json) and each layer's
+// featureIdRedirects (the render metadata, which the map app follows) must say the same thing.
+const ledger = JSON.parse(readFileSync(new URL('../../data/database/retired-feature-ids.json', import.meta.url), 'utf8'));
+const layersById = new Map(render.layers.map((layer) => [layer.id, layer]));
+
+test('followFeatureIdRedirect follows a retired id, a chain, and leaves the rest', () => {
+  const redirects = { a: 'b', b: 'c', 'x-1': '7' };
+  assert.equal(followFeatureIdRedirect(redirects, 'a'), 'c');
+  assert.equal(followFeatureIdRedirect(redirects, 'x-1'), '7');
+  assert.equal(followFeatureIdRedirect(redirects, 'c'), 'c');
+  assert.equal(followFeatureIdRedirect(redirects, 875), '875');
+  assert.equal(followFeatureIdRedirect(null, 'a'), 'a');
+  assert.equal(followFeatureIdRedirect({}, ''), '');
+});
+
+test('followFeatureIdRedirect gives a looping id back unchanged', () => {
+  assert.equal(followFeatureIdRedirect({ a: 'b', b: 'a' }, 'a'), 'a');
+  assert.equal(followFeatureIdRedirect({ a: 'a' }, 'a'), 'a');
+  assert.equal(followFeatureIdRedirect({ a: '' }, 'a'), 'a');
+});
+
+test('every retired area id is a redirect of its layer, to an id that is not itself retired', () => {
+  assert.ok(Array.isArray(ledger.rows) && ledger.rows.length > 0);
+  const seen = new Set();
+  for (const row of ledger.rows) {
+    for (const field of ['layer', 'id', 'to', 'retired', 'reason', 'approval']) assert.ok(row[field], `${row.id}: ${field}`);
+    assert.match(row.retired, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!seen.has(`${row.layer} ${row.id}`), `${row.layer} ${row.id} is listed twice`);
+    seen.add(`${row.layer} ${row.id}`);
+    const layer = layersById.get(row.layer);
+    assert.ok(layer, `${row.layer} is a layer of the render metadata`);
+    assert.equal(layer.featureIdRedirects?.[row.id], row.to, `${row.layer}: ${row.id} redirects to ${row.to}`);
+    assert.equal(followFeatureIdRedirect(layer.featureIdRedirects, row.id), row.to, `${row.id} ends at ${row.to}`);
+  }
+});
+
+test('every featureIdRedirects entry of a layer has a ledger row, and reaches the map app', () => {
+  const listed = new Set(ledger.rows.map((/** @type {{ layer: string, id: string }} */ row) => `${row.layer} ${row.id}`));
+  for (const layer of render.layers) {
+    for (const id of Object.keys(layer.featureIdRedirects || {})) {
+      assert.ok(listed.has(`${layer.id} ${id}`), `${layer.id}: ${id} is retired without a ledger row`);
+    }
+    if (layer.featureIdRedirects) assert.deepEqual(compactLayer(layer)['featureIdRedirects'], layer.featureIdRedirects);
+  }
+  assert.ok(COMPACT_LAYER_FIELDS.includes('featureIdRedirects'));
 });

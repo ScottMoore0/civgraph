@@ -73,6 +73,29 @@ export function slugifyBody(value) {
 }
 
 /**
+ * The current id of a feature an old link names. A layer's `featureIdRedirects` ({retired id: the
+ * id it became}, render/metadata/maps-test.json; each row also in data/database/retired-feature-ids.json)
+ * keeps the ids of areas that were joined into another (R13): a link to one of Wicklow Urban's three
+ * 1921 ward polygons opens the one DED they became. A chain is followed to its end; a loop, or an id
+ * not retired, gives the id back unchanged.
+ * @param {Record<string, string> | null | undefined} redirects
+ * @param {unknown} id
+ * @returns {string}
+ */
+export function followFeatureIdRedirect(redirects, id) {
+  let current = String(id ?? '');
+  if (!redirects || typeof redirects !== 'object') return current;
+  const seen = new Set([current]);
+  while (Object.hasOwn(redirects, current)) {
+    const next = String(redirects[current] ?? '');
+    if (!next || seen.has(next)) return String(id ?? '');
+    seen.add(next);
+    current = next;
+  }
+  return current;
+}
+
+/**
  * A layer id with a renamed prefix rewritten to the current one.
  * @param {string} value
  */
