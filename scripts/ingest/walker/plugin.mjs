@@ -14,12 +14,16 @@ export default definePlugin({
   sources: [
     { id: 'walker-1801-1922', title: 'B. M. Walker, Parliamentary Election Results in Ireland, 1801-1922 (Royal Irish Academy, 1978)', rights: 'facts-with-citation' },
     { id: 'walker-1918-92', title: 'B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Royal Irish Academy, 1992)', rights: 'facts-with-citation' },
+    { id: 'walker-ihs-1973', title: "B. M. Walker, 'The Irish electorate, 1868-1915', Irish Historical Studies 18 (71) (1973), pp. 359-406", url: 'https://doi.org/10.1017/s0021121400025864', rights: 'facts-with-citation', note: 'Held privately by the owner (the journal articles); figures only, each cited to its table and page; no text is copied (owner, 12 Dec 2026).' },
     { id: 'gallagher-1922-44', title: 'Michael Gallagher, Irish Elections 1922-44: Results and Analysis (PSAI Press, 1993)', rights: 'facts-with-citation' },
     { id: 'wikipedia', title: 'Wikipedia election and constituency articles', publisher: 'Wikimedia Foundation', url: 'https://en.wikipedia.org/', rights: 'CC-BY-SA', licence: 'CC BY-SA 4.0' },
   ],
   inputs: {
     gallagherPdf: { description: 'the Gallagher 1922-44 PDF' },
     articles: { description: 'the constituency article list JSON' },
+    walker1973: { env: 'CIVGRAPH_WALKER_1973_STAGED', description: 'the staged extraction of Walker\'s electorate tables, IHS 1973 (core-pdfs-catalogue stage3/import/walker-electorates.csv)' },
+    recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the contest electorates held' },
+    walker1973Report: { env: 'CIVGRAPH_WALKER_1973_REPORT', description: 'where the low-confidence, differing and unmatched rows are written for review' },
   },
   steps: {
     // Walker's scans (OCR, local).
@@ -27,6 +31,13 @@ export default definePlugin({
     'constituency-section': { title: 'Harvest the constituency section of the 1801-1922 volume (give --pages after --)', argv: ['python', `${W}/harvest_constituency_section.py`] },
     byelections: { title: 'Harvest the 1885-1922 by-election tables', argv: ['python', `${W}/harvest_byelections.py`] },
     electorates: { title: 'Harvest the pre-1918 elector counts (give --pages and --out after --)', argv: ['python', `${W}/harvest_electorates.py`] },
+    // Walker's electorate tables, IHS 1973 (owner, 12 Dec 2026): contest electorates filled or cited
+    // (data/elections/corrections/walker-1973-electorates.json, the article in walker-volumes.json)
+    // and the tables' full series (data/elections/walker-1973-electorate-series.json).
+    'ihs-1973-electorates': {
+      title: 'Load the electorates of Walker\'s tables in Irish Historical Studies 1973 (Tables 4-10)',
+      argv: ['python', `${W}/import_walker_1973_electorates.py`, '--staged', '{input:walker1973}', '--records', '{input:recordsDb}', '--report', '{input:walker1973Report}', '--write'],
+    },
     'record-verified': { title: 'Record which contests were checked against Walker and agreed', argv: ['python', `${W}/record_verified.py`] },
     'import-1801-1831': { title: 'Import the 1801-1831 results read from Walker (with the HoP overlay)', argv: ['python', `${W}/import_walker_1801_1831.py`, '--write'] },
     'crosscheck-1801-1831': { title: 'Check the 1801-1831 results against Wikipedia', argv: ['python', `${W}/crosscheck_walker_1801_1831.py`] },
