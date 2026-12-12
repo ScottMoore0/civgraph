@@ -19,7 +19,7 @@ test('the allow-list publishes the site and leaves out the repository', () => {
     'sitemap.xml', 'sitemaps/pages.xml', 'llms.txt', 'agent/guide.md', 'app/build/app.bundle.js', 'build/main.css',
     'app/src/overlay-worker.js', 'assets/ui/tokens.css', 'assets/thumbnails/manifest.json', 'browse/browse.js',
     'render/sw.js', 'render/metadata/feature-indexes/x.json', 'render/metadata/ni-local/1973.json',
-    'data/database/spatial-index.json', 'data/timeline-changes/x.json', 'data/census/explorer-bundle.json', 'test2/sw.js']) {
+    'data/database/spatial-index.json', 'data/timeline-changes/x.json', 'data/census/explorer-bundle-2026-12-09.json', 'test2/sw.js']) {
     assert.equal(isSiteFile(rel), true, rel);
   }
   for (const rel of ['package.json', 'package-lock.json', 'wrangler.toml', 'README.md', 'CLAUDE.md', '.gitignore',

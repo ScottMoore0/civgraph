@@ -174,7 +174,7 @@ function census() {
     }
   }
   const explorerYears = new Set();
-  const bundle = path.join(base, 'explorer-bundle.json');
+  const bundle = path.join(base, 'explorer-bundle-2026-12-09.json'); // dated: build-census-explorer-bundle.mjs EDITION
   if (existsSync(bundle)) {
     // A year counts as "in the Census Explorer" only when the explorer links that year's own
     // report AND shows at least one figure from it. A bare year count linking somewhere else

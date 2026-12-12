@@ -124,8 +124,9 @@ export const EXCLUDE = [
   // published (owner, refactor round 2, 7 Nov 2026).
   'data/registries/',
 ];
-// data/census/explorer-bundle.json is the one file of data/census the Census Explorer fetches.
-export const INCLUDE_ANYWAY = ['data/census/explorer-bundle.json'];
+// data/census/explorer-bundle-<date>.json is the one file of data/census the Census Explorer fetches
+// (its name is dated: scripts/ingest/census/build-census-explorer-bundle.mjs, EDITION).
+export const INCLUDE_ANYWAY = ['data/census/explorer-bundle-2026-12-09.json'];
 
 const toPosix = (/** @type {string} */ p) => p.replace(/\\/g, '/');
 

@@ -16,12 +16,13 @@ REDRAWN_NOTE = "The CSO's 2022 area is not the same as this electoral area."
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
 
-def republic(b, folder):
+def republic(b, folder, update=None):
     cubes = {}
 
     def cube(matrix):
         if matrix not in cubes:
-            cubes[matrix] = PxCube(matrix, folder)
+            cubes[matrix] = PxCube(matrix, folder, update)
+            b.cube_editions[matrix] = cubes[matrix].edition
         return cubes[matrix]
 
     def pick(matrix, area, labels, redrawn=0):
