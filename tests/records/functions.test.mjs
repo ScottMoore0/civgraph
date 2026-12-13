@@ -142,7 +142,10 @@ test('elections API: index, constituency by seq, name and slug; views', { skip }
   const key = 'northern-ireland-assembly__2022-05-05';
   assert.deepEqual(await getJson(elections, `/_api/elections?key=${key}&view=provenance`), readJsonFile(path.join(P.PROVENANCE_SHARD_DIR, `${key}.json`)));
   const entry = manifest.elections.find((e) => e.key === key);
-  assert.deepEqual(await getJson(elections, `/_api/elections?key=${key}&view=summary`), readJsonFile(path.join(P.ELECTION_SUMMARY_DIR, entry.summaryUrl.split('/').pop())));
+  // The summary file as the API gives it: every row with its tiedParties, null where no tie (API v1, 13 Dec 2026).
+  const summaryFile = readJsonFile(path.join(P.ELECTION_SUMMARY_DIR, entry.summaryUrl.split('/').pop()));
+  const withTies = { ...summaryFile, results: summaryFile.results.map((/** @type {Record<string, unknown>} */ row) => ({ ...row, tiedParties: row['tiedParties'] ?? null })) };
+  assert.deepEqual(await getJson(elections, `/_api/elections?key=${key}&view=summary`), withTies);
   const slug = 'northern-ireland-assembly-2022-05-05';
   assert.deepEqual(await getJson(elections, `/_api/elections?key=${slug}&view=detail`), dropGeneratedAt(readJsonFile(path.join(P.BROWSE_DIR, 'details/elections', `${slug}.json`))));
   assert.deepEqual(await getJson(elections, `/_api/elections?key=${key}&view=contests`), dropGeneratedAt(readJsonFile(path.join(P.BROWSE_DIR, 'details/election-contests', `${slug}.json`))));
@@ -279,7 +282,7 @@ test('votes, graph and stats APIs', { skip }, async () => {
 test('caching: an ETag from the dataset version, and a 304 for it', { skip }, async () => {
   const first = await elections.onRequestGet(context('/_api/elections?body=dail-eireann', setup()));
   const etag = first.headers.get('ETag');
-  assert.match(etag, /^"elections-8-[0-9a-f]{16}"$/);
+  assert.match(etag, /^"elections-9-[0-9a-f]{16}"$/);
   const ctx = context('/_api/elections?body=dail-eireann', setup());
   const req = new Request(ctx.request.url, { headers: { 'If-None-Match': etag } });
   const second = await elections.onRequestGet({ ...ctx, request: req });

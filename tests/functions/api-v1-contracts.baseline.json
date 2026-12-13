@@ -150,7 +150,8 @@
                     "type": [
                       "string",
                       "null"
-                    ]
+                    ],
+                    "description": "The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all."
                   },
                   "winnerName": {
                     "type": [
@@ -162,7 +163,8 @@
                     "type": [
                       "string",
                       "null"
-                    ]
+                    ],
+                    "description": "The leading party: the party with the most votes (first-preference votes under STV)."
                   },
                   "leadingName": {
                     "type": [
@@ -222,6 +224,16 @@
                       "first-count",
                       "missing"
                     ]
+                  },
+                  "tiedParties": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
                   }
                 },
                 "required": [
@@ -3228,7 +3240,8 @@
           "type": "object",
           "properties": {
             "constituency": {
-              "type": "object"
+              "type": "object",
+              "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
             },
             "feature": {
               "type": [
@@ -3267,7 +3280,8 @@
           "type": "object",
           "properties": {
             "constituency": {
-              "type": "object"
+              "type": "object",
+              "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
             },
             "feature": {
               "type": [
@@ -3306,7 +3320,8 @@
           "type": "object",
           "properties": {
             "constituency": {
-              "type": "object"
+              "type": "object",
+              "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
             },
             "feature": {
               "type": [

@@ -86,7 +86,7 @@ import { outgoingAnswer } from './outgoing.js';
  * @property {boolean} [animationHasMultipleCounts]
  */
 
-const CACHE_VERSION = 'elections-8';
+const CACHE_VERSION = 'elections-9';
 
 // Fields of a contest that the constituency views never carried (they live in other tables).
 const CONTEST_TABLE_FIELDS = ['candidates', 'countGroup', 'animationPayload', 'featureId', 'featureName', 'matchName', 'matched'];
@@ -105,9 +105,31 @@ function withMeta(row) {
 
 /** @param {Record<string, unknown>} row */
 function contestRow(row) {
-  const out = /** @type {Record<string, unknown>} */ (withMeta(row));
+  const out = /** @type {Record<string, unknown>} */ (withTiedParties(withMeta(row)));
   for (const k of CONTEST_TABLE_FIELDS) delete out[k];
   return out;
+}
+
+/**
+ * A contest's result with its tiedParties: the parties level on most seats, as the records hold
+ * them on a tie, else null (API v1, added 13 Dec 2026; the records write it on a tie only).
+ * @template {Record<string, unknown> | null} T
+ * @param {T} result
+ * @returns {T}
+ */
+export function withTiedParties(result) {
+  if (!result || typeof result !== 'object') return result;
+  return /** @type {T} */ ({ ...result, tiedParties: Array.isArray(result['tiedParties']) && result['tiedParties'].length > 1 ? result['tiedParties'] : null });
+}
+
+/**
+ * An election summary with every row's tiedParties (withTiedParties).
+ * @param {unknown} stored  the summary as stored (JSON text or parsed)
+ */
+function summaryWithTies(stored) {
+  const summary = /** @type {Record<string, unknown> | null} */ (typeof stored === 'string' ? parseJson(stored) : stored);
+  if (!summary || !Array.isArray(summary['results'])) return stored;
+  return { ...summary, results: summary['results'].map((row) => withTiedParties(/** @type {Record<string, unknown>} */ (row))) };
 }
 
 /** @param {import('../../types.js').ApiContext} context */
@@ -341,7 +363,7 @@ async function handleView(db, view, url) {
     case 'summary': {
       const k = await electionKeyFor(db, key);
       const row = k ? await db.first(ELECTIONS_API.summary, [k]) : null;
-      return row ? json(row['summary']) : json({ error: 'summary not found' }, 404);
+      return row ? json(summaryWithTies(row['summary'])) : json({ error: 'summary not found' }, 404);
     }
     case 'provenance': {
       const k = await electionKeyFor(db, key);

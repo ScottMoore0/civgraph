@@ -45,8 +45,10 @@ export interface ElectionsSummaryAnswer {
     seatsWon?: number | null;
     validPoll?: number | null;
     quota?: number | null;
+    /** The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. */
     winnerParty?: string | null;
     winnerName?: string | null;
+    /** The leading party: the party with the most votes (first-preference votes under STV). */
     leadingParty?: string | null;
     leadingName?: string | null;
     leadingVotes?: number | null;
@@ -60,6 +62,8 @@ export interface ElectionsSummaryAnswer {
     electorate?: number | null;
     totalPoll?: number | null;
     stagesRecorded?: "recorded" | "first-count" | "missing";
+    /** The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
+    tiedParties?: string[] | null;
     [key: string]: unknown;
   }>;
   [key: string]: unknown;
@@ -805,6 +809,7 @@ export interface ElectionsIndexAnswer {
 
 /** GET /api/v1/elections (key=<given> contest=<given>): One contest found by its Browse slug: candidates and counts */
 export interface ElectionsContestBySlugAnswer {
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
   constituency: {
     [key: string]: unknown;
   };
@@ -821,6 +826,7 @@ export interface ElectionsContestBySlugAnswer {
 
 /** GET /api/v1/elections (key=<given> constituencyName=<given>): One contest found by its name */
 export interface ElectionsContestByNameAnswer {
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
   constituency: {
     [key: string]: unknown;
   };
@@ -837,6 +843,7 @@ export interface ElectionsContestByNameAnswer {
 
 /** GET /api/v1/elections (key=<given> constituency=<given>): One contest by its sequence number */
 export interface ElectionsContestAnswer {
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
   constituency: {
     [key: string]: unknown;
   };
