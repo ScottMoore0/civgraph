@@ -13,7 +13,10 @@ Inputs (staged extractions, outside the repository):
   --ip-links                       the Irish Parliament import's person links (import-report/links.csv): the
                                    mentions it joined to persons Civgraph holds
   --decisions                      optional: the owner's answers to the unclear-persons list (fact group ->
-                                   person id), applied as matches
+                                   person id), applied as matches (data/facts/journal-person-decisions.csv: the
+                                   research verdicts accepted on 12-13 Dec 2026). Optional columns: `basis`, the
+                                   evidence recorded as matchedBy; `withhold`, the attributes (born;died) of the
+                                   group that are listed for the owner and never written
   --report                         where the review lists are written (every fact with its verdict, the
                                    unclear persons, the conflicts)
 
@@ -307,10 +310,10 @@ def resolve(held, links, key, rows, ctx, decisions):
     fname, printed = key
     doi = rows[0]['doi_norm']
     if key in decisions:
-        d = decisions[key]
+        d, basis = decisions[key]['decision'], decisions[key]['basis'] or 'owner decision'
         if d.lower() in ('none', 'no', 'not held'):
-            return 'owner: not held', None, 'owner decision', []
-        return ('owner decision', d, 'owner decision', [d]) if held.exists(d) else ('owner decision names no held id', None, d, [d])
+            return 'owner: not held', None, basis, []
+        return ('owner decision', d, basis, [d]) if held.exists(d) else ('owner decision names no held id', None, d, [d])
     c = ctx.get(key, {'seats': [], 'years': []})
     ids = set(held.lookup(printed))
     hints = sorted({h for r in rows for h in (r['hint'] or '').split(';') if h})
@@ -439,7 +442,9 @@ def main():
     if a.decisions and os.path.exists(a.decisions):
         for r in csv.DictReader(open(a.decisions, encoding='utf-8-sig')):
             if (r.get('decision') or '').strip():
-                decisions[(r['fname'], r['person'])] = r['decision'].strip()
+                decisions[(r['fname'], r['person'])] = {
+                    'decision': r['decision'].strip(), 'basis': (r.get('basis') or '').strip(),
+                    'withhold': {x.strip() for x in (r.get('withhold') or '').split(';') if x.strip()}}
 
     pfs = [r for r in all_rows if r['fact_type'] == 'person_fact' and r['status'] in ('new', 'agrees')]
     groups = collections.defaultdict(list)
@@ -468,10 +473,10 @@ def main():
                 w.writerow([key[0], key[1], rows[0]['citation'], ' | '.join(f"{r['attribute']}: {r['value'][:80]} ({r['date']}, p. {r['page']})" for r in rows),
                             verdict, ev, ';'.join(cands), ''])
 
-    out = place_facts(groups, verdicts, held, cat)
+    out = place_facts(groups, verdicts, held, cat, {k: v['withhold'] for k, v in decisions.items() if v['withhold']})
     write_review(a.report, out)
     if a.write:
-        write_files(out, cat)
+        write_files(out, cat, set(decisions))
     else:
         print('facts (dry run):', dict(collections.Counter(row['verdict'].split(' (')[0] for row in out['review'])))
 
@@ -499,8 +504,9 @@ CURATED = {
 PEERAGE_RE = re.compile(r'^(?:\d+(?:st|nd|rd|th) Bt; |\d+(?:st|nd|rd|th) baron of [A-Za-z]+; )?cr\. ((?:Baron|Viscount|earl|Earl|Marquess)\b.+)$')
 
 
-def place_facts(groups, verdicts, held, cat):
-    """Each fact -> (verdict, what is written). Returns the review rows and what to write."""
+def place_facts(groups, verdicts, held, cat, withhold=None):
+    """Each fact -> (verdict, what is written). Returns the review rows and what to write. `withhold`: fact group ->
+    the attributes a decision keeps back (a date the owner is to settle), listed and never written."""
     review, dates, others, tenures, honours = [], collections.defaultdict(dict), [], [], []
     for key, rows in sorted(groups.items()):
         verdict, pid, ev, _ = verdicts[key]
@@ -512,6 +518,9 @@ def place_facts(groups, verdicts, held, cat):
                 review.append({**base, 'verdict': 'unmatched: ' + verdict})
                 continue
             att = r['attribute']
+            if att in (withhold or {}).get(key, ()):
+                review.append({**base, 'verdict': 'listed: withheld by the decision (the owner settles it)'})
+                continue
             if att in ('born', 'died'):
                 d = date_of(r)
                 card = held.card.get(pid, {})
@@ -582,7 +591,7 @@ def academic(w, page, fact):
     return c
 
 
-def write_files(out, cat):
+def write_files(out, cat, decided=frozenset()):
     review = {row['fact']: row for row in out['review']}
     # ---- reference dates: one work per person (the file's shape); the work giving most of his dates
     ref = json.load(open(DATES_FILE, encoding='utf-8'))
@@ -596,6 +605,19 @@ def write_files(out, cat):
             continue
         works = collections.Counter(r['doi_norm'] for lst in fields.values() for d, r, ev in lst)
         doi = works.most_common(1)[0][0]
+        # a decided group (data/facts/journal-person-decisions.csv) never overturns a date an article joined without
+        # a decision gives: where the two articles differ, that article's work is cited and the other is listed
+        clash = [att for att, lst in fields.items() if len({d for d, r, ev in lst}) > 1]
+        firm = collections.Counter(r['doi_norm'] for lst in fields.values() for d, r, ev in lst if (r['fname'], r['person']) not in decided)
+        if clash and firm:
+            doi = firm.most_common(1)[0][0]
+            for att in list(fields):
+                kept = [x for x in fields[att] if x[1]['doi_norm'] == doi]
+                for d, r, ev in fields[att]:
+                    if r['doi_norm'] != doi:
+                        review[r['fact_id']]['verdict'] = ('listed: conflicts with the date another article gives (cited; a decision does not overturn it)'
+                                                           if att in clash else "listed: another article's dates are cited for this person (one work per person)")
+                fields[att] = kept
         entry, facts, pages = {}, [], {}
         for att in ('born', 'died'):
             lst = fields.get(att) or []
