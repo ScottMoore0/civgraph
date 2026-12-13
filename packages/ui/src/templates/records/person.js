@@ -428,9 +428,11 @@ export function personBody(record, { canonical, links } = {}) {
       cards: true,
       className: 'cg-table--sticky-first',
       columns: [
-        // Short enough to sit on one line each, the election given room (w53-display-fixes).
-        { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-table__wide' },
-        { label: 'Body', className: 'cg-table__nowrap' }, { label: 'Constituency' }, { label: 'Party' },
+        // Each row one line (w53-display-fixes): the date, the election, the body's short name, the
+        // constituency and the party keep to a line; the table scrolls sideways past its sticky
+        // date, as it did before, and below 600 px its rows are cards.
+        { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-table__nowrap' },
+        { label: 'Body', className: 'cg-table__nowrap' }, { label: 'Constituency', className: 'cg-table__nowrap' }, { label: 'Party', className: 'cg-table__nowrap' },
         { label: 'Votes', num: true }, { label: '%', num: true }, { label: 'Result' },
       ],
       rows: contestRows,

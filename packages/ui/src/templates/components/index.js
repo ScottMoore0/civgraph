@@ -29,7 +29,7 @@ export function facts(rows) {
 /**
  * A complete data table.
  * columns: [{ label, num?: boolean, rowHeader?: boolean, className?: string }]; a column's
- *   className is set on its header and every cell (cg-table__nowrap, cg-table__wide: table.css)
+ *   className is set on its header and every cell (cg-table__nowrap: table.css)
  * rows: arrays of cells (strings, numbers or html``), one per column; or { cells, className }
  * cards: below 600 px each row becomes a card, its cells labelled by their column (the
  *   cg-table--cards class and a data-label on every body cell), so it never scrolls sideways
