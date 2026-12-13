@@ -113,6 +113,10 @@
   {
    "id": "journal-figures-2026-12-12",
    "note": "Figures in the owner's journal articles (the core-PDFs extraction, stages 2 and 4) compared mechanically with the held contests on 12 Dec 2026: candidates' votes and who was elected, and parties' votes, shares, seats and candidates by contest or for the whole election. A record is written only where every figure the article gives for that contest agrees; figures that differ are listed for the owner and change nothing. Subscription works: cited by author, title, journal, volume, year, page and DOI; figures only."
+  },
+  {
+   "id": "w53-held-fixes-2026-12-12",
+   "note": "Ards East (Ards) at the council elections of 7 June 2001, uncontested and missing from Civgraph until 12 Dec 2026 (owner approval, \"Proved ones\"): the Electoral Office's results book says there was no contest there. With it the election has 582 seats, as Totten (Irish Political Studies 16, 2001, pp. 226 and 228) gives."
   }
  ],
  "records": [
@@ -188709,6 +188713,22 @@
    "disagreements": [],
    "check": "All agree: all seats 3.",
    "accessed": "2026-12-12"
+  },
+  {
+   "batch": "w53-held-fixes-2026-12-12",
+   "file": "local-government/2001-06-07/ards-east.json",
+   "title": "Local Government Elections 2001: Northern Ireland Results, prefatory page (PDF p. 2)",
+   "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/local_government_election_results_2001.pdf)",
+   "url": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+   "accessed": "2026-12-12",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "contest held"
+   ],
+   "disagreements": [],
+   "check": "The book says there was no contest in the District Electoral Area of Ards East; Civgraph files it as returned unopposed. It prints no names for the area."
   }
  ]
 }

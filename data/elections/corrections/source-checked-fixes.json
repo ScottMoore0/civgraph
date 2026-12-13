@@ -78,7 +78,8 @@
     "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished.",
     "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
-    "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections."
+    "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
+    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only."
   },
   "records": [
     {
@@ -286287,9 +286288,30 @@
           "publisher": "Irish Republican Digital Archive (archive.org)",
           "url": "https://archive.org/details/march-9fb9313bc7",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 23 (Dublin North-Central)",
+          "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=23",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
         }
       ],
-      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so.",
+      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so. Noirin Butler (489 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Dublin North-Central sheet (PDF p. 23), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Dublin North-Central. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
       "category": "party-labels",
       "operations": [
         {
@@ -286302,7 +286324,18 @@
             "partyBasis": "printed Sinn F\u00e9in; the registered Sinn F\u00e9in of 1971-77 was the Official organisation (Walker, Parliamentary Election Results in Ireland 1918-92, p. 100)",
             "Party_Name": "Sinn F\u00e9in (Official)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Noirin Butler",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w53-held-fixes-2026-12-12"
       ]
     },
     {
@@ -286404,9 +286437,30 @@
           "publisher": "Irish Republican Digital Archive (archive.org)",
           "url": "https://archive.org/details/march-9fb9313bc7",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 28 (Dublin South-West)",
+          "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=28",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
         }
       ],
-      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so.",
+      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so. Se\u00e1n Sherwin (1,340 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Dublin South-West sheet (PDF p. 28), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Dublin South-West. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
       "category": "party-labels",
       "operations": [
         {
@@ -286419,7 +286473,18 @@
             "partyBasis": "printed Sinn F\u00e9in; the registered Sinn F\u00e9in of 1971-77 was the Official organisation (Walker, Parliamentary Election Results in Ireland 1918-92, p. 100)",
             "Party_Name": "Sinn F\u00e9in (Official)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Se\u00e1n Sherwin",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w53-held-fixes-2026-12-12"
       ]
     },
     {
@@ -286482,9 +286547,30 @@
           "publisher": "Irish Republican Digital Archive (archive.org)",
           "url": "https://archive.org/details/march-9fb9313bc7",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 38 (Louth)",
+          "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=38",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
         }
       ],
-      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so.",
+      "reason": "The ballot read Sinn F\u00e9in, which is kept as printed. The registered Sinn F\u00e9in of 1971-77 was the Official (Gardiner Place) organisation, renamed Sinn F\u00e9in The Workers' Party in 1977; the Provisional organisation was unregistered and abstentionist and stood no D\u00e1il candidates in these years. Linked to the Workers' Party entity; the qualifier is inferred and marked so. Miche\u00e1l O'Donnell (472 first preferences) and James Sarsfield (263 first preferences) stood for Aontacht \u00c9ireann, not as non-party candidates: the official results volume prints (A.\u00c9.) after their names on the Louth sheet (PDF p. 38), and its party table (PDF p. 56) counts two Aontacht \u00c9ireann candidates in Louth. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
       "category": "party-labels",
       "operations": [
         {
@@ -286497,7 +286583,26 @@
             "partyBasis": "printed Sinn F\u00e9in; the registered Sinn F\u00e9in of 1971-77 was the Official organisation (Walker, Parliamentary Election Results in Ireland 1918-92, p. 100)",
             "Party_Name": "Sinn F\u00e9in (Official)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Miche\u00e1l O'Donnell",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "James Sarsfield",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w53-held-fixes-2026-12-12"
       ]
     },
     {
@@ -357060,7 +357165,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/asby/1998/as98-Strangford.xls",
         "accessed": "2026-10-27"
       },
-      "reason": "The surname was imported as 'MuIIins' (capital I for l); ARK prints Mullins.",
+      "reason": "The surname was imported as 'MuIIins' (capital I for l); ARK prints Mullins. John Beattie (2,247 first preferences) was not the Ulster Unionist Party's candidate: ARK lists him as an Independent Unionist (98str.htm), and the Electoral Office's result sheet (PDF p. 34) describes him as \"ULSTER UNIONIST\", not as the party's nominees are described (\"Ulster Unionist Party\" or \"Ulster Unionist U.U.P.\"). With both changes of this batch Civgraph's UUP total for the election is 48 candidates and 172,225 first preferences, as ARK (fa98.htm) and Hainsworth and McCann (2000) give. Owner approval of 12 Dec 2026 (\"Proved ones\").",
       "category": "names",
       "operations": [
         {
@@ -357070,7 +357175,47 @@
             "Surname": "Mullins",
             "candidateName": "Sarah Mullins"
           }
+        },
+        {
+          "op": "candidateById",
+          "candidateId": "52386",
+          "set": {
+            "Party_Name": "Independent Unionist"
+          }
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "Northern Ireland Assembly Elections 1998: Strangford",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98str.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 34 (Strangford)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "Northern Ireland Assembly Elections 1998: first preference votes by party",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/fa98.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "Paul Hainsworth and Gerard McCann, 'Continuity amidst change: The 1999 European election in Northern Ireland', Irish Political Studies 15(1) (2000), pp. 135-142, at p. 141 (UUP 172,225) (doi:10.1080/07907180008406618)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907180008406618",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "alsoBatches": [
+        "w53-held-fixes-2026-12-12"
       ]
     },
     {
@@ -451927,6 +452072,434 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
           "value": "157672"
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/cavan.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 9 (Cavan)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=9",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "James Kelly (2,068 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Cavan sheet (PDF p. 9), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Cavan. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Kelly",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/cork-city-north.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 12 (Cork City (North-West))",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=12",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Se\u00e1n Twomey (338 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Cork City (North-West) sheet (PDF p. 12), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Cork City (North-West). With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Se\u00e1n Twomey",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/cork-city-south.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 13 (Cork City (South-East))",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=13",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Gerard Carroll (1,162 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Cork City (South-East) sheet (PDF p. 13), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Cork City (South-East). With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Gerard Carroll",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/dublin-north-east.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 24 (Dublin North-East)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=24",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Michael Gleeson (1,325 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Dublin North-East sheet (PDF p. 24), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Dublin North-East. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Gleeson",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/dublin-north-west.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 25 (Dublin North-West)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=25",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Fintan Murray (705 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Dublin North-West sheet (PDF p. 25), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Dublin North-West. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Fintan Murray",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/galway-west.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 30 (West Galway)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=30",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Irene King (416 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the West Galway sheet (PDF p. 30), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in West Galway. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Irene King",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/kerry-north.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 31 (North Kerry)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=31",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Joseph Keohane (695 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the North Kerry sheet (PDF p. 31), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in North Kerry. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joseph Keohane",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/laoighis-offaly.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 34 (Laoighis-Offaly)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=34",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Thomas C Dolan (906 first preferences) stood for Aontacht \u00c9ireann, not as a non-party candidate: the official results volume prints (A.\u00c9.) after the name on the Laoighis-Offaly sheet (PDF p. 34), and its party table (PDF p. 56) counts one Aontacht \u00c9ireann candidate in Laoighis-Offaly. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas C Dolan",
+          "set": {
+            "party": "Aontacht Eireann (Irish Unity)",
+            "Party_Name": "Aontacht Eireann (Irish Unity)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1973-02-28/dublin-county-north.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 19 (North County Dublin)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/20thDail_February1973_ByeElections19th_1969_1973.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=19",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973), PDF p. 56: table of candidates, first preferences and seats for each party or group, by constituency (Aontacht \u00c9ireann: 13 candidates, 12,321 first preferences)",
+          "publisher": "Houses of the Oireachtas (official publication)",
+          "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=56",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "M. A. Busteed and Hugh Mason, 'The 1973 General Election in the Republic of Ireland', Irish Geography 7(1) (1974), pp. 97-106, at p. 100 (Aontacht \u00c9ireann 12,321 votes) (doi:10.1080/00750777409478982)",
+          "publisher": "Irish Geography (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/00750777409478982",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Des Foley (3,387 first preferences) stood as a non-party candidate, not for Aontacht \u00c9ireann: the official results volume prints him (Non-Party) on the North County Dublin sheet (PDF p. 19), and its party table (PDF p. 56) counts no Aontacht \u00c9ireann candidate in North County Dublin. With the 1973 changes of this batch Civgraph's Aontacht \u00c9ireann total for the election is 13 candidates and 12,321 first preferences, as the volume's party table (PDF p. 56) gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Des Foley",
+          "set": {
+            "party": "Non party/Independent",
+            "Party_Name": "Non party/Independent"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1989-06-15/louth.json",
+      "source": {
+        "title": "26th D\u00e1il, General Election June 1989: Election Results and Transfer of Votes, Louth (PDF p. 39)",
+        "publisher": "Houses of the Oireachtas (official publication; held copy data/downloads/oireachtas-dail-pdfs/26thDail_June1989.pdf)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf#page=39",
+        "kind": "official",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "Pat Neville, 'The 1989 general election in the republic of Ireland', Irish Political Studies 5(1) (1990), pp. 69-76, at p. 74 (Fine Gael 485,307 first preferences, 86 candidates) (doi:10.1080/07907189008406475)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907189008406475",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "Bernard Markey (2,217 first preferences) stood for Fine Gael, not as a non-party candidate: the official results volume prints MARKEY, BERNARD (F.G.) on the Louth sheet (PDF p. 39). With this change Civgraph's Fine Gael total for the election is 485,307 first preferences, as the article gives. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Bernard Markey",
+          "set": {
+            "party": "Fine Gael",
+            "Party_Name": "Fine Gael"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w53-held-fixes-2026-12-12",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/north-antrim.json",
+      "source": {
+        "title": "Northern Ireland Assembly Elections 1998: North Antrim",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/98na.htm",
+        "kind": "results-compilation",
+        "accessed": "2026-12-12"
+      },
+      "additionalSources": [
+        {
+          "title": "Election to the New Northern Ireland Assembly, 25 June 1998: result sheets, PDF p. 24 (North Antrim)",
+          "publisher": "Chief Electoral Officer for Northern Ireland (via the Internet Archive; copy in D:/civgraph-intake/eoni-wayback-2026-10-26/ni_assembly_election_results_1998.pdf)",
+          "url": "http://www.eoni.org.uk/ni_assembly_election_results_1998",
+          "kind": "official",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "Northern Ireland Assembly Elections 1998: first preference votes by party",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/fa98.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-12"
+        },
+        {
+          "title": "Paul Hainsworth and Gerard McCann, 'Continuity amidst change: The 1999 European election in Northern Ireland', Irish Political Studies 15(1) (2000), pp. 135-142, at p. 141 (UUP 172,225) (doi:10.1080/07907180008406618)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907180008406618",
+          "kind": "academic",
+          "accessed": "2026-12-12"
+        }
+      ],
+      "reason": "William Wright (3,297 first preferences) was not the Ulster Unionist Party's candidate: ARK lists him as an Independent Unionist (98na.htm), and the Electoral Office's result sheet (PDF p. 24) describes him as \"ULSTER UNIONIST - UNITED UNIONIST\", not as the party's nominees are described (\"Ulster Unionist Party\" or \"Ulster Unionist U.U.P.\"). With both changes of this batch Civgraph's UUP total for the election is 48 candidates and 172,225 first preferences, as ARK (fa98.htm) and Hainsworth and McCann (2000) give. Owner approval of 12 Dec 2026 (\"Proved ones\").",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "62427",
+          "set": {
+            "Party_Name": "Independent Unionist"
+          }
         }
       ]
     }

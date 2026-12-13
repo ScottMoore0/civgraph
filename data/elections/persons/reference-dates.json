@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where the book and Wikidata disagree on the month or day and the second sources settle only the year, the field holds that year, preferOver says why and bookGives keeps the book's month. An entry without preferOver whose person has a Wikidata date records a check only: Wikidata's date is shown. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1963\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data. Where approx gives a year instead (approx: {\"born\": \"1973\"}), the sources leave a span of years: the field holds its first year, approx its last, and the pages show \"c. 1970–73\" (the Browse build emits bornApproxTo); the semantic graph states the first year. A note (note: {\"born\": \"...\"}) says why a checked date that is not preferred stands.",
+ "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where the book and Wikidata disagree on the month or day and the second sources settle only the year, the field holds that year, preferOver says why and bookGives keeps the book's month. An entry without preferOver whose person has a Wikidata date records a check only: Wikidata's date is shown. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1963\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data. Where approx gives a year instead (approx: {\"born\": \"1973\"}), the sources leave a span of years: the field holds its first year, approx its last, and the pages show \"c. 1970–73\" (the Browse build emits bornApproxTo); the semantic graph states the first year. A note (note: {\"born\": \"...\"}) says why a checked date that is not preferred stands. An online work without pages (a History of Parliament biography) is cited by its entry and url instead of a page. Where an entry's preferOver names a field and hopGives gives History of Parliament's reading of it (hopGives: {\"born\": \"?1737\"}), the owner has settled the date against History of Parliament: the entry's date is shown in place of HoP's, with HoP's reading named beside it (Browse buildPersons referenceDate/lifeDate; scripts/ingest/persons/person_lifespans.py reads it the same way).",
  "sources": {
   "boylan-1998": {
    "title": "Henry Boylan, A Dictionary of Irish Biography",
@@ -72,6 +72,16 @@
    "title": "A. P. W. Malcomson, 'The Struggle for Control of Dundalk Borough, 1782-92', Journal of the County Louth Archaeological Society 17(1)",
    "year": 1969,
    "doi": "10.2307/27729190"
+  },
+  "hop-1715-1754": {
+   "title": "The History of Parliament: the House of Commons 1715-1754",
+   "edition": "ed. Romney Sedgwick",
+   "publisher": "HMSO for the History of Parliament Trust",
+   "year": 1970
+  },
+  "jackson-bibliography": {
+   "title": "The Jackson Bibliography of Romantic Era Writers",
+   "publisher": "University of Toronto Libraries"
   }
  },
  "people": {
@@ -6476,6 +6486,32 @@
    "page": "192-193",
    "entry": "Robert Jocelyn"
   },
+  "125549": {
+   "source": "jackson-bibliography",
+   "entry": "Duigenan, Patrick",
+   "url": "https://jacksonbibliography.library.utoronto.ca/author/details/duigenan-patrick/21504",
+   "born": "1735-03-17",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Dictionary of Irish Biography, \"Duigenan, Patrick\" (the Jackson Bibliography cites it for 17 March 1735)"
+     },
+     {
+      "title": "Oxford Dictionary of National Biography, \"Duigenan, Patrick\" (the Jackson Bibliography cites it for 17 March 1735)"
+     },
+     {
+      "title": "James Kelly, 'Select documents: The members of parliament for Ireland, 1806', Irish Historical Studies 34(134) (2004), p. 203 n. 7 (the year 1735), doi:10.1017/s0021121400004296",
+      "url": "https://doi.org/10.1017/s0021121400004296"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "History of Parliament (1790-1820) heads him \"?1737\", a year reckoned from his age at entry to Trinity College Dublin; the Dictionary of Irish Biography and the Oxford DNB give 17 March 1735 (owner's decision, 12 Dec 2026: \"Change to 17 Mar 1735\")"
+   },
+   "hopGives": {
+    "born": "?1737"
+   }
+  },
   "125564": {
    "source": "journal:10.1017/s0021121400004296",
    "entry": "Charles Stewart Hawthorne",
@@ -7088,6 +7124,23 @@
    "facts": [
     "27729190#12"
    ]
+  },
+  "902090": {
+   "source": "hop-1715-1754",
+   "entry": "Cavendish, William, Mq. of Hartington (?1698-1755)",
+   "url": "https://www.historyofparliamentonline.org/volume/1715-1754/member/cavendish-william-1698-1755",
+   "died": "1755-12-05",
+   "checkedAgainst": {
+    "died": [
+     {
+      "title": "Chatsworth House Trust archive catalogue, GB 2495 DF1 (papers of the 3rd Duke of Devonshire)",
+      "url": "https://www.chatsworth.org/media/12396/df1_rev_201811.pdf"
+     }
+    ]
+   },
+   "preferOver": {
+    "died": "the registration held the year only (McCracken, Irish Historical Studies 3(10) (1942), p. 176, gives December 1755); History of Parliament and the Chatsworth catalogue both give 5 December 1755 (standing approval 2)"
+   }
   }
  }
 }
