@@ -1566,6 +1566,9 @@ export interface StatsCountsAnswer {
   graphEntities: number;
   version: string;
   countedElections: number;
+  generalElections: number;
+  byElections: number;
+  recallPetitions: number;
   [key: string]: unknown;
 }
 

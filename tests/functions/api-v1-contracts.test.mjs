@@ -582,3 +582,16 @@ test('over the records build, every records variant and its errors fit the contr
     env.ELECTIONS_DB._db.close();
   }
 });
+
+test('the stats contract names every figure the stats handler answers, and no other', async () => {
+  // The handler answers one field per named query in STATS, plus version (handlers/stats/index.js);
+  // a figure added there must be added to the v1 contract (by addition only), and the reverse.
+  const { STATS } = await import('@civgraph/api/queries/stats.js');
+  const counts = CONTRACTS.stats.variants.find((variant) => variant.name === 'counts');
+  assert.ok(counts, 'stats has a counts variant');
+  const answered = [...Object.keys(STATS), 'version'].sort();
+  assert.deepEqual(Object.keys(counts.schema.properties).sort(), answered);
+  assert.deepEqual([...counts.schema.required].sort(), answered);
+  const handler = readFileSync(path.join(REPO_ROOT, 'packages', 'api', 'src', 'handlers', 'stats', 'index.js'), 'utf8');
+  assert.match(handler, /Object\.entries\(STATS\)/, 'the handler answers one field per STATS query');
+});

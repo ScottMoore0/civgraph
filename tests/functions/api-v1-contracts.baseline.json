@@ -5654,6 +5654,15 @@
             },
             "countedElections": {
               "type": "number"
+            },
+            "generalElections": {
+              "type": "number"
+            },
+            "byElections": {
+              "type": "number"
+            },
+            "recallPetitions": {
+              "type": "number"
             }
           },
           "required": [
@@ -5667,7 +5676,10 @@
             "divisions",
             "graphEntities",
             "version",
-            "countedElections"
+            "countedElections",
+            "generalElections",
+            "byElections",
+            "recallPetitions"
           ]
         }
       }

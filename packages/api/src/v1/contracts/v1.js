@@ -405,6 +405,13 @@ export const CONTRACTS = Object.freeze({
         parties: num, registerEntries: num, divisions: num, graphEntities: num, version: str,
         // Added 13 Dec 2026: the elections as the site counts them, each year's pre-1973 council polls once.
         countedElections: num,
+        // Added 13 Dec 2026 (w53-display-fixes): countedElections split by type, as the About page
+        // states it. generalElections counts a pre-1973 council round (a calendar year's polls) once.
+        generalElections: num,
+        // Added 13 Dec 2026 (w53-display-fixes): the by-elections, a pre-1973 council by-election included.
+        byElections: num,
+        // Added 13 Dec 2026 (w53-display-fixes): the recall petitions (North Antrim 2018), apart from by-elections.
+        recallPetitions: num,
       })),
     ],
   },
