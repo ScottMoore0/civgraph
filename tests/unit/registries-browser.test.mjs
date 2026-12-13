@@ -26,7 +26,7 @@ test('registries/browser: each reader imports its slice statically, through its 
   const readers = {
     'packages/map/src/ni-local-groups.mjs': '../../registries/src/browser/councils.mjs',
     'packages/map/src/catalogue/search.js': '../../../registries/src/browser/council-search.mjs',
-    'packages/core/src/party-names.mjs': '@civgraph/registries/browser/parties.mjs',
+    'packages/core/src/party-names.mjs': '../../registries/src/browser/parties.mjs',
     'packages/core/src/election-domain.mjs': '../../registries/src/browser/statuses.mjs',
     'packages/map/app/ni-local-view.js': '../../registries/src/browser/statuses.mjs',
     'packages/map/src/renderer/map-controller.js': '../../../registries/src/browser/layer-types.mjs',

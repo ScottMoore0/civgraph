@@ -11,8 +11,10 @@
  * fold_place_name is the twin of foldPlaceName below (tests/fixtures/place-lookup/fold-cases.json
  * holds both to the same answers). Nothing a visitor types is sent anywhere but Civgraph.
  */
+import { formatDisplayDate } from './date-format.mjs';
 import { foldSearchText, numberText } from './format.js';
-import { html, join, toHtmlString } from './html.js';
+import { escapeHtml, html, join, raw, toHtmlString } from './html.js';
+import { partyAbbrHtml } from './party-names.mjs';
 
 /**
  * A place name folded for matching: no accents, lower case, "&" as "and", apostrophes dropped,
@@ -298,9 +300,9 @@ export function lookupHtml(answer, { base = '/elections', unavailable = false, q
         <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-lookup-${g.bodySlug}"><table class="cg-table cg-table--compact">
           <thead><tr><th scope="col">${LOOKUP_TEXT.date}</th><th scope="col">${LOOKUP_TEXT.area}</th><th scope="col">${LOOKUP_TEXT.elected}</th></tr></thead>
           <tbody>${join(g.contests.map((c) => html`<tr>
-            <td>${c.slug ? html`<a href="${base}/${c.slug}/">${c.date}</a>` : c.date}</td>
+            <td class="el-nowrap">${c.slug ? html`<a href="${base}/${c.slug}/">${formatDisplayDate(c.date)}</a>` : formatDisplayDate(c.date)}</td>
             <th scope="row">${c.slug && c.contestSlug ? html`<a href="${base}/${c.slug}/${c.contestSlug}/">${c.contest}</a>` : c.contest}${c.share < 0.995 ? html` <span class="el-muted">(${fill(LOOKUP_TEXT.share, { pct: pctText(c.share) })})</span>` : ''}</th>
-            <td>${join(c.winners.map((w) => html`${w.personSlug ? html`<a href="${base}/person/${w.personSlug}/">${w.name}</a>` : w.name}${w.party ? html` <span class="el-muted">(${w.party})</span>` : ''}`), ', ')}</td>
+            <td>${join(c.winners.map((w) => html`${w.personSlug ? html`<a href="${base}/person/${w.personSlug}/">${w.name}</a>` : w.name}${w.party ? html` <span class="el-muted">(${raw(partyAbbrHtml(w.party, escapeHtml))})</span>` : ''}`), ', ')}</td>
           </tr>`), '')}</tbody></table></div></section>`), '') : html`<p class="cg-notice">${LOOKUP_TEXT.noContests}</p>`}
       <p class="el-muted">${LOOKUP_TEXT.coverage}${credit ? html` ${credit}.` : ''}</p>
     </section>`;

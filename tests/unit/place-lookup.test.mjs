@@ -89,6 +89,25 @@ test('the page shows the form, a choice, nothing found, or the place with its sh
   assert.match(lookupHtml(null, { unavailable: true }), /not available yet/);
 });
 
+test('the place page writes dates as the site does (24 Nov 1885) and parties as abbreviations with the full name kept', () => {
+  const page = lookupHtml({
+    schemaVersion: 1, query: 'Dingle', matches: [], place: { id: 'ed-kerry-1', name: 'Dingle', kind: 'ed', county: 'Kerry', ed: '', district: '' },
+    contests: contestsOf([
+      row({ key: 'w__1885-11-24', slug: 'w-1885-11-24', body: 'Commons', bodySlug: 'commons', date: '1885-11-24', party: 'Irish Parliamentary Party' }),
+      row({ key: 'd__2024-11-29', slug: 'd-2024-11-29', body: 'Dáil', bodySlug: 'dail', date: '2024-11-29', party: 'Sinn Féin' }),
+      row({ key: 'd__2020-02-08', slug: 'd-2020-02-08', body: 'Dáil', bodySlug: 'dail', date: '2020-02-08', party: 'Dingle Ratepayers' }),
+    ]),
+  });
+  assert.match(page, />24 Nov 1885<\/a>/);
+  assert.match(page, />29 Nov 2024<\/a>/);
+  assert.ok(!page.includes('1885-11-24<'), 'no ISO date is shown');
+  // The abbreviation is seen, the full name is the title and what a screen reader reads.
+  assert.match(page, /<abbr class="party-abbr" title="Sinn Féin"><span aria-hidden="true">SF<\/span><span class="visually-hidden">Sinn Féin<\/span><\/abbr>/);
+  assert.match(page, /title="Irish Parliamentary Party"><span aria-hidden="true">IPP</);
+  // A party with no abbreviation of its own is written out.
+  assert.match(page, /\(Dingle Ratepayers\)/);
+});
+
 /** A records store answering the contests query with `rows`, recording what it was asked. */
 function fakeDb(/** @type {Record<string, unknown>[]} */ rows) {
   /** @type {unknown[][]} */

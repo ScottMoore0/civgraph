@@ -8,7 +8,7 @@
  * data/elections-source/data/elections is listed against one abbreviation and one full name.
  * A party with no entry is shown as it is spelled in the data.
  */
-import parties from '@civgraph/registries/browser/parties.mjs';
+import parties from '../../registries/src/browser/parties.mjs';
 
 /** @typedef {import('@civgraph/types').Candidacy} Candidacy */
 /** @typedef {{ abbreviation: string, fullName: string }} PartyInfo */
@@ -135,4 +135,20 @@ export function partyLabelHtml(value, escape) {
   const info = partyInfo(text);
   if (!info || info.abbreviation === info.fullName) return escape(text);
   return `<abbr class="party-abbr" title="${escape(info.fullName)}">${escape(info.abbreviation)}</abbr>`;
+}
+
+/**
+ * HTML for a party where space is short (a career table, the place lookup, the swingometer): the
+ * abbreviation shown, the full name on hover (the title) and for a screen reader (a visually
+ * hidden copy read in place of the abbreviation). A party with no abbreviation of its own is its
+ * name, escaped. `escape` is the caller's HTML escaper.
+ * @param {unknown} value
+ * @param {(text: string) => string} escape
+ * @returns {string}
+ */
+export function partyAbbrHtml(value, escape) {
+  const text = String(value ?? '').trim();
+  const info = partyInfo(text);
+  if (!info || info.abbreviation === info.fullName) return escape(text);
+  return `<abbr class="party-abbr" title="${escape(info.fullName)}"><span aria-hidden="true">${escape(info.abbreviation)}</span><span class="visually-hidden">${escape(info.fullName)}</span></abbr>`;
 }
