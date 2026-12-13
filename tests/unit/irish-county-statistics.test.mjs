@@ -60,6 +60,16 @@ test('the Republic: the State totals of the CSO tables, every year', () => {
   }
 });
 
+test('1926: Galway and Kilkenny are whole counties, with no city figure', () => {
+  // Phelim's version of 13 Dec 2026 removes the 1926 aged-3+ figures of Galway city and Kilkenny city
+  // (they were total populations); the map of 1921 draws neither city, so each county shows its whole row.
+  const rows = rowsOf(at('roi', 1926));
+  const of = (name) => rows.find((r) => r.Authority === name);
+  assert.deepEqual(['Area_1926', 'Speakers_1926', 'Total_1926'].map((k) => of('GALWAY COUNTY COUNCIL')[k]), ['Galway', '79594', '159740']);
+  assert.deepEqual(['Area_1926', 'Speakers_1926', 'Total_1926'].map((k) => of('KILKENNY COUNTY COUNCIL')[k]), ['Kilkenny', '7375', '66929']);
+  assert.ok(!rows.some((r) => /^(Galway|Kilkenny) \((city|rest of county)\)$/.test(r.Area_1926)));
+});
+
 test('the island before 1926: the census totals', () => {
   // Everyone counted: the island's population at each census (the county population series agrees).
   const people = { 1871: 5412377, 1881: 5174836, 1891: 4704750, 1911: 4390219 };
