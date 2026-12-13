@@ -79,7 +79,8 @@
     "seanad-certificates-2026-12-07": "Seanad general elections of 1973 to 1997 and the by-elections of 1960, 1979, 1988, 1996 and 1997: full counts from the returning officers' certificates of the result of the poll and the official result volumes, as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): every contest of 1997 and of 1993 (the universities from the official result volume), every contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.",
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
-    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only."
+    "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
+    "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Facts and citations only. Stage only."
   },
   "records": [
     {
@@ -89885,9 +89886,23 @@
           "publisher": "Wikipedia",
           "title": "2021 Dublin Bay South by-election",
           "url": "https://en.wikipedia.org/wiki/2021_Dublin_Bay_South_by-election"
+        },
+        {
+          "title": "D\u00e1il general election 2020: candidate details (CSV, 28 May 2020): Mair\u00e9ad T\u00f3ib\u00edn, Meath West, party Aont\u00fa, party abbreviation A. (held copy in the official D\u00e1il elections archive; extract in data/elections/dail-official-results.json)",
+          "publisher": "Official D\u00e1il election results",
+          "url": null,
+          "kind": "official",
+          "accessed": "2026-12-13"
+        },
+        {
+          "title": "Bye-election to the 33rd D\u00e1il, 8 July 2021, constituency of Dublin Bay South: result sheet (prints Mairead Toibin, A., 740) (held copy in the official D\u00e1il elections archive)",
+          "publisher": "Official D\u00e1il election results",
+          "url": null,
+          "kind": "official",
+          "accessed": "2026-12-13"
         }
       ],
-      "reason": "A line of the count sheet's header was read as a sixteenth candidate (\"924 Ivana Bacik Total Electorate 77 LAB.\" with the 162 spoilt votes), so first preferences added up to 27,044; without it the fifteen candidates' first preferences add up to the valid poll of 26,882, as ElectionsIreland gives, and Wikipedia gives the nine counts, Bacik elected on the last.",
+      "reason": "A line of the count sheet's header was read as a sixteenth candidate (\"924 Ivana Bacik Total Electorate 77 LAB.\" with the 162 spoilt votes), so first preferences added up to 27,044; without it the fifteen candidates' first preferences add up to the valid poll of 26,882, as ElectionsIreland gives, and Wikipedia gives the nine counts, Bacik elected on the last. Mairead Toibin stood for Aont\u00fa: the result sheet prints her party as A., the abbreviation the official 2020 candidate details give for Aont\u00fa beside her name; A. had been read as Alliance (w53-all-island, 13 Dec 2026).",
       "category": "figures",
       "operations": [
         {
@@ -90044,7 +90059,20 @@
               "ei_candidate_id": 11908
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Mairead Toibin",
+          "set": {
+            "party": "Aont\u00fa",
+            "Party_Name": "Aont\u00fa",
+            "Party_Colour": "",
+            "Party_As_Printed": "A."
+          }
         }
+      ],
+      "alsoBatches": [
+        "w53-all-island-2026-12-13"
       ]
     },
     {
@@ -288293,7 +288321,7 @@
         "url": null,
         "accessed": "2026-11-02"
       },
-      "reason": "Walker prints R (Republican). The candidates stood as abstentionist republicans; no party organisation is named for them.",
+      "reason": "Walker prints R (Republican). The candidates stood as abstentionist republicans; no party organisation is named for them. Gerry Lennon stood as an Independent Nationalist: Walker prints Ind N against him (p. 52), not National League (w53-all-island, 13 Dec 2026).",
       "category": "party-labels",
       "operations": [
         {
@@ -288303,7 +288331,28 @@
             "Party_As_Printed": "R",
             "Party_Name": "Republican"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerry Lennon",
+          "set": {
+            "Party_As_Printed": "Ind N",
+            "Party_Name": "Independent Nationalist"
+          }
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 52 (printed: James Gerard Lennon, Ind N, 2,211; legend pp. 43-44)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "kind": "book",
+          "page": "52",
+          "accessed": "2026-12-13"
+        }
+      ],
+      "alsoBatches": [
+        "w53-all-island-2026-12-13"
       ]
     },
     {

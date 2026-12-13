@@ -996,7 +996,9 @@ def main():
             json.dump(doc, fh, ensure_ascii=False, indent=1)
             fh.write('\n')
 
-    institutions_used = sorted({ef_offices.OFFICES[o]['institution'] for o in offices_used})
+    # and every institution with dated jurisdictions (a party on both sides of the border), held with or without offices
+    institutions_used = sorted({ef_offices.OFFICES[o]['institution'] for o in offices_used}
+                               | {i for i, inst in ef_offices.INSTITUTIONS.items() if inst.get('jurisdictions')})
     office_rows = []
     for oid in offices_used:
         o = ef_offices.OFFICES[oid]
