@@ -1,55 +1,66 @@
-# This file tells search engines and bots what they are allowed to see on your site.
+# Civgraph robots.txt
+# Bulk data instead of crawling: whole datasets are downloadable in one go.
+#   PRONI catalogue CSV: https://archive.org/download/civgraph-proni-ecatalogue-csv/proni-ecatalogue-records.csv.gz
+#   QUB library catalogue CSV: https://archive.org/details/civgraph-qub-library-catalogue-csv
+#   Maps and geometry: https://civgraph.net/llms.txt and https://civgraph.net/agent/maps-index.json
+# Please use these rather than crawling 1.5 million PRONI record pages.
 
-# This is the default rule, which allows search engines to crawl your site (recommended).
+# Search engines and everyone else: every page and record, but not searches, filters or APIs.
 User-agent: *
 Allow: /
 Disallow: /admin/
 # The Lawmakers speech search: its API, and its result pages (one per query; not indexed either).
 Disallow: /_api/speeches/
 Disallow: /lawmakers/*/speeches?
+# Search APIs and per-user endpoints (answers, not pages).
+Disallow: /_api/proni/
+Disallow: /_api/qub/
+Disallow: /_api/search
+Disallow: /_api/find/
+Disallow: /_api/spatial
+Disallow: /_api/auth/
+Disallow: /_api/contributions/
+Disallow: /_api/rum
+# Search result and filter URLs: one per query, so without end.
+Disallow: /proni?
+Disallow: /proni/*?
+Disallow: /qub?
+Disallow: /qub/*?
+# Filtered and paged lists (the record pages and the sitemaps already link every record).
+Disallow: /browse/*?
+Disallow: /browse/persons/*/votes
+Disallow: /browse/persons/*/results
+
+# AI training and research crawlers, and an unverified crawler: please take the bulk downloads above instead
+# (owner's decision, 13 Dec 2026; AI search and user-fetch agents are not listed, so they keep the rules above).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: GoogleOther-Video
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-training-data-crawler
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: ElevenlabsCrawler
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: omgili
+User-agent: omgilibot
+User-agent: Webzio-Extended
+User-agent: Epochal-Search
+Disallow: /
 
 # Every public page and Browse record, written by scripts/build/build-sitemap.mjs.
 Sitemap: https://civgraph.net/sitemap.xml
-
-# If you do not want AI bots to crawl your site, remove the # from the following lines:
-#User-agent: AI2Bot
-#User-agent: Ai2Bot-Dolma
-#User-agent: Amazonbot
-#User-agent: anthropic-ai
-#User-agent: Applebot-Extended
-#User-agent: Bytespider
-#User-agent: CCBot
-#User-agent: ChatGPT-User
-#User-agent: Claude-Web
-#User-agent: ClaudeBot
-#User-agent: cohere-ai
-#User-agent: Diffbot
-#User-agent: DuckAssistBot
-#User-agent: FacebookBot
-#User-agent: FriendlyCrawler
-#User-agent: Google-Extended
-#User-agent: GoogleOther
-#User-agent: GoogleOther-Image
-#User-agent: GoogleOther-Video
-#User-agent: GPTBot
-#User-agent: iaskspider/2.0
-#User-agent: ICC-Crawler
-#User-agent: ImagesiftBot
-#User-agent: img2dataset
-#User-agent: ISSCyberRiskCrawler
-#User-agent: Kangaroo Bot
-#User-agent: Meta-ExternalAgent
-#User-agent: Meta-ExternalFetcher
-#User-agent: OAI-SearchBot
-#User-agent: omgili
-#User-agent: omgilibot
-#User-agent: PanguBot
-#User-agent: PerplexityBot
-#User-agent: PetalBot
-#User-agent: Scrapy
-#User-agent: Sidetrade indexer bot
-#User-agent: Timpibot
-#User-agent: VelenPublicWebCrawler
-#User-agent: Webzio-Extended
-#User-agent: YouBot
-#Disallow: /
