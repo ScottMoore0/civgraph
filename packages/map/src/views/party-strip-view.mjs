@@ -17,6 +17,7 @@ import { escapeHtml } from '../../../core/src/html.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { legendInk } from './legend-view.mjs';
 import { stripeGradient } from '../../../core/src/seat-ties.mjs';
+import { MODE_HINTS } from './mode-hints.mjs';
 
 /** @typedef {import('./legend-view.mjs').LegendModel} LegendModel */
 
@@ -160,6 +161,10 @@ export function partyStripHtml(model) {
   const counts = new Set(groups.map((group) => group.count));
   const sameCount = counts.size === 1;
   const heading = sameCount ? partyStripCountLabel(/** @type {PartyStripCount} */ (groups[0]?.count)) : 'Parties';
+  // What the areas' colours are based on, on the heading's hover and for a screen reader: areas
+  // won (the Winner mode) or led (the Leading party mode).
+  const shownCount = sameCount ? String(groups[0]?.count || '') : '';
+  const hint = shownCount.endsWith('-won') ? MODE_HINTS['winner'] : shownCount.endsWith('-led') ? MODE_HINTS['leadingParty'] : '';
   const note = [model.coloured, model.seatDots
     ? 'One dot per seat on the map, in the colour of the party that won it'
     : model.bars ? 'Bars on the map: each party\'s share of the vote' : ''].filter(Boolean).join('. ');
@@ -182,7 +187,7 @@ export function partyStripHtml(model) {
   if (!groupHtml) return scale + key + download;
   return `${scale}<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
     + (model.seatDots ? '<span class="test2-party-strip__dots" aria-hidden="true"><i></i><i></i><i></i></span>' : '')
-    + `<span>${esc(heading)}</span>${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
+    + `<span${hint ? ` title="${esc(hint)}"` : ''}>${esc(heading)}</span>${hint ? `<span class="visually-hidden">. ${esc(hint)}</span>` : ''}${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
     + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}</ul>`
     + key + download;
 }

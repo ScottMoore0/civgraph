@@ -36,6 +36,9 @@ export const MODE_LABELS = {
   quota: 'Quota'
 };
 
+/** What a party mode is based on, for its label's hover (views/mode-hints.mjs). */
+export { MODE_HINTS } from '../views/mode-hints.mjs';
+
 /**
  * The local palette (Northern Ireland and general), keyed by normalised party name: the parties
  * registry's (data/registries/parties/palettes.json `mapLocal`, through registries/browser/party-palettes.json).

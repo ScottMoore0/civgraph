@@ -88,3 +88,16 @@ test('the strip has the keys that are not a party: the colour scale first, the r
   assert.match(alone, /__ramp[\s\S]*data-map-image-export="x"/);
   assert.doesNotMatch(alone, /<ul/);
 });
+
+test('the key heading says what the colours are based on, on hover and for a screen reader (owner, 13 Dec 2026)', async () => {
+  const { MODE_HINTS } = await import('@civgraph/map/views/mode-hints.mjs');
+  const item = { party: 'Sinn Féin', abbreviation: 'SF', name: 'Sinn Féin', colour: '#326760', count: 3 };
+  const won = partyStripHtml({ groups: [{ label: null, count: 'constituencies-won', items: [item] }], seatDots: false, bars: false, electionMapId: null });
+  assert.ok(won.includes(`title="${MODE_HINTS.winner}"`));
+  assert.ok(won.includes(`<span class="visually-hidden">. ${MODE_HINTS.winner}</span>`));
+  assert.ok(won.includes('>Constituencies won</span>'), 'the heading itself is unchanged');
+  const led = partyStripHtml({ groups: [{ label: null, count: 'constituencies-led', items: [item] }], seatDots: false, bars: false, electionMapId: null });
+  assert.ok(led.includes(`title="${MODE_HINTS.leadingParty}"`));
+  const seats = partyStripHtml({ groups: [{ label: null, count: 'seats', items: [item] }], seatDots: false, bars: false, electionMapId: null });
+  assert.ok(!seats.includes(MODE_HINTS.winner));
+});

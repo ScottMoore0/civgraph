@@ -458,6 +458,8 @@ export interface EntityColumn {
   filterValue?(row: EntityRow): unknown;
   /** The header's full name where its label is short ("Share (%)" for "%"): read to a screen reader. */
   fullLabel?: string;
+  /** What the column is based on, on the header's hover and as its accessible description. */
+  hint?: string;
   /** A class for the column's cells (the Party column's election-party-cell). */
   cellClass?: string;
   /** A cell's inline style (the party's colour as --party-colour). */
