@@ -8,7 +8,9 @@ D1 constraints learned the hard way:
     incrementally instead)
 
 Output: <outdir>/000-schema.sql (table + FTS + AFTER INSERT trigger) then
-numbered insert parts, each INSERT OR IGNORE (retry-safe).
+numbered insert parts, each INSERT OR IGNORE (retry-safe). The schema is the live one (checked
+read-only against proni-catalogue, 13 Dec 2026): the full-text index covers ref, title, dates and
+description, and start_year/end_year stay NULL until migration 0002 sets them from ext.
 """
 import os, argparse
 # The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
@@ -22,17 +24,18 @@ CREATE TABLE proni (
   ref TEXT NOT NULL,
   title TEXT, dates TEXT, slug TEXT, level TEXT,
   parent TEXT, parent_slug TEXT, has_children INTEGER, fond TEXT,
-  description TEXT, access TEXT, digital_record TEXT
+  description TEXT, access TEXT, digital_record TEXT,
+  start_year INTEGER, end_year INTEGER
 );
 CREATE UNIQUE INDEX proni_ref ON proni(ref);
 CREATE INDEX proni_parent ON proni(parent, ref);
 CREATE VIRTUAL TABLE proni_fts USING fts5(
-  ref, title, dates,
+  ref, title, dates, description,
   content='proni', content_rowid='rowid',
   prefix='2 3', tokenize='unicode61 remove_diacritics 2'
 );
 CREATE TRIGGER proni_ai AFTER INSERT ON proni BEGIN
-  INSERT INTO proni_fts(rowid, ref, title, dates) VALUES (new.rowid, new.ref, new.title, new.dates);
+  INSERT INTO proni_fts(rowid, ref, title, dates, description) VALUES (new.rowid, new.ref, new.title, new.dates, new.description);
 END;
 """
 

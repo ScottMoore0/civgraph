@@ -31,7 +31,8 @@ import { AZ_SCOPE, CARD_CHILDREN, CARD_DESCRIPTION, COPY_FLASH, MODAL, RESULTS, 
 import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } from '../../pkg/ui/src/templates/proni/record-view.js';
 // The search apps' shared behaviour (routing, the dialog, copying, the sort and advanced-search
 // buttons, endless scroll, export), written once for this app and the QUB Library Search.
-import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks } from '../../pkg/ui/search-app/controller.js';
+import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks, setSortDirection } from '../../pkg/ui/search-app/controller.js';
+import { parseSearch, searchQuery, SORTS, yearToDateInput } from './url-state.js';
 
 const API = '/_api/proni/search';
 const COUNT_API = '/_api/proni/count';
@@ -357,6 +358,7 @@ async function search(reset) {
     // is behind), so it neither writes results nor moves the machine.
     state.offset = 0; state.seen = new Set(); state.total = null; state.levels = null; state.queryId += 1; state.reqId += 1;
     state.results.to('idle');
+    syncAddress();
   }
   if (resultsEnded()) return;
   if (!hasAnyInput()) {
@@ -407,6 +409,60 @@ async function search(reset) {
       setTimeout(() => search(false), 80);
     }
   }
+}
+
+/* ====================== the search in the address ====================== */
+
+/** @typedef {import('./url-state.js').ProniSearchState} ProniSearchState */
+
+/** The search the page shows, as url-state.js reads and writes it. @returns {ProniSearchState} */
+function currentSearch() {
+  const sort = /** @type {ProniSearchState['sort']} */ (SORTS.includes(els.sort.value) ? els.sort.value : 'relevance');
+  return {
+    q: els.q.value.trim(), title: els.fTitle.value.trim(), description: els.fDescription.value.trim(),
+    ref: els.fRef.value.trim(), dates: els.fDates.value.trim(), level: els.fLevel.value, access: els.fAccess.value,
+    from: yearOf(els.from.value).replace(/^0+(?=\d)/, ''), to: yearOf(els.to.value).replace(/^0+(?=\d)/, ''),
+    sort, dir: els.dir.dataset['dir'] === 'asc' ? 'asc' : 'desc',
+    letter: state.letter, all: state.azScope.state() === 'all' ? '1' : '',
+  };
+}
+
+/**
+ * Keep the search in the address (history.replaceState, so typing adds no history entries): a
+ * reload or a shared link opens the same search. Only on the search page itself: a record's or the
+ * eCatalogue guide's address is left alone.
+ */
+function syncAddress() {
+  if (currentRef() !== null || new URLSearchParams(location.search).has('ecat')) return;
+  const next = `${location.pathname}${searchQuery(currentSearch())}`;
+  if (next !== `${location.pathname}${location.search}`) history.replaceState(history.state, '', next);
+}
+
+/** Draw the A-Z bar for the current letter and scope. */
+function drawAz() {
+  azClear.classList.toggle('is-active', state.azScope.state() === 'all');
+  azClear.setAttribute('aria-pressed', String(state.azScope.state() === 'all'));
+  /** @type {NodeListOf<HTMLElement>} */ (els.az.querySelectorAll('.ps-az__btn')).forEach((b) => b.classList.toggle('is-active', b.dataset['letter'] === state.letter));
+}
+
+/** The direction button means nothing under relevance (always best first), so it is hidden there. */
+function drawDir() { els.dir.hidden = els.sort.value === 'relevance'; }
+
+/**
+ * Fill the search form from an address's search (the page's first load at /proni?…).
+ * @param {ProniSearchState} s
+ */
+function applySearch(s) {
+  els.q.value = s.q; els.clear.hidden = !s.q;
+  els.fTitle.value = s.title; els.fDescription.value = s.description; els.fRef.value = s.ref; els.fDates.value = s.dates;
+  els.fLevel.value = s.level; els.fAccess.value = s.access;
+  els.from.value = yearToDateInput(s.from, 'from'); els.to.value = yearToDateInput(s.to, 'to');
+  els.sort.value = s.sort;
+  setSortDirection(/** @type {HTMLElement} */ (els.dir), s.dir, { labelSel: '.ps-sortdir__label', arrowSel: '.ps-sortdir__arrow' });
+  if (s.all) state.azScope.to('all');
+  else if (s.letter) { state.letter = s.letter; state.azScope.to('letter'); }
+  // an advanced field from the address is shown, not hidden behind the closed panel
+  if ((s.title || s.description || s.ref || s.dates || s.level || s.access) && els.advanced.hidden) els.adv.click();
 }
 
 /* =================== expand / collapse (sticky parent) =================== */
@@ -553,6 +609,7 @@ function showHome() {
   showView('search');
   document.title = 'Independent PRONI Search';
   window.scrollTo(0, homeScrollY);
+  syncAddress(); // back on the search page from a record: its address shows the search again
 }
 
 // A record address arrives with the record already on the page: the server rendered it into
@@ -728,6 +785,7 @@ const debounced = () => {
 };
 [els.q, els.fTitle, els.fDescription, els.fRef, els.fDates].forEach((el) => el.addEventListener('input', debounced));
 [els.from, els.to, els.sort, els.fLevel, els.fAccess].forEach((el) => el.addEventListener('change', () => search(true)));
+els.sort.addEventListener('change', drawDir);
 
 bindSortDirection(els.dir, { labelSel: '.ps-sortdir__label', arrowSel: '.ps-sortdir__arrow', onChange: () => search(true), signal });
 bindDisclosure(els.adv, els.advanced, { text: (open) => (open ? 'Advanced search ▴' : 'Advanced search ▾'), signal });
@@ -757,9 +815,7 @@ els.az.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const
     state.letter = '';
     state.azScope.to(state.azScope.state() === 'all' ? 'none' : 'all');
   } else return;
-  azClear.classList.toggle('is-active', state.azScope.state() === 'all');
-  azClear.setAttribute('aria-pressed', String(state.azScope.state() === 'all'));
-  /** @type {NodeListOf<HTMLElement>} */ (els.az.querySelectorAll('.ps-az__btn')).forEach((b) => b.classList.toggle('is-active', b.dataset['letter'] === state.letter));
+  drawAz();
   search(true);
 });
 
@@ -786,6 +842,12 @@ observeSentinel(els.sentinel, () => {
   if (view.state() === 'search' && state.results.state() === 'idle' && hasAnyInput()) search(false);
 }, { rootMargin: '600px', signal });
 
-// Initialise the home view, then render whatever the current URL asks for.
+// Initialise the home view from the address's search (/proni?q=…), then render whatever the
+// current URL asks for.
+if (currentRef() === null && !new URLSearchParams(location.search).has('ecat')) {
+  applySearch(parseSearch(location.search));
+  drawAz();
+}
+drawDir();
 search(true);
 router.run();

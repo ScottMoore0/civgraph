@@ -47,10 +47,11 @@ const BUILDER_SAMPLES = {
   'proni.PRONI.exportPage': [[true, []], [false, ['p.access = ?']]],
   'proni.PRONI.exactRef': [[160]],
   'proni.PRONI.searchMatched': [[160, [], 'bm25(proni_fts)', 'ASC', true], [160, ['p.level = ?'], 'p.title', 'ASC', false], [160, ['ext.ext_end_year >= ?'], 'ext.ext_start_year', 'DESC', false]],
-  'proni.PRONI.searchRanked': [[160]],
+  'proni.PRONI.searchTop': [[160]],
+  'proni.PRONI.searchWalk': [[160, 'DESC', [], []], [160, 'ASC', ['p.start_year <= ?'], ['w.r LIKE ?', 'w.e >= ?']]],
+  'proni.PRONI.node': [[0], [3]],
   'proni.PRONI.countYearsOnly': [[['ext.ext_end_year >= ?', 'ext.ext_start_year <= ?']]],
   'proni.PRONI.searchFiltered': [[160, ["p.parent = ''"], 'p.ref ASC']],
-  'proni.PRONI.ancestors': [[1], [3]],
   'qub.QUB.searchMatched': [[[], 'bm25(qub_fts, 10.0, 4.0, 3.0, 1.0, 0.0)', 'ASC'], [['q.year >= ?', 'q.year <= ?'], 'coalesce(q.year, -1)', 'DESC']],
   'speeches.SPEECHES.byDate': [['newest'], ['oldest']],
   'qub.QUB.searchFiltered': [[['q.year >= ?'], 'q.year ASC, q.mms_id']],
@@ -84,8 +85,10 @@ const BUILDER_SAMPLES = {
  */
 const DATABASES = {
   proni: `CREATE TABLE proni (ref TEXT NOT NULL, title TEXT, dates TEXT, slug TEXT, level TEXT, parent TEXT, parent_slug TEXT,
-             has_children INTEGER, fond TEXT, description TEXT, access TEXT, digital_record TEXT);
-           CREATE VIRTUAL TABLE proni_fts USING fts5(ref, title, dates, content='proni', content_rowid='rowid', prefix='2 3', tokenize='unicode61 remove_diacritics 2');
+             has_children INTEGER, fond TEXT, description TEXT, access TEXT, digital_record TEXT, start_year INTEGER, end_year INTEGER);
+           CREATE INDEX proni_years_asc ON proni(start_year, ref, end_year);
+           CREATE INDEX proni_years_desc ON proni(start_year DESC, ref, end_year);
+           CREATE VIRTUAL TABLE proni_fts USING fts5(ref, title, dates, description, content='proni', content_rowid='rowid', prefix='2 3', tokenize='unicode61 remove_diacritics 2');
            CREATE TABLE ext (ref TEXT PRIMARY KEY, ext_start_date TEXT, ext_end_date TEXT, ext_start_year INTEGER, ext_end_year INTEGER,
              ext_circa INTEGER, ext_estimated INTEGER, ext_bound TEXT, ext_undated INTEGER, ext_display TEXT);`,
   // The Lawmakers speech search (SPEECHES_<BODY>_DB, local only) as scripts/records/speeches/build-speeches-db.py builds it.

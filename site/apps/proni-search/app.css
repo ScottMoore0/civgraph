@@ -237,6 +237,8 @@ a.ps-btn--export { text-decoration: none; display: inline-flex; align-items: cen
 .ps-sortdir { display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; border: 1px solid var(--brand); border-radius: 6px; background: var(--brand); color: var(--ps-ink-1); padding: 0.4rem 0.6rem; line-height: 1; }
 .ps-sortdir:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
 .ps-sortdir__arrow { font-size: 1.1rem; line-height: 1; }
+/* hidden under relevance (app.js drawDir): best first has no direction */
+.ps-sortdir[hidden] { display: none; }
 
 .ps-advanced { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem 1rem; margin: 0.9rem 0 0; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--ps-bg-4); }
 .ps-advanced[hidden] { display: none; }

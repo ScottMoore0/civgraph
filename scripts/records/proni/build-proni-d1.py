@@ -5,10 +5,11 @@ Reads the combined detail JSONL (leaves + enriched containers) and emits:
   proni.sqlite        -- local SQLite with an FTS5 table (for local testing / wrangler local D1)
   proni-d1.sql        -- schema + batched INSERTs for `wrangler d1 import` (remote D1)
 
-Single FTS5 table `proni`:
-  searchable : ref, title, dates
-  UNINDEXED  : slug, level, parent, parent_slug, has_children, fond
-This keeps D1 import and querying simple (no joins, triggers, or rebuild step).
+The schema is the live one (checked read-only against proni-catalogue, 13 Dec 2026):
+  proni      : the records; start_year/end_year are left NULL here and set from the Extracted
+               Dates (ext, build-proni-ext-d1.py) by migration 0002 once ext is loaded
+               (scripts/records/proni/migrations/0002-proni-years/, docs/proni-search-deploy.md)
+  proni_fts  : external-content FTS5 over ref, title, dates, description
 """
 import sys, os, json, argparse, gzip
 # The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
@@ -20,12 +21,13 @@ DDL = """CREATE TABLE proni (
   ref TEXT NOT NULL,
   title TEXT, dates TEXT, slug TEXT, level TEXT,
   parent TEXT, parent_slug TEXT, has_children INTEGER, fond TEXT,
-  description TEXT, access TEXT, digital_record TEXT
+  description TEXT, access TEXT, digital_record TEXT,
+  start_year INTEGER, end_year INTEGER
 );
 CREATE UNIQUE INDEX proni_ref ON proni(ref);
 CREATE INDEX proni_parent ON proni(parent, ref);
 CREATE VIRTUAL TABLE proni_fts USING fts5(
-  ref, title, dates,
+  ref, title, dates, description,
   content='proni', content_rowid='rowid',
   prefix='2 3', tokenize='unicode61 remove_diacritics 2'
 );"""

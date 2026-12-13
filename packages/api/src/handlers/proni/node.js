@@ -12,7 +12,8 @@
 import { binding } from '@civgraph/config';
 import { PRONI } from '../../queries/proni.js';
 import { markEdgeHit } from '../../rate-limit.js';
-import { proniReader } from './_read.js';
+import { PRONI_DATASET, proniReader } from './_read.js';
+import { stamp, stopwatch } from './_timing.js';
 
 /** @typedef {import('@civgraph/storage/store.js').Row} Row */
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
@@ -47,22 +48,35 @@ function parentRef(ref) {
 // …/10, not after it. The segment is the part of the reference after the parent
 // prefix; the sort key is (CAST(segment AS INTEGER), segment) so numeric parts
 // sort numerically and any letter suffixes (e.g. 56C) break ties as text.
-/** @param {string} ref */
-function siblingStatements(ref) {
+/**
+ * The children's order as SQL gave it (PRONI.node): the segment's number (as text, compared whole),
+ * then the segment as text
+ * in SQLite's binary order, which is code-point order (JavaScript's < compares UTF-16 units).
+ * @param {{ k: string, s: string }} a @param {{ k: string, s: string }} b
+ */
+export function naturalOrder(a, b) {
+  const ka = BigInt(a.k); const kb = BigInt(b.k);
+  if (ka !== kb) return ka < kb ? -1 : 1;
+  const x = [...String(a.s)].map((c) => /** @type {number} */ (c.codePointAt(0)));
+  const y = [...String(b.s)].map((c) => /** @type {number} */ (c.codePointAt(0)));
+  for (let i = 0; i < Math.min(x.length, y.length); i += 1) if (x[i] !== y[i]) return /** @type {number} */ (x[i]) - /** @type {number} */ (y[i]);
+  return x.length - y.length;
+}
+
+/**
+ * The parameters of PRONI.node: the record, its parent, its own segment as a number and as text
+ * (the sibling sort key), the child limit (-1 for all) and its ancestors.
+ * @param {string} ref @param {string[]} ancRefs @param {number} childLimit
+ * @returns {unknown[]}
+ */
+export function nodeParams(ref, ancRefs, childLimit) {
   const parent = parentRef(ref);
   const curSeg = parent === '' ? ref : ref.slice(parent.length + 1);
   const curInt = parseInt(curSeg, 10) || 0;
-  return [
-    { sql: PRONI.firstSibling, params: [parent] },
-    { sql: PRONI.lastSibling, params: [parent] },
-    { sql: PRONI.previousSibling, params: [parent, curInt, curSeg] },
-    { sql: PRONI.nextSibling, params: [parent, curInt, curSeg] },
-    { sql: PRONI.siblingCount, params: [parent] },
-    { sql: PRONI.siblingPosition, params: [parent, curInt, curSeg] },
-  ];
+  return [ref, parent, curInt, curSeg, childLimit, ...ancRefs];
 }
 
-/** @param {string} ref @param {Row[][]} rows the six siblingStatements answers */
+/** @param {string} ref @param {Row[][]} rows the first, last, previous and next sibling, the count and the position */
 function siblingNav(ref, rows) {
   const one = (/** @type {Row[] | undefined} */ r) => /** @type {Row} */ (r?.[0] || {});
   return {
@@ -88,24 +102,20 @@ function siblingNav(ref, rows) {
 export async function loadNode(db, ref, { childLimit } = {}) {
   const ancRefs = ancestorRefs(ref);
   const limited = Number.isFinite(childLimit);
-  const statements = [
-    { sql: PRONI.item, params: [ref] },
-    limited ? { sql: PRONI.childrenFirst, params: [ref, childLimit] } : { sql: PRONI.children, params: [ref] },
-    ...siblingStatements(ref),
-    ...(ancRefs.length ? [{ sql: PRONI.ancestors(ancRefs.length), params: ancRefs }] : []),
-    ...(limited ? [{ sql: PRONI.childCount, params: [ref] }] : []),
-  ];
-  const rows = await db.batch(statements);
-  const item = rows[0]?.[0];
+  const item = await db.first(PRONI.node(ancRefs.length), nodeParams(ref, ancRefs, limited ? Number(childLimit) : -1));
   if (!item) return null;
-  const kids = rows[1] ?? [];
-  const nav = siblingNav(ref, rows.slice(2, 8));
+  const parsed = /** @type {Array<Row & { k: string, s: string }>} */ (JSON.parse(String(item['childrenJson'] || '[]')));
+  const kids = parsed.sort(naturalOrder).map(({ k: _k, s: _s, ...child }) => /** @type {Row} */ (child));
+  /** @type {Row[][]} */
+  const navRows = [item['navFirst'], item['navLast'], item['navPrev'], item['navNext']].map((r) => (r == null ? [] : [{ ref: r }]));
+  const nav = siblingNav(ref, [...navRows, [{ n: item['navTotal'] ?? 0 }], [{ n: item['navPosition'] ?? 0 }]]);
+  const ancestorRows = /** @type {Row[]} */ (JSON.parse(String(item['ancestorsJson'] || '[]')));
 
   /** @type {Array<{ ref: unknown, slug: unknown, title: unknown }>} */
   let ancestors = [];
   if (ancRefs.length) {
     // order-free: keyed into a Map by ref and read back in ancestor order
-    const byRef = new Map((rows[8] ?? []).map((a) => [a['ref'], a]));
+    const byRef = new Map(ancestorRows.map((a) => [a['ref'], a]));
     ancestors = /** @type {Row[]} */ (ancRefs
       .map((r) => byRef.get(r))
       .filter(Boolean))
@@ -131,12 +141,12 @@ export async function loadNode(db, ref, { childLimit } = {}) {
     ancestors,
     nav,
     children: kids.map(mapChild),
-    ...(limited ? { childCount: Number(/** @type {Row} */ (rows[rows.length - 1]?.[0] || {})['n'] || 0) } : {}),
+    ...(limited ? { childCount: Number(item['childCount'] || 0) } : {}),
   };
 }
 
-// Bump when the underlying D1 data changes (re-import) to invalidate the edge
-// cache without a manual purge — it is folded into the cache key.
+// Bump when the answer's shape changes; a re-import retires the cache through PRONI_DATASET
+// (_read.js), which is folded into the key with it.
 const CACHE_VERSION = 'v7';
 
 // The PRONI data is a static snapshot, so responses are safe to edge-cache
@@ -144,15 +154,16 @@ const CACHE_VERSION = 'v7';
 // store. Keyed by URL + CACHE_VERSION so a data change is a one-line bust.
 /** @param {import('../../types.js').ApiContext} context */
 export async function onRequestGet(context) {
+  const watch = stopwatch();
   const cache = caches.default;
   const keyUrl = new URL(context.request.url);
-  keyUrl.searchParams.set('_cv', CACHE_VERSION);
+  keyUrl.searchParams.set('_cv', `${CACHE_VERSION}-${PRONI_DATASET}`);
   const cacheKey = new Request(keyUrl.toString(), { method: 'GET' });
-  const hit = await cache.match(cacheKey);
-  if (hit) { markEdgeHit(context); return hit; }
-  const resp = await handle(context);
+  const hit = await watch.time('edge', () => cache.match(cacheKey));
+  if (hit) { markEdgeHit(context); return stamp(hit, 'edge', watch.entries()); }
+  const resp = await watch.time('d1', () => handle(context));
   if (resp.status === 200) context.waitUntil(cache.put(cacheKey, resp.clone()));
-  return resp;
+  return stamp(resp, 'd1', watch.entries());
 }
 
 /** @param {import('../../types.js').ApiContext} context */

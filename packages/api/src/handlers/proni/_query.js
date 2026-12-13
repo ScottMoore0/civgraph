@@ -17,6 +17,22 @@
 export const FIELD_COL = { title: 'title', ref: 'ref', date: 'dates', dates: 'dates', description: 'description', desc: 'description', text: '{title description}' };
 
 const cleanTerm = (/** @type {unknown} */ t) => String(t).replace(/["]/g, '').trim();
+
+/** The shortest last word matched as a prefix (owner's decision, 13 Dec 2026). */
+export const PREFIX_MIN = 4;
+
+/**
+ * Whether free text's last term is matched as a prefix (search as you type): only when its
+ * last word, as the full-text index splits it (letters and digits), has PREFIX_MIN or more
+ * characters. "leas" finds "lease"; "ba", "bel" and the "1" of "BG/1" match whole words only
+ * (owner's decision, 13 Dec 2026: a short prefix read 60,000-180,000 index rows for little use).
+ * @param {string} term
+ */
+export function prefixable(term) {
+  const words = cleanTerm(term).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const last = words[words.length - 1] ?? '';
+  return [...last].length >= PREFIX_MIN;
+}
 const ftsPhrase = (/** @type {string} */ t, /** @type {string | null} */ col, /** @type {boolean} */ prefix) => {
   const q = `"${cleanTerm(t)}"${prefix ? '*' : ''}`;
   return col ? `${col}:${q}` : q;
@@ -60,11 +76,21 @@ export function buildMatch(q, fields = {}) {
   if (!positives.length && !negatives.length) return null;
   const parts = [];
   positives.forEach((p, i) => {
-    const last = i === positives.length - 1 && !p.isField && cleanTerm(p.val).length >= 2;
+    const last = i === positives.length - 1 && !p.isField && prefixable(p.val);
     parts.push(ftsPhrase(p.val, p.col, last));
   });
   for (const n of negatives) parts.push(`NOT ${ftsPhrase(n.val, n.col, false)}`);
   return parts.join(' ').trim() || null;
+}
+
+/**
+ * The LIKE pattern of an A-Z letter filter ('D' -> 'D%'), or null when there is no letter.
+ * @param {string | undefined} letter
+ * @returns {string | null}
+ */
+export function letterPrefix(letter) {
+  const L = (letter || '').slice(0, 1).toUpperCase();
+  return L && /^[A-Z]$/.test(L) ? `${L}%` : null;
 }
 
 // Base-table filters shared by both query modes. `letter` matches a ref prefix;
@@ -79,21 +105,25 @@ export function buildMatch(q, fields = {}) {
 // always LEFT JOIN ext regardless, and neither ever read the flag. It was a
 // documented contract describing an arrangement that was never built, so it has
 // been removed rather than left to mislead the next caller.
+//
+// `years: 'proni'` matches the year range against proni's own start_year/end_year instead, which
+// migration 0002 fills from ext (the same values) and indexes, so a search need not join ext.
 /**
- * @param {{ letter?: string, from?: number, to?: number, top?: boolean, level?: string, access?: string }} filters
+ * @param {{ letter?: string, from?: number, to?: number, top?: boolean, level?: string, access?: string, years?: 'ext' | 'proni' }} filters
  * @returns {{ where: string[], binds: unknown[] }}
  */
-export function buildFilters({ letter, from, to, top, level, access }) {
+export function buildFilters({ letter, from, to, top, level, access, years = 'ext' }) {
   /** @type {string[]} */
   const where = [];
   /** @type {unknown[]} */
   const binds = [];
-  const L = (letter || '').slice(0, 1).toUpperCase();
-  if (L && /^[A-Z]$/.test(L)) { where.push('p.ref LIKE ?'); binds.push(L + '%'); }
+  const prefix = letterPrefix(letter);
+  if (prefix) { where.push('p.ref LIKE ?'); binds.push(prefix); }
   if (top) where.push("p.parent = ''");
   if (level) { where.push('p.level = ?'); binds.push(level); }
   if (access) { where.push('p.access = ?'); binds.push(access); }
-  if (Number.isFinite(from)) { where.push('ext.ext_end_year >= ?'); binds.push(from); }
-  if (Number.isFinite(to)) { where.push('ext.ext_start_year <= ?'); binds.push(to); }
+  const [startCol, endCol] = years === 'proni' ? ['p.start_year', 'p.end_year'] : ['ext.ext_start_year', 'ext.ext_end_year'];
+  if (Number.isFinite(from)) { where.push(`${endCol} >= ?`); binds.push(from); }
+  if (Number.isFinite(to)) { where.push(`${startCol} <= ?`); binds.push(to); }
   return { where, binds };
 }

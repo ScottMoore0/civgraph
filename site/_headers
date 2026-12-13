@@ -153,6 +153,14 @@
   Cache-Control: no-cache, must-revalidate
   X-Robots-Tag: noindex, nofollow
 
+# The Independent PRONI Search's scripts (w53-proni-speed): every request for them carries
+# ?v=<content hash> (index.html loads app.js?v=…, and its import map versions every module app.js
+# reaches; ui-module-tokens holds the map), and the /proni shell is read from this deploy's own
+# assets (packages/api/src/handlers/proni/shell.js), so a new file always has a new address. Not
+# app.css (the design-system gallery links it without ?v=), nor index.html or the images.
+/apps/proni-search/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
 # Map data (FGB files) — immutable once deployed
 /data/maps/*
   Cache-Control: public, max-age=31536000, immutable

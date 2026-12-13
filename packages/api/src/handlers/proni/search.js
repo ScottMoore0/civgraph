@@ -11,16 +11,18 @@
  *   sort       relevance|ref|title|date|level   dir=asc|desc
  *   limit,offset   infinite scroll
  *
- * FTS index covers ref,title,dates,description. Base table has parsed
- * start_year/end_year for date filtering.
+ * FTS index covers ref,title,dates,description. The year range and the date order read the
+ * Extracted Dates years: proni's own start_year/end_year once migration 0002 has run (the same
+ * values, indexed, so no join to ext), ext's before it.
  */
-import { buildMatch, buildFilters } from './_query.js';
+import { buildMatch, buildFilters, letterPrefix } from './_query.js';
 import { reportError } from '../_error.js';
 import { binding } from '@civgraph/config';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
-import { CATALOGUE_IS_CLOSED, proniReader } from './_read.js';
+import { CATALOGUE_IS_CLOSED, PRONI_DATASET, proniReader, yearsOnProni } from './_read.js';
 import { PRONI } from '../../queries/proni.js';
 import { markEdgeHit } from '../../rate-limit.js';
+import { stamp, stopwatch } from './_timing.js';
 
 const CACHE_VERSION = 'v10';
 const MAX_LIMIT = 60;
@@ -56,6 +58,21 @@ const ORDER = {
   date: 'ext.ext_start_year',
   level: 'p.level',
 };
+/**
+ * The order keys once migration 0002 has run: the date from proni's own start_year.
+ * @type {Readonly<Record<string, string> & { relevance: string, date: string }>}
+ */
+const ORDER_ON_PRONI = Object.freeze({ ...ORDER, date: 'p.start_year' });
+
+// searchTop asks FTS5 for this many matches past the page, so a tie in score across the page's
+// end is usually settled without the full query.
+const TOP_SLACK = 25;
+// The year walk reads at most WALK_FACTOR index entries per record up to the page's end (a match
+// density of 1 in 200), and never more than WALK_MAX; past that the full query answers. Locally,
+// 200 settled 7 of the 10 walked date searches tried (40 settled 5); a walk that does not settle
+// costs at most its window (5,000 entries for a first page) on top of the full query.
+const WALK_FACTOR = 200;
+const WALK_MAX = 60000;
 
 
 /**
@@ -82,34 +99,35 @@ const JSON_HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'pub
 
 /** @param {import('../../types.js').ApiContext} context */
 export async function onRequestGet(context) {
+  const watch = stopwatch();
   const cache = caches.default;
   const keyUrl = new URL(context.request.url);
-  keyUrl.searchParams.set('_cv', CACHE_VERSION);
+  keyUrl.searchParams.set('_cv', `${CACHE_VERSION}-${PRONI_DATASET}`);
   const cacheKey = new Request(keyUrl.toString(), { method: 'GET' });
-  const hit = await cache.match(cacheKey);
-  if (hit) { markEdgeHit(context); return hit; }
+  const hit = await watch.time('edge', () => cache.match(cacheKey));
+  if (hit) { markEdgeHit(context); return stamp(hit, 'edge', watch.entries()); }
 
   // Second tier: Workers KV is replicated to every edge, so a query answered
   // anywhere is fast everywhere (the per-PoP cache above only helps locally).
   // Feature-detected — no-op until a PRONI_KV binding is added. Read and written through the
   // blob store (packages/storage/src/blob.js).
   const kv = blobStore(context.env, 'PRONI_KV');
-  const kvKey = `search:${CACHE_VERSION}:${keyUrl.search}`;
+  const kvKey = `search:${CACHE_VERSION}-${PRONI_DATASET}:${keyUrl.search}`;
   if (kv) {
-    const cached = await kv.text(kvKey);
+    const cached = await watch.time('kv', () => kv.text(kvKey));
     if (cached) {
       const resp = new Response(cached, { headers: JSON_HEADERS });
       context.waitUntil(cache.put(cacheKey, resp.clone()));
-      return resp;
+      return stamp(resp, 'kv', watch.entries());
     }
   }
 
-  const resp = await handle(context);
+  const resp = await watch.time('d1', () => handle(context));
   if (resp.status === 200) {
     context.waitUntil(cache.put(cacheKey, resp.clone()));
     if (kv) context.waitUntil(resp.clone().text().then((b) => kv.put(kvKey, b, { expirationTtl: 86400 })));
   }
-  return resp;
+  return stamp(resp, 'd1', watch.entries());
 }
 
 /** @param {import('../../types.js').ApiContext} context */
@@ -139,17 +157,18 @@ async function handle(context) {
   const hasFilters = letter || top || level || access || Number.isFinite(from) || Number.isFinite(to);
   if (!match && !hasFilters) return json({ query: q, results: [], count: 0 });
 
-  // WHERE fragments shared by both modes
-  const { where, binds } = buildFilters({ letter, from, to, top, level, access });
-
-  const plan = searchPlan({ match, where, binds, sort, dir, top, limit, offset });
+  const filters = { letter, from, to, top, level, access };
   // exact-ref fast path (page 1 only, no explicit sort)
   const exactRef = !offset && q && !/\s/.test(q) && !q.includes(':') && sort === 'relevance' ? q.toUpperCase() : null;
 
   try {
     // Read from a nearby D1 replica, with one retry on the primary (_read.js). Through the
     // storage adapter (packages/storage/); the SQL is named in queries/proni.js.
-    const { exact, results } = await runSearch(proniReader(bound), plan, exactRef);
+    const db = proniReader(bound);
+    // proni's own years (migration 0002) matter only to a full-text search by date or in a range.
+    const years = Boolean(match) && (sort === 'date' || Number.isFinite(from) || Number.isFinite(to)) && await yearsOnProni(db);
+    const plan = searchPlan({ match, filters, sort, dir, limit, offset, years });
+    const { exact, results } = await runSearch(db, plan, exactRef);
     /** @type {ReturnType<typeof mapRow>[]} */
     const out = [];
     /** @type {Set<string>} */
@@ -164,44 +183,101 @@ async function handle(context) {
 }
 
 /**
- * The statements one search runs: `ranked` (relevance with no filters, see queries/proni.js
- * searchRanked) with `full` as its fallback for a short page, or `full` alone.
+ * The statements one search runs: a `lead` that answers most pages cheaply and says when it has
+ * (`settles`), with `full` (one pass over every match, the reference answer) when it has not; or
+ * `full` alone.
+ *   top   relevance with no filters: FTS5 ranks the matches and hands over the best (searchTop);
+ *         settled unless a tie in score runs past what it handed over.
+ *   walk  by date, once migration 0002 has run, with no level, access or top filter: the year
+ *         index in order, kept where the full-text match holds (searchWalk); settled by a full page.
  * @typedef {{ sql: string, params: unknown[] }} Statement
- * @param {{ match: string | null, where: string[], binds: unknown[], sort: string, dir: 'ASC' | 'DESC', top: boolean, limit: number, offset: number }} o
- * @returns {{ ranked: Statement | null, full: Statement, limit: number }}
+ * @typedef {{ letter?: string, from?: number, to?: number, top?: boolean, level?: string, access?: string }} SearchFilters
+ * @param {{ match: string | null, filters: SearchFilters, sort: string, dir: 'ASC' | 'DESC', limit: number, offset: number, years?: boolean }} o
+ * @returns {{ lead: (Statement & { settles: 'top' | 'walk' }) | null, full: Statement, limit: number }}
  */
-export function searchPlan({ match, where, binds, sort, dir, top, limit, offset }) {
+export function searchPlan({ match, filters, sort, dir, limit, offset, years = false }) {
+  const { where, binds } = buildFilters({ ...filters, years: years ? 'proni' : 'ext' });
+  const top = Boolean(filters.top);
+  const order = years ? ORDER_ON_PRONI : ORDER;
   if (match) {
     // Ties broken by ref, so a page boundary never repeats or skips a record (data design 4.3, query 9).
-    const key = top ? 'p.ref' : (sort === 'relevance' ? ORDER.relevance : (Object.hasOwn(ORDER, sort) ? ORDER[sort] ?? 'p.ref' : 'p.ref'));
+    const key = top ? 'p.ref' : (sort === 'relevance' ? order.relevance : (Object.hasOwn(order, sort) ? order[sort] ?? 'p.ref' : 'p.ref'));
     const keyDir = top || sort === 'relevance' ? 'ASC' : dir;
-    const full = { sql: PRONI.searchMatched(DESC_PREVIEW, where, key, keyDir, key === ORDER.relevance), params: [match, ...binds, limit, offset] };
-    // The score cut-off evaluates the match twice, which costs more than it saves for a
-    // reference ("LA/7/1/CA/1/3": a phrase of short, common tokens with few matches).
-    const ranked = key === ORDER.relevance && !where.length && !match.includes('/')
-      ? { sql: PRONI.searchRanked(DESC_PREVIEW), params: [match, limit, offset] } : null;
-    return { ranked, full, limit };
+    const full = { sql: PRONI.searchMatched(DESC_PREVIEW, where, key, keyDir, key === order.relevance), params: [match, ...binds, limit, offset] };
+    if (key === order.relevance && !where.length) {
+      return { lead: { settles: 'top', sql: PRONI.searchTop(DESC_PREVIEW), params: [match, limit, offset, TOP_SLACK] }, full, limit };
+    }
+    const walk = key === ORDER_ON_PRONI.date && walkable(filters, keyDir) ? walkStatement(match, filters, keyDir, limit, offset) : null;
+    return { lead: walk, full, limit };
   }
-  const order = top ? 'p.ref ASC' : `${sort !== 'relevance' && Object.hasOwn(ORDER, sort) ? ORDER[sort] : 'p.ref'} ${dir}, p.ref`;
-  return { ranked: null, full: { sql: PRONI.searchFiltered(DESC_PREVIEW, where, order), params: [...binds, limit, offset] }, limit };
+  const sortKey = top ? 'p.ref ASC' : `${sort !== 'relevance' && Object.hasOwn(order, sort) ? order[sort] : 'p.ref'} ${dir}, p.ref`;
+  return { lead: null, full: { sql: PRONI.searchFiltered(DESC_PREVIEW, where, sortKey), params: [...binds, limit, offset] }, limit };
 }
 
 /**
- * Run a search plan in one round trip (the exact-reference lookup rides in the same batch).
+ * May a date-ordered search walk the year index? Not with a level, access or top-level filter
+ * (the index does not hold them), nor oldest-first from a year (the walk would start among the
+ * earliest records, which mostly end before it).
+ * @param {SearchFilters} filters @param {'ASC' | 'DESC'} dir
+ */
+export function walkable(filters, dir) {
+  return !filters.top && !filters.level && !filters.access && (dir === 'DESC' || !Number.isFinite(filters.from));
+}
+
+/**
+ * searchWalk's statement: the window of the year index (from `to` downwards or upwards), the
+ * full-text match, the letter and `from` over the window, then the page.
+ * @param {string} match @param {SearchFilters} filters @param {'ASC' | 'DESC'} dir @param {number} limit @param {number} offset
+ * @returns {Statement & { settles: 'walk' }}
+ */
+function walkStatement(match, filters, dir, limit, offset) {
+  /** @type {string[]} */ const seek = [];
+  /** @type {unknown[]} */ const seekBinds = [];
+  /** @type {string[]} */ const where = [];
+  /** @type {unknown[]} */ const binds = [];
+  if (Number.isFinite(filters.to)) { seek.push('p.start_year <= ?'); seekBinds.push(filters.to); }
+  const prefix = letterPrefix(filters.letter);
+  if (prefix) { where.push('w.r LIKE ?'); binds.push(prefix); }
+  if (Number.isFinite(filters.from)) { where.push('w.e >= ?'); binds.push(filters.from); }
+  const window = Math.min(WALK_MAX, (offset + limit) * WALK_FACTOR);
+  return { settles: 'walk', sql: PRONI.searchWalk(DESC_PREVIEW, dir, seek, where), params: [...seekBinds, window, match, ...binds, limit, offset] };
+}
+
+/**
+ * Has a lead statement answered the page? `top`: every row it returned says it is complete (no
+ * row: the page is past the last match). `walk`: the page is full.
+ * @param {'top' | 'walk'} settles @param {ProniSearchRow[]} rows @param {number} limit
+ */
+export function leadSettles(settles, rows, limit) {
+  if (settles === 'walk') return rows.length >= limit;
+  return rows.every((r) => Number(/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (r))['complete']) === 1)
+    && (CATALOGUE_IS_CLOSED || rows.length >= limit);
+}
+
+/**
+ * Run a search plan in one round trip (the exact-reference lookup rides in the same batch), and a
+ * second only when the lead statement has not settled the page.
  * @param {import('@civgraph/storage/store.js').RecordStore} db
  * @param {ReturnType<typeof searchPlan>} plan
  * @param {string | null} exactRef
  * @returns {Promise<{ exact: ProniSearchRow[], results: ProniSearchRow[] }>}
  */
 export async function runSearch(db, plan, exactRef) {
-  const first = plan.ranked || plan.full;
+  const first = plan.lead || plan.full;
   const statements = exactRef ? [{ sql: PRONI.exactRef(DESC_PREVIEW), params: [exactRef] }, first] : [first];
-  const rows = /** @type {ProniSearchRow[][]} */ (/** @type {unknown} */ (await db.batch(statements)));
+  /** @type {ProniSearchRow[][]} */
+  let rows;
+  try {
+    rows = /** @type {ProniSearchRow[][]} */ (/** @type {unknown} */ (await db.batch(statements)));
+  } catch (error) {
+    // The walk names its indexes (INDEXED BY): were migration 0002 rolled back under a running
+    // isolate, the full query still answers.
+    if (!plan.lead) throw error;
+    return runSearch(db, { ...plan, lead: null }, exactRef);
+  }
   const exact = exactRef ? rows[0] ?? [] : [];
   let results = rows[rows.length - 1] ?? [];
-  // A short ranked page is the end of the matches. Were the catalogue not closed (_read.js), it
-  // could also be a page the score cut-off left short, and the plain query would settle it.
-  if (plan.ranked && !CATALOGUE_IS_CLOSED && results.length < plan.limit) {
+  if (plan.lead && !leadSettles(plan.lead.settles, results, plan.limit)) {
     results = /** @type {ProniSearchRow[]} */ (/** @type {unknown} */ (await db.all(plan.full.sql, plan.full.params)));
   }
   return { exact, results };
