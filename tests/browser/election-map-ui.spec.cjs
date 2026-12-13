@@ -48,6 +48,47 @@ test.describe('the party strip above the timeline', () => {
     await expect(strip.locator('[data-map-image-export]')).toHaveAttribute('aria-label', 'Download map (SVG)');
   });
 
+  test('a tie for most seats is drawn in stripes of the tied parties, keyed as shared, and named by first preferences', async ({ page }) => {
+    // Owner, 13 Dec 2026 (w53-display-fixes): North Antrim 2022 elected five parties one seat each;
+    // the map coloured it as whichever the file listed first.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const NIA_2022 = '#layers=election-northern-ireland-assembly-2022-05-05&lng=-6.2&lat=54.7&zoom=8.2&electionBody=Northern+Ireland+Assembly&electionDate=2022-05-05';
+    await boot(page, NIA_2022);
+    const ties = await page.evaluate(() => {
+      const em = window.__civgraphTest2.app.elections;
+      const t = em.tieStripes('winner');
+      const parts = em.activeStyleParts();
+      const testId = window.__civgraphTest2.app.mapController.mainToTest?.get(parts.sourceMapId) || parts.sourceMapId;
+      const map = window.__civgraphTest2.app.mapController.map;
+      return {
+        tied: t.tied.map((x) => [x.result.constituency, x.lead.kind, x.lead.parties.length, x.result.winnerParty]),
+        layer: Boolean(map.getLayer(`${testId}-election-ties`)),
+        images: [...t.images.keys()].every((name) => map.hasImage(name)),
+        counted: em.legendModel().items.reduce((n, item) => n + item.count, 0),
+        results: em.currentResults().filter((r) => r.matched).length,
+      };
+    });
+    const northAntrim = ties.tied.find(([name]) => name === 'North Antrim');
+    expect(northAntrim?.slice(1, 3)).toEqual(['shared', 5]);
+    expect(ties.layer).toBe(true);
+    expect(ties.images).toBe(true);
+    // The tied areas are keyed apart, not counted under the party a label names.
+    expect(ties.counted).toBe(ties.results - ties.tied.length);
+    const key = page.locator('#electionPartyStrip [data-election-notes]');
+    await expect(key).toHaveAttribute('title', /Shared: no party won more seats than the others/);
+    await expect(key.locator('.test2-map-legend__swatch--stripes')).toHaveCount(1);
+    // Another mode has no stripes.
+    const stillStriped = await page.evaluate(() => {
+      const em = window.__civgraphTest2.app.elections;
+      em.activeMode = 'turnout';
+      em.applyActiveStyle();
+      const id = em.activeStyleParts().sourceMapId;
+      const testId = window.__civgraphTest2.app.mapController.mainToTest?.get(id) || id;
+      return Boolean(window.__civgraphTest2.app.mapController.map.getLayer(`${testId}-election-ties`));
+    });
+    expect(stillStriped).toBe(false);
+  });
+
   test('a colour ramp comes first in the strip, which still counts seats', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await boot(page, `${DAIL_2024}&electionMode=turnout`);
