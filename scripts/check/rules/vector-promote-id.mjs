@@ -70,10 +70,8 @@ const KNOWN_UNPOPULATED = new Set([
   'dcc-noise-maps-from-traffic-sources-in-dublin-city-council-vector',
   'lgd-1972-vector',
   'nuts-3-vector',
-  'pc-1885-ireland-vector',
   'pc-1920-vector',
   'settlements-2015-craigavon-vector',
-  'sligo-townlands-vector',
   'stormont-1920-v2-vector',
   'tii-national-road-network-vector',
 ]);

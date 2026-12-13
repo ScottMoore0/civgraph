@@ -354,6 +354,28 @@
    "sourceBytes": 18984160,
    "sourceSha256": "41342e1249e5646a9bc86864d3b99798c83116c1ef53061d1c79c7fda729588c"
   },
+  "civil-parishes-ulster-vector": {
+   "level": "ward",
+   "features": 366,
+   "bytes": 73403,
+   "gzipBytes": 13217,
+   "sha256": "d809ef82e141bcec7c2920e6008ed8f28ccbf6c47caec8330d5ac5a79e009484",
+   "version": "2026-12-12",
+   "source": "render/source-cache/vector-intake/civil-parishes-ulster-area-ids-2026-12-08.fgb",
+   "sourceBytes": 37277448,
+   "sourceSha256": "ff184c2742acc73d9c5003c900f5e151187f466497a9acb37ca04f87721fe80c"
+  },
+  "civil-parishes-vector": {
+   "level": "ward",
+   "features": 2422,
+   "bytes": 485749,
+   "gzipBytes": 82748,
+   "sha256": "52cc5398d58cdff0cb76ffa0f4f5403c1f1553d8fe5814adf2d4d9ad8839df9e",
+   "version": "2026-12-12",
+   "source": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
+   "sourceBytes": 122963560,
+   "sourceSha256": "5388fdee11e69a31de8c2e787fbaa929ae006b58f714d8a6d942716cd6f1d246"
+  },
   "cork-townlands-vector": {
    "level": "townland",
    "features": 5621,
@@ -708,6 +730,17 @@
    "source": "render/source-cache/vector-intake/county-ed-1969-04-01.fgb",
    "sourceBytes": 15101424,
    "sourceSha256": "7ada6e0e4f2b8dfda690c74b8a903120ea9a35310602c9da742542d3b71df223"
+  },
+  "dail-1947-vector": {
+   "level": "district",
+   "features": 40,
+   "bytes": 6763,
+   "gzipBytes": 1324,
+   "sha256": "47c13cd7e027bf389a36495f412732b027178e7be79c60a4030341e062acda99",
+   "version": "2026-12-12",
+   "source": "data/maps/parliamentary/1947_Dail.fgb",
+   "sourceBytes": 28090496,
+   "sourceSha256": "1e2269c7aa0b0520fdcbe188962c14421e6b975bfce43ebee84f7455291d57d5"
   },
   "dail-1959-vector": {
    "level": "district",
@@ -1437,14 +1470,14 @@
   },
   "eds-connacht-1911-vector": {
    "level": "ward",
-   "features": 642,
-   "bytes": 106553,
-   "gzipBytes": 16961,
-   "sha256": "7035acb5b23d26c7881a0df5d05844eea1a114542e750d965bf29f2e39447285",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/eds-connacht-1911.fgb",
-   "sourceBytes": 25978536,
-   "sourceSha256": "90eed99f54c0e2e6e4fd3fbd3d562bf725f8f4752224feaf48dd8228fe1fb65d"
+   "features": 646,
+   "bytes": 108617,
+   "gzipBytes": 16994,
+   "sha256": "a10c912e12e5c69846367813d7ae6353a79f31eeca007af5bdf122e9f2f0b203",
+   "version": "area-ids-2026-12-12",
+   "source": "render/source-cache/vector-intake/eds-connacht-1911-area-ids-2026-12-12.fgb",
+   "sourceBytes": 25957272,
+   "sourceSha256": "5fd92eaf7915c881f6fd349b9ed6cda2bea84556e655ff96c0632cbb22942af7"
   },
   "eds-connacht-1919-vector": {
    "level": "ward",
@@ -1458,14 +1491,14 @@
   },
   "eds-connacht-1926-vector": {
    "level": "ward",
-   "features": 642,
-   "bytes": 106554,
-   "gzipBytes": 16954,
-   "sha256": "11485d7483e430d1b08f84aa029f010e2304b08196020e452dd7feedc1538f93",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/eds-connacht-1926.fgb",
-   "sourceBytes": 25990808,
-   "sourceSha256": "18de14a5e9ce537f898d7ba68bb645fd2e052375f8d60c19955f7e5bdf5e3c84"
+   "features": 646,
+   "bytes": 108618,
+   "gzipBytes": 16987,
+   "sha256": "6ab39d9832a6c4b4a479b6635edaaa0ee01430e7a0444f59cc56199ab25e09d9",
+   "version": "area-ids-2026-12-12",
+   "source": "render/source-cache/vector-intake/eds-connacht-1926-area-ids-2026-12-12.fgb",
+   "sourceBytes": 25969560,
+   "sourceSha256": "6a09c327d593cc92f259894f7ef4d5c753278b70ce749003ff6a856890434558"
   },
   "eds-connacht-1986-vector": {
    "level": "ward",
@@ -1785,14 +1818,14 @@
   },
   "eds-roi-1921-connacht-vector": {
    "level": "ward",
-   "features": 642,
-   "bytes": 106554,
-   "gzipBytes": 16954,
-   "sha256": "11485d7483e430d1b08f84aa029f010e2304b08196020e452dd7feedc1538f93",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/eds-roi-1921-connacht.fgb",
-   "sourceBytes": 25990808,
-   "sourceSha256": "18de14a5e9ce537f898d7ba68bb645fd2e052375f8d60c19955f7e5bdf5e3c84"
+   "features": 646,
+   "bytes": 108618,
+   "gzipBytes": 16987,
+   "sha256": "6ab39d9832a6c4b4a479b6635edaaa0ee01430e7a0444f59cc56199ab25e09d9",
+   "version": "area-ids-2026-12-12",
+   "source": "render/source-cache/vector-intake/eds-roi-1921-connacht-area-ids-2026-12-12.fgb",
+   "sourceBytes": 25969568,
+   "sourceSha256": "293accc32d74fe4cec53eda1e8f5db52f65b4b57af5504d1f93c5fcc4756ea23"
   },
   "eds-roi-1921-ulster-vector": {
    "level": "ward",
@@ -1880,6 +1913,17 @@
    "source": "render/source-cache/vector-intake/eds-ulster-1921-nine-county.fgb",
    "sourceBytes": 55109128,
    "sourceSha256": "b2d5babc3afe3203594605db826b258626d368e474f9662d4aae724a5300e06a"
+  },
+  "eds-ulster-1921-vector": {
+   "level": "ward",
+   "features": 312,
+   "bytes": 61915,
+   "gzipBytes": 11289,
+   "sha256": "034a737ca300a352e1aa0aba83b662108c54ad828dbd0d0e230f08b06dbf1045",
+   "version": "2026-12-12",
+   "source": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
+   "sourceBytes": 14237160,
+   "sourceSha256": "efe3608ead65f4fa0c42cf728f428602bfaf7c19c7cf1eb87d9a07fc1b6c0215"
   },
   "eds-ulster-1926-vector": {
    "level": "ward",
@@ -2667,14 +2711,14 @@
   },
   "pc-1885-ireland-vector": {
    "level": "district",
-   "features": 76,
-   "bytes": 12792,
-   "gzipBytes": 2167,
-   "sha256": "e960cba2d5591ddaacb82fb9a17797dd368f69ca20f39d002879f95d372eff1b",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/pc-1885-ireland.fgb",
-   "sourceBytes": 10335984,
-   "sourceSha256": "df5c24db1d49485140f179142ca98012a5270ff17e8b892ce66c888c4cb2ac33"
+   "features": 101,
+   "bytes": 17530,
+   "gzipBytes": 2974,
+   "sha256": "44c0cde3b8ec201dc03d834564dcea93c504690c2825274e92420f2008742b1d",
+   "version": "area-ids-2026-12-12",
+   "source": "render/source-cache/vector-intake/pc-1885-ireland-area-ids-2026-12-12.fgb",
+   "sourceBytes": 10332800,
+   "sourceSha256": "86e65cb1b4b55c2bb40aeed2327293b25c376ce334a4ec34af5b7d0d66fefc8e"
   },
   "pc-1918-26-counties-vector": {
    "level": "district",
@@ -2996,14 +3040,14 @@
   },
   "sligo-townlands-vector": {
    "level": "townland",
-   "features": 1272,
-   "bytes": 258882,
-   "gzipBytes": 44589,
-   "sha256": "5efcd85a8e81958c59ed0a36db115cc300e1c58f2ebe3c915eefb66e9287452d",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/sligo-townlands.fgb",
-   "sourceBytes": 15127816,
-   "sourceSha256": "66127328a0795ae92dc996c22250924ba4f568ef1cfa818362c9913e3a61341d"
+   "features": 1274,
+   "bytes": 261912,
+   "gzipBytes": 44555,
+   "sha256": "cedc09a250750b73440604c1315a53017955ba5184a18244e3030ce84ab77001",
+   "version": "area-ids-2026-12-12",
+   "source": "render/source-cache/vector-intake/sligo-townlands-area-ids-2026-12-12.fgb",
+   "sourceBytes": 15087424,
+   "sourceSha256": "774ddcba0ef85e12b969cfd3297e1e69080ced8ede833790ce88fb8e8ceedbe8"
   },
   "soa-2011-vector": {
    "level": "ward",

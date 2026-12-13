@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T19:06:51.491Z",
+  "generatedAt": "2026-12-12T23:47:21.000Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,9 +10,13 @@
   },
   "scopedRun": {
     "ids": [
-      "eds-leinster-1926-vector"
+      "pc-1885-ireland-vector",
+      "eds-connacht-1911-vector",
+      "eds-connacht-1926-vector",
+      "eds-roi-1921-connacht-vector",
+      "sligo-townlands-vector"
     ],
-    "checked": 1
+    "checked": 5
   },
   "results": [
     {
@@ -3426,16 +3430,17 @@
     },
     {
       "layerId": "eds-connacht-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1911-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1911-vector-2026-12-12.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5941545",
+      "contentRange": "bytes 0-15/6039957",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-12T23:47:20.136Z"
     },
     {
       "layerId": "eds-connacht-1919-vector",
@@ -3453,16 +3458,17 @@
     },
     {
       "layerId": "eds-connacht-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1926-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1926-vector-2026-12-12.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5942880",
+      "contentRange": "bytes 0-15/6041349",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-12T23:47:20.412Z"
     },
     {
       "layerId": "eds-connacht-1957-vector",
@@ -4130,16 +4136,17 @@
     },
     {
       "layerId": "eds-roi-1921-connacht-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-connacht-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-connacht-vector-2026-12-12.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5947304",
+      "contentRange": "bytes 0-15/6045751",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-12T23:47:20.634Z"
     },
     {
       "layerId": "eds-roi-1921-leinster-vector",
@@ -7970,16 +7977,17 @@
     },
     {
       "layerId": "pc-1885-ireland-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1885-ireland-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1885-ireland-vector-2026-12-12.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3232096",
+      "contentRange": "bytes 0-15/3313940",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-12T23:47:20.745Z"
     },
     {
       "layerId": "pc-1918-ireland-vector",
@@ -9039,16 +9047,17 @@
     },
     {
       "layerId": "sligo-townlands-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/sligo-townlands-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/sligo-townlands-vector-2026-12-12.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/2999361",
+      "contentRange": "bytes 0-15/3121797",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-12T23:47:20.878Z"
     },
     {
       "layerId": "soa-2011-vector",

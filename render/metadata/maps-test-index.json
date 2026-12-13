@@ -9146,6 +9146,7 @@
       "spatialIdProperty": "id",
       "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
       "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-vector-2026-12-12.labels.geojson",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -9605,6 +9606,7 @@
       "spatialIdProperty": "id",
       "sourceFile": "render/source-cache/vector-intake/civil-parishes-ulster-area-ids-2026-12-08.fgb",
       "sourceDatasetLayer": "civil-parishes-ulster-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-ulster-vector-2026-12-12.labels.geojson",
       "numericProperties": [
         "id",
         "minElev_m",
@@ -9725,6 +9727,7 @@
       "spatialIdProperty": "id",
       "sourceFile": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
       "sourceDatasetLayer": "civil-parishes-area-ids-2026-12-08",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/civil-parishes-vector-2026-12-12.labels.geojson",
       "popupProperties": [
         "label_name",
         "label_rank",
@@ -12363,6 +12366,7 @@
       "sourceFile": "render/source-cache/vector-intake/dail-1947.fgb",
       "sourceDatasetLayer": "1947",
       "featureIndexUrl": "/render/metadata/feature-indexes/dail-1947-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/dail-1947-vector-2026-12-12.labels.geojson",
       "numericProperties": [
         "CON_ID",
         "NO_MEMBERS"
@@ -39332,12 +39336,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_connacht_1911",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1911-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1911-vector-2026-12-12.pmtiles",
       "tiles": "/render/tiles/generated/eds-connacht-1911/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-connacht-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-connacht-1911-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-connacht-1911-vector-2026-12-12.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-connacht-1911/metadata.json",
       "style": {
@@ -39364,11 +39368,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-connacht-1911.fgb",
-      "sourceDatasetLayer": "eds-connacht-1911",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-connacht-1911-vector-2026-12-12.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-connacht-1911-area-ids-2026-12-12.fgb",
+      "sourceDatasetLayer": "eds-connacht-1911-area-ids-2026-12-12",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-connacht-1911-vector-area-ids-2026-12-12.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -39575,12 +39580,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_connacht_1926",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1926-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-connacht-1926-vector-2026-12-12.pmtiles",
       "tiles": "/render/tiles/generated/eds-connacht-1926/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-connacht-1926/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-connacht-1926-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-connacht-1926-vector-2026-12-12.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-connacht-1926/metadata.json",
       "style": {
@@ -39607,11 +39612,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-connacht-1926.fgb",
-      "sourceDatasetLayer": "eds-connacht-1926",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-connacht-1926-vector-2026-12-12.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-connacht-1926-area-ids-2026-12-12.fgb",
+      "sourceDatasetLayer": "eds-connacht-1926-area-ids-2026-12-12",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-connacht-1926-vector-area-ids-2026-12-12.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -45396,12 +45402,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_roi_1921_connacht",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-connacht-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-connacht-vector-2026-12-12.pmtiles",
       "tiles": "/render/tiles/generated/eds-roi-1921-connacht/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-roi-1921-connacht/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-roi-1921-connacht-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-roi-1921-connacht-vector-2026-12-12.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-roi-1921-connacht/metadata.json",
       "style": {
@@ -45428,11 +45434,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-connacht.fgb",
-      "sourceDatasetLayer": "eds-roi-1921-connacht",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-roi-1921-connacht-vector-2026-12-12.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-connacht-area-ids-2026-12-12.fgb",
+      "sourceDatasetLayer": "eds-roi-1921-connacht-area-ids-2026-12-12",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-roi-1921-connacht-vector-area-ids-2026-12-12.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -47103,6 +47110,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -47227,6 +47235,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -47351,6 +47360,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -47859,6 +47869,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -48367,6 +48378,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -48869,6 +48881,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -49346,6 +49359,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -49820,6 +49834,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -50293,6 +50308,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -50766,6 +50782,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -51252,6 +51269,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -51757,6 +51775,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -54039,6 +54058,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -91911,12 +91931,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "pc_1885_ireland",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1885-ireland-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1885-ireland-vector-2026-12-12.pmtiles",
       "tiles": "/render/tiles/generated/pc-1885-ireland/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/pc-1885-ireland/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/pc-1885-ireland-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/pc-1885-ireland-vector-2026-12-12.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/pc-1885-ireland/metadata.json",
       "style": {
@@ -91941,12 +91961,13 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/pc-1885-ireland.fgb",
-      "sourceDatasetLayer": "pc-1885-ireland",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/pc-1885-ireland-area-ids-2026-12-12.fgb",
+      "sourceDatasetLayer": "pc-1885-ireland-area-ids-2026-12-12",
       "featureIndexUrl": "/render/metadata/feature-indexes/pc-1885-ireland-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1885-ireland-vector-2026-12-12.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1885-ireland-vector-area-ids-2026-12-12.labels.geojson",
       "numericProperties": [
         "fid",
         "OBJECTID",
@@ -101596,12 +101617,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "sligo_townlands",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/sligo-townlands-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/sligo-townlands-vector-2026-12-12.pmtiles",
       "tiles": "/render/tiles/generated/sligo-townlands/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/sligo-townlands/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/sligo-townlands-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/sligo-townlands-vector-2026-12-12.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/sligo-townlands/metadata.json",
       "style": {
@@ -101626,11 +101647,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/sligo-townlands.fgb",
-      "sourceDatasetLayer": "sligo-townlands",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/sligo-townlands-vector-2026-12-12.labels.geojson",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/sligo-townlands-area-ids-2026-12-12.fgb",
+      "sourceDatasetLayer": "sligo-townlands-area-ids-2026-12-12",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/sligo-townlands-vector-area-ids-2026-12-12.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "GMS_JOB_ID",
@@ -127641,6 +127663,7 @@
       "idProperty": "civ_fid",
       "sourceFile": "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb",
       "sourceDatasetLayer": "DEDs_Ulster_1921",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-ulster-1921-vector-2026-12-12.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
