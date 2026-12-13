@@ -6,6 +6,8 @@ No text of an article is held: a date, a short occupation or an office name, and
 
 Inputs (staged extractions, outside the repository):
   --stage2 / --stage3 / --stage4   core-pdfs-catalogue stage folders (facts.csv, comparison.csv)
+  --stage5                         optional: the stage-5 folder (12 Dec 2026); its facts are taken at high
+                                   confidence only
   --catalogue                      the articles' catalogue (catalogue.sqlite): author, title, journal, volume,
                                    issue, year and DOI of each article
   --records                        a records build (its SQLite file): the persons, their candidacies and the
@@ -415,6 +417,7 @@ def main():
     ap.add_argument('--stage2', required=True)
     ap.add_argument('--stage3', required=True)
     ap.add_argument('--stage4', required=True)
+    ap.add_argument('--stage5', help='the stage-5 extraction (12 Dec 2026): its facts are taken at high confidence only')
     ap.add_argument('--catalogue', required=True)
     ap.add_argument('--records', required=True)
     ap.add_argument('--ip-links', required=True)
@@ -424,7 +427,7 @@ def main():
     a = ap.parse_args()
 
     cat = Catalogue(a.catalogue)
-    all_rows = load_stage(a.stage2, 'stage2') + load_stage(a.stage3, 'stage3') + load_stage(a.stage4, 'stage4')
+    all_rows = load_stage(a.stage2, 'stage2') + load_stage(a.stage3, 'stage3') + load_stage(a.stage4, 'stage4')         + (load_stage(a.stage5, 'stage5') if a.stage5 else [])
     for r in all_rows:
         r['doi_norm'] = (cat.meta.get(r['fname'], {}).get('doi') or r.get('doi') or '').lower()
     ctx = mention_context(all_rows)
@@ -510,6 +513,10 @@ def place_facts(groups, verdicts, held, cat):
                     'heldName': held.name.get(pid, '') if pid else '', 'match': verdict, 'evidence': ev, 'held': ''}
             if not pid:
                 review.append({**base, 'verdict': 'unmatched: ' + verdict})
+                continue
+            if r['stage'] == 'stage5' and r['confidence'] != 'high':
+                # owner's go of 12 Dec 2026: a stage-5 fact below high confidence is listed unless a check settles it
+                review.append({**base, 'verdict': f"listed: {r['confidence'] or 'no'} confidence (stage 5)"})
                 continue
             att = r['attribute']
             if att in ('born', 'died'):
