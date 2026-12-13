@@ -228,7 +228,7 @@ index 49468555dd..a598819838 100644
 --- a/site/apps/elections/views/home.js
 +++ b/site/apps/elections/views/home.js
 @@ -50,3 +50,2 @@ export async function render(root, route, ctx) {
-       <p class="el-lead">${siteNumber(all.length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
+       <p class="el-lead">${siteNumber(countedElections(/** @type {Parameters<typeof countedElections>[0]} */ (/** @type {unknown} */ (all))).length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
 -      <p class="cg-notice cg-notice--warning el-preview">Preview: this app is not yet public. Figures come from the same records as Browse.</p>
      </header>
 diff --git a/site/apps/index.html b/site/apps/index.html

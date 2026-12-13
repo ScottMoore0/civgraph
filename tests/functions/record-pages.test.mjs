@@ -19,21 +19,28 @@ import { candidacyLinks, personBody } from '@civgraph/ui/templates/records/perso
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { ssrMode } from '@civgraph/ui/templates/records/index.js';
+import { groupedYearHero } from '@civgraph/ui/templates/records/grouped-year.js';
 import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SHELL = readFileSync(path.join(ROOT, 'site', 'browse', 'index.html'), 'utf8');
 
+// A round (owner, 13 Dec 2026): no description until the owner writes one; its polls and figures.
 const GROUPED_NI = {
   id: 'ni-local__1946', key: 'ni-local__1946', slug: 'ni-local-1946', entryKind: 'election',
   title: '1946 Northern Ireland local elections',
-  description: 'The council elections held in Northern Ireland in 1946 for which Civgraph holds results.',
   interactiveUrl: '/maps/#electionBody=Northern+Ireland+local+elections&electionDate=1946',
+  roundFigures: { polls: 2, contests: 30, unopposed: 21, candidacies: 75, seats: 51 },
+  councils: [
+    { key: 'antrim-county-council__1946-05-30', body: 'Antrim County Council', date: '1946-05-30', seats: 23, contests: 23, unopposed: 19, candidacies: 27 },
+    { key: 'belfast-county-borough-council__1946-11-15', body: 'Belfast County Borough Council', date: '1946-11-15', seats: 28, contests: 7, unopposed: 2, candidacies: 48 },
+  ],
 };
 const GROUPED_IRELAND = {
   id: 'ireland-local__1911', key: 'ireland-local__1911', slug: 'ireland-local-1911', entryKind: 'election',
-  title: '1911 Irish local elections', description: 'The council elections held in Ireland in 1911.',
+  title: '1911 Irish local elections',
   interactiveUrl: '/maps/#electionBody=Irish+local+elections&electionDate=1911',
+  scopeNote: 'Lists only the councils Civgraph holds in what became Northern Ireland, plus Castleblayney No. 2 Rural District Council.',
 };
 
 export const PERSON = {
@@ -301,14 +308,22 @@ test('a grouped local-election year renders from its card and year file, server-
   assert.ok(body.includes('<title>1946 Northern Ireland local elections – Civgraph</title>'));
   assert.ok(body.includes('<link rel="canonical" href="https://civgraph.net/browse/elections/ni-local-1946">'));
   const year = JSON.parse(readFileSync(path.join(ROOT, 'render/metadata/ni-local/1946.json'), 'utf8'));
-  // Every round links to its own page; the partial ones say so.
-  for (const round of year.rounds) assert.ok(body.includes(`href="/browse/elections/${round.key.replace('__', '-')}"`), round.key);
+  // The card's polls (D1): council, date, seats, contests and those returned unopposed, each
+  // linking to its own page; the round's figures in one line; no description written by code.
+  assert.ok(body.includes('<h2>Polls</h2>'));
+  assert.ok(body.includes('<a href="/browse/elections/antrim-county-council-1946-05-30">Antrim County Council</a>'));
+  assert.ok(body.includes('<td>30 May 1946</td><td class="browse-num">23</td><td class="browse-num">23</td><td class="browse-num">19</td>'));
+  assert.ok(body.includes('2 polls, 30 contests (21 returned unopposed), 75 candidacies, 51 seats.'));
+  assert.ok(!body.includes('browse-description"'), 'no description until the owner writes one');
   assert.match(body, /\d+ council rounds, [\d,]+ contests; \d+ complete, \d+ partial/);
-  // A partial round carries its completeness line (data/elections/round-completeness.json), read
-  // from the year file so the test follows the data as rounds are filled.
+  // Without the card's polls (a card built before them), the year file's rounds, each linked,
+  // a partial one with its completeness line (data/elections/round-completeness.json), read from
+  // the year file so the test follows the data as rounds are filled.
+  const fallback = String(groupedYearHero({ card: { title: GROUPED_NI.title }, yearFile: year }));
+  for (const round of year.rounds) assert.ok(fallback.includes(`href="/browse/elections/${round.key.replace('__', '-')}"`), round.key);
   const partial = year.rounds.find((round) => round.status === 'partial' && round.note);
   assert.ok(partial, 'the 1946 year file has a partial round with a note');
-  assert.ok(body.includes(`(partial: ${partial.note.split('. ')[0]}`), 'a partial round carries its note');
+  assert.ok(fallback.includes(`(partial: ${partial.note.split('. ')[0]}`), 'a partial round carries its note');
   assert.match(body, /Hatched on the map, where results are not available or incomplete: [\d,]+ of [\d,]+ wards and DEDs/);
   assert.ok(body.includes('href="/maps/#electionBody=Northern+Ireland+local+elections&amp;electionDate=1946">Open the year on the map</a>'));
   assert.equal((body.match(/id="browseHero"/g) || []).length, 1);
@@ -318,6 +333,7 @@ test('a grouped local-election year renders from its card and year file, server-
   const text = await before.text();
   assert.ok(text.includes('<h1 class="browse-title">1911 Irish local elections</h1>'));
   assert.ok(text.includes('Council rounds'));
+  assert.ok(text.includes('<p class="browse-note browse-scope-note" role="note">Lists only the councils Civgraph holds in what became Northern Ireland, plus Castleblayney No. 2 Rural District Council.</p>'));
 });
 
 test('a grouped year by its key redirects to its slug; a year that is not there is a 404', async () => {

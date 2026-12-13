@@ -175,7 +175,7 @@ test('a pre-1921 year is the island\'s "Irish local elections", and its earlier 
   await page.waitForFunction(() => window.__civgraphTest2.elections?.niLocal?.active === true, null, { timeout: 60000 });
   const state = await viewState(page);
   expect(state.key).toBe('ireland-local__1911');
-  await expect(page.locator('#electionPaneTitle')).toHaveText('1911 Irish local elections (urban and rural districts)');
+  await expect(page.locator('#electionPaneTitle')).toHaveText('1911 Irish local elections');
   expect(state.hash.replace(/\+/g, ' ')).toContain('electionBody=Irish local elections');
   // The timeline runs on from the island's years into Northern Ireland's.
   const stops = await page.evaluate(() => {
@@ -328,4 +328,28 @@ test("same-named wards of two councils are told apart: Belfast's Victoria is col
   expect(evaluate(hatchMatch, BELFAST_VICTORIA)).toBe(false);
 
   expect(await realResponses()).toEqual([]);
+});
+
+// A round's own page (owner, 13 Dec 2026: a calendar year's council polls are one round, one
+// election): its polls, each with date, seats and contests and a link to the poll's own page,
+// which keeps its address.
+test('the round page lists its polls, and a poll keeps its own page', async ({ page }) => {
+  const round = await page.request.get('/browse/elections/ni-local-1949');
+  test.skip(round.status() !== 200, 'no records build with the round cards here');
+  await page.goto('/browse/elections/ni-local-1949', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('h1').first()).toHaveText('1949 Northern Ireland local elections');
+  const panel = page.locator('section.browse-detail__panel', { has: page.locator('h2', { hasText: /^Polls$/ }) });
+  await expect(panel).toBeVisible({ timeout: 30000 });
+  await expect(panel.locator('thead th')).toHaveText(['Council', 'Date', 'Seats', 'Contests', 'Unopposed']);
+  await expect(panel.locator('tbody tr')).toHaveCount(81);
+  await expect(panel.locator('.browse-round-figures')).toContainText(/^81 polls, [\d,]+ contests \([\d,]+ returned unopposed\), [\d,]+ candidacies, [\d,]+ seats\.$/);
+  const link = panel.locator('tbody tr a').first();
+  const name = (await link.textContent())?.trim();
+  await link.click();
+  await expect(page.locator('h1').first()).toContainText(String(name).replace(/ \(aldermen\)$/, ''), { timeout: 30000 });
+  expect(page.url()).not.toContain('ni-local');
+
+  const before = await page.request.get('/browse/elections/ireland-local-1911');
+  expect(before.status()).toBe(200);
+  expect(await before.text()).toContain('Lists only the councils Civgraph holds in what became Northern Ireland');
 });

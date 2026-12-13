@@ -431,14 +431,26 @@ export function renderElectionRelated(item) {
     ]] : [];
     return renderTablePanel('Parent Election', ['Date', 'Election', 'Interactive layer'], parentRows);
   }
-  // A year of pre-1973 Northern Ireland council elections: its councils, each with its own page.
+  // A round of pre-1973 council elections (a calendar year's polls, one election; owner, 13 Dec
+  // 2026): its polls, each with its own page, date, seats, contests and those returned unopposed.
+  const count = (/** @type {unknown} */ n) => (n === undefined || n === null ? '' : formatNumber(n));
   const councilRows = (item['councils'] || []).map((/** @type {BrowseItem} */ council) => [
-    council['date'] ? formatDate(council['date']) : '',
     council['browseUrl']
-      ? `<a href="#/elections/${encodeURIComponent(slugify(council['key']))}" data-browse-link>${escapeHtml(council['title'] || council['body'] || council['key'])}</a>`
-      : escapeHtml(council['title'] || council['body'] || council['key']),
-    escapeHtml(council['subtitle'] || '')
+      ? `<a href="#/elections/${encodeURIComponent(slugify(council['key']))}" data-browse-link>${escapeHtml(council['body'] || council['title'] || council['key'])}</a>`
+      : escapeHtml(council['body'] || council['title'] || council['key']),
+    council['date'] ? formatDate(council['date']) : '',
+    count(council['seats']),
+    count(council['contests']),
+    Number(council['unopposed']) ? formatNumber(council['unopposed']) : ''
   ]);
+  const figures = /** @type {BrowseItem} */ (item['roundFigures'] || {});
+  const figuresLine = Number(figures['polls']) ? [
+    `${formatNumber(figures['polls'])} ${Number(figures['polls']) === 1 ? 'poll' : 'polls'}`,
+    Number(figures['contests']) ? `${formatNumber(figures['contests'])} ${Number(figures['contests']) === 1 ? 'contest' : 'contests'}${Number(figures['unopposed']) ? ` (${formatNumber(figures['unopposed'])} returned unopposed)` : ''}` : '',
+    Number(figures['candidacies']) ? `${formatNumber(figures['candidacies'])} ${Number(figures['candidacies']) === 1 ? 'candidacy' : 'candidacies'}` : '',
+    Number(figures['seats']) ? `${formatNumber(figures['seats'])} ${Number(figures['seats']) === 1 ? 'seat' : 'seats'}` : ''
+  ].filter(Boolean).join(', ') : '';
+  const roundBefore = `${item['scopeNote'] ? `<p class="browse-note browse-scope-note" role="note">${escapeHtml(item['scopeNote'])}</p>` : ''}${figuresLine ? `<p class="browse-round-figures">${escapeHtml(figuresLine)}.</p>` : ''}`;
   const partyTable = renderPartySummaryTable(normalizeArray(item['partySummary']));
   // The overall result first, then the constituencies in order: "Overall results" used to sit
   // alphabetically between Offaly and Roscommon. A type column said "Constituency Result" on
@@ -453,7 +465,7 @@ export function renderElectionRelated(item) {
   if (councilRows.length) {
     return `
       ${partyTable}
-      ${renderTablePanel('Councils', ['Date', 'Council', 'Areas'], councilRows)}
+      ${renderTablePanel('Polls', ['Council', 'Date', { label: 'Seats', className: 'browse-num' }, { label: 'Contests', className: 'browse-num' }, { label: 'Unopposed', className: 'browse-num' }], councilRows, roundBefore ? { before: roundBefore } : {})}
     `;
   }
   return `

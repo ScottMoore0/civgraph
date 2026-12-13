@@ -76,6 +76,17 @@ test('search: places gather a name across bodies; parties answer to their other 
   assert.deepEqual(searchIndex(index, '   ').places, []);
 });
 
+test('search: a round of pre-1973 council polls is found, by its title or a council, and opens its Browse page', () => {
+  const poll = (/** @type {string} */ slug, /** @type {string} */ body) => ({ key: `${slug}__1949-05-12`, displayTitle: `1949 ${body} election`, body, bodySlug: slug, date: '1949-05-12', year: 1949, kind: 'general' });
+  const index = buildSearchIndex({ elections: [poll('antrim-county-council', 'Antrim County Council'), poll('armagh-county-council', 'Armagh County Council')] });
+  const round = searchIndex(index, '1949 northern ireland local').elections;
+  assert.deepEqual(round.map((e) => [e.key, e.title, e.href]), [['ni-local__1949', '1949 Northern Ireland local elections', '/browse/elections/ni-local-1949']]);
+  // A council's name finds its poll and its round; the poll keeps its own page (no href).
+  const armagh = searchIndex(index, 'armagh county').elections;
+  assert.deepEqual(armagh.map((e) => e.key).sort(), ['armagh-county-council__1949-05-12', 'ni-local__1949']);
+  assert.equal(armagh.find((e) => e.key.startsWith('armagh'))?.href, undefined);
+});
+
 test('search: people are kept when their name answers, best match then most elected first', () => {
   const people = [
     { id: '1', slug: 'naomi-longford-1', type: 'person', title: 'Naomi Longford', name: 'Naomi Longford', browseUrl: '', totals: { elected: 9 } },
