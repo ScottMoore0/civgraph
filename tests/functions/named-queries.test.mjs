@@ -274,8 +274,18 @@ test('no Function file outside the named queries holds a whole SQL statement', (
 
 test('the stats figures are named queries, one per figure /_api/stats answers', async () => {
   const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
-  assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities']);
-  for (const sql of Object.values(STATS)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
+  // The elections by type (w53-display-fixes, owner 13 Dec 2026): counts of r_elections by
+  // contest_type and kind, the split build-site-stats.mjs makes (core's election-type-counts.mjs).
+  assert.deepEqual(Object.keys(STATS), ['elections', 'generalElections', 'byElections', 'recallPetitions', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities']);
+  for (const sql of Object.values(STATS)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+( WHERE (contest_type|kind) = '[a-z-]+'( AND kind = '[a-z-]+')?)?$/);
+  // They prepare on the table as the schema writes it.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(createTableSql(TABLE.r_elections));
+    for (const key of ['elections', 'generalElections', 'byElections', 'recallPetitions']) assert.equal(db.prepare(STATS[key]).get().n, 0, key);
+  } finally { db.close(); }
 });
 
 test('the Browse entity and link queries prepare on their tables as the schema writes them', async () => {

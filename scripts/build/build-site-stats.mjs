@@ -41,6 +41,15 @@
  *                      catalogue shows, each drawn on a boundary map.
  *   maps to be added   (opt-in, the About page) the maps the catalogue lists as still to
  *                      be added and does not show as maps.
+ *   general elections, by-elections, recall petitions
+ *                      (opt-in, the About page; owner, 13 Dec 2026) the elections counted
+ *                      above, split by contestType and kind (electionTypeCounts,
+ *                      packages/core/src/election-type-counts.mjs): a recall petition is
+ *                      apart though its kind is "by-election". Referendums, party ballots and
+ *                      the 1801 union roll are in the elections total and in none of the three.
+ *                      SEAM: `electionHeads` are the election files; where the elections are
+ *                      counted as listed (a round of council polls one election), the split is
+ *                      of those entries instead, so the three add up with the rest to the total.
  *   election contests  one constituency in one election -- a `results[]` entry. NOT
  *                      the 281 election events, which is a different (smaller) claim.
  *   candidacies        one person standing in one contest -- a `results[].candidates[]`
@@ -63,6 +72,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, GRAPH_DIR } from '@civgraph/loader/paths.mjs';
 import { catalogueMapIds, catalogueStatisticIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
+import { electionTypeCounts } from '@civgraph/core/election-type-counts.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/database/site-stats.json');
@@ -121,15 +131,27 @@ if (!existsSync(electionDirFull)) fail(`${ELECTION_DIR} does not exist, so conte
 let contests = 0;
 let candidacies = 0;
 let electionFiles = 0;
+/** What each election file is counted by (electionTypeCounts reads these). @type {Record<string, unknown>[]} */
+const electionHeads = [];
 for (const file of readdirSync(electionDirFull).filter((f) => f.endsWith('.json'))) {
   const election = readJson(path.join(ELECTION_DIR, file));
   electionFiles += 1;
+  const { key, body, bodySlug, bodyGroup, date, kind, contestType } = election;
+  electionHeads.push({ key, body, bodySlug, bodyGroup, date, kind, contestType });
   for (const result of election.results || []) {
     contests += 1;
     candidacies += (result.candidates || []).length;
   }
 }
 if (electionFiles === 0) fail(`${ELECTION_DIR} holds no election files.`);
+// The elections by type (owner, 13 Dec 2026): of the same entries the elections figure counts.
+/** @type {import('@civgraph/core/election-type-counts.mjs').ElectionTypeCounts} */
+let electionTypes;
+try {
+  electionTypes = electionTypeCounts(electionHeads);
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+}
 
 const browseIndex = readJson(path.join(BROWSE_DIR, 'index.json'));
 // The graph is the ONE input this does not insist on.
@@ -159,6 +181,9 @@ const stats = {
   cataloguedSources: sources.total,
   // Opt-in figures: stated on some pages, not all. See CORE_KEYS.
   elections: electionFiles,
+  generalElections: electionTypes.generalElections,
+  byElections: electionTypes.byElections,
+  recallPetitions: electionTypes.recallPetitions,
   mapsToBeAdded,
   statistics,
   catalogueEntries: (catalogue.maps || []).length,
@@ -195,6 +220,9 @@ const LABELS = {
   scannedBooks: 'scanned books',
   cataloguedSources: 'catalogued sources',
   elections: 'elections',
+  generalElections: 'general elections',
+  byElections: 'by-elections',
+  recallPetitions: 'recall petitions',
   mapsToBeAdded: 'maps to be added',
   statistics: 'statistics',
   catalogueEntries: 'catalogue entries',
@@ -214,7 +242,10 @@ const PROVENANCE = {
   people: 'data/browse/persons.json :: total',
   scannedBooks: 'data/database/books.json :: books[]',
   cataloguedSources: 'data/browse/sources.json :: total',
-  elections: `${ELECTION_DIR}/*.json :: file count`,
+  elections: `${ELECTION_DIR}/*.json :: file count (by type: ${electionTypes.generalElections} general, ${electionTypes.byElections} by-elections, ${electionTypes.recallPetitions} recall petitions, ${Object.entries(electionTypes.others).map(([type, n]) => `${n} ${type}`).join(', ') || 'nothing else'})`,
+  generalElections: `${ELECTION_DIR}/*.json :: contestType "election", kind "general" (electionTypeCounts, packages/core/src/election-type-counts.mjs)`,
+  byElections: `${ELECTION_DIR}/*.json :: contestType "election", kind "by-election" (electionTypeCounts)`,
+  recallPetitions: `${ELECTION_DIR}/*.json :: contestType "recall-petition" (electionTypeCounts)`,
   catalogueEntries: 'data/database/maps.json :: maps[]',
   renderedLayers: 'render/metadata/maps-test.json :: layers[]',
   proniRecords: 'data/browse/index.json :: counts.proni',

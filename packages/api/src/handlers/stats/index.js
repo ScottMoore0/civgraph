@@ -3,7 +3,8 @@
  * page can state them from the database (data design phase 2; the committed figures stay until
  * phase 4 moves the pages over).
  *
- *   GET /_api/stats -> { elections, electionContests, candidacies, people, cataloguedSources,
+ *   GET /_api/stats -> { elections, generalElections, byElections, recallPetitions,
+ *                        electionContests, candidacies, people, cataloguedSources,
  *                        parties, registerEntries, divisions, graphEntities, version }
  */
 import { cachedJson, datasetState, jsonResponse } from '../_records.js';
@@ -12,7 +13,7 @@ import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { STATS } from '../../queries/stats.js';
 
-const VERSION = 'stats-1';
+const VERSION = 'stats-2'; // stats-2: the elections by type (w53-display-fixes)
 
 /** @param {import('../../types.js').ApiContext} context */
 export async function onRequestGet(context) {
