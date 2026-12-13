@@ -174,14 +174,18 @@ class Lifespans:
         pages = strong or [p for p, _ in reached.values()]
         if len({p['member'] for p in pages}) > 1:
             pages = []
+        ref = self.reference.get(str(person_id)) if person_id is not None else None
         if pages:
             born = died = None
             for p in pages:
                 born, died = _preciser(born, p.get('born')), _preciser(died, p.get('died'))
+            # a reference date settled against HoP (preferOver + hopGives) replaces HoP's, as on the page
+            over = {f: (ref or {}).get(f) for f in ('born', 'died')
+                    if (ref or {}).get(f) and ((ref.get('preferOver') or {}).get(f)) and ((ref.get('hopGives') or {}).get(f))}
+            born, died = over.get('born', born), over.get('died', died)
             return {'born': born, 'died': died, 'source': 'History of Parliament'} if born or died else None
         q = self.qids(official_ids)
         wd = self.wikidata.get(next(iter(q))) or {} if len(q) == 1 else {}
-        ref = self.reference.get(str(person_id)) if person_id is not None else None
         out = {}
         for field in ('born', 'died'):
             r = (ref or {}).get(field)

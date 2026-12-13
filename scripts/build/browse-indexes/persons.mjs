@@ -454,20 +454,27 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const r = referenceDates.people?.[personId];
     const work = r && referenceDates.sources?.[r.source];
     if (!r?.[field] || !work) return null;
-    const page = String(r.pages?.[field] || r.page);
-    // a journal article's work names its DOI (the journal-person-facts import)
-    const book = `${work.title} (${[work.edition, work.year].filter(Boolean).join(', ')}), ${/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`}${work.doi ? `, doi:${work.doi}` : ''}`;
+    const page = String(r.pages?.[field] || r.page || '');
+    // a journal article's work names its DOI (the journal-person-facts import); an online work
+    // without pages (History of Parliament's biographies) names the entry and its address instead
+    const at = page ? (/[-–]/.test(page) ? `pp. ${page.replace('-', '–')}` : `p. ${page}`) : [r.entry, r.url].filter(Boolean).join(', ');
+    const edition = [work.edition, work.year].filter(Boolean).join(', ');
+    const book = `${work.title}${edition ? ` (${edition})` : ''}${at ? `, ${at}` : ''}${work.doi ? `, doi:${work.doi}` : ''}`;
     // Elliott & Flackes dates are added only where a second source gives the same date
     // (checkedAgainst); where the book is wrong (bookGives), the second sources are the
     // citation and the book's reading is named beside them.
     const checked = (r.checkedAgainst?.[field] || []).map((/** @type {{ title: string }} */ c) => c.title);
-    const source = r.bookGives?.[field]
+    const cited = r.bookGives?.[field]
       ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
       : [book, ...checked].join('; ');
+    // A date the owner settled against History of Parliament (hopGives, with preferOver) is shown in
+    // place of HoP's, and HoP's reading is named beside it (Duigenan: HoP "?1737", owner 12 Dec 2026).
+    const overHop = Boolean(r.preferOver?.[field] && r.hopGives?.[field]);
+    const source = overHop ? `${cited} (History of Parliament gives ${r.hopGives[field]})` : cited;
     // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
     // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
     const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
-    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), approx: Boolean(r.approx?.[field]), approxTo, source };
+    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), overHop, approx: Boolean(r.approx?.[field]), approxTo, source };
   };
   const officialProfiles = (/** @type {Set<string>} */ ids, /** @type {string} */ personId) => {
     const out = [];
@@ -548,8 +555,9 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     else lifeCitationCounts.unreferenced += 1;
     return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
   };
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, approx?: boolean, approxTo?: string | undefined, source: string } | null} */ reference, /** @type {string} */ field) => {
-    if (hop.length) return {};
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, overHop?: boolean, approx?: boolean, approxTo?: string | undefined, source: string } | null} */ reference, /** @type {string} */ field) => {
+    // History of Parliament's date stands, unless a reference date settled against it replaces it.
+    if (hop.length && !reference?.overHop) return {};
     const wikidata = official.life?.[field];
     if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.approx ? { [`${field}Approx`]: true } : {}), ...(reference.approxTo ? { [`${field}ApproxTo`]: reference.approxTo } : {}) };
     // wikidata was read from official.life; a date given there with its own source keeps it.
