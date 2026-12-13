@@ -123,6 +123,10 @@ export function checkElectionBodies(registry) {
     const froms = (body.geography || []).map((rule) => rule.from);
     if (new Set(froms).size !== froms.length) errors.push(`${body.id}: two geography rules start on one date`);
   }
+  // One short name a body: a described body carries its own shortLabel, never a shortLabels row too.
+  for (const id of Object.keys(registry.shortLabels?.labels || {})) {
+    if (seen.has(id)) errors.push(`shortLabels: ${id} is a described body; give it a shortLabel there`);
+  }
   const { groups } = registry;
   const shelfIds = groups.catalogueShelves.map((shelf) => shelf.id);
   if (new Set(shelfIds).size !== shelfIds.length) errors.push('groups.catalogueShelves: a shelf id is listed twice');
@@ -204,6 +208,21 @@ export function partyCharts(registry) {
  */
 export function partyChartOf(registry, bodyPrefix) {
   return firstGroup(partyCharts(registry), bodyPrefix);
+}
+
+/**
+ * Every body's short name, by the body slug of its election keys: a described body's shortLabel,
+ * then the registry's shortLabels for the bodies it does not describe yet (no slug is in both:
+ * registries-election-bodies.test.mjs). The catalogue's Elections rows and the person pages'
+ * electoral career tables read it (the body-short-labels browser slice).
+ * @param {ElectionBodiesRegistry} registry
+ * @returns {Record<string, string>}
+ */
+export function bodyShortLabels(registry) {
+  return {
+    ...Object.fromEntries(registry.bodies.filter((body) => body.shortLabel).map((body) => [body.id, /** @type {string} */ (body.shortLabel)])),
+    ...(registry.shortLabels?.labels || {}),
+  };
 }
 
 /**

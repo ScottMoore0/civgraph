@@ -13,6 +13,20 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/body" }
     },
+    "shortLabels": {
+      "type": "object",
+      "description": "The short names of the bodies the registry does not describe yet, by body slug (a described body carries its own shortLabel; no slug is in both): with them, one table of short body names (election-bodies.mjs bodyShortLabels).",
+      "required": ["description", "labels"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "labels": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/slug" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "groups": {
       "type": "object",
       "description": "How the site groups the bodies (the registry's description says where each list is read).",
@@ -216,7 +230,7 @@
         "officialName": { "type": "string", "minLength": 1 },
         "jurisdiction": { "enum": ["ireland", "northern-ireland", "island"] },
         "typeLabel": { "type": "string", "minLength": 1, "description": "The kind of election, as the map app's candidate and party pages label it." },
-        "shortLabel": { "type": "string", "minLength": 1, "description": "The body on a catalogue Elections row." },
+        "shortLabel": { "type": "string", "minLength": 1, "description": "The body's short name: on a catalogue Elections row and in a person page's electoral career table (election-bodies.mjs bodyShortLabels)." },
         "shelf": { "$ref": "#/$defs/slug", "description": "The catalogue's Elections shelf (src/catalogue/view-elections.js BODY_GROUPS id)." },
         "searchTerms": { "type": "string", "minLength": 1, "description": "Words the catalogue search matches the body's elections by." },
         "title": { "type": "string", "pattern": "\\{year\\}", "description": "An election's title; {year} is its year." },

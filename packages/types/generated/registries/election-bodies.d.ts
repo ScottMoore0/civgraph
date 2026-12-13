@@ -7,6 +7,13 @@ export interface ElectionBodiesRegistry {
   schemaVersion: 1;
   description: string;
   bodies: Body[];
+  /** The short names of the bodies the registry does not describe yet, by body slug (a described body carries its own shortLabel; no slug is in both): with them, one table of short body names (election-bodies.mjs bodyShortLabels). */
+  shortLabels?: {
+    description: string;
+    labels: {
+      [key: string]: string;
+    };
+  };
   /** How the site groups the bodies (the registry's description says where each list is read). */
   groups: {
     description: string;
@@ -119,7 +126,7 @@ export interface Body {
   jurisdiction: "ireland" | "northern-ireland" | "island";
   /** The kind of election, as the map app's candidate and party pages label it. */
   typeLabel?: string;
-  /** The body on a catalogue Elections row. */
+  /** The body's short name: on a catalogue Elections row and in a person page's electoral career table (election-bodies.mjs bodyShortLabels). */
   shortLabel?: string;
   /** The catalogue's Elections shelf (src/catalogue/view-elections.js BODY_GROUPS id). */
   shelf?: Slug;

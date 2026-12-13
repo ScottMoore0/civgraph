@@ -32,6 +32,8 @@
  *   statuses.json        packages/core/src/election-domain.mjs (statusKind, RG-01),
  *                        packages/map/app/ni-local-view.js (round badges, missing rounds, contests: RG-02, RG-03)
  *   layer-types.json     packages/map/src/renderer/map-controller.js (the behaviour flags' source types)
+ *   body-short-labels.json  every body's short name by slug: src/catalogue/view-elections.js (BODY_SHORT),
+ *                        packages/ui/src/templates/records/person.js (the electoral career table)
  *   election-bodies.json src/catalogue/view-elections.js and search.js (row label, shelf, search words),
  *                        packages/map/src/app/helpers.mjs (an election's kind): by body id
  *   election-types.json  site/apps/elections/lib/format.js (systemName), site/browse/list-render.js (the Type
@@ -57,7 +59,7 @@ import { loadRegistry, REPO_ROOT } from '../index.mjs';
 import { electionColoursById } from '../party-resolver.mjs';
 import { bodySlugsWithFlag, catalogueBodyAliases, catalogueCouncilNames, niLocalGroupSlugs } from '../councils.mjs';
 import { typesWithBehaviour } from '../layers.mjs';
-import { browserElectionBodies, catalogueShelves } from '../election-bodies.mjs';
+import { bodyShortLabels, browserElectionBodies, catalogueShelves } from '../election-bodies.mjs';
 import { browserElectionTypes } from '../election-types.mjs';
 import { browserColours } from '../colours.mjs';
 import { browserCatalogueKinds } from '../catalogue-kinds.mjs';
@@ -121,9 +123,9 @@ export function browserSlices(root = REPO_ROOT) {
       electionsById: electionColoursById(/** @type {Parameters<typeof electionColoursById>[0]} */ (/** @type {unknown} */ (parties))),
       mapLocal: parties.palettes.mapLocal.map(({ party, colour }) => [party, colour]),
       mapRoi: parties.palettes.mapRoi.map(({ party, colour }) => [party, colour]),
+      mapFill: (parties.palettes.mapFill || []).map(({ party, colour }) => [party, colour]),
       viewer: parties.palettes.viewer.map(({ party, colour }) => [party, colour]),
       neutral: parties.palettes.neutral,
-      mapFill: (parties.palettes.mapFill || []).map(({ party, colour }) => [party, colour]),
       placeholders: [...parties.palettes.placeholders]
     },
     // The fixed colours by palette and role (data/registries/colours.json): one slice, as the map app,
@@ -147,6 +149,9 @@ export function browserSlices(root = REPO_ROOT) {
       behaviour: Object.fromEntries(Object.keys(layers.behaviourFlags).map((flag) => [flag, typesWithBehaviour(layers, flag)]))
     },
     'election-bodies.json': browserElectionBodies(electionBodies),
+    // Every body's short name by body slug (the described bodies' shortLabel and the registry's
+    // shortLabels), apart from election-bodies.json, which is keyed by the bodies it describes.
+    'body-short-labels.json': bodyShortLabels(electionBodies),
     // How the bodies are grouped (election-bodies groups), apart from election-bodies.json, which is
     // keyed by body: the catalogue's shelves with every body on each, the Elections home page's groups
     // and the map app's election-history groups, each placed by body-groups.mjs.

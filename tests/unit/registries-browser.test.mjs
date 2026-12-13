@@ -18,7 +18,7 @@ const read = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 test('registries/browser: every slice matches a fresh build from data/registries', () => {
   assert.deepEqual(staleSlices(), [], 'run node packages/registries/src/browser/build.mjs');
   const slices = browserSlices();
-  assert.deepEqual(Object.keys(slices), ['councils.json', 'council-search.json', 'parties.json', 'party-palettes.json', 'colours.json', 'statuses.json', 'layer-types.json', 'election-bodies.json', 'election-groups.json', 'election-types.json', 'catalogue-kinds.json', 'providers.json', 'source-kinds.json', 'election-context.json', 'sitting-members.json', 'gender-statutes.json']);
+  assert.deepEqual(Object.keys(slices), ['councils.json', 'council-search.json', 'parties.json', 'party-palettes.json', 'colours.json', 'statuses.json', 'layer-types.json', 'election-bodies.json', 'body-short-labels.json', 'election-groups.json', 'election-types.json', 'catalogue-kinds.json', 'providers.json', 'source-kinds.json', 'election-context.json', 'sitting-members.json', 'gender-statutes.json']);
   for (const [file, slice] of Object.entries(slices)) assert.equal(read(`packages/registries/src/browser/${file}`), sliceText(slice), file);
 });
 
@@ -30,7 +30,7 @@ test('registries/browser: each reader imports its slice statically, through its 
     'packages/core/src/election-domain.mjs': '../../registries/src/browser/statuses.mjs',
     'packages/map/app/ni-local-view.js': '../../registries/src/browser/statuses.mjs',
     'packages/map/src/renderer/map-controller.js': '../../../registries/src/browser/layer-types.mjs',
-    'packages/map/src/catalogue/view-elections.js': '../../../registries/src/browser/election-bodies.mjs',
+    'packages/map/src/catalogue/view-elections.js': '../../../registries/src/browser/body-short-labels.mjs',
     'packages/map/src/app/helpers.mjs': '../../../registries/src/browser/election-bodies.mjs'
   };
   for (const [file, spec] of Object.entries(readers)) {
@@ -84,6 +84,10 @@ test('registries/browser: the catalogue shelves and labels the registries give (
   assert.equal(BODY_SHORT['ireland-local'], 'Irish local');
   assert.equal(groupOfBody('ireland-local'), 'irish-local');
   assert.equal(BODY_SHORT['local-government'], 'NI local');
+  // One table of short body names since w53-display-fixes (owner, 13 Dec 2026): the registry's, not
+  // the catalogue's own; Westminster's row reads "UK House of Commons", as the person pages say it.
+  assert.equal(BODY_SHORT['house-of-commons-of-the-united-kingdom'], 'UK House of Commons');
+  assert.equal(BODY_SHORT['dail-eireann'], 'Dáil');
 });
 
 test('registries/browser: the party palettes are the tables the code held (12 Nov 2026, rf8-registries)', async () => {

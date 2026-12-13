@@ -32,6 +32,7 @@
    "id": "ireland-president",
    "name": "President of Ireland",
    "jurisdiction": "ireland",
+   "shortLabel": "Presidential",
    "areaResults": {
     "dir": "data/elections/president-constituency-results",
     "modeId": "areas",
@@ -79,6 +80,7 @@
    "id": "dail-eireann",
    "name": "Dáil Éireann",
    "jurisdiction": "ireland",
+   "shortLabel": "Dáil",
    "titlesByDate": {
     "1918-12-14": "1918 UK general election in Ireland (First Dáil)",
     "1921-05-24": "1921 Southern Ireland general election (Second Dáil)"
@@ -875,6 +877,23 @@
     "Referendum",
     "Other"
    ]
+  }
+ },
+ "shortLabels": {
+  "description": "The short name of each body the registry does not yet describe (a body it describes carries its own shortLabel), by the body slug of its election keys: one table with the bodies' shortLabel (packages/registries/src/election-bodies.mjs bodyShortLabels), read by the catalogue's Elections rows (packages/map/src/catalogue/view-elections.js BODY_SHORT) and the person pages' electoral career tables (packages/ui/src/templates/records/person.js), which show the full name on hover. Moved out of view-elections.js BODY_SHORT (w53-display-fixes, owner 13 Dec 2026); the Westminster row became 'UK House of Commons' then. local-government and ni-local-elections are the NI councils filed under one slug each (the pre-1973 rounds one entry a year, packages/map/src/ni-local-groups.mjs); irish-local-elections the island's council elections of a year before 1921.",
+  "labels": {
+   "house-of-commons-of-the-united-kingdom": "UK House of Commons",
+   "northern-ireland-assembly": "NI Assembly",
+   "parliament-of-northern-ireland": "NI Parliament",
+   "local-government": "NI local",
+   "ni-local-elections": "NI local",
+   "irish-local-elections": "Irish local",
+   "european-parliament": "European (NI)",
+   "ireland-referendum": "Referendum",
+   "ireland-european": "European (Ireland)",
+   "northern-ireland-constitutional-convention": "NI Convention",
+   "northern-ireland-forum-for-political-dialogue": "NI Forum",
+   "northern-ireland-referendum": "Referendum (NI)"
   }
  }
 }
