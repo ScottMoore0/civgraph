@@ -38,6 +38,15 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 WEB_CHECKED = os.path.join(ROOT, 'data', 'elections', 'web-checked-sources.json')
 BATCH = 'journal-figures-2026-12-12'
 ACCESSED = '2026-12-12'
+BATCH5 = 'journal-figures-2026-12-13'
+ACCESSED5 = '2026-12-13'
+# stage-5 review verdicts whose rows are not compared (listed in the stage-5 conflicts.md for the owner)
+SET_ASIDE = {'extraction error', 'definitional', 'genuine disagreement', 'held error (probable)', 'genuine disagreement (date)'}
+# Irish Political Studies 32 (2017), the Northern Ireland data yearbook for 2016: the winners and the seats per
+# constituency it prints under the Assembly election of 5 May 2016 are those of 2 March 2017 (stage-5 review);
+# they are compared with the 2017 election, re-dated
+REDATE = {'10.1080/07907184.2017.1375712': ('northern-ireland-assembly__2016-05-05', 'northern-ireland-assembly__2017-03-02',
+                                            '2017-03-02', '2017 Assembly election')}
 FILE_PREFIX = 'data/elections-source/data/elections/'
 # statuses the staging comparison gave; 'conflicts' were reviewed in the core-pdfs batches already
 CHECKED_STATUSES = ('agrees', 'held_unchecked', 'new')
@@ -66,7 +75,12 @@ PARTY = [
     ('nilp', r'(nilp|ni labour|northern ireland labour( party)?|labour party of northern ireland)'),
     ('iip', r'(iip|irish independence party)'), ('nlp', r'(natural law( party)?)'),
     ('con', r'(conservative|conservatives|tory|tories)'), ('lib', r'(liberal|liberals|whig|whigs)'),
-    ('hr', r'(home rule|home rulers?)'), ('yes', r'yes'), ('no', r'no'),
+    ('hr', r'(home rule|home rulers?)'), ('yes', r'(yes|for)'), ('no', r'(no|against)'),
+    # added for stage 5 (13 Dec 2026): the newer parties and the 2016 EU referendum's sides
+    ('tuv', r'(tuv|traditional unionist voice)'), ('ukip', r'(ukip|uk independence party)'),
+    ('pbp', r'(pbp|people before profit( alliance)?)'), ('solpbp', r'(solidarity-? ?pbp|solidarity-? ?people before profit)'),
+    ('socdem', r'social democrats'), ('aontu', r'aontu'), ('renua', r'renua( ireland)?'), ('ni21', r'ni21'),
+    ('ddi', r'direct democracy( ireland)?'), ('remain', r'remain'), ('leave', r'leave'),
 ]
 # independents and "others" are grouped differently by every author, so they are not compared
 ALL_PARTIES = {'all', 'total', 'all parties', 'all candidates', ''}
@@ -312,26 +326,41 @@ def load(folder, stage):
     for c in csv.DictReader(open(os.path.join(folder, 'comparison.csv'), encoding='utf-8-sig')):
         r = facts.get(c['fact_id'])
         if r and r['fact_type'] in ('election_candidate', 'election_aggregate'):
-            yield dict(r, stage=stage, status=status_of(c), reason=c.get('reason') or '')
+            yield dict(r, stage=stage, status=status_of(c), reason=c.get('reason') or '', verdict=c.get('verdict') or '')
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--stage2', required=True)
-    ap.add_argument('--stage4', required=True)
-    ap.add_argument('--catalogue', required=True)
-    ap.add_argument('--records', required=True)
-    ap.add_argument('--report', required=True)
-    ap.add_argument('--write', action='store_true')
-    a = ap.parse_args()
-    records = Records(a.records)
-    cat = Catalogue(a.catalogue)
-    review, per_file = [], collections.defaultdict(lambda: {'agree': [], 'differ': [], 'scope': 'this contest', 'pages': set()})
-    counts = collections.Counter()
-    for row in [*load(a.stage2, 'stage2'), *load(a.stage4, 'stage4')]:
+def redate(row):
+    """A stage-5 row of REDATE's yearbook that the review found to be the 2017 election: compared as that."""
+    fix = REDATE.get((row.get('doi') or '').lower())
+    if not fix or row['verdict'] != 'extraction error' or row['date'][:10] != fix[0].split('__')[1]:
+        return None
+    old, new, date, election = fix
+    return dict(row, date=date, election=election, reason=new, status='new', verdict='re-dated',
+                redated=f'printed under {old}; the review found it to be {new}')
+
+
+def stage5_rows(folder):
+    """(rows to compare, rows set aside with why) of the stage-5 extraction."""
+    keep, aside = [], []
+    for row in load(folder, 'stage5'):
+        again = redate(row)
+        if again:
+            keep.append(again)
+        elif row['verdict'] in SET_ASIDE:
+            aside.append((row, 'set aside by the stage-5 review: ' + row['verdict']))
+        elif row['confidence'] == 'low':
+            aside.append((row, 'low confidence'))
+        else:
+            keep.append(row)
+    return keep, aside
+
+
+def compare_rows(rows, records, cat, review, per_file, counts, batch):
+    """Compare each row with the held contests; gather the figures per (article, file, scope)."""
+    for row in rows:
         kind = 'candidate' if row['fact_type'] == 'election_candidate' else 'aggregate'
         if row['status'] not in CHECKED_STATUSES:
-            counts[(kind, 'already reviewed' if row['status'] == 'conflicts' else row['status'] or 'no status')] += 1
+            counts[(batch, kind, 'already reviewed' if row['status'] == 'conflicts' else row['status'] or 'no status')] += 1
             continue
         rkey = reason_key(row['reason'])
         files, figs, why, scope = [], None, None, 'this contest'
@@ -364,10 +393,10 @@ def main():
             verdict = 'agrees'
         else:
             verdict = 'differs'
-        counts[(kind, verdict)] += 1
+        counts[(batch, kind, verdict)] += 1
         w = cat.work(row['fname'], row.get('doi'))
         review.append({'fact_id': row['fact_id'], 'type': kind, 'stage_status': row['status'], 'verdict': verdict,
-                       'reason': why or '', 'election': row['election'], 'date': row['date'],
+                       'reason': '; '.join(x for x in (why, row.get('redated')) if x), 'election': row['election'], 'date': row['date'],
                        'area': row['area'] or row['constituency'], 'party_or_candidate': row['party'] if kind == 'aggregate' else row['candidate'],
                        'figures': '; '.join(f"{f[0]}: ours {fmt(f[1])}, article {fmt(f[2])}{'' if f[3] else ' (differs)'}" for f in figs or []),
                        'files': ' '.join(files[:3]) + (f' (+{len(files) - 3})' if len(files) > 3 else ''),
@@ -384,19 +413,56 @@ def main():
                 slot['pages'].add(page)
             for fig in figs:
                 (slot['agree'] if fig[3] else slot['differ']).append((kind, fig[0], label, fig[2]))
-    out = build_records(per_file, cat)
+
+
+def new_slots():
+    return collections.defaultdict(lambda: {'agree': [], 'differ': [], 'scope': 'this contest', 'pages': set()})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--stage2', required=True)
+    ap.add_argument('--stage4', required=True)
+    ap.add_argument('--stage5', help='the stage-5 extraction (facts.csv, comparison.csv with the review verdicts): its own batch')
+    ap.add_argument('--catalogue', required=True)
+    ap.add_argument('--records', required=True)
+    ap.add_argument('--report', required=True)
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    records = Records(a.records)
+    cat = Catalogue(a.catalogue)
+    review, counts = [], collections.Counter()
+    per_file = new_slots()
+    compare_rows([*load(a.stage2, 'stage2'), *load(a.stage4, 'stage4')], records, cat, review, per_file, counts, BATCH)
+    out = build_records(per_file, cat, BATCH, ACCESSED, (BATCH, BATCH5))
+    out5, review5 = [], []
+    if a.stage5:
+        keep, aside = stage5_rows(a.stage5)
+        per5 = new_slots()
+        compare_rows(keep, records, cat, review5, per5, counts, BATCH5)
+        for row, why in aside:
+            kind = 'candidate' if row['fact_type'] == 'election_candidate' else 'aggregate'
+            counts[(BATCH5, kind, 'set aside')] += 1
+            review5.append({'fact_id': row['fact_id'], 'type': kind, 'stage_status': row['status'], 'verdict': 'set aside', 'reason': why,
+                            'election': row['election'], 'date': row['date'], 'area': row['area'] or row['constituency'],
+                            'party_or_candidate': row['party'] if kind == 'aggregate' else row['candidate'], 'figures': '', 'files': '',
+                            'citation': ''})
+        out5 = build_records(per5, cat, BATCH5, ACCESSED5, (BATCH5,), {(r['url'], r['file']) for r in out})
     os.makedirs(a.report, exist_ok=True)
-    with open(os.path.join(a.report, 'election-figures-review.csv'), 'w', encoding='utf-8', newline='') as fh:
-        wr = csv.DictWriter(fh, fieldnames=list(review[0].keys()))
-        wr.writeheader()
-        wr.writerows(sorted(review, key=lambda r: (r['verdict'] != 'differs', r['type'], r['fact_id'])))
+    for name, rows in (('election-figures-review.csv', review), ('election-figures-review-stage5.csv', review5)):
+        if not rows:
+            continue
+        with open(os.path.join(a.report, name), 'w', encoding='utf-8', newline='') as fh:
+            wr = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            wr.writeheader()
+            wr.writerows(sorted(rows, key=lambda r: (r['verdict'] != 'differs', r['type'], r['fact_id'])))
     for k, v in sorted(counts.items()):
-        print(f'{k[0]:9} {k[1]:20} {v}')
-    print(f'records: {len(out)} ({sum(r["scope"] == "this election" for r in out)} for a whole election), '
-          f'{len({r["url"] for r in out})} articles; pairs left out for a differing figure: '
-          f'{sum(1 for s in per_file.values() if s["differ"] and s["agree"])}')
+        print(f'{k[0]} {k[1]:9} {k[2]:20} {v}')
+    for batch, recs in ((BATCH, out), (BATCH5, out5)):
+        print(f'{batch}: {len(recs)} records ({sum(r["scope"] == "this election" for r in recs)} for a whole election), '
+              f'{len({r["url"] for r in recs})} articles')
     if a.write:
-        write(out)
+        write(out, out5 if a.stage5 else None)
 
 
 def fmt(x):
@@ -407,12 +473,13 @@ def fmt(x):
     return f'{x:,}' if isinstance(x, int) else str(x)
 
 
-def build_records(per_file, cat):
-    """One record per article and contest file where every figure compared agrees."""
-    have = set()
+def build_records(per_file, cat, batch, accessed, own_batches, also=()):
+    """One record per article and contest file where every figure compared agrees (none where another batch,
+    or the pairs in also, already cite the article for the file)."""
+    have = set(also)
     if os.path.exists(WEB_CHECKED):
         for r in json.load(open(WEB_CHECKED, encoding='utf-8'))['records']:
-            if r.get('batch') != BATCH:
+            if r.get('batch') not in own_batches:
                 have.add((r.get('url'), r.get('file')))
     out = []
     for (doi, f, _), s in sorted(per_file.items(), key=lambda kv: (kv[0][1], kv[0][0], kv[0][2])):
@@ -424,10 +491,10 @@ def build_records(per_file, cat):
         at = f", at {'pp.' if len(pages) > 1 or '-' in ''.join(pages) else 'p.'} {', '.join(p.replace('-', '–') for p in pages)}" if pages else ''
         span = f", pp. {w['pages'].replace('-', '–')}" if w['pages'] else ''
         compared = sorted({compared_name(k, fig) for k, fig, _, _ in s['agree']})
-        out.append({'batch': BATCH, 'file': f,
+        out.append({'batch': batch, 'file': f,
                     'title': f"{w['author']}, {journal_title(w)} ({w['year']}){span}{at} (doi:{doi})",
                     'publisher': w['journal'], 'url': url, 'kind': 'academic', 'scope': s['scope'], 'checked': True,
-                    'compared': compared, 'disagreements': [], 'check': check_note(s['agree'], s['scope']), 'accessed': ACCESSED})
+                    'compared': compared, 'disagreements': [], 'check': check_note(s['agree'], s['scope']), 'accessed': accessed})
     return out
 
 
@@ -449,20 +516,38 @@ def check_note(agree, scope):
     return head + body + '.'
 
 
-def write(out):
+NOTES = {
+    BATCH: ("Figures in the owner's journal articles (the core-PDFs extraction, stages 2 and 4) compared "
+            'mechanically with the held contests on 12 Dec 2026: candidates\' votes and who was elected, and '
+            "parties' votes, shares, seats and candidates by contest or for the whole election. A record is "
+            'written only where every figure the article gives for that contest agrees; figures that differ '
+            'are listed for the owner and change nothing. Subscription works: cited by author, title, journal, '
+            'volume, year, page and DOI; figures only.'),
+    BATCH5: ("Figures in 100 more of the owner's journal articles (the core-PDFs extraction, stage 5, 12 Dec 2026) "
+             'compared mechanically with the held contests on 13 Dec 2026, as in journal-figures-2026-12-12; rows '
+             "the stage-5 review set aside are not compared. The winners list of Irish Political Studies' Northern "
+             'Ireland yearbook for 2016, printed under the Assembly election of 2016, is compared with the Assembly '
+             'election of 2 March 2017, whose winners it lists. A record is written only where every figure the '
+             'article gives for that contest agrees, and not where an earlier batch cites the article for it. '
+             'Subscription works: cited by author, title, journal, volume, year, page and DOI; figures only.'),
+}
+
+
+def write(out, out5=None):
+    """out: the stage-2/4 batch; out5: the stage-5 batch (None: left as held)."""
     doc = json.load(open(WEB_CHECKED, encoding='utf-8'))
-    doc['records'] = [r for r in doc['records'] if r.get('batch') != BATCH] + out
+    mine = {BATCH: out}
+    if out5 is not None:
+        mine[BATCH5] = out5
+    doc['records'] = [r for r in doc['records'] if r.get('batch') not in mine] + [r for b in (BATCH, BATCH5) if b in mine for r in mine[b]]
     batches = doc['batches']
-    entry = {'id': BATCH, 'note': ("Figures in the owner's journal articles (the core-PDFs extraction, stages 2 and 4) compared "
-                                   'mechanically with the held contests on 12 Dec 2026: candidates\' votes and who was elected, and '
-                                   "parties' votes, shares, seats and candidates by contest or for the whole election. A record is "
-                                   'written only where every figure the article gives for that contest agrees; figures that differ '
-                                   'are listed for the owner and change nothing. Subscription works: cited by author, title, journal, '
-                                   'volume, year, page and DOI; figures only.')}
-    if isinstance(batches, dict):
-        batches[BATCH] = {k: v for k, v in entry.items() if k != 'id'}
-    else:
-        doc['batches'] = [b for b in batches if b.get('id') != BATCH] + [entry]
+    for b in mine:
+        entry = {'id': b, 'note': NOTES[b]}
+        if isinstance(batches, dict):
+            batches[b] = {k: v for k, v in entry.items() if k != 'id'}
+        else:
+            batches = [x for x in batches if x.get('id') != b] + [entry]
+    doc['batches'] = batches
     with open(WEB_CHECKED, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')

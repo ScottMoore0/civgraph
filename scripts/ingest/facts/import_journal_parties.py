@@ -341,6 +341,40 @@ OUT = {
     '07907189308406519#108': 'a government\'s event, not a party\'s', '2047-8852.12162#5': 'United Left / Independents 4 Change: a party Civgraph does not hold; renaming day not stated',
     '07907189908406609#236': 'an agreement between the two leaders, not a party event the file holds (the conference of 12 Dec 1998 is)',
 }
+# ---------------------------------------------------------------- stage 5 (the extraction of 12 Dec 2026; --stage5)
+# Taken at high confidence; a medium-confidence fact only where Civgraph holds the same event (the held event is
+# the check that settles it). Leadership changes are not taken here: the person is named only in the fact's text.
+EVENTS5 = [
+    ('democratic-left', 'founded', '1992', ['00344899238439007#14', '00750779209478730#26', '07907189208406499#35'], {}),
+    ('democratic-left', 'merged-into', '1999', ['00344890308523225#6'], {}),
+    ('workers-party', 'split', '1992', ['00344899238439007#13'], {}),
+    ('progressive-democrats', 'founded', '1985', ['00750778709478823#41', '07907189008406477#10'], {}),
+    ('progressive-democrats', 'dissolved', '2009', ['j.electstud.2011.10.010#10'], {}),
+    ('progressive-democrats', 'dissolved', '2009-12', ['07907181003703565#92'], {}),
+    ('republican-sinn-fein', 'founded', '1986', ['0261-3794%2887%2990024-2#19'], {}),
+    ('renua', 'launched', '2015-03-13', ['07907184.2016.1198108#42'], {}),
+    ('social-democrats', 'launched', '2015-07-15', ['07907184.2016.1198108#44'], {}),
+    ('social-democrats', 'launched', '2015-07', ['07907184.2016.1195814#7'], {}),
+    ('independent-alliance', 'launched', '2015-01-12', ['07907184.2016.1198108#40'], {}),
+    ('south-kerry-independent-alliance', 'renamed', '2015-07-10', ['07907184.2016.1198108#46'],
+     {'name': 'Kerry Independent Alliance', 'formerName': 'South Kerry Independent Alliance'}),
+    ('independents-4-change', 'renamed', '2015-09-25', ['07907184.2016.1198108#48'],
+     {'name': 'Independents 4 Change', 'formerName': 'Independents for Equality Movement'}),
+    ('identity-ireland', 'registered', '2015-11-11', ['07907184.2017.1395203#148'], {}),
+    ('niup', 'founded', '1999', ['1356347042000269747#76'], {}),
+]
+CONFLICTS5 = {
+    '01402382.2011.616669#22': ('Progressive Democrats dissolved November 2009', 'party-events progressive-democrats:dissolved:2009-12-11'),
+    '07907184.2012.675170#9': ('Progressive Democrats officially disbanded November 2008', 'party-events progressive-democrats:dissolved:2009-12-11 (and meeting:2008-11, the vote to disband)'),
+    '07907184.2018.1507700#147': ('AAA-PBP renamed Solidarity-People Before Profit 10 Mar 2017', 'party-events solidarity-pbp:renamed:2017-03-27'),
+}
+OUT5 = {
+    '07907184.2016.1195814#1': "a ballot name for one election (Stop the Water Tax-Socialist Party, 2014), not a renaming",
+    '07907184.2017.1395203#147': 'Catholic Democrats (The National Party): which registry party it is (national-party-1995 or another) is not settled',
+    '07907184.2016.1195814#5': 'Renua dated to its launch as Reboot Ireland: the held events (launched 2015-01, renamed 2015-03, launched 2015-03-13) do not settle which this is',
+    '07907189008406474#67': 'Cumhacht: a pressure group, not a party Civgraph holds',
+}
+
 UK = ('n/a (UK party', 'UK Labour', 'Whig party', 'Conservative')
 
 
@@ -442,6 +476,7 @@ def main():
     ap.add_argument('--stage2', required=True)
     ap.add_argument('--stage3', required=True)
     ap.add_argument('--stage4', required=True)
+    ap.add_argument('--stage5', help='the stage-5 extraction (12 Dec 2026): EVENTS5, CONFLICTS5 and OUT5 decide its facts')
     ap.add_argument('--catalogue')
     ap.add_argument('--records', required=True)
     ap.add_argument('--report', required=True)
@@ -450,7 +485,7 @@ def main():
     os.makedirs(a.report, exist_ok=True)
 
     staged = {}
-    for n, folder in (('2', a.stage2), ('3', a.stage3), ('4', a.stage4)):
+    for n, folder in (('2', a.stage2), ('3', a.stage3), ('4', a.stage4)) + ((('5', a.stage5),) if a.stage5 else ()):
         for fid, r in load_stage(folder).items():
             r['stage'] = n
             staged.setdefault(fid, r)
@@ -467,7 +502,10 @@ def main():
         return out
 
     w40, w40_not = journal_offices_facts()
-    named = [f for e in EVENTS for f in e[3]] + [f for t in TENURES for f in t['facts']] + [f for c in CLOSE for f in c['facts']] \
+    events_table = EVENTS + (EVENTS5 if a.stage5 else [])
+    conflicts = {**CONFLICTS, **(CONFLICTS5 if a.stage5 else {})}
+    out_table = {**OUT, **(OUT5 if a.stage5 else {})}
+    named = [f for e in events_table for f in e[3]] + [f for t in TENURES for f in t['facts']] + [f for c in CLOSE for f in c['facts']] \
         + [f for fs in AGREE.values() for f in fs] + [f for x in AFFILIATIONS for f in x[7]]
     for fid in named:
         if fid not in staged:
@@ -539,7 +577,7 @@ def main():
             if e.get(k):
                 held_dates[(e['id'], k)].append((e[k], f'party_registry {e["id"]} {k} {e[k]}'))
     new_events, agreed_events = [], []
-    for party, etype, date, fids, extra in EVENTS:
+    for party, etype, date, fids, extra in events_table:
         if party not in entity_ids:
             sys.exit(f'FAIL: {party} is no party_registry.json id')
         eid = event_id(party, etype, date)
@@ -675,16 +713,20 @@ def main():
     for fid, r in staged.items():
         if fid in decided:
             continue
-        if fid in CONFLICTS:
-            note(fid, 'conflict: for the owner', CONFLICTS[fid][1])
+        if fid in conflicts:
+            note(fid, 'conflict: for the owner', conflicts[fid][1])
         elif fid in UNSETTLED:
             note(fid, 'unsettled: two sources disagree, nothing held (for the owner)', UNSETTLED[fid])
         elif fid in w40:
             note(fid, 'held: taken by the journal-offices step (import_journal_offices.py)')
         elif fid in w40_not and fid not in OUT:
             note(fid, 'out of scope: left out by the journal-offices step: ' + w40_not[fid])
-        elif OUT.get(fid):
-            note(fid, 'out of scope: ' + OUT[fid])
+        elif out_table.get(fid):
+            note(fid, 'out of scope: ' + out_table[fid])
+        elif r['stage'] == '5' and r['event'] == 'leader':
+            note(fid, 'listed: a leadership change; the person is named only in the text (not placed here)')
+        elif r['stage'] == '5' and r['confidence'] != 'high' and r['event'] in ('founded', 'dissolved', 'renamed', 'merged', 'split', 'registered', 'deregistered'):
+            note(fid, f"listed: {r['confidence'] or 'no'} confidence, not settled by a held event")
         elif fid in OUT:
             note(fid, 'agrees in substance with a fact taken here or by the journal-offices step: not taken twice')
         else:
@@ -699,7 +741,7 @@ def main():
     with open(os.path.join(a.report, 'owner-list.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['kind', 'fact', 'journal fact', 'journal citation', 'held'])
-        for kind, table in (('conflict', CONFLICTS), ('unsettled', UNSETTLED), ('refinement (one source)', REFINE)):
+        for kind, table in (('conflict', conflicts), ('unsettled', UNSETTLED), ('refinement (one source)', REFINE)):
             for fid, v in table.items():
                 c = cite([fid])[0]
                 fact, held = (v if isinstance(v, tuple) else (v, ''))

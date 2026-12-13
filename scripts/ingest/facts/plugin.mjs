@@ -12,7 +12,7 @@ export default definePlugin({
   sources: [
     { id: 'elliott-flackes-1999', title: 'Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Blackstaff, 1999)', rights: 'facts-with-citation', note: 'Names, offices, parties and dates only, each cited to its page; no text is copied.' },
     { id: 'irish-parliament-articles', title: 'Journal articles on the Parliament of Ireland, the Chief Secretaries and the Irish peerage (Irish Historical Studies, Parliamentary History, English Historical Review, County Louth Archaeological Journal and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, seats, offices, dates and poll figures only, each cited to its page and DOI; no text is copied (owner approval 3 Dec 2026).' },
-    { id: 'journal-articles-offices', title: 'Journal articles on Irish offices and parties (the Irish political data yearbooks of Irish Political Studies, 1988-2020; Irish Historical Studies and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, offices, parties and dates only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 4 Dec 2026).' },
+    { id: 'journal-articles-offices', title: 'Journal articles on Irish offices and parties (the Irish political data yearbooks of Irish Political Studies, 1988-2020; Irish Historical Studies and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, offices, parties and dates only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 4 Dec 2026; the stage-5 articles on the go the owner gave on 12 Dec 2026).' },
     { id: 'journal-articles-persons', title: 'Journal articles on Irish elections, parliaments and offices (Irish Historical Studies, Parliamentary History, Irish Political Studies, the County Louth Archaeological Journal, Clogher Record and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; dates of birth and death, short occupations and office names, peerages and Privy Council swearings of persons Civgraph holds, each cited to its author, title, journal, volume, issue, year, page and DOI; no text is copied (the owner gave the go on 12 Dec 2026, re-using the journal extraction approved 3-5 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
@@ -30,6 +30,8 @@ export default definePlugin({
     journalStage3: { env: 'CIVGRAPH_JOURNAL_STAGE3', description: 'the staged extraction of the Irish political data yearbooks (core-pdfs-catalogue stage3: facts.csv, import/)' },
     journalStage4: { env: 'CIVGRAPH_JOURNAL_STAGE4', description: 'the staged OCR extraction of the stage-4 articles (core-pdfs-catalogue stage4)' },
     journalOfficesReport: { env: 'CIVGRAPH_JOURNAL_OFFICES_REPORT', description: 'where the unclear person matches, links and new persons are written for review' },
+    journalStage5: { env: 'CIVGRAPH_JOURNAL_STAGE5', description: 'the stage-5 extraction of the next journal articles (core-pdfs-catalogue stage5: facts.csv, comparison.csv)' },
+    journalStage5Report: { env: 'CIVGRAPH_JOURNAL_STAGE5_REPORT', description: 'where the verdict on every stage-5 office fact, the unplaced persons and the conflicts are written for review' },
     journalStage2: { env: 'CIVGRAPH_JOURNAL_STAGE2', description: 'the staged extraction of the core-PDFs journal articles (core-pdfs-catalogue stage2: facts.csv, comparison.csv)' },
     journalPartiesReport: { env: 'CIVGRAPH_JOURNAL_PARTIES_REPORT', description: 'where every party fact and what became of it, and the conflicts for the owner, are written' },
     irishParliamentLinks: { env: 'CIVGRAPH_IRISH_PARLIAMENT_LINKS', description: 'the person links of the Irish Parliament import (links.csv in its report)' },
@@ -62,7 +64,7 @@ export default definePlugin({
     'journal-parties': {
       title: 'Load the party facts of the journal articles (party events, five label parties, party-leader tenures in data/offices/tenures/journal-parties.json, affiliations)',
       argv: ['python', 'scripts/ingest/facts/import_journal_parties.py', '--stage2', '{input:journalStage2}', '--stage3', '{input:journalStage3}',
-        '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
+        '--stage4', '{input:journalStage4}', '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
         '--report', '{input:journalPartiesReport}', '--write'],
     },
     // Person facts from the journal articles (owner's go of 12 Dec 2026): dates of birth and death where the
@@ -72,7 +74,7 @@ export default definePlugin({
     'journal-person-facts': {
       title: 'Load the person facts of the journal articles (reference-dates, -occupations, -offices with peerages, data/offices/tenures/journal-person-facts.json)',
       argv: ['python', 'scripts/ingest/facts/import_journal_person_facts.py', '--stage2', '{input:journalStage2}', '--stage3', '{input:journalStage3}',
-        '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
+        '--stage4', '{input:journalStage4}', '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
         '--ip-links', '{input:irishParliamentLinks}', '--decisions', 'data/facts/journal-person-decisions.csv',
         '--report', '{input:journalPersonFactsReport}', '--write'],
     },
@@ -80,9 +82,18 @@ export default definePlugin({
     // 2026): where every figure an article gives for a contest agrees, the article is cited for it in
     // web-checked-sources.json; a figure that differs is listed for the owner and changes nothing.
     'journal-election-figures': {
-      title: 'Compare the election figures of the journal articles with the held contests (data/elections/web-checked-sources.json, batch journal-figures-2026-12-12)',
+      title: 'Compare the election figures of the journal articles with the held contests (data/elections/web-checked-sources.json, batches journal-figures-2026-12-12 and, for stage 5, journal-figures-2026-12-13)',
       argv: ['python', 'scripts/ingest/facts/check_journal_election_figures.py', '--stage2', '{input:journalStage2}', '--stage4', '{input:journalStage4}',
-        '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}', '--report', '{input:journalPersonFactsReport}', '--write'],
+        '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}', '--report', '{input:journalPersonFactsReport}', '--write'],
+    },
+    // The office facts of the stage-5 articles (owner's go of 12 Dec 2026): high-confidence tenures of
+    // offices Civgraph holds or that fit its office kinds (front-bench spokespersons, committee chairs,
+    // Executive ministers), in data/offices/tenures/journal-stage5.json; an agreeing fact is cited on the
+    // held tenure. After journal-offices and journal-parties, which rewrite the tenure files it cites on.
+    'journal-stage5-offices': {
+      title: 'Load the office tenures of the stage-5 journal articles (data/offices/tenures/journal-stage5.json, offices, citations on held tenures)',
+      argv: ['python', 'scripts/ingest/facts/import_journal_stage5_offices.py', '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}',
+        '--records', '{input:recordsDb}', '--report', '{input:journalStage5Report}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
