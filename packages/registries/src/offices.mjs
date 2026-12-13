@@ -8,6 +8,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { PARTITION_DATE } from './election-bodies.mjs';
 
 /** @typedef {import('@civgraph/types').OfficesRegistryRegistry} OfficesRegistry */
 /** @typedef {import('@civgraph/types').CouncilsRegistry} CouncilsRegistry */
@@ -106,9 +107,84 @@ export function councilsForInstitution(councilsRegistry, institutionId) {
   return councilsRegistry.councils.filter((c) => c.officesInstitution === institutionId);
 }
 
+/** One dated jurisdiction of an institution. @typedef {NonNullable<Institution['jurisdictions']>[number]} JurisdictionPeriod */
+
+/**
+ * Compare two dates of any precision (year, month or day) on the part both give: '1970' and
+ * '1970-01-11' are equal, so a date is never judged outside a period by a precision it lacks.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number} negative, 0 or positive
+ */
+export function compareDatePrefix(a, b) {
+  const n = Math.min(a.length, b.length);
+  const x = a.slice(0, n);
+  const y = b.slice(0, n);
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+/**
+ * The dates a tenure is known by: its start (or the date it is first seen in post) and its end
+ * (or the last date it is seen in post), those it has.
+ * @param {Tenure} t
+ * @returns {string[]}
+ */
+export function tenureDates(t) {
+  return /** @type {string[]} */ ([t.start || t.startBy, t.end || t.stillInPostOn].filter((d) => typeof d === 'string' && d !== ''));
+}
+
+/**
+ * Whether every date falls within the period (its from, to its until if it has one).
+ * @param {JurisdictionPeriod} period
+ * @param {string[]} dates
+ * @returns {boolean}
+ */
+export function withinPeriod(period, dates) {
+  return dates.every((d) => compareDatePrefix(d, period.from) >= 0 && (!period.until || compareDatePrefix(d, period.until) <= 0));
+}
+
+/**
+ * Whether an office of a jurisdiction, held on these dates, fits its institution: an institution
+ * without jurisdictions takes offices of its own one only; one with jurisdictions takes an office
+ * whose tenure falls within a period of the office's jurisdiction (an office no one has held: any
+ * period of it).
+ * @param {Institution} inst
+ * @param {string} jurisdiction  the office's
+ * @param {string[] | null} dates  a tenure's (tenureDates), or null for the office alone
+ * @returns {boolean}
+ */
+export function jurisdictionFits(inst, jurisdiction, dates) {
+  if (!inst.jurisdictions) return inst.jurisdiction === jurisdiction;
+  const periods = inst.jurisdictions.filter((p) => p.jurisdiction === jurisdiction);
+  return dates ? periods.some((p) => withinPeriod(p, dates)) : periods.length > 0;
+}
+
+/**
+ * The rules on an institution's own periods: each cited or noted, from before until, a Northern
+ * Ireland period from partition (PARTITION_DATE) at the earliest, and the institution's own
+ * jurisdiction among them.
+ * @param {Institution} inst
+ * @returns {string[]} errors
+ */
+export function periodErrors(inst) {
+  /** @type {string[]} */
+  const errors = [];
+  if (!inst.jurisdictions) return errors;
+  for (const p of inst.jurisdictions) {
+    const at = `institutions: ${inst.id} ${p.jurisdiction} from ${p.from}`;
+    if (!p.note && !p.citations) errors.push(`${at} has neither a citation nor a note`);
+    if (p.until && compareDatePrefix(p.until, p.from) < 0) errors.push(`${at} ends before it begins (${p.until})`);
+    if (p.jurisdiction === 'northern-ireland' && compareDatePrefix(p.from, PARTITION_DATE) < 0) errors.push(`${at} begins before partition (${PARTITION_DATE})`);
+  }
+  if (!inst.jurisdictions.some((p) => p.jurisdiction === inst.jurisdiction)) errors.push(`institutions: ${inst.id} is ${inst.jurisdiction}, which none of its jurisdictions is`);
+  return errors;
+}
+
 /**
  * The registry-level rules: ids unique, every office's institution and every tenure's office
- * resolves, an office's jurisdiction is its institution's.
+ * resolves, an office's jurisdiction is its institution's, or, for an institution with dated
+ * jurisdictions (a party on both sides of the border), every tenure of the office falls within a
+ * period of the office's jurisdiction (jurisdictionFits, periodErrors).
  * @param {OfficesRegistry} registry
  * @returns {string[]} errors
  */
@@ -125,14 +201,22 @@ export function checkOffices(registry) {
   unique(registry.offices.offices, 'offices');
   unique(allTenures(registry), 'tenures');
   const institutions = institutionsById(registry);
+  for (const inst of registry.offices.institutions) errors.push(...periodErrors(inst));
   for (const o of registry.offices.offices) {
     const inst = institutions.get(o.institution);
     if (!inst) errors.push(`offices: ${o.id} names unknown institution ${o.institution}`);
-    else if (inst.jurisdiction !== o.jurisdiction) errors.push(`offices: ${o.id} is ${o.jurisdiction}, its institution ${inst.id} ${inst.jurisdiction}`);
+    else if (!jurisdictionFits(inst, o.jurisdiction, null)) errors.push(`offices: ${o.id} is ${o.jurisdiction}, its institution ${inst.id} ${inst.jurisdictions ? inst.jurisdictions.map((p) => p.jurisdiction).join(' and ') : inst.jurisdiction}`);
   }
   const offices = officesById(registry);
   for (const [file, doc] of Object.entries(registry.tenures)) {
-    for (const t of doc.tenures) if (!offices.has(t.officeId)) errors.push(`tenures/${file}: ${t.id} names unknown office ${t.officeId}`);
+    for (const t of doc.tenures) {
+      const o = offices.get(t.officeId);
+      if (!o) { errors.push(`tenures/${file}: ${t.id} names unknown office ${t.officeId}`); continue; }
+      const inst = institutions.get(o.institution);
+      if (inst?.jurisdictions && !jurisdictionFits(inst, o.jurisdiction, tenureDates(t))) {
+        errors.push(`tenures/${file}: ${t.id} (${tenureDates(t).join(' to ')}) falls in no ${o.jurisdiction} period of ${inst.id}`);
+      }
+    }
   }
   return errors;
 }

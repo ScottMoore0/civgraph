@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import {
-  allTenures, councilForInstitution, councilsForInstitution, institutionsById, officesOfInstitution, tenuresOfOffice
+  allTenures, compareDatePrefix, councilForInstitution, councilsForInstitution, institutionsById, jurisdictionFits, officesOfInstitution, tenuresOfOffice
 } from '@civgraph/registries/offices.mjs';
 import { partiesById } from '@civgraph/registries/parties.mjs';
 import { loadFactsModel, schemaErrors } from '../../scripts/lib/facts-model.mjs';
@@ -49,6 +49,62 @@ test('offices: checks beyond the schema', () => {
   const badOffice = clone();
   Object.values(badOffice.tenures)[0].tenures[0].officeId = 'nowhere';
   assert.ok(registryErrors('offices', badOffice).some((e) => /unknown office/.test(e)));
+});
+
+test('offices: dated jurisdictions: a tenure must fall within a period of its office jurisdiction', () => {
+  const sf = institutionsById(registry).get('party-sinn-fein');
+  assert.ok(sf?.jurisdictions);
+  // the 1917 president (de Valera) and a 2013 Dáil spokesperson both fall within Ireland 1905-
+  assert.equal(jurisdictionFits(sf, 'ireland', ['1917-10']), true);
+  assert.equal(jurisdictionFits(sf, 'ireland', ['2013', '2016']), true);
+  // a Northern Ireland office held in 1917 falls in no period: Northern Ireland begins at partition
+  assert.equal(jurisdictionFits(sf, 'northern-ireland', ['1917-10']), false);
+  assert.equal(jurisdictionFits(sf, 'northern-ireland', ['1998', '2007']), true);
+  assert.equal(jurisdictionFits(sf, 'united-kingdom', null), false);
+  // an undated institution keeps the one-jurisdiction rule
+  const uup = institutionsById(registry).get('party-uup');
+  assert.equal(uup?.jurisdictions, undefined);
+  assert.equal(jurisdictionFits(uup, 'northern-ireland', ['1921']), true);
+  assert.equal(jurisdictionFits(uup, 'ireland', ['1921']), false);
+  // a period with an end: Democratic Left to 23 January 1999
+  const dl = institutionsById(registry).get('party-democratic-left');
+  assert.equal(jurisdictionFits(dl, 'ireland', ['1992', '1999']), true);
+  assert.equal(jurisdictionFits(dl, 'ireland', ['1999-02']), false);
+  assert.equal(compareDatePrefix('1970', '1970-01-11'), 0);
+  assert.ok(compareDatePrefix('1969-12', '1970-01-11') < 0);
+
+  const president = registry.offices.offices.find((o) => o.id === 'sinn-fein-president');
+  assert.equal(president?.institution, 'party-sinn-fein');
+  assert.ok(tenuresOfOffice(registry, 'sinn-fein-president').some((t) => (t.start || '').startsWith('1917')));
+  const spokes = registry.offices.offices.filter((o) => o.id.startsWith('sinn-fein-spokesperson-'));
+  assert.equal(spokes.length, 35);
+  assert.ok(spokes.every((o) => o.institution === 'party-sinn-fein' && o.jurisdiction === 'ireland'));
+  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 46);
+  assert.ok(spokes.some((o) => tenuresOfOffice(registry, o.id).some((t) => t.startBy === '2012-12-31')));
+  // a 2013 Dáil spokesperson tenure passes the checker
+  const in2013 = clone();
+  const doc = in2013.tenures['journal-stage5.json'];
+  const held = doc.tenures.find((t) => t.officeId.startsWith('sinn-fein-spokesperson-'));
+  doc.tenures.push({ ...structuredClone(held), id: `${held.officeId}:${held.personId}:2013-03`, start: '2013-03', startPrecision: 'month', startBy: undefined, end: '2013-12', endPrecision: 'month' });
+  delete doc.tenures.at(-1).startBy;
+  assert.deepEqual(registryErrors('offices', in2013), []);
+  assert.equal(institutionsById(registry).has('party-sinn-fein-oireachtas'), false);
+  assert.deepEqual(registry.offices.institutions.filter((i) => i.partyId === 'sinn-fein').map((i) => i.id), ['party-sinn-fein']);
+
+  // the checker fails: the 1917 president as a Northern Ireland office; a period before partition; a period with no evidence
+  const asNi = clone();
+  asNi.offices.offices.find((o) => o.id === 'sinn-fein-president').jurisdiction = 'northern-ireland';
+  assert.ok(registryErrors('offices', asNi).some((e) => /sinn-fein-president:112666.*falls in no northern-ireland period of party-sinn-fein/.test(e)));
+  const early = clone();
+  early.offices.institutions.find((i) => i.id === 'party-sinn-fein').jurisdictions[1].from = '1918';
+  assert.ok(registryErrors('offices', early).some((e) => /begins before partition \(1921-05-03\)/.test(e)));
+  const bare = clone();
+  const period = bare.offices.institutions.find((i) => i.id === 'party-sinn-fein').jurisdictions[1];
+  delete period.note;
+  assert.ok(registryErrors('offices', bare).some((e) => /neither a citation nor a note/.test(e)));
+  const outside = clone();
+  outside.offices.institutions.find((i) => i.id === 'party-sinn-fein').jurisdiction = 'united-kingdom';
+  assert.ok(registryErrors('offices', outside).some((e) => /none of its jurisdictions is/.test(e)));
 });
 
 test('offices: links to the councils and parties registries', () => {

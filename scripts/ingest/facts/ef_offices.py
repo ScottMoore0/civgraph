@@ -64,9 +64,93 @@ PARTY_INSTITUTIONS = {
     'conservative': 'Conservative Party (Northern Ireland)', 'republican-sinn-fein': 'Republican Sinn Féin',
     'pup': 'Progressive Unionist Party', 'united-unionist-coalition': 'United Unionist Assembly Party',
     'ulster-independence-movement': 'Ulster Independence Movement', 'ukup': 'United Kingdom Unionist Party',
+    # parties organised on both sides of the border, held for their dated jurisdictions (owner, 13 Dec 2026)
+    'communist-party-of-ireland': 'Communist Party of Ireland', 'aontu': 'Aontú', 'pbp': 'People Before Profit',
+    'socialist-party': 'Socialist Party', 'eirigi': 'éirígí',
+}
+IE_PARTIES = ('fianna-fail', 'fine-gael', 'irish-labour', 'progressive-democrats', 'democratic-left', 'sinn-fein', 'republican-sinn-fein',
+              'irsp', 'communist-party-of-ireland', 'aontu', 'pbp', 'socialist-party', 'eirigi')
+
+
+def partition_date():
+    """Partition (3 May 1921), as the election-bodies registry holds it: PARTITION_DATE, read from its module, not repeated."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'packages', 'registries', 'src', 'election-bodies.mjs')
+    m = re.search(r"export const PARTITION_DATE = '(\d{4}-\d{2}-\d{2})'", open(src, encoding='utf-8').read())
+    if not m:
+        raise SystemExit(f'PARTITION_DATE not found in {src}')
+    return m.group(1)
+
+
+PARTITION = partition_date()
+EF_BOOK = 'Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. '
+COAKLEY = "Coakley, John, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538"
+
+
+def ef_book(page, fact):
+    return {'kind': 'book', 'title': EF_BOOK + page, 'publisher': 'Blackstaff Press', 'url': None, 'page': page,
+            'citation': f'Elliott & Flackes (1999), p. {page}', 'fact': fact}
+
+
+def coakley(page, fact):
+    return {'kind': 'academic', 'title': COAKLEY, 'page': page, 'url': 'https://doi.org/10.1080/07907184.2010.518695', 'fact': fact}
+
+
+def both(start, cites, note, until=None, until_cites=None):
+    """The two periods of a party organised in both jurisdictions from `start` (Northern Ireland from partition at the earliest)."""
+    out = []
+    for j in (IE, NI):
+        p = {'jurisdiction': j, 'from': max(start, PARTITION) if j == NI else start}
+        if until:
+            p['until'] = until
+        p['note'] = note if p['from'] == start else f'{note}; Northern Ireland from partition, {PARTITION}'
+        p['citations'] = cites + (until_cites or [])
+        out.append(p)
+    return out
+
+
+# Dated jurisdictions (owner, 13 Dec 2026): from the party's founding (the held party events, cited as they are),
+# open while it is active. checkOffices (packages/registries/src/offices.mjs) holds every tenure inside a period.
+PARTY_JURISDICTION_PERIODS = {
+    'sinn-fein': [
+        {'jurisdiction': IE, 'from': '1905-11-28', 'note': 'founded 28 November 1905 (party_registry.json, supplied by the repository owner); the 1905 party, its anti-Treaty side and the Provisional organisation from January 1970 are one party',
+         'citations': [{'kind': 'academic', 'title': "Laffan, Michael, 'The unification of Sinn Fein in 1917', Irish Historical Studies 17(67) (1971), pp. 353-379",
+                        'page': '356', 'url': 'https://doi.org/10.1017/s0021121400113495', 'fact': 's0021121400113495#5'}]},
+        {'jurisdiction': NI, 'from': PARTITION, 'note': f'Northern Ireland from partition, {PARTITION}; one institution in both jurisdictions (owner, 13 Dec 2026)'},
+    ],
+    'workers-party': both('1970-01-11', [
+        {'kind': 'web', 'title': 'The 1970 Sinn Féin Ard Fheis: an analysis (booklet), p. 13', 'url': 'https://archive.org/details/irda-booklet-the-1970-sinn-fein-ard-fheis-an-analysis', 'page': '13'},
+        {'kind': 'web', 'title': "CAIN, Abstracts on Organisations 'W': Workers Party", 'publisher': 'CAIN', 'url': 'https://cain.ulster.ac.uk/othelem/organ/worgan.htm'}],
+        'Official Sinn Féin from the split of 11 January 1970, later the Workers\' Party (one party: owner, 2 Nov 2026)'),
+    'republican-sinn-fein': both('1986', [ef_book('372', 'dD-0209'), coakley('536', '07907184.2010.518695#110')], 'founded 1986'),
+    'irsp': both('1974-12', [ef_book('302', 'dC-0094'), coakley('532', '07907184.2010.518695#69')], 'founded December 1974'),
+    'democratic-left': both('1992', [
+        {'kind': 'academic', 'title': "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466", 'page': '461',
+         'url': 'https://doi.org/10.1111/j.1475-6765.1993.tb00398.x'}],
+        'founded 1992 (as New Agenda); merged into the Labour Party on 23 January 1999', until='1999-01-23', until_cites=[
+        {'kind': 'academic', 'title': "Murphy, Ronan J.; Totten, Kelly, 'Irish political data 2000', Irish Political Studies 15(1) (2000), pp. 249-335", 'page': '255',
+         'url': 'https://doi.org/10.1080/07907180008406628', 'fact': '07907180008406628#74'}]),
+    'communist-party-of-ireland': both('1970-03-15', [
+        {'kind': 'web', 'title': 'Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive',
+         'publisher': 'Irish Left Archive', 'url': 'https://www.leftarchive.ie/document/2115/', 'accessed': '2026-11-29'},
+        ef_book('210', 'dB-0009')], 'formed at Belfast on 15 March 1970 by the merger of the Irish Workers\' Party and the Communist Party of Northern Ireland'),
+    'aontu': both('2019', [
+        {'kind': 'academic', 'title': "LYNCH, CATHERINE; O'MALLEY, EOIN, 'Ireland: Political Developments and Data in 2019', European Journal of Political Research Political Data Yearbook 59(1) (2020), pp. 187-192",
+         'page': '3', 'url': 'https://doi.org/10.1111/2047-8852.12284', 'fact': '2047-8852.12284#2'}], 'founded 2019'),
+    'pbp': both('2005-10-21', [
+        {'kind': 'web', 'title': 'Socialist Democracy, "Left unity in Ireland: so good they did it twice!" (3 November 2005)',
+         'url': 'http://web.archive.org/web/20241005194144/https://socialistdemocracy.org/News&AnalysisIreland/News&AnalysisIreLeftUnityInIrelandSoGoodTheyDidItTwice.html', 'accessed': '2026-11-29'}],
+        'inaugural meeting of the People Before Profit Alliance, 21 October 2005'),
+    'socialist-party': both('1996', [
+        {'kind': 'web', 'title': 'Solidarity (Ireland), Wikipedia (revision 1389018049)', 'url': 'https://en.wikipedia.org/w/index.php?oldid=1389018049', 'accessed': '2026-12-13'}],
+        'founded 1996; merged with Solidarity in March 2026', until='2026-03'),
+    'eirigi': both('2006-04', [
+        {'kind': 'web', 'title': 'Fourthwrite, Spring 2007, p. 13 (éirígí statement)', 'url': 'https://archive.org/details/fourthwrite-spring-2007-2caa362efa', 'page': '13'}],
+        'launched in April 2006; organised as a party from 2007'),
 }
 for pid, name in PARTY_INSTITUTIONS.items():
-    INSTITUTIONS[f'party-{pid}'] = {'name': name, 'kind': 'party', 'jurisdiction': IE if pid in ('fianna-fail', 'fine-gael', 'irish-labour', 'progressive-democrats', 'democratic-left') else NI, 'partyId': pid}
+    INSTITUTIONS[f'party-{pid}'] = {'name': name, 'kind': 'party', 'jurisdiction': IE if pid in IE_PARTIES else NI, 'partyId': pid}
+    if pid in PARTY_JURISDICTION_PERIODS:
+        INSTITUTIONS[f'party-{pid}']['jurisdictions'] = PARTY_JURISDICTION_PERIODS[pid]
 INSTITUTIONS['ulster-unionist-council'] = {'name': 'Ulster Unionist Council', 'kind': 'party', 'jurisdiction': NI, 'partyId': 'uup'}
 
 OFFICES = {}

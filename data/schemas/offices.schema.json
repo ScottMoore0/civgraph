@@ -17,7 +17,24 @@
           "id": { "$ref": "#/$defs/slug" },
           "name": { "type": "string", "minLength": 2 },
           "kind": { "enum": ["government", "legislature", "council", "party", "civil-service", "public-body", "head-of-state"] },
-          "jurisdiction": { "$ref": "#/$defs/jurisdiction" },
+          "jurisdiction": { "$ref": "#/$defs/jurisdiction", "description": "The institution's own jurisdiction, and the one its offices take unless they name another; for an institution with jurisdictions, one of theirs." },
+          "jurisdictions": {
+            "description": "Where an institution (a party organised on both sides of the border) acts in more than one jurisdiction: the periods, each dated and cited. An office's tenures must fall within a period of the office's jurisdiction (checkOffices). A northern-ireland period starts no earlier than partition, 3 May 1921. Without it, the institution's offices share its one jurisdiction.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["jurisdiction", "from"],
+              "properties": {
+                "jurisdiction": { "$ref": "#/$defs/jurisdiction" },
+                "from": { "$ref": "#/$defs/date" },
+                "until": { "$ref": "#/$defs/date" },
+                "note": { "type": "string" },
+                "citations": { "type": "array", "minItems": 1, "items": { "$ref": "citation.schema.json" } }
+              },
+              "additionalProperties": false
+            }
+          },
           "partyId": { "$ref": "#/$defs/slug" },
           "bodySlug": { "$ref": "#/$defs/slug" }
         },

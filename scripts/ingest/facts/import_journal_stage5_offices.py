@@ -59,8 +59,6 @@ INSTITUTIONS = [
     {'id': 'houses-of-the-oireachtas', 'name': 'Houses of the Oireachtas (joint committees)', 'kind': 'legislature', 'jurisdiction': 'ireland'},
     {'id': 'ni-policing-board', 'name': 'Northern Ireland Policing Board', 'kind': 'public-body', 'jurisdiction': 'northern-ireland'},
     {'id': 'parades-commission', 'name': 'Parades Commission for Northern Ireland', 'kind': 'public-body', 'jurisdiction': 'northern-ireland'},
-    # Sinn Féin's held institution (party-sinn-fein) is Northern Ireland's; its Dáil front bench is the state's
-    {'id': 'party-sinn-fein-oireachtas', 'name': 'Sinn Féin (Oireachtas front bench)', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'sinn-fein'},
 ]
 
 
@@ -75,7 +73,9 @@ def office(oid, name, institution, kind, jurisdiction='ireland', party=None, not
 
 
 FRONT = {'ff': ('fianna-fail', 'Fianna Fáil', 'party-fianna-fail'), 'fg': ('fine-gael', 'Fine Gael', 'party-fine-gael'),
-         'lab': ('irish-labour', 'Labour Party', 'party-irish-labour'), 'sf': ('sinn-fein', 'Sinn Féin', 'party-sinn-fein-oireachtas')}
+         'lab': ('irish-labour', 'Labour Party', 'party-irish-labour'), 'sf': ('sinn-fein', 'Sinn Féin', 'party-sinn-fein')}
+# Sinn Féin is one institution with dated jurisdictions (owner, 13 Dec 2026): its Dáil front bench offices are
+# party-sinn-fein's (the Elliott & Flackes step's), each of jurisdiction ireland
 PARTY_WORDS = {'ff': 'ff', 'fianna fail': 'ff', 'fg': 'fg', 'fine gael': 'fg', 'lab': 'lab', 'labour': 'lab', 'sf': 'sf', 'sinn fein': 'sf'}
 
 # Northern Ireland Executive departments from 1999 (printed name, folded) -> office id suffix and name; the two

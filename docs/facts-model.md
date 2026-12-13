@@ -32,6 +32,8 @@ Citations share `data/schemas/citation.schema.json`. `npm run check:facts` (`scr
 
 The shared loader and rules are in `scripts/lib/facts-model.mjs`. The tests are in `tests/facts/` (`npm run test:facts`).
 
+**Jurisdictions.** The schema's values are `northern-ireland`, `ireland`, `united-kingdom` and `europe`; `ireland` is both pre-partition Ireland and the state. An institution has one `jurisdiction`, which its offices take unless they name another. A party organised on both sides of the border (owner, 13 Dec 2026) also has `jurisdictions`: dated periods `{jurisdiction, from, until?, note?, citations?}`, from its founding and open while it is active, each with a citation or a note. A `northern-ireland` period starts at partition (3 May 1921, `PARTITION_DATE` in `packages/registries/src/election-bodies.mjs`) at the earliest. `checkOffices` (`packages/registries/src/offices.mjs`) holds every tenure of such an institution's office within a period of the office's own jurisdiction; dates of different precision are compared on the part both give. An institution without periods keeps the old rule: its offices share its jurisdiction. The periods are written by the Elliott & Flackes step (`ef_offices.py`, `PARTY_JURISDICTION_PERIODS`), which writes every institution that has them, with or without offices. Sinn Féin is one institution, `party-sinn-fein`: Ireland from 1905, Northern Ireland from partition; its Dáil front bench offices are `ireland`.
+
 ### Ids
 
 - An **office** id is a permanent slug (`uup-leader`, `secretary-of-state-ni`, `lord-mayor-belfast`). A renamed office keeps its id and gains a `nameHistory` entry.
