@@ -67,12 +67,14 @@ export default definePlugin({
     },
     // Person facts from the journal articles (owner's go of 12 Dec 2026): dates of birth and death where the
     // person page shows none, occupations, office names, peerages and Privy Council swearings. After
-    // 'journal-offices', whose persons it links to.
+    // 'journal-offices', whose persons it links to. The unclear persons settled by research (w53-persons-resolve,
+    // 13 Dec 2026) are joined through data/facts/journal-person-decisions.csv.
     'journal-person-facts': {
       title: 'Load the person facts of the journal articles (reference-dates, -occupations, -offices with peerages, data/offices/tenures/journal-person-facts.json)',
       argv: ['python', 'scripts/ingest/facts/import_journal_person_facts.py', '--stage2', '{input:journalStage2}', '--stage3', '{input:journalStage3}',
         '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
-        '--ip-links', '{input:irishParliamentLinks}', '--report', '{input:journalPersonFactsReport}', '--write'],
+        '--ip-links', '{input:irishParliamentLinks}', '--decisions', 'data/facts/journal-person-decisions.csv',
+        '--report', '{input:journalPersonFactsReport}', '--write'],
     },
     // The election figures of the same articles, compared with the held contests (owner's go of 12 Dec
     // 2026): where every figure an article gives for a contest agrees, the article is cited for it in
