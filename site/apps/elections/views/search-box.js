@@ -121,5 +121,5 @@ function resultsHtml({ places, parties, elections, people, failed }) {
   return group(TEXT.searchPlaces, 'el-results-places', places.map((p) => `<li><a href="${areaUrl(p.slug)}">${esc(p.name)}</a> <span class="el-muted">${p.bodies.slice(0, 3).map((b) => `${esc(b.body)} ${b.firstYear === b.lastYear ? b.firstYear : `${b.firstYear}–${b.lastYear}`}`).join(' · ')}${p.bodies.length > 3 ? ' …' : ''}</span></li>`))
     + (people === null ? `<p class="el-muted">${esc(TEXT.searchLoading)}</p>` : failed ? `<p class="el-muted">${esc(TEXT.searchPeopleFailed)}</p>` : group(TEXT.searchPeople, 'el-results-people', peopleItems))
     + group(TEXT.searchParties, 'el-results-parties', parties.map((p) => `<li><a href="${esc(partyBrowseUrl(p.slug))}">${partyChip(p.title, p.colour)}</a></li>`))
-    + group(TEXT.searchElections, 'el-results-elections', elections.map((e) => `<li><a href="${appUrl.election(e.key)}">${esc(e.title)}</a> <span class="el-muted">${esc(fmtDate(e.date))}</span></li>`));
+    + group(TEXT.searchElections, 'el-results-elections', elections.map((e) => `<li><a href="${e.href || appUrl.election(e.key)}">${esc(e.title)}</a> <span class="el-muted">${esc(fmtDate(e.date))}</span></li>`));
 }

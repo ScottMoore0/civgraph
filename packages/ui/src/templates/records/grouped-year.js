@@ -9,9 +9,15 @@
  *                         the rounds missing or held back), a committed static file
  *   the coverage file     /render/metadata/ni-local-coverage.json (the hatched areas per level)
  *
- * The hero carries the whole summary, server-rendered: the rounds with a link to each round's
- * own page, the completeness and hatching lines, and the map link. The Browse client replaces
- * the hero with its own rendering when it runs, so nothing is shown twice.
+ * The year is a round (owner, 13 Dec 2026: the council polls of one calendar year are one
+ * election). The hero carries the whole summary, server-rendered: the round's figures (polls,
+ * contests, those returned unopposed, candidacies, seats), the pre-partition scope note, a table
+ * of the polls (council, date, seats, contests, each linking to the poll's own page), the
+ * completeness and hatching lines, and the map link. The description is the owner's
+ * (descriptions.json `elections`, keyed ni-local__1949), absent until he writes one. The polls and
+ * figures come from the card (D1); a card built before they were added falls back to the year
+ * file's rounds. The Browse client replaces the hero with its own rendering when it runs, so
+ * nothing is shown twice.
  */
 import { html } from '@civgraph/core/html.js';
 import { dateText, numberText, slugify } from '@civgraph/core/format.js';
@@ -27,7 +33,13 @@ export const GROUPED_YEAR = /^(ni-local|ireland-local)(?:-|__)(\d{4})$/;
  * @typedef {{ rounds?: YearRound[], missing?: YearMissing[] }} YearFile  /render/metadata/ni-local/<year>.json
  * @typedef {{ available?: boolean, areas?: number, hatched?: number }} CoverageLevel
  * @typedef {{ levels?: Record<string, CoverageLevel> }} YearCoverage  the year's entry in ni-local-coverage.json
- * @typedef {{ title?: string, description?: string, interactiveUrl?: string }} YearCard  election_cards.card
+ * @typedef {{ key?: string, body?: string, date?: string, browseUrl?: string, seats?: number, contests?: number, unopposed?: number, candidacies?: number }} YearPoll
+ *   one council poll of the round (the card's `councils`)
+ * @typedef {{ polls?: number, contests?: number, unopposed?: number, candidacies?: number, seats?: number }} RoundFigures
+ * @typedef {{
+ *   title?: string, description?: string, descriptionBy?: string, interactiveUrl?: string,
+ *   scopeNote?: string, councils?: YearPoll[], roundFigures?: RoundFigures
+ * }} YearCard  election_cards.card
  */
 
 /**
@@ -54,6 +66,29 @@ const plural = (/** @type {number} */ n, /** @type {string} */ one, /** @type {s
 /** The round's own page: its key with "__" made "-", as every election slug. */
 export const roundHref = (/** @type {string} */ key) => `/browse/elections/${encodeURIComponent(slugify(key))}`;
 
+/** A count in a table cell; empty when the card has none. */
+const cell = (/** @type {number | undefined} */ n) => (Number.isFinite(Number(n)) && n !== undefined ? numberText(Number(n)) : '');
+
+/** A date as the page writes it: a full date in words, a year or month as it is. */
+const whenText = (/** @type {string | undefined} */ date) => (date ? (/^\d{4}-\d{2}-\d{2}$/.test(date) ? dateText(date) : date) : '');
+
+/**
+ * The round's figures in one line: "81 polls, 1,234 contests (987 returned unopposed), 2,345
+ * candidacies, 1,500 seats". Pure.
+ * @param {RoundFigures | null | undefined} figures
+ */
+export function roundFiguresText(figures) {
+  if (!figures || !Number(figures.polls)) return '';
+  const contests = Number(figures.contests) || 0;
+  const unopposed = Number(figures.unopposed) || 0;
+  return [
+    plural(Number(figures.polls), 'poll', 'polls'),
+    contests ? `${plural(contests, 'contest', 'contests')}${unopposed ? ` (${numberText(unopposed)} returned unopposed)` : ''}` : '',
+    Number(figures.candidacies) ? plural(Number(figures.candidacies), 'candidacy', 'candidacies') : '',
+    Number(figures.seats) ? plural(Number(figures.seats), 'seat', 'seats') : '',
+  ].filter(Boolean).join(', ');
+}
+
 /**
  * The hero's markup.
  * @param {object} p
@@ -67,6 +102,7 @@ export function groupedYearHero({ card, yearFile = null, coverage = null }) {
   const partial = rounds.filter((r) => r.status && r.status !== 'complete');
   const contests = rounds.reduce((n, r) => n + (Array.isArray(r.contests) ? r.contests.length : 0), 0);
   const heldBack = missing.filter((m) => /held back/i.test(m.reason || '')).length;
+  const statusOf = new Map(rounds.map((r) => [r.key, r]));
 
   const summary = rounds.length ? [
     `${plural(rounds.length, 'council round', 'council rounds')}${contests ? `, ${plural(contests, 'contest', 'contests')}` : ''}`,
@@ -85,19 +121,28 @@ export function groupedYearHero({ card, yearFile = null, coverage = null }) {
     });
 
   const mapUrl = card.interactiveUrl || '';
-  const roundItems = rounds.map((r) => {
-    const status = r.status && r.status !== 'complete'
+  const statusNote = (/** @type {string | undefined} */ key) => {
+    const r = key ? statusOf.get(key) : undefined;
+    return r?.status && r.status !== 'complete'
       ? html` <span class="browse-note">(${r.status}${r.note ? `: ${r.note}` : ''})</span>`
       : '';
-    const when = r.date ? ` ${/^\d{4}-\d{2}-\d{2}$/.test(r.date) ? dateText(r.date) : r.date}` : '';
-    return html`<li><a href="${roundHref(r.key)}">${r.body || r.key}</a>${when}${status}</li>`;
-  });
+  };
+  // The polls, from the card (D1): council, date, seats, contests, each linking to its own page.
+  const polls = Array.isArray(card.councils) ? card.councils.filter((p) => p && p.key) : [];
+  const pollRows = polls.map((p) => html`<tr><th scope="row"><a href="${roundHref(String(p.key))}">${p.body || p.key}</a>${statusNote(p.key)}</th><td>${whenText(p.date)}</td><td class="browse-num">${cell(p.seats)}</td><td class="browse-num">${cell(p.contests)}</td><td class="browse-num">${Number(p.unopposed) ? numberText(Number(p.unopposed)) : ''}</td></tr>`);
+  // A card without the polls (built before 13 Dec 2026): the year file's rounds, as before.
+  const roundItems = polls.length ? [] : rounds.map((r) => html`<li><a href="${roundHref(r.key)}">${r.body || r.key}</a>${r.date ? ` ${whenText(r.date)}` : ''}${statusNote(r.key)}</li>`);
+  const figures = roundFiguresText(card.roundFigures);
 
   return html`<p class="browse-kicker">Election</p>
 <h1 class="browse-title">${card.title}</h1>
 ${card.description ? html`<p class="browse-description">${card.description}</p>` : ''}
+${card.description && card.descriptionBy ? html`<p class="browse-description-by">Description: ${card.descriptionBy}</p>` : ''}
+${card.scopeNote ? html`<p class="browse-note browse-scope-note" role="note">${card.scopeNote}</p>` : ''}
+${figures ? html`<p class="browse-round-figures">${figures}.</p>` : ''}
 ${summary ? html`<p class="browse-note browse-completeness-note" role="note">${summary}.</p>` : ''}
 ${hatched.length ? html`<p class="browse-note">Hatched on the map, where results are not available or incomplete: ${hatched.join(', ')}.</p>` : ''}
 ${mapUrl ? html`<p><a href="${mapUrl}">Open the year on the map</a></p>` : ''}
+${pollRows.length ? html`<h2>Polls</h2><div class="browse-table-wrap" tabindex="0" role="region" aria-label="Polls"><table class="browse-table browse-year-polls"><thead><tr><th scope="col">Council</th><th scope="col">Date</th><th scope="col" class="browse-num">Seats</th><th scope="col" class="browse-num">Contests</th><th scope="col" class="browse-num">Unopposed</th></tr></thead><tbody>${pollRows}</tbody></table></div>` : ''}
 ${roundItems.length ? html`<h2>Council rounds</h2><ul class="browse-year-rounds">${roundItems}</ul>` : ''}`;
 }

@@ -638,6 +638,8 @@ const niLocalGroupRecords = [...niLocalGroups].map(([year, rounds]) => {
   };
   const thumb = isIrelandLocalYear(year) && thumbs.has('administrative-counties-1899') ? 'administrative-counties-1899' : niLocalThumb;
   if (thumb) rec.thumb = thumb;
+  // The owner's description of the round, under its key (ni-local__1949), when he writes one.
+  if (descriptions.elections?.[group.key]) rec.about = describedBy(descriptions.elections[group.key]);
   return rec;
 });
 const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map((e) => {

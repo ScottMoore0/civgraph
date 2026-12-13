@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "description": "Pre-1973 council polls filed as by-elections (kind \"by-election\", isByElection true). The councils are whole-area bodies, so the by-election test by contest count never applies to them (isElectionByElectionScope); each poll listed here is one whose every contest the source notes as a by-election: a Cause (the vacancy) or a Note beginning \"By-election\" or naming a casual vacancy. classifyElection (scripts/build/election-manifest/classify.mjs) reads this list; titles and keys are unchanged.",
+  "provenance": "Owner's decision of 13 Dec 2026 (stream w53-council-rounds): reclassify the pre-1973 council polls that are by-elections on every contest. Selected from the built bundles' contest notes; Enniskillen Rural District Council, 2 June 1949, matched the vacancy wording inside its note but is the triennial election and is not listed.",
+  "records": [
+    {
+      "electionKey": "antrim-county-council__1971-04-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "antrim-rural-district-council__1972-02-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "ballycastle-rural-district-council__1971-07-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "ballycastle-urban-district-council__1971-07-14",
+      "contests": 1
+    },
+    {
+      "electionKey": "ballymena-borough-council__1967-11-20",
+      "contests": 2
+    },
+    {
+      "electionKey": "ballymena-borough-council__1972-02-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "ballymena-rural-district-council__1971-08-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1928-05-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1928-12-21",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1929-10-10",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1931-06-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1932-10-31",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1933-06-16",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1935-03-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1936-06-24",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1936-07-27",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1937-06-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1939-03-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1939-04-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1939-06-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1950-10-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1957-10-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1957-12-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "bangor-borough-council__1971-10-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1912-06-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1912-09-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1912-11-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1913-10-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1914-04-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1914-06-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1915-04-20",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1919-06-11",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1920-05-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1920-06-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1921-01-20",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1921-11-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1923-02-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1924-04-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1925-03-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1925-08-31",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1926-03-31",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1926-08-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1928-05-18",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1928-07-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1929-02-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1929-03-06",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1930-10-09",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1931-02-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1931-03-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1931-04-24",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1932-02-09",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1932-05-12",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1933-03-10",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1934-12-11",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1934-12-12",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1935-07-11",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1935-11-13",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1936-01-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1936-09-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1936-09-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1937-02-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1937-03-31",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1937-06-16",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1937-11-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1938-04-27",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1938-06-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1938-09-29",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1940-02-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1946-12-06",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1947-05-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1947-08-14",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1949-11-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1949-12-22",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1950-01-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1950-03-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1950-03-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1951-07-18",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1951-08-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1951-10-11",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1951-11-29",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1953-08-22",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1954-04-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1954-05-05",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1954-06-03",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1954-11-03",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1956-05-09",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1957-01-09",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1957-01-16",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1957-03-13",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1958-10-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1959-03-12",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1959-09-10",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1960-03-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1960-10-06",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1961-06-29",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1965-01-28",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1966-10-05",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1968-02-21",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1968-10-16",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1969-02-12",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1969-05-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1970-01-21",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1970-02-04",
+      "contests": 2
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1970-02-05",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1970-10-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1971-04-07",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1971-09-24",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1971-12-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-01-24",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-01-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-02-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-03-08",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-03-23",
+      "contests": 2
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-04-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council__1972-05-10",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1912-05-03",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1914-02-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1914-05-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1915-03-23",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1924-02-27",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1924-08-29",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1929-11-12",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1930-07-02",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1931-03-26",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1935-05-01",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1935-11-20",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1938-09-21",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1949-12-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1950-02-20",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1951-07-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "belfast-county-borough-council-aldermen__1954-04-29",
+      "contests": 1
+    },
+    {
+      "electionKey": "carrickfergus-borough-council__1971-09-09",
+      "contests": 1
+    },
+    {
+      "electionKey": "cookstown-rural-district-council__1971-06-17",
+      "contests": 1
+    },
+    {
+      "electionKey": "cookstown-urban-district-council__1972-01-20",
+      "contests": 1
+    },
+    {
+      "electionKey": "down-county-council__1972-06-01",
+      "contests": 1
+    },
+    {
+      "electionKey": "east-down-rural-district-council__1972-06-01",
+      "contests": 1
+    },
+    {
+      "electionKey": "hillsborough-rural-district-council__1971-10-25",
+      "contests": 1
+    },
+    {
+      "electionKey": "larne-borough-council__1968-07-24",
+      "contests": 1
+    },
+    {
+      "electionKey": "larne-borough-council__1969-11-14",
+      "contests": 1
+    },
+    {
+      "electionKey": "larne-borough-council__1970-06-30",
+      "contests": 1
+    },
+    {
+      "electionKey": "larne-borough-council__1971-08-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "larne-rural-district-council__1971-05-19",
+      "contests": 1
+    },
+    {
+      "electionKey": "lisburn-borough-council__1968-05-15",
+      "contests": 1
+    },
+    {
+      "electionKey": "lisburn-borough-council__1969-10-08",
+      "contests": 1
+    },
+    {
+      "electionKey": "lisburn-borough-council__1972-02-16",
+      "contests": 1
+    },
+    {
+      "electionKey": "lisburn-rural-district-council__1972-03-22",
+      "contests": 3
+    },
+    {
+      "electionKey": "magherafelt-rural-district-council__1971-04-08",
+      "contests": 1
+    },
+    {
+      "electionKey": "magherafelt-rural-district-council__1971-04-27",
+      "contests": 1
+    },
+    {
+      "electionKey": "magherafelt-rural-district-council__1971-11-04",
+      "contests": 1
+    },
+    {
+      "electionKey": "magherafelt-rural-district-council__1972-02-03",
+      "contests": 1
+    },
+    {
+      "electionKey": "newtownabbey-urban-district-council__1971-04-02",
+      "contests": 2
+    },
+    {
+      "electionKey": "newtownards-borough-council__1970-11-18",
+      "contests": 1
+    },
+    {
+      "electionKey": "omagh-rural-district-council__1971-04-14",
+      "contests": 1
+    },
+    {
+      "electionKey": "portadown-borough-council__1968-11-13",
+      "contests": 1
+    },
+    {
+      "electionKey": "warrenpoint-urban-district-council__1971-06-10",
+      "contests": 1
+    },
+    {
+      "electionKey": "whitehead-urban-district-council__1971-04-14",
+      "contests": 1
+    }
+  ]
+}

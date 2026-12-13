@@ -33,6 +33,7 @@ import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
 import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs';
+import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 
 /** @typedef {import('../../build/catalogue/records.mjs').CatalogueRecord} CatalogueRecord */
 /**
@@ -242,7 +243,11 @@ if (existsSync(peoplePath)) {
   const desc = read('data/catalogue/descriptions.json');
   const seriesIds = new Set(source.series.map((s) => s.id));
   // The election manifest is built into tmp/records by the records build (packages/loader/src/paths.mjs).
-  const electionKeys = new Set((JSON.parse(readFileSync(path.resolve(ROOT, ELECTION_MANIFEST), 'utf8')).elections || []).map((/** @type {{ key: string }} */ e) => e.key));
+  const manifestElections = JSON.parse(readFileSync(path.resolve(ROOT, ELECTION_MANIFEST), 'utf8')).elections || [];
+  const electionKeys = new Set(manifestElections.map((/** @type {{ key: string }} */ e) => e.key));
+  // A round of pre-1973 council polls (ni-local__1949, ireland-local__1911) may be described too:
+  // its key is the year's (packages/map/src/ni-local-groups.mjs), not an election file's.
+  const roundKeys = new Set([...groupNiLocalRounds(manifestElections).keys()].map((year) => niLocalGroupKey(year)));
   const checkOne = (/** @type {string} */ where, /** @type {Description | undefined} */ d) => {
     if (!Array.isArray(d?.text) || !d.text.length || !d.text.every((p) => typeof p === 'string' && p.trim())) fail(`descriptions: ${where} has no text`);
     for (const l of d?.links || []) if (!l?.label || !/^https?:\/\//.test(l.url || '')) fail(`descriptions: ${where} has a link without a label or an http(s) address`);
@@ -281,7 +286,7 @@ if (existsSync(peoplePath)) {
     checkSources(`map ${id}`, d?.sources);
     if (built.maps[id] && !aboutDoc.maps?.[id]) fail(`descriptions: map ${id} is not built into ${aboutPath} (run build-catalogue.mjs)`);
   }
-  for (const [key, d] of Object.entries(desc.elections || {})) { if (!electionKeys.has(key)) fail(`descriptions: election ${key} does not exist`); checkOne(`election ${key}`, d); }
+  for (const [key, d] of Object.entries(desc.elections || {})) { if (!electionKeys.has(key) && !roundKeys.has(key)) fail(`descriptions: election ${key} does not exist`); checkOne(`election ${key}`, d); }
   for (const key of source.electionsHidden || []) if (!electionKeys.has(key)) fail(`electionsHidden names election ${key}, which does not exist`);
 }
 

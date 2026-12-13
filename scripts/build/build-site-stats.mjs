@@ -41,6 +41,15 @@
  *                      catalogue shows, each drawn on a boundary map.
  *   maps to be added   (opt-in, the About page) the maps the catalogue lists as still to
  *                      be added and does not show as maps.
+ *   elections          (opt-in, the About page) the elections as listed: each election file
+ *                      once, except that the pre-1973 council polls of one calendar year are
+ *                      one election, their round (owner, 13 Dec 2026: "Northern Ireland local
+ *                      elections 1949", 81 polls, counts once). Until then this was the number
+ *                      of election files (2,754 on 13 Dec 2026; now 1,332). The rule is
+ *                      countedElections (packages/map/src/ni-local-groups.mjs), which also
+ *                      gives each entry's kind and contest type, so a split into general
+ *                      elections, by-elections and recall petitions is a filter of
+ *                      `electionEntries` below (printed by kind when this runs).
  *   election contests  one constituency in one election -- a `results[]` entry. NOT
  *                      the 281 election events, which is a different (smaller) claim.
  *   candidacies        one person standing in one contest -- a `results[].candidates[]`
@@ -63,6 +72,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, GRAPH_DIR } from '@civgraph/loader/paths.mjs';
 import { catalogueMapIds, catalogueStatisticIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
+import { countedElections, isNiLocalCouncilRound } from '@civgraph/map/ni-local-groups.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/database/site-stats.json');
@@ -121,15 +131,29 @@ if (!existsSync(electionDirFull)) fail(`${ELECTION_DIR} does not exist, so conte
 let contests = 0;
 let candidacies = 0;
 let electionFiles = 0;
+/** What each election file is counted by (countedElections reads these). @type {Record<string, unknown>[]} */
+const electionHeads = [];
 for (const file of readdirSync(electionDirFull).filter((f) => f.endsWith('.json'))) {
   const election = readJson(path.join(ELECTION_DIR, file));
   electionFiles += 1;
+  const { key, body, bodySlug, bodyGroup, date, kind, contestType } = election;
+  electionHeads.push({ key, body, bodySlug, bodyGroup, date, kind, contestType });
   for (const result of election.results || []) {
     contests += 1;
     candidacies += (result.candidates || []).length;
   }
 }
 if (electionFiles === 0) fail(`${ELECTION_DIR} holds no election files.`);
+// The elections as listed: a round of pre-1973 council polls is one (owner, 13 Dec 2026).
+const electionEntries = countedElections(electionHeads);
+const roundPolls = electionHeads.filter((head) => isNiLocalCouncilRound(head)).length;
+const rounds = electionEntries.length - (electionFiles - roundPolls);
+/** The entries by kind and contest type: the split the owner wants next is a filter of these. */
+const electionsByKind = electionEntries.reduce((acc, entry) => {
+  const k = `${entry.kind || '(none)'} / ${entry.contestType || '(none)'}`;
+  acc[k] = (acc[k] || 0) + 1;
+  return acc;
+}, /** @type {Record<string, number>} */ ({}));
 
 const browseIndex = readJson(path.join(BROWSE_DIR, 'index.json'));
 // The graph is the ONE input this does not insist on.
@@ -158,7 +182,7 @@ const stats = {
   scannedBooks: (books.books || []).length,
   cataloguedSources: sources.total,
   // Opt-in figures: stated on some pages, not all. See CORE_KEYS.
-  elections: electionFiles,
+  elections: electionEntries.length,
   mapsToBeAdded,
   statistics,
   catalogueEntries: (catalogue.maps || []).length,
@@ -209,12 +233,12 @@ const PROVENANCE = {
   publicMaps: 'data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)',
   statistics: "data/catalogue/catalogue.json :: maps of kind 'statistic' (src/public-map.mjs catalogueStatisticIds)",
   mapsToBeAdded: 'data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)',
-  electionContests: `${ELECTION_DIR}/*.json :: count of results[] across ${electionFiles} elections`,
+  electionContests: `${ELECTION_DIR}/*.json :: count of results[] across ${electionFiles} election files`,
   candidacies: `${ELECTION_DIR}/*.json :: total results[].candidates[] entries`,
   people: 'data/browse/persons.json :: total',
   scannedBooks: 'data/database/books.json :: books[]',
   cataloguedSources: 'data/browse/sources.json :: total',
-  elections: `${ELECTION_DIR}/*.json :: file count`,
+  elections: `${ELECTION_DIR}/*.json :: ${electionFiles} files, each calendar year's pre-1973 council polls counted once, as their round (countedElections, packages/map/src/ni-local-groups.mjs)`,
   catalogueEntries: 'data/database/maps.json :: maps[]',
   renderedLayers: 'render/metadata/maps-test.json :: layers[]',
   proniRecords: 'data/browse/index.json :: counts.proni',
@@ -336,6 +360,8 @@ console.log('Site stats');
 for (const [key, value] of Object.entries(stats)) {
   console.log(`  ${/** @type {string} */ (LABELS[key]).padEnd(20)} ${fmt(value).padStart(8)}   ${PROVENANCE[key]}`);
 }
+console.log(`\n  elections: ${fmt(electionFiles)} files; ${fmt(roundPolls)} council polls counted as ${fmt(rounds)} rounds; by kind / contest type:`);
+for (const [k, n] of Object.entries(electionsByKind).sort((a, b) => b[1] - a[1])) console.log(`    ${k.padEnd(36)} ${fmt(n).padStart(6)}`);
 console.log(unchanged
   ? `\nUnchanged; ${path.relative(ROOT, OUT)} left as it is.`
   : `\nWrote ${path.relative(ROOT, OUT)}`);

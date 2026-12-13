@@ -12,6 +12,9 @@
  */
 import { RENAMED_ELECTION_DATES } from '../../../core/src/election-date-renames.mjs';
 import { LEGACY_LAYER_ID_PREFIXES, legacyLayerId, renameLayerId } from '../../../core/src/layer-renames.mjs';
+import { retiredRoundTarget } from '../../../core/src/election-slug-aliases.js';
+import { electionLayerId, mapElectionSlug } from '../election/layer-id.mjs';
+import { IRELAND_LOCAL_GROUP_BODY, NI_LOCAL_GROUP_BODY, isIrelandLocalYear } from '../ni-local-groups.mjs';
 
 // LEGACY_LAYER_ID_PREFIXES lives in packages/core/src/layer-renames.mjs (PKG-1: the records loader reads it too).
 export { LEGACY_LAYER_ID_PREFIXES };
@@ -61,6 +64,63 @@ export function renameElectionDatesInParams(params) {
     }
     if (next !== value) params.set(name, next);
   }
+  return params;
+}
+
+/**
+ * The year of a pre-1973 council round an address names (its electionBody and electionDate, its
+ * election= "<body>:<year>", or its layer id), as the round's slug ("ni-local-1971"), or null.
+ * @param {URLSearchParams} params
+ */
+function roundSlugInParams(params) {
+  const bodies = new Map([IRELAND_LOCAL_GROUP_BODY, NI_LOCAL_GROUP_BODY].flatMap((body) => [[body, body], [slugifyBody(body), body], [mapElectionSlug(body), body]]));
+  /** @param {string} body @param {string} year */
+  const slugOf = (body, year) => (/^\d{4}$/.test(year) && bodies.has(body) ? `${isIrelandLocalYear(year) ? 'ireland-local' : 'ni-local'}-${year}` : null);
+  const byFields = slugOf(params.get('electionBody') || '', params.get('electionDate') || '');
+  if (byFields) return byFields;
+  const [body = '', year = ''] = (params.get('election') || '').split(':');
+  const byElection = slugOf(body, year);
+  if (byElection) return byElection;
+  for (const id of (params.get('layers') || '').split(',')) {
+    const match = /^election-(.+)-(\d{4})$/.exec(id.trim());
+    const byLayer = match ? slugOf(String(match[1]), String(match[2])) : null;
+    if (byLayer) return byLayer;
+  }
+  return null;
+}
+
+/**
+ * A retired council round (owner, 13 Dec 2026): the Browse list of its by-elections where it had
+ * several (the address the map sends the reader to), else null.
+ * @param {URLSearchParams} params
+ */
+export function retiredRoundListInParams(params) {
+  const target = retiredRoundTarget(roundSlugInParams(params));
+  return target && 'list' in target ? `/browse/${target.list}` : null;
+}
+
+/**
+ * A retired council round of one by-election: the address names that by-election instead (its
+ * body and date, its election= and its layer id), and the year's level, show and area go.
+ * Edits and returns the params.
+ * @param {URLSearchParams} params
+ */
+export function renameRetiredRoundsInParams(params) {
+  const round = roundSlugInParams(params);
+  const target = retiredRoundTarget(round);
+  if (!round || !target || !('key' in target)) return params;
+  const year = round.slice(-4);
+  const oldBody = isIrelandLocalYear(year) ? IRELAND_LOCAL_GROUP_BODY : NI_LOCAL_GROUP_BODY;
+  const oldLayer = electionLayerId({ body: oldBody, date: year });
+  if (params.has('electionBody') || params.has('electionDate')) {
+    params.set('electionBody', target.body);
+    params.set('electionDate', target.date);
+  }
+  if (params.has('election')) params.set('election', `${slugifyBody(target.body)}:${target.date}`);
+  if (params.has('layers')) {
+    params.set('layers', (params.get('layers') || '').split(',').map((id) => (id.trim() === oldLayer ? electionLayerId(target) : id)).join(','));
+  }
+  for (const name of ['electionLevel', 'electionShow', 'electionMembers', 'electionArea']) params.delete(name);
   return params;
 }
 

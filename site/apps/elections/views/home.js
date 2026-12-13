@@ -4,6 +4,7 @@
 import { bodyElections, electionIndex } from '../lib/api.js';
 import { appUrl, esc, fmtDate } from '../lib/format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
+import { countedElections } from '../../../pkg/map/src/ni-local-groups.mjs';
 import { mountSearch, searchFormHtml } from './search-box.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 import { alsoListedSources, bodyListing, bodySummaries, latestPerBody } from '../lib/body-list.js';
@@ -42,12 +43,14 @@ export async function render(root, route, ctx) {
   /** @type {Map<string, Array<import('../lib/body-list.js').BodySummary>>} */
   const groups = new Map(GROUP_ORDER.map((g) => [g, []]));
   for (const b of bodies.values()) groups.get(bodyGroup(b.slug))?.push(b);
+  // The lead counts a calendar year's pre-1973 council polls once, as their round (owner, 13 Dec
+  // 2026), as the site's headline figure does (scripts/build/build-site-stats.mjs).
   // The newest general election of each parliament, assembly, office and local government body.
   const recent = latestPerBody(all, bodyGroup, GROUP_ORDER.filter((g) => g === electionsHomeGroup('') || g === electionsHomeGroup('local-government')));
   root.innerHTML = `
     <header class="el-head">
       <h1>Civgraph Elections</h1>
-      <p class="el-lead">${siteNumber(all.length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
+      <p class="el-lead">${siteNumber(countedElections(/** @type {Parameters<typeof countedElections>[0]} */ (/** @type {unknown} */ (all))).length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
     </header>
     ${searchFormHtml()}
     <p class="el-home-links"><a href="/elections/lookup/">Look up a place: postcode, townland or electoral division</a> · <a href="/elections/data/">Data and API</a></p>

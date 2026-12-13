@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../../lib/election-names.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
-import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear } from '@civgraph/map/ni-local-groups.mjs';
+import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, niLocalGroupScopeNote } from '@civgraph/map/ni-local-groups.mjs';
+import { isUncontestedResult } from '@civgraph/core/unopposed.mjs';
 import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
@@ -127,13 +128,45 @@ export function buildElections(manifest, thumbnailIds) {
 }
 
 /**
- * A year of pre-1973 Northern Ireland council elections as one Browse record: the councils that
- * polled (each linking to its own round's page), the parties' seats and votes over all of them,
- * and the map link that opens the year grouped (packages/map/app/ni-local-view.js).
+ * A council poll's figures from its contests: seats, contests, the contests returned unopposed
+ * (no poll held, isUncontestedResult: one rule for every page) and candidacies. Pure.
+ * @param {import('./types.mjs').ContestResult[] | null | undefined} results
+ * @returns {{ seats: number, contests: number, unopposed: number, candidacies: number }}
+ */
+export function pollFigures(results) {
+  const rows = Array.isArray(results) ? results : [];
+  return {
+    seats: rows.reduce((n, row) => n + (Number(row?.seatsTotal) || 0), 0),
+    contests: rows.length,
+    unopposed: rows.filter((row) => isUncontestedResult(/** @type {Parameters<typeof isUncontestedResult>[0]} */ (row))).length,
+    candidacies: rows.reduce((n, row) => n + (Array.isArray(row?.candidates) ? row.candidates.length : 0), 0),
+  };
+}
+
+/**
+ * A round's figures: its polls and the sums of their figures. Pure.
+ * @param {{ seats?: number, contests?: number, unopposed?: number, candidacies?: number }[]} polls
+ */
+export function roundFigures(polls) {
+  /** @param {'seats' | 'contests' | 'unopposed' | 'candidacies'} field */
+  const sum = (field) => polls.reduce((n, poll) => n + (Number(poll[field]) || 0), 0);
+  return { polls: polls.length, contests: sum('contests'), unopposed: sum('unopposed'), candidacies: sum('candidacies'), seats: sum('seats') };
+}
+
+/**
+ * A year of pre-1973 Northern Ireland council elections as one Browse record: the round (owner,
+ * 13 Dec 2026: the polls of one calendar year are one round, one election). It lists the councils
+ * that polled, each linking to its own poll's page with its date, seats, contests and the contests
+ * returned unopposed; the round's figures; the parties' seats and votes over all of them; and the
+ * map link that opens the year grouped (packages/map/app/ni-local-view.js). Its description is the
+ * owner's, from data/catalogue/descriptions.json `elections` under the round's key
+ * (ni-local__1949, ireland-local__1911), and absent until he writes one: the code composes none.
+ * A pre-partition year carries the owner's scope note (niLocalGroupScopeNote).
  * @param {BrowseElection[]} parentElections
+ * @param {Map<string | undefined, ElectionDetail>} [details]  each poll's bundle (readElectionDetails)
  * @returns {BrowseElection[]}
  */
-export function buildNiLocalGroupRecords(parentElections) {
+export function buildNiLocalGroupRecords(parentElections, details = new Map()) {
   // groupNiLocalRounds reads a round's key, date, body and bodySlug; its ElectionRecord asks for
   // whole party-table rows, which a Browse record's compacted rows need not have.
   const groups = groupNiLocalRounds(/** @type {(BrowseElection & NiElectionRecord)[]} */ (parentElections));
@@ -162,8 +195,10 @@ export function buildNiLocalGroupRecords(parentElections) {
       body: round.body,
       date: round.date,
       subtitle: round.subtitle,
+      ...pollFigures(details.get(round.key)?.results),
       browseUrl: round.browseUrl
     }));
+    const about = electionAboutFor(group.key);
     const thumbnail = rounds.find((round) => round.thumbnail)?.thumbnail;
     const params = new URLSearchParams({ electionBody: group.body, electionDate: group.date });
     return compactObject({
@@ -181,7 +216,10 @@ export function buildNiLocalGroupRecords(parentElections) {
       year: Number(year),
       decade: `${Math.floor(Number(year) / 10) * 10}s`,
       subtitle: group.displaySubtitle,
-      description: `The council elections held ${isIrelandLocalYear(year) ? 'in Ireland' : 'in Northern Ireland'} in ${year} for which Civgraph holds results: ${group.councilCount} council${group.councilCount === 1 ? '' : 's'}${group.hasAldermen ? ' and their aldermanic polls' : ''}. Open it on the map to see the results by ward and DED, county electoral division, town, district or county.`,
+      description: about ? about.text.join(' ') : undefined,
+      descriptionBy: about ? /** @type {AboutCache} */ (electionAboutFor).author || undefined : undefined,
+      scopeNote: niLocalGroupScopeNote(year, rounds) || undefined,
+      roundFigures: roundFigures(councils),
       provider: group.body,
       category: 'Elections',
       geography: isIrelandLocalYear(year) ? 'Ireland' : 'Northern Ireland',
@@ -195,6 +233,7 @@ export function buildNiLocalGroupRecords(parentElections) {
       partySummary: partySummary.slice(0, 24),
       councils,
       roundKeys: group.roundKeys,
+      references: about?.links?.length ? normalizeReferences(about.links) : undefined,
       thumbnail,
       interactiveUrl: `/maps/#${params.toString()}`,
       browseUrl: `/browse/elections/${encodeURIComponent(group.key)}`

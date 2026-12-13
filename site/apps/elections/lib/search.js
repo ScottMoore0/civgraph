@@ -8,7 +8,8 @@
  * reads once (the area index, the party list and the elections index); people are too many to send
  * whole, so the persons API searches them and rankPersons() orders what it returns.
  */
-import { foldSearchText } from '../../../pkg/core/src/format.js';
+import { foldSearchText, slugify } from '../../../pkg/core/src/format.js';
+import { buildNiLocalGroupEntry, groupNiLocalRounds } from '../../../pkg/map/src/ni-local-groups.mjs';
 
 /** @typedef {import('./api.js').AreaRow} AreaRow */
 /** @typedef {import('./api.js').PartyCard} PartyCard */
@@ -18,7 +19,11 @@ import { foldSearchText } from '../../../pkg/core/src/format.js';
 /** A place: every body whose contests carried this name (one contest slug). */
 /** @typedef {{ kind: 'place', slug: string, name: string, words: string[], contests: number, lastYear: number, bodies: Array<{ bodySlug: string, body: string, contests: number, firstYear: number, lastYear: number }> }} PlaceHit */
 /** @typedef {{ kind: 'party', slug: string, title: string, colour: string, words: string[], aliasWords: string[], stood: number }} PartyHit */
-/** @typedef {{ kind: 'election', key: string, title: string, date: string, body: string, words: string[] }} ElectionHit */
+/**
+ * An election, or a round of pre-1973 council polls (one calendar year's, owner 13 Dec 2026), whose
+ * one page is Browse's (`href`): the app has a page per poll, not per round.
+ * @typedef {{ kind: 'election', key: string, title: string, date: string, body: string, words: string[], href?: string }} ElectionHit
+ */
 /** @typedef {{ places: PlaceHit[], parties: PartyHit[], elections: ElectionHit[] }} SearchIndex */
 
 /**
@@ -92,14 +97,30 @@ export function buildSearchIndex({ areas = [], parties = [], elections = [] }) {
       aliasWords: wordsOf((/** @type {string[]} */ (p.knownAliases || [])).join(' ')),
       stood: stoodOf(p),
     })),
-    elections: elections.map((e) => ({
-      kind: /** @type {const} */ ('election'),
-      key: e.key,
-      title: e.displayTitle,
-      date: e.date,
-      body: e.body,
-      words: wordsOf(`${e.displayTitle} ${e.body} ${e.date} ${e.year}`),
-    })),
+    elections: [
+      ...elections.map((e) => ({
+        kind: /** @type {const} */ ('election'),
+        key: e.key,
+        title: e.displayTitle,
+        date: e.date,
+        body: e.body,
+        words: wordsOf(`${e.displayTitle} ${e.body} ${e.date} ${e.year}`),
+      })),
+      // Each year's round of pre-1973 council polls, found by its title, year or a council's name.
+      // (An index row is read as the record the grouping reads: key, body, bodySlug and date.)
+      ...[...groupNiLocalRounds(/** @type {Parameters<typeof groupNiLocalRounds>[0]} */ (/** @type {unknown} */ (elections)))].map(([year, polls]) => {
+        const round = buildNiLocalGroupEntry(year, polls);
+        return {
+          kind: /** @type {const} */ ('election'),
+          key: round.key,
+          title: round.displayTitle,
+          date: round.date,
+          body: round.body,
+          words: wordsOf(`${round.displayTitle} ${round.body} ${polls.map((poll) => poll.body).join(' ')}`),
+          href: `/browse/elections/${slugify(round.key)}`,
+        };
+      }),
+    ],
   };
 }
 

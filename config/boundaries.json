@@ -130,6 +130,16 @@
       "allow": [],
       "node": false
     },
+    "map-council-rounds": {
+      "//": "The council rounds (packages/map/src/ni-local-groups.mjs): which pre-1973 council polls make one calendar year's round, its key and title, and how the elections are counted with a round as one (owner, 13 Dec 2026). Pure, importing only the councils registry slice: a unit of its own, narrower than map and listed before it, so the Elections app counts and finds the rounds as the site does (w53-council-rounds), served at /pkg/map/src/ni-local-groups.mjs.",
+      "paths": [
+        "packages/map/src/ni-local-groups.mjs"
+      ],
+      "allow": [
+        "registries-browser"
+      ],
+      "node": false
+    },
     "map": {
       "paths": [
         "packages/map/"
@@ -140,7 +150,8 @@
         "config",
         "registries-browser",
         "map-views",
-        "map-basemap"
+        "map-basemap",
+        "map-council-rounds"
       ],
       "node": false
     },
@@ -224,7 +235,7 @@
       "node": false
     },
     "site-pkg": {
-      "//": "site/pkg/: one re-export per package module a served page imports from /pkg/ (packages/served.json), so Node and tsc resolve the page's import to the package. Pure browser packages only. Every served page may import them (site, site-apps, elections-app): Browse and Words in parliament read the origins from /pkg/config/src/config.js (architecture rule R6, check C5). map-views since 14 Nov 2026 (el-places): the Elections app's area pages draw the /maps/ party trend chart, packages/map/src/views/election-trend-chart.mjs (pure), served at /pkg/map/src/views/. map-basemap since 29 Nov 2026 (w33-app-followups): the Elections app's maps draw the shared base map chain, /pkg/map/src/renderer/basemap.mjs.",
+      "//": "site/pkg/: one re-export per package module a served page imports from /pkg/ (packages/served.json), so Node and tsc resolve the page's import to the package. Pure browser packages only. Every served page may import them (site, site-apps, elections-app): Browse and Words in parliament read the origins from /pkg/config/src/config.js (architecture rule R6, check C5). map-views since 14 Nov 2026 (el-places): the Elections app's area pages draw the /maps/ party trend chart, packages/map/src/views/election-trend-chart.mjs (pure), served at /pkg/map/src/views/. map-basemap since 29 Nov 2026 (w33-app-followups): the Elections app's maps draw the shared base map chain, /pkg/map/src/renderer/basemap.mjs. map-council-rounds since 13 Dec 2026 (w53-council-rounds): the Elections app counts the elections with a round of council polls as one, and finds the rounds, /pkg/map/src/ni-local-groups.mjs.",
       "paths": [
         "site/pkg/"
       ],
@@ -234,7 +245,8 @@
         "config",
         "registries-browser",
         "map-views",
-        "map-basemap"
+        "map-basemap",
+        "map-council-rounds"
       ],
       "node": false
     },

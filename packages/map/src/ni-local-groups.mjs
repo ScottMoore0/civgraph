@@ -126,6 +126,9 @@ export function isNiLocalCouncilRound(entry = {}) {
   const date = String(entry.date || '');
   if (!/^\d{4}/.test(date) || date >= NI_LOCAL_GROUP_BEFORE) return false;
   if (entry.bodyGroup === 'local-government') return false;
+  // A council's by-election is its own record, never part of a round (owner's decision, 13 Dec
+  // 2026: data/elections/corrections/council-by-elections.json files them).
+  if (entry['kind'] === 'by-election' || entry['isByElection'] === true) return false;
   const slug = String(entry['bodySlug'] || '');
   if (!slug || slug.startsWith('ireland-')) return false;
   if (councilTier(slug) === null) return false;
@@ -169,9 +172,73 @@ export function currentNiLocalGroupKey(key) {
 /** @param {string | number} year */
 export function niLocalGroupTitle(year) {
   const y = String(year).slice(0, 4);
-  // Before partition the year's rounds are the urban and rural district councils' and the county
-  // councils' (Phelim Birch's review, 11 Nov 2026: the title says so).
-  return isIrelandLocalYear(y) ? `${y} Irish local elections (urban and rural districts)` : `${y} Northern Ireland local elections`;
+  // Same calendar year, one round (owner, 13 Dec 2026): "Irish local elections" before partition,
+  // "Northern Ireland local elections" from 1921. What a pre-partition year holds is said by its
+  // scope note (niLocalGroupScopeNote), not by the title, which until then carried "(urban and
+  // rural districts)" (Phelim Birch's review, 11 Nov 2026) although its years hold county
+  // councils, boroughs and town commissioners too.
+  return isIrelandLocalYear(y) ? `${y} Irish local elections` : `${y} Northern Ireland local elections`;
+}
+
+/**
+ * The one council a pre-partition year's note names, as part of what became Northern Ireland
+ * (owner, 13 Dec 2026: the County Armagh part of Castleblayney union).
+ */
+const PRE_PARTITION_NAMED_COUNCIL = {
+  slug: 'castleblayney-no-2-rural-district-council',
+  name: 'Castleblayney No. 2 Rural District Council',
+  what: 'the County Armagh part of Castleblayney union',
+};
+
+/**
+ * What a pre-partition year's page says it lists (owner, 13 Dec 2026): only the councils Civgraph
+ * holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council,
+ * named in the years it polled. Null from 1921, whose title says where.
+ * @param {string | number} year
+ * @param {{ bodySlug?: unknown }[]} [rounds]  the year's council polls
+ * @returns {string | null}
+ */
+export function niLocalGroupScopeNote(year, rounds = []) {
+  if (!isIrelandLocalYear(year)) return null;
+  const named = rounds.some((round) => String(round?.bodySlug || '').replace(/-aldermen$/, '') === PRE_PARTITION_NAMED_COUNCIL.slug);
+  const including = named ? `, including ${PRE_PARTITION_NAMED_COUNCIL.name}, ${PRE_PARTITION_NAMED_COUNCIL.what}` : '';
+  return `Lists only the councils Civgraph holds in what became Northern Ireland${including}.`;
+}
+
+/**
+ * The key an election is listed and counted under: a pre-1973 council poll's year (its round,
+ * niLocalGroupKey), anything else its own key. The headline "elections" figure counts these keys
+ * once each (scripts/build/build-site-stats.mjs; owner, 13 Dec 2026: a round is one election).
+ * @param {ElectionRecord | null} [entry]
+ * @returns {string}
+ */
+export function countedElectionKey(entry) {
+  if (isNiLocalCouncilRound(entry)) return niLocalGroupKey(String(entry?.date).slice(0, 4));
+  return String(entry?.key || '');
+}
+
+/**
+ * The elections as listed and counted: one entry per round (all its polls) and one per other
+ * election, each with the kind and contest type it is counted under (a round is a general
+ * election). Pure; the headline figure is its length, and a split by kind (general elections,
+ * by-elections, recall petitions) is a filter of it.
+ * @param {(ElectionRecord | null)[] | null} [entries]
+ * @returns {{ key: string, kind: string, contestType: string }[]}
+ */
+export function countedElections(entries = []) {
+  /** @type {Map<string, { key: string, kind: string, contestType: string }>} */
+  const out = new Map();
+  for (const entry of entries || []) {
+    const key = countedElectionKey(entry);
+    if (!key || out.has(key)) continue;
+    const round = isNiLocalCouncilRound(entry);
+    out.set(key, {
+      key,
+      kind: round ? 'general' : String(entry?.['kind'] || ''),
+      contestType: round ? 'election' : String(entry?.['contestType'] || ''),
+    });
+  }
+  return [...out.values()];
 }
 
 /**

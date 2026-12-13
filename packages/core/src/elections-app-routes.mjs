@@ -24,6 +24,7 @@
  *                                            (packages/api/src/handlers/elections-preview/switch.js)
  */
 import { currentElectionKey } from './election-date-renames.mjs';
+import { retiredRoundTarget } from './election-slug-aliases.js';
 
 export const BASES = ['/elections', '/apps/elections'];
 export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup', 'records', 'polls'];
@@ -32,7 +33,7 @@ const ELECTION_PARAMS = ['e', 'vs', 'a', 'b', 'key'];
 
 /**
  * A parsed app URL: the view and its path parts, and the query (each tool's state).
- * @typedef {{ view: string, election?: string, contest?: string, body?: string, area?: string, person?: string, query: URLSearchParams }} Route
+ * @typedef {{ view: string, election?: string, contest?: string, body?: string, area?: string, person?: string, href?: string, query: URLSearchParams }} Route
  */
 
 /**
@@ -46,7 +47,7 @@ export function parseElectionsRoute(pathname, search = '') {
   // the index, which has only the current one, and would otherwise open on another election.
   for (const name of ELECTION_PARAMS) {
     const value = query.get(name);
-    if (value) query.set(name, currentElectionKey(value));
+    if (value) query.set(name, currentRoundKey(currentElectionKey(value)));
   }
   let rest = String(pathname || '/');
   for (const base of BASES) {
@@ -59,9 +60,24 @@ export function parseElectionsRoute(pathname, search = '') {
   if (parts[0] === 'area' && parts[1]) return { view: 'area', area: parts[1], query };
   if (parts[0] === 'person' && parts[1]) return { view: 'person', person: parts[1], query };
   if (parts[0] === 'live') return parts[1] ? { view: 'live', contest: parts[1], query } : { view: 'live', query };
-  const election = currentElectionKey(/** @type {string} */ (parts[0]));
+  // A retired council round (13 Dec 2026): its one by-election, or (view 'moved') the Browse list
+  // of its by-elections, where the app sends the reader.
+  const round = retiredRoundTarget(/** @type {string} */ (parts[0]));
+  if (round && 'list' in round) return { view: 'moved', href: `/browse/${round.list}`, query };
+  const election = currentRoundKey(currentElectionKey(/** @type {string} */ (parts[0])));
   if (parts.length === 1) return { view: 'election', election, query };
   return { view: 'contest', election, contest: /** @type {string} */ (parts[1]), query };
+}
+
+/**
+ * The key or slug of the one by-election a retired council round answers with, in the form it was
+ * given (a key stays a key); any other value comes back as it was.
+ * @param {string} value
+ */
+function currentRoundKey(value) {
+  const round = retiredRoundTarget(value);
+  if (!round || !('key' in round)) return value;
+  return value.includes('__') ? round.key : round.slug;
 }
 
 /** The app's name: the title of its home page, and the end of every other page's title. */
@@ -171,6 +187,7 @@ export function routePath(route, electionSlug = null) {
   if (route.view === 'body') return `${base}/body/${seg(route.body)}/`;
   if (route.view === 'area') return `${base}/area/${seg(route.area)}/`;
   if (route.view === 'person') return `${base}/person/${seg(route.person)}/`;
+  if (route.view === 'moved') return String(route.href);
   const election = seg(electionSlug || route.election);
   if (route.view === 'contest') return `${base}/${election}/${seg(route.contest)}/`;
   return `${base}/${election}/`;

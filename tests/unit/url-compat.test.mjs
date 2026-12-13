@@ -9,6 +9,8 @@ import {
   RENAMED_ELECTION_BODIES,
   RENAMED_ELECTION_DATES,
   renameElectionDatesInParams,
+  renameRetiredRoundsInParams,
+  retiredRoundListInParams,
   resolveLegacyLayerId,
   slugifyBody
 } from '@civgraph/map/src/app/url-compat.mjs';
@@ -150,4 +152,28 @@ test('resolveLegacyLayerId tries the other suffix spelling against the loaded in
   // The scanned-map image overlays lost "-test" on 29 Nov 2026: an old share link still opens them.
   const images = new Set(['wards-1984-wards85-antrim-1-raster-image']);
   assert.equal(resolveLegacyLayerId('wards-1984-wards85-antrim-1-raster-image-test', (id) => images.has(id)), 'wards-1984-wards85-antrim-1-raster-image');
+});
+
+// A retired council round (13 Dec 2026): the map opens its one by-election, or sends the reader to
+// the Browse list of its by-elections (url-state.js restoreURLState).
+test('a retired round in a map address opens its one by-election, or names the list of its by-elections', () => {
+  const one = renameRetiredRoundsInParams(new URLSearchParams({
+    electionBody: 'Northern Ireland local elections', electionDate: '1940', electionLevel: 'council', electionShow: 'seats',
+    layers: 'osni-1940,election-northern-ireland-local-elections-1940',
+  }));
+  assert.equal(one.get('electionBody'), 'Belfast County Borough Council');
+  assert.equal(one.get('electionDate'), '1940-02-02');
+  assert.equal(one.get('layers'), 'osni-1940,election-belfast-county-borough-council-1940-02-02');
+  assert.equal(one.has('electionLevel') || one.has('electionShow'), false);
+  assert.equal(renameRetiredRoundsInParams(new URLSearchParams({ election: 'northern-ireland-local-elections:1966' })).get('election'), 'belfast-county-borough-council:1966-10-05');
+  assert.equal(renameRetiredRoundsInParams(new URLSearchParams({ electionBody: 'Irish local elections', electionDate: '1919' })).get('electionDate'), '1919-06-11');
+  const LIST = '/browse/#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971';
+  assert.equal(retiredRoundListInParams(new URLSearchParams({ electionBody: 'Northern Ireland local elections', electionDate: '1971' })), LIST);
+  assert.equal(retiredRoundListInParams(new URLSearchParams({ election: 'northern-ireland-local-elections:1971' })), LIST);
+  assert.equal(retiredRoundListInParams(new URLSearchParams({ layers: 'election-northern-ireland-local-elections-1971' })), LIST);
+  // A year that keeps its round, and any other election, are left as they were.
+  const kept = new URLSearchParams({ electionBody: 'Northern Ireland local elections', electionDate: '1949', electionLevel: 'council' });
+  assert.equal(renameRetiredRoundsInParams(kept).toString(), 'electionBody=Northern+Ireland+local+elections&electionDate=1949&electionLevel=council');
+  assert.equal(retiredRoundListInParams(kept), null);
+  assert.equal(retiredRoundListInParams(new URLSearchParams({ electionBody: 'Belfast County Borough Council', electionDate: '1971' })), null);
 });

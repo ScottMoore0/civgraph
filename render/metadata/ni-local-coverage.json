@@ -3,9 +3,9 @@
  "about": "Coverage of the grouped pre-1973 Northern Ireland local elections, by year and level. Written by scripts/build/build-ni-local-grouped.mjs from the published rounds and data/elections/ni-local/round-status.json.",
  "statusImportedAt": "2026-11-06",
  "totals": {
-  "years": 62,
-  "rounds": 1484,
-  "contests": 11870,
+  "years": 43,
+  "rounds": 1328,
+  "contests": 11708,
   "partialRounds": 176,
   "missingRounds": 383,
   "heldBackRounds": 20
@@ -690,12 +690,12 @@
   {
    "year": 1912,
    "key": "ireland-local__1912",
-   "rounds": 8,
-   "contests": 29,
+   "rounds": 4,
+   "contests": 25,
    "partialRounds": 0,
    "missingRounds": 20,
    "heldBackRounds": 0,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -742,8 +742,8 @@
   {
    "year": 1913,
    "key": "ireland-local__1913",
-   "rounds": 6,
-   "contests": 33,
+   "rounds": 5,
+   "contests": 32,
    "partialRounds": 0,
    "missingRounds": 20,
    "heldBackRounds": 0,
@@ -794,12 +794,12 @@
   {
    "year": 1914,
    "key": "ireland-local__1914",
-   "rounds": 18,
-   "contests": 109,
+   "rounds": 14,
+   "contests": 105,
    "partialRounds": 0,
    "missingRounds": 27,
    "heldBackRounds": 0,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -846,12 +846,12 @@
   {
    "year": 1915,
    "key": "ireland-local__1915",
-   "rounds": 6,
-   "contests": 27,
+   "rounds": 4,
+   "contests": 25,
    "partialRounds": 0,
    "missingRounds": 20,
    "heldBackRounds": 0,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -896,62 +896,10 @@
    }
   },
   {
-   "year": 1919,
-   "key": "ireland-local__1919",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "eds-ulster-1916",
-     "editionDate": "1916",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1920,
    "key": "ireland-local__1920",
-   "rounds": 41,
-   "contests": 102,
+   "rounds": 39,
+   "contests": 100,
    "partialRounds": 14,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1000,62 +948,10 @@
    }
   },
   {
-   "year": 1921,
-   "key": "ni-local__1921",
-   "rounds": 2,
-   "contests": 2,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "eds-ulster-1916",
-     "editionDate": "1916",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1923,
    "key": "ni-local__1923",
-   "rounds": 38,
-   "contests": 105,
+   "rounds": 37,
+   "contests": 104,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1106,12 +1002,12 @@
   {
    "year": 1924,
    "key": "ni-local__1924",
-   "rounds": 51,
-   "contests": 590,
+   "rounds": 48,
+   "contests": 587,
    "partialRounds": 25,
    "missingRounds": 0,
    "heldBackRounds": 2,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -1158,8 +1054,8 @@
   {
    "year": 1925,
    "key": "ni-local__1925",
-   "rounds": 14,
-   "contests": 40,
+   "rounds": 12,
+   "contests": 38,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -1210,8 +1106,8 @@
   {
    "year": 1926,
    "key": "ni-local__1926",
-   "rounds": 40,
-   "contests": 99,
+   "rounds": 38,
+   "contests": 97,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -1314,8 +1210,8 @@
   {
    "year": 1928,
    "key": "ni-local__1928",
-   "rounds": 18,
-   "contests": 48,
+   "rounds": 14,
+   "contests": 44,
    "partialRounds": 1,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1366,8 +1262,8 @@
   {
    "year": 1929,
    "key": "ni-local__1929",
-   "rounds": 41,
-   "contests": 100,
+   "rounds": 37,
+   "contests": 96,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -1377,7 +1273,7 @@
      "available": true,
      "edition": "ded-1930-04-01",
      "editionDate": "1930-04-01",
-     "areas": 78,
+     "areas": 77,
      "hatched": 1,
      "unplacedContests": 4
     },
@@ -1401,7 +1297,7 @@
      "available": true,
      "edition": "admin-areas-1930-04-01",
      "editionDate": "1930-04-01",
-     "areas": 33,
+     "areas": 32,
      "hatched": 1,
      "unplacedContests": 0
     },
@@ -1418,12 +1314,12 @@
   {
    "year": 1930,
    "key": "ni-local__1930",
-   "rounds": 52,
-   "contests": 729,
+   "rounds": 50,
+   "contests": 727,
    "partialRounds": 7,
    "missingRounds": 0,
    "heldBackRounds": 0,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -1470,12 +1366,12 @@
   {
    "year": 1931,
    "key": "ni-local__1931",
-   "rounds": 18,
-   "contests": 48,
+   "rounds": 13,
+   "contests": 43,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 0,
-   "hasAldermen": true,
+   "hasAldermen": false,
    "levels": {
     "ded": {
      "available": true,
@@ -1522,8 +1418,8 @@
   {
    "year": 1932,
    "key": "ni-local__1932",
-   "rounds": 41,
-   "contests": 104,
+   "rounds": 38,
+   "contests": 101,
    "partialRounds": 1,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1574,8 +1470,8 @@
   {
    "year": 1933,
    "key": "ni-local__1933",
-   "rounds": 52,
-   "contests": 717,
+   "rounds": 50,
+   "contests": 715,
    "partialRounds": 10,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -1626,8 +1522,8 @@
   {
    "year": 1934,
    "key": "ni-local__1934",
-   "rounds": 15,
-   "contests": 45,
+   "rounds": 13,
+   "contests": 43,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -1676,62 +1572,10 @@
    }
   },
   {
-   "year": 1935,
-   "key": "ni-local__1935",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": true,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 3,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1936,
    "key": "ni-local__1936",
-   "rounds": 80,
-   "contests": 729,
+   "rounds": 75,
+   "contests": 724,
    "partialRounds": 11,
    "missingRounds": 1,
    "heldBackRounds": 1,
@@ -1782,8 +1626,8 @@
   {
    "year": 1937,
    "key": "ni-local__1937",
-   "rounds": 19,
-   "contests": 50,
+   "rounds": 14,
+   "contests": 45,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1834,8 +1678,8 @@
   {
    "year": 1938,
    "key": "ni-local__1938",
-   "rounds": 18,
-   "contests": 49,
+   "rounds": 14,
+   "contests": 45,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -1886,8 +1730,8 @@
   {
    "year": 1939,
    "key": "ni-local__1939",
-   "rounds": 75,
-   "contests": 764,
+   "rounds": 72,
+   "contests": 761,
    "partialRounds": 9,
    "missingRounds": 0,
    "heldBackRounds": 3,
@@ -1936,62 +1780,10 @@
    }
   },
   {
-   "year": 1940,
-   "key": "ni-local__1940",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1946,
    "key": "ni-local__1946",
-   "rounds": 77,
-   "contests": 803,
+   "rounds": 76,
+   "contests": 802,
    "partialRounds": 12,
    "missingRounds": 0,
    "heldBackRounds": 1,
@@ -2042,8 +1834,8 @@
   {
    "year": 1947,
    "key": "ni-local__1947",
-   "rounds": 3,
-   "contests": 4,
+   "rounds": 1,
+   "contests": 2,
    "partialRounds": 0,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -2053,7 +1845,7 @@
      "available": true,
      "edition": "ded-1930-04-01",
      "editionDate": "1930-04-01",
-     "areas": 5,
+     "areas": 3,
      "hatched": 0,
      "unplacedContests": 0
     },
@@ -2077,15 +1869,15 @@
      "available": true,
      "edition": "admin-areas-1930-04-01",
      "editionDate": "1930-04-01",
-     "areas": 2,
+     "areas": 1,
      "hatched": 0,
      "unplacedContests": 0
     },
     "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
+     "available": false,
+     "edition": null,
+     "editionDate": null,
+     "areas": 0,
      "hatched": 0,
      "unplacedContests": 0
     }
@@ -2094,8 +1886,8 @@
   {
    "year": 1949,
    "key": "ni-local__1949",
-   "rounds": 81,
-   "contests": 764,
+   "rounds": 78,
+   "contests": 761,
    "partialRounds": 11,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -2138,110 +1930,6 @@
      "edition": "counties-county-boroughs-1915",
      "editionDate": "1921-05-03",
      "areas": 8,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1950,
-   "key": "ni-local__1950",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": true,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 3,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1951,
-   "key": "ni-local__1951",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": true,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 4,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
      "hatched": 0,
      "unplacedContests": 0
     }
@@ -2300,110 +1988,6 @@
    }
   },
   {
-   "year": 1953,
-   "key": "ni-local__1953",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1954,
-   "key": "ni-local__1954",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": true,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 4,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1955,
    "key": "ni-local__1955",
    "rounds": 75,
@@ -2456,114 +2040,10 @@
    }
   },
   {
-   "year": 1956,
-   "key": "ni-local__1956",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1957,
-   "key": "ni-local__1957",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 4,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1958,
    "key": "ni-local__1958",
-   "rounds": 76,
-   "contests": 775,
+   "rounds": 75,
+   "contests": 774,
    "partialRounds": 12,
    "missingRounds": 0,
    "heldBackRounds": 3,
@@ -2612,114 +2092,10 @@
    }
   },
   {
-   "year": 1959,
-   "key": "ni-local__1959",
-   "rounds": 2,
-   "contests": 2,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1960,
-   "key": "ni-local__1960",
-   "rounds": 2,
-   "contests": 2,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1961,
    "key": "ni-local__1961",
-   "rounds": 74,
-   "contests": 715,
+   "rounds": 73,
+   "contests": 714,
    "partialRounds": 9,
    "missingRounds": 1,
    "heldBackRounds": 1,
@@ -2820,114 +2196,10 @@
    }
   },
   {
-   "year": 1965,
-   "key": "ni-local__1965",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1966,
-   "key": "ni-local__1966",
-   "rounds": 1,
-   "contests": 1,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1966-07-04",
-     "editionDate": "1966-07-04",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
    "year": 1967,
    "key": "ni-local__1967",
-   "rounds": 70,
-   "contests": 638,
+   "rounds": 69,
+   "contests": 636,
    "partialRounds": 11,
    "missingRounds": 0,
    "heldBackRounds": 0,
@@ -2971,266 +2243,6 @@
      "editionDate": "1921-05-03",
      "areas": 8,
      "hatched": 1,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1968,
-   "key": "ni-local__1968",
-   "rounds": 5,
-   "contests": 5,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 7,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 4,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1969,
-   "key": "ni-local__1969",
-   "rounds": 4,
-   "contests": 4,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 4,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 3,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1970,
-   "key": "ni-local__1970",
-   "rounds": 6,
-   "contests": 7,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 7,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "ced": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 3,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1971,
-   "key": "ni-local__1971",
-   "rounds": 20,
-   "contests": 21,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 18,
-     "hatched": 0,
-     "unplacedContests": 2
-    },
-    "ced": {
-     "available": false,
-     "edition": "county-ed-1924-06-20",
-     "editionDate": "1924-06-20",
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 1
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 14,
-     "hatched": 0,
-     "unplacedContests": 2
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 2,
-     "hatched": 0,
-     "unplacedContests": 0
-    }
-   }
-  },
-  {
-   "year": 1972,
-   "key": "ni-local__1972",
-   "rounds": 15,
-   "contests": 18,
-   "partialRounds": 0,
-   "missingRounds": 0,
-   "heldBackRounds": 0,
-   "hasAldermen": false,
-   "levels": {
-    "ded": {
-     "available": true,
-     "edition": "ded-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 12,
-     "hatched": 0,
-     "unplacedContests": 2
-    },
-    "ced": {
-     "available": true,
-     "edition": "county-ed-1924-06-20",
-     "editionDate": "1924-06-20",
-     "areas": 1,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "towns": {
-     "available": false,
-     "edition": null,
-     "editionDate": null,
-     "areas": 0,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "districts": {
-     "available": true,
-     "edition": "admin-areas-1930-04-01",
-     "editionDate": "1930-04-01",
-     "areas": 8,
-     "hatched": 0,
-     "unplacedContests": 0
-    },
-    "counties": {
-     "available": true,
-     "edition": "counties-county-boroughs-1915",
-     "editionDate": "1921-05-03",
-     "areas": 2,
-     "hatched": 0,
      "unplacedContests": 0
     }
    }

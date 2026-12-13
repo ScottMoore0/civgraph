@@ -99,9 +99,10 @@ async function loadShardDetail(item, slug) {
 /**
  * @param {string} url
  * @param {RequestInit} [init]
+ * @param {{ url?: string }} [answered]  given, it is told the address that answered (after any redirect)
  * @returns {Promise<Json>}
  */
-export async function loadJson(url, init = undefined) {
+export async function loadJson(url, init = undefined, answered = undefined) {
   // No ?v= data token (data phase 4): /data/browse/ and /_api/ are answered from D1 with an ETag
   // of the dataset version, so a revisit asks whether the data changed and gets a 304, and a
   // publish is seen at once.
@@ -113,6 +114,7 @@ export async function loadJson(url, init = undefined) {
     error.url = requestUrl;
     throw error;
   }
+  if (answered) answered.url = response.url || url;
   return response.json();
 }
 
@@ -120,15 +122,16 @@ export async function loadJson(url, init = undefined) {
  * loadJson, asked once more after a short wait when the answer is a 5xx or the request fails (a
  * transient D1 or isolate failure clears in a moment); a 4xx is final. Throws the last error.
  * @param {string} url
+ * @param {{ url?: string }} [answered]  given, it is told the address that answered
  * @returns {Promise<Json>}
  */
-export async function loadJsonRetry(url) {
+export async function loadJsonRetry(url, answered = undefined) {
   try {
-    return await loadJson(url);
+    return await loadJson(url, undefined, answered);
   } catch (error) {
     const status = /** @type {HttpError} */ (error).status;
     if (status && status < 500) throw error;
     await new Promise((resolve) => { setTimeout(resolve, RETRY_DELAY_MS); });
-    return loadJson(url);
+    return loadJson(url, undefined, answered);
   }
 }

@@ -7,7 +7,7 @@ import { slugify } from '@civgraph/core/format.js';
 import { ESCOPE_SHORT, SCOPE_SHORT } from '@civgraph/map/catalogue/util.js';
 import {
   activeFilterCount, changeList, listAddressParams, listApiQuery, pageStatus, parseListAddress, parseSearchAddress,
-  searchRoute, suggestionGroups,
+  listAddressOfApiUrl, searchRoute, suggestionGroups,
 } from '../../site/browse/list-view.js';
 import {
   SCOPES, foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, optionLabel, searchTabsHtml, suggestionsHtml,
@@ -117,4 +117,13 @@ test('the search tabs, a found record and the typeahead options', () => {
   assert.match(options, /role="option" id="browseSuggest-0" aria-selected="false" data-suggest-href="#\/persons\/gerry-adams-27771"/);
   assert.match(options, /Sinn Féin · 1982–2016/);
   assert.match(options, /id="browseSuggest-1".*Search for “ger”/s);
+});
+
+// A retired council round's record answers with /_api/lists of its by-elections (13 Dec 2026):
+// loadElectionRecord reads the address that answered, and the router goes to that list.
+test('a list the API answered with becomes its Browse list address', () => {
+  assert.equal(listAddressOfApiUrl('https://civgraph.net/_api/lists?type=elections&group=Northern+Ireland+councils+before+1973&kind=by-election&from=1971&to=1971'),
+    '#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971');
+  assert.equal(listAddressOfApiUrl('/api/v1/lists?type=maps&q=down'), '#/maps?q=down');
+  for (const other of ['https://civgraph.net/_api/elections?view=record&slug=ni-local-1949', '/_api/lists?type=nothing', '', null]) assert.equal(listAddressOfApiUrl(other), null, String(other));
 });

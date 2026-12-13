@@ -7,6 +7,7 @@ import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
 import { ELECTION_BODIES, ELECTION_TYPES, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
 import { normalizeName, slugify, parseNumber, compactObject } from './records.mjs';
+import { COUNCIL_BY_ELECTION_KEYS } from './corrections.mjs';
 /** @typedef {import('./types.mjs').ContestResult} ContestResult */
 /** @typedef {import('./types.mjs').ResultCandidate} ResultCandidate */
 /** @typedef {import('./types.mjs').RawResult} RawResult */
@@ -24,7 +25,10 @@ export function classifyElection(entry) {
   const votingSystem = votingSystemForElection(entry);
   // Another contest type takes the kind the election-types registry lists it under: a recall
   // petition is listed with the by-elections, under its own title (Phelim Birch's review, #99).
-  const kind = contestType === 'election' ? (isElectionByElectionScope({ ...entry, specialType: contestType }) ? 'by-election' : 'general')
+  // A pre-1973 council poll is a by-election where the correction list files it as one
+  // (data/elections/corrections/council-by-elections.json).
+  const kind = contestType === 'election'
+    ? (isElectionByElectionScope({ ...entry, specialType: contestType }) || COUNCIL_BY_ELECTION_KEYS.has(electionKey(entry)) ? 'by-election' : 'general')
     : kindOfContestType(ELECTION_TYPES, contestType);
   const candidateRowsExpected = contestType === 'election';
   const transferDataExpected = transferDataExpectedForElection(entry, { votingSystem, contestType, contestStatus: 'contested' });

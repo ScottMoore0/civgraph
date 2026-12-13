@@ -35,6 +35,7 @@ const SERVED = [
   'pkg/core/src/election-date-renames.mjs',
   'pkg/core/src/election-domain.mjs',
   'pkg/core/src/election-seat-sums.mjs',
+  'pkg/core/src/election-slug-aliases.js', // retired council rounds' targets, read by the Elections app's routes (13 Dec 2026)
   'pkg/core/src/elections-app-routes.mjs',
   'pkg/core/src/format.js',
   'pkg/core/src/html.js',
@@ -56,12 +57,15 @@ const SERVED = [
   'pkg/core/src/stv-stages.mjs',
   'pkg/core/src/turnout.mjs',
   'pkg/core/src/unopposed.mjs',
+  'pkg/map/src/ni-local-groups.mjs', // the council rounds: the Elections app counts and finds them as the site does (w53-council-rounds)
   'pkg/map/src/renderer/basemap.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
   'pkg/registries/src/browser/colour-palettes.mjs',
   'pkg/registries/src/browser/colours.data.mjs',
   'pkg/registries/src/browser/colours.mjs',
+  'pkg/registries/src/browser/councils.data.mjs',
+  'pkg/registries/src/browser/councils.mjs',
   'pkg/registries/src/browser/count-rules.mjs',
   'pkg/registries/src/browser/election-context-facts.mjs',
   'pkg/registries/src/browser/election-context.data.mjs',

@@ -5636,6 +5636,9 @@
             },
             "version": {
               "type": "string"
+            },
+            "countedElections": {
+              "type": "number"
             }
           },
           "required": [
@@ -5648,7 +5651,8 @@
             "registerEntries",
             "divisions",
             "graphEntities",
-            "version"
+            "version",
+            "countedElections"
           ]
         }
       }

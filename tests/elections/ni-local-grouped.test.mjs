@@ -17,6 +17,8 @@ import {
   NI_LOCAL_LEVEL_IDS,
   buildNiLocalGroupEntry,
   councilTier,
+  countedElectionKey,
+  countedElections,
   currentNiLocalGroupKey,
   niLocalGroupTitle,
   groupNiLocalRounds,
@@ -25,12 +27,14 @@ import {
   isNiLocalCouncilRound,
   isNiLocalGroupKey,
   niLocalGroupKey,
+  niLocalGroupScopeNote,
   niLocalGroupYear,
   replaceNiLocalRoundsWithGroups
 } from '@civgraph/map/ni-local-groups.mjs';
 import { leadingParty, niLocalAreaName, voteShareOpacity } from '@civgraph/map/app/ni-local-view.js';
 import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { drawableLayerFeatures, nameKeys } from '../../scripts/build/build-ni-local-grouped.mjs';
+import { pollFigures, roundFigures } from '../../scripts/build/browse-indexes/elections.mjs';
 
 const ROOT = process.cwd();
 const read = (rel) => JSON.parse(fs.readFileSync(path.resolve(ROOT, rel), 'utf8'));
@@ -79,7 +83,7 @@ test('group keys and titles: the island before 1921, Northern Ireland from 1921'
   assert.equal(isNiLocalGroupKey('belfast-county-borough-council__1946-05-15'), false);
   assert.equal(currentNiLocalGroupKey('ni-local__1911'), 'ireland-local__1911');
   assert.equal(currentNiLocalGroupKey('ni-local__1946'), 'ni-local__1946');
-  assert.equal(niLocalGroupTitle(1911), '1911 Irish local elections (urban and rural districts)');
+  assert.equal(niLocalGroupTitle(1911), '1911 Irish local elections');
   assert.equal(niLocalGroupTitle(1924), '1924 Northern Ireland local elections');
   const early = buildNiLocalGroupEntry(1911, [{ key: 'x__1911-01-15', bodySlug: 'strabane-urban-district-council', date: '1911-01-15' }]);
   assert.equal(early.body, 'Irish local elections');
@@ -133,7 +137,8 @@ test('every pre-1973 NI council round is in exactly one year, and only those are
   // Post-1973 councils, Westminster, Stormont and the Dáil stay as they are.
   const others = manifest.elections.filter((entry) => !isNiLocalCouncilRound(entry));
   assert.ok(others.some((entry) => entry.bodyGroup === 'local-government'), 'the 1973- district elections are kept');
-  for (const entry of others) {
+  // A council's by-election is its own record (owner's decision, 13 Dec 2026).
+  for (const entry of others.filter((other) => other.kind !== 'by-election')) {
     assert.ok(!(entry.date < '1973' && councilTier(entry.bodySlug) && entry.bodyGroup !== 'local-government' && !String(entry.bodySlug).startsWith('ireland-')), entry.key);
   }
   const listed = replaceNiLocalRoundsWithGroups(manifest.elections);
@@ -245,7 +250,7 @@ test('levels are offered only with results or hatching, on the edition the rules
         assert.equal(level.sourceMapId, 'counties-county-boroughs-1915', `${year} counties edition`);
       }
       if (id === 'towns') assert.equal(level.sourceMapId, undefined, `${year} towns: the editions are still to be added`);
-      assert.equal(file.title, year < 1921 ? `${year} Irish local elections (urban and rural districts)` : `${year} Northern Ireland local elections`);
+      assert.equal(file.title, year < 1921 ? `${year} Irish local elections` : `${year} Northern Ireland local elections`);
       assert.equal(file.key, year < 1921 ? `ireland-local__${year}` : `ni-local__${year}`);
     }
   }
@@ -325,4 +330,71 @@ test('levels draw only on editions the map app can draw', () => {
   const render = new Map([['a', { id: 'a-vector', sourceMapId: 'a' }], ['b', { id: 'b-vector', sourceMapId: 'b' }], ['d', { id: 'd-vector', sourceMapId: 'd' }]]);
   // b is still to be added, c has no render layer; d is hidden from the catalogue but drawable (a version of another map).
   assert.deepEqual(Object.keys(drawableLayerFeatures({ a: layer, b: layer, c: layer, d: layer }, maps, render)), ['a', 'd']);
+});
+
+// Rounds (owner, 13 Dec 2026): the council polls of one calendar year are one round, one election.
+test('a round counts once: its polls share its key, everything else keeps its own', () => {
+  const poll = { key: 'antrim-county-council__1949-05-12', body: 'Antrim County Council', bodySlug: 'antrim-county-council', date: '1949-05-12', kind: 'general' };
+  const other = { ...poll, key: 'armagh-county-council__1949-05-12', body: 'Armagh County Council', bodySlug: 'armagh-county-council' };
+  const westminster = { key: 'house-of-commons-of-the-united-kingdom__1950-02-23', bodySlug: 'house-of-commons-of-the-united-kingdom', date: '1950-02-23', kind: 'general', contestType: 'election' };
+  const byElection = { key: 'parliament-of-northern-ireland__1950-03-01', bodySlug: 'parliament-of-northern-ireland', date: '1950-03-01', kind: 'by-election', contestType: 'election' };
+  assert.equal(countedElectionKey(poll), 'ni-local__1949');
+  assert.equal(countedElectionKey({ ...poll, key: 'x__1911-01-15', date: '1911-01-15' }), 'ireland-local__1911');
+  assert.equal(countedElectionKey(westminster), westminster.key);
+  assert.deepEqual(countedElections([poll, other, westminster, byElection]), [
+    { key: 'ni-local__1949', kind: 'general', contestType: 'election' },
+    { key: westminster.key, kind: 'general', contestType: 'election' },
+    { key: byElection.key, kind: 'by-election', contestType: 'election' },
+  ]);
+  // Over the catalogue: the election files less the polls, plus one per year.
+  const polls = manifest.elections.filter(isNiLocalCouncilRound);
+  const years = groupNiLocalRounds(manifest.elections);
+  assert.equal(countedElections(manifest.elections).length, manifest.elections.length - polls.length + years.size);
+});
+
+test("the round years from 1921 are the years of the owner's NI local election descriptions", () => {
+  // Phelim Birch's document lists the owner's 56 NI local election descriptions by year: 1921,
+  // 1923-1940, 1946, 1947, 1949-1961, 1964-1972, then 1973-2023 (w53-council-rounds). A round
+  // year outside the list, or a listed year with no round, is for the owner.
+  const span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const listed = [1921, ...span(1923, 1940), 1946, 1947, ...span(1949, 1961), ...span(1964, 1972)];
+  // The years whose polls are all by-elections (owner's decision, 13 Dec 2026) have no round; their
+  // by-elections are their own records. The owner's list still describes them: his to settle.
+  const byElectionYears = [1921, 1935, 1940, 1950, 1951, 1953, 1954, 1956, 1957, 1959, 1960, 1965, 1966, 1968, 1969, 1970, 1971, 1972];
+  const rounds = [...groupNiLocalRounds(manifest.elections).keys()].filter((year) => year >= 1921);
+  assert.deepEqual(rounds, listed.filter((year) => !byElectionYears.includes(year)));
+});
+
+test('a council poll filed as a by-election is its own record, in no round', () => {
+  const list = JSON.parse(fs.readFileSync(new URL('../../data/elections/corrections/council-by-elections.json', import.meta.url), 'utf8'));
+  const keys = new Set(list.records.map((/** @type {{ electionKey: string }} */ record) => record.electionKey));
+  const filed = manifest.elections.filter((/** @type {{ key: string }} */ entry) => keys.has(entry.key));
+  assert.equal(filed.length, keys.size, 'every listed poll is in the catalogue');
+  for (const entry of filed) {
+    assert.equal(entry.kind, 'by-election', entry.key);
+    assert.equal(entry.isByElection, true, entry.key);
+    assert.equal(isNiLocalCouncilRound(entry), false, entry.key);
+  }
+  // The 1919 polls were all by-elections too: the island's rounds run 1899-1920 without it.
+  assert.equal(groupNiLocalRounds(manifest.elections).has(1919), false);
+});
+
+test('a pre-partition round says what it lists; a Northern Ireland round needs no note', () => {
+  const ni = [{ bodySlug: 'armagh-rural-district-council' }];
+  assert.equal(niLocalGroupScopeNote(1911, ni), 'Lists only the councils Civgraph holds in what became Northern Ireland.');
+  assert.equal(niLocalGroupScopeNote(1911, [...ni, { bodySlug: 'castleblayney-no-2-rural-district-council' }]),
+    'Lists only the councils Civgraph holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council, the County Armagh part of Castleblayney union.');
+  assert.equal(niLocalGroupScopeNote(1949, ni), null);
+  assert.equal(niLocalGroupTitle(1949), '1949 Northern Ireland local elections');
+});
+
+test("a poll's and a round's figures: seats, contests, those returned unopposed, candidacies", () => {
+  const elected = { name: 'A', status: 'Elected unopposed' };
+  const results = [
+    { seatsTotal: 2, contestStatus: 'uncontested', candidates: [elected, { ...elected, name: 'B' }] },
+    { seatsTotal: 1, contestStatus: 'contested', validPoll: 900, candidates: [{ name: 'C', firstPrefs: 500 }, { name: 'D', firstPrefs: 400 }] },
+  ];
+  assert.deepEqual(pollFigures(results), { seats: 3, contests: 2, unopposed: 1, candidacies: 4 });
+  assert.deepEqual(pollFigures(undefined), { seats: 0, contests: 0, unopposed: 0, candidacies: 0 });
+  assert.deepEqual(roundFigures([pollFigures(results), pollFigures(results)]), { polls: 2, contests: 4, unopposed: 2, candidacies: 8, seats: 6 });
 });

@@ -386,6 +386,8 @@ export const CONTRACTS = Object.freeze({
       v('counts', {}, 'Headline counts', obj({
         elections: num, electionContests: num, candidacies: num, people: num, cataloguedSources: num,
         parties: num, registerEntries: num, divisions: num, graphEntities: num, version: str,
+        // Added 13 Dec 2026: the elections as the site counts them, each year's pre-1973 council polls once.
+        countedElections: num,
       })),
     ],
   },

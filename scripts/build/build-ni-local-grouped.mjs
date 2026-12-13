@@ -474,6 +474,11 @@ function main() {
   }
 
   const groups = groupNiLocalRounds(manifest.elections || []);
+  // A council's by-election is published as its own record, not in its year's round (owner's
+  // decision, 13 Dec 2026), so it is never reported missing from the round.
+  const byElections = new Set((manifest.elections || [])
+    .filter((entry) => /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (entry))['kind'] === 'by-election')
+    .map((entry) => `${entry.bodySlug}__${entry.date}`));
   /** @type {Map<number, object>} */
   const outputs = new Map();
   const coverageYears = [];
@@ -527,6 +532,7 @@ function main() {
     for (const row of statusRows) {
       if (published.has(row.slug)) continue;
       if (row.calendar !== 'held' || row.work === 'no-election') continue;
+      if (byElections.has(`${row.slug}__${row.pollDate || row.round}`) || byElections.has(`${row.slug}__${row.round}`)) continue;
       if (!councilTypeOf(row.slug)) continue;
       if (missing.some((item) => item.bodySlug === row.slug)) continue;
       missing.push({

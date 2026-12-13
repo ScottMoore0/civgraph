@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   GRAPH_LEDGER_FILE, LEDGER_TYPES, emptyGraphLedger, graphEntityAliases, graphLedgerFailures, graphLedgerText, growGraphLedger,
-  ledgerEntries, ledgerType, personNumber, publishedGraphFromRows, readGraphLedger, readPersonNameRedirects, retiredSlugPairs,
+  ledgerEntries, ledgerType, personNumber, publishedGraphFromRows, readGraphIdMoves, readGraphLedger, readPersonNameRedirects, retiredSlugPairs,
 } from '../../scripts/lib/graph-id-ledger.mjs';
 import { makeEntityId } from '../../scripts/lib/graph-entity-id.mjs';
 import { RETIRED_CONTEST_SLUGS, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
@@ -111,6 +111,20 @@ test('a retired contest that is now its round\'s page answers with the round', (
   const ledger = growGraphLedger(emptyGraphLedger(), [{ id: contestId(old), browseSlug: old, electionKey: KEY }]).ledger;
   const aliases = graphEntityAliases(ledger, LIVE, { keepOf: KEEP_OF, resolveSlug: (s) => (s === old ? 'castlederg-rural-district-council-1936-06-03' : s), retiredContestSlugs: [] });
   assert.equal(aliases.ids[contestId(old)], 'cg:election:castlederg-rural-district-council-1936-06-03');
+});
+
+test('a recorded move answers an id no slug leads from, only while the build has its target', () => {
+  // A council's contest in a 1935 round whose poll is now its own by-election (13 Dec 2026).
+  const old = 'cg:contest:ni-local-1935-belfast-county-borough-council';
+  const ledger = growGraphLedger(emptyGraphLedger(), [{ id: old, browseSlug: '', electionKey: 'ni-local__1935' }]).ledger;
+  const live = [...LIVE, { id: 'cg:election:belfast-county-borough-council-1935-07-11', browseSlug: 'belfast-county-borough-council-1935-07-11' }];
+  const moves = new Map([[old, 'cg:election:belfast-county-borough-council-1935-07-11']]);
+  assert.equal(graphEntityAliases(ledger, live, { keepOf: KEEP_OF, moves }).ids[old], 'cg:election:belfast-county-borough-council-1935-07-11');
+  assert.deepEqual(graphEntityAliases(ledger, LIVE, { keepOf: KEEP_OF, moves }).unresolved, [old], 'a move to an id the build lacks does not answer');
+  assert.deepEqual(graphEntityAliases(ledger, live, { keepOf: KEEP_OF }).unresolved, [old], 'without the move nothing answers it');
+  // The committed moves are all ids of the ledger.
+  const ledgerIds = new Set(ledgerEntries(readGraphLedger()).map(([id]) => id));
+  for (const id of readGraphIdMoves().keys()) assert.ok(ledgerIds.has(id), id);
 });
 
 test('ids a retired slug had before the ledger began are worked out from the slug tables', () => {

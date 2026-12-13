@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T14:16:51.684Z",
+  "generatedAt": "2026-12-13T16:25:00.497Z",
   "description": "Headline site figures, computed once from their sources so no page hard-codes them. See scripts/build/build-site-stats.mjs for what each one counts.",
   "stats": {
     "publicMaps": 724,
@@ -9,14 +9,14 @@
     "people": 38583,
     "scannedBooks": 67,
     "cataloguedSources": 40720,
-    "elections": 2754,
+    "elections": 1469,
     "mapsToBeAdded": 188,
     "statistics": 1725,
     "catalogueEntries": 1143,
     "renderedLayers": 1352,
     "proniRecords": 1538177,
-    "graphEntities": 327231,
-    "graphStatements": 2349216
+    "graphEntities": 327147,
+    "graphStatements": 2348747
   },
   "labels": {
     "publicMaps": "public maps",
@@ -38,12 +38,12 @@
     "publicMaps": "data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)",
     "statistics": "data/catalogue/catalogue.json :: maps of kind 'statistic' (src/public-map.mjs catalogueStatisticIds)",
     "mapsToBeAdded": "data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)",
-    "electionContests": "tmp/records/elections/*.json :: count of results[] across 2754 elections",
+    "electionContests": "tmp/records/elections/*.json :: count of results[] across 2754 election files",
     "candidacies": "tmp/records/elections/*.json :: total results[].candidates[] entries",
     "people": "data/browse/persons.json :: total",
     "scannedBooks": "data/database/books.json :: books[]",
     "cataloguedSources": "data/browse/sources.json :: total",
-    "elections": "tmp/records/elections/*.json :: file count",
+    "elections": "tmp/records/elections/*.json :: 2754 files, each calendar year's pre-1973 council polls counted once, as their round (countedElections, packages/map/src/ni-local-groups.mjs)",
     "catalogueEntries": "data/database/maps.json :: maps[]",
     "renderedLayers": "render/metadata/maps-test.json :: layers[]",
     "proniRecords": "data/browse/index.json :: counts.proni",

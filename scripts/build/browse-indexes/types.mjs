@@ -140,7 +140,8 @@
  *   sourceResultName?: string, constituency?: string, featureId?: string, featureName?: string, matched?: boolean, localBody?: string,
  *   resultMetadata?: object, gazettePollingDistricts?: unknown, gazetteRulesAndCosts?: unknown[], completenessNote?: string,
  *   localElectoralAreas?: { total: number | null },
- *   councils?: object[], roundKeys?: (string | undefined)[],
+ *   councils?: object[], roundKeys?: (string | undefined)[], scopeNote?: string,
+ *   roundFigures?: { polls: number, contests: number, unopposed: number, candidacies: number, seats: number },
  *   statisticsOnly?: boolean
  * }} BrowseElection
  */

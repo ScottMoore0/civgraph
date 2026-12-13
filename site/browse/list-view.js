@@ -277,3 +277,19 @@ export function suggestionGroups(items, { perType = 3, max = 8 } = {}) {
   }
   return [...byType].map(([type, list]) => ({ type, items: list }));
 }
+
+/**
+ * The Browse address of a list the API answered with (/_api/lists?type=elections&..., where an
+ * old record address now answers: a retired council round, 13 Dec 2026), else null.
+ * @param {string | null | undefined} url
+ * @returns {string | null}
+ */
+export function listAddressOfApiUrl(url) {
+  const [pathPart = '', query = ''] = String(url || '').replace(/^[a-z][\w+.-]*:\/\/[^/]+/i, '').split('#')[0]?.split('?') ?? [];
+  if (!/\/(?:_api|api\/v1)\/lists\/?$/.test(pathPart)) return null;
+  const params = new URLSearchParams(query);
+  const type = params.get('type') || '';
+  if (!LIST_VIEWS[type]) return null;
+  params.delete('type');
+  return `#/${type}?${params.toString().replace(/\+/g, '%20')}`;
+}
