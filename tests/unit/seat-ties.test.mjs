@@ -37,6 +37,10 @@ test('a result\'s lead: its elected in the summaries\' order (first preferences 
   assert.deepEqual(resultSeatLead({ elected: [{ party: 'X' }] }), { parties: ['X'], seats: 1, tie: false, kind: 'one' });
   assert.deepEqual(resultSeatLead({ elected: [] }).kind, 'none');
   assert.deepEqual(resultSeatLead(null).kind, 'none');
+  // A result with its candidates only (the map app's): those elected, as summarizeResult finds them.
+  assert.deepEqual(resultSeatLead({ seatsTotal: 2, candidates: [
+    { name: 'A', party: 'SF', firstPrefs: 900, elected: true }, { name: 'B', party: 'DUP', firstPrefs: 800, elected: true }, { name: 'C', party: 'UUP', firstPrefs: 700, elected: false },
+  ] }), { parties: ['SF', 'DUP'], seats: 1, tie: true, kind: 'shared' });
   // A blank party is "No label", as the result's winnerParty calls it.
   assert.deepEqual(resultSeatLead({ elected: [{ party: '' }] }).parties, [NO_LABEL]);
 });

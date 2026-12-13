@@ -12,7 +12,7 @@
  * preferences of the party's elected, then name, so where one party has to be named (a label, an
  * aria name, a popup's first line) it is the tied party with the most first preferences.
  */
-import { NO_LABEL, seatCountsByParty } from './election-domain.mjs';
+import { NO_LABEL, extractElected, seatCountsByParty } from './election-domain.mjs';
 
 /** Every fixed wording (keys of data/i18n/strings/elections.txt: elections.map.key_*, elections.map_pattern.*). */
 export const TIE_WORDS = Object.freeze({
@@ -67,13 +67,17 @@ export function tieKind(tie, contestSeats) {
 
 /**
  * The party or parties with most seats in one contest's result (summarizeResult's: its `elected`,
- * a blank party counted as "No label", as the result's winnerParty is), tied parties in the
- * summaries' order (most first preferences first).
- * @param {{ elected?: ReadonlyArray<{ party?: unknown, firstPrefs?: unknown, seats?: unknown, elected?: unknown }> | null, seatsTotal?: unknown } | null | undefined} result
+ * or where a result carries only its candidates, as the map app's results do, those
+ * extractElected finds elected, as summarizeResult finds them; a blank party counted as "No
+ * label", as the result's winnerParty is), tied parties in the summaries' order (most first
+ * preferences first).
+ * @param {{ elected?: ReadonlyArray<{ party?: unknown, firstPrefs?: unknown, seats?: unknown, elected?: unknown }> | null, candidates?: ReadonlyArray<object> | null, seatsTotal?: unknown } | null | undefined} result
  * @returns {SeatLead}
  */
 export function resultSeatLead(result) {
-  const elected = (result?.elected || []).map((c) => ({ ...c, party: String(c?.party || '').trim() || NO_LABEL }));
+  const given = Array.isArray(result?.elected) ? result.elected
+    : extractElected(/** @type {Parameters<typeof extractElected>[0]} */ (/** @type {unknown} */ ({ candidates: result?.candidates || [], seatsTotal: result?.seatsTotal })));
+  const elected = given.map((c) => ({ ...c, party: String(c?.party || '').trim() || NO_LABEL }));
   const ranked = Object.entries(seatCountsByParty(elected)).map(([party, seats]) => ({ party, seats, votes: 0 }));
   const top = topOfSeats(ranked);
   if (!top.parties.length) return { parties: [], seats: 0, tie: false, kind: 'none' };
