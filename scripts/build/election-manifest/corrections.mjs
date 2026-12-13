@@ -35,6 +35,14 @@ import { normalizeName, parseNumber, readJson, slash, wikipediaElectorateSource 
 //   (negative/truncated) while the candidate first-preference rows are intact.
 const ELECTION_SOURCE_ALIASES = path.join(ROOT, 'data', 'elections', 'corrections', 'election-source-file-aliases.json');
 const NI_LOCAL_VALID_POLL_CORRECTIONS = path.join(ROOT, 'data', 'elections', 'corrections', 'ni-local-valid-poll-corrections.json');
+// Pre-1973 council polls that are by-elections on every contest (owner's decision, 13 Dec 2026):
+// classifyElection files them as by-elections. The councils are whole-area bodies, so the
+// contest-count test never makes one a by-election.
+const COUNCIL_BY_ELECTIONS = path.join(ROOT, 'data', 'elections', 'corrections', 'council-by-elections.json');
+/** @type {{ records?: Array<{ electionKey: string }> }} */
+const councilByElectionDoc = existsSync(COUNCIL_BY_ELECTIONS) ? readJson(COUNCIL_BY_ELECTIONS) : { records: [] };
+/** The keys of the pre-1973 council polls filed as by-elections. */
+export const COUNCIL_BY_ELECTION_KEYS = new Set((councilByElectionDoc.records || []).map((record) => record.electionKey));
 // Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council
 // elected (often only the contested ones): one line each, "Results for 3 of 22 district electoral
 // divisions. ...", shown at the head of the map panel's results so a partial round is not read as

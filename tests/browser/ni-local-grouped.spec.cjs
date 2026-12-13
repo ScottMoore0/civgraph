@@ -57,7 +57,9 @@ test('the year list replaces the pre-1973 council rounds', async ({ page }) => {
     const cardsList = window.__civgraphTest2.elections.buildCatalogueCards();
     return {
       groups: cardsList.filter((c) => c.niLocalGroup).map((c) => c.key),
-      councilRounds: cardsList.filter((c) => /(council|commissioners)$/.test(String(c.bodySlug || '').replace(/-aldermen$/, '')) && String(c.date) < '1973').length,
+      // A council's by-election is its own card (owner's decision, 13 Dec 2026), never a round.
+      councilRounds: cardsList.filter((c) => c.kind !== 'by-election' && /(council|commissioners)$/.test(String(c.bodySlug || '').replace(/-aldermen$/, '')) && String(c.date) < '1973').length,
+      councilByElections: cardsList.filter((c) => c.kind === 'by-election' && /(council|commissioners)$/.test(String(c.bodySlug || '').replace(/-aldermen$/, '')) && String(c.date) < '1973').length,
       later: cardsList.filter((c) => c.bodyGroup === 'local-government').length
     };
   });
@@ -67,6 +69,7 @@ test('the year list replaces the pre-1973 council rounds', async ({ page }) => {
   expect(cards.groups).toContain('ireland-local__1911');
   expect(cards.groups).not.toContain('ni-local__1911');
   expect(cards.councilRounds).toBe(0);
+  expect(cards.councilByElections).toBeGreaterThan(100);
   expect(cards.later).toBeGreaterThan(0);
 });
 
@@ -341,8 +344,9 @@ test('the round page lists its polls, and a poll keeps its own page', async ({ p
   const panel = page.locator('section.browse-detail__panel', { has: page.locator('h2', { hasText: /^Polls$/ }) });
   await expect(panel).toBeVisible({ timeout: 30000 });
   await expect(panel.locator('thead th')).toHaveText(['Council', 'Date', 'Seats', 'Contests', 'Unopposed']);
-  await expect(panel.locator('tbody tr')).toHaveCount(81);
-  await expect(panel.locator('.browse-round-figures')).toContainText(/^81 polls, [\d,]+ contests \([\d,]+ returned unopposed\), [\d,]+ candidacies, [\d,]+ seats\.$/);
+  // 81 polls less 1949's three by-elections, which are their own records (owner, 13 Dec 2026).
+  await expect(panel.locator('tbody tr')).toHaveCount(78);
+  await expect(panel.locator('.browse-round-figures')).toContainText(/^78 polls, [\d,]+ contests \([\d,]+ returned unopposed\), [\d,]+ candidacies, [\d,]+ seats\.$/);
   const link = panel.locator('tbody tr a').first();
   const name = (await link.textContent())?.trim();
   await link.click();

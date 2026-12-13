@@ -129,6 +129,7 @@ const DIALECT = {
   'json_extract()': /\bjson_extract\s*\(/i,
   'json_group_array()': /\bjson_group_array\s*\(/i,
   'json_object()': /\bjson_object\s*\(/i,
+  'json_array_length()': /\bjson_array_length\s*\(/i,
   'COLLATE NOCASE': /\bCOLLATE\s+NOCASE\b/i,
   'GLOB': /\bGLOB\b/,
   'instr()': /\binstr\s*\(/i,
@@ -145,8 +146,10 @@ const DIALECT = {
 /** What the queries use today (keep sorted). */
 const DIALECT_USED = [
   'FTS MATCH',
+  'GLOB', // countedElections: the round cards by key pattern, through election_cards_key (w53-council-rounds)
   'LIMIT/OFFSET',
   'bm25()',
+  'json_array_length()', // countedElections: the polls a round card lists
   'json_each()',
   'json_extract()',
   'json_group_array()', // contestLiterature: an item's candidates with their person ids (w40-leaflets; D1 is SQLite with JSON1)
@@ -274,8 +277,36 @@ test('no Function file outside the named queries holds a whole SQL statement', (
 
 test('the stats figures are named queries, one per figure /_api/stats answers', async () => {
   const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
-  assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities']);
-  for (const sql of Object.values(STATS)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
+  assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities', 'countedElections']);
+  const { countedElections, ...counts } = STATS;
+  for (const sql of Object.values(counts)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
+  assert.ok(countedElections);
+});
+
+test("countedElections counts a year's council polls once, as their round, through the key index", async () => {
+  // Over the schema: the files less the polls a round card lists, plus one per round card.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['r_elections', 'election_cards']) db.exec(createTableSql(TABLE[name]));
+    const file = db.prepare("INSERT INTO r_elections (key, slug, body_slug, date, ord, meta, row_hash, row_hash_n) VALUES (?, ?, ?, ?, 0, '{}', 'h', 0)");
+    // Three 1949 council polls, a Westminster election, a Republic local election, a by-election.
+    for (const key of ['antrim-county-council__1949-05-12', 'armagh-county-council__1949-05-12', 'lurgan-borough-council__1949-05-18',
+      'house-of-commons-of-the-united-kingdom__1950-02-23', 'ireland-local__1999-06-11', 'bangor-borough-council__1950-03-01']) {
+      const [body, date] = key.split('__');
+      file.run(key, key, body, date);
+    }
+    const card = db.prepare("INSERT INTO election_cards (slug, key, ord, card, row_hash, row_hash_n) VALUES (?, ?, 0, ?, 'h', 0)");
+    card.run('ni-local-1949', 'ni-local__1949', JSON.stringify({ roundKeys: ['antrim-county-council__1949-05-12', 'armagh-county-council__1949-05-12', 'lurgan-borough-council__1949-05-18'] }));
+    card.run('ireland-local-1999-06-11', 'ireland-local__1999-06-11', JSON.stringify({ title: '1999 Irish local elections' }));
+    card.run('antrim-county-council-1949-05-12', 'antrim-county-council__1949-05-12', JSON.stringify({}));
+    assert.equal(db.prepare(STATS.elections).get()?.n, 6);
+    assert.equal(db.prepare(STATS.countedElections).get()?.n, 4);
+    const plan = db.prepare(`EXPLAIN QUERY PLAN ${STATS.countedElections}`).all().map((r) => String(r.detail)).join(' ');
+    assert.match(plan, /election_cards_key/);
+  } finally { db.close(); }
 });
 
 test('the Browse entity and link queries prepare on their tables as the schema writes them', async () => {

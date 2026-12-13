@@ -1558,6 +1558,7 @@ export interface StatsCountsAnswer {
   divisions: number;
   graphEntities: number;
   version: string;
+  countedElections: number;
   [key: string]: unknown;
 }
 

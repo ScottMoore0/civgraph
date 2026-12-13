@@ -4,7 +4,11 @@
  * phase 4 moves the pages over).
  *
  *   GET /_api/stats -> { elections, electionContests, candidacies, people, cataloguedSources,
- *                        parties, registerEntries, divisions, graphEntities, version }
+ *                        parties, registerEntries, divisions, graphEntities, countedElections, version }
+ *
+ * elections is the election files; countedElections is the figure the site states as its
+ * elections (build-site-stats.mjs), each calendar year's pre-1973 council polls counted once, as
+ * their round.
  */
 import { cachedJson, datasetState, jsonResponse } from '../_records.js';
 import { reportError } from '../_error.js';

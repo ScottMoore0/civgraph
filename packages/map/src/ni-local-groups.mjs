@@ -126,6 +126,9 @@ export function isNiLocalCouncilRound(entry = {}) {
   const date = String(entry.date || '');
   if (!/^\d{4}/.test(date) || date >= NI_LOCAL_GROUP_BEFORE) return false;
   if (entry.bodyGroup === 'local-government') return false;
+  // A council's by-election is its own record, never part of a round (owner's decision, 13 Dec
+  // 2026: data/elections/corrections/council-by-elections.json files them).
+  if (entry['kind'] === 'by-election' || entry['isByElection'] === true) return false;
   const slug = String(entry['bodySlug'] || '');
   if (!slug || slug.startsWith('ireland-')) return false;
   if (councilTier(slug) === null) return false;
@@ -178,15 +181,19 @@ export function niLocalGroupTitle(year) {
 }
 
 /**
- * The one council a pre-partition year's note names besides those of what became Northern
- * Ireland (owner, 13 Dec 2026: "plus Castleblayney No. 2 RDC").
+ * The one council a pre-partition year's note names, as part of what became Northern Ireland
+ * (owner, 13 Dec 2026: the County Armagh part of Castleblayney union).
  */
-const PRE_PARTITION_NAMED_COUNCIL = { slug: 'castleblayney-no-2-rural-district-council', name: 'Castleblayney No. 2 Rural District Council' };
+const PRE_PARTITION_NAMED_COUNCIL = {
+  slug: 'castleblayney-no-2-rural-district-council',
+  name: 'Castleblayney No. 2 Rural District Council',
+  what: 'the County Armagh part of Castleblayney union',
+};
 
 /**
  * What a pre-partition year's page says it lists (owner, 13 Dec 2026): only the councils Civgraph
- * holds in what became Northern Ireland, and Castleblayney No. 2 Rural District Council in the
- * years it polled. Null from 1921, whose title says where.
+ * holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council,
+ * named in the years it polled. Null from 1921, whose title says where.
  * @param {string | number} year
  * @param {{ bodySlug?: unknown }[]} [rounds]  the year's council polls
  * @returns {string | null}
@@ -194,7 +201,8 @@ const PRE_PARTITION_NAMED_COUNCIL = { slug: 'castleblayney-no-2-rural-district-c
 export function niLocalGroupScopeNote(year, rounds = []) {
   if (!isIrelandLocalYear(year)) return null;
   const named = rounds.some((round) => String(round?.bodySlug || '').replace(/-aldermen$/, '') === PRE_PARTITION_NAMED_COUNCIL.slug);
-  return `Lists only the councils Civgraph holds in what became Northern Ireland${named ? `, plus ${PRE_PARTITION_NAMED_COUNCIL.name}` : ''}.`;
+  const including = named ? `, including ${PRE_PARTITION_NAMED_COUNCIL.name}, ${PRE_PARTITION_NAMED_COUNCIL.what}` : '';
+  return `Lists only the councils Civgraph holds in what became Northern Ireland${including}.`;
 }
 
 /**

@@ -137,7 +137,8 @@ test('every pre-1973 NI council round is in exactly one year, and only those are
   // Post-1973 councils, Westminster, Stormont and the Dáil stay as they are.
   const others = manifest.elections.filter((entry) => !isNiLocalCouncilRound(entry));
   assert.ok(others.some((entry) => entry.bodyGroup === 'local-government'), 'the 1973- district elections are kept');
-  for (const entry of others) {
+  // A council's by-election is its own record (owner's decision, 13 Dec 2026).
+  for (const entry of others.filter((other) => other.kind !== 'by-election')) {
     assert.ok(!(entry.date < '1973' && councilTier(entry.bodySlug) && entry.bodyGroup !== 'local-government' && !String(entry.bodySlug).startsWith('ireland-')), entry.key);
   }
   const listed = replaceNiLocalRoundsWithGroups(manifest.elections);
@@ -357,15 +358,32 @@ test("the round years from 1921 are the years of the owner's NI local election d
   // year outside the list, or a listed year with no round, is for the owner.
   const span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
   const listed = [1921, ...span(1923, 1940), 1946, 1947, ...span(1949, 1961), ...span(1964, 1972)];
+  // The years whose polls are all by-elections (owner's decision, 13 Dec 2026) have no round; their
+  // by-elections are their own records. The owner's list still describes them: his to settle.
+  const byElectionYears = [1921, 1935, 1940, 1950, 1951, 1953, 1954, 1956, 1957, 1959, 1960, 1965, 1966, 1968, 1969, 1970, 1971, 1972];
   const rounds = [...groupNiLocalRounds(manifest.elections).keys()].filter((year) => year >= 1921);
-  assert.deepEqual(rounds, listed);
+  assert.deepEqual(rounds, listed.filter((year) => !byElectionYears.includes(year)));
+});
+
+test('a council poll filed as a by-election is its own record, in no round', () => {
+  const list = JSON.parse(fs.readFileSync(new URL('../../data/elections/corrections/council-by-elections.json', import.meta.url), 'utf8'));
+  const keys = new Set(list.records.map((/** @type {{ electionKey: string }} */ record) => record.electionKey));
+  const filed = manifest.elections.filter((/** @type {{ key: string }} */ entry) => keys.has(entry.key));
+  assert.equal(filed.length, keys.size, 'every listed poll is in the catalogue');
+  for (const entry of filed) {
+    assert.equal(entry.kind, 'by-election', entry.key);
+    assert.equal(entry.isByElection, true, entry.key);
+    assert.equal(isNiLocalCouncilRound(entry), false, entry.key);
+  }
+  // The 1919 polls were all by-elections too: the island's rounds run 1899-1920 without it.
+  assert.equal(groupNiLocalRounds(manifest.elections).has(1919), false);
 });
 
 test('a pre-partition round says what it lists; a Northern Ireland round needs no note', () => {
   const ni = [{ bodySlug: 'armagh-rural-district-council' }];
   assert.equal(niLocalGroupScopeNote(1911, ni), 'Lists only the councils Civgraph holds in what became Northern Ireland.');
   assert.equal(niLocalGroupScopeNote(1911, [...ni, { bodySlug: 'castleblayney-no-2-rural-district-council' }]),
-    'Lists only the councils Civgraph holds in what became Northern Ireland, plus Castleblayney No. 2 Rural District Council.');
+    'Lists only the councils Civgraph holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council, the County Armagh part of Castleblayney union.');
   assert.equal(niLocalGroupScopeNote(1949, ni), null);
   assert.equal(niLocalGroupTitle(1949), '1949 Northern Ireland local elections');
 });

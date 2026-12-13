@@ -40,7 +40,7 @@ const GROUPED_IRELAND = {
   id: 'ireland-local__1911', key: 'ireland-local__1911', slug: 'ireland-local-1911', entryKind: 'election',
   title: '1911 Irish local elections',
   interactiveUrl: '/maps/#electionBody=Irish+local+elections&electionDate=1911',
-  scopeNote: 'Lists only the councils Civgraph holds in what became Northern Ireland, plus Castleblayney No. 2 Rural District Council.',
+  scopeNote: 'Lists only the councils Civgraph holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council, the County Armagh part of Castleblayney union.',
 };
 
 export const PERSON = {
@@ -333,7 +333,7 @@ test('a grouped local-election year renders from its card and year file, server-
   const text = await before.text();
   assert.ok(text.includes('<h1 class="browse-title">1911 Irish local elections</h1>'));
   assert.ok(text.includes('Council rounds'));
-  assert.ok(text.includes('<p class="browse-note browse-scope-note" role="note">Lists only the councils Civgraph holds in what became Northern Ireland, plus Castleblayney No. 2 Rural District Council.</p>'));
+  assert.ok(text.includes('<p class="browse-note browse-scope-note" role="note">Lists only the councils Civgraph holds in what became Northern Ireland, including Castleblayney No. 2 Rural District Council, the County Armagh part of Castleblayney union.</p>'));
 });
 
 test('a grouped year by its key redirects to its slug; a year that is not there is a 404', async () => {
