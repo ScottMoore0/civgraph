@@ -201,6 +201,8 @@ export interface PartiesRegistry {
     electionsById: Palette;
     mapLocal: Palette;
     mapRoi: Palette;
+    /** A party's colour where it fills an area on a map at partial opacity (election-domain.mjs mapFillColour), for a party whose own colour reads as the base map there; keyed by the party name as normalizeName folds it. */
+    mapFill?: Palette;
     /** The STV count viewer's table (packages/map/stv-viewer/stages2.js getPartyColour): each party as the table wrote it, which the viewer folds with its own normalisePartyKey; where two rows fold alike the later row's colour wins. */
     viewer: Palette;
     /** The colour of a party with none of its own, or of no party (the build's fallback slate; NEUTRAL_PARTY_COLOUR). */

@@ -11,7 +11,7 @@
  * would otherwise go to a single election (style, panel, legend, feature clicks, the address).
  */
 import { NI_LOCAL_LEVELS, NI_LOCAL_TIERS } from '../src/ni-local-groups.mjs';
-import { NO_LABEL } from '../../core/src/election-domain.mjs';
+import { NO_LABEL, mapFillColour } from '../../core/src/election-domain.mjs';
 import { partyAbbreviation, partyFullName, partyLabelHtml } from '../../core/src/party-names.mjs';
 import { printedLabelsToggleHtml } from '../src/printed-labels.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
@@ -479,12 +479,12 @@ export class NiLocalGroupedView {
     if (this.show === 'votes') {
       const lead = leadingParty(item.votes);
       if (!lead) return { colour: STYLE.neutralFill, opacity: STYLE.neutralFillOpacity, kind: 'uncontested' };
-      return { colour: this.partyColour(lead.party), opacity: voteShareOpacity(lead.share), party: lead.party, share: lead.share, tie: lead.tie, kind: 'party' };
+      return { colour: mapFillColour(lead.party, this.partyColour(lead.party)), opacity: voteShareOpacity(lead.share), party: lead.party, share: lead.share, tie: lead.tie, kind: 'party' };
     }
     const lead = leadingParty(item.seats);
     if (!lead) return { colour: STYLE.neutralFill, opacity: STYLE.neutralFillOpacity, kind: 'uncontested' };
     if (lead.tie) return { colour: STYLE.splitFill, opacity: STYLE.seatsFillOpacity, kind: 'split', tie: true };
-    return { colour: this.partyColour(lead.party), opacity: STYLE.seatsFillOpacity, party: lead.party, share: lead.share, kind: 'party' };
+    return { colour: mapFillColour(lead.party, this.partyColour(lead.party)), opacity: STYLE.seatsFillOpacity, party: lead.party, share: lead.share, kind: 'party' };
   }
 
   /**

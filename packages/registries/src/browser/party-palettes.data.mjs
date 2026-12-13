@@ -1409,6 +1409,12 @@ export default {
    "#E53935"
   ]
  ],
+ "mapFill": [
+  [
+   "sinn fein",
+   "#008c72"
+  ]
+ ],
  "viewer": [
   [
    "Alliance",

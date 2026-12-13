@@ -196,6 +196,22 @@ const PARTY_COLOURS_BY_ID = new Map(/** @type {Array<[string, string]>} */ (part
 /** The colour of a party with none of its own, or of no party (the build's fallback slate). */
 export const NEUTRAL_PARTY_COLOUR = partyPalettes.neutral;
 
+/** The colours some parties take as area fills on a map (the registry's mapFill palette). */
+const MAP_FILL_COLOURS = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.mapFill || []));
+
+/**
+ * A party's colour where it fills an area on a map at partial opacity: the registry's mapFill
+ * colour where it has one (Sinn Féin's #326760 reads as the base map there: data/registries/
+ * parties/palettes.json mapFill), else the colour given. Seat dots, tables and charts keep the
+ * party's own colour.
+ * @param {unknown} party
+ * @param {string} colour
+ * @returns {string}
+ */
+export function mapFillColour(party, colour) {
+  return MAP_FILL_COLOURS.get(normalizeName(party)) || colour;
+}
+
 // Colours that mean "no colour": the build's fallback slate (NEUTRAL_PARTY_COLOUR) and the neutral
 // greys importers wrote as placeholders (the palettes part's `placeholders`). A party that has a
 // colour of its own is never drawn in one.

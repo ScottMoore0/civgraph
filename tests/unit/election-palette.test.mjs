@@ -17,7 +17,7 @@ import {
   safeCssColour,
   usesMainRoiPartyPalette
 } from '@civgraph/map/election/palette.mjs';
-import { partyColour as registryPartyColour } from '@civgraph/core/election-domain.mjs';
+import { mapFillColour, partyColour as registryPartyColour } from '@civgraph/core/election-domain.mjs';
 import { numericColour as rendererNumericColour } from '@civgraph/map/views/election-renderer.mjs';
 
 test('tables and labels', () => {
@@ -113,4 +113,18 @@ test('colourForMode by mode', () => {
   assert.equal(colourForMode('seats', result), '#92400e');
   assert.equal(colourForMode('quota', result), '#fef3c7');
   assert.equal(colourForMode('unknown', result), '#6b7280');
+});
+
+// w53-display-fixes (owner, 13 Dec 2026): Sinn Féin's map fill. #326760 at the map's 0.6 fill
+// opacity over the land is a dull grey-teal (#7f9d97) the 1918 map could hardly be read by; its
+// map fill (palettes.json mapFill) is a lighter green of the same hue, the party colour unchanged
+// everywhere else (chips, tables, the pane).
+test('mapFillColour lightens only the parties the palette gives a map fill', () => {
+  assert.equal(mapFillColour('Sinn Féin', '#326760'), '#008c72');
+  assert.equal(mapFillColour('sinn fein', '#326760'), '#008c72');
+  assert.equal(mapFillColour('Fianna Fáil', '#66BB66'), '#66BB66');
+  assert.equal(partyColour('Sinn Féin'), '#326760');
+  const result = { winnerParty: 'Sinn Féin', leadingParty: 'Sinn Féin', candidates: [{ name: 'X', party: 'Sinn Féin', elected: true }] };
+  assert.equal(colourForMode('winner', result, false), '#008c72');
+  assert.equal(colourForMode('leadingParty', result, false), '#008c72');
 });

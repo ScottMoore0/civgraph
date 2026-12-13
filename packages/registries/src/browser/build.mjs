@@ -123,6 +123,7 @@ export function browserSlices(root = REPO_ROOT) {
       mapRoi: parties.palettes.mapRoi.map(({ party, colour }) => [party, colour]),
       viewer: parties.palettes.viewer.map(({ party, colour }) => [party, colour]),
       neutral: parties.palettes.neutral,
+      mapFill: (parties.palettes.mapFill || []).map(({ party, colour }) => [party, colour]),
       placeholders: [...parties.palettes.placeholders]
     },
     // The fixed colours by palette and role (data/registries/colours.json): one slice, as the map app,
