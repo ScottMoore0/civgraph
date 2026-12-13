@@ -142,7 +142,7 @@ PARTY_JURISDICTION_PERIODS = {
         'inaugural meeting of the People Before Profit Alliance, 21 October 2005'),
     'socialist-party': both('1996', [
         {'kind': 'web', 'title': 'Solidarity (Ireland), Wikipedia (revision 1389018049)', 'url': 'https://en.wikipedia.org/w/index.php?oldid=1389018049', 'accessed': '2026-12-13'}],
-        'founded 1996; merged with Solidarity in March 2026', until='2026-03'),
+        'founded 1996'),
     'eirigi': both('2006-04', [
         {'kind': 'web', 'title': 'Fourthwrite, Spring 2007, p. 13 (éirígí statement)', 'url': 'https://archive.org/details/fourthwrite-spring-2007-2caa362efa', 'page': '13'}],
         'launched in April 2006; organised as a party from 2007'),
