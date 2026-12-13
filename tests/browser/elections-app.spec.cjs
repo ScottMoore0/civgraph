@@ -648,11 +648,13 @@ test.describe('Civgraph Elections: chart data, methods, checked dates', () => {
     await page.locator('#el-sankey > summary').click();
     await page.locator('#data-transfers summary').click();
     await expect(page.locator('#data-transfers caption')).toHaveText('Every transfer of the count');
-    // Belfast North 2019: compared with EONI's own results page (the latest checked day of its sources).
+    // Belfast North 2019: the latest checked day of its agreeing sources. It was EONI's own results
+    // page (11 Nov 2026) until the stage-5 journal citations (batch journal-figures-2026-12-13,
+    // Irish Political Studies 35(2), accessed 13 Dec 2026) were checked against its figures.
     await page.goto('/elections/house-of-commons-of-the-united-kingdom-2019-12-12/belfast-north/');
     const fact = page.locator('dl.cg-facts dd[data-checked]');
-    await expect(fact).toHaveAttribute('data-checked', '2026-11-11');
-    await expect(fact.locator('time')).toHaveText('11 Nov 2026');
+    await expect(fact).toHaveAttribute('data-checked', '2026-12-13');
+    await expect(fact.locator('time')).toHaveText('13 Dec 2026');
     await expect(page.locator('dl.cg-facts dt', { hasText: 'Data checked' })).toBeVisible();
     await expect(page.locator('ol.el-cites .el-compared').first()).toContainText('Compared on');
   });

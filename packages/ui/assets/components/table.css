@@ -148,6 +148,14 @@
     white-space: normal;
   }
 
+  /* A cell's reference marks are a grid item of their own: keep them in the value column, and
+     give their lines a height, so a run that wraps stacks instead of overprinting itself. */
+  .cg-table--cards tbody th > .cg-ref,
+  .cg-table--cards td > .cg-ref {
+    grid-column: 2;
+    line-height: var(--leading-normal);
+  }
+
   .cg-table--cards td:empty {
     display: none;
   }

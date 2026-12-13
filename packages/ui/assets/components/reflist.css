@@ -1,12 +1,14 @@
 /* Numbered references: the [n] marks after a value and the list they point to. */
+/* Each mark keeps its brackets together, but a long run of marks (a tenure with fourteen
+   citations) wraps between marks, so a narrow table cell never pushes the page sideways. */
 .cg-ref {
   font-size: var(--text-xs);
   line-height: 0;
-  white-space: nowrap;
 }
 
 .cg-ref a {
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .cg-reflist {
