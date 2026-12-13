@@ -14,6 +14,7 @@
 import {
   isPlaceholderPartyColour,
   isRegistryColourParty,
+  mapFillColour,
   normalizeName,
   partyColour as electionPartyColour
 } from '../../../core/src/election-domain.mjs';
@@ -34,6 +35,9 @@ export const MODE_LABELS = {
   seats: 'Seats',
   quota: 'Quota'
 };
+
+/** What a party mode is based on, for its label's hover (views/mode-hints.mjs). */
+export { MODE_HINTS } from '../views/mode-hints.mjs';
 
 /**
  * The local palette (Northern Ireland and general), keyed by normalised party name: the parties
@@ -186,8 +190,10 @@ export function partyColourForResult(result = {}, party = '', explicit = '', opt
  * @param {boolean} [roi]
  */
 export function colourForMode(mode, result, roi = false) {
-  if (mode === 'winner') return partyColourForResult(result, result.winnerParty, result.colour, { preferElected: true, roi }) || MAP_COLOURS.partyGrey;
-  if (mode === 'leadingParty') return partyColourForResult(result, result.leadingParty, result.leadingColour, { roi }) || MAP_COLOURS.partyGrey;
+  // A party's area fill: its map colour where the registry gives one (mapFillColour), so the
+  // legend, drawn from this too, matches the map.
+  if (mode === 'winner') return mapFillColour(result.winnerParty, partyColourForResult(result, result.winnerParty, result.colour, { preferElected: true, roi }) || MAP_COLOURS.partyGrey);
+  if (mode === 'leadingParty') return mapFillColour(result.leadingParty, partyColourForResult(result, result.leadingParty, result.leadingColour, { roi }) || MAP_COLOURS.partyGrey);
   if (mode === 'turnout') return numericColour(result.turnoutPct, 35, 80);
   if (mode === 'voteShare') return numericColour(result.leadingPct, 10, 70);
   if (mode === 'majority') return numericColour(result.majorityPct, 0, 45);

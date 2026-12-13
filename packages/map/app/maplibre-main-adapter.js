@@ -28,6 +28,7 @@ import {
 } from '../src/census-overlay.mjs';
 import layerTypes from '../../registries/src/browser/layer-types.mjs';
 import { escapeHtml } from '../../core/src/html.js';
+import { stripeImage } from '../../core/src/seat-ties.mjs';
 
 /** @typedef {import('../src/renderer/map-controller.js').ControllerLayer} ControllerLayer */
 /** @typedef {import('../src/renderer/map-controller.js').LayerRecord} LayerRecord */
@@ -1029,6 +1030,56 @@ export class Test2MapLibreMainAdapter {
     return true;
   }
 
+  /**
+   * Ties for most seats in stripes of the tied parties' colours (owner, 13 Dec 2026; the Elections
+   * app's results map draws them so too): a fill layer over the election fill, below the outlines,
+   * on the features `filter` matches, each in its `pattern`, the images made from `images`
+   * (image name -> colours) by core's stripeImage. The tied areas' own fill is drawn clear
+   * (map-style-methods.js). null removes it. Modelled on setElectionHatch: the layer joins the
+   * record's layers, so it is hidden, reordered and unloaded with them.
+   * @param {string} mainId
+   * @param {{ filter: unknown, pattern: unknown, images: Map<string, string[]>, opacity?: number } | null} [options]
+   * @returns {boolean}
+   */
+  setElectionTieStripes(mainId, options = null) {
+    const state = this.layerStates.get(mainId)
+      || [...this.layerStates.values()].find((candidate) => candidate.testLayerId === mainId);
+    const testId = state?.testLayerId || this.mainToTest.get(mainId) || mainId;
+    const record = this.renderer?.layers.get(testId);
+    if (!record || !this.map) return false;
+    const stripesId = `${testId}-election-ties`;
+    if (this.map.getLayer(stripesId)) this.map.removeLayer(stripesId);
+    record.layerIds = (record.layerIds || []).filter((id) => id !== stripesId);
+    if (!options?.images?.size) return false;
+    const fillId = `${testId}-fill`;
+    const fill = this.map.getLayer(fillId);
+    if (!fill) return false;
+    // One image a tie, named by its parties and colours (a stable name), at the screen's pixel ratio.
+    const ratio = Math.max(1, Math.round(globalThis.devicePixelRatio || 1));
+    for (const [name, colours] of options.images) {
+      if (this.map.hasImage(name)) continue;
+      const img = stripeImage(colours, { stripe: 4 * ratio });
+      this.map.addImage(name, { width: img.width, height: img.height, data: new Uint8ClampedArray(img.data.buffer) }, { pixelRatio: ratio });
+    }
+    const existing = this.map.getFilter(fillId);
+    const match = /** @type {FilterSpecification} */ (options.filter);
+    /** @type {import('maplibre-gl').FillLayerSpecification} */
+    const layer = {
+      id: stripesId,
+      type: 'fill',
+      source: fill.source,
+      filter: existing ? /** @type {FilterSpecification} */ (['all', existing, match]) : match,
+      paint: { 'fill-pattern': /** @type {import('maplibre-gl').ExpressionSpecification} */ (options.pattern), 'fill-opacity': clamp01(options.opacity ?? 0.6) },
+      layout: { visibility: /** @type {'visible' | 'none'} */ (this.map.getLayoutProperty(fillId, 'visibility') || 'visible') }
+    };
+    if (fill.sourceLayer) layer['source-layer'] = fill.sourceLayer;
+    const lineId = `${testId}-line`;
+    this.map.addLayer(layer, this.map.getLayer(lineId) ? lineId : undefined);
+    const fillIndex = record.layerIds.indexOf(fillId);
+    record.layerIds.splice(fillIndex >= 0 ? fillIndex + 1 : record.layerIds.length, 0, stripesId);
+    return true;
+  }
+
   /** @param {string} mainId */
   clearElectionStyle(mainId) {
     const state = this.layerStates.get(mainId)
@@ -1036,6 +1087,7 @@ export class Test2MapLibreMainAdapter {
     const testId = state?.testLayerId || this.mainToTest.get(mainId) || mainId;
     const record = this.renderer?.layers.get(testId);
     if (record && this.map?.getLayer(`${testId}-election-hatch`)) this.setElectionHatch(mainId, null);
+    if (record && this.map?.getLayer(`${testId}-election-ties`)) this.setElectionTieStripes(mainId, null);
     if (!record?._electionOriginalPaint) return;
     const fillId = `${testId}-fill`;
     const lineId = `${testId}-line`;

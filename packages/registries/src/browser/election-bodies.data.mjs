@@ -10,7 +10,8 @@ export default {
  },
  "ireland-president": {
   "name": "President of Ireland",
-  "jurisdiction": "ireland"
+  "jurisdiction": "ireland",
+  "shortLabel": "Presidential"
  },
  "seanad-eireann": {
   "name": "Seanad Éireann",
@@ -22,7 +23,8 @@ export default {
  },
  "dail-eireann": {
   "name": "Dáil Éireann",
-  "jurisdiction": "ireland"
+  "jurisdiction": "ireland",
+  "shortLabel": "Dáil"
  },
  "ireland-local": {
   "name": "Local Authorities of Ireland",

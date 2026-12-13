@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadRegistry, registryErrors, REPO_ROOT } from '@civgraph/registries/index.mjs';
-import { byElectionTitleOf, checkElectionBodies, electionBody, fillYear, generalElectionTitleOf, geographyRuleFor, isGeneralElectionDate, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
+import { bodyShortLabels, byElectionTitleOf, checkElectionBodies, electionBody, fillYear, generalElectionTitleOf, geographyRuleFor, isGeneralElectionDate, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { canonicalElectionTitle, isElectionByElectionScope } from '../../scripts/lib/election-names.mjs';
 
 const registry = loadRegistry('election-bodies');
@@ -50,6 +50,17 @@ test('fillYear fills {year}, and only for a dated election', () => {
   assert.equal(fillYear('{year} Limerick mayoral election', '2024-06-07'), '2024 Limerick mayoral election');
   assert.equal(fillYear('{year} x', ''), null);
   assert.equal(fillYear(undefined, '2024-06-07'), null);
+});
+
+test('bodyShortLabels: one table of short body names, from the bodies and the rest (w53-display-fixes)', () => {
+  const labels = bodyShortLabels(registry);
+  assert.equal(labels['dail-eireann'], 'Dáil');
+  assert.equal(labels['seanad-eireann'], 'Seanad');
+  assert.equal(labels['house-of-commons-of-the-united-kingdom'], 'UK House of Commons');
+  assert.equal(labels['parliament-of-northern-ireland'], 'NI Parliament');
+  const body = { id: 'x', name: 'X', jurisdiction: 'ireland', sources: ['s'], shortLabel: 'X' };
+  const errors = checkElectionBodies({ ...registry, bodies: [body], shortLabels: { description: 'd', labels: { x: 'Y' } } });
+  assert.ok(errors.includes('shortLabels: x is a described body; give it a shortLabel there'), errors.join('; '));
 });
 
 test('checkElectionBodies finds a repeated id and a repeated rule date', () => {

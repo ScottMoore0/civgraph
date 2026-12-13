@@ -44,6 +44,7 @@ const SERVED = [
   'pkg/core/src/live-count-machines.mjs',
   'pkg/core/src/live-count.mjs',
   'pkg/core/src/party-events.mjs',
+  'pkg/core/src/party-names.mjs', // party abbreviations with the full name, for the Elections app and the place lookup (w53-display-fixes, owner 13 Dec 2026)
   'pkg/core/src/place-lookup.mjs', // the place lookup's matching and page, shared with the server (owner O-B, 29 Nov 2026)
   'pkg/core/src/poll-average.mjs',
   'pkg/core/src/portrait.mjs',
@@ -51,6 +52,7 @@ const SERVED = [
   'pkg/core/src/register-addresses.mjs',
   'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',
+  'pkg/core/src/seat-ties.mjs', // ties for most seats and their stripes, shared by the Elections app's map and the map app's (w53-display-fixes, owner 13 Dec 2026)
   'pkg/core/src/state-machine.mjs',
   'pkg/core/src/statistic-source-slug.mjs',
   'pkg/core/src/stv-model.mjs',
@@ -76,6 +78,8 @@ const SERVED = [
   'pkg/registries/src/browser/election-type-names.mjs',
   'pkg/registries/src/browser/election-types.data.mjs',
   'pkg/registries/src/browser/election-types.mjs',
+  'pkg/registries/src/browser/parties.data.mjs',
+  'pkg/registries/src/browser/parties.mjs',
   'pkg/registries/src/browser/party-palettes.data.mjs',
   'pkg/registries/src/browser/party-palettes.mjs',
   'pkg/registries/src/browser/source-kind-labels.mjs',

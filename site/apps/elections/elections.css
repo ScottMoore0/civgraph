@@ -40,6 +40,12 @@ h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); }
 .el-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .el-cards .cg-card { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
 
+/* The swingometer: each party's change beside its slider at every width (owner, 13 Dec 2026), the
+   figure a fixed width so the sliders line up and do not move as it changes sign. */
+.el-swing-control { display: flex; align-items: center; gap: var(--space-2); }
+.el-swing-control input[type="range"] { flex: 1; min-width: 6rem; }
+.el-swing-control output { flex: none; min-width: 4.5ch; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.el-swing-parties th[scope="row"] { white-space: nowrap; }
 .el-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-4); align-items: start; }
 .el-seatchart svg { max-width: 30rem; margin: 0 auto; }
 .el-arc text, .el-hbars text, .el-flow text { font-family: var(--font-sans); }
@@ -219,8 +225,8 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-swing-parties tbody th, .el-swing-parties tbody td { border: 0; white-space: normal; }
   .el-swing-parties .cg-party { white-space: normal; }
   .el-swing-parties td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
-  .el-swing-parties td.el-swing-slider { grid-row: 2; grid-column: 1 / -1; display: flex; gap: var(--space-2); align-items: center; }
-  .el-swing-parties input[type="range"] { flex: 1; min-width: 0; height: 1.75rem; }
+  .el-swing-parties td.el-swing-slider { grid-row: 2; grid-column: 1 / -1; }
+  .el-swing-parties input[type="range"] { min-width: 0; height: 1.75rem; }
   /* Long election names in the pickers wrap the controls rather than widen the page. */
   .el-controls label, .el-controls select { max-width: 100%; min-width: 0; }
 }

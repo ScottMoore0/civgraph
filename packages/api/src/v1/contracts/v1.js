@@ -81,7 +81,22 @@ const MAP = obj({ id: str, name: str, slug: str, category: str });
 const FIND_ITEM = obj({ type: str, slug: str, label: str, detail: either('string', 'null'), yearFrom: either('number', 'null'), yearTo: either('number', 'null') });
 const LIST_ITEM = obj({ slug: str, title: str }, ['slug', 'title']);
 const LAYER = obj({ id: str, sourceMapId: str, name: str, category: str, renderer: str, geometryType: str });
-const CONTEST = obj({ constituency: object, feature: either('object', 'null'), candidates: arr(), counts: arr(), animationPayload: either('object', 'null') });
+// The party fields' meanings (owner, 13 Dec 2026), in the published schemas and OpenAPI document.
+const PARTY_FIELD_NOTES = Object.freeze({
+  winnerParty: 'The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all.',
+  leadingParty: 'The leading party: the party with the most votes (first-preference votes under STV).',
+  tiedParties: 'The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026.',
+});
+/** @param {'winnerParty' | 'leadingParty' | 'tiedParties'} field @param {JsonSchemaObject} schema */
+const noted = (field, schema) => ({ ...schema, description: PARTY_FIELD_NOTES[field] });
+const tiedParties = noted('tiedParties', { type: ['array', 'null'], items: { type: 'string' } });
+
+const CONTEST = obj({
+  // The contest's result (its fields come and go, as a record does); its party fields described
+  // (13 Dec 2026), tiedParties among them.
+  constituency: { ...object, description: `The contest's result. winnerParty: ${PARTY_FIELD_NOTES.winnerParty} leadingParty: ${PARTY_FIELD_NOTES.leadingParty} tiedParties: ${PARTY_FIELD_NOTES.tiedParties}` },
+  feature: either('object', 'null'), candidates: arr(), counts: arr(), animationPayload: either('object', 'null'),
+});
 
 // The Elections app's reads (11 Nov 2026 arch audit P5): the fields it relies on are promised.
 const strOrNull = either('string', 'null');
@@ -160,7 +175,7 @@ const ELECTION_CONTEST_ITEM = obj({
 /** One contest's row of an election summary (the summaries write 0, not null, for "no poll"). */
 const SUMMARY_ROW = obj({
   constituency: str, seatsTotal: numOrNull, seatsWon: numOrNull, validPoll: numOrNull, quota: numOrNull,
-  winnerParty: strOrNull, winnerName: strOrNull, leadingParty: strOrNull, leadingName: strOrNull, leadingVotes: numOrNull,
+  winnerParty: noted('winnerParty', strOrNull), winnerName: strOrNull, leadingParty: noted('leadingParty', strOrNull), leadingName: strOrNull, leadingVotes: numOrNull,
   turnoutPct: numOrNull, majority: numOrNull, candidateCount: num, featureName: strOrNull,
   // Added 14 Nov 2026 (el-fixes): a multi-member contest's seats by party (party -> seats, so a
   // tie at the top shows), and the electorate and total poll where recorded.
@@ -168,6 +183,8 @@ const SUMMARY_ROW = obj({
   // Added 6 Dec 2026 (w46-elections-ready): for a polled contest with more candidates than seats,
   // whether its count is on record stage by stage (core stv-stages.mjs stagesRecorded).
   stagesRecorded: { type: 'string', enum: ['recorded', 'first-count', 'missing'] },
+  // Added 13 Dec 2026 (w53-display-fixes, owner): the parties level on most seats, null when none.
+  tiedParties,
 }, ['constituency', 'candidateCount']);
 /** One original source of a contest's results (QA H5): what it is, and what it was checked for. */
 /** One place of the area index: a contest slug within a body (elections only). */

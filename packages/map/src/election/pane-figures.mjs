@@ -7,6 +7,7 @@
  *
  * Unknown is `null` here; the pane prints it as a dash with a "not recorded" title.
  */
+import { topOfSeats } from '../../../core/src/seat-ties.mjs';
 
 /**
  * A finite, positive number, else null: a total of 0 from sums over missing fields is unknown.
@@ -93,16 +94,19 @@ export function partyControlChange(current, previous) {
 
 /**
  * The party with the most seats in a contest's party rows, or null when none won a seat or two
- * parties share the most.
- * @template {{ seats?: number | null }} R
+ * parties share the most: the tie rule of every results map (core's seat-ties.mjs topOfSeats), so
+ * a contest the map draws in stripes has no party "holding" or "gaining" it here either. Rows level
+ * on seats are ranked by first preferences first, as the rule ranks them.
+ * @template {{ seats?: number | null, firstPrefs?: number | null }} R
  * @param {readonly R[] | null | undefined} rows
  * @returns {R | null}
  */
 export function seatLeader(rows) {
   const seats = (/** @type {R | undefined} */ row) => Number(row?.seats) || 0;
-  const ranked = [...(rows || [])].filter((row) => seats(row) > 0).sort((a, b) => seats(b) - seats(a));
-  if (!ranked.length || (ranked.length > 1 && seats(ranked[1]) === seats(ranked[0]))) return null;
-  return ranked[0] ?? null;
+  const ranked = [...(rows || [])].filter((row) => seats(row) > 0)
+    .sort((a, b) => seats(b) - seats(a) || (Number(b.firstPrefs) || 0) - (Number(a.firstPrefs) || 0));
+  const top = topOfSeats(ranked.map((row, i) => ({ party: String(i), seats: seats(row), votes: Number(row.firstPrefs) || 0 })));
+  return top.tie || !top.parties.length ? null : ranked[0] ?? null;
 }
 
 /**

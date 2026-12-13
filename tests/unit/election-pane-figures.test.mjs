@@ -58,6 +58,10 @@ test('party control: a hold or a gain only when both winners are known; ties and
   assert.equal(seatLeader([{ seats: 2 }, { seats: 2 }]), null);
   assert.equal(seatLeader([{ seats: 0 }]), null);
   assert.deepEqual(seatLeader([{ seats: 1, party: 'A' }, { seats: 3, party: 'B' }]), { seats: 3, party: 'B' });
+  // The results maps' tie rule (core's seat-ties.mjs): parties level on seats are a tie however
+  // their first preferences differ, so no party holds or gains a seat the map draws in stripes.
+  assert.equal(seatLeader([{ seats: 1, party: 'DUP', firstPrefs: 9000 }, { seats: 1, party: 'SF', firstPrefs: 12000 }, { seats: 1, party: 'AP', firstPrefs: 5000 }]), null);
+  assert.deepEqual(seatLeader([{ seats: 2, party: 'DUP', firstPrefs: 9000 }, { seats: 1, party: 'SF', firstPrefs: 12000 }]), { seats: 2, party: 'DUP', firstPrefs: 9000 });
 });
 
 test('seats whose winners are not recorded are a shortfall, never filled', () => {

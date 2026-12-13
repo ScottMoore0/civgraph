@@ -14,6 +14,7 @@ import { ENTITY_PLACEHOLDER } from '../ui-state-machines.mjs';
 import { partyFullName, partyLabelHtml } from '../../../core/src/party-names.mjs';
 import { hasNumber, shortElectionLabels, yearRange } from '../entity-detail-data.mjs';
 import { portraitView } from '../../../core/src/portrait.mjs';
+import { MODE_HINTS } from '../views/mode-hints.mjs';
 import { portrait } from '../../../ui/src/templates/components/index.js';
 import { PORTRAITS, SITE } from '../../../config/src/config.js';
 import { icon as catalogueIcon } from '../catalogue/icons.js';
@@ -289,7 +290,8 @@ export class EntityPageMethods {
         /** @type {EntityColumn} */
         const election = { key: 'electionDisplayName', label: 'Election', kind: 'text', getValue: (row) => row.electionDisplayName, render: (row) => r.renderElectionLink(row, row.electionDisplayName, kind !== 'lgd') };
         /** @type {EntityColumn} */
-        const leading = { key: 'winnerParty', label: 'Leading', fullLabel: 'Leading party (votes)', kind: 'text', getValue: (row) => row.winnerParty, render: (row) => r.renderLeadingParty(row) };
+        // The short heading stays; its hover says what it is based on, as the map's Leading party mode does (owner, 13 Dec 2026).
+        const leading = { key: 'winnerParty', label: 'Leading', fullLabel: 'Leading party (votes)', hint: MODE_HINTS['leadingParty'] || '', kind: 'text', getValue: (row) => row.winnerParty, render: (row) => r.renderLeadingParty(row) };
         /** @type {EntityColumn} */
         const votes = { key: 'winnerVotes', label: 'Votes', fullLabel: 'Leading party votes', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['winnerVotes'], render: (row) => fmt(row['winnerVotes']) };
         /** @type {EntityColumn} */

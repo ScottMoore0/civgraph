@@ -14,6 +14,7 @@
  */
 import { NO_PARTY_RECORDED } from '../../../pkg/core/src/election-domain.mjs';
 import { candidateReturnWithoutPoll } from '../../../pkg/core/src/unopposed.mjs';
+import { topOfSeats } from '../../../pkg/core/src/seat-ties.mjs';
 
 /**
  * A candidate as the rule reads it: an election bundle's or a contest answer's candidate.
@@ -69,15 +70,9 @@ export function mostSeats(candidates) {
 }
 
 /**
- * The tie rule itself, over seats already counted and ranked (seatsByParty's order): the parties
- * with the largest count, a tie when more than one. The overview and Compare apply it to the
- * election summary's seatsByParty, which the summaries count in the same order (core's
- * seatCountsByParty), so every view finds the same winner (lib/winner.js).
- * @param {Array<{ party: string, seats: number, votes: number }>} all
- * @returns {{ parties: string[], seats: number, tie: boolean, all: Array<{ party: string, seats: number, votes: number }> }}
+ * The tie rule itself, over seats already counted and ranked (seatsByParty's order): core's
+ * seat-ties.mjs, which the map app's Maps tab reads too (w53-display-fixes). The overview and
+ * Compare apply it to the election summary's seatsByParty, which the summaries count in the same
+ * order (core's seatCountsByParty), so every view finds the same winner (lib/winner.js).
  */
-export function topOfSeats(all) {
-  const top = all[0]?.seats || 0;
-  const parties = top ? all.filter((r) => r.seats === top).map((r) => r.party) : [];
-  return { parties, seats: top, tie: parties.length > 1, all };
-}
+export { topOfSeats };

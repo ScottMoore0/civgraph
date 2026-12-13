@@ -11,7 +11,7 @@ import { sourceListHtml } from './source-list.mjs';
 import { LOCAL_MODE, normalizePanelView as modelNormalizePanelView, OVERLAY_MODE, PANE_SIZE, paneSizeAfter, selectedResultKey, storedPaneSize } from './panel-model.mjs';
 import { withMethods } from './manager-this.mjs';
 import { escapeHtml, formatElectionDate, formatFixedPercent, formatNumber, formatPercent, shortElectionBody } from './pane-format.mjs';
-import { MODE_LABELS } from './palette.mjs';
+import { MODE_HINTS, MODE_LABELS } from './palette.mjs';
 import { numberOrZero } from './results-model.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
@@ -97,7 +97,12 @@ export class PaneMethods {
     this.fillSourceList(content, selectedResult);
     pane.querySelector('#electionCloseBtn, #test2ElectionClose')?.addEventListener('click', () => this.unloadElection({ label: 'Closed the election' }));
     pane.querySelector('#test2ElectionMode')?.addEventListener('change', (event) => {
-      this.activeMode = /** @type {HTMLSelectElement} */ (event.target).value;
+      const select = /** @type {HTMLSelectElement} */ (event.target);
+      this.activeMode = select.value;
+      // What the chosen mode is based on: its hover and its screen-reader description.
+      select.title = MODE_HINTS[select.value] || '';
+      const hint = pane.querySelector('#test2ElectionModeHint');
+      if (hint) hint.textContent = MODE_HINTS[select.value] || '';
       this.applyActiveStyle();
     });
     pane.querySelector('#test2ElectionGeography')?.addEventListener('change', (event) => {
@@ -274,7 +279,7 @@ export class PaneMethods {
         <summary>Map display</summary>
         <div class="test2-election-map-display__controls">
           ${geographyControl}
-          ${modes.length ? `<label class="test2-election-panel__mode"><span>Style</span><select id="test2ElectionMode">${modes.map((mode) => `<option value="${escapeHtml(mode)}" ${mode === this.activeMode ? 'selected' : ''}>${escapeHtml(MODE_LABELS[mode] || mode)}</option>`).join('')}</select></label>` : ''}
+          ${modes.length ? `<label class="test2-election-panel__mode"><span>Style</span><select id="test2ElectionMode" title="${escapeHtml(MODE_HINTS[this.activeMode] || '')}" aria-describedby="test2ElectionModeHint">${modes.map((mode) => `<option value="${escapeHtml(mode)}" ${mode === this.activeMode ? 'selected' : ''}${MODE_HINTS[mode] ? ` title="${escapeHtml(MODE_HINTS[mode])}"` : ''}>${escapeHtml(MODE_LABELS[mode] || mode)}</option>`).join('')}</select><span id="test2ElectionModeHint" class="visually-hidden">${escapeHtml(MODE_HINTS[this.activeMode] || '')}</span></label>` : ''}
           ${overlayControl}
         </div>
       </details>

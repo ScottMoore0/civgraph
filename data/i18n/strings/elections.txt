@@ -213,6 +213,7 @@ No poll (Union) ¦ ¦
 @elections.map_pattern.key_share_votes {party}'s share of the vote ¦ ¦
 @elections.map_pattern.key_swing Change in {party}'s share since {election} (points) ¦ ¦
 @elections.map_pattern.key_tie Tie: {parties} ¦ ¦
+@elections.map_pattern.tie_list Tie ({parties}) ¦ ¦
 @elections.map_pattern.label {area}: {value} ¦ ¦
 @elections.map_pattern.range {from} to {to} ¦ ¦
 @elections.map_pattern.candidate {name} ({party}) ¦ ¦
@@ -807,6 +808,10 @@ parliamentary constituencies ¦ ¦
 @elections.data.api_election one election of the release ¦ ¦
 @elections.data.api_lookup a place's contests and winners ¦ ¦
 @elections.data.api_fair At most 150 requests in 10 seconds from one address. For whole datasets use the files above. ¦ ¦
+@elections.data.api_terms Party fields ¦ ¦
+@elections.data.api_winner the winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). Always one party: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held. On the map a tie is written "Tie (UUP, SF)". ¦ ¦
+@elections.data.api_leading the leading party: the party with the most votes (first-preference votes under STV). ¦ ¦
+@elections.data.api_tied the parties level on most seats, most votes first; null when there is no tie. ¦ ¦
 @elections.data.missing The downloads are not published yet. ¦ ¦
 @elections.data.all_bodies Every body ¦ ¦
 @elections.data.pick Show ¦ ¦

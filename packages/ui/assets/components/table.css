@@ -59,6 +59,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A column's cells on one line (a date, an election's title, a short body name): the person's
+   electoral career (w53-display-fixes). */
+.cg-table .cg-table__nowrap {
+  white-space: nowrap;
+}
+
 .cg-table--sticky-first th:first-child,
 .cg-table--sticky-first td:first-child {
   position: sticky;
@@ -143,7 +149,8 @@
     color: var(--text-muted);
   }
 
-  .cg-table--cards .cg-num {
+  .cg-table--cards .cg-num,
+  .cg-table--cards .cg-table__nowrap {
     text-align: left;
     white-space: normal;
   }

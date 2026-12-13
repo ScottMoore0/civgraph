@@ -10,6 +10,7 @@ import { formatNumber, formatPercent } from './pane-format.mjs';
 import { repairFeatureProperties } from '../renderer/feature-property-repairs.js';
 import { resultForFeature } from './area-join.mjs';
 import { electionIdProperty, normalizeName, resultKeys } from './result-match.mjs';
+import { resultTiedParties, tieLabel } from '../../../core/src/seat-ties.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionEntry} ElectionEntry */
@@ -118,7 +119,9 @@ export class GeographyMethods {
       ...(feature.properties || {}),
       Election: `${this.activeBundle.body} (${this.activeBundle.date})`,
       Constituency: result.constituency,
-      'Winning party': result.winnerParty || '',
+      // A tie for most seats is written as one, "Tie (UUP, SF)" (owner, 13 Dec 2026), not the
+      // one party the stored winnerParty names.
+      'Winning party': tiedPartiesText(result) || result.winnerParty || '',
       Winner: result.winnerName || '',
       'Leading party': result.leadingParty || '',
       'Leading candidate': result.leadingName || '',
@@ -340,4 +343,13 @@ export class GeographyMethods {
     if (announcer) announcer.textContent = message;
     console.info('[civgraph] %s', message);
   }
+}
+
+/**
+ * A result's tie for most seats in words ("Tie (UUP, SF)"), or '' where none.
+ * @param {BundleResult} result
+ */
+function tiedPartiesText(result) {
+  const tied = resultTiedParties(/** @type {Parameters<typeof resultTiedParties>[0]} */ (/** @type {unknown} */ (result)));
+  return tied ? tieLabel(tied) : '';
 }

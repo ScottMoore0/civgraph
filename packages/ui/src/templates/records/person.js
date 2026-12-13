@@ -11,7 +11,9 @@
  * and other facts, the register of interests, the sources; then the statements, what links here
  * and the references.
  */
-import { html, join } from '@civgraph/core/html.js';
+import { escapeHtml, html, join, raw } from '@civgraph/core/html.js';
+import { partyAbbrHtml } from '@civgraph/core/party-names.mjs';
+import bodyShortLabels from '@civgraph/registries/browser/body-short-labels.mjs';
 import { circaText, dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
@@ -26,7 +28,7 @@ import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { citationItem } from './election.js';
 import { personLiteratureSection } from './literature.js';
-import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpans, profileIdentifier, profileIds, providerGroups, runsText, seatRuns, leadingYear } from './page-facts.js';
+import { bodyNameOfKey, bodySlugOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpans, profileIdentifier, profileIds, providerGroups, runsText, seatRuns, leadingYear } from './page-facts.js';
 
 /**
  * The browse_persons record fields this page reads (scripts/build/build-browse-indexes.mjs
@@ -365,14 +367,28 @@ export function personBody(record, { canonical, links } = {}) {
     ],
   });
 
+  /**
+   * A body's short name with its full name on hover and for screen readers (UK House of Commons:
+   * House of Commons of the United Kingdom); the registry's shortLabel (election-bodies.json).
+   * @param {string} key
+   */
+  const bodyCell = (key) => {
+    const full = bodyNameOfKey(key, record.bodies);
+    const short = /** @type {Record<string, string>} */ (bodyShortLabels)[bodySlugOfKey(key)];
+    if (!full || !short || short === full) return full;
+    return html`<abbr class="cg-abbr" title="${full}"><span aria-hidden="true">${short}</span><span class="visually-hidden">${full}</span></abbr>`;
+  };
+
   const contestRows = elections.map((row) => {
     const to = candidacyLinks(row);
     const seat = constituencyPath(row, constituencies);
     const noPoll = candidateReturnWithoutPoll(row);
     const outcome = candidacyOutcome(row);
+    // The party's abbreviation, its full name on hover and for screen readers (partyAbbrHtml).
+    const partyName = row.party ? raw(partyAbbrHtml(row.party, escapeHtml)) : '';
     const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
-      ? html`${row.party || ''} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
-      : row.party || '';
+      ? html`${partyName} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
+      : partyName;
     // The name as printed, where it differs from the name the page shows (the pre-1973 NI
     // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").
     const printed = candidacyPrintedName(row, name);
@@ -382,7 +398,7 @@ export function personBody(record, { canonical, links } = {}) {
       cells: [
         row.date ? dateText(row.date) : row.year || '',
         to.election ? link(to.election, row.title || row.key) : row.title || '',
-        bodyNameOfKey(row.key, record.bodies),
+        bodyCell(row.key || ''),
         printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
         party,
         // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).
@@ -412,7 +428,11 @@ export function personBody(record, { canonical, links } = {}) {
       cards: true,
       className: 'cg-table--sticky-first',
       columns: [
-        { label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Body' }, { label: 'Constituency' }, { label: 'Party' },
+        // Each row one line (w53-display-fixes): the date, the election, the body's short name, the
+        // constituency and the party keep to a line; the table scrolls sideways past its sticky
+        // date, as it did before, and below 600 px its rows are cards.
+        { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-table__nowrap' },
+        { label: 'Body', className: 'cg-table__nowrap' }, { label: 'Constituency', className: 'cg-table__nowrap' }, { label: 'Party', className: 'cg-table__nowrap' },
         { label: 'Votes', num: true }, { label: '%', num: true }, { label: 'Result' },
       ],
       rows: contestRows,

@@ -12,8 +12,9 @@ import { MAP_COLOURS } from './colours.mjs';
  */
 /**
  * A swatch that is not a party: hatching ('hatch'), the neutral fill ('neutral'), seats split
- * evenly ('split'), or a plain line of text ('note').
- * @typedef {{ kind: string, text: string, count?: number }} LegendKeyNote
+ * evenly ('split'), a tie for most seats in stripes of the tied parties' `colours` ('stripes'), or
+ * a plain line of text ('note').
+ * @typedef {{ kind: string, text: string, count?: number, colours?: string[] }} LegendKeyNote
  */
 /**
  * What an election's colours on the map mean (the election manager's legendModel()).

@@ -12,7 +12,7 @@ import { candidacyRows } from '../lib/candidacies.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtPct, isStv } from '../lib/format.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit, swingLimit } from '../lib/limits.js';
-import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
+import { idLike, partyAbbrHtml, partyChipShort, partyColour, partyFullName, partyParam } from '../lib/party.js';
 import { SWING_WORDS, baseContests, nationalShares, projectFromResult, stvModel } from '../lib/project.js';
 import { SWING_EDITS, SWING_LIMIT, clampSwing } from '../state-machines.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
@@ -77,8 +77,8 @@ export async function render(root, route, ctx) {
     ${contests.some((c) => [...c.votes.values()].some((v) => v > 0)) ? '' : '<p class="cg-notice cg-notice--warning">This election has no recorded votes to swing.</p>'}
     <div class="el-grid">
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-swing-parties"><thead><tr><th scope="col">Party</th><th scope="col" class="num">Base share</th><th scope="col">Change (points)</th><th scope="col" class="num">New share</th></tr></thead>
-        <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num" data-label="Base">${fmtPct(base.get(p))}</td>
-          <td class="el-swing-slider"><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(keyOf(p))}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(keyOf(p))}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
+        <tbody>${parties.map((p) => `<tr><th scope="row" title="${esc(partyFullName(p))}">${partyChipShort(p, colours.get(p))}</th><td class="num" data-label="Base">${fmtPct(base.get(p))}</td>
+          <td class="el-swing-slider"><div class="el-swing-control"><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(keyOf(p))}" aria-label="Change in ${esc(partyFullName(p))} share, points"><output data-out="${esc(keyOf(p))}">${fmtDelta(deltas.get(p) || 0, 1)}</output></div></td>
           <td class="num" data-label="New" data-new="${esc(keyOf(p))}"></td></tr>`).join('')}</tbody></table></div>
       <div>${seatsShown ? '<figure class="cg-chart" id="sw-chart"></figure><div id="sw-seats"></div>' : (seatsHidden ? limitHtml(seatsHidden, esc, 'cg-notice el-seats-hidden', methodLink('seat-estimates')) : '')}</div>
     </div>
@@ -104,9 +104,9 @@ export async function render(root, route, ctx) {
       columns: [{ label: CHART_TEXT.party }, { label: CHART_TEXT.projected, num: true }],
       rows: chartParties.map((p) => [p.party, p.seats]),
     })}`;
-    /** @type {HTMLElement} */ (root.querySelector('#sw-seats')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Party</th><th scope="col" class="num">${esc(SWING_WORDS.won)}</th><th scope="col" class="num">Projected</th><th scope="col" class="num">±</th></tr></thead><tbody>${order.sort((a, b) => (res.seats.get(b) || 0) - (res.seats.get(a) || 0)).map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${baseSeats.get(p) || 0}</td><td class="num">${res.seats.get(p) || 0}</td><td class="num">${fmtDelta((res.seats.get(p) || 0) - (baseSeats.get(p) || 0))}</td></tr>`).join('')}</tbody></table></div>
+    /** @type {HTMLElement} */ (root.querySelector('#sw-seats')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Party</th><th scope="col" class="num">${esc(SWING_WORDS.won)}</th><th scope="col" class="num">Projected</th><th scope="col" class="num">±</th></tr></thead><tbody>${order.sort((a, b) => (res.seats.get(b) || 0) - (res.seats.get(a) || 0)).map((p) => `<tr><th scope="row" title="${esc(partyFullName(p))}">${partyChipShort(p, colours.get(p))}</th><td class="num">${baseSeats.get(p) || 0}</td><td class="num">${res.seats.get(p) || 0}</td><td class="num">${fmtDelta((res.seats.get(p) || 0) - (baseSeats.get(p) || 0))}</td></tr>`).join('')}</tbody></table></div>
       <p class="el-muted">${esc(SWING_WORDS.base)}${stv ? ` ${esc(SWING_WORDS.baseStv)}` : ''} <a href="${appUrl.election(el.key)}">${esc(SWING_WORDS.resultLink)}</a></p>`;
-    /** @type {HTMLElement} */ (root.querySelector('#sw-contests')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Contest</th><th scope="col">Projected seats</th></tr></thead><tbody>${res.contests.map((c) => `<tr><th scope="row">${esc(c.area)}</th><td>${[...c.seats].map(([p, n]) => `${esc(p)}${n > 1 ? ` ×${n}` : ''}`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+    /** @type {HTMLElement} */ (root.querySelector('#sw-contests')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Contest</th><th scope="col">Projected seats</th></tr></thead><tbody>${res.contests.map((c) => `<tr><th scope="row">${esc(c.area)}</th><td>${[...c.seats].map(([p, n]) => `${partyAbbrHtml(p, esc)}${n > 1 ? ` ×${n}` : ''}`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
   };
   const sync = () => {
     const u = new URLSearchParams({ e: electionSlug(el.key) });

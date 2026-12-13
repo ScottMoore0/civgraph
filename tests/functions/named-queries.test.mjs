@@ -280,10 +280,58 @@ test('no Function file outside the named queries holds a whole SQL statement', (
 
 test('the stats figures are named queries, one per figure /_api/stats answers', async () => {
   const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
-  assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities', 'countedElections']);
-  const { countedElections, ...counts } = STATS;
-  for (const sql of Object.values(counts)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
+  // The elections by type (w53-display-fixes, owner 13 Dec 2026): counts of r_elections by
+  // contest_type and kind, the split build-site-stats.mjs makes (core's election-type-counts.mjs);
+  // generalElections, like countedElections, counts a round of council polls once (below).
+  assert.deepEqual(Object.keys(STATS), ['elections', 'generalElections', 'byElections', 'recallPetitions', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities', 'countedElections']);
+  const { countedElections, generalElections, ...counts } = STATS;
+  for (const sql of Object.values(counts)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+( WHERE (contest_type|kind) = '[a-z-]+'( AND kind = '[a-z-]+')?)?$/);
   assert.ok(countedElections);
+  assert.ok(generalElections);
+  // They prepare on the tables as the schema writes them.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['r_elections', 'election_cards']) db.exec(createTableSql(TABLE[name]));
+    for (const key of ['elections', 'generalElections', 'byElections', 'recallPetitions', 'countedElections']) assert.equal(db.prepare(STATS[key]).get()?.n, 0, key);
+  } finally { db.close(); }
+});
+
+test('the elections by type split countedElections: a round of council polls is one general election', async () => {
+  // Over the schema (w53 landing, council rounds with the type split): the three add up with the
+  // rest (referendums) to countedElections, as build-site-stats.mjs counts them for the About page.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['r_elections', 'election_cards']) db.exec(createTableSql(TABLE[name]));
+    const file = db.prepare("INSERT INTO r_elections (key, slug, body_slug, date, contest_type, kind, ord, meta, row_hash, row_hash_n) VALUES (?, ?, ?, ?, ?, ?, 0, '{}', 'h', 0)");
+    // Three 1949 council polls (one round), a Westminster election, a council by-election (never
+    // in a round), a recall petition (kind "by-election") and a referendum.
+    for (const [key, contestType, kind] of [
+      ['antrim-county-council__1949-05-12', 'election', 'general'],
+      ['armagh-county-council__1949-05-12', 'election', 'general'],
+      ['lurgan-borough-council__1949-05-18', 'election', 'general'],
+      ['house-of-commons-of-the-united-kingdom__1950-02-23', 'election', 'general'],
+      ['bangor-borough-council__1950-03-01', 'election', 'by-election'],
+      ['north-antrim-recall__2018-09-19', 'recall-petition', 'by-election'],
+      ['referendum__1998-05-22', 'referendum', 'referendum'],
+    ]) {
+      const [body, date] = key.split('__');
+      file.run(key, key, body, date, contestType, kind);
+    }
+    const card = db.prepare("INSERT INTO election_cards (slug, key, ord, card, row_hash, row_hash_n) VALUES (?, ?, 0, ?, 'h', 0)");
+    card.run('ni-local-1949', 'ni-local__1949', JSON.stringify({ roundKeys: ['antrim-county-council__1949-05-12', 'armagh-county-council__1949-05-12', 'lurgan-borough-council__1949-05-18'] }));
+    card.run('antrim-county-council-1949-05-12', 'antrim-county-council__1949-05-12', JSON.stringify({}));
+    const n = (/** @type {string} */ name) => db.prepare(STATS[name]).get()?.n;
+    assert.equal(n('elections'), 7);
+    assert.equal(n('countedElections'), 5);
+    assert.equal(n('generalElections'), 2);
+    assert.equal(n('byElections'), 1);
+    assert.equal(n('recallPetitions'), 1);
+  } finally { db.close(); }
 });
 
 test("countedElections counts a year's council polls once, as their round, through the key index", async () => {

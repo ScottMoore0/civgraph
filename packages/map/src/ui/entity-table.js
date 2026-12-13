@@ -45,7 +45,7 @@ export class EntityTableMethods {
         const headerMarkup = `
                         <tr>
                             ${columns.map((column, idx) => `
-                                <th scope="col" class="${this._entityCellClass(column)}" data-leaf-col-idx="${idx}" data-col="${this.escapeHtml(column.key)}"${column.fullLabel ? ` data-accessible-name="${this.escapeHtml(column.fullLabel)}"` : ''}>${this.escapeHtml(column.label)}</th>
+                                <th scope="col" class="${this._entityCellClass(column)}" data-leaf-col-idx="${idx}" data-col="${this.escapeHtml(column.key)}"${column.fullLabel ? ` data-accessible-name="${this.escapeHtml(column.fullLabel)}"` : ''}${column.hint ? ` title="${this.escapeHtml(column.hint)}" aria-description="${this.escapeHtml(column.hint)}"` : ''}>${this.escapeHtml(column.label)}</th>
                             `).join('')}
                         </tr>
                     `;

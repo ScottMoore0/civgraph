@@ -4016,6 +4016,11 @@ body.test2-election-collapsed .election-pane__peek {
   background: var(--raw-8b95a3);
 }
 
+/* A tie for most seats: the tied parties' stripes, set on the swatch (party-strip-view.mjs). */
+.test2-map-legend__swatch--stripes {
+  box-shadow: inset 0 0 0 1px var(--raw-000000-a180);
+}
+
 /* The year's tables are styled here rather than as .election-count-table, which main.css sizes
    to its content (min-content, !important): these take the pane's width, so a long party or
    candidate name wraps at 375 px instead of pushing the pane sideways. */

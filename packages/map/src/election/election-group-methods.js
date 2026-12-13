@@ -167,7 +167,7 @@ export class ElectionGroupMethods {
   applyGroupStyle() {
     const group = this.activeGroup;
     if (!group) return;
-    /** @type {Map<string, Array<{ sourceMapId: string, style: ElectionStyle }>>} */
+    /** @type {Map<string, Array<{ sourceMapId: string, style: ElectionStyle, tieStripes?: import('./map-style-methods.js').TieStripes | null }>>} */
     const byLayer = new Map();
     for (const member of group.members) {
       if (member.entry.resultsOnly) continue;
@@ -183,6 +183,16 @@ export class ElectionGroupMethods {
         fillColorExpression: merged((style) => style.fillColorExpression),
         lineColorExpression: merged((style) => style.lineColorExpression),
         ...(first.style.fillOpacityExpression !== undefined ? { fillOpacityExpression: merged((style) => style.fillOpacityExpression) } : {})
+      });
+      // Each member's ties for most seats in stripes (map-style-methods.js tieStripes), joined:
+      // a feature takes the pattern of the first member whose filter it matches.
+      const stripes = list.map((parts) => parts.tieStripes).filter((t) => t != null);
+      const firstStripes = stripes[0];
+      this.mapController.setElectionTieStripes?.(sourceMapId, !firstStripes ? null : stripes.length === 1 ? firstStripes : {
+        filter: ['any', ...stripes.map((t) => t.filter)],
+        pattern: ['case', ...stripes.flatMap((t) => [t.filter, t.pattern]), firstStripes.pattern],
+        images: new Map(stripes.flatMap((t) => [...t.images])),
+        opacity: firstStripes.opacity
       });
     }
     this.renderLegend();

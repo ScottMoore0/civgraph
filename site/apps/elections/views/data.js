@@ -51,6 +51,11 @@ export const DATA_PAGE = Object.freeze({
   apiElection: 'one election of the release',
   apiLookup: 'a place\'s contests and winners',
   apiFair: 'At most 150 requests in 10 seconds from one address. For whole datasets use the files above.',
+  // The party fields, defined (owner, 13 Dec 2026): the API's and the map's "Winning party" data.
+  apiTerms: 'Party fields',
+  apiWinner: 'the winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). Always one party: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held. On the map a tie is written "Tie (UUP, SF)".',
+  apiLeading: 'the leading party: the party with the most votes (first-preference votes under STV).',
+  apiTied: 'the parties level on most seats, most votes first; null when there is no tie.',
   missing: 'The downloads are not published yet.',
   allBodies: 'Every body',
   pick: 'Show',
@@ -86,6 +91,8 @@ export async function render(root, route, ctx) {
   const wantKey = route.query.get('key') || '';
   const api = `<section aria-labelledby="el-data-api"><h2 id="el-data-api">${esc(DATA_PAGE.apiHead)}</h2><p>${esc(DATA_PAGE.apiLead)}</p>
     <ul class="el-list">${apiExamples(wantKey || null).map(([path, what]) => `<li><a href="${esc(path)}"><code>${esc(path)}</code></a>: ${esc(what)}</li>`).join('')}</ul>
+    <h3>${esc(DATA_PAGE.apiTerms)}</h3>
+    <ul class="el-list">${[['winnerParty', DATA_PAGE.apiWinner], ['leadingParty', DATA_PAGE.apiLeading], ['tiedParties', DATA_PAGE.apiTied]].map(([field, what]) => `<li><code>${esc(field)}</code>: ${esc(what)}</li>`).join('')}</ul>
     <p class="el-muted">${esc(DATA_PAGE.apiFair)}</p></section>`;
   /** @type {import('../lib/api.js').OpenDataIndex | null} */
   let index = null;

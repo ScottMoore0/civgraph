@@ -10,7 +10,7 @@ import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
 import { extrasHtml, aboutHtml } from './view-maps.js';
 import { PeopleSearch } from './search.js';
-import electionBodies from '../../../registries/src/browser/election-bodies.mjs';
+import bodyShortLabels from '../../../registries/src/browser/body-short-labels.mjs';
 import electionGroups from '../../../registries/src/browser/election-groups.mjs';
 import { alsoListedTitles, alsoListedUnder } from '../../../registries/src/browser/body-groups.mjs';
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
@@ -28,30 +28,13 @@ const browseSlug = (key) => String(key).toLowerCase().replace(/[^a-z0-9]+/g, '-'
 /** An election's results page on Browse. @param {string} key */
 const resultsHref = (key) => `/browse/elections/${encodeURIComponent(browseSlug(key))}`;
 
-/** What a row calls each body: short, and the same everywhere. */
-/** @type {Record<string, string>} */
-export const BODY_SHORT = {
-  'dail-eireann': 'Dáil',
-  'house-of-commons-of-the-united-kingdom': 'Westminster',
-  'northern-ireland-assembly': 'NI Assembly',
-  'parliament-of-northern-ireland': 'NI Parliament',
-  // Filed a council each under one slug, so not one body the election-bodies registry can name.
-  'local-government': 'NI local',
-  // The pre-1973 council rounds, one entry a year (packages/map/src/ni-local-groups.mjs).
-  'ni-local-elections': 'NI local',
-  // Before 1921, the island's council elections of the year ("1911 Irish local elections").
-  'irish-local-elections': 'Irish local',
-  'european-parliament': 'European (NI)',
-  'ireland-referendum': 'Referendum',
-  'ireland-european': 'European (Ireland)',
-  'ireland-president': 'Presidential',
-  'northern-ireland-constitutional-convention': 'NI Convention',
-  'northern-ireland-forum-for-political-dialogue': 'NI Forum',
-  'northern-ireland-referendum': 'Referendum (NI)',
-  // The bodies the election-bodies registry describes (data/registries/election-bodies.json): the
-  // Mayor of Limerick and the Irish local elections (ireland-local).
-  ...Object.fromEntries(Object.entries(/** @type {Record<string, { shortLabel?: string }>} */ (electionBodies)).filter(([, b]) => b.shortLabel).map(([id, b]) => [id, b.shortLabel])),
-};
+/**
+ * What a row calls each body: short, and the same everywhere (the person pages' career tables say
+ * it too). The election-bodies registry's table (data/registries/election-bodies.json: the
+ * described bodies' shortLabel and its shortLabels), one source since w53-display-fixes.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const BODY_SHORT = bodyShortLabels;
 /** A row's badge: a grouped entry's own, else its (first) body's short name. @param {CatalogueRowElection} e */
 export const bodyShort = (e) => e.shortLabel || BODY_SHORT[e.bodySlug] || e.body;
 

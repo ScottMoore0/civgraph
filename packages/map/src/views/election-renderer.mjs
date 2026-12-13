@@ -14,6 +14,7 @@ import {
 
 import { escapeHtml } from '../../../core/src/html.js';
 import { partyLabelHtml } from '../../../core/src/party-names.mjs';
+import { resultTiedParties, tieLabel, tieLabelHtml } from '../../../core/src/seat-ties.mjs';
 import { MAP_COLOURS, NUMERIC_SCALE } from './colours.mjs';
 
 /**
@@ -212,7 +213,7 @@ export class SharedElectionRenderer {
           ${result['validPoll'] ? `<div><dt>Valid poll</dt><dd>${formatNumber(result['validPoll'])}</dd></div>` : ''}
           ${result['turnoutPct'] ? `<div><dt>Turnout</dt><dd>${formatPercent(result['turnoutPct'])}</dd></div>` : ''}
           ${result['quota'] ? `<div><dt>Quota</dt><dd>${formatNumber(result['quota'])}</dd></div>` : ''}
-          ${result.previous ? `<div><dt>Previous winner</dt><dd>${escapeHtml(result.previous['winnerParty'] || result.previous['leadingParty'] || '')}</dd></div>` : ''}
+          ${result.previous ? `<div><dt>Previous winner</dt><dd>${escapeHtml(tiedText(result.previous) || result.previous['winnerParty'] || result.previous['leadingParty'] || '')}</dd></div>` : ''}
           ${result.deltas?.['turnoutPct'] !== null && result.deltas?.['turnoutPct'] !== undefined ? `<div><dt>Turnout change</dt><dd>${formatSignedPercent(result.deltas['turnoutPct'])}</dd></div>` : ''}
         </dl>
         ${view === 'counts' ? this.renderCountTable(result, candidates)
@@ -341,7 +342,7 @@ export class SharedElectionRenderer {
           <tbody>${results.map((result) => `
             <tr>
               <td><button type="button" class="test2-election-link" data-election-result-key="${escapeHtml(normalizeName(result['matchName'] || result['constituency'] || ''))}">${escapeHtml(result['constituency'] || result['matchName'] || '')}</button></td>
-              <td>${escapeHtml(result['winnerName'] || result['leadingName'] || '')}</td><td class="election-party-cell" style="--party-colour:${escapeHtml(partyColour(result['winnerParty'] || result['leadingParty']))}">${partyLabelHtml(result['winnerParty'] || result['leadingParty'] || '', escapeHtml)}</td><td>${formatNumber(result['seatsWon'] ?? result['seatsTotal'] ?? '')}</td><td>${result.deltas ? formatSigned(result.deltas['seatsWon']) : ''}</td><td>${formatPercent(result['turnoutPct'])}</td><td>${formatNumber(result['majority'])}</td>
+              <td>${escapeHtml(result['winnerName'] || result['leadingName'] || '')}</td>${winnerPartyCell(result, partyColour)}<td>${formatNumber(result['seatsWon'] ?? result['seatsTotal'] ?? '')}</td><td>${result.deltas ? formatSigned(result.deltas['seatsWon']) : ''}</td><td>${formatPercent(result['turnoutPct'])}</td><td>${formatNumber(result['majority'])}</td>
             </tr>`).join('')}</tbody>
         </table>
       </div>`;
@@ -632,4 +633,31 @@ function recallTriggered(result = {}) {
   const signed = Number(petition['signed'] ?? petition['signatures'] ?? result['leadingVotes']);
   const threshold = Number(petition['threshold'] ?? petition['required']);
   return Number.isFinite(signed) && Number.isFinite(threshold) ? signed >= threshold : false;
+}
+
+/**
+ * A result's tie for most seats, its parties, or null (core seat-ties.mjs).
+ * @param {Record<string, unknown>} result
+ */
+function tiedOf(result) {
+  return resultTiedParties(/** @type {Parameters<typeof resultTiedParties>[0]} */ (/** @type {unknown} */ (result)));
+}
+
+/** A tie in words ("Tie (UUP, SF)"), or ''. @param {Record<string, unknown>} result */
+function tiedText(result) {
+  const tied = tiedOf(result);
+  return tied ? tieLabel(tied) : '';
+}
+
+/**
+ * The constituencies table's party cell: the winning party, or a tie for most seats written as one
+ * ("Tie (UUP, SF)", owner 13 Dec 2026) with a neutral bar, never one of the tied parties.
+ * @param {Record<string, unknown>} result
+ * @param {(party: unknown) => string} partyColour
+ */
+function winnerPartyCell(result, partyColour) {
+  const tied = tiedOf(result);
+  if (tied) return `<td class="election-party-cell" style="--party-colour:${escapeHtml(MAP_COLOURS.partyGrey)}">${tieLabelHtml(tied, escapeHtml)}</td>`;
+  const party = /** @type {string} */ (result['winnerParty'] || result['leadingParty'] || '');
+  return `<td class="election-party-cell" style="--party-colour:${escapeHtml(partyColour(party))}">${partyLabelHtml(party, escapeHtml)}</td>`;
 }

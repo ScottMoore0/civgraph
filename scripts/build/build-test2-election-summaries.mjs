@@ -110,6 +110,9 @@ function summarizeResult(/** @type {ElectionResult} */ result) {
     validPoll: numberOrNull(result['validPoll']),
     quota: numberOrNull(result['quota']),
     winnerParty: result['winnerParty'] || null,
+    // The parties level on most seats, where more than one is (API v1 tiedParties, owner 13 Dec
+    // 2026); absent otherwise, and the API answers null (handlers/elections withTiedParties).
+    ...(Array.isArray(result['tiedParties']) && result['tiedParties'].length > 1 ? { tiedParties: result['tiedParties'] } : {}),
     winnerName: result['winnerName'] || null,
     leadingParty: result['leadingParty'] || null,
     leadingName: result['leadingName'] || null,
