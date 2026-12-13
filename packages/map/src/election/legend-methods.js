@@ -64,11 +64,11 @@ export class LegendMethods {
       /** @type {Map<string, import('../views/legend-view.mjs').LegendItem>} */
       const byKey = new Map();
       const byCandidate = this.isAreaResultsGeographyMode();
-      // Ties for most seats are drawn in stripes (map-style-methods.js tieStripes): keyed as ties,
-      // each with its parties' stripes, not counted under the party a label names.
+      // Ties for most seats are drawn in stripes (map-style-methods.js tieStripes): one generic
+      // stripes swatch in the key, not counted under the party a label names.
       const ties = district ? null : this.tieStripes(mode);
       const tied = new Set((ties?.tied || []).map((t) => String(t.result.constituency || '')));
-      if (ties) model.keyNotes = tieKeyNotes(ties.tied, partyAbbreviation);
+      if (ties) model.keyNotes = tieKeyNotes(ties.tied);
       for (const result of rows) {
         if (tied.has(String(result.constituency || ''))) continue;
         const party = mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty;

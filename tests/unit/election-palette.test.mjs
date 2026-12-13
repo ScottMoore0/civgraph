@@ -158,9 +158,15 @@ test('a tie for most seats names the tied party with most first preferences and 
   assert.equal(antrim.id, 'tie:DUP|Sinn Féin');
   assert.deepEqual(antrim.colours, [partyColour('DUP'), '#008c72']);
   assert.equal(tyrone.lead.kind, 'tie');
-  const notes = tieKeyNotes(ties, (party) => party);
+  // The key: one generic stripes swatch per kind, never an entry naming a tie's parties (owner, 13 Dec 2026).
+  const notes = tieKeyNotes(ties);
   assert.deepEqual(notes.map((n) => [n.kind, n.text, n.count]), [
     ['stripes', 'Shared: no party won more seats than the others (stripes of their colours)', 1],
-    ['stripes', 'Tie: Nationalist, UUP', 1]
+    ['stripes', "Tie for most seats: stripes of the tied parties' colours", 1]
   ]);
+  assert.equal(tieKeyNotes([antrim, antrim]).length, 1);
+  // summarizeResult names the tied parties, most first preferences first; none where no tie.
+  assert.deepEqual(tied.tiedParties, ['Sinn Féin', 'DUP']);
+  assert.deepEqual(single.tiedParties, ['Nationalist', 'UUP']);
+  assert.equal('tiedParties' in clear, false);
 });

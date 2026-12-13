@@ -8,7 +8,7 @@
  * preferences, which every label, aria name and popup names), drawn clear, and a layer over it
  * draws the stripes (packages/map/app/maplibre-main-adapter.js setElectionTieStripes).
  */
-import { resultSeatLead, tieKeyEntries, tiePatternId } from '../../../core/src/seat-ties.mjs';
+import { TIE_WORDS, resultSeatLead, tiePatternId } from '../../../core/src/seat-ties.mjs';
 
 /** @typedef {import('../../../core/src/seat-ties.mjs').SeatLead} SeatLead */
 /**
@@ -38,13 +38,20 @@ export function tiedResults(results, colourOf) {
 }
 
 /**
- * The key's notes for the ties (the party strip's swatches that are not a party): the shared
- * contests together, then each tie, the parties written as `name` gives them.
+ * The key's notes for the ties (the party strip's swatches that are not a party): one generic
+ * stripes swatch, "shared" or "tie" as the map's ties are, never an entry per tie (owner, 13 Dec
+ * 2026: each party's colour is already in the key). The swatch's stripes are the first tie's.
  * @param {ReadonlyArray<{ lead: SeatLead, colours: string[] }>} tied
- * @param {(party: string) => string} [name]
  * @returns {Array<{ kind: 'stripes', text: string, count: number, colours: string[] }>}
  */
-export function tieKeyNotes(tied, name) {
-  return tieKeyEntries(tied.map((t) => ({ kind: t.lead.kind, parties: t.lead.parties, colours: t.colours })), name)
-    .map((entry) => ({ kind: /** @type {const} */ ('stripes'), text: entry.text, count: entry.count, colours: entry.colours }));
+export function tieKeyNotes(tied) {
+  /** @type {Map<string, { kind: 'stripes', text: string, count: number, colours: string[] }>} */
+  const byKind = new Map();
+  for (const t of tied) {
+    const kind = t.lead.kind === 'shared' ? 'shared' : 'tie';
+    const note = byKind.get(kind) || { kind: /** @type {const} */ ('stripes'), text: kind === 'shared' ? TIE_WORDS.keyShared : TIE_WORDS.keyTies, count: 0, colours: t.colours };
+    note.count += 1;
+    byKind.set(kind, note);
+  }
+  return [...byKind.values()];
 }

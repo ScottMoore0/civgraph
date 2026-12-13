@@ -101,6 +101,7 @@ export const isPartyListCandidacy = (candidate) => /** @type {{ candidacyKind?: 
  *   [field: string]: unknown,
  *   constituency?: string,
  *   winnerName?: string | null | undefined,
+ *   tiedParties?: string[] | null,
  *   candidates?: ResultCandidate[],
  *   elected?: ResultCandidate[],
  *   validPoll?: number | null,
@@ -1732,6 +1733,11 @@ export function summarizeResult(raw, fallbackConstituency) {
   const seatRanking = Object.entries(seatCountsByParty(elected.map((candidate) => ({ ...candidate, party: candidate.party || NO_LABEL }))));
   const topElectedParty = seatRanking.length ? { key: /** @type {[string, number]} */ (seatRanking[0])[0], count: /** @type {[string, number]} */ (seatRanking[0])[1] } : null;
   const winnerParty = topElectedParty?.key || leading?.party || null;
+  // The parties level on most seats, in that order, where more than one is: a tie, shown as one
+  // wherever a display would name a party (core seat-ties.mjs), and the API's tiedParties.
+  const topSeats = topElectedParty?.count || 0;
+  const level = topSeats ? seatRanking.filter(([, seats]) => seats === topSeats).map(([party]) => party) : [];
+  const tiedParties = level.length > 1 ? level : null;
   const electedSeats = seatsWonByAll(elected);
   const winnerName = electedSeats === 1 ? /** @type {{ name: string }} */ (elected[0]).name : electedSeats ? `${electedSeats} elected` : leading?.name || null;
   const leadingPct = leading && totalVotes ? round((numberOrZero(leading.firstPrefs) / totalVotes) * 100, 2) : null;
@@ -1741,6 +1747,7 @@ export function summarizeResult(raw, fallbackConstituency) {
   return {
     constituency,
     winnerParty,
+    ...(tiedParties ? { tiedParties } : {}),
     winnerName,
     leadingParty: leading?.party || null,
     leadingName: leading?.name || null,

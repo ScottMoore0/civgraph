@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  TIE_PATTERNS, TIE_WORDS, TIES_LISTED, resultSeatLead, stripeGradient, stripeImage, tieKeyEntries, tieKind, tiePatternId, tieText, topOfSeats
+  TIE_PATTERNS, TIE_WORDS, TIES_LISTED, resultSeatLead, resultTiedParties, stripeGradient, stripeImage, stripePatternSvg, tieKeyEntries, tieKind, tieLabel, tieLabelHtml, tiePatternId, tieText, topOfSeats
 } from '@civgraph/core/seat-ties.mjs';
 import { NO_LABEL } from '@civgraph/core/election-domain.mjs';
 import { MAP_PATTERNS, MAP_TEXT, TIES_LISTED as APP_TIES_LISTED, stripeImage as appStripeImage } from '../../site/apps/elections/lib/map-modes.js';
@@ -71,4 +71,17 @@ test('stripes: a pattern image for the map and the same bands for a key swatch',
   assert.deepEqual([...img.data.slice(0, 4)], [255, 0, 0, 255]);
   assert.deepEqual([...img.data.slice(8, 12)], [0, 0, 255, 255]);
   assert.equal(stripeGradient(['#ff0000', '#0000ff']), 'repeating-linear-gradient(45deg, #ff0000 0px 4px, #0000ff 4px 8px)');
+});
+
+test('a tie where one party would be named: words, HTML and an SVG pattern (owner, 13 Dec 2026)', () => {
+  assert.equal(tieLabel(['Ulster Unionist Party', 'Sinn Féin'], (p) => ({ 'Ulster Unionist Party': 'UUP', 'Sinn Féin': 'SF' })[p] || p), 'Tie (UUP, SF)');
+  const esc = (/** @type {string} */ t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  assert.match(tieLabelHtml(['Sinn Féin', 'DUP'], esc), /^Tie \(.*SF.*, .*DUP.*\)$/);
+  assert.deepEqual(resultTiedParties({ tiedParties: ['A', 'B'] }), ['A', 'B']);
+  assert.equal(resultTiedParties({ tiedParties: ['A'] }), null);
+  assert.equal(resultTiedParties({ elected: [{ party: 'A' }, { party: 'A' }, { party: 'B' }] }), null);
+  assert.deepEqual(resultTiedParties({ seatsTotal: 2, elected: [{ party: 'A', firstPrefs: 1 }, { party: 'B', firstPrefs: 2 }] }), ['B', 'A']);
+  const svg = stripePatternSvg('Tie-1', ['#111111', '#222222']);
+  assert.match(svg, /^<pattern id="Tie-1" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate\(45\)">/);
+  assert.equal((svg.match(/<rect /g) || []).length, 2);
 });

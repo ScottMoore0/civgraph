@@ -35,6 +35,8 @@ import { siteNumber } from '../../core/src/format.js';
 import { creditLine, mergedDerivedFromLines } from '../../core/src/credits.mjs';
 import { imageLicence, LICENCE_PAGE_URL } from '../../core/src/licence-rights.mjs';
 import { EXPORT_COLOURS } from '../src/views/colours.mjs';
+import { MODE_HINTS } from '../src/views/mode-hints.mjs';
+import { TIE_WORDS, stripePatternSvg } from '../../core/src/seat-ties.mjs';
 import { createState } from '../src/state-helpers.mjs';
 import { CONTEXT_OUTLINE_LOAD } from '../src/app/export-context-state.mjs';
 
@@ -53,6 +55,9 @@ export const WIKI_STYLE = Object.freeze({
 
 /** More features than this in view and the export stops and asks the reader to zoom in. */
 export const MAX_FEATURES = 6000;
+
+/** The key's one stripes row for ties (core seat-ties.mjs TIE_WORDS, keyed in elections.txt). */
+const TIE_KEY_WORDS = Object.freeze({ shared: TIE_WORDS.keyShared, tie: TIE_WORDS.keyTies });
 const TARGET_WIDTH = 800;
 const CONTEXT_LAND_URL = '/assets/map/context-land.json';
 const CONTEXT_LOUGHS_URL = '/assets/map/context-loughs.json';
@@ -71,7 +76,11 @@ const CONTEXT_LOUGHS_URL = '/assets/map/context-loughs.json';
  * @typedef {{ quantisation?: number, credits?: unknown[], features?: Array<{ name?: string, kind?: string, rings?: number[][][], lines?: number[][], shore?: number[][] }> }} OutlineDoc
  */
 /** The feature to mark as selected: its properties and name. @typedef {{ properties?: Record<string, unknown> | null, name?: string, id?: unknown }} Selection */
-/** A party's colour on the map and how many features it holds. @typedef {{ party: string, colour: string, count: number }} LegendItem */
+/**
+ * A party's colour on the map and how many features it holds; a tie's row is generic, its swatch
+ * the stripes (`pattern`, a <pattern> id) and `party` its words.
+ * @typedef {{ party: string, colour: string, count: number, pattern?: string }} LegendItem
+ */
 /**
  * What the export reads of the election manager (app/election-manager.js).
  * @typedef {{
@@ -82,7 +91,8 @@ const CONTEXT_LOUGHS_URL = '/assets/map/context-loughs.json';
  *   getActiveElectionBackingLayerIds?(): string[],
  *   getActiveElectionStyleSourceMapId?(): string | null,
  *   findResultForFeature(results: unknown, target: { mapId: string, properties: Record<string, unknown>, featureName: string, name: string }): { winnerParty?: string, leadingParty?: string } | null,
- *   colourForMode(mode: string, result: unknown): string | null | undefined
+ *   colourForMode(mode: string, result: unknown): string | null | undefined,
+ *   tieStripes?(mode?: string): { tied: Array<{ result: { constituency?: unknown }, lead: { kind: string }, colours: string[] }> } | null
  * }} ExportElections
  */
 /**
@@ -584,7 +594,7 @@ function selectionMatcher(selection, labelProperty) {
  * @param {ExportApp | null | undefined} app
  * @param {string[]} mapIds
  */
-function electionColouring(app, mapIds) {
+export function electionColouring(app, mapIds) {
   const em = app?.elections;
   if (!em?.activeBundle || !em.activeEntry) return null;
   const backing = new Set(em.getActiveElectionBackingLayerIds?.() || []);
@@ -599,6 +609,18 @@ function electionColouring(app, mapIds) {
     || em.resultsByLayer?.get(/** @type {string} */ (bundle.sourceMapId));
   /** @type {Map<string, LegendItem>} */
   const tally = new Map();
+  // Ties for most seats in stripes, as the map draws them (owner, 13 Dec 2026): by contest name,
+  // each tie's stripes one <pattern>; the key gives one generic stripes row, as the map's does.
+  const ties = mode === 'winner' ? em.tieStripes?.('winner') : null;
+  /** @type {Map<string, { colours: string[], kind: string }>} */
+  const tiedByName = new Map((ties?.tied || []).map((t) => [String(t.result.constituency || ''), { colours: t.colours, kind: t.lead.kind }]));
+  /** @type {Map<string, string>} the stripes' pattern ids by their colours */
+  const patterns = new Map();
+  const patternFor = (/** @type {string[]} */ colours) => {
+    const key = colours.join('|');
+    if (!patterns.has(key)) patterns.set(key, `TieStripes${patterns.size + 1}`);
+    return /** @type {string} */ (patterns.get(key));
+  };
   return {
     styleMapId,
     title: bundle.displayTitle || em.activeEntry.displayTitle || `${bundle.body || 'Election'} ${bundle.date || ''}`.trim(),
@@ -613,6 +635,14 @@ function electionColouring(app, mapIds) {
         console.warn('[map-image-export] election lookup failed', error);
       }
       if (!result) return { colour: WIKI_STYLE.electionUnmatched, party: '', matched: false };
+      const tie = tiedByName.get(String(/** @type {{ constituency?: unknown }} */ (result).constituency || ''));
+      if (tie) {
+        const pattern = patternFor(tie.colours);
+        const words = tie.kind === 'shared' ? TIE_KEY_WORDS.shared : TIE_KEY_WORDS.tie;
+        if (!tally.has(words)) tally.set(words, { party: words, colour: `url(#${pattern})`, pattern, count: 0 });
+        /** @type {LegendItem} */ (tally.get(words)).count += 1;
+        return { colour: `url(#${pattern})`, party: '', matched: true };
+      }
       const colour = em.colourForMode(mode, result) || WIKI_STYLE.electionUnmatched;
       const party = partyMode ? (mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty) || '' : '';
       if (party) {
@@ -622,7 +652,10 @@ function electionColouring(app, mapIds) {
       }
       return { colour, party, matched: true };
     },
-    legend: () => [...tally.values()].sort((a, b) => b.count - a.count || a.party.localeCompare(b.party))
+    legend: () => [...tally.values()].sort((a, b) => Number(Boolean(a.pattern)) - Number(Boolean(b.pattern)) || b.count - a.count || a.party.localeCompare(b.party)),
+    // The <pattern>s of the ties drawn, for the SVG's <defs>.
+    patternDefs: () => [...patterns].map(([key, id]) => stripePatternSvg(id, key.split('|'))).join(''),
+    hint: MODE_HINTS[mode] || ''
   };
 }
 
@@ -935,7 +968,7 @@ export async function buildMapSvg(app, mapId, options = {}) {
     `<title>${xmlEscape(titleText)}</title>`,
     `<desc>${xmlEscape(descLines.join('\n'))}</desc>`,
     rdf,
-    `<defs><clipPath id="MapFrame"><rect x="0" y="0" width="${frame.width}" height="${frame.height}"/></clipPath>${
+    `<defs>${election ? election.patternDefs() : ''}<clipPath id="MapFrame"><rect x="0" y="0" width="${frame.width}" height="${frame.height}"/></clipPath>${
       cutD ? `<clipPath id="LoughCut"><path style="clip-rule:evenodd;" d="${cutD}"/></clipPath>` : ''}${
       darkShores ? '<clipPath id="FeatureArea"><use xlink:href="#Outline" style="clip-rule:nonzero;"/></clipPath>' : ''}</defs>`,
     '<g id="Map" clip-path="url(#MapFrame)">',
@@ -970,7 +1003,7 @@ export async function buildMapSvg(app, mapId, options = {}) {
   };
 }
 
-/** @param {{ legend: () => LegendItem[], modeLabel: string }} election @param {Frame} frame */
+/** @param {{ legend: () => LegendItem[], modeLabel: string, hint?: string }} election @param {Frame} frame */
 function renderLegend(election, frame) {
   const items = election.legend();
   if (!items.length) return null;
@@ -991,7 +1024,7 @@ function renderLegend(election, frame) {
   }).join('');
   const tail = more > 0 ? `<text x="${x}" y="${y + 22 + shown.length * row + 11}">and ${more} more</text>` : '';
   const svg = `<g id="Legend" style="font-family:'DejaVu Sans',Arial,sans-serif;font-size:11px;fill:${EXPORT_COLOURS.legendText};stroke:none;">`
-    + `<text x="${x}" y="${y + 11}" style="font-weight:bold;">${xmlEscape(`Coloured by ${election.modeLabel}`)}</text>${rows}${tail}</g>`;
+    + `<text x="${x}" y="${y + 11}" style="font-weight:bold;">${election.hint ? `<title>${xmlEscape(election.hint)}</title>` : ''}${xmlEscape(`Coloured by ${election.modeLabel}`)}</text>${rows}${tail}</g>`;
   return { svg, width: width + pad, height: height + pad };
 }
 

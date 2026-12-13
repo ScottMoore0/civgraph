@@ -13,6 +13,7 @@
  * aria name, a popup's first line) it is the tied party with the most first preferences.
  */
 import { NO_LABEL, extractElected, seatCountsByParty } from './election-domain.mjs';
+import { partyAbbreviation, partyLabelHtml } from './party-names.mjs';
 
 /** Every fixed wording (keys of data/i18n/strings/elections.txt: elections.map.key_*, elections.map_pattern.*). */
 export const TIE_WORDS = Object.freeze({
@@ -29,6 +30,9 @@ export const TIE_PATTERNS = Object.freeze({
   sharedOne: 'Shared: {parties}, 1 seat each',
   sharedMany: 'Shared: {parties}, {seats} seats each',
   keyTie: 'Tie: {parties}',
+  // A tie where one party's name would stand (a table's party cell, the map's "Winning party"
+  // field): the tied parties, short labels (owner, 13 Dec 2026).
+  tieList: 'Tie ({parties})',
 });
 
 /** How many ties a key lists one by one; more share one entry. */
@@ -131,6 +135,48 @@ export function tieKeyEntries(ties, name = (party) => party) {
     ? [{ kind: /** @type {const} */ ('tie'), text: TIE_WORDS.keyTies, colours: /** @type {(typeof listed)[number]} */ (listed[0]).colours, count: listed.reduce((n, r) => n + r.count, 0) }]
     : listed.map((r) => ({ kind: r.kind, text: TIE_PATTERNS.keyTie.replace('{parties}', r.parties.map(name).join(', ')), colours: r.colours, count: r.count }));
   return [...(shared ? [shared] : []), ...ties2];
+}
+
+/**
+ * The tied parties of a contest's result, most first preferences first, or null where no tie: the
+ * result's own `tiedParties` (summarizeResult writes it on a tie), else worked out from its elected.
+ * @param {Parameters<typeof resultSeatLead>[0] & { tiedParties?: unknown }} result
+ * @returns {string[] | null}
+ */
+export function resultTiedParties(result) {
+  if (Array.isArray(result?.tiedParties)) return result.tiedParties.length > 1 ? result.tiedParties.map(String) : null;
+  const lead = resultSeatLead(result);
+  return lead.tie ? lead.parties : null;
+}
+
+/**
+ * A tie where one party would be named, in words: "Tie (UUP, SF)", each party's short label.
+ * @param {ReadonlyArray<string>} parties @param {(party: string) => string} [name]
+ */
+export function tieLabel(parties, name = partyAbbreviation) {
+  return TIE_PATTERNS.tieList.replace('{parties}', parties.map(name).join(', '));
+}
+
+/**
+ * The same as HTML: each party's short label with its full name on hover (partyLabelHtml).
+ * @param {ReadonlyArray<string>} parties @param {(text: string) => string} escape  the caller's HTML escaper
+ */
+export function tieLabelHtml(parties, escape) {
+  const [before, after] = TIE_PATTERNS.tieList.split('{parties}');
+  return `${escape(before || '')}${parties.map((party) => partyLabelHtml(party, escape)).join(escape(', '))}${escape(after || '')}`;
+}
+
+/**
+ * A stripe pattern for an SVG (the map image export): `<pattern>` of the colours in diagonal bands,
+ * as stripeImage draws them for the map.
+ * @param {string} id  the pattern's element id
+ * @param {ReadonlyArray<string>} colours
+ * @param {number} [stripe]  each band's width
+ */
+export function stripePatternSvg(id, colours, stripe = 4) {
+  const width = stripe * colours.length;
+  const bands = colours.map((c, i) => `<rect x="${i * stripe}" y="0" width="${stripe}" height="${width}" style="fill:${c};stroke:none;"/>`).join('');
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${width}" height="${width}" patternTransform="rotate(45)">${bands}</pattern>`;
 }
 
 // ------------------------------------------------------------------ stripes

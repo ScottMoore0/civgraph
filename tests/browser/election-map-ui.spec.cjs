@@ -77,6 +77,25 @@ test.describe('the party strip above the timeline', () => {
     const key = page.locator('#electionPartyStrip [data-election-notes]');
     await expect(key).toHaveAttribute('title', /Shared: no party won more seats than the others/);
     await expect(key.locator('.test2-map-legend__swatch--stripes')).toHaveCount(1);
+    // Where one party would be named, a tie is written as one (owner, 13 Dec 2026): the area's
+    // "Winning party" data; the stored winnerParty stays one party for the API.
+    const winning = await page.evaluate(() => {
+      const em = window.__civgraphTest2.app.elections;
+      const id = em.activeStyleParts().sourceMapId;
+      const result = em.currentResults().find((r) => r.constituency === 'North Antrim');
+      const feature = em.enrichFeature({ mapId: id, properties: { PC_NAME: 'NORTH ANTRIM' }, name: 'North Antrim', featureName: 'North Antrim' });
+      return { text: feature.properties?.['Winning party'], stored: result?.winnerParty };
+    });
+    expect(winning.text).toMatch(/^Tie \(.+, .+, .+, .+, .+\)$/);
+    expect(winning.stored).toBeTruthy();
+    // The mode picker's labels stay "Winner" and "Leading party"; each says on hover what it is based on.
+    const picker = page.locator('#test2ElectionMode');
+    if (await picker.count()) {
+      await expect(picker.locator('option[value="winner"]')).toHaveText('Winner');
+      await expect(picker.locator('option[value="winner"]')).toHaveAttribute('title', /most seats; ties are striped/);
+      await expect(picker.locator('option[value="leadingParty"]')).toHaveAttribute('title', /most votes; under STV, first-preference votes/);
+      await expect(page.locator('#test2ElectionModeHint')).toHaveText(/most seats/);
+    }
     // Another mode has no stripes.
     const stillStriped = await page.evaluate(() => {
       const em = window.__civgraphTest2.app.elections;
