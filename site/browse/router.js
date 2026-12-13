@@ -810,6 +810,12 @@ async function renderCurrent() {
   if (state.activeId && state.activeType === 'elections') {
     const record = await loadElectionRecord(state.activeId);
     if (token !== renderSeq) return;
+    // A retired council round of several by-elections (13 Dec 2026): the list of them, as the
+    // Browse page Function sends /browse/elections/<that slug>.
+    if (record && typeof record === 'object' && 'movedToList' in record) {
+      location.replace(`/browse/${record['movedToList']}`);
+      return;
+    }
     if (record === RECORD_NOT_FOUND) {
       renderNotFound(config, state.activeId);
       return;

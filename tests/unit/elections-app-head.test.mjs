@@ -157,3 +157,22 @@ test('Browse points an election\'s and a contest\'s canonical at the app once th
   assert.equal(recordCanonical('elections', { slug: 'ni-local-1985' }, true), 'https://civgraph.net/browse/elections/ni-local-1985');
   assert.equal(recordCanonical('persons', { slug: 'a-1', appPath: '/elections/person/a-1/' }, true), 'https://civgraph.net/browse/persons/a-1');
 });
+
+// A retired council round (13 Dec 2026): the app lands where the round's Browse page does.
+test('a retired round key opens its one by-election, or sends the reader to the list of its by-elections', async () => {
+  const LIST = '/browse/#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971';
+  assert.deepEqual({ ...parseRoute('/elections/ni-local-1971/'), query: null }, { view: 'moved', href: LIST, query: null });
+  assert.equal(parseRoute('/elections/ni-local__1971/sandy-row/').view, 'moved');
+  assert.equal(routePath(parseRoute('/elections/ni-local-1971/')), LIST);
+  assert.equal(parseRoute('/elections/ni-local-1940/').election, 'belfast-county-borough-council-1940-02-02');
+  assert.equal(parseRoute('/apps/elections/ni-local__1966/').election, 'belfast-county-borough-council__1966-10-05');
+  assert.equal(parseRoute('/elections/compare/', '?a=ni-local__1953&b=ni-local__1949').query.get('a'), 'belfast-county-borough-council__1953-08-22');
+  assert.equal(parseRoute('/elections/compare/', '?a=ni-local__1953&b=ni-local__1949').query.get('b'), 'ni-local__1949');
+  assert.equal(parseRoute('/elections/ni-local-1949/').election, 'ni-local-1949');
+  const env = { ASSETS: { fetch: async () => new Response('<title>Civgraph Elections</title>', { status: 200 }) } };
+  const res = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/ni-local-1971/'), env, waitUntil: () => {} }));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), `https://example.test${LIST}`);
+  const app = readFileSync(new URL('../../site/apps/elections/app.js', import.meta.url), 'utf8');
+  assert.match(app, /route\.view === 'moved' && route\.href\) \{[^}]*location\.replace\(route\.href\)/, 'the app follows a moved route');
+});

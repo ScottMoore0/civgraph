@@ -83,6 +83,18 @@ test.describe('Browse share addresses', () => {
     await expect(page.locator('main h1')).toContainText('Clare');
   });
 
+  // A retired council round (13 Dec 2026): its old #/ address lands where its page's 301 does, its
+  // one by-election, or the list of its by-elections for the year.
+  test('an old #/ round address opens its by-election, or the list of its by-elections', async ({ page }) => {
+    const ONE = 'belfast-county-borough-council-1940-02-02';
+    const probe = await page.request.get(`/browse/elections/${ONE}`, { maxRedirects: 0, timeout: 120_000 });
+    test.skip(probe.status() !== 200 || !(await probe.text()).includes('cg-record'), 'no records build here');
+    await page.goto('/browse/#/elections/ni-local-1940', { timeout: 120_000 });
+    await expect(page).toHaveURL(new RegExp(`/browse/elections/${ONE}$`), { timeout: 120_000 });
+    await page.goto('/browse/#/elections/ni-local-1971', { timeout: 120_000 });
+    await expect(page).toHaveURL(/\/browse\/#\/elections\?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971$/, { timeout: 120_000 });
+  });
+
   test('lists keep their address in the hash', async ({ page }) => {
     await stubBrowse(page);
     await page.goto('/browse/');

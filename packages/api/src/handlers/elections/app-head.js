@@ -146,11 +146,15 @@ export async function serveElectionsShell(context) {
   // (a form sent without JavaScript) goes to the same page with the sector only.
   const reduced = lookupRedirect(url);
   if (reduced) return reduced;
+  // A retired council round of several by-elections (13 Dec 2026): the Browse list of them, as
+  // its Browse page does.
+  const early = parseElectionsRoute(url.pathname, url.search);
+  if (early.view === 'moved' && early.href) return Response.redirect(new URL(early.href, url.origin).toString(), 301);
   const assets = binding(context.env, 'ASSETS');
   const shellUrl = new URL('/apps/elections/', url.origin);
   const asset = assets?.fetch ? await assets.fetch(new Request(shellUrl)) : await fetch(shellUrl);
   const html = await asset.text();
-  const route = parseElectionsRoute(url.pathname, url.search);
+  const route = early;
   // An unreleased feature's pages answer 404 unless its switch is on (the app then shows "Not found").
   const feature = previewFeatureOf(route.view);
   const hidden = !!feature && !previewOn(context.env, feature);

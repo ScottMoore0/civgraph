@@ -35,6 +35,7 @@ const SERVED = [
   'pkg/core/src/election-date-renames.mjs',
   'pkg/core/src/election-domain.mjs',
   'pkg/core/src/election-seat-sums.mjs',
+  'pkg/core/src/election-slug-aliases.js', // retired council rounds' targets, read by the Elections app's routes (13 Dec 2026)
   'pkg/core/src/elections-app-routes.mjs',
   'pkg/core/src/format.js',
   'pkg/core/src/html.js',

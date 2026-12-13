@@ -19,6 +19,32 @@
  * castle-ward-alderman); a contest whose division no longer stands in the round goes to the
  * round's own page.
  */
+/**
+ * The years whose pre-1973 council polls are all by-elections have no round since those polls
+ * were filed as by-elections (owner's decision, 13 Dec 2026; council-by-elections.json). A year
+ * with one by-election answers with it (owner approval of 13 Dec 2026, "Yes, as proposed"); the
+ * years with several answer with their list (RETIRED_ROUND_LISTS). ni-local-1919 is the key the
+ * island's 1919 year had before it became ireland-local-1919. Each row: the round's old slug, its
+ * by-election's key and body (the map names an election by body and date).
+ * @type {ReadonlyArray<readonly [string, string, string]>}
+ */
+export const RETIRED_ROUND_ELECTIONS = Object.freeze([
+  // arch-ok R6: a redirect row: a retired round, the by-election it answers with, and its body
+  ['ireland-local-1919', 'belfast-county-borough-council__1919-06-11', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row (the 1919 year's earlier key)
+  ['ni-local-1919', 'belfast-county-borough-council__1919-06-11', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row
+  ['ni-local-1940', 'belfast-county-borough-council__1940-02-02', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row
+  ['ni-local-1953', 'belfast-county-borough-council__1953-08-22', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row
+  ['ni-local-1956', 'belfast-county-borough-council__1956-05-09', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row
+  ['ni-local-1965', 'belfast-county-borough-council__1965-01-28', 'Belfast County Borough Council'],
+  // arch-ok R6: a redirect row
+  ['ni-local-1966', 'belfast-county-borough-council__1966-10-05', 'Belfast County Borough Council'],
+]);
+
 export const ELECTION_SLUG_ALIASES = [
   // Bodies that were renamed: an urban district merged into the borough slug that holds its
   // later rounds.
@@ -47,18 +73,8 @@ export const ELECTION_SLUG_ALIASES = [
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.
   ['house-of-commons-of-the-united-kingdom-1803-07-26', 'house-of-commons-of-the-united-kingdom-1802-07-05'],
-  // The years whose pre-1973 council polls are all by-elections have no round since those polls
-  // were filed as by-elections (owner's decision, 13 Dec 2026; council-by-elections.json). A year
-  // with one by-election answers with it (owner approval of 13 Dec 2026, "Yes, as proposed");
-  // the years with several answer with their list (RETIRED_ROUND_LISTS). ni-local-1919 is the key
-  // the island's 1919 year had before it became ireland-local-1919.
-  ['ireland-local-1919', 'belfast-county-borough-council-1919-06-11'],
-  ['ni-local-1919', 'belfast-county-borough-council-1919-06-11'],
-  ['ni-local-1940', 'belfast-county-borough-council-1940-02-02'],
-  ['ni-local-1953', 'belfast-county-borough-council-1953-08-22'],
-  ['ni-local-1956', 'belfast-county-borough-council-1956-05-09'],
-  ['ni-local-1965', 'belfast-county-borough-council-1965-01-28'],
-  ['ni-local-1966', 'belfast-county-borough-council-1966-10-05'],
+  // The retired council rounds with one by-election (RETIRED_ROUND_ELECTIONS, below).
+  ...RETIRED_ROUND_ELECTIONS.map(([from, key]) => [from, key.replace('__', '-')]),
 ];
 
 /**
@@ -83,11 +99,36 @@ const PRE1973_COUNCILS_GROUP = 'Northern Ireland councils before 1973';
  * @returns {string | null}
  */
 export function retiredRoundListTarget(slug) {
-  const lower = String(slug || '').toLowerCase().replace(/\/+$/, '');
+  const params = retiredRoundListParams(slug);
+  return params ? `#/elections?${params.toString().replace(/\+/g, '%20')}` : null;
+}
+
+/**
+ * The list a retired round answers with, as the Elections list's parameters (the Browse address's
+ * and /_api/lists's), else null. A key ("ni-local__1971") is read as its slug.
+ * @param {string | null | undefined} slug
+ * @returns {URLSearchParams | null}
+ */
+export function retiredRoundListParams(slug) {
+  const lower = String(slug || '').toLowerCase().replace(/\/+$/, '').replace(/__/g, '-');
   const hit = /** @type {[string, number][]} */ (RETIRED_ROUND_LISTS).find(([from]) => from === lower);
   if (!hit) return null;
-  const params = new URLSearchParams({ group: PRE1973_COUNCILS_GROUP, kind: 'by-election', from: String(hit[1]), to: String(hit[1]) });
-  return `#/elections?${params.toString().replace(/\+/g, '%20')}`;
+  return new URLSearchParams({ group: PRE1973_COUNCILS_GROUP, kind: 'by-election', from: String(hit[1]), to: String(hit[1]) });
+}
+
+/**
+ * Where a retired round's key or slug ("ni-local__1940", "ni-local-1971") answers now: its one
+ * by-election ({ key, slug, body, date }), or the Browse address of its by-elections' list
+ * ({ list }); null for anything else. The API, Browse, the Elections app and the map read this.
+ * @param {string | null | undefined} value
+ * @returns {{ key: string, slug: string, body: string, date: string } | { list: string } | null}
+ */
+export function retiredRoundTarget(value) {
+  const slug = String(value || '').trim().toLowerCase().replace(/\/+$/, '').replace(/__/g, '-');
+  const one = RETIRED_ROUND_ELECTIONS.find(([from]) => from === slug);
+  if (one) return { key: one[1], slug: one[1].replace('__', '-'), body: one[2], date: String(one[1].split('__')[1]) };
+  const list = retiredRoundListTarget(slug);
+  return list ? { list } : null;
 }
 
 // Contest slugs that were published and answered 404 after: the contest files the

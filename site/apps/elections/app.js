@@ -95,6 +95,13 @@ async function render({ keepScroll = false } = {}) {
   routeRun.to('loading');
   root.dataset['route'] = 'loading';
   const route = parseRoute(location.pathname, location.search);
+  // A retired council round of several by-elections (13 Dec 2026): the Browse list of them, where
+  // the server sends this address too. Browse is another page, so this one is left, not routed.
+  if (route.view === 'moved' && route.href) {
+    // eslint-disable-next-line no-restricted-properties -- the target is Browse, outside the app's router
+    location.replace(route.href);
+    return;
+  }
   for (const a of document.querySelectorAll('.cg-tabs__bar a')) {
     if (a.getAttribute('data-tab') === TAB_OF[route.view]) {
       a.setAttribute('aria-current', 'page');

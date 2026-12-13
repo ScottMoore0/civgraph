@@ -679,3 +679,21 @@ test('a retired round page answers with its one by-election, or with the list of
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('location'), 'https://example.test/browse/#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1935&to=1935');
 });
+
+// The in-app gap (13 Dec 2026): an old round key asked through the elections API lands where its page does.
+test('the elections API answers a retired round with its one by-election, or with /_api/lists of its by-elections', async () => {
+  const { retiredRoundTarget } = await import('@civgraph/core/election-slug-aliases.js');
+  assert.deepEqual(retiredRoundTarget('ni-local__1940'), { key: 'belfast-county-borough-council__1940-02-02', slug: 'belfast-county-borough-council-1940-02-02', body: 'Belfast County Borough Council', date: '1940-02-02' });
+  assert.deepEqual(retiredRoundTarget('ni-local-1971'), { list: '#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971' });
+  for (const other of ['ni-local-1949', 'ni-local__1949', 'belfast-county-borough-council-1940-02-02', '', null]) assert.equal(retiredRoundTarget(other), null, String(other));
+  const LIST = 'type=elections&group=Northern+Ireland+councils+before+1973&kind=by-election&from=1971&to=1971';
+  /** @param {string} u */
+  const moved = async (u) => { const r = await electionsApi({ request: new Request(u), env: {} }); return [r.status, r.headers.get('Location')]; };
+  assert.deepEqual(await moved('https://civgraph.net/_api/elections?view=record&slug=ni-local-1971'), [301, `https://civgraph.net/_api/lists?${LIST}`]);
+  assert.deepEqual(await moved('https://civgraph.net/_api/elections?view=record&key=ni-local__1971'), [301, `https://civgraph.net/_api/lists?${LIST}`]);
+  assert.deepEqual(await moved('https://civgraph.net/_api/elections?view=summary&key=ni-local__1971'), [301, `https://civgraph.net/_api/lists?${LIST}`]);
+  assert.deepEqual(await moved('https://civgraph.net/api/v1/elections?view=record&slug=ni-local-1971'), [301, `https://civgraph.net/api/v1/lists?${LIST}`]);
+  assert.deepEqual(await moved('https://civgraph.net/_api/elections?view=record&slug=ni-local-1940'), [301, 'https://civgraph.net/_api/elections?view=record&slug=belfast-county-borough-council-1940-02-02']);
+  assert.deepEqual(await moved('https://civgraph.net/_api/elections?view=summary&key=ni-local__1966'), [301, 'https://civgraph.net/_api/elections?view=summary&key=belfast-county-borough-council__1966-10-05']);
+  assert.equal(retiredSlugRedirect(new URL('https://civgraph.net/_api/elections?view=record&slug=ni-local-1949')), null);
+});

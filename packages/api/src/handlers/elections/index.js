@@ -49,14 +49,15 @@
  * A retired contest slug (packages/core/src/election-slug-aliases.js) in contest= or in a record
  * view's slug= answers 301 to the same request with the slug that replaced it; so does an
  * election's old key or slug in key=, where its polling date was corrected
- * (packages/core/src/election-date-renames.mjs).
+ * (packages/core/src/election-date-renames.mjs). A retired council round's key or slug (13 Dec
+ * 2026) answers 301 with its one by-election, or with /_api/lists filtered to its by-elections.
  *
  * Every list is ordered by stored columns that end in the key (data design 4.3): a delta load
  * reorders rowids, and SQLite promises no order without ORDER BY.
  */
 import { reportError } from '../_error.js';
 import { currentElectionKey } from '@civgraph/core/election-date-renames.mjs';
-import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
+import { resolveElectionSlugAlias, retiredRoundListParams, retiredRoundTarget } from '@civgraph/core/election-slug-aliases.js';
 import {
   bundleObject, cachedJson, documentBody, electionAggregates, HEAVY_ANSWER, isMarker, parseJson, withoutMarkers,
 } from '../_records.js';
@@ -143,6 +144,22 @@ export function retiredSlugRedirect(url) {
   const view = (params.get('view') || '').trim();
   const key = (params.get('key') || '').trim();
   const target = new URL(url);
+  // A retired council round (owner, 13 Dec 2026): a year of several by-elections answers with the
+  // list of them (/_api/lists, the Elections list's own API, filtered to the year); a year of one
+  // with that by-election, under whichever name the request used.
+  const named = view === 'record' ? (params.has('slug') ? 'slug' : 'key') : 'key';
+  const round = retiredRoundTarget((params.get(named) || '').trim());
+  const listParams = round && 'list' in round ? retiredRoundListParams(params.get(named)) : null;
+  if (listParams) {
+    const list = new URL(url);
+    list.pathname = url.pathname.replace(/elections\/?$/, 'lists');
+    list.search = `?type=elections&${listParams.toString()}`;
+    return movedTo(list);
+  }
+  if (round && 'key' in round) {
+    target.searchParams.set(named, named === 'slug' ? round.slug : round.key);
+    return movedTo(target);
+  }
   if (view === 'record') {
     const name = params.has('slug') ? 'slug' : 'key';
     const slug = (params.get(name) || '').trim().replace(/__/g, '-');

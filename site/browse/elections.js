@@ -8,6 +8,7 @@ import {
 } from './record-model.js';
 import { state } from './context.js';
 import { loadJsonRetry } from './data.js';
+import { listAddressOfApiUrl } from './list-view.js';
 import {
   NO_LABEL, noLabelHtml, partyInferredHtml, partyLinkHtml, printedLabelsToggleHtml, printedLabelText,
 } from './printed-labels.js';
@@ -535,8 +536,13 @@ export async function loadElectionRecord(id) {
   try {
     // An election's detail item, or a contest's entry: /_api/elections finds the contest's
     // election itself (it replaces election-contest-parents and its 64 bucket files).
+    /** @type {{ url?: string }} */
+    const answered = {};
     /** @type {ApiV1ElectionsRecord & { item?: BrowseItem, parent?: Json }} */
-    const record = await loadJsonRetry(`/_api/elections?view=record&slug=${encodeURIComponent(slug)}`);
+    const record = await loadJsonRetry(`/_api/elections?view=record&slug=${encodeURIComponent(slug)}`, answered);
+    // A retired council round of several by-elections: the API answered with their list (13 Dec 2026).
+    const list = listAddressOfApiUrl(answered.url);
+    if (list) return { movedToList: list };
     if (!record?.item) return RECORD_NOT_FOUND;
     if (!record.parent) state.details.set(`elections:${record.item['slug'] || slug}`, { item: record.item });
     return record.item;

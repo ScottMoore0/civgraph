@@ -9,6 +9,8 @@ import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { resetDatasetMemo } from '@civgraph/api/handlers/_records.js';
+import { onRequestGet as electionsApi } from '@civgraph/api/handlers/elections/index.js';
+import { onRequestGet as listsApi } from '@civgraph/api/handlers/lists/index.js';
 import { context, d1, installCaches } from './d1-shim.mjs';
 
 const DB = path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite');
@@ -55,6 +57,44 @@ test('every retired round address answers 301: its one by-election, or the list 
     for (const year of SEVERAL) {
       const polls = BY_ELECTIONS.filter((key) => key.split('__')[1]?.startsWith(String(year))).length;
       assert.equal(rows.find((row) => Number(row.y) === year)?.n, polls, `${year}: the list holds its ${polls} by-elections`);
+    }
+  } finally {
+    env.ELECTIONS_DB._db.close();
+  }
+});
+
+// The in-app gap (13 Dec 2026): the elections API answers an old round key with its one
+// by-election's record, or with /_api/lists of its by-elections, and that list answers.
+test('the elections API moves each retired round key to its by-election, or to a list that holds its by-elections', { skip: !built && 'no records build' }, async () => {
+  const env = { ELECTIONS_DB: d1(DB) };
+  try {
+    installCaches();
+    resetDatasetMemo();
+    /** @param {string} url */
+    const follow = async (url) => {
+      const moved = await electionsApi(/** @type {any} */ (context(url, env)));
+      assert.equal(moved.status, 301, url);
+      return String(moved.headers.get('location'));
+    };
+    for (const [slug, year] of ONE) {
+      const target = String(BY_ELECTIONS.find((key) => key.split('__')[1]?.startsWith(String(year)))).replace('__', '-');
+      const location = await follow(`https://civgraph.net/_api/elections?view=record&slug=${slug}`);
+      assert.equal(new URL(location).searchParams.get('slug'), target, String(slug));
+      const record = await electionsApi(/** @type {any} */ (context(location, env)));
+      assert.equal(record.status, 200, target);
+      assert.ok((await record.json()).item, `${target} answers its record`);
+    }
+    for (const year of SEVERAL) {
+      const location = await follow(`https://civgraph.net/_api/elections?view=record&key=ni-local__${year}`);
+      assert.equal(new URL(location).pathname, '/_api/lists', String(year));
+      const list = await listsApi(/** @type {any} */ (context(location, env)));
+      assert.equal(list.status, 200, String(year));
+      // The list as its Browse address shows it: the year's by-elections and their contests' results.
+      const rows = /** @type {{ n: number }} */ (env.ELECTIONS_DB._db.prepare(
+        "SELECT COUNT(*) AS n FROM browse_list_rows WHERE type = 'elections' AND grouping = 'Northern Ireland councils before 1973' AND kind = 'by-election' AND year_from = ?").get(year));
+      const body = await list.json();
+      assert.equal(body.total, Number(rows.n), `${year}: the list holds the year's by-elections and their results`);
+      assert.ok(body.total >= BY_ELECTIONS.filter((key) => key.split('__')[1]?.startsWith(String(year))).length, String(year));
     }
   } finally {
     env.ELECTIONS_DB._db.close();

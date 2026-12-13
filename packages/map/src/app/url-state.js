@@ -8,7 +8,7 @@
 
 import uiController from '../ui-controller.js';
 import dataService from '../data-service.js';
-import { followFeatureIdRedirect, renameElectionDatesInParams, resolveLegacyLayerId } from './url-compat.mjs';
+import { followFeatureIdRedirect, renameElectionDatesInParams, renameRetiredRoundsInParams, resolveLegacyLayerId, retiredRoundListInParams } from './url-compat.mjs';
 import { pageParamOf, parsePageParam } from './helpers.mjs';
 import featureLoader from '../feature-loader.js';
 import { featureBoundsFromIndex, featureBoundsFromSpatial } from './feature-bounds.mjs';
@@ -450,6 +450,10 @@ export class UrlStateMethods {
 
   /** @this {UrlStateApp} @param {{ updateAfterRestore?: boolean, sync?: boolean }} [options] */
   async restoreURLState(options = {}) {
+    // A retired council round of several by-elections (13 Dec 2026): the Browse list of them, as
+    // its Browse and Elections app pages send the reader.
+    const roundList = retiredRoundListInParams(this.getCurrentURLParams());
+    if (roundList) { location.replace(roundList); return; }
     this.urlRestore.begin();
     const shouldUpdateAfterRestore = options.updateAfterRestore !== false;
     // Back or Forward (and the replay of one): if anything has rewritten the entry since the step
@@ -459,7 +463,7 @@ export class UrlStateMethods {
       if (stepped) history.replaceState(history.state, '', stepped);
     }
     /** @type {URLSearchParams} */
-    const named = renameElectionDatesInParams(this.getCurrentURLParams());
+    const named = renameRetiredRoundsInParams(renameElectionDatesInParams(this.getCurrentURLParams()));
     // No WebGL, so no map (map-unavailable.js): the search and the open page are still restored.
     /** @type {URLSearchParams} */
     const params = this.mapController.map ? named : withoutMapParams(named);
