@@ -4,6 +4,8 @@
  * is verified (docs/proni-search-deploy.md, "Record the load"). Appends { date, rows, what } to
  * data/proni/catalogue-loads.json; the sitemap build dates the PRONI pages by the latest load
  * (scripts/build/build-sitemap.mjs, scripts/build/sitemap-lastmod.mjs), so commit the file with the load's other changes.
+ * Then set PRONI_DATASET (packages/api/src/handlers/proni/_read.js) to the load's date: it keys
+ * every edge-cached PRONI answer and record page, and a function test holds it to the latest load.
  *
  *   node scripts/records/proni/record-load.mjs --what "full re-import of the 2027 crawl" [--rows 1538177] [--date YYYY-MM-DD]
  *

@@ -18,8 +18,6 @@ import { withShareTags } from '@civgraph/ui/templates/share.js';
 import { reportError } from '../_error.js';
 import { serveRecordPage } from './page.js';
 
-// Bump when apps/proni-search/index.html changes in a way the edge copy must not outlive.
-const SHELL_VERSION = 'v20';
 export const SITE_ORIGIN = SITE.origin;
 const DESCRIPTION_LIMIT = 300;
 
@@ -113,17 +111,17 @@ async function fetchShell(context, url) {
   return assets?.fetch ? assets.fetch(new Request(assetUrl)) : fetch(assetUrl);
 }
 
-/** The static shell, from the edge cache when it is there. @param {FunctionContext} context @param {URL} url */
+/**
+ * The static shell, as this deploy holds it. It is read from the deploy's own assets on every
+ * request, not kept in the edge cache: a cached copy could outlive a deploy (it was keyed by a
+ * hand-bumped SHELL_VERSION), and a stale shell names the previous deploy's ?v= app files, which
+ * are served immutable since w53-proni-speed. Record pages are kept at the edge under a hash of
+ * this shell (page.js pageCacheKey), so a deploy that changes it retires them too.
+ * @param {FunctionContext} context @param {URL} url
+ */
 async function shellHtml(context, url) {
-  const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const cacheKey = new Request(`https://shell.invalid/proni-shell/${SHELL_VERSION}`, { method: 'GET' });
-  const hit = cache ? await cache.match(cacheKey) : null;
-  if (hit) return { ok: true, html: await hit.text() };
   const asset = await fetchShell(context, url);
   const html = await asset.text();
-  if (asset.status === 200 && cache) {
-    context.waitUntil(cache.put(cacheKey, new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
-  }
   return { ok: asset.status === 200, html };
 }
 
@@ -156,8 +154,14 @@ export async function serveShell(context) {
 }
 
 /**
- * GET /proni/<reference…>: the shell with the record rendered into it (page.js), 404 for a reference
- * the catalogue does not hold; the client router takes over from there.
+ * GET /proni/<reference…>: the shell with the record's head and the record rendered into it
+ * (page.js), 404 for a reference the catalogue does not hold; the client router takes over from
+ * there. The head comes from the record page.js already reads (its one query), not from a second
+ * lookup as serveShell makes.
  * @param {FunctionContext} context
  */
-export const serveProniRecord = (context) => serveRecordPage(context, serveShell);
+export const serveProniRecord = (context) => serveRecordPage(context, {
+  serveShell,
+  shellHtml: (c) => shellHtml(c, new URL(c.request.url)),
+  withHead: (html, item) => renderProniShell(html, proniRecordHead(/** @type {ProniItem} */ (/** @type {unknown} */ (item)))),
+});

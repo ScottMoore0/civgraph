@@ -26,15 +26,8 @@ const ITEM_COLS = 'proni.ref, proni.slug, proni.title, proni.level, proni.dates,
 /** ' AND <filters>' after a full-text match, or '' */
 const andWhere = (/** @type {string[]} */ where) => (where.length ? ' AND ' + where.join(' AND ') : '');
 
-// A child's sort key within its parent: the reference after the parent prefix, numeric parts
-// numerically (…/2 before …/10) and letter suffixes (56C) breaking ties as text.
-const SEG = "substr(ref, CASE WHEN ?1 = '' THEN 1 ELSE length(?1) + 2 END)";
-const ASC = `ORDER BY CAST(${SEG} AS INTEGER) ASC, ${SEG} ASC`;
-const DESC = `ORDER BY CAST(${SEG} AS INTEGER) DESC, ${SEG} DESC`;
-const LT = `(CAST(${SEG} AS INTEGER), ${SEG}) < (?2, ?3)`;
-const GT = `(CAST(${SEG} AS INTEGER), ${SEG}) > (?2, ?3)`;
-const LE = `(CAST(${SEG} AS INTEGER), ${SEG}) <= (?2, ?3)`;
-const KSEG = 'substr(ref, length(?1) + 2)'; // ?1 (a real record ref) is never ''
+// A child's sort key within its parent (PRONI.node): the reference after the parent prefix,
+// numeric parts numerically (…/2 before …/10) and letter suffixes (56C) breaking ties as text.
 
 export const PRONI = Object.freeze({
   /** [match?, ...filters] -> { level, n }: /_api/proni/count?breakdown=1 */
@@ -79,18 +72,50 @@ export const PRONI = Object.freeze({
              ORDER BY h.k ${dir}, h.r`;
   },
   /**
-   * [match, limit, offset] -> search columns and rank, by relevance then reference, with no
-   * filters. The page can only hold matches scoring at or below the (offset + limit)th best
-   * score, so that score is found from the full-text index alone first, and only the matches at
-   * or under it are joined to their records and ordered. A short page (the end of the matches)
-   * is not proof on its own, so the handler then asks searchMatched instead.
+   * [match, limit, offset, slack] -> search columns, rank and `complete`, by relevance then
+   * reference, with no filters. FTS5 ranks the matches itself (ORDER BY rank, its bm25) and hands
+   * over only the best offset + limit + slack of them, so each match is scored once, inside the
+   * index, and D1 reads only the rows handed over: the cut-off form this replaces scored every
+   * match twice and read each of them three times (366,538 rows for "belfast", local D1). FTS5
+   * breaks a tie in score by row id, not by reference, so the page is ordered here by score then
+   * reference among the matches at or under the (offset + limit)th score, and `complete` says
+   * whether those were all handed over: fewer than asked for came (every match did), or the last
+   * one scored worse than the cut-off. A page that is not complete is asked again of
+   * searchMatched (handlers/proni/search.js runSearch).
    */
-  searchRanked: (/** @type {number} */ preview) => `SELECT ${searchCols(preview)}, bm25(proni_fts) AS rank
-             FROM proni_fts f JOIN proni p ON p.rowid = f.rowid LEFT JOIN ext ON ext.ref = p.ref
-            WHERE proni_fts MATCH ?1
-              AND bm25(proni_fts) <= coalesce((SELECT bm25(proni_fts) AS s FROM proni_fts WHERE proni_fts MATCH ?1
-                                                ORDER BY s LIMIT 1 OFFSET ?2 + ?3 - 1), 1e300)
-            ORDER BY bm25(proni_fts), p.ref LIMIT ?2 OFFSET ?3`,
+  searchTop: (/** @type {number} */ preview) => `WITH t AS MATERIALIZED (
+               SELECT rowid AS rid, rank AS k FROM proni_fts WHERE proni_fts MATCH ?1 ORDER BY rank LIMIT ?2 + ?3 + ?4),
+             c AS (SELECT (SELECT k FROM t ORDER BY k LIMIT 1 OFFSET ?2 + ?3 - 1) AS cut, COUNT(*) AS n, MAX(k) AS worst FROM t)
+             SELECT ${searchCols(preview)}, t.k AS rank, (c.n < ?2 + ?3 + ?4 OR c.worst > c.cut) AS complete
+               FROM t CROSS JOIN c JOIN proni p ON p.rowid = t.rid LEFT JOIN ext ON ext.ref = p.ref
+              WHERE t.k <= coalesce(c.cut, 1e300)
+              ORDER BY t.k, p.ref LIMIT ?2 OFFSET ?3`,
+  /**
+   * [...seek, window, match, ...filters, limit, offset] -> search columns, by start
+   * year (`dir`) then reference: a date-ordered search that walks the year index (proni_years_asc
+   * or proni_years_desc, migration 0002) in order and keeps the entries the full-text match holds,
+   * instead of joining every match to its record and sorting them all ("belfast" by date: 488,648
+   * rows read before, about 122,400 now, local D1). The walk reads at most `window` index
+   * entries (from the seek point, `seek` being 'p.start_year <= ?' or nothing), so a full page is
+   * the true page (the window is a prefix of the order); a short one may only mean the window
+   * ended, and the handler then asks searchMatched (runSearch). `filters` are over the window's
+   * columns: w.r (reference), w.e (end year).
+   */
+  searchWalk: (/** @type {number} */ preview, /** @type {'ASC' | 'DESC'} */ dir, /** @type {string[]} */ seek, /** @type {string[]} */ filters) => `SELECT ${searchCols(preview)}
+             FROM (SELECT w.rid, w.k, w.r
+                     FROM (SELECT p.rowid AS rid, p.start_year AS k, p.ref AS r, p.end_year AS e
+                             FROM proni p INDEXED BY ${dir === 'ASC' ? 'proni_years_asc' : 'proni_years_desc'}${seek.length ? ` WHERE ${seek.join(' AND ')}` : ''}
+                            ORDER BY p.start_year ${dir}, p.ref LIMIT ?) w
+                    WHERE w.rid IN (SELECT rowid FROM proni_fts WHERE proni_fts MATCH ?)${andWhere(filters)}
+                    ORDER BY w.k ${dir}, w.r LIMIT ? OFFSET ?) h
+             JOIN proni p ON p.rowid = h.rid LEFT JOIN ext ON ext.ref = p.ref
+             ORDER BY h.k ${dir}, h.r`,
+  /**
+   * [] -> { n }: 2 once migration 0002 has run (proni.start_year/end_year hold the Extracted Dates
+   * years and the walk's indexes exist; the migration builds the indexes last). Asked once per
+   * isolate (handlers/proni/_read.js yearsOnProni).
+   */
+  yearsReady: "SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'index' AND name IN ('proni_years_asc', 'proni_years_desc')",
   /** [...filters, limit, offset] -> search columns */
   searchFiltered: (/** @type {number} */ preview, /** @type {string[]} */ where, /** @type {string} */ order) => `SELECT ${searchCols(preview)} FROM proni p LEFT JOIN ext ON ext.ref = p.ref
              WHERE ${where.join(' AND ')}
@@ -99,24 +124,36 @@ export const PRONI = Object.freeze({
   roots: `SELECT ${CHILD_COLS}, fond FROM proni WHERE parent = '' ORDER BY ref`,
   /** [ref] -> one record with its Extracted Dates */
   item: `SELECT ${ITEM_COLS} FROM proni LEFT JOIN ext ON ext.ref = proni.ref WHERE proni.ref = ?1 LIMIT 1`,
-  /** [ref] -> its children in natural reference order */
-  children: `SELECT ${CHILD_COLS} FROM proni WHERE parent = ?1 ORDER BY CAST(${KSEG} AS INTEGER), ${KSEG}`,
-  /** [ref, limit] -> its first `limit` children in natural reference order (the server-rendered record page) */
-  childrenFirst: `SELECT ${CHILD_COLS} FROM proni WHERE parent = ?1 ORDER BY CAST(${KSEG} AS INTEGER), ${KSEG} LIMIT ?2`,
-  /** [ref] -> { n } its number of children */
-  childCount: 'SELECT COUNT(*) AS n FROM proni WHERE parent = ?1',
-  /** [...refs] -> { ref, slug, title } */
-  ancestors: (/** @type {number} */ count) => `SELECT ref, slug, title FROM proni WHERE ref IN (${Array.from({ length: count }, (_, i) => `?${i + 1}`).join(',')})`,
-  /** [parent] -> { ref } the first sibling */
-  firstSibling: `SELECT ref FROM proni WHERE parent = ?1 ${ASC} LIMIT 1`,
-  /** [parent] -> { ref } the last sibling */
-  lastSibling: `SELECT ref FROM proni WHERE parent = ?1 ${DESC} LIMIT 1`,
-  /** [parent, segmentInt, segment] -> { ref } the previous sibling */
-  previousSibling: `SELECT ref FROM proni WHERE parent = ?1 AND ${LT} ${DESC} LIMIT 1`,
-  /** [parent, segmentInt, segment] -> { ref } the next sibling */
-  nextSibling: `SELECT ref FROM proni WHERE parent = ?1 AND ${GT} ${ASC} LIMIT 1`,
-  /** [parent] -> { n } */
-  siblingCount: 'SELECT COUNT(*) AS n FROM proni WHERE parent = ?1',
-  /** [parent, segmentInt, segment] -> { n } this record's position among its siblings */
-  siblingPosition: `SELECT COUNT(*) AS n FROM proni WHERE parent = ?1 AND ${LE}`,
+  /**
+   * [ref, parent, segmentInt, segment, childLimit, ...ancestor refs] -> at most one row: the record
+   * (ITEM_COLS) with, in the same statement, what the browse node needs around it: `childrenJson`
+   * (its children, the first childLimit of them, or all when childLimit is -1, each with its
+   * natural-order key `k`, `s`: the segment after the parent as a number, written as text so no
+   * digit is lost, and as text), the sibling navigation (`navFirst`, `navLast`, `navPrev`,
+   * `navNext`, `navTotal`, `navPosition`), `childCount`, and `ancestorsJson`. One query where the
+   * record page used to run eleven (the item, the children, six sibling queries, the ancestors and
+   * the child count, plus the head's own item lookup); the parts read the same rows they did as
+   * separate statements. The keys come back with the children, so the order does not depend on
+   * how json_group_array meets the rows (node.js sorts by them).
+   */
+  node: (/** @type {number} */ ancestorCount) => {
+    const seg = "substr(s.ref, CASE WHEN ?2 = '' THEN 1 ELSE length(?2) + 2 END)";
+    const key = `CAST(${seg} AS INTEGER)`;
+    const kseg = 'substr(c.ref, length(?1) + 2)';
+    const sib = (/** @type {string} */ cond, /** @type {string} */ dir) => `(SELECT s.ref FROM proni s WHERE s.parent = ?2${cond} ORDER BY ${key} ${dir}, ${seg} ${dir} LIMIT 1)`;
+    const anc = Array.from({ length: ancestorCount }, (_, i) => `?${i + 6}`).join(',');
+    return `SELECT ${ITEM_COLS},
+      (SELECT json_group_array(json_object('ref', c.ref, 'slug', c.slug, 'title', c.title, 'level', c.level, 'dates', c.dates, 'hasChildren', c.has_children, 'k', CAST(c.k AS TEXT), 's', c.s))
+         FROM (SELECT c.ref, c.slug, c.title, c.level, c.dates, c.has_children, CAST(${kseg} AS INTEGER) AS k, ${kseg} AS s
+                 FROM proni c WHERE c.parent = ?1 ORDER BY k, s LIMIT ?5) c) AS childrenJson,
+      ${sib('', 'ASC')} AS navFirst,
+      ${sib('', 'DESC')} AS navLast,
+      ${sib(` AND (${key}, ${seg}) < (?3, ?4)`, 'DESC')} AS navPrev,
+      ${sib(` AND (${key}, ${seg}) > (?3, ?4)`, 'ASC')} AS navNext,
+      (SELECT COUNT(*) FROM proni s WHERE s.parent = ?2) AS navTotal,
+      (SELECT COUNT(*) FROM proni s WHERE s.parent = ?2 AND (${key}, ${seg}) <= (?3, ?4)) AS navPosition,
+      CASE WHEN ?5 >= 0 THEN (SELECT COUNT(*) FROM proni c WHERE c.parent = ?1) END AS childCount,
+      ${ancestorCount ? `(SELECT json_group_array(json_object('ref', a.ref, 'slug', a.slug, 'title', a.title)) FROM proni a WHERE a.ref IN (${anc}))` : "'[]'"} AS ancestorsJson
+      FROM proni LEFT JOIN ext ON ext.ref = proni.ref WHERE proni.ref = ?1 LIMIT 1`;
+  },
 });

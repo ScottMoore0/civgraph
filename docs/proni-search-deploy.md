@@ -7,7 +7,7 @@
 > Use this when redeploying or rebuilding the search index, not as pending work.
 
 The PRONI search box (`/browse/#/proni`) calls the Pages Function
-`functions/_api/proni/search.js`, which queries a Cloudflare **D1** database
+`functions/_api/proni/search.js` (code in `packages/api/src/handlers/proni/`), which queries a Cloudflare **D1** database
 (SQLite + FTS5) bound as **`PRONI_DB`**. The code ships with the site; the D1
 database is provisioned once in the Cloudflare account.
 
@@ -74,6 +74,54 @@ that finished on an earlier day; a date at or before the latest recorded load is
 first entry (4 July 2026) was set on 4 December 2026 from the load logs, since no date had been
 recorded before.
 
+## Migration 0002: record years on `proni` (w53-proni-speed)
+
+Prepared 13 Dec 2026; **run only on the owner's yes**. Files:
+`scripts/records/proni/migrations/0002-proni-years/` (`01-years.sql` … `08-years.sql`,
+`09-indexes.sql`, `verify.sql`). It copies each record's Extracted Dates years
+(`ext.ext_start_year`, `ext.ext_end_year`) into `proni.start_year`/`end_year` (the
+columns exist on the live table from the first load, unindexed, and differ from `ext` on
+4,678 rows), then builds the two year indexes. Every statement is idempotent: a part can be
+run again after a failure, and a second run writes nothing.
+
+Deploy order does not matter. The code asks D1 once per isolate whether both indexes exist
+(`yearsOnProni`, rechecked every 10 minutes while they do not): until `09-indexes.sql` has
+run it keeps reading the years from `ext`, as now.
+
+```bash
+# 0. a restore point (note the bookmark it prints)
+npx wrangler d1 time-travel info proni-catalogue
+
+# 1. the years, by rowid range (8 files, 78 statements of 20,000 rows)
+for f in scripts/records/proni/migrations/0002-proni-years/0[1-8]-years.sql; do
+  npx wrangler d1 execute proni-catalogue --remote --file "$f" || break
+done
+
+# 2. check: every count must be 0
+npx wrangler d1 execute proni-catalogue --remote --file scripts/records/proni/migrations/0002-proni-years/verify.sql
+
+# 3. the indexes, last
+npx wrangler d1 execute proni-catalogue --remote --file scripts/records/proni/migrations/0002-proni-years/09-indexes.sql
+
+# 4. check again: 0 mismatches, and both indexes listed
+npx wrangler d1 execute proni-catalogue --remote --file scripts/records/proni/migrations/0002-proni-years/verify.sql
+```
+
+Cost, measured on a local copy of the 4 July 2026 load (local D1, miniflare): the years
+parts wrote 4,678 rows and read about 4.6 million, the longest statement 50 ms; the indexes
+wrote 3,076,356 rows and read 6.2 million, the longest statement 1.7 s; the database grew by
+about 94 MB (two indexes of 41 MB). On the paid plan that is about 3.1 million row writes.
+
+Undo: `DROP INDEX IF EXISTS proni_years_asc; DROP INDEX IF EXISTS proni_years_desc;` (the
+code goes back to `ext` within 10 minutes; a search that meets a dropped index retries
+without the walk at once). The year values themselves are harmless to leave. A full
+rollback is `npx wrangler d1 time-travel restore proni-catalogue --bookmark=<step 0>`.
+
+**After any reload of `ext`** (build-proni-ext-d1.py): drop the two indexes first, load,
+run parts 01–09 again, then verify. While the indexes exist the search trusts
+`proni.start_year`/`end_year`. A full re-import of `proni` (000-schema.sql) creates the year
+columns empty and no year indexes, so the search reads `ext` until 0002 is run on it.
+
 ## Bind the database to the Pages project (dashboard)
 
 The `civgraph` Pages project uses git-integration deploys (no `wrangler.toml`),
@@ -136,21 +184,35 @@ pieces rather than one statement.
 
 ## Performance / caching
 
-The data is a static snapshot, so responses are edge-cached:
+The data is a static snapshot between loads, so responses are kept at the edge:
 
-- `functions/_api/proni/{search,node}.js` store their 200 responses in the
-  Cloudflare edge cache (`caches.default`), keyed by URL + a `CACHE_VERSION`
-  constant. Warm requests never touch D1.
+- `packages/api/src/handlers/proni/{search,count,node}.js` store their 200 responses in the
+  Cloudflare edge cache (`caches.default`), and search also in KV, keyed by the URL plus
+  `CACHE_VERSION` (per handler; bump it when a handler's answer changes shape) plus
+  `PRONI_DATASET` (handlers/proni/_read.js).
+- Record pages (`/proni/<reference>`, handlers/proni/page.js) are kept at the edge too
+  (w53-proni-speed, 13 Dec 2026): `s-maxage` 30 days for a record, 1 day for a not-found, keyed
+  by `PAGE_VERSION`, `PRONI_DATASET` and a hash of the deploy's shell (so a deploy that changes
+  `apps/proni-search/index.html` retires them), with a weak ETag of the same and a 304 for a
+  matching `If-None-Match`. A page built from D1 runs one query (`PRONI.node`; eleven before).
+- Every search, count and node response carries `X-Cache: edge | kv | d1` and a
+  `Server-Timing` header (`d1;dur=…`, `total;dur=…`); record pages carry `X-Cache: edge | d1`.
+  Edge hits are marked for the rate limiter (`markEdgeHit`).
+- `/apps/proni-search/*.js` is served immutable (site/_headers): every request for those files
+  carries `?v=<content hash>` (the page's import map, held by the ui-module-tokens test), and
+  the shell is read from the deploy's own assets on every request rather than cached.
 - The landing (top-level fonds) is served as a static CDN asset
   `data/browse/proni-roots.json` (regenerate with `scripts/ingest/proni/build-proni-roots.py`),
   with the node API as a fallback.
 
-After any re-import, invalidate caches by **bumping `CACHE_VERSION`** in both
-Functions and **regenerating `proni-roots.json`**, then redeploy:
+After any re-import, **record the load** (above) and set `PRONI_DATASET` in
+`packages/api/src/handlers/proni/_read.js` to its date (a function test holds the constant to
+the latest entry of `data/proni/catalogue-loads.json`), **regenerate `proni-roots.json`**, then
+redeploy: every cached search, count, node and record page is keyed by the old dataset and is
+never served again.
 
 ```bash
 python scripts/ingest/proni/build-proni-roots.py --sqlite proni.sqlite --out data/browse/proni-roots.json
-# edit CACHE_VERSION 'v1' -> 'v2' in functions/_api/proni/search.js and node.js
 ```
 
 ## Schema / query notes
@@ -158,12 +220,26 @@ python scripts/ingest/proni/build-proni-roots.py --sqlite proni.sqlite --out dat
 - Base table `proni` with `UNIQUE(ref)`, a composite `(parent, ref)` index
   (`proni_parent` — required: browse child queries are `WHERE parent = ? ORDER BY
   ref`, and without it they full-scan 1.5M rows / ~6-7s per node), and an
-  external-content FTS5 `proni_fts` (over `ref`, `title`, `dates`) kept in sync by
-  an `AFTER INSERT` trigger. Display columns `description`, `access`,
-  `digital_record` are UNINDEXED.
+  external-content FTS5 `proni_fts` (over `ref`, `title`, `dates`, `description`) kept in
+  sync by an `AFTER INSERT` trigger. Display columns `access`, `digital_record` are not
+  indexed. `start_year`/`end_year` (INTEGER) are the Extracted Dates years of the record,
+  set by migration 0002 below, with the covering indexes `proni_years_asc` and
+  `proni_years_desc` (start year, reference, end year).
 - On an existing DB that predates the index:
   `CREATE INDEX proni_parent ON proni(parent, ref);` (one-time, ~seconds).
-- `buildMatch` (Function): free text is tokenised on non-alphanumerics, ANDed,
-  last term prefixed for search-as-you-type; `BG/1` → terms `bg AND 1`.
+- `buildMatch` (Function): free text is tokenised on non-alphanumerics, ANDed; the last
+  term is matched as a prefix (search as you type) only when its last word has 4 or more
+  letters or digits (owner's decision, 13 Dec 2026, `PREFIX_MIN` in handlers/proni/_query.js):
+  `leas` finds `lease`, but `ba`, `bel` and the `1` of `BG/1` match whole words only. A
+  2-3 letter prefix read 60,000-180,000 index rows for every search and count ("bel" 178,019
+  against 559 as a word).
+- Relevance with no filters asks FTS5 for its best `offset + limit + 25` matches by `rank`
+  (bm25 computed once, `PRONI.searchTop`); a tie in score across the page's end falls back to
+  the full query. A date sort or a year range, once migration 0002 is in place, filters and
+  sorts on `proni.start_year`/`end_year`; a date sort walks `proni_years_*` from the page's
+  end of the order and keeps the rows that match (`PRONI.searchWalk`, at most 200 index
+  entries per row of the page, 60,000 in all); a walk that does not fill the page falls back
+  to the full query. The results are the same either way (proni-search.test.mjs
+  compares every plan with the plain query, migrated and not).
 - Exact-reference fast path: whitespace-free queries are also looked up as a
   literal reference via the unique index and returned first.
