@@ -663,3 +663,19 @@ test('the sources API moves only retired election sources, keeping the rest of t
   }
   assert.equal(retiredSourceRedirect(new URL('https://civgraph.net/_api/sources?q=bangor')), null);
 });
+
+// The round pages of the years whose council polls are all by-elections (owner, 13 Dec 2026).
+test('a retired round page answers with its one by-election, or with the list of its by-elections', async () => {
+  const { RETIRED_ROUND_LISTS, retiredRoundListTarget } = await import('@civgraph/core/election-slug-aliases.js');
+  assert.equal(resolveElectionSlugAlias('ni-local-1940'), 'belfast-county-borough-council-1940-02-02');
+  assert.equal(resolveElectionSlugAlias('ireland-local-1919'), 'belfast-county-borough-council-1919-06-11');
+  assert.equal(resolveElectionSlugAlias('ni-local-1919'), 'belfast-county-borough-council-1919-06-11');
+  assert.equal(resolveElectionSlugAlias('ni-local-1949'), 'ni-local-1949');
+  assert.equal(RETIRED_ROUND_LISTS.length, 13);
+  assert.equal(retiredRoundListTarget('NI-Local-1971/'), '#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1971&to=1971');
+  for (const other of ['ni-local-1949', 'ni-local-1940', 'ni-local-1971-x', '', null]) assert.equal(retiredRoundListTarget(other), null, String(other));
+  const handler = browsePageHandler('elections');
+  const response = await handler(/** @type {any} */ ({ request: new Request('https://example.test/browse/elections/ni-local-1935'), env: {} }));
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://example.test/browse/#/elections?group=Northern%20Ireland%20councils%20before%201973&kind=by-election&from=1935&to=1935');
+});

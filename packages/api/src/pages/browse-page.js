@@ -73,7 +73,7 @@ import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEn
 import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/grouped-year.js';
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
-import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
+import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias, retiredRoundListTarget } from '@civgraph/core/election-slug-aliases.js';
 import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { statisticOfSourceSlug } from '@civgraph/core/statistic-source-slug.mjs';
 import { retiredPersonTarget } from '@civgraph/core/retired-person-ids.mjs';
@@ -850,6 +850,10 @@ export function browsePageHandler(type) {
     // 2026) answers 301 with its party's page, or the Forum election (core retired-person-ids.mjs).
     const retired = type === 'persons' ? retiredPersonTarget(slug.replace(/\/(?:results|votes)$/, '')) : null;
     if (retired) return Response.redirect(`${url.origin}/browse/${retired}`, 301);
+    // A retired round page whose year holds several council by-elections answers 301 with the
+    // Elections list of them (owner approval, 13 Dec 2026; core election-slug-aliases.js).
+    const roundList = type === 'elections' ? retiredRoundListTarget(slug) : null;
+    if (roundList) return Response.redirect(`${url.origin}/browse/${roundList}`, 301);
     // A person's election results, page by page.
     if (type === 'persons' && slug.endsWith('/results')) return personResultsResponse(context, url, slug.slice(0, -'/results'.length));
     // A person's votes in the chamber, page by page.

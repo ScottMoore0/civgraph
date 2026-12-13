@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { slugify } from '../../../lib/graph-entity-id.mjs';
-import { graphEntityAliases, readGraphLedger, readPersonNameRedirects } from '../../../lib/graph-id-ledger.mjs';
+import { graphEntityAliases, readGraphIdMoves, readGraphLedger, readPersonNameRedirects } from '../../../lib/graph-id-ledger.mjs';
 import { personKeepOf } from '../../../lib/person-address-ledger.mjs';
 import { OUTPUT_DIR, GENERATED_AT, COMPACT_DESCRIPTION_LIMIT, TYPE, SUBJECT_STATEMENT_BUCKETS } from './context.mjs';
 import { dedupeRelations, compactObject, sortObjectByKey, normalizeArray, truncateText } from './records.mjs';
@@ -27,7 +27,7 @@ export async function writeEntityAliases(sortedEntities) {
     browseSlug: entity.browseSlug,
     // a string: the election key getContestEntity and buildPersonEntities put there
     electionKey: /** @type {string | undefined} */ (entity.attributes?.['electionKey'])
-  })), { keepOf: personKeepOf(), nameKeepOf: readPersonNameRedirects() });
+  })), { keepOf: personKeepOf(), nameKeepOf: readPersonNameRedirects(), moves: readGraphIdMoves() });
   await writeJson(path.join(OUTPUT_DIR, 'indexes', 'entity-aliases.json'), {
     schemaVersion: 1,
     generatedAt: GENERATED_AT,

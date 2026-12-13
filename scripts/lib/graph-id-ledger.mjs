@@ -11,7 +11,8 @@
  * slug its entity had. It only grows. At each graph build an id of the ledger that the build no
  * longer has is answered by the entity it became, worked out from the tables that already say so:
  *   - a contest or election: its Browse slug through the retired-slug tables
- *     (packages/core/src/election-slug-aliases.js), then the entity with that slug;
+ *     (packages/core/src/election-slug-aliases.js), then the entity with that slug; else a move
+ *     recorded in data/elections/graph-id-moves.json, when the build has its target;
  *   - a person: the person id at the end of its slug through the person-id merges
  *     (person_id_confirmed_merges.csv and person_id_merges.csv, read by readPersonMerges), then
  *     the entity of the person kept, whatever their name is now; a retired person id (the 1996
@@ -114,6 +115,21 @@ export function growGraphLedger(ledger, entities) {
   return { ledger: next, added };
 }
 
+export const GRAPH_ID_MOVES_FILE = path.join(ROOT, 'data', 'elections', 'graph-id-moves.json');
+
+/**
+ * Published graph ids moved to another entity where no retired Browse slug leads there
+ * (data/elections/graph-id-moves.json): a council's contest in a pre-1973 round whose poll is now
+ * filed as a by-election (13 Dec 2026). Returns old id -> new id.
+ * @param {string} [file]
+ * @returns {Map<string, string>}
+ */
+export function readGraphIdMoves(file = GRAPH_ID_MOVES_FILE) {
+  if (!existsSync(file)) return new Map();
+  const doc = JSON.parse(readFileSync(file, 'utf8'));
+  return new Map(Object.entries(/** @type {Record<string, string>} */ (doc.moves || {})));
+}
+
 export const PERSON_NAME_REDIRECTS_FILE = path.join(ROOT, 'data', 'elections', 'persons', 'person-name-redirects.csv');
 
 /**
@@ -200,13 +216,15 @@ export function retiredSlugPairs(liveSlugs, { retiredContestSlugs = RETIRED_CONT
  * ledger began. Each old id's readable slug answers with the same entity.
  * @param {GraphLedger} ledger
  * @param {GraphEntityRow[]} entities  the built graph's entities (at least its contests, elections and persons)
- * @param {{ keepOf: Map<string, string>, nameKeepOf?: Map<string, string>, resolveSlug?: (slug: string) => string, retiredContestSlugs?: readonly (readonly string[])[], electionSlugAliases?: readonly (readonly string[])[] }} options
+ * @param {{ keepOf: Map<string, string>, nameKeepOf?: Map<string, string>, moves?: Map<string, string>, resolveSlug?: (slug: string) => string, retiredContestSlugs?: readonly (readonly string[])[], electionSlugAliases?: readonly (readonly string[])[] }} options
  *   keepOf: dropped person id -> kept person id (personKeepOf)
  *   nameKeepOf: a person slug without a number (a person of name-only rows) -> the person id its
  *     rows went to (readPersonNameRedirects)
+ *   moves: old id -> the id it moved to, where no retired slug leads there (readGraphIdMoves);
+ *     answered only while the build has the target
  * @returns {GraphAliases}
  */
-export function graphEntityAliases(ledger, entities, { keepOf, nameKeepOf = new Map(), resolveSlug = resolveElectionSlugAlias, ...tables }) {
+export function graphEntityAliases(ledger, entities, { keepOf, nameKeepOf = new Map(), moves = new Map(), resolveSlug = resolveElectionSlugAlias, ...tables }) {
   const liveIds = new Set(entities.map((e) => e.id));
   const live = liveIndex(entities);
   const livePersons = new Set(live.personById.keys());
@@ -235,6 +253,9 @@ export function graphEntityAliases(ledger, entities, { keepOf, nameKeepOf = new 
     } else if (slug) {
       target = liveForSlug(live, type, slug, resolveSlug)?.id || null;
     }
+    // A recorded move (data/elections/graph-id-moves.json), when the build has its target.
+    const moved = moves.get(id);
+    if (!target && moved && liveIds.has(moved)) target = moved;
     if (!target) { unresolved.push(id); continue; }
     ids[id] = target;
     addSlug(slug, target);

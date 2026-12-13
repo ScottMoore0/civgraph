@@ -47,7 +47,48 @@ export const ELECTION_SLUG_ALIASES = [
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.
   ['house-of-commons-of-the-united-kingdom-1803-07-26', 'house-of-commons-of-the-united-kingdom-1802-07-05'],
+  // The years whose pre-1973 council polls are all by-elections have no round since those polls
+  // were filed as by-elections (owner's decision, 13 Dec 2026; council-by-elections.json). A year
+  // with one by-election answers with it (owner approval of 13 Dec 2026, "Yes, as proposed");
+  // the years with several answer with their list (RETIRED_ROUND_LISTS). ni-local-1919 is the key
+  // the island's 1919 year had before it became ireland-local-1919.
+  ['ireland-local-1919', 'belfast-county-borough-council-1919-06-11'],
+  ['ni-local-1919', 'belfast-county-borough-council-1919-06-11'],
+  ['ni-local-1940', 'belfast-county-borough-council-1940-02-02'],
+  ['ni-local-1953', 'belfast-county-borough-council-1953-08-22'],
+  ['ni-local-1956', 'belfast-county-borough-council-1956-05-09'],
+  ['ni-local-1965', 'belfast-county-borough-council-1965-01-28'],
+  ['ni-local-1966', 'belfast-county-borough-council-1966-10-05'],
 ];
+
+/**
+ * The round pages of the years whose council polls are all by-elections, several of them (owner
+ * approval of 13 Dec 2026, "Yes, as proposed"): each answers with the Elections list of that
+ * year's Northern Ireland council by-elections. Exact slugs only. [old slug, year]
+ */
+export const RETIRED_ROUND_LISTS = [
+  ['ni-local-1921', 1921], ['ni-local-1935', 1935], ['ni-local-1950', 1950], ['ni-local-1951', 1951],
+  ['ni-local-1954', 1954], ['ni-local-1957', 1957], ['ni-local-1959', 1959], ['ni-local-1960', 1960],
+  ['ni-local-1968', 1968], ['ni-local-1969', 1969], ['ni-local-1970', 1970], ['ni-local-1971', 1971],
+  ['ni-local-1972', 1972],
+];
+
+/** The Elections list's group of the pre-1973 councils (its `group` filter is the group's label). */
+const PRE1973_COUNCILS_GROUP = 'Northern Ireland councils before 1973';
+
+/**
+ * Where a retired round page answers when it is a list: the Browse address under /browse/
+ * (`#/elections?group=...&kind=by-election&from=<year>&to=<year>`), else null.
+ * @param {string | null | undefined} slug
+ * @returns {string | null}
+ */
+export function retiredRoundListTarget(slug) {
+  const lower = String(slug || '').toLowerCase().replace(/\/+$/, '');
+  const hit = /** @type {[string, number][]} */ (RETIRED_ROUND_LISTS).find(([from]) => from === lower);
+  if (!hit) return null;
+  const params = new URLSearchParams({ group: PRE1973_COUNCILS_GROUP, kind: 'by-election', from: String(hit[1]), to: String(hit[1]) });
+  return `#/elections?${params.toString().replace(/\+/g, '%20')}`;
+}
 
 // Contest slugs that were published and answered 404 after: the contest files the
 // council-election rounds of November 2026 deleted, renamed or refiled (12cd5ac496 partial
