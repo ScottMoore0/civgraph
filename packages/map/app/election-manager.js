@@ -573,6 +573,8 @@ export class Test2ElectionManager {
     const parts = this.activeStyleParts();
     if (!parts) return;
     this.mapController.applyElectionStyle?.(parts.sourceMapId, parts.style);
+    // Ties for most seats in stripes (winner mode; map-style-methods.js tieStripes), else none.
+    this.mapController.setElectionTieStripes?.(parts.sourceMapId, parts.tieStripes);
     this.renderLegend();
   }
 

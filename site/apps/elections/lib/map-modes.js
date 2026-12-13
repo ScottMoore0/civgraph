@@ -23,6 +23,7 @@ import { contestPollStatus, isUnionRollRecord } from '../../../pkg/core/src/unop
 import { rampColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { fmtDelta, fmtInt, fmtPct, isStv } from './format.js';
 import { mostSeats, seatParty, tookSeat } from './most-seats.js';
+import { TIES_LISTED, TIE_PATTERNS, TIE_WORDS, rgbaOf, stripeImage } from '../../../pkg/core/src/seat-ties.mjs';
 import { partyColour } from './party.js';
 import { fill } from './chart-data.js';
 
@@ -47,10 +48,9 @@ export const MAP_TEXT = Object.freeze({
   keyTurnout: 'Turnout (% of the electorate)',
   keySpoilt: 'Spoilt ballots (% of the ballots cast)',
   keyMargin: 'Margin (% of the valid poll): the closer, the stronger the colour',
-  keyTies: "Tie for most seats: stripes of the tied parties' colours",
-  // A multi-member contest where no party won more seats than another (a 5-seat STV contest won
-  // one seat each by five parties) is shared, not a tie (A9; benchmark of 29 Nov 2026, fix 8).
-  keyShared: "Shared: no party won more seats than the others (stripes of their colours)",
+  // A tie's and a shared contest's key, the map app's too (core's seat-ties.mjs).
+  keyTies: TIE_WORDS.keyTies,
+  keyShared: TIE_WORDS.keyShared,
   votes: 'votes',
   pctValid: '% of the valid poll',
   marginMethod: "A contest's margin is the votes between the weakest member elected and the strongest candidate not elected: under the single transferable vote at the runner-up's last count, among the members elected then or later; otherwise in first preferences. Its percentage is of the valid poll.",
@@ -64,10 +64,10 @@ export const MAP_TEXT = Object.freeze({
 export const MAP_PATTERNS = Object.freeze({
   wonOne: '{party} ({name})',
   wonMany: '{party}: {seats} of {total} seats',
-  tieOne: 'Tie: {parties}, 1 seat each',
-  tieMany: 'Tie: {parties}, {seats} seats each',
-  sharedOne: 'Shared: {parties}, 1 seat each',
-  sharedMany: 'Shared: {parties}, {seats} seats each',
+  tieOne: TIE_PATTERNS.tieOne,
+  tieMany: TIE_PATTERNS.tieMany,
+  sharedOne: TIE_PATTERNS.sharedOne,
+  sharedMany: TIE_PATTERNS.sharedMany,
   topper: '{name} ({party}), {votes} first preferences ({share})',
   topperTie: 'Tie: {names}, {votes} first preferences each',
   topperVotes: '{name} ({party}), {votes} votes ({share})',
@@ -83,7 +83,7 @@ export const MAP_PATTERNS = Object.freeze({
   keyShare: "{party}'s share of the first preferences",
   keyShareVotes: "{party}'s share of the vote",
   keySwing: "Change in {party}'s share since {election} (points)",
-  keyTie: 'Tie: {parties}',
+  keyTie: TIE_PATTERNS.keyTie,
   label: '{area}: {value}',
   range: '{from} to {to}',
   candidate: '{name} ({party})',
@@ -387,8 +387,8 @@ export function divergingScale(values, fmt) {
 /** The pattern id of "no figure" (the map draws it hatched). */
 export const NO_DATA = 'no-data';
 
-/** How many ties the key lists one by one; more share one entry. */
-export const TIES_LISTED = 4;
+/** How many ties the key lists one by one; more share one entry (core's seat-ties.mjs). */
+export { TIES_LISTED };
 
 /**
  * Options of a mode: the party (share, swing), the earlier election's areas and title (swing), and
@@ -598,33 +598,6 @@ export function sortRows(rows, key, dir) {
 
 // ------------------------------------------------------------------ patterns
 
-/** The bytes of a hex colour ("#abc", "#aabbcc", "#aabbccdd"). @param {string} hex @returns {[number, number, number, number]} */
-export function rgbaOf(hex) {
-  let h = String(hex).replace('#', '');
-  if (h.length === 3 || h.length === 4) h = [...h].map((x) => x + x).join('');
-  const n = (/** @type {number} */ i) => parseInt(h.slice(i, i + 2), 16);
-  return [n(0), n(2), n(4), h.length >= 8 ? n(6) : 255];
-}
-
-/**
- * A square image of diagonal stripes, for MapLibre's fill-pattern: equal stripes of the colours in
- * turn (a tie), or of one colour on nothing (`gap`: the "no figure" hatch). RGBA bytes, row by row.
- * @param {string[]} colours @param {{ size?: number, stripe?: number, gap?: boolean }} [opt]
- * @returns {{ width: number, height: number, data: Uint8Array }}
- */
-export function stripeImage(colours, opt = {}) {
-  const stripe = opt.stripe || 4;
-  const bands = opt.gap ? [...colours.map(rgbaOf), null] : colours.map(rgbaOf);
-  // The tile repeats seamlessly when its size is a whole number of the bands' period.
-  const period = stripe * bands.length;
-  const size = opt.size || period * Math.max(1, Math.round(16 / period));
-  const data = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y += 1) {
-    for (let x = 0; x < size; x += 1) {
-      const band = bands[Math.floor(((x + y) % period) / stripe)];
-      if (!band) continue;
-      data.set(band, (y * size + x) * 4);
-    }
-  }
-  return { width: size, height: size, data };
-}
+// The stripes of a tie and the "no figure" hatch: core's seat-ties.mjs, which the map app draws
+// its ties with too (w53-display-fixes).
+export { rgbaOf, stripeImage };

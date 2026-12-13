@@ -15,6 +15,7 @@ import { partyStripGroup } from '../views/party-strip-view.mjs';
 import { buildPartySummary, NO_LABEL } from '../../../core/src/election-domain.mjs';
 import { normalizeName } from './result-match.mjs';
 import { escapeHtml } from './pane-format.mjs';
+import { tieKeyNotes } from './tie-stripes.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').BundleResult} BundleResult */
@@ -63,7 +64,13 @@ export class LegendMethods {
       /** @type {Map<string, import('../views/legend-view.mjs').LegendItem>} */
       const byKey = new Map();
       const byCandidate = this.isAreaResultsGeographyMode();
+      // Ties for most seats are drawn in stripes (map-style-methods.js tieStripes): keyed as ties,
+      // each with its parties' stripes, not counted under the party a label names.
+      const ties = district ? null : this.tieStripes(mode);
+      const tied = new Set((ties?.tied || []).map((t) => String(t.result.constituency || '')));
+      if (ties) model.keyNotes = tieKeyNotes(ties.tied, partyAbbreviation);
       for (const result of rows) {
+        if (tied.has(String(result.constituency || ''))) continue;
         const party = mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty;
         if (!party) continue;
         const colour = this.colourForMode(mode, result);

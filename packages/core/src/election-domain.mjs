@@ -1725,8 +1725,12 @@ export function summarizeResult(raw, fallbackConstituency) {
     || (electorate && totalPoll ? round((totalPoll / electorate) * 100, 2) : null);
   const majority = leading && runnerUp ? numberOrZero(leading.firstPrefs) - numberOrZero(runnerUp.firstPrefs) : null;
   const majorityPct = majority !== null && totalVotes ? round((majority / totalVotes) * 100, 2) : null;
-  const electedByParty = countBy(elected, (candidate) => candidate.party || NO_LABEL);
-  const topElectedParty = topCount(electedByParty);
+  // The party with most seats: where parties are level, the one whose elected had most first
+  // preferences (seatCountsByParty's order, the summaries' and the results maps'), never whichever
+  // of the tied the file listed first (w53-display-fixes, owner 13 Dec 2026). A tie is drawn as one
+  // (packages/core/src/seat-ties.mjs); winnerParty names the party a label must name.
+  const seatRanking = Object.entries(seatCountsByParty(elected.map((candidate) => ({ ...candidate, party: candidate.party || NO_LABEL }))));
+  const topElectedParty = seatRanking.length ? { key: /** @type {[string, number]} */ (seatRanking[0])[0], count: /** @type {[string, number]} */ (seatRanking[0])[1] } : null;
   const winnerParty = topElectedParty?.key || leading?.party || null;
   const electedSeats = seatsWonByAll(elected);
   const winnerName = electedSeats === 1 ? /** @type {{ name: string }} */ (elected[0]).name : electedSeats ? `${electedSeats} elected` : leading?.name || null;
@@ -2166,36 +2170,6 @@ function findLastIndex(items, predicate) {
     if (predicate(/** @type {T} index is within the list */ (items[index]), index, items)) return index;
   }
   return -1;
-}
-
-/**
- * @template T, K
- * @param {T[]} items
- * @param {(item: T) => K} keyFn
- * @returns {Map<K, number>}
- */
-function countBy(items, keyFn) {
-  /** @type {Map<K, number>} */
-  const counts = new Map();
-  for (const item of items) {
-    const key = keyFn(item);
-    counts.set(key, (counts.get(key) || 0) + 1);
-  }
-  return counts;
-}
-
-/**
- * @template K
- * @param {Map<K, number>} counts
- * @returns {{ key: K, count: number } | null}
- */
-function topCount(counts) {
-  /** @type {{ key: K, count: number } | null} */
-  let best = null;
-  for (const [key, count] of counts) {
-    if (!best || count > best.count) best = { key, count };
-  }
-  return best;
 }
 
 /**

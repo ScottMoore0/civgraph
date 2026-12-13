@@ -17,7 +17,8 @@ import {
   safeCssColour,
   usesMainRoiPartyPalette
 } from '@civgraph/map/election/palette.mjs';
-import { mapFillColour, partyColour as registryPartyColour } from '@civgraph/core/election-domain.mjs';
+import { mapFillColour, partyColour as registryPartyColour, summarizeResult } from '@civgraph/core/election-domain.mjs';
+import { tieKeyNotes, tiedResults } from '@civgraph/map/election/tie-stripes.mjs';
 import { numericColour as rendererNumericColour } from '@civgraph/map/views/election-renderer.mjs';
 
 test('tables and labels', () => {
@@ -127,4 +128,39 @@ test('mapFillColour lightens only the parties the palette gives a map fill', () 
   const result = { winnerParty: 'Sinn Féin', leadingParty: 'Sinn Féin', candidates: [{ name: 'X', party: 'Sinn Féin', elected: true }] };
   assert.equal(colourForMode('winner', result, false), '#008c72');
   assert.equal(colourForMode('leadingParty', result, false), '#008c72');
+});
+
+// w53-display-fixes: a tie for most seats was coloured by whichever tied party the file listed
+// first (topCount's strict >). The winner named is now the tied party with most first preferences
+// (the summaries' order), and the map draws the tie in stripes of the tied parties' colours.
+test('a tie for most seats names the tied party with most first preferences and is drawn in stripes', () => {
+  /** A count sheet of one count, as the result files are. @param {string} name @param {number} seats  0: not given @param {Array<[string, string, number, boolean]>} rows */
+  const sheet = (name, seats, rows) => summarizeResult({ Constituency: {
+    countInfo: { Constituency_Name: name, Number_Of_Seats: seats ? String(seats) : '' },
+    countGroup: rows.map(([who, party, votes, won], id) => ({ Count_Number: '1', Firstname: who, Surname: who, candidateName: who, id, Party_Name: party, Candidate_First_Pref_Votes: String(votes), Total_Votes: String(votes), Status: won ? 'Elected' : 'Excluded', Occurred_On_Count: '1' }))
+  } }, name);
+  // Listed DUP first: the old rule took DUP; Sinn Féin's elected had more first preferences.
+  const tied = sheet('North Antrim', 5, [['A', 'DUP', 9000, true], ['B', 'Sinn Féin', 12000, true], ['C', 'DUP', 6000, true], ['D', 'Sinn Féin', 4000, true], ['E', 'Alliance', 7000, true], ['F', 'UUP', 3000, false]]);
+  assert.equal(tied.winnerParty, 'Sinn Féin');
+  // A double return where the file gives no seat count: a tie, not shared.
+  const single = sheet('Tyrone South', 0, [['X', 'UUP', 100, true], ['Y', 'Nationalist', 200, true]]);
+  assert.equal(single.winnerParty, 'Nationalist');
+  const clear = sheet('East Antrim', 1, [['Z', 'DUP', 10, true], ['W', 'UUP', 20, false]]);
+  assert.equal(clear.winnerParty, 'DUP');
+
+  const colourOf = (/** @type {unknown} */ _result, /** @type {string} */ party) => mapFillColour(party, partyColour(party));
+  const ties = tiedResults([tied, single, clear], colourOf);
+  assert.equal(ties.length, 2);
+  const [antrim, tyrone] = ties;
+  assert.equal(antrim.result, tied);
+  assert.equal(antrim.lead.kind, 'shared');
+  assert.deepEqual(antrim.lead.parties, ['Sinn Féin', 'DUP']);
+  assert.equal(antrim.id, 'tie:DUP|Sinn Féin');
+  assert.deepEqual(antrim.colours, [partyColour('DUP'), '#008c72']);
+  assert.equal(tyrone.lead.kind, 'tie');
+  const notes = tieKeyNotes(ties, (party) => party);
+  assert.deepEqual(notes.map((n) => [n.kind, n.text, n.count]), [
+    ['stripes', 'Shared: no party won more seats than the others (stripes of their colours)', 1],
+    ['stripes', 'Tie: Nationalist, UUP', 1]
+  ]);
 });

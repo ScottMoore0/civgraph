@@ -16,6 +16,7 @@
 import { escapeHtml } from '../../../core/src/html.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { legendInk } from './legend-view.mjs';
+import { stripeGradient } from '../../../core/src/seat-ties.mjs';
 
 /** @typedef {import('./legend-view.mjs').LegendModel} LegendModel */
 
@@ -138,7 +139,7 @@ function chipLabel(item) {
 }
 
 /** @param {import('./legend-view.mjs').LegendKeyNote} note */
-const noteSwatch = ({ kind }) => (kind === 'note' ? '' : `<i class="test2-map-legend__swatch test2-map-legend__swatch--${esc(kind)}" aria-hidden="true"></i>`);
+const noteSwatch = ({ kind, colours }) => (kind === 'note' ? '' : `<i class="test2-map-legend__swatch test2-map-legend__swatch--${esc(kind)}"${colours?.length ? ` style="background:${esc(stripeGradient(colours))}"` : ''} aria-hidden="true"></i>`);
 
 /** What the areas are coloured by and the swatches that are not a party, over the map. @param {PartyStripModel} model */
 export const electionNotesHtml = ({ notes = [], coloured }) => `${coloured ? `<h2 class="test2-statistic-key__name">${esc(coloured)}</h2>` : ''}<ul class="test2-map-legend__list">${notes.map((note) => `<li>${noteSwatch(note) || '<i></i>'}<span class="test2-map-legend__name">${esc(note.text)}</span>${note.count === undefined ? '' : `<span class="test2-map-legend__count">${esc(siteNumber(note.count))}</span>`}</li>`).join('')}</ul>`;

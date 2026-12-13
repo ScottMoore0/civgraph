@@ -145,6 +145,7 @@ export type ElectionMapController = Pick<Test2MapLibreMainAdapter,
   | 'applyElectionStyle'
   | 'clearElectionStyle'
   | 'setElectionHatch'
+  | 'setElectionTieStripes'
   | 'fitToLayer'
   | 'fitToBounds'
   | 'invalidateSize'> & {

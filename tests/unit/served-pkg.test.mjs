@@ -51,6 +51,7 @@ const SERVED = [
   'pkg/core/src/register-addresses.mjs',
   'pkg/core/src/roi-local-years.mjs',
   'pkg/core/src/seat-projection.mjs',
+  'pkg/core/src/seat-ties.mjs', // ties for most seats and their stripes, shared by the Elections app's map and the map app's (w53-display-fixes, owner 13 Dec 2026)
   'pkg/core/src/state-machine.mjs',
   'pkg/core/src/statistic-source-slug.mjs',
   'pkg/core/src/stv-model.mjs',

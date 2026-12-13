@@ -10,6 +10,8 @@ import { resultMatchExpression } from './area-join.mjs';
 import { councilFeatureAliases, electionIdProperty } from './result-match.mjs';
 import { buildCouncilSummary } from './results-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { mapFillColour } from '../../../core/src/election-domain.mjs';
+import { tiedResults } from './tie-stripes.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionResult} ElectionResult */
@@ -44,11 +46,16 @@ function matchLabelWhitespaceVariants(label) {
   return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
 }
 
+/**
+ * A map's ties for most seats, for the stripes layer (tieStripes; the adapter's setElectionTieStripes).
+ * @typedef {{ tied: Array<import('./tie-stripes.mjs').TiedResult<ElectionResult>>, filter: unknown, pattern: unknown, images: Map<string, string[]>, opacity: number }} TieStripes
+ */
+
 export class MapStyleMethods {
   /**
    * The open election's styling, and the map it is drawn on (null when it has none).
    * @param {string} [mode]
-   * @returns {{ sourceMapId: string, style: import('../../app/maplibre-main-adapter.js').ElectionStyle } | null}
+   * @returns {{ sourceMapId: string, style: import('../../app/maplibre-main-adapter.js').ElectionStyle, tieStripes: TieStripes | null } | null}
    * @this {ElectionManager}
    */
   activeStyleParts(mode = /** @type {ElectionManager} */ (/** @type {unknown} */ (this)).activeMode) {
@@ -64,7 +71,11 @@ export class MapStyleMethods {
     // The areas of a results-by-area geography are matched against its own results, not the
     // national one (which names no area of that map).
     const matchRows = this.isAreaResultsGeographyMode() ? this.currentResults() : undefined;
-    return { sourceMapId: styleSourceMapId, style: {
+    // A tie for most seats is drawn in stripes on a layer of its own (tieStripes): its fill is clear.
+    // By contest name: the fill reads the bundle's results, the stripes the compared copies.
+    const tieStripes = this.tieStripes(mode, styleLayer);
+    const tied = new Set((tieStripes?.tied || []).map((t) => String(t.result.constituency || '')));
+    return { sourceMapId: styleSourceMapId, tieStripes, style: {
       mode,
       fillColorExpression,
       lineColorExpression: isPointGeometry
@@ -78,7 +89,7 @@ export class MapStyleMethods {
       fillOpacityExpression: isPointGeometry
         ? undefined
         : this.buildElectionMatchExpression(
-          () => MAIN_ELECTION_GEOGRAPHY_STYLE.matchedFillOpacity,
+          (result) => (tied.has(String(result.constituency || '')) ? 0 : MAIN_ELECTION_GEOGRAPHY_STYLE.matchedFillOpacity),
           MAIN_ELECTION_GEOGRAPHY_STYLE.unmatchedFillOpacity,
           styleLayer,
           matchRows
@@ -87,6 +98,40 @@ export class MapStyleMethods {
       lineWidth: isPointGeometry ? undefined : MAIN_ELECTION_GEOGRAPHY_STYLE.strokeWidth,
       hideLabels: true
     } };
+  }
+
+  /**
+   * The ties for most seats on the open election's map, in the winner mode (owner, 13 Dec 2026):
+   * the tied results, and for the stripes layer the features it covers (`filter`), the pattern each
+   * is drawn in (`pattern`), the images by pattern id and the fill opacity. Null in the other modes,
+   * on a council or results-by-area map (each colours a party's total or a candidate), and where no
+   * contest is tied. Each tied party is in its area-fill colour (mapFillColour), as the key has it.
+   * @param {string} [mode]
+   * @param {ElectionStyleLayer | null} [layer]
+   * @returns {TieStripes | null}
+   * @this {ElectionManager}
+   */
+  tieStripes(mode = /** @type {ElectionManager} */ (/** @type {unknown} */ (this)).activeMode, layer = null) {
+    if (mode !== 'winner') return null;
+    if ((this.isLocalGovernmentElection() && this.activeLocalMode === 'district') || this.isAreaResultsGeographyMode()) return null;
+    const results = /** @type {ElectionResult[]} */ (this.currentResults());
+    const matched = results.filter((result) => Boolean(/** @type {BundleResult} */ (/** @type {unknown} */ (result)).matched));
+    const tied = tiedResults(matched, (result, party) => mapFillColour(party, this.partyColourForResult(result, party, '', { preferElected: true })));
+    if (!tied.length) return null;
+    // The image of a tie is named by its parties and their colours: the same tie in another
+    // palette (the Republic's) is another image.
+    const imageOf = (/** @type {{ id: string, colours: string[] }} */ t) => `civgraph-${t.id}|${t.colours.join('|')}`;
+    const names = new Map(tied.map((t) => [t.result, imageOf(t)]));
+    const first = imageOf(/** @type {(typeof tied)[number]} */ (tied[0]));
+    const styleLayer = layer || this.getActiveElectionStyleLayer();
+    const rows = tied.map((t) => t.result);
+    return {
+      tied,
+      filter: this.buildElectionMatchExpression((result) => names.has(result), false, styleLayer, rows),
+      pattern: this.buildElectionMatchExpression((result) => names.get(result) || first, first, styleLayer, rows),
+      images: new Map(tied.map((t) => [imageOf(t), t.colours])),
+      opacity: MAIN_ELECTION_GEOGRAPHY_STYLE.matchedFillOpacity
+    };
   }
 
   /** @this {ElectionManager} */

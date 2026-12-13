@@ -137,6 +137,7 @@ export interface MapControllerView extends Pick<MainAdapter,
   | 'useThemeBaseMap'
   | 'setEditionRole'
   | 'setElectionHatch'
+  | 'setElectionTieStripes'
   | 'setFillTransparency'
   | 'setLabelsEnabled'
   | 'setLayerDrawOrder'
