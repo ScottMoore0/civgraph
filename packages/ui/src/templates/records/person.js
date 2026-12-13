@@ -398,7 +398,7 @@ export function personBody(record, { canonical, links } = {}) {
       cells: [
         row.date ? dateText(row.date) : row.year || '',
         to.election ? link(to.election, row.title || row.key) : row.title || '',
-        bodyCell(row.key),
+        bodyCell(row.key || ''),
         printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
         party,
         // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).

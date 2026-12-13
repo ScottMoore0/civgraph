@@ -1,7 +1,5 @@
 // The elections counted by type for the site's figures (packages/core/src/election-type-counts.mjs;
 // w53-display-fixes, owner 13 Dec 2026).
-//
-//   node --test tests/unit/election-type-counts.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { electionTypeCounts } from '@civgraph/core/election-type-counts.mjs';

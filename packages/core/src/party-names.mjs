@@ -10,7 +10,7 @@
  */
 import parties from '../../registries/src/browser/parties.mjs';
 
-/** @typedef {import('@civgraph/types').Candidacy} Candidacy */
+/** @typedef {import('../../types/index.js').Candidacy} Candidacy */
 /** @typedef {{ abbreviation: string, fullName: string }} PartyInfo */
 
 // [abbreviation, full name, ...other spellings in the data]: the parties registry's abbreviations

@@ -1,7 +1,5 @@
 // Ties for most seats, shared by the Elections app's results map and the map app's Maps tab
 // (packages/core/src/seat-ties.mjs; w53-display-fixes, owner 13 Dec 2026).
-//
-//   node --test tests/unit/seat-ties.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
