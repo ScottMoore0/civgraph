@@ -5,6 +5,8 @@
  * parties, not by the home page. Pure: unit test elections-app-lib.test.mjs.
  */
 import { NEUTRAL_PARTY_COLOUR } from '../../../pkg/core/src/election-domain.mjs';
+import { escapeHtml, raw } from '../../../pkg/core/src/html.js';
+import { partyAbbrHtml, partyFullName } from '../../../pkg/core/src/party-names.mjs';
 import { partyChip as chip } from '../../../pkg/ui/src/templates/components/index.js';
 
 export { NEUTRAL_PARTY_COLOUR };
@@ -21,6 +23,21 @@ export const partyColour = (colour) => (/^#[0-9a-f]{3,8}$/i.test(String(colour |
 export function partyChip(name, colour) {
   return String(chip(String(name || 'No party recorded'), partyColour(colour)));
 }
+
+/**
+ * A party chip that shows the party's abbreviation where space is short (the swingometer): the
+ * full name on hover and for a screen reader (core's partyAbbrHtml), and as the chip's text where
+ * the party has no abbreviation of its own.
+ * @param {unknown} name
+ * @param {unknown} colour
+ */
+export function partyChipShort(name, colour) {
+  if (!name) return partyChip(name, colour);
+  return String(chip(raw(partyAbbrHtml(name, escapeHtml)), partyColour(colour)));
+}
+
+/** A party's full name, and its abbreviation as HTML with the full name kept (core's party-names). */
+export { partyAbbrHtml, partyFullName };
 
 /**
  * The key a party-summary row is matched by across elections: its party id (the records' party
