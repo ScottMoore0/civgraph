@@ -1,6 +1,7 @@
 /**
  * Walker's tables of the Irish electorate (B. M. Walker, Irish Historical Studies 18 (1973), Tables
- * 4-10; owner's go of 12 Dec 2026), written by scripts/ingest/walker/import_walker_1973_electorates.py:
+ * 1-10; owner's go of 12 Dec 2026, Tables 1-3 and decisions D1-D4 of 12-13 Dec 2026), written by
+ * scripts/ingest/walker/import_walker_1973_electorates.py:
  * the contest records fill only a contest that holds no electorate from any other source, a record
  * that agrees or differs names the figure held, the series holds no low-confidence row and says where
  * medium rows were repaired, and the article is cited on the dates of the contests it gives figures for.
@@ -17,13 +18,16 @@ const read = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const DIR = 'data/elections/corrections/';
 /**
  * @typedef {{ date: string, constituency: string, sourceFile: string, walkerUnit: string, register: string, table: string,
- *   page: number, electorate: number, held?: number, status: string, confidence: string, note?: string, fact: string }} ContestRecord
+ *   page: number, electorate: number, held?: number, status: string, confidence: string, note?: string, fact: string,
+ *   replaces?: number, decision?: string, electorateNote?: string, heldSource?: { volume: string, page: number } }} ContestRecord
+ * @typedef {{ date: string, sourceFile: string, electorate: number, column1862: number, status: string, electorateNote: string }} ReturnContest
  */
-/** @type {{ counts: Record<string, number>, source: { doi: string, url: string }, records: ContestRecord[] }} */
+/** @type {{ counts: Record<string, number>, source: { doi: string, url: string }, records: ContestRecord[], notComparable: ContestRecord[],
+ *   return1864: { id: string, contests: ReturnContest[] } }} */
 const CONTESTS = read(`${DIR}walker-1973-electorates.json`);
 /**
  * @typedef {{ table: string, page: number, unit: string, unitType: string, year: string, measure: string, value: number,
- *   confidence: string, note?: string, fact: string }} SeriesRow
+ *   confidence: string, note?: string, fact: string, registerYear?: string, censusYear?: string, division?: string, divisionNamed?: string }} SeriesRow
  */
 /** @type {{ counts: Record<string, number>, tables: Array<{ table: string, pages: string }>, rows: SeriesRow[] }} */
 const SERIES = read('data/elections/walker-1973-electorate-series.json');
@@ -36,9 +40,15 @@ for (const r of read(`${DIR}walker-electorate-review.json`).records) {
   if (r.status === 'applied' && r.field === 'electorate') others.set(r.sourceFile, r.proposedValue);
 }
 
-test('records: one per contest, counted, each citing a table page of the article', () => {
-  const files = CONTESTS.records.map((r) => r.sourceFile);
+test('records: one per contest and table, counted, each citing a table page of the article', () => {
+  // A contest two tables give (Cork City 1884: Tables 1 and 8) has a record from each, with the same figure.
+  const files = CONTESTS.records.map((r) => `${r.sourceFile}|${r.table}`);
   assert.equal(new Set(files).size, files.length);
+  const byFile = new Map();
+  for (const r of CONTESTS.records) {
+    if (byFile.has(r.sourceFile)) assert.equal(byFile.get(r.sourceFile), r.electorate, r.sourceFile);
+    byFile.set(r.sourceFile, r.electorate);
+  }
   assert.equal(CONTESTS.counts['records'], CONTESTS.records.length);
   for (const status of ['applied', 'agrees', 'held']) {
     assert.equal(CONTESTS.counts[status], CONTESTS.records.filter((r) => r.status === status).length, status);
@@ -50,13 +60,15 @@ test('records: one per contest, counted, each citing a table page of the article
     assert.ok(r.page >= lo && r.page <= hi, `${r.sourceFile}: p. ${r.page} is not in Table ${r.table}`);
     assert.ok(existsSync(path.join(ROOT, r.sourceFile)), r.sourceFile);
     assert.equal(r.date, r.sourceFile.split('/').at(-2));
-    // A register year is matched only to a contest of that year (Table 8's 1885 column to the general election).
-    assert.equal(r.date.slice(0, 4), r.register);
+    // A register year is matched only to a contest of that year (Table 8's 1885 column to the general
+    // election); Tables 2-3's 1862 register also to an 1863 contest, where the 1863 register agrees.
+    if (r.register === '1862' && r.date.startsWith('1863')) assert.equal(r.status, 'agrees', r.sourceFile);
+    else assert.equal(r.date.slice(0, 4), r.register);
   }
 });
 
 test('an applied record fills a contest no other source gives an electorate', () => {
-  const applied = CONTESTS.records.filter((r) => r.status === 'applied');
+  const applied = CONTESTS.records.filter((r) => r.status === 'applied' && r.replaces === undefined);
   assert.ok(applied.length > 0);
   for (const r of applied) {
     const raw = read(r.sourceFile);
@@ -76,6 +88,70 @@ test('an agreeing record matches the figure held; a differing one names it and i
   }
 });
 
+const rawElectorate = (/** @type {string} */ file) => Number(read(file).Constituency?.countInfo?.Total_Electorate) || null;
+
+test("a record put in place of the figure imported is the owner's decision, and the panel note names both sources", () => {
+  const replaced = CONTESTS.records.filter((r) => r.replaces !== undefined);
+  assert.deepEqual(replaced.map((r) => [r.sourceFile.split('/').slice(-2).join('/'), r.electorate, r.replaces]), [['1880-03-31/dungarvan.json', 273, 235]]);
+  for (const r of replaced) {
+    assert.equal(r.status, 'applied');
+    assert.match(String(r.decision), /^owner/);
+    assert.equal(rawElectorate(r.sourceFile), r.replaces);
+    assert.match(String(r.electorateNote), /^273: B\. M\. Walker, Irish Historical Studies 18 \(1973\), Table 1, p\. 372/);
+    assert.match(String(r.electorateNote), /\(1978\), p\. 124, gives 235$/);
+  }
+});
+
+test('the 1880 differences keep the figure shown, with both figures and both citations on the Electorate line', () => {
+  const held = CONTESTS.records.filter((r) => r.status === 'held');
+  assert.equal(held.length, 5);
+  for (const r of held) {
+    assert.equal(rawElectorate(r.sourceFile), r.held, r.sourceFile);
+    assert.equal(r.heldSource?.volume, 'walker-1801-1922');
+    const note = String(r.electorateNote);
+    assert.ok(note.startsWith(`${Number(r.held).toLocaleString('en-GB')} as in B. M. Walker, Parliamentary Election Results in Ireland 1801-1922 (1978), p. ${r.heldSource?.page}.`), note);
+    assert.ok(note.includes(`Table 1, p. ${r.page}, gives ${r.electorate.toLocaleString('en-GB')}`), note);
+    assert.match(note, /Dod's Parliamentary Companion \(1881\), p\. \d+/);
+  }
+});
+
+test('the 1863 contests: H.C. 1864 (350), 1863 column, on all nine; the 1862 register is not compared with them', () => {
+  const contests = CONTESTS.return1864.contests;
+  assert.equal(contests.length, 9);
+  assert.equal(CONTESTS.counts['return1864'], 9);
+  for (const c of contests) {
+    assert.ok(c.date.startsWith('1863'));
+    assert.equal(rawElectorate(c.sourceFile), c.electorate, c.sourceFile);
+    assert.ok(c.electorateNote.startsWith(`${c.electorate.toLocaleString('en-GB')}: Number of electors, according to the registers of 1862 and 1863`), c.electorateNote);
+  }
+  assert.equal(CONTESTS.notComparable.length, 6);
+  for (const r of CONTESTS.notComparable) {
+    assert.equal(r.register, '1862');
+    assert.ok(r.date.startsWith('1863'));
+    assert.notEqual(r.held, r.electorate);
+    assert.ok(contests.some((c) => c.sourceFile === r.sourceFile), r.sourceFile);
+  }
+  const volume = read('data/elections/walker-volumes.json').volumes.find((/** @type {{ id: string }} */ v) => v.id === 'hc-1864-350');
+  assert.equal(volume.kind, 'official');
+  const days = new Set(volume.rules.map((/** @type {{ from: string }} */ r) => r.from));
+  for (const c of contests) assert.ok(days.has(c.date), c.date);
+});
+
+test('Tables 1-3: 75 contests agree and are cited; rows name their register and census year', () => {
+  const t13 = CONTESTS.records.filter((r) => ['1', '2', '3'].includes(r.table));
+  assert.equal(t13.filter((r) => r.status === 'agrees').length, 75);
+  const rows = SERIES.rows.filter((r) => ['1', '2', '3'].includes(r.table));
+  assert.equal(rows.length, 388);
+  for (const r of rows) {
+    if (r.measure === 'electors') assert.equal(r.registerYear, r.year, r.fact);
+    if (r.measure === 'population' || r.measure.startsWith('adult males')) assert.equal(r.censusYear, '1861', r.fact);
+    // Tables 2-3 print the 1862 register (Walker's notes), not 1861.
+    if (r.table !== '1' && r.measure === 'electors') assert.equal(r.year, '1862', r.fact);
+  }
+  // The 20 Cavan and Donegal elector rows whose division name the OCR lost are named.
+  assert.equal(SERIES.rows.filter((r) => r.division).length, 20);
+});
+
 test('the series holds high and medium rows only, medium rows saying their digits were repaired', () => {
   assert.equal(SERIES.counts['rows'], SERIES.rows.length);
   assert.equal(SERIES.rows.filter((r) => r.confidence === 'low').length, 0);
@@ -93,8 +169,16 @@ test('the series holds high and medium rows only, medium rows saying their digit
 test('the article is cited on each date it gives a contest figure for, and its note is not mangled', () => {
   const volume = read('data/elections/walker-volumes.json').volumes.find((/** @type {{ id: string }} */ v) => v.id === 'ihs-walker-1973');
   assert.ok(volume, 'walker-volumes.json lists the article');
-  const days = new Set(volume.rules.map((/** @type {{ from: string, to: string }} */ r) => { assert.equal(r.from, r.to); return r.from; }));
+  /** @type {Array<{ from: string, to: string, files?: string[] }>} */
+  const rules = volume.rules;
+  const days = new Set(rules.map((r) => { assert.equal(r.from, r.to); return r.from; }));
   for (const r of CONTESTS.records) assert.ok(days.has(r.date), r.date);
+  // A rule naming its contests (Table 1 gives the boroughs of the 1868 and 1880 general elections) names each contest it has a record for.
+  for (const rule of rules.filter((x) => x.files)) {
+    const files = new Set(rule.files);
+    for (const r of CONTESTS.records.filter((x) => x.date === rule.from)) assert.ok(files.has(r.sourceFile), r.sourceFile);
+    for (const f of files) assert.ok(existsSync(path.join(ROOT, f)), f);
+  }
   // The panel's Electorate note turns ", 1885" into " in 1885" (the HoP style); the article's note has no such comma.
   for (const r of CONTESTS.records.filter((x) => x.status === 'applied')) {
     assert.doesNotMatch(`B. M. Walker, Irish Historical Studies 18 (1973), Table ${r.table}, p. ${r.page}`, /,\s*\d{4}/);

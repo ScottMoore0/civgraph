@@ -201,6 +201,7 @@
  * @typedef {{
  *   electorate: unknown,
  *   electorateSource: string,
+ *   electorateNote: string,
  *   poll: { totalPoll: number, spoilt: number },
  *   cause: string,
  *   seats: unknown,
@@ -233,7 +234,10 @@
  *   page?: unknown,
  *   table?: string,
  *   confidence?: string,
- *   candidate?: string
+ *   candidate?: string,
+ *   replaces?: number,
+ *   electorateNote?: string,
+ *   alsoPrintedIn?: Array<{ volume: string, page: number, cite: string, reads?: string }>
  * }} WalkerRecord
  */
 /**

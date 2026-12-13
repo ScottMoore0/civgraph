@@ -141,7 +141,7 @@ const CHECK = process.argv.includes('--check');
  *   relatedWikipedia?: string | { url?: string } | null }} ReviewRow
  */
 /** @typedef {{ sources: Source[], relatedWikipedia: string | null }} WikiEntry */
-/** @typedef {{ body: string, from: string, to: string, section?: string }} VolumeRule */
+/** A volume's coverage: a body and dates, and (where it gives figures for some of a day's contests only) their files. @typedef {{ body: string, from: string, to: string, section?: string, files?: string[] }} VolumeRule */
 /**
  * A printed volume of walker-volumes.json.
  * @typedef {{ id?: string, title: string, publisher?: string, url?: string, archiveUrl?: string, kind?: string, editor?: string,
@@ -154,10 +154,15 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ status?: string, sourceFile?: string, source?: { title?: string }, proposedValue: number, currentValue: number, electorate: number,
  *   resolvedBy?: { author?: string, title?: string, year?: number | string, locator?: string }, field?: string, candidate?: string, page?: unknown,
  *   walkerCode?: string, imported?: string, gallagher?: GallagherFigures, site?: { validVotes?: number, electorate?: unknown }, decision?: string,
- *   heldAgrees?: boolean, volume?: string, held?: number, totalPoll?: number, spoilt?: number, note?: string, table?: string, confidence?: string }} CorrectionRecord
+ *   heldAgrees?: boolean, volume?: string, held?: number, totalPoll?: number, spoilt?: number, note?: string, table?: string, confidence?: string,
+ *   replaces?: number, heldSource?: { volume: string, page: number, via?: string }, alsoPrintedIn?: Array<{ volume: string, page: number, cite: string, reads?: string }> }} CorrectionRecord
+ */
+/**
+ * An 1863 contest's figure in H.C. 1864 (350) (walker-1973-electorates.json, return1864).
+ * @typedef {{ sourceFile: string, electorate: number, column1862: number, scan?: string }} Return1864Contest
  */
 /** @typedef {{ validVotes?: number, electorate: number }} GallagherFigures */
-/** @typedef {{ records?: CorrectionRecord[], provenance?: { source?: { title?: string } }, source?: { title?: string } }} CorrectionsFile */
+/** @typedef {{ records?: CorrectionRecord[], provenance?: { source?: { title?: string } }, source?: { title?: string }, return1864?: { id: string, page: number, contests: Return1864Contest[] } }} CorrectionsFile */
 /**
  * A general-election article of wikipedia-uk-elections-ireland.json.
  * @typedef {{ isRedirect?: boolean, year?: number, title: string, category?: string, url?: string,
@@ -308,10 +313,10 @@ function bibliographyLayer() {
   if (!existsSync(BIBLIOGRAPHY)) return [new Map(), { present: false, volumes: 0, rows: 0 }];
   /** @type {{ volumes?: Volume[] }} */
   const doc = readJson(BIBLIOGRAPHY);
-  /** @type {{ v: Volume, r: VolumeRule }[]} */
+  /** @type {{ v: Volume, r: VolumeRule, files: Set<string> | null }[]} */
   const rules = [];
   for (const v of doc.volumes ?? []) {
-    for (const r of v.rules ?? []) rules.push({ v, r });
+    for (const r of v.rules ?? []) rules.push({ v, r, files: r.files ? new Set(r.files.map((f) => f.replace(CONTEST_PREFIX, ''))) : null });
   }
   // Contests whose figures have actually been read against the volume and agreed.
   // Without this every citation says `checked: false`, which understates what is known:
@@ -379,15 +384,43 @@ function bibliographyLayer() {
   const ihs1973 = (doc.volumes ?? []).find((v) => v.id === 'ihs-walker-1973');
   /** @type {Map<string, string>} */
   const ihs1973Checked = new Map();
-  for (const r of corrections('walker-1973-electorates.json')?.records ?? []) {
+  // Walker's 1978 volume is named where its figure is the one shown beside the article's, or the one
+  // the article's replaced (the 1880 contests), or where it prints the figure filled (Cavan 1885).
+  const walker1978 = (doc.volumes ?? []).find((v) => v.id === 'walker-1801-1922');
+  const ihs1973File = corrections('walker-1973-electorates.json');
+  for (const r of ihs1973File?.records ?? []) {
     const at = `Table ${r.table}, p. ${r.page}${r.confidence === 'medium' ? "; digits of the scan repaired from the table's totals" : ''}`;
     const figure = r.electorate.toLocaleString('en-GB');
-    if (r.status === 'applied') note(r.sourceFile, ihs1973?.title, `electorate ${figure} taken from this article (${at})`);
+    // Dod's Parliamentary Companion beside an 1880 figure, as its scan reads.
+    const dod = (r.alsoPrintedIn ?? []).filter((x) => x.volume === 'dod-1881').map((x) => `; ${x.cite} reads ${x.reads}`).join('');
+    if (r.status === 'applied' && r.replaces != null) {
+      note(r.sourceFile, ihs1973?.title, `electorate ${figure} taken from this article (${at}; the Home Office return H.C. 1880 (117)) in place of the ${r.replaces.toLocaleString('en-GB')} imported (${r.decision})${dod}`);
+      if (r.heldSource) note(r.sourceFile, walker1978?.title, `this volume gives an electorate of ${r.replaces.toLocaleString('en-GB')} (p. ${r.heldSource.page}); the figure shown is Irish Historical Studies 18 (1973), Table ${r.table}`);
+    } else if (r.status === 'applied') {
+      note(r.sourceFile, ihs1973?.title, `electorate ${figure} taken from this article (${at})`);
+      for (const x of (r.alsoPrintedIn ?? []).filter((y) => y.volume === 'walker-1801-1922')) note(r.sourceFile, walker1978?.title, `electorate ${figure} agrees with this volume (p. ${x.page})`);
+    }
     if (r.status === 'agrees') {
       note(r.sourceFile, ihs1973?.title, `electorate ${figure} agrees with this article (${at})`);
       ihs1973Checked.set(String(r.sourceFile).replace(CONTEST_PREFIX, ''), `electorate read from the article (${at}) and agreed with ours`);
     }
-    if (r.status === 'held') note(r.sourceFile, ihs1973?.title, `this article gives an electorate of ${figure} (${at}); the figure shown is kept until a second source settles it`);
+    if (r.status === 'held' && r.heldSource) {
+      note(r.sourceFile, ihs1973?.title, `this article gives an electorate of ${figure} (${at}; the Home Office return H.C. 1880 (117))${dod}; the figure shown is kept (owner, 13 Dec 2026)`);
+      note(r.sourceFile, walker1978?.title, `electorate ${/** @type {number} */ (r.held).toLocaleString('en-GB')} shown is this volume's (p. ${r.heldSource.page}); Irish Historical Studies 18 (1973), Table ${r.table}, gives ${figure}`);
+    } else if (r.status === 'held') {
+      note(r.sourceFile, ihs1973?.title, `this article gives an electorate of ${figure} (${at}); the figure shown is kept until a second source settles it`);
+    }
+  }
+  // H.C. 1864 (350): the 1863 column is the source of each 1863 contest's electorate (owner, 13 Dec 2026).
+  const return1864 = ihs1973File?.return1864;
+  const return1864Volume = (doc.volumes ?? []).find((v) => v.id === return1864?.id);
+  /** @type {Map<string, string>} */
+  const return1864Checked = new Map();
+  for (const c of return1864?.contests ?? []) {
+    const other = c.column1862 === c.electorate ? 'the same' : c.column1862.toLocaleString('en-GB');
+    const scan = c.scan ? ` (${c.scan})` : '';
+    note(c.sourceFile, return1864Volume?.title, `electorate ${c.electorate.toLocaleString('en-GB')} agrees with this return's 1863 column (p. ${return1864?.page})${scan}; its 1862 column gives ${other}`);
+    return1864Checked.set(String(c.sourceFile).replace(CONTEST_PREFIX, ''), `electorate read from the return's 1863 column (p. ${return1864?.page})${scan} and agreed with ours`);
   }
   const seats = corrections('walker-seat-corrections.json');
   for (const r of seats?.records ?? []) {
@@ -518,14 +551,17 @@ function bibliographyLayer() {
     const day = String(date).slice(0, 10);
     /** @type {Source[]} */
     const out = [];
-    for (const { v, r } of rules) {
+    for (const { v, r, files } of rules) {
       if (r.body !== body || day < r.from || day > r.to) continue;
+      // A rule that names its contests (a source giving figures for some of a day's contests only).
+      if (files && !files.has(file)) continue;
       const notes = supplied.get(file)?.get(v.title) ?? [];
       // Each volume answers for its own check: Walker's list says nothing about Gallagher.
       const walkerCheck = String(v.id || '').startsWith('walker') ? (verified.get(file) ?? null) : null;
       const ownCheck = v.id === 'gallagher-1922-44' ? (gallagherChecked.get(file) ?? null)
         : v.id === 'elliott-1921-72' ? (elliottChecked.get(file) ?? null)
           : v.id === 'ihs-walker-1973' ? (ihs1973Checked.get(file) ?? null)
+          : v.id === 'hc-1864-350' ? (return1864Checked.get(file) ?? null)
           : v.id === 'hiv-2020' ? (hivChecked.get(file) ?? null)
           : String(v.id || '').startsWith('oireachtas-dail-results-') ? (oireachtasChecked.get(file) ?? null) : null;
       out.push({

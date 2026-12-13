@@ -111,8 +111,106 @@
       "year": 1973,
       "kind": "academic",
       "url": "https://doi.org/10.1017/s0021121400025864",
-      "note": "A journal article: its Tables 4-10 give the electors of each Irish constituency by register year, 1871-1915. In copyright: cited for figures only, by table and printed page; no text or table is reproduced here. Covered contests are the ones its figures were joined to (data/elections/corrections/walker-1973-electorates.json).",
+      "note": "A journal article: its Tables 1-10 give the electors of each Irish constituency by register year, 1862-1915. In copyright: cited for figures only, by table and printed page; no text or table is reproduced here. Covered contests are the ones its figures were joined to (data/elections/corrections/walker-1973-electorates.json).",
       "rules": [
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1862-01-31",
+          "to": "1862-01-31",
+          "section": "Table 2, p. 375, electors of 1862"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1862-03-07",
+          "to": "1862-03-07",
+          "section": "Table 3, p. 376, electors of 1862"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1862-08-07",
+          "to": "1862-08-07",
+          "section": "Table 3, p. 376, electors of 1862"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-02-23",
+          "to": "1863-02-23",
+          "section": "Table 2, p. 375, electors on the 1862 register"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-06-08",
+          "to": "1863-06-08",
+          "section": "Table 2, p. 374, electors on the 1862 register",
+          "files": [
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1863-06-08/new-ross.json"
+          ]
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-06-26",
+          "to": "1863-06-26",
+          "section": "Table 2, p. 375, electors on the 1862 register"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1866-07-13",
+          "to": "1866-07-13",
+          "section": "Table 1, p. 372, electors of 1866"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1866-08-02",
+          "to": "1866-08-02",
+          "section": "Table 1, p. 373, electors of 1866"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1866-11-22",
+          "to": "1866-11-22",
+          "section": "Table 1, p. 372, electors of 1866"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1868-11-17",
+          "to": "1868-11-17",
+          "section": "Table 1, pp. 372, 373, electors of 1868",
+          "files": [
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/armagh-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/athlone.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/bandon.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/belfast.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/carlow.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/carrickfergus.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/cashel.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/clonmel.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/coleraine.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/cork-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/downpatrick.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/drogheda.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/dublin-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/dundalk.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/dungannon.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/dungarvan.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/ennis.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/enniskillen.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/galway-borough.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/kilkenny-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/kinsale.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/limerick-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/lisburn.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/londonderry-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/mallow.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/new-ross.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/newry.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/portarlington.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/sligo.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/tralee.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/waterford-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/wexford.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1868-11-17/youghal.json"
+          ]
+        },
         {
           "body": "house-of-commons-of-the-united-kingdom",
           "from": "1871-01-17",
@@ -157,6 +255,75 @@
         },
         {
           "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-02-27",
+          "to": "1880-02-27",
+          "section": "Table 1, p. 372, electors of 1880"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-03-02",
+          "to": "1880-03-02",
+          "section": "Table 1, p. 372, electors of 1880"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-03-31",
+          "to": "1880-03-31",
+          "section": "Table 1, pp. 372, 373, electors of 1880",
+          "files": [
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/armagh-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/athlone.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/bandon.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/belfast.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/carlow.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/carrickfergus.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/clonmel.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/coleraine.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/cork-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/downpatrick.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/drogheda.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/dublin-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/dundalk.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/dungannon.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/dungarvan.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/ennis.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/enniskillen.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/galway-borough.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/kilkenny-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/kinsale.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/limerick-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/lisburn.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/londonderry-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/mallow.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/new-ross.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/newry.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/portarlington.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/tralee.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/waterford-city.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/wexford.json",
+            "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1880-03-31/youghal.json"
+          ]
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-05-17",
+          "to": "1880-05-17",
+          "section": "Table 1, p. 372, electors of 1880"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-06-25",
+          "to": "1880-06-25",
+          "section": "Table 1, pp. 372, 373, electors of 1880"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1880-11-26",
+          "to": "1880-11-26",
+          "section": "Table 1, p. 372, electors of 1880"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
           "from": "1881-01-31",
           "to": "1881-01-31",
           "section": "Table 6, p. 382, electors of 1881"
@@ -177,7 +344,13 @@
           "body": "house-of-commons-of-the-united-kingdom",
           "from": "1884-02-23",
           "to": "1884-02-23",
-          "section": "Table 8, pp. 387, 389, electors of 1884"
+          "section": "Table 1, p. 372; Table 8, pp. 387, 389, electors of 1884"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1884-06-12",
+          "to": "1884-06-12",
+          "section": "Table 1, p. 372, electors of 1884"
         },
         {
           "body": "house-of-commons-of-the-united-kingdom",
@@ -268,6 +441,66 @@
           "from": "1915-10-01",
           "to": "1915-10-01",
           "section": "Table 8, p. 388, electors of 1915"
+        }
+      ]
+    },
+    {
+      "id": "hc-1864-350",
+      "title": "Number of electors, according to the registers of 1862 and 1863, in every county, city and borough in Ireland",
+      "editor": "House of Commons",
+      "publisher": "House of Commons paper H.C. 1864 (350), xlviii, 235",
+      "year": 1864,
+      "kind": "official",
+      "url": "https://archive.org/details/op1248875-1001",
+      "note": "A parliamentary return of the electors on the registers of 1862 and 1863 in each Irish county, city and borough. Its 1863 column is the source of the 1863 contests' electorates (owner, 13 Dec 2026); the 1862 column is the one Walker's Tables 2-3 (Irish Historical Studies, 1973) print.",
+      "rules": [
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-02-23",
+          "to": "1863-02-23",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-02-27",
+          "to": "1863-02-27",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-04-22",
+          "to": "1863-04-22",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-05-06",
+          "to": "1863-05-06",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-05-15",
+          "to": "1863-05-15",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-06-08",
+          "to": "1863-06-08",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-06-26",
+          "to": "1863-06-26",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
+        },
+        {
+          "body": "house-of-commons-of-the-united-kingdom",
+          "from": "1863-08-03",
+          "to": "1863-08-03",
+          "section": "p. 1, 1863 column (electors on the 1863 register)"
         }
       ]
     },

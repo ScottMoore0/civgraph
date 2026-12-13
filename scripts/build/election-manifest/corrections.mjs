@@ -23,6 +23,7 @@ import { normalizeName, parseNumber, readJson, slash, wikipediaElectorateSource 
 /** @typedef {import('./types.mjs').WalkerValues} WalkerValues */
 /** @typedef {import('./types.mjs').WalkerCorrection} WalkerCorrection */
 /** @typedef {import('./types.mjs').WalkerRecord} WalkerRecord */
+/** An overlay file: its records, and (walker-1973-electorates.json) the 1863 return's notes. @typedef {{ records?: WalkerRecord[], return1864?: { contests?: Array<{ sourceFile: string, electorateNote?: string }> } }} WalkerOverlayFile */
 /** @typedef {import('./types.mjs').SourceCheckedFix} SourceCheckedFix */
 
 // Election source-backed corrections (generated from the 2026-06-28/30 Wikipedia gap audit).
@@ -119,7 +120,7 @@ function addWalkerCorrection(sourceFile, field, value, onlyIfEmpty = false) {
   record[field] = /** @type {WalkerCorrection[K]} */ ({ value, onlyIfEmpty });
   walkerCorrectionIndex.set(key, record);
 }
-for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRecord[] }) => void]>} */ ([
+for (const [file, read] of /** @type {Array<[string, (doc: WalkerOverlayFile) => void]>} */ ([
   ['walker-electorate-review.json', (doc) => (doc.records || [])
     .filter((r) => r.status === CORRECTION_APPLIED && r.field === 'electorate')
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.proposedValue))],
@@ -161,15 +162,29 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
   // the 1868-1915 contests that hold none after every source above: only records marked applied
   // (the others agree with, or differ from, the figure held, which stays). The table and page are
   // named in the panel's Electorate note.
-  ['walker-1973-electorates.json', (doc) => (doc.records || [])
-    .filter((r) => r.status === CORRECTION_APPLIED)
-    .forEach((r) => {
-      if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
+  // A record the owner decided for Walker's figure ('replaces': Dungarvan 1880, 13 Dec 2026) puts it in
+  // place of the one imported, and its Electorate note names both sources; so does a 'held' record's
+  // note (the figure shown and the article's differ). The 1863 contests' notes name H.C. 1864 (350),
+  // the return whose 1863 column is their source.
+  ['walker-1973-electorates.json', (doc) => {
+    for (const r of doc.records || []) {
+      if (r.status === CORRECTION_APPLIED && r.replaces != null) {
+        addWalkerCorrection(r.sourceFile, 'electorate', r.electorate);
+        addWalkerCorrection(r.sourceFile, 'electorateNote', r.electorateNote);
+        continue;
+      }
+      if (r.status === 'held') addWalkerCorrection(r.sourceFile, 'electorateNote', r.electorateNote);
+      if (r.status !== CORRECTION_APPLIED) continue;
+      if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) continue;
       addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
       // A medium-confidence figure had scan digits repaired from the table's totals: the note says so.
       const repaired = r.confidence === 'medium' ? "; digits repaired from the table's totals" : '';
-      addWalkerCorrection(r.sourceFile, 'electorateSource', `B. M. Walker, Irish Historical Studies 18 (1973), Table ${r.table}, p. ${r.page}${repaired}`, true);
-    })],
+      // A second printed source of the same figure (Walker 1978 for Cavan 1885).
+      const also = (r.alsoPrintedIn || []).map((x) => `; the same in ${x.cite}`).join('');
+      addWalkerCorrection(r.sourceFile, 'electorateSource', `B. M. Walker, Irish Historical Studies 18 (1973), Table ${r.table}, p. ${r.page}${repaired}${also}`, true);
+    }
+    for (const c of doc.return1864?.contests || []) addWalkerCorrection(c.sourceFile, 'electorateNote', c.electorateNote);
+  }],
   // By-election causes from Wikipedia's lists, for contests whose files record none.
   ['wikipedia-byelection-causes.json', (doc) => (doc.records || [])
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'cause', `${r.cause} (Wikipedia, ${r.source?.title || 'list of by-elections'})`, true))],
@@ -211,7 +226,7 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
 ])) {
   const full = path.join(WALKER_CORRECTIONS_DIR, file);
   if (!existsSync(full)) continue;
-  /** @type {{ records?: WalkerRecord[] }} */
+  /** @type {WalkerOverlayFile} */
   const doc = readJson(full);
   // A Walker review status outside the registry's list is not applied, as before; the build names it.
   const unknown = !file.startsWith('walker-') ? [] : [...new Set((doc.records || []).map((r) => r.status).filter((s) => s != null && !CORRECTION_STATES.has(s)))];
@@ -249,6 +264,10 @@ export function applyWalkerCorrections(resultPath, rawResult) {
     target['Total_Poll'] = String(totalPoll);
     target['Spoiled'] = String(spoilt);
     if (electorate) target['Turnout_Pct'] = String(totalPoll / electorate * 100);
+  }
+  // A note on the Electorate line naming the sources of the figure shown (walker-1973-electorates.json).
+  if (record.electorateNote && !String(rawResult.electorateNote || '').includes(record.electorateNote.value)) {
+    rawResult.electorateNote = [rawResult.electorateNote, record.electorateNote.value].filter(Boolean).join('. ');
   }
   if (record.cause && !(typeof rawResult.cause === 'string' && rawResult.cause.trim())) rawResult.cause = record.cause.value;
   if (record.dateNote && !rawResult.pollDate) rawResult.dateNote = record.dateNote.value;
