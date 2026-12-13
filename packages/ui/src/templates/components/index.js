@@ -28,20 +28,22 @@ export function facts(rows) {
 
 /**
  * A complete data table.
- * columns: [{ label, num?: boolean, rowHeader?: boolean }]
+ * columns: [{ label, num?: boolean, rowHeader?: boolean, className?: string }]; a column's
+ *   className is set on its header and every cell (cg-table__nowrap, cg-table__wide: table.css)
  * rows: arrays of cells (strings, numbers or html``), one per column; or { cells, className }
  * cards: below 600 px each row becomes a card, its cells labelled by their column (the
  *   cg-table--cards class and a data-label on every body cell), so it never scrolls sideways
- * @param {{ caption?: string, columns: Array<{ label: string, num?: boolean, rowHeader?: boolean }>, rows: readonly TableRow[] | null | undefined, className?: string, label?: string, cards?: boolean }} options
+ * @param {{ caption?: string, columns: Array<{ label: string, num?: boolean, rowHeader?: boolean, className?: string }>, rows: readonly TableRow[] | null | undefined, className?: string, label?: string, cards?: boolean }} options
  */
 export function dataTable({ caption, columns, rows, className = '', label, cards = false }) {
   if (!rows?.length) return '';
-  const head = html`<thead><tr>${columns.map((c) => html`<th scope="col"${attrs({ class: c.num ? 'cg-num' : null })}>${c.label}</th>`)}</tr></thead>`;
+  const colClass = (/** @type {{ num?: boolean, className?: string }} */ c) => [c.num ? 'cg-num' : '', c.className || ''].filter(Boolean).join(' ') || null;
+  const head = html`<thead><tr>${columns.map((c) => html`<th scope="col"${attrs({ class: colClass(c) })}>${c.label}</th>`)}</tr></thead>`;
   const body = rows.map((row) => {
     const cells = Array.isArray(row) ? row : row.cells;
     return html`<tr${attrs({ class: Array.isArray(row) ? null : row.className || null })}>${cells.map((cell, i) => {
-      const col = /** @type {{ label?: string, num?: boolean, rowHeader?: boolean }} */ (columns[i] || {});
-      const cellAttrs = attrs({ class: col.num ? 'cg-num' : null, 'data-label': cards ? col.label || null : null });
+      const col = /** @type {{ label?: string, num?: boolean, rowHeader?: boolean, className?: string }} */ (columns[i] || {});
+      const cellAttrs = attrs({ class: colClass(col), 'data-label': cards ? col.label || null : null });
       return col.rowHeader ? html`<th scope="row"${cellAttrs}>${cell}</th>` : html`<td${cellAttrs}>${cell}</td>`;
     })}</tr>`;
   });
