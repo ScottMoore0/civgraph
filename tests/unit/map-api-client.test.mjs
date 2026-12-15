@@ -3,10 +3,10 @@
 // frozen). Each expected address below is the call site's own spelling, evaluated with the same
 // inputs, so a change here is a change of what the site asks for.
 //
-//   node --test tests/unit/map-api-client.test.mjs
+//   node --test map-api-client.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import * as client from '../../packages/map/src/api-client.mjs';
+import * as client from '@civgraph/map/api-client.mjs';
 
 /**
  * The requests one call makes, with fetch stubbed (the client reads it from the global object).
@@ -118,13 +118,13 @@ test('contributors: sign-in status, whoami, the login address and a submission (
 });
 
 test('the modules that moved onto the client still export their old names, with the same values', async () => {
-  const flag = await import('../../packages/map/src/catalogue/flag.js');
+  const flag = await import('@civgraph/map/catalogue/flag.js');
   assert.equal(flag.CATALOGUE_DATA_URL, '/_api/catalogue?view=pane-core');
   assert.equal(flag.CATALOGUE_CONTESTS_URL, '/_api/catalogue?view=contests');
   assert.equal(flag.CATALOGUE_MAP_ABOUT_URL, '/_api/catalogue?view=map-about');
-  const config = await import('../../packages/map/src/renderer/config.js');
+  const config = await import('@civgraph/map/renderer/config.js');
   assert.equal(config.METADATA_URL, '/_api/layers');
-  const transport = await import('../../packages/map/src/election/transport.mjs');
+  const transport = await import('@civgraph/map/election/transport.mjs');
   assert.equal(transport.ELECTIONS_API_MANIFEST_URL, '/_api/elections?view=manifest');
   assert.equal(transport.provenanceUrl('k'), '/_api/elections?key=k&view=provenance');
   assert.equal(transport.constituencyDetailUrl('k', 3), '/_api/elections?key=k&constituency=3');
