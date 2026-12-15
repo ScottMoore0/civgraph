@@ -11,7 +11,7 @@ import {
 } from '@civgraph/map/renderer/label-text.mjs';
 import { getFeatureLabel, getLabelLines, getLabelStyle, irishSecondLineField, labelFieldsForDetails, setIrishNameFields } from '@civgraph/map/renderer/labels.js';
 import { boundaryLevelOf } from '@civgraph/maps-pipeline/boundary-levels.mjs';
-import { labelPointColumns } from '@civgraph/maps-pipeline/label-data.mjs';
+import { extentIsIrelandLonLat, labelPointColumns } from '@civgraph/maps-pipeline/label-data.mjs';
 import { SITE } from '@civgraph/config';
 
 test('an all-caps name is drawn in title case (the styling plan samples)', () => {
@@ -185,6 +185,20 @@ test('label-point SQL: point on surface of the joined pieces, in lon/lat, with a
   assert.match(area, /^SUM\(ST_Area\(ST_Transform\(ST_MakeValid\(geometry\), 4326\), 1\)\) AS area_m2$/);
   assert.match(labelPointColumns(4326)[1], /ST_Union\(ST_MakeValid\(geometry\)\)/);
   assert.equal(labelPointColumns(null)[0], '0 AS area_m2', 'an SRID-0 source cannot be measured');
+});
+
+test('label-point SQL: an SRID-0 source whose extent is lon/lat on the island is measured as EPSG:4326', () => {
+  const [area, point] = labelPointColumns(null, true);
+  assert.equal(area, 'SUM(ST_Area(SetSRID(ST_MakeValid(geometry), 4326), 1)) AS area_m2');
+  assert.equal(point, 'ST_PointOnSurface(ST_Union(SetSRID(ST_MakeValid(geometry), 4326))) AS geometry');
+  assert.equal(labelPointColumns(29902, true)[0], labelPointColumns(29902)[0], 'a declared EPSG code wins');
+  // ni-1921.fgb (no CRS in the file), and the Irish Grid extent of a projected source.
+  assert.equal(extentIsIrelandLonLat([-8.177502, 54.022724, -5.432789, 55.312984]), true);
+  assert.equal(extentIsIrelandLonLat([-10.662971, 51.419897, -5.43279, 55.44658]), true);
+  assert.equal(extentIsIrelandLonLat([180125.56, 91135.32, 365000, 453000]), false);
+  assert.equal(extentIsIrelandLonLat([-3.3, 55.9, -3.1, 56.0]), false, 'Edinburgh');
+  assert.equal(extentIsIrelandLonLat(null), false);
+  assert.equal(extentIsIrelandLonLat([-8, 54]), false);
 });
 
 test('map labels: the Irish second line for every reader once the map has loaded place-name-fields.json', () => {

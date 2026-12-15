@@ -64,15 +64,9 @@ const REPORT_ONLY = process.argv.includes('--report-only');
 // warnings, so the check fails only on a NEW layer with an unpopulated promoteId. Remove an id here
 // once its layer is switched to a populated key.
 const KNOWN_UNPOPULATED = new Set([
-  'admin-areas-1930-04-01-vector',
-  'counties-county-boroughs-1915-vector',
   'dcc-journey-times-across-dublin-city-from-dublin-city-council-traffic-departments-trips-system-vector',
   'dcc-noise-maps-from-traffic-sources-in-dublin-city-council-vector',
-  'lgd-1972-vector',
-  'nuts-3-vector',
-  'pc-1920-vector',
   'settlements-2015-craigavon-vector',
-  'stormont-1920-v2-vector',
   'tii-national-road-network-vector',
 ]);
 /** @type {string[]} */

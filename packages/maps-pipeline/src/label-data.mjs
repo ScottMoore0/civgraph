@@ -52,18 +52,38 @@ export function featureCentreColumns(epsg) {
  * which lies inside the area by construction (a centroid can fall outside a concave or
  * many-part shape), as lon/lat; and the geodesic area in square metres. A source with no EPSG
  * code (SRID 0) cannot be transformed or measured: its point is returned as stored and its area
- * is 0 (the label-point check then refuses the file if the points are not lon/lat).
+ * is 0 (the label-point check then refuses the file if the points are not lon/lat), unless
+ * `lonLatWithoutCode` says its coordinates are lon/lat (extentIsIrelandLonLat): then it is
+ * measured as EPSG:4326, so larger areas are placed first on those maps too.
  * @param {number | null | undefined} epsg
+ * @param {boolean} [lonLatWithoutCode]
  * @returns {string[]}
  */
-export function labelPointColumns(epsg) {
+export function labelPointColumns(epsg, lonLatWithoutCode = false) {
   const known = Number.isInteger(epsg) && Number(epsg) > 0;
-  const lonLat = known && epsg !== 4326 ? 'ST_Transform(ST_MakeValid(geometry), 4326)' : 'ST_MakeValid(geometry)';
+  const assumed = !known && lonLatWithoutCode;
+  const lonLat = known && epsg !== 4326 ? 'ST_Transform(ST_MakeValid(geometry), 4326)'
+    : assumed ? 'SetSRID(ST_MakeValid(geometry), 4326)' : 'ST_MakeValid(geometry)';
   const point = `ST_PointOnSurface(ST_Union(${lonLat}))`;
   return [
-    `${known ? `SUM(ST_Area(${lonLat}, 1))` : '0'} AS area_m2`,
+    `${known || assumed ? `SUM(ST_Area(${lonLat}, 1))` : '0'} AS area_m2`,
     `${point} AS geometry`
   ];
+}
+
+/**
+ * True when a source's extent [minX, minY, maxX, maxY] is lon/lat on the island of Ireland
+ * (IRELAND_LONLAT_BOUNDS). Five label sources have no EPSG code (ni-townlands-1844, pc-1995,
+ * ireland-island, ni-1921, roi-1938), so their label points carried area 0 (found 12 Dec 2026);
+ * every coordinate of a source whose extent passes this is in degrees, since no projected
+ * coordinate used in Ireland (Irish Grid, ITM, UTM 29N) falls within these few degrees.
+ * @param {unknown} extent
+ * @returns {boolean}
+ */
+export function extentIsIrelandLonLat(extent) {
+  if (!Array.isArray(extent) || extent.length !== 4) return false;
+  const [minX, minY, maxX, maxY] = extent.map(Number);
+  return centreInIreland([minX, minY]) && centreInIreland([maxX, maxY]);
 }
 
 /**
