@@ -39,6 +39,18 @@ const COMMANDS = new Set(['init', 'validate', 'plan', 'stage', 'upload', 'post-u
 const FLAGS = new Set(['--write', '--dry-run', '--yes', '--json', '--verbose', '--lock', '--manifest', '--repo', '--out', '--repo-label', '--title']);
 const VALUE_FLAGS = new Set(['--manifest', '--repo', '--out', '--repo-label', '--title']);
 
+/**
+ * @typedef {(line: string) => void} Log
+ * @typedef {import('@civgraph/intake/commands.mjs').Spawn} Spawn
+ * @typedef {{ manifest?: string, repo?: string, out?: string, 'repo-label'?: string, title?: string }} ValueFlags
+ *   the values of VALUE_FLAGS, by flag name without its dashes
+ * @typedef {{ command: string | undefined, positional: string[], flags: Set<string>, values: ValueFlags }} ParsedArgs
+ */
+
+/**
+ * @param {string | undefined} message
+ * @param {Log} [err]
+ */
 function usage(message, err = console.error) {
   if (message) err(`intake: ${message}`);
   err('Usage: node scripts/intake/intake.mjs <init|validate|plan|stage|upload|post-upload|report|status|mark> <batch-dir> [options]');
@@ -47,16 +59,21 @@ function usage(message, err = console.error) {
   return 2;
 }
 
+/**
+ * @param {string[]} argv
+ * @returns {ParsedArgs}
+ */
 export function parseArgs(argv) {
   const [command, ...rest] = argv;
+  /** @type {ParsedArgs} */
   const opts = { command, positional: [], flags: new Set(), values: {} };
   for (let i = 0; i < rest.length; i += 1) {
-    const a = rest[i];
+    const a = /** @type {string} */ (rest[i]);
     if (a.startsWith('--')) {
       if (!FLAGS.has(a)) throw new Error(`unknown flag ${a}`);
       if (VALUE_FLAGS.has(a)) {
         if (rest[i + 1] === undefined) throw new Error(`${a} needs a value`);
-        opts.values[a.slice(2)] = rest[i + 1];
+        opts.values[/** @type {keyof ValueFlags} */ (a.slice(2))] = /** @type {string} */ (rest[i + 1]);
         i += 1;
       } else opts.flags.add(a);
     } else opts.positional.push(a);
@@ -64,6 +81,10 @@ export function parseArgs(argv) {
   return opts;
 }
 
+/**
+ * @param {{ errors: string[], warnings: string[] }} validation
+ * @param {Log} log
+ */
 function printValidation({ errors, warnings }, log) {
   for (const w of warnings) log(`warning: ${w}`);
   for (const e of errors) log(`ERROR: ${e}`);
@@ -71,26 +92,30 @@ function printValidation({ errors, warnings }, log) {
 
 /**
  * Entry point, with spawn and log injectable for tests. Returns the exit code.
+ * @param {string[]} argv
+ * @param {{ spawn?: Spawn, log?: Log, err?: Log }} [io]
+ * @returns {number}
  */
 export function main(argv, { spawn, log = console.log, err = console.error } = {}) {
   let opts;
   try {
     opts = parseArgs(argv);
   } catch (e) {
-    return usage(e.message, err);
+    return usage(/** @type {Error} */ (e).message, err);
   }
-  if (!COMMANDS.has(opts.command)) return usage(opts.command ? `unknown command ${opts.command}` : 'no command', err);
+  if (!COMMANDS.has(/** @type {string} */ (opts.command))) return usage(opts.command ? `unknown command ${opts.command}` : 'no command', err);
   if (opts.positional.length !== 1) return usage('give exactly one batch folder', err);
 
   if (opts.command === 'init') {
-    const dir = path.resolve(opts.positional[0]);
+    const dir = path.resolve(/** @type {string} */ (opts.positional[0]));
     const manifestPath = path.join(dir, 'batch.json');
     if (existsSync(manifestPath)) { err(`intake: ${manifestPath} already exists`); return 1; }
     if (!opts.values.title) return usage('init needs --title', err);
     const id = path.basename(dir).toLowerCase();
     if (!/^[a-z0-9][a-z0-9.-]*$/.test(id)) { err(`intake: the folder name ${id} is not a batch id (lower case, digits, dots, hyphens)`); return 1; }
     mkdirSync(dir, { recursive: true });
-    const manifest = scaffoldManifest({ id, title: opts.values.title, baseCommit: git(opts.values.repo || DEFAULT_REPO, ['rev-parse', '--short=10', 'HEAD']) });
+    // git answers null outside a repository; scaffoldManifest writes a missing base commit as ''.
+    const manifest = scaffoldManifest(/** @type {{ id: string, title: string, baseCommit?: string }} */ ({ id, title: opts.values.title, baseCommit: git(opts.values.repo || DEFAULT_REPO, ['rev-parse', '--short=10', 'HEAD']) }));
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
     log(`Wrote ${manifestPath}: add its sources and operations, then run validate.`);
     return 0;
@@ -98,15 +123,19 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
 
   let batch;
   try {
-    batch = loadBatch(opts.positional[0], { manifest: opts.values.manifest, repo: opts.values.repo });
+    batch = loadBatch(/** @type {string} */ (opts.positional[0]), /** @type {{ manifest?: string, repo?: string }} */ ({ manifest: opts.values.manifest, repo: opts.values.repo }));
   } catch (e) {
-    err(`intake: ${e.message}`);
+    err(`intake: ${/** @type {Error} */ (e).message}`);
     return 1;
   }
 
   if (opts.command === 'status') {
     const states = readStates(batch);
-    const targets = batch.manifest.operations?.flatMap((op) => (op.files || []).map((f) => f.to).concat(op.target ? [op.target] : [])) || [];
+    // The repository files an operation writes: copy-files' files[].to and a target (r2-tree's files are batch paths, with no .to).
+    const targets = batch.manifest.operations?.flatMap((operation) => {
+      const op = /** @type {{ files?: { to?: unknown }[], target?: unknown }} */ (operation);
+      return (op.files || []).map((f) => f.to).concat(op.target ? [op.target] : []);
+    }) || [];
     const d = drift(batch, targets.filter((t) => typeof t === 'string'));
     log(`${batch.manifest.id}: status ${batch.manifest.status}`);
     log(`  HEAD ${d.head || '?'}; base ${d.base || 'not recorded'}${d.commits !== null ? `, ${d.commits} commit(s) since` : d.base ? ' (not in this repository)' : ''}`);
@@ -181,9 +210,9 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
       const steps = buildUploadSteps(batch, { dryRun });
       if (!steps.length) { log('No upload operations in this batch.'); return 0; }
       try {
-        runSteps(steps, { cwd: batch.repo, dryRun, spawn, log });
+        runSteps(steps, /** @type {{ cwd: string, dryRun: boolean, spawn?: Spawn, log: Log }} */ ({ cwd: batch.repo, dryRun, spawn, log }));
       } catch (e) {
-        err(`intake: ${e.message}`);
+        err(`intake: ${/** @type {Error} */ (e).message}`);
         return 1;
       }
       writeState(batch, dryRun ? 'upload-dry-run' : 'upload', { exitCode: 0, steps: steps.map(formatStep) });
@@ -209,9 +238,9 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
         return 0;
       }
       try {
-        runSteps(steps, { cwd: batch.repo, dryRun: false, spawn, log });
+        runSteps(steps, /** @type {{ cwd: string, dryRun: boolean, spawn?: Spawn, log: Log }} */ ({ cwd: batch.repo, dryRun: false, spawn, log }));
       } catch (e) {
-        err(`intake: ${e.message}`);
+        err(`intake: ${/** @type {Error} */ (e).message}`);
         return 1;
       }
       writeState(batch, 'post-upload', { exitCode: 0, steps: steps.map(formatStep) });
@@ -221,7 +250,7 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
     case 'report': {
       const plan = planBatch(batch);
       const out = path.resolve(opts.values.out || path.join(batch.dir, 'REPORT.md'));
-      writeFileSync(out, renderReport(plan, batch.manifest, { manifestLabel: path.basename(batch.manifestPath), repoLabel: opts.values['repo-label'] }));
+      writeFileSync(out, renderReport(plan, batch.manifest, /** @type {{ manifestLabel: string, repoLabel?: string }} */ ({ manifestLabel: path.basename(batch.manifestPath), repoLabel: opts.values['repo-label'] })));
       log(`Wrote ${out}`);
       return 0;
     }
@@ -233,6 +262,6 @@ export function main(argv, { spawn, log = console.log, err = console.error } = {
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   const argv = process.argv.slice(2);
-  if (PLUGIN_COMMANDS.has(argv[0])) pluginMain(argv).then((code) => { process.exitCode = code; });
+  if (PLUGIN_COMMANDS.has(/** @type {string} */ (argv[0]))) pluginMain(argv).then((code) => { process.exitCode = code; });
   else process.exitCode = main(argv);
 }

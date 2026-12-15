@@ -165,5 +165,33 @@ test('the strictness the UI has reached stays', () => {
     assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, rel), 'utf8')), `${rel} silences the checker`);
   }
   const scripts = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
-  assert.equal(scripts['check:types:ui'], 'node scripts/lib/typecheck.mjs config/tsconfig.ui.json');
+  assert.equal(scripts['check:types:ui'], 'node scripts/lib/typecheck.mjs config/tsconfig.ui.json && node scripts/lib/typecheck.mjs config/tsconfig.service-workers.json');
+});
+
+// Stream w55-rf-t2a (15 Dec 2026): the site's own classic scripts joined tsconfig.ui.json (the Home
+// and About pages' scripts, the shared header's script, and the served-path shims under site/pkg/
+// and site/assets/ui/), and the root service worker joined tsconfig.service-workers.json, which has
+// the WebWorker library instead of the DOM's. Not checked, each for its reason: the vendored files
+// (the minified GSAP builds and web-vitals) and the retired apps' kill switch (the
+// test2 app's sw.js), whose bytes retired-service-worker.test.mjs pins.
+const CLASSIC_SCRIPT_DIRS = ['site/assets/pages/js', 'site/assets/site'];
+const SERVICE_WORKERS = JSON.parse(readFileSync(path.join(ROOT, 'config', 'tsconfig.service-workers.json'), 'utf8').replaceAll('"../', '"'));
+
+test('the site classic scripts and the served-path shims are checked', () => {
+  const classic = CLASSIC_SCRIPT_DIRS.flatMap((dir) => walk(dir)).filter((rel) => !rel.endsWith('.min.js'));
+  assert.ok(classic.length >= 7, `${classic.length} classic scripts found`);
+  assert.deepEqual(classic.filter((rel) => !included(rel)), [], 'a site classic script is not in tsconfig.ui.json include');
+  for (const pattern of ['site/pkg/**/*.js', 'site/pkg/**/*.mjs', 'site/assets/ui/state/machine.js']) assert.ok(CONFIG.include.includes(pattern), pattern);
+  for (const rel of classic) assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, rel), 'utf8')), `${rel} silences the checker`);
+});
+
+test('the root service worker is checked under the UI options, with the WebWorker library', () => {
+  assert.ok(SERVICE_WORKERS.include.includes('site/sw.source.js'), 'site/sw.source.js left tsconfig.service-workers.json');
+  assert.equal(SERVICE_WORKERS.extends, undefined, 'tsconfig.service-workers.json must not inherit its flags');
+  assert.deepEqual(SERVICE_WORKERS.compilerOptions.lib, ['es2023', 'webworker']);
+  for (const [flag, value] of Object.entries(CONFIG.compilerOptions)) {
+    if (['lib', 'rootDirs', 'paths'].includes(flag)) continue;
+    assert.deepEqual(SERVICE_WORKERS.compilerOptions[flag], value, `tsconfig.service-workers.json ${flag} differs from tsconfig.ui.json`);
+  }
+  assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, 'site/sw.source.js'), 'utf8')), 'site/sw.source.js silences the checker');
 });

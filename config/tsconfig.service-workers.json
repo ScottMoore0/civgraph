@@ -1,0 +1,39 @@
+{
+  "//": [
+    "Type checking of the root service worker (site/sw.source.js, which the build writes to site/sw.js with its VERSION stamped) by JSDoc and checkJs, with the same full-strict options as tsconfig.ui.json (15 Dec 2026, stream w55-rf-t2a).",
+    "It is a project of its own because a worker has the WebWorker library, not the DOM: the two declare the same globals (self, caches, fetch) differently. The WebWorker library types self as a plain WorkerGlobalScope, so the worker casts self to ServiceWorkerGlobalScope where it uses a service worker's own members.",
+    "`npm run check:types:ui` runs it after tsconfig.ui.json; ui-types.test.mjs keeps its flags on and the worker in it.",
+    "Not here: the retired apps' kill switch (the sw.js of the retired test2 app and its copy in the retired renderer's folder). Its bytes are pinned by SHA-256 (retired-service-worker.test.mjs) because a browser compares a worker byte for byte, so typing it would change what every browser that still holds a retired worker compares."
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "lib": ["es2023", "webworker"],
+    "types": [],
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": true,
+    "strictBuiltinIteratorReturn": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "useUnknownInCatchVariables": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
+  "include": ["../site/sw.source.js"]
+}

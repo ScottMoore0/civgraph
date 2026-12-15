@@ -76,7 +76,7 @@ async function main() {
     if (!origin || !a['election']) throw new Error('--file <document>, or --origin <server> --election <key>');
     const res = await fetch(`${origin}/_api/elections-preview/live?e=${encodeURIComponent(a['election'])}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    doc = (await res.json()).election;
+    doc = /** @type {{ election: LiveElection }} */ (await res.json()).election;
   }
   const out = a['out'] || path.join('tmp', 'live-freeze', `${doc.key}.json`);
   const archive = frozenArchive(doc, new Date().toISOString());

@@ -38,9 +38,10 @@ const SERIAL_ONLY = new Set([
 ]);
 
 const args = process.argv.slice(2);
-const listArg = (name) => {
+const listArg = (/** @type {string} */ name) => {
   const index = args.indexOf(name);
-  return index >= 0 && args[index + 1] ? args[index + 1].split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const value = args[index + 1];
+  return index >= 0 && value ? value.split(',').map((s) => s.trim()).filter(Boolean) : [];
 };
 const serial = args.includes('--serial');
 const jobsArg = Number(listArg('--jobs')[0]);
@@ -51,7 +52,7 @@ const only = listArg('--only');
 const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
 let steps = only.length
   ? only
-  : [...scripts.check.split('&&').map((s) => s.trim().replace(/^npm run (-s )?/, '')), 'check:test2'];
+  : [...scripts.check.split('&&').map((/** @type {string} */ s) => s.trim().replace(/^npm run (-s )?/, '')), 'check:test2'];
 steps = steps.filter((step) => !skip.has(step));
 for (const step of steps) {
   if (!scripts[step]) {
@@ -85,6 +86,11 @@ const lastTimings = existsSync(TIMINGS) ? JSON.parse(readFileSync(TIMINGS, 'utf8
 if (!serial) steps.sort((a, b) => (lastTimings[b] || 0) - (lastTimings[a] || 0));
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+/** @typedef {{ step: string, code: number | null, output: string, seconds: number }} StepResult */
+/**
+ * @param {string} step
+ * @returns {Promise<StepResult>}
+ */
 function runStep(step) {
   return new Promise((resolve) => {
     const started = Date.now();
@@ -96,12 +102,17 @@ function runStep(step) {
   });
 }
 
+/**
+ * @param {string[]} list
+ * @param {number} width
+ */
 async function pool(list, width) {
+  /** @type {StepResult[]} */
   const results = [];
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(width, list.length) }, async () => {
     while (next < list.length) {
-      const step = list[next++];
+      const step = /** @type {string} */ (list[next++]);
       const result = await runStep(step);
       results.push(result);
       console.log(`${result.code === 0 ? 'ok  ' : 'FAIL'} ${result.seconds.toFixed(1).padStart(6)}s  ${step}`);
@@ -128,7 +139,7 @@ for (const result of failed) {
   const lines = result.output.trim().split(/\r?\n/);
   // node --test names every failing test on a ✖ line; the tail below shows only the last
   // failure's detail, so a step with several failures names them all first.
-  const failing = [...new Set(lines.filter((line) => /^\s*✖ (?!failing tests:)/.test(line)).map((line) => line.trim()))];
+  const failing = [...new Set(lines.filter((/** @type {string} */ line) => /^\s*✖ (?!failing tests:)/.test(line)).map((/** @type {string} */ line) => line.trim()))];
   if (failing.length > 1) console.log(`${failing.length} failing:\n${failing.slice(0, 40).join('\n')}\n...`);
   console.log(lines.slice(-25).join('\n'));
 }

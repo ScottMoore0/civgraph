@@ -54,11 +54,16 @@ const ALL_CACHES = [STATIC_CACHE, RUNTIME_CACHE, TILE_CACHE];
 // inline; tests/unit/service-worker-lifecycle.test.mjs builds it with defineMachine and checks
 // that lifecycleMove() agrees with the helper's semantics.
 const LIFECYCLE_TRANSITIONS = { parsed: ['installing', 'activating'], installing: ['installed'], installed: ['activating'], activating: ['active'], active: [] };
+/** @typedef {keyof typeof LIFECYCLE_TRANSITIONS} LifecycleState */
+/** @type {LifecycleState} */
 let lifecycleState = 'parsed';
 
-/** Enter `next`; a move the table does not list is warned about, then taken (the platform decides). */
+/**
+ * Enter `next`; a move the table does not list is warned about, then taken (the platform decides).
+ * @param {LifecycleState} next
+ */
 function lifecycleMove(next) {
-  const allowed = LIFECYCLE_TRANSITIONS[lifecycleState] || [];
+  const allowed = /** @type {readonly string[]} */ (LIFECYCLE_TRANSITIONS[lifecycleState] || []);
   if (allowed.indexOf(next) === -1) console.warn(`service worker lifecycle: ${lifecycleState} -> ${next} is not a transition`);
   lifecycleState = next;
   return lifecycleState;
@@ -73,6 +78,7 @@ const ACTIVATION_POLICY = { skipWaitingOnInstall: true, claimOnActivate: true };
  * A cache's standing against this VERSION: `current` (STATIC_CACHE or RUNTIME_CACHE), `retired`
  * (a root or legacy prefix under another version: deleted at activate) or `foreign` (another
  * worker's, such as the retired apps' kill switch: never touched).
+ * @param {string} name
  */
 function cacheVersionOf(name) {
   if (ALL_CACHES.includes(name)) return 'current';
@@ -136,7 +142,12 @@ const NEVER_CACHE_PATTERNS = [
   /\/_api\/(?:auth|contributions|rum)(?:[/?#]|$)/
 ];
 
-self.addEventListener('install', (event) => {
+// The worker's global scope. This classic worker script is checked with the WebWorker library
+// (config/tsconfig.service-workers.json), whose `self` is a plain WorkerGlobalScope, so each use of
+// a service worker's own members (its events, skipWaiting, clients, registration) names the scope.
+/** @typedef {ServiceWorkerGlobalScope} ServiceWorkerScope */
+
+/** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).addEventListener('install', (event) => {
   lifecycleMove('installing');
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC_CACHE);
@@ -148,27 +159,27 @@ self.addEventListener('install', (event) => {
         // Install should not fail because the shell could not be warmed.
       }
     }));
-    if (ACTIVATION_POLICY.skipWaitingOnInstall) await self.skipWaiting();
+    if (ACTIVATION_POLICY.skipWaitingOnInstall) await /** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).skipWaiting();
     lifecycleMove('installed');
   })());
 });
 
-self.addEventListener('activate', (event) => {
+/** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).addEventListener('activate', (event) => {
   lifecycleMove('activating');
   event.waitUntil((async () => {
     const names = await caches.keys();
     await Promise.all(names
       .filter((name) => cacheVersionOf(name) === 'retired')
       .map((name) => caches.delete(name)));
-    if (ACTIVATION_POLICY.claimOnActivate) await self.clients.claim();
+    if (ACTIVATION_POLICY.claimOnActivate) await /** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).clients.claim();
     lifecycleMove('active');
   })());
 });
 
-self.addEventListener('message', (event) => {
+/** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).addEventListener('message', (event) => {
   const type = event.data?.type || event.data;
   if (type === 'SKIP_WAITING') {
-    event.waitUntil(self.skipWaiting());
+    event.waitUntil(/** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).skipWaiting());
   } else if (type === 'TEST2_SW_STATUS') {
     event.waitUntil(statusPayload().then((status) => {
       event.ports?.[0]?.postMessage?.(status);
@@ -180,7 +191,7 @@ self.addEventListener('message', (event) => {
   }
 });
 
-self.addEventListener('fetch', (event) => {
+/** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || request.headers.has('range')) return;
 
@@ -223,18 +234,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHE));
+  // With nothing cached and the network down this resolves to undefined, which the browser
+  // answers as a network error.
+  event.respondWith(/** @type {Promise<Response>} */ (staleWhileRevalidate(request, RUNTIME_CACHE)));
 });
 
+/** @param {URL} url */
 function shouldNeverCache(url) {
   const value = `${url.pathname}${url.search}`;
   return NEVER_CACHE_PATTERNS.some((pattern) => pattern.test(value));
 }
 
+/** @param {URL} url @param {string[]} paths */
 function matchesPath(url, paths) {
   return paths.some((path) => url.pathname === path || url.pathname.startsWith(path));
 }
 
+/** @param {URL} url */
 function isRuntimeJson(url) {
   // Catalogue and discovery JSON must be network-first, because it is regenerated on
   // every data change while the app bundle stays put.
@@ -261,6 +277,7 @@ function isRuntimeJson(url) {
   );
 }
 
+/** @param {URL} url */
 function isTileUrl(url) {
   return url.hostname.endsWith('.tile.openstreetmap.org') || url.hostname === 'tile.openstreetmap.org'
     || url.hostname === 'tile.openstreetmap.de';
@@ -271,6 +288,8 @@ function isTileUrl(url) {
  * max-age (less any Age), else Expires (less Date, or the time it was fetched); 0 when it must not
  * be kept here (no-store, no-cache, max-age=0, an Expires in the past, or no lifetime given).
  * Pure: the unit test reads it from this file.
+ * @param {Headers} headers
+ * @param {number} fetchedAt
  */
 function tileLifetimeSeconds(headers, fetchedAt) {
   const cacheControl = String(headers.get('cache-control') || '').toLowerCase();
@@ -284,7 +303,11 @@ function tileLifetimeSeconds(headers, fetchedAt) {
   return Math.max(0, Math.floor((expires - (Number.isFinite(date) ? date : fetchedAt)) / 1000));
 }
 
-/** Whether a kept tile is still fresh at `now` (ms); a copy without the stamp is not. */
+/**
+ * Whether a kept tile is still fresh at `now` (ms); a copy without the stamp is not.
+ * @param {Response} response
+ * @param {number} now
+ */
 function tileIsFresh(response, now) {
   const expires = Number(response?.headers?.get(TILE_EXPIRES_HEADER));
   return Number.isFinite(expires) && expires > now;
@@ -294,6 +317,7 @@ function tileIsFresh(response, now) {
  * A base map tile: the kept copy while it is fresh, else the network (through the browser's HTTP
  * cache, which revalidates). The network's answer is kept while its headers allow; an expired
  * copy is dropped, and never served when the network fails.
+ * @param {Request} request
  */
 async function tileWhileFresh(request) {
   const cache = await caches.open(TILE_CACHE);
@@ -315,7 +339,13 @@ async function tileWhileFresh(request) {
   return response;
 }
 
-/** Keep a tile answer with its expiry stamped on, or drop the old copy when it may not be kept. */
+/**
+ * Keep a tile answer with its expiry stamped on, or drop the old copy when it may not be kept.
+ * @param {Cache} cache
+ * @param {Request} request
+ * @param {Response} response
+ * @param {number} now
+ */
 async function keepTile(cache, request, response, now) {
   const lifetime = response && response.ok && response.type !== 'opaque' ? tileLifetimeSeconds(response.headers, now) : 0;
   const contentLength = Number(response?.headers?.get('content-length') || 0);
@@ -332,11 +362,14 @@ async function keepTile(cache, request, response, now) {
 /**
  * At most MAX_TILE_ENTRIES kept tiles. Past the cap the cache is cut to TILE_TRIM_TO of it, so the
  * scan runs once in many writes, not on each: expired tiles go first, then the oldest.
+ * @param {Cache} cache
+ * @param {number} now
  */
 async function trimTileCache(cache, now) {
   const keys = await cache.keys();
   if (keys.length <= MAX_TILE_ENTRIES) return;
   const target = Math.floor(MAX_TILE_ENTRIES * TILE_TRIM_TO);
+  /** @type {Request[]} */
   const expired = [];
   for (const key of keys) {
     const kept = await cache.match(key);
@@ -348,6 +381,7 @@ async function trimTileCache(cache, now) {
   if (over > 0) await Promise.all(left.slice(0, over).map((key) => cache.delete(key)));
 }
 
+/** @param {Request} request @param {string} cacheName @param {number} maxEntries */
 async function cacheFirstWithCap(request, cacheName, maxEntries) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request, { ignoreSearch: false });
@@ -371,6 +405,7 @@ async function cacheFirstWithCap(request, cacheName, maxEntries) {
  * A NAVIGATION gets the real offline page. Anything else -- a tile, a JSON shard, a
  * bundle -- gets a plain 503, because handing HTML to code expecting JSON turns a clear
  * network failure into a parse error somewhere further away.
+ * @param {Request} request
  */
 async function offlineResponse(request) {
   if (request.mode === 'navigate') {
@@ -387,6 +422,7 @@ async function offlineResponse(request) {
   return new Response('Offline', { status: 503, statusText: 'Offline' });
 }
 
+/** @param {Request} request @param {string} cacheName */
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
@@ -404,6 +440,7 @@ async function networkFirst(request, cacheName) {
   }
 }
 
+/** @param {Request} request @param {string} cacheName */
 async function staleWhileRevalidate(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request, { ignoreSearch: false });
@@ -414,6 +451,7 @@ async function staleWhileRevalidate(request, cacheName) {
   return cached || networkPromise;
 }
 
+/** @param {Cache} cache @param {Request} request @param {Response} response @param {number} maxEntries */
 async function safePut(cache, request, response, maxEntries) {
   if (!response || (!response.ok && response.type !== 'opaque')) return;
   const contentLength = Number(response.headers.get('content-length') || 0);
@@ -422,6 +460,7 @@ async function safePut(cache, request, response, maxEntries) {
   await enforceCacheBudget(cache, maxEntries);
 }
 
+/** @param {Cache} cache @param {number} maxEntries */
 async function enforceCacheBudget(cache, maxEntries) {
   const keys = await cache.keys();
   const estimate = await storageEstimate();
@@ -434,13 +473,14 @@ async function enforceCacheBudget(cache, maxEntries) {
 
 async function statusPayload() {
   const names = await caches.keys();
+  /** @type {Record<string, number>} */
   const cacheEntries = {};
   for (const name of names.filter((item) => ALL_CACHES.includes(item))) {
     cacheEntries[name] = (await caches.open(name).then((cache) => cache.keys())).length;
   }
   return {
     version: VERSION,
-    scope: self.registration.scope,
+    scope: /** @type {ServiceWorkerScope} */ (/** @type {unknown} */ (self)).registration.scope,
     caches: cacheEntries,
     storage: await storageEstimate()
   };

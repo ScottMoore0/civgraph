@@ -35,7 +35,10 @@ import { makeShadow, removeShadow } from '../lib/node-modules-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** The builds CI runs before the checks, in order. Keep in step with .github/workflows/ci.yml. */
+/**
+ * The builds CI runs before the checks, in order. Keep in step with .github/workflows/ci.yml.
+ * @type {[string, string[]][]}
+ */
 export const BUILD_STEPS = [
   ['npm', ['run', 'build']],
   // The records database (data design phase 2): the election, Browse and graph trees the
@@ -45,7 +48,16 @@ export const BUILD_STEPS = [
   ['npm', ['run', 'records:check']],
 ];
 
+/**
+ * @typedef {{ keep: boolean, build: boolean, inPlace: boolean, passthrough: string[] }} CleanOptions
+ */
+
+/**
+ * @param {string[]} argv
+ * @returns {CleanOptions}
+ */
 export function parseArgs(argv) {
+  /** @type {CleanOptions} */
   const opts = { keep: false, build: true, inPlace: false, passthrough: [] };
   for (const a of argv) {
     if (a === '--keep') opts.keep = true;
@@ -56,7 +68,11 @@ export function parseArgs(argv) {
   return opts;
 }
 
-/** What a commit would contain: tracked plus untracked-but-not-ignored paths that exist. */
+/**
+ * What a commit would contain: tracked plus untracked-but-not-ignored paths that exist.
+ * @param {string} root
+ * @returns {string[]}
+ */
 export function listExportFiles(root) {
   const res = spawnSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: root, encoding: 'buffer', maxBuffer: 1 << 28 });
   if (res.status !== 0) throw new Error(`git ls-files failed: ${res.stderr}`);
@@ -65,6 +81,11 @@ export function listExportFiles(root) {
     .filter((rel) => existsSync(path.join(root, rel)));
 }
 
+/**
+ * @param {string} root
+ * @param {string} dest
+ * @param {string[]} files
+ */
 export function exportTree(root, dest, files) {
   for (const rel of files) {
     const target = path.join(dest, rel);
@@ -78,9 +99,10 @@ export function exportTree(root, dest, files) {
  * checkout is: records:build hashes its inputs with git ls-files and records the commit, and
  * check:pages-assets (scripts/build/site.mjs) asks git which files are tracked. Without this every git call in
  * the chain fails with "not a git repository" (exit 128), which CI never sees.
+ * @param {string} dest
  */
 export function initExportRepo(dest) {
-  const git = (gitArgs) => {
+  const git = (/** @type {string[]} */ gitArgs) => {
     const res = spawnSync('git', gitArgs, { cwd: dest, encoding: 'utf8', maxBuffer: 1 << 26 });
     if (res.status !== 0) throw new Error(`git ${gitArgs.join(' ')} failed in the export: ${res.stderr}`);
   };
@@ -110,6 +132,11 @@ export function unlinkNodeModules(link) {
   if (existsSync(link)) throw new Error(`${link} is still there after unlinking`);
 }
 
+/**
+ * @param {string} cmd
+ * @param {string[]} args
+ * @param {string} cwd
+ */
 function run(cmd, args, cwd) {
   const shown = `${cmd} ${args.join(' ')}`;
   console.log(`\n$ ${shown}`);
@@ -117,7 +144,11 @@ function run(cmd, args, cwd) {
   return res.status === 0;
 }
 
-/** Steps 3: the builds, then the offline checks, in `cwd`. */
+/**
+ * Steps 3: the builds, then the offline checks, in `cwd`.
+ * @param {string} cwd
+ * @param {CleanOptions} opts
+ */
 function buildAndCheck(cwd, opts) {
   if (opts.build) {
     for (const [cmd, args] of BUILD_STEPS) if (!run(cmd, args, cwd)) return false;

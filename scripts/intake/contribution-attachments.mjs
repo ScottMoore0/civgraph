@@ -46,6 +46,14 @@ const KV_BINDING = 'CIVGRAPH_CONTRIBUTION_QUEUE';
 const MAX_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB: boundary archives get large
 const IS_WINDOWS = process.platform === 'win32';
 
+/**
+ * @typedef {{ submissionId: string, title: string, url: string, id: string | null }} Target  one Drive link of a submission
+ * @typedef {{ ok: true, source: string, name: string | null, mimeType: string | null, bytes: number | null, md5: string | null, needsConfirm?: boolean }} DriveFile
+ * @typedef {DriveFile | { ok: false, error: string }} DriveMeta
+ * @typedef {Target & { id: string, ok: true, meta: DriveFile }} ReachableTarget
+ * @typedef {ReachableTarget | (Target & { ok: false, error: string })} TargetResult
+ */
+
 const argv = process.argv.slice(2);
 const PROBE = argv.includes('--probe');
 const FETCH = argv.includes('--fetch');
@@ -57,13 +65,17 @@ function loadEnvLocal() {
   if (!existsSync('.env.local')) return;
   for (const line of readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
     const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (match && !process.env[match[1]]) process.env[match[1]] = match[2].replace(/^["']|["']$/g, '');
+    if (match && !process.env[/** @type {string} */ (match[1])]) process.env[/** @type {string} */ (match[1])] = /** @type {string} */ (match[2]).replace(/^["']|["']$/g, '');
   }
 }
 loadEnvLocal();
-const API_KEY = process.env.GOOGLE_API_KEY || process.env.GOOGLE_DRIVE_API_KEY || null;
+const API_KEY = process.env['GOOGLE_API_KEY'] || process.env['GOOGLE_DRIVE_API_KEY'] || null;
 
-/** Every Drive URL shape seen in the wild reduces to one file id. */
+/**
+ * Every Drive URL shape seen in the wild reduces to one file id.
+ * @param {unknown} url
+ * @returns {string | null}
+ */
 export function driveFileId(url) {
   const value = String(url || '');
   if (!/(^|\.)google\.com/.test(value)) return null;
@@ -75,7 +87,7 @@ export function driveFileId(url) {
   ];
   for (const pattern of patterns) {
     const found = value.match(pattern);
-    if (found) return found[1];
+    if (found) return /** @type {string} */ (found[1]);
   }
   return null;
 }
@@ -85,6 +97,7 @@ export function driveFileId(url) {
 // never one of these, so treat them as a mistake rather than converting silently.
 const GOOGLE_NATIVE = /^application\/vnd\.google-apps\./;
 
+/** @param {string[]} args @returns {string} */
 function wrangler(args) {
   return execFileSync(IS_WINDOWS ? 'npx.cmd' : 'npx', ['wrangler', ...args], {
     encoding: 'utf8',
@@ -93,10 +106,14 @@ function wrangler(args) {
   });
 }
 
+/** @returns {Target[]} */
 function pendingSubmissions() {
+  /** @type {{ name: string }[]} */
   const keys = JSON.parse(wrangler(['kv', 'key', 'list', '--binding', KV_BINDING, '--prefix', 'submissions/', '--remote']));
+  /** @type {Target[]} */
   const out = [];
   for (const key of keys) {
+    /** @type {{ id: string, status?: string, title?: string, mapRequest?: { title?: string }, sourceUrls?: string[] }} */
     const record = JSON.parse(wrangler(['kv', 'key', 'get', key.name, '--binding', KV_BINDING, '--remote']));
     if (record.status === 'rejected') continue;
     for (const url of record.sourceUrls || []) {
@@ -109,13 +126,14 @@ function pendingSubmissions() {
 
 // --- metadata ---------------------------------------------------------------
 
+/** @param {string} id @returns {Promise<DriveMeta>} */
 async function metadataViaApi(id) {
   const url = `https://www.googleapis.com/drive/v3/files/${id}?fields=name,mimeType,size,md5Checksum&key=${API_KEY}`;
   const response = await fetch(url);
   if (!response.ok) {
     return { ok: false, error: `Drive API ${response.status}: ${(await response.text()).slice(0, 160)}` };
   }
-  const meta = await response.json();
+  const meta = /** @type {{ name: string, mimeType: string, size?: string, md5Checksum?: string }} */ (await response.json());
   return {
     ok: true,
     source: 'drive-api',
@@ -133,6 +151,8 @@ async function metadataViaApi(id) {
  * size in Content-Range, without transferring the file. If Google answers with
  * HTML it is the interstitial, which still proves the file exists and is shared
  * -- it just means the download needs the confirm step.
+ * @param {string} id
+ * @returns {Promise<DriveMeta>}
  */
 async function metadataViaPublic(id) {
   const response = await fetch(`https://drive.google.com/uc?export=download&id=${id}`, {
@@ -153,23 +173,25 @@ async function metadataViaPublic(id) {
   return {
     ok: true,
     source: 'public',
-    name: nameMatch ? decodeURIComponent(nameMatch[1]) : null,
+    name: nameMatch ? decodeURIComponent(/** @type {string} */ (nameMatch[1])) : null,
     mimeType: type || null,
     bytes: total ? Number(total[1]) : null,
     md5: null,
   };
 }
 
-const getMetadata = (id) => (API_KEY ? metadataViaApi(id) : metadataViaPublic(id));
+const getMetadata = (/** @type {string} */ id) => (API_KEY ? metadataViaApi(id) : metadataViaPublic(id));
 
 // --- download ---------------------------------------------------------------
 
+/** @param {string} id */
 async function downloadViaApi(id) {
   const response = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${API_KEY}`);
   if (!response.ok) throw new Error(`Drive API ${response.status}`);
   return { buffer: Buffer.from(await response.arrayBuffer()), type: response.headers.get('content-type') || '' };
 }
 
+/** @param {string} id */
 async function downloadViaPublic(id) {
   let response = await fetch(`https://drive.google.com/uc?export=download&id=${id}`, { redirect: 'follow' });
   let type = response.headers.get('content-type') || '';
@@ -196,7 +218,7 @@ async function downloadViaPublic(id) {
   return { buffer: Buffer.from(await response.arrayBuffer()), type };
 }
 
-const download = (id) => (API_KEY ? downloadViaApi(id) : downloadViaPublic(id));
+const download = (/** @type {string} */ id) => (API_KEY ? downloadViaApi(id) : downloadViaPublic(id));
 
 /**
  * Is this the file, or a page that merely returned 200?
@@ -204,6 +226,8 @@ const download = (id) => (API_KEY ? downloadViaApi(id) : downloadViaPublic(id));
  * Magic bytes, not the filename. The keyless path's characteristic failure is an
  * HTML page saved as an archive, and only the leading bytes can tell.
  * @typedef {'zip' | 'json/geojson' | 'pdf' | 'binary'} PayloadKind  derived from the magic bytes (R7: a derived kind)
+ * @param {Buffer} buffer
+ * @param {string} type
  */
 function inspectPayload(buffer, type) {
   const head = buffer.subarray(0, 5).toString('latin1');
@@ -233,6 +257,7 @@ async function main() {
     ? 'Using the Drive API (GOOGLE_API_KEY found).'
     : 'No GOOGLE_API_KEY set — using the public endpoint. Set one in .env.local for checksums and robustness.');
 
+  /** @type {Target[]} */
   const targets = EXPLICIT_URLS
     ? EXPLICIT_URLS.map((url) => ({ submissionId: '(cli)', title: '(cli)', url, id: driveFileId(url) }))
     : pendingSubmissions();
@@ -243,6 +268,7 @@ async function main() {
   }
 
   console.log(`\n${targets.length} Drive link(s) across the queue:\n`);
+  /** @type {TargetResult[]} */
   const results = [];
 
   for (const target of targets) {
@@ -251,11 +277,12 @@ async function main() {
       results.push({ ...target, ok: false, error: 'could not extract a file id' });
       continue;
     }
+    /** @type {DriveMeta} */
     let meta;
     try {
       meta = await getMetadata(target.id);
     } catch (error) {
-      meta = { ok: false, error: error.message };
+      meta = { ok: false, error: /** @type {Error} */ (error).message };
     }
 
     if (!meta.ok) {
@@ -274,7 +301,7 @@ async function main() {
     console.log(`  OK           ${target.title}`);
     console.log(`               ${meta.name || '(filename not disclosed until download)'}  ${size}${note}`);
     console.log(`               id=${target.id}  via=${meta.source}${meta.md5 ? `  md5=${meta.md5}` : ''}`);
-    results.push({ ...target, ok: true, meta });
+    results.push(/** @type {ReachableTarget} */ ({ ...target, ok: true, meta }));
   }
 
   if (PROBE) {
@@ -285,7 +312,7 @@ async function main() {
 
   mkdirSync(QUARANTINE, { recursive: true });
   console.log('');
-  for (const result of results.filter((r) => r.ok)) {
+  for (const result of results.filter(/** @type {(r: TargetResult) => r is ReachableTarget} */ ((r) => r.ok))) {
     process.stdout.write(`  fetching ${result.id} ... `);
     try {
       const { buffer, type } = await download(result.id);
@@ -310,7 +337,7 @@ async function main() {
       }, null, 2)}\n`);
       console.log(`${(buffer.length / 1048576).toFixed(1)} MB ${verdict.kind}, sha256 ${sha256.slice(0, 12)}`);
     } catch (error) {
-      console.log(`FAILED: ${error.message}`);
+      console.log(`FAILED: ${/** @type {Error} */ (error).message}`);
     }
   }
   console.log(`\nWritten to ${QUARANTINE}/ — quarantine only, gitignored, not served anywhere.`);

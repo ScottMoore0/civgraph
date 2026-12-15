@@ -100,7 +100,6 @@ const grid = wb.Sheets['By Council Area'];
 const list = wb.Sheets['List'];
 if (!grid || !list) throw new Error(`expected tabs "By Council Area" and "List", found ${wb.SheetNames.join(', ')}`);
 const gridCells = cellsOf(grid);
-const at = new Map(gridCells.map((c) => [c.cell, c]));
 /** @type {Map<number, string>} */
 const yearOfRow = new Map(gridCells.filter((c) => c.col === 'A' && c.row > 1).map((c) => [c.row, c.text]));
 const councils = gridCells.filter((c) => c.row === 1 && c.col !== 'A').map((c) => ({ col: c.col, council: c.text }));

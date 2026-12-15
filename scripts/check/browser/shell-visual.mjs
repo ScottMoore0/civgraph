@@ -1,5 +1,11 @@
 #!/usr/bin/env node
 import { chromium } from '@playwright/test';
+/** @typedef {import('@playwright/test').Page} Page */
+/**
+ * What the page callback reads through window: the /test2 runtime's metadata hook. It runs in
+ * the browser, so it casts window to this shape.
+ * @typedef {{ __civgraphTest2?: { metadataService?: { layers?: unknown[] } } }} ShellWindow
+ */
 import { spawn } from 'node:child_process';
 
 const PORT = 5052;
@@ -30,7 +36,7 @@ try {
   const main = await measure(page);
 
   await page.goto(`${BASE}/test2/`);
-  await page.waitForFunction(() => window.__civgraphTest2?.metadataService?.layers?.length);
+  await page.waitForFunction(() => /** @type {ShellWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2?.metadataService?.layers?.length);
   await page.waitForSelector('#catalogueFlatView table tr');
   await page.waitForSelector('#map canvas');
   const test2 = await measure(page);
@@ -53,6 +59,7 @@ try {
   server.kill();
 }
 
+/** @param {Page} page */
 async function measure(page) {
   return page.evaluate(() => {
     const header = document.querySelector('.app-header')?.getBoundingClientRect();

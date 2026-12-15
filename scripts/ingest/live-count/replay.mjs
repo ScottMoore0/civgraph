@@ -15,6 +15,12 @@
  */
 import { replayEvents, setupFromBundle } from '@civgraph/core/live-count.mjs';
 
+/**
+ * The parts of an archived election bundle (the records API's format=bundle) this reads.
+ * @typedef {{ key: string, displayTitle?: string | null, bodySlug?: string | null, layerId?: string | null,
+ *   results?: import('@civgraph/core/live-count.mjs').BundleContest[] | null, previousKey?: string | null }} ArchivedBundle
+ */
+
 /** @param {string[]} argv */
 function args(argv) {
   /** @type {Record<string, string>} */
@@ -39,17 +45,18 @@ if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) {
 }
 const key = String(a['key'] || `rehearsal-${archived}`).replace(/[^a-z0-9_-]/g, '-').slice(0, 120);
 const every = Math.max(0, Number(a['every'] ?? 1));
-const bundleOf = async (/** @type {string} */ k) => {
+/** @param {string} k @returns {Promise<ArchivedBundle>} */
+const bundleOf = async (k) => {
   const res = await fetch(`${origin}/_api/elections?key=${encodeURIComponent(k)}&format=bundle&lite=1`);
   if (!res.ok) throw new Error(`${k}: HTTP ${res.status}`);
-  return res.json();
+  return /** @type {Promise<ArchivedBundle>} */ (res.json());
 };
 const bundle = await bundleOf(archived);
 const previous = bundle.previousKey ? await bundleOf(bundle.previousKey).catch(() => null) : null;
 let version = 0;
 const post = async (/** @type {unknown[]} */ events) => {
   const res = await fetch(`${origin}/_api/contributions/live-count`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ election: key, version, events }) });
-  const body = await res.json();
+  const body = /** @type {{ error?: string, version: number }} */ (await res.json());
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${body.error}`);
   version = body.version;
 };
