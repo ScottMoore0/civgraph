@@ -368,7 +368,9 @@ export function electionBody(page, { canonical, links } = {}) {
     const cardRefs = citeCard();
     const title = overall ? `Overall results – ${election.title || election.key}` : election.title || election.key;
     const seats = Number(card?.totals?.seats) || contests.reduce((n, k) => n + (Number(k.seatsTotal) || 0), 0);
-    const electorate = contests.length && contests.every((k) => Number(k.electorate) > 0) ? contests.reduce((n, k) => n + Number(k.electorate), 0) : 0;
+    // The 1996 Forum's regional list is the whole electorate again: it is not added twice.
+    const polled = contests.filter((k) => k.slug !== 'regional-list');
+    const electorate = polled.length && polled.every((k) => Number(k.electorate) > 0) ? polled.reduce((n, k) => n + Number(k.electorate), 0) : 0;
     const header = recordHeader({ kicker: overall ? 'Overall results' : 'Election', title, actions });
     nav = prevNext({ label: 'Elections of this body', previous: navLink(page.previous), next: navLink(page.next) });
     const box = infobox({

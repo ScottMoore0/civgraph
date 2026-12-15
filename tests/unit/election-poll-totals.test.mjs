@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { papersAreVotes, pollOfResults, withCompletePoll } from '@civgraph/core/election-poll.mjs';
+import { buildEntityIndex } from '@civgraph/core/election-domain.mjs';
+import { papersAreVotes, pollCountedResults, pollOfResults, withCompletePoll } from '@civgraph/core/election-poll.mjs';
 import { electionTurnout } from '@civgraph/core/turnout.mjs';
 import { buildCouncilSummary } from '@civgraph/map/election/results-model.mjs';
 import { overallPoll } from '@civgraph/map/election/party-tables-methods.js';
@@ -57,10 +58,47 @@ test('a total poll that cannot be a count of papers is no total: below the valid
   assert.equal(pollOfResults([contest({ votingSystem: 'block-vote', validPoll: 150, totalPoll: 150 })]).totalPoll, null);
 });
 
-test('the raw totals stand where no contest has votes, or they give no valid poll (a petition, the Forum)', () => {
+test('the raw totals stand where no contest has votes, or they give no valid poll (a petition)', () => {
   const petition = { ...raw, validPoll: 0 };
   assert.equal(withCompletePoll(petition, [contest({})]), petition);
   assert.equal(withCompletePoll(raw, [{ validPoll: null, totalPoll: 7090, electorate: 75428 }]), raw);
+});
+
+// The 1996 Forum (w55-carried): 18 five-seat constituencies and a 20-seat regional pool whose list
+// votes are the same ballots again. Its raw files are party lists with no count rows, so the raw sums
+// were all 0, and the map, the API and the bundle showed 0 seats and no votes.
+const forumContest = (/** @type {Record<string, unknown>} */ o) => ({
+  validPoll: 40000, totalPoll: 40100, spoiled: 100, electorate: 65000, seatsTotal: 5, votingSystem: 'party-list-dhondt',
+  forum: { totals: { is_regional_listing: false } }, ...o,
+});
+const forumResults = () => [
+  ...Array.from({ length: 18 }, () => forumContest({})),
+  forumContest({ validPoll: 720000, totalPoll: 721800, spoiled: 1800, electorate: 1170000, seatsTotal: 20, forum: { totals: { is_regional_listing: true } } }),
+];
+
+test('the 1996 Forum: 110 seats, and its poll counted once, the regional pool left out', () => {
+  const zero = { validPoll: 0, totalPoll: 0, totalElectorate: 0, totalSpoiled: 0, totalSeats: 0 };
+  const totals = withCompletePoll(zero, forumResults());
+  assert.equal(totals.totalSeats, 110);
+  assert.equal(totals.validPoll, 720000);
+  assert.equal(totals.totalPoll, 721800);
+  assert.equal(totals.totalElectorate, 1170000);
+  assert.equal(totals.totalSpoiled, 1800);
+  // The table's turnout is the constituencies' poll over their electorate, once.
+  assert.equal(pollOfResults(forumResults()).overall?.pct, (100 * 721800) / 1170000);
+  assert.equal(pollCountedResults(forumResults()).length, 18);
+});
+
+test("the Forum's seats on file stand; an election without a regional pool is as before", () => {
+  assert.equal(withCompletePoll({ validPoll: 0, totalPoll: 0, totalElectorate: 0, totalSpoiled: 0, totalSeats: 110 }, forumResults()).totalSeats, 110);
+  const plain = [contest({}), contest({})];
+  assert.deepEqual(withCompletePoll(raw, plain), { ...raw, validPoll: 200, totalPoll: 204, totalElectorate: 400, totalSpoiled: 4 });
+  assert.equal(pollCountedResults(plain).length, 2);
+});
+
+test("the Forum's entity index adds up its valid votes once", () => {
+  const index = buildEntityIndex(/** @type {any} */ (forumResults().map((r) => ({ ...r, candidates: [] }))));
+  assert.equal(index.totalValid, 720000);
 });
 
 test('a table: a null total is unknown, a missing one is added up from its contests', () => {
