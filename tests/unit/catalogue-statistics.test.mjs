@@ -33,9 +33,9 @@ test('a topic in both jurisdictions is one card, each map saying which', () => {
   assert.deepEqual(homes.members.map((id) => homes.labels[id]), ['NI 2021, by ward', 'ROI 2022, by county']);
 });
 
-test('a new topic gets a card under the heading of its theme; hidden statistics get none', () => {
+test('a new topic gets a card under the heading of its theme, after the statistics the heading lists; hidden statistics get none', () => {
   const src = source();
-  src.subjects[1].themes = [{ id: 'homes', name: 'Homes and travel', themes: ['housing', 'travel'], topics: ['travel'] }, { id: 'people', name: 'People', themes: ['population'] }, { id: 'none', name: 'Nothing', themes: ['none'] }];
+  src.subjects[1].themes = [{ id: 'homes', name: 'Homes and travel', themes: ['housing', 'travel'], statistics: [{ name: 'Label of travel', rows: ['census-statistics-travel'] }] }, { id: 'people', name: 'People', themes: ['population'] }, { id: 'none', name: 'Nothing', themes: ['none'] }];
   const out = withStatistics(src, [people, stat('a', 'homes'), stat('t', 'travel', { theme: 'travel' }), stat('m', 'migrants', { theme: 'population', period: '2011–2021', year: undefined }), stat('z', 'zoo', { theme: 'animals' }), stat('off', 'x'), stat('h', 'y', { hidden: true })]);
   assert.deepEqual(out.subjects[1].themes, [
     { id: 'homes', name: 'Homes and travel', series: ['census-statistics-travel', 'census-statistics-homes'] },
@@ -73,4 +73,49 @@ test('a curated card names its subject and takes in the topics of other censuses
   assert.deepEqual([card.name, card.members, card.aliases, card.pick], ['Population', ['p', 'a'], ['inhabitants'], 'People']);
   assert.equal(card.at.a[4], 'Label of homes');
   assert.deepEqual(out.seriesRedirects, { 'census-statistics-homes': 'census-statistics-people' });
+});
+
+test('a statistic of several rows joins them as measures: an id of its own, each old row redirects to it, each label names its measure', () => {
+  const src = source();
+  src.series.push({ id: 'census-statistics-flats', name: 'Homes: flats', subject: 'census-statistics', arrangement: 'set', members: ['f'] });
+  src.subjects[1].series.push('census-statistics-flats');
+  src.subjects[1].categories = [{ id: 'census', name: 'Census' }];
+  src.subjects[1].themes = [{ id: 'census-housing', category: 'census', name: 'Housing', themes: ['housing'], statistics: [
+    { id: 'census-statistics-homes-all', name: 'Homes', rows: ['census-statistics-homes', 'census-statistics-flats'] },
+    { name: 'Residents', rows: ['census-statistics-people'] }] }];
+  const out = withStatistics(src, [people, stat('a', 'homes'), stat('f', 'flats', { jurisdiction: 'roi', year: 2022, areaType: 'County' })]);
+  const row = out.series.find((s) => s.id === 'census-statistics-homes-all');
+  assert.deepEqual([row.name, row.members, row.measures, row.measure], ['Homes', ['a', 'f'], ['Homes', 'Flats'], { a: 0, f: 1 }]);
+  assert.deepEqual(row.labels, { a: 'Homes, NI 2021, by ward', f: 'Flats, ROI 2022, by county' });
+  assert.deepEqual(row.at, { a: [0, '2021', 3, 0], f: [1, '2022', 0, 0] });
+  assert.deepEqual([row.scope, row.scopes], ['Ireland', ['Northern Ireland', 'Republic of Ireland']]);
+  assert.deepEqual(row.formerly, { 'census-statistics-homes': 0, 'census-statistics-flats': 1 });
+  assert.deepEqual(out.seriesRedirects, { 'census-statistics-homes': 'census-statistics-homes-all', 'census-statistics-flats': 'census-statistics-homes-all' });
+  assert.ok(row.aliases.includes('Homes: flats'));
+  assert.equal(out.series.some((s) => s.id === 'census-statistics-homes' || s.id === 'census-statistics-flats'), false);
+  // A statistic of one row keeps the row and its id, under the statistic's name; the old name still finds it.
+  const residents = out.series.find((s) => s.id === 'census-statistics-people');
+  assert.deepEqual([residents.name, residents.aliases], ['Residents', ['People']]);
+  assert.deepEqual(out.subjects[1].themes, [{ id: 'census-housing', name: 'Housing', category: 'census', series: ['census-statistics-homes-all', 'census-statistics-people'] }]);
+  assert.deepEqual(out.subjects[1].categories, [{ id: 'census', name: 'Census' }]);
+  assert.equal(out.statisticProblems, undefined);
+  assert.equal(out.statisticsUnplanned, undefined);
+});
+
+test('the arrangement\'s mistakes are reported: a row that is none, a row in two statistics, two rows with no id, an id in use, a category that is none', () => {
+  const run = (statistics, category = 'census') => {
+    const src = source();
+    src.subjects[1].categories = [{ id: 'census', name: 'Census' }];
+    src.subjects[1].themes = [{ id: 'all', category, name: 'All', themes: ['housing', 'population'], statistics }];
+    return withStatistics(src, [people, stat('a', 'homes')]);
+  };
+  const [homes, peopleRow] = ['census-statistics-homes', 'census-statistics-people'];
+  assert.match(String(run([{ name: 'A', rows: ['census-statistics-nope'] }]).statisticProblems), /names census-statistics-nope, which is not a row/);
+  assert.match(String(run([{ name: 'B', rows: [homes, peopleRow] }]).statisticProblems), /holds 2 rows but has no id/);
+  assert.match(String(run([{ id: 'rivers', name: 'C', rows: [homes, peopleRow] }]).statisticProblems), /has the id rivers, which another row has/);
+  const twice = run([{ name: 'D', rows: [homes] }, { name: 'E', rows: [homes] }]);
+  assert.match(String(twice.statisticProblems), /census-statistics-homes is in two statistics/);
+  // A row no statistic names is listed, under the series whose themes hold its entry's.
+  assert.deepEqual(twice.statisticsUnplanned, [peopleRow]);
+  assert.match(String(run([{ name: 'F', rows: [homes] }], 'nothing').statisticProblems), /category nothing/);
 });

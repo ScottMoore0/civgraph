@@ -2,9 +2,13 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The Statistics list and strip (owner, 8 Dec 2026): a line a subject, whose button draws it in place
 // of the statistic on the map; its place, year and area, and its key, are in a strip under the map.
+// Phelim Birch's arrangement (13 and 14 Dec 2026): Census and Other, their series, and statistics of
+// several measures (Religion: Catholic, Presbyterian ...), the measure a fourth choice in the strip.
 
-const CATHOLIC = 'census-statistics-religion-catholic';
+const RELIGION = 'census-statistics-religion';
+const PASSPORT = 'census-statistics-irish-passport';
 const NO_CAR = 'census-statistics-households-with-no-car-or-van';
+const IDENTITY = 'statistics-census-birthplace-identity';
 const touch = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true });
 const SIZES = { 320: touch(320, 640), 390: touch(390, 844), 768: touch(768, 1024), 1280: { viewport: { width: 1280, height: 900 } } };
 
@@ -43,25 +47,27 @@ for (const [width, use] of Object.entries(SIZES)) {
       await openCatalogue(page, small);
       const phone = await page.evaluate(() => Boolean(window.uiController.isMobile));
       await page.locator('[data-cn-tab="statistics"]').click();
-      await page.locator('[data-cn-shelf="statistics-religion"]').click();
-      const catholic = card(page, CATHOLIC);
-      // One line: 44 px to a finger, about 34 to a mouse.
-      const row = await height(catholic);
+      await page.locator(`[data-cn-shelf="${IDENTITY}"]`).click();
+      // A statistic of one measure is one line: 44 px to a finger, about 34 to a mouse.
+      const row = await height(card(page, PASSPORT));
       expect(row).toBeGreaterThanOrEqual(small ? 44 : 33);
       expect(row).toBeLessThanOrEqual(small ? 50 : 36);
-      const add = catholic.locator('.cn-add');
-      await expect(add).toHaveAccessibleName(/Religion: Catholic/);
+      const religion = card(page, RELIGION);
+      // One of several lists them on a line of its own.
+      await expect(religion.locator('.cn-row__measures')).toHaveText('Catholic · Presbyterian Church in Ireland · Church of Ireland · No religion');
+      const add = religion.locator('.cn-add');
+      await expect(add).toHaveAccessibleName(/Religion, Catholic/);
       await add.click();
       await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['data-2021-religion-catholic-lgd']);
       if (phone) await expect.poll(() => page.evaluate(() => window.uiController.currentStateId)).toBe('map-full');
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3);
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4);
       expect(await height(strip(page))).toBeLessThanOrEqual(small ? 76 : 42);
       if (small) for (const control of await strip(page).locator('select, button').all()) { const box = await control.boundingBox(); expect(Math.round(Math.min(box.height, box.width))).toBeGreaterThanOrEqual(44); }
       await expectClear(page);
       const before = await view(page);
 
       // Each choice swaps the statistic, keeps the view and the focus.
-      for (const [kind, label, id] of [['area', 'Ward', 'data-2021-religion-catholic-ward'], ['area', 'Council', 'data-2021-religion-catholic-lgd'], ['year', '2011', 'ni-2011-religion-catholic-lgd']]) {
+      for (const [kind, label, id] of [['measure', 'Presbyterian Church in Ireland', 'ni-2021-religion-presbyterian-lgd'], ['measure', 'Catholic', 'data-2021-religion-catholic-lgd'], ['area', 'Ward', 'data-2021-religion-catholic-ward'], ['area', 'Council', 'data-2021-religion-catholic-lgd'], ['year', '2011', 'ni-2011-religion-catholic-lgd']]) {
         await choice(strip(page), kind).focus();
         await choice(strip(page), kind).selectOption({ label });
         await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual([id]);
@@ -74,7 +80,7 @@ for (const [width, use] of Object.entries(SIZES)) {
       // A second subject, compared, in the place last chosen.
       await openCatalogue(page, phone);
       await page.evaluate(() => window.uiController._catalogueNext.go('statistics'));
-      await page.locator('[data-cn-shelf="statistics-travel"]').click();
+      await page.locator('[data-cn-shelf="statistics-census-housing"]').click();
       await card(page, NO_CAR).locator('[data-cn-act="statistic-more"]').click();
       await page.getByRole('menuitem', { name: 'Compare with the one on the map' }).click();
       await expect.poll(async () => (await onMap(page)).map((id) => id.slice(0, 4)), { timeout: 30000 }).toEqual(['roi-', 'roi-']);
@@ -115,7 +121,7 @@ for (const [width, use] of Object.entries(SIZES)) {
     test('beside an election: both strips where wide, the colours until tapped where not, and neither under a full results pane', async ({ page }) => {
       await page.goto('/maps/#layers=data-2021-religion-catholic-lgd,election-house-of-commons-of-the-united-kingdom-2024-07-04');
       await expect(page.locator('#electionPartyStrip')).toBeVisible({ timeout: 90000 });
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 60000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 60000 });
       const unfold = strip(page).locator('[data-statistic-unfold]');
       if (small) {
         await expect(choice(strip(page), 'year')).toBeHidden();
@@ -123,7 +129,7 @@ for (const [width, use] of Object.entries(SIZES)) {
         expect(await height(unfold)).toBeGreaterThanOrEqual(44);
         await expectClear(page);
         await unfold.click();
-        await expect(choice(strip(page), 'place')).toBeFocused();
+        await expect(choice(strip(page), 'measure')).toBeFocused();
       } else await expect(unfold).toBeHidden();
       await expect(choice(strip(page), 'year')).toBeVisible();
       await expectClear(page);
@@ -149,16 +155,17 @@ test('the list and the strip by keyboard', async ({ page }) => {
   await page.goto('/maps/');
   await openCatalogue(page, false);
   await page.locator('[data-cn-tab="statistics"]').click();
-  await page.locator('[data-cn-shelf="statistics-religion"]').focus();
+  await page.locator(`[data-cn-shelf="${IDENTITY}"]`).focus();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  await expect(card(page, CATHOLIC).locator('.cn-add')).toBeFocused();
+  await expect(card(page, 'census-statistics-birthplace').locator('.cn-add')).toBeFocused();
+  await card(page, RELIGION).locator('.cn-add').focus();
   await page.keyboard.press('Enter');
-  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 30000 });
-  await expect(card(page, CATHOLIC).locator('.cn-add')).toBeFocused();
-  // Name, place, year, area, more, colours.
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 30000 });
+  await expect(card(page, RELIGION).locator('.cn-add')).toBeFocused();
+  // Name, measure, place, year, area, more, colours.
   await strip(page).locator('[data-statistic-key]').focus();
-  for (const next of ['[data-statistic-choice="place"]', '[data-statistic-choice="year"]', '[data-statistic-choice="area"]', '[data-statistic-more]', '.test2-statistic-strip__scale']) {
+  for (const next of ['[data-statistic-choice="measure"]', '[data-statistic-choice="place"]', '[data-statistic-choice="year"]', '[data-statistic-choice="area"]', '[data-statistic-more]', '.test2-statistic-strip__scale']) {
     await page.keyboard.press('Tab');
     await expect(strip(page).locator(next)).toBeFocused();
   }
@@ -180,13 +187,31 @@ test('search finds a subject by everyday words, and Details lists its areas in o
   await expect(details.locator('[data-statistic-ranks] li')).toHaveCount(11);
   await expect(details.locator('.catalogue-detail__overall')).toHaveText('All areas together: 42.3%');
   await expect(details.locator('a[href^="/pages/census-explorer#"]')).toHaveCount(1);
-  for (const [words, id] of [['without a car', NO_CAR], ['roman catholic', CATHOLIC], ['gaeilge', 'census-statistics-some-ability-in-irish'], ['renting', 'census-statistics-private-rented-households']]) {
+  for (const [words, id] of [['without a car', NO_CAR], ['roman catholic', RELIGION], ['gaeilge', 'census-statistics-irish-ability'], ['renting', 'census-statistics-ownership']]) {
     await page.goto('/maps/');
     await openCatalogue(page, false);
     await page.locator('[data-cn-tab="statistics"]').click();
     await page.fill('#searchInput', words);
     await expect(card(page, id).first(), words).toBeVisible({ timeout: 15000 });
   }
+  // A search for one measure of a statistic: its button puts that measure on the map, and the row says so.
+  await page.fill('#searchInput', 'presbyterian');
+  await expect(card(page, RELIGION).locator('.cn-add')).toHaveAccessibleName(/^Religion, Presbyterian Church in Ireland, NI 2021, by council/, { timeout: 15000 });
+  await expect(card(page, RELIGION).locator('[data-cn-asked]')).toHaveText('Presbyterian Church in Ireland, NI 2021, by council');
+});
+
+test('the list has Census and Other, each over its series; an old link to a row now a measure opens that measure', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto('/maps/');
+  await openCatalogue(page, false);
+  await page.locator('[data-cn-tab="statistics"]').click();
+  await expect(page.locator('.cn-category')).toHaveText(['Census', 'Other']);
+  await expect(page.locator('#cn-category-other + .cn-shelf .cn-shelf__name')).toHaveText('Mid-year Population Estimates');
+  // The road traffic collisions, as they were, are the last series (Phelim Birch, 14 Dec 2026).
+  await page.locator('[data-cn-shelf="statistics-other-road-traffic-collisions"]').click();
+  await expect(card(page, 'roads-and-traffic-psni-road-traffic-collisions')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'cat=series/census-statistics-religion-presbyterian'; });
+  await expect.poll(() => page.evaluate(() => window.uiController._catalogueNext.routeString()), { timeout: 30000 }).toMatch(/^series\/census-statistics-religion\/.*presbyterian/);
 });
 
 test('a link to a statistic\'s Details opens it before the catalogue has loaded', async ({ page }) => {
@@ -204,8 +229,8 @@ test('quick changes of area while the maps are still being drawn: the last one i
   // A slow connection: the tiles take longer to arrive than the reader takes to choose again.
   await page.evaluate(() => { window.__civgraphTest2.mapController.waitUntilSettled = () => new Promise((done) => { setTimeout(() => done('timeout'), 20000); }); });
   await page.locator('[data-cn-tab="statistics"]').click();
-  await page.locator('[data-cn-shelf="statistics-religion"]').click();
-  await card(page, CATHOLIC).locator('.cn-add').click();
+  await page.locator(`[data-cn-shelf="${IDENTITY}"]`).click();
+  await card(page, RELIGION).locator('.cn-add').click();
   const area = choice(strip(page), 'area');
   await expect(area).toBeVisible({ timeout: 30000 });
   // Back to the first, once the second is drawn.
@@ -253,9 +278,9 @@ test('a statistic of several census years steps through them on the time slider,
   await localIrishCsv(page);
   await page.goto('/maps/#layers=roi-1926-irish-speakers-by-county');
   await expect(strip(page).locator('[data-statistic-choice="year"] option:checked')).toHaveText('1926', { timeout: 90000 });
-  await expect.poll(() => slider(page), { timeout: 30000 }).toEqual({ shown: true, max: '13', value: '0', label: '1926', sublabel: 'Irish speakers by county' });
+  await expect.poll(() => slider(page), { timeout: 30000 }).toEqual({ shown: true, max: '13', value: '0', label: '1926', sublabel: 'Irish (Ability): Irish speakers by county' });
   const range = page.locator('#timelineRange');
-  await expect(range).toHaveAttribute('aria-valuetext', '1926, Irish speakers by county');
+  await expect(range).toHaveAttribute('aria-valuetext', '1926, Irish (Ability): Irish speakers by county');
   // No playback and no boundary changes: its stops are years of figures, not maps.
   await expect(page.locator('#timelinePlay')).toBeHidden();
   await expect(page.locator('#timelineChangesGroup')).toBeHidden();
@@ -269,7 +294,7 @@ test('a statistic of several census years steps through them on the time slider,
   expect(await view(page)).toEqual(before);
   await page.keyboard.press('ArrowLeft');
   await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['roi-2016-irish-speakers-by-county']);
-  await expect(range).toHaveAttribute('aria-valuetext', '2016, Irish speakers by county');
+  await expect(range).toHaveAttribute('aria-valuetext', '2016, Irish (Ability): Irish speakers by county');
   // The strip's place: the slider follows it, to Northern Ireland's four censuses.
   await choice(strip(page), 'place').selectOption({ label: 'Northern Ireland' });
   await expect.poll(() => slider(page), { timeout: 30000 }).toMatchObject({ shown: true, max: '3', label: '2021' });
@@ -279,7 +304,7 @@ test('a boundary series keeps the slider beside a statistic, and a statistic of 
   test.setTimeout(180000);
   await localIrishCsv(page);
   await page.goto('/maps/#layers=counties-ireland-1922,roi-1926-irish-speakers-by-county');
-  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 90000 });
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
   await expect.poll(() => page.evaluate(() => window.__civgraphTest2.timeline.getItems().every((item) => item.mapId)), { timeout: 30000 }).toBe(true);
   await page.goto('/maps/#layers=data-2021-population-lgd');
   await expect(strip(page).locator('.test2-statistic-strip__scale')).toBeVisible({ timeout: 90000 });
@@ -300,12 +325,15 @@ for (const [width, height] of [[375, 812], [390, 844]]) {
       await page.goto('/maps/');
       await openCatalogue(page, true);
       await page.locator('[data-cn-tab="statistics"]').click();
-      await page.locator('[data-cn-shelf="statistics-language"]').click();
-      const row = card(page, 'census-statistics-irish-speakers-by-county');
+      await page.locator('[data-cn-shelf="statistics-census-language"]').click();
+      const row = card(page, 'census-statistics-irish-ability');
       await expect(row).toBeVisible();
       expect(await axe('#catalogueFlatView')).toEqual([]);
       await row.locator('.cn-add').click();
-      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(3, { timeout: 60000 });
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 60000 });
+      // Irish speakers by county, the second measure.
+      await choice(strip(page), 'measure').selectOption({ label: 'Irish speakers by county' });
+      await expect.poll(async () => (await onMap(page)).join(), { timeout: 30000 }).toMatch(/irish-speakers-by-county/);
       await expect.poll(() => slider(page), { timeout: 30000 }).toMatchObject({ shown: true });
       await expectClear(page);
       // The strip's controls and the slider's step buttons are 44 px for a finger; the reset, on the

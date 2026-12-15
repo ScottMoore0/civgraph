@@ -16,12 +16,15 @@
  *   - an election names a layer the site does not have;
  *   - an old card link redirects to a series that does not exist;
  *   - a merged row's redirect (seriesRedirects) starts at a live row, loops or ends at no row;
+ *   - a statistic of the statistics' arrangement names no row, a row another statistic holds, or an
+ *     id another row has, or holds two rows without an id of its own; a series names no category;
  *   - the built files are stale (run build-catalogue.mjs);
  *   - a map in a series lacks a provider, a source link or something to draw, beyond the
  *     problems pinned in data/catalogue/quality-baseline.json; or is new and not signed off
  *     (catalogue.source.json `signedOff`). Re-pin with --update-baseline only deliberately.
  * Reports (without failing) the maps placed in a series but still placeholders, so that placeholders
- * are shown on purpose rather than by accident.
+ * are shown on purpose rather than by accident, and the statistics rows no statistic names (they are
+ * listed under the series whose themes hold theirs).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -50,7 +53,7 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  * @typedef {{
  *   shelves: { id: string, subjects?: string[], first?: string[], last?: string[] }[], subjects: SourceSubject[], series: SourceSeries[],
  *   hidden?: { id: string, why?: string, route?: string, to?: string }[], signedOff?: import('../../lib/catalogue-signoffs.mjs').SignOff[], electionsHidden?: string[],
- *   seriesRedirects?: Record<string, string>
+ *   seriesRedirects?: Record<string, string>, statisticProblems?: string[], statisticsUnplanned?: string[]
  * }} CatalogueSource
  */
 /**
@@ -80,6 +83,10 @@ const layerIds = new Set((read('render/metadata/maps-test-index.json').layers ||
 /** @type {string[]} */
 const errors = [];
 const fail = (/** @type {string} */ msg) => errors.push(msg);
+
+// ---- the statistics' arrangement (statistics.mjs)
+for (const problem of source.statisticProblems || []) fail(problem);
+if (source.statisticsUnplanned?.length) console.log(`${source.statisticsUnplanned.length} statistics rows are in no statistic of the arrangement, so each is one of its own: ${source.statisticsUnplanned.join(', ')}`);
 
 // ---- the arrangement
 /** @type {Set<string>} */

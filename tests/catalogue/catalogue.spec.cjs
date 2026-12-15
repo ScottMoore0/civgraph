@@ -651,11 +651,12 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
-  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions keep theirs.
-  await expect(pane(page).locator('.cn-shelf__name')).toHaveText([...STATISTIC_THEMES.map((t) => t.name), 'Transport']);
+  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions are
+  // the last, under Other (Phelim Birch, 13 and 14 Dec 2026).
+  await expect(pane(page).locator('.cn-shelf__name')).toHaveText(STATISTIC_THEMES.map((t) => t.name));
   const collisions = row(page, 'roads-and-traffic-psni-road-traffic-collisions');
   await expect(collisions).toHaveCount(0);
-  await pane(page).locator('[data-cn-shelf="transport"]').click();
+  await pane(page).locator('[data-cn-shelf="statistics-other-road-traffic-collisions"]').click();
   await expect(collisions).toBeVisible();
   // From there, a link to Provinces goes to Boundaries with its shelf and row open.
   await page.evaluate(() => { location.hash = 'cat=series/counties-provinces'; });

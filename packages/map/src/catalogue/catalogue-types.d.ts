@@ -89,6 +89,8 @@ export interface CatalogueRowMember extends CatalogueMember {
   version?: string;
   /** A statistic's place, year and area among its card's choices. */
   at?: import('../views/statistic-choices.mjs').StatisticAt;
+  /** Which of its statistic's measures it is (an index into the row's `measures`). */
+  measure?: number;
 }
 
 /** A row of the catalogue: a series of maps, its editions as chips. */
@@ -98,6 +100,10 @@ export interface CatalogueRow extends CatalogueSeries {
   scopes?: string[];
   /** A statistic's card in the quick picks: its name there. */
   pick?: string;
+  /** A statistic of several measures: their names, in its order. */
+  measures?: string[];
+  /** A statistic of several measures: each old row it joined, and the measure that row's links open on. */
+  formerly?: Record<string, number>;
   /** The derived-from lines of the row's maps, each once. */
   derivedFrom?: string[];
   /** A row whose maps have different makers: each maker's group, in the row's order (rowCreditLine). */
@@ -119,7 +125,9 @@ export interface CatalogueSubject {
   kind?: string;
   series: string[];
   /** The headings its rows sit under in a section of its own (Statistics). */
-  themes?: Array<{ id: string; name: string; series: string[] }>;
+  themes?: Array<{ id: string; name: string; category?: string; series: string[] }>;
+  /** The categories its headings are in (Statistics: Census, Other). */
+  categories?: Array<{ id: string; name: string }>;
   /** The area types its statistics are by. */
   areas?: import('../views/statistic-choices.mjs').StatisticArea[];
 }
@@ -130,6 +138,8 @@ export interface CatalogueShelf {
   name: string;
   subjects: string[];
   flat?: boolean;
+  /** A heading of the Statistics section: the category it is in (Census, Other). */
+  category?: { id: string; name: string };
   first?: string[];
   last?: string[];
 }

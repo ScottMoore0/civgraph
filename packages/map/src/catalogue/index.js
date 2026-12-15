@@ -998,13 +998,15 @@ export class CatalogueNext {
       shelves = shelves.filter((x) => !parts.includes(x));
       shelves.splice(at, 0, merged);
     }
-    // The Statistics section has a shelf for each theme; a statistic of another subject keeps its own shelf.
+    // The Statistics section has a shelf for each theme (a series of a category: Census, Other); a
+    // statistic of another subject keeps its own shelf.
     if (this.section === 'statistics') {
       shelves = shelves.flatMap((x) => {
         const themed = x.subjects.flatMap(({ sub, series }) => (sub.themes || []).map((t) => {
           const own = series.filter((s) => t.series.includes(s.id));
           const best = Math.max(0, ...own.map(score));
-          return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true }, subjects: [{ sub, series: own, best }], count: own.length, best };
+          const category = sub.categories?.find((cat) => cat.id === t.category);
+          return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true, ...(category ? { category } : {}) }, subjects: [{ sub, series: own, best }], count: own.length, best };
         })).filter((t) => t.count);
         return themed.length ? themed : [x];
       });
@@ -1389,9 +1391,12 @@ export class CatalogueNext {
       return old && this.seriesById?.has(old) ? `series/${old}` : '';
     }
     if (view === 'series' && !this.seriesById?.has(id)) {
-      // A row merged into another (seriesRedirects) opens that row, at the same map if it has it.
+      // A row merged into another (seriesRedirects) opens that row, at the same map if it has it; a
+      // row joined into a statistic as one of its measures, at that measure.
       const to = followSeriesRedirect(this.data?.seriesRedirects, id, (x) => Boolean(this.seriesById?.has(x)));
-      return to ? ['series', to, ...rest].join('/') : 'maps';
+      const row = to ? this.seriesById?.get(to) : undefined;
+      const start = row && !rest[0] ? Cards.formerStatistic(this, row, id) : '';
+      return to ? ['series', to, ...(start ? [start] : rest)].join('/') : 'maps';
     }
     // A link to a map since taken out of its row opens the map that replaced it there.
     const gone = view === 'series' && rest[0] ? this.data?.mapLinks?.[rest[0]] : null;
@@ -1926,10 +1931,14 @@ export class CatalogueNext {
     if (this.here) return [];
     /** @type {ContentsSection[]} */
     const out = [];
-    for (const { sh, subjects, count } of this.visibleShelves()) {
+    const shelves = this.visibleShelves();
+    for (const { sh, subjects, count } of shelves) {
       const [look, col] = shelfLook(sh.id) || ['map', MAP_COLOURS.catalogueFallback];
       const ic = SHELF_ICON_IN[this.section]?.[sh.id] || look;
-      out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: 1, icon: ic, colour: col });
+      // The statistics' categories (Census, Other), each above its series.
+      const category = MapsView.categoryStarting(this, shelves, sh);
+      if (category) out.push({ id: MapsView.categoryAnchor(category.id), label: category.name, count: shelves.filter((x) => x.sh.category?.id === category.id).reduce((n, x) => n + x.count, 0), level: 1 });
+      out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: sh.category && !this.query ? 2 : 1, icon: ic, colour: col });
       if (!sh.flat && subjects.length > 1 && !FLAT_SECTIONS.has(this.section)) for (const { sub, series } of subjects) out.push({ id: `cn-subject-${sub.id}`, label: sub.name, count: series.length, level: 2 });
     }
     return out;

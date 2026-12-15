@@ -4,15 +4,17 @@
  *
  * A card (a catalogue row) holds one statistic for each combination that exists. Every option
  * carries the id of the statistic it leads to: the combination asked for, or the nearest one there
- * is, so no choice has an empty result.
+ * is, so no choice has an empty result. A card that joins several measures (Religion: Catholic,
+ * Presbyterian ...) has a fourth choice, the measure; a place without the measure shown leads to
+ * that place's first measure, in the card's order.
  */
 import { escapeHtml } from '../../../core/src/html.js';
 
 /** A statistic's place (index into PLACES), year or years, area type (index into the areas), whether it is a change, and its one short note. @typedef {[place: number, when: string, area: number, change: number, note?: string]} StatisticAt */
-/** @typedef {{ id: string, at: StatisticAt }} StatisticItem */
+/** A statistic of a card, and which of the card's measures it is (0 when the card has one). @typedef {{ id: string, at: StatisticAt, measure?: number }} StatisticItem */
 /** An area type: its plain name, its official name and its size, 1 for counties and councils and more for smaller areas. @typedef {[name: string, official: string, size: number]} StatisticArea */
 /** One option of a choice: an empty id is a choice the card does not have. @typedef {{ id: string, label: string, short?: string, change?: boolean }} ChoiceOption */
-/** @typedef {{ id: string, places: ChoiceOption[], years: ChoiceOption[], areas: ChoiceOption[], note: string, official: string }} StatisticChoices */
+/** @typedef {{ id: string, places: ChoiceOption[], years: ChoiceOption[], areas: ChoiceOption[], measures: ChoiceOption[], measure: string, note: string, official: string }} StatisticChoices */
 
 export const PLACES = Object.freeze(['Northern Ireland', 'Republic of Ireland', 'All Ireland']);
 /** The places as the strip shows them; the menu gives them in full. */
@@ -20,6 +22,8 @@ const PLACES_SHORT = ['NI', 'ROI', 'All-island'];
 
 /** @param {string} when "2021", "2016–2022" */
 const endYear = (when) => Number(when.slice(-4));
+/** @param {StatisticItem} item */
+const measureOf = (item) => item.measure ?? 0;
 
 /** The least of a list by a list of numbers for each, the first of equals. @template T @param {T[]} list @param {(item: T) => number[]} cost @returns {T | undefined} */
 function least(list, cost) {
@@ -34,14 +38,23 @@ function least(list, cost) {
 }
 
 /**
- * The statistic nearest to the one asked for. The place holds, if the card has it; then a figure or
- * a change, as asked; then the year; then the area type, or the one nearest to it in size.
- * @param {StatisticItem[]} items @param {StatisticArea[]} areas @param {{ place: number, when: string, change: number, area: number }} want
+ * The statistic nearest to the one asked for. The place holds, if the card has it; then the measure,
+ * else the first the card lists there; then a figure or a change, as asked; then the year; then the
+ * area type, or the one nearest to it in size. With `first` 'measure' (a change of measure), the
+ * measure holds before the place.
+ * @param {StatisticItem[]} items @param {StatisticArea[]} areas @param {{ place: number, when: string, change: number, area: number, measure?: number }} want
+ * @param {'place' | 'measure'} [first]
  */
-export function nearestStatistic(items, areas, want) {
+export function nearestStatistic(items, areas, want, first = 'place') {
   const size = areas[want.area]?.[2] ?? 1;
-  return least(items, ({ at: [place, when, area, change] }) => [
-    Number(place !== want.place),
+  const measure = want.measure ?? 0;
+  return least(items, (item) => {
+    const [place, when, area, change] = item.at;
+    const places = Number(place !== want.place);
+    const measures = Number(measureOf(item) !== measure);
+    return [
+    ...(first === 'measure' ? [measures, places] : [places, measures]),
+    measureOf(item),
     Number(change !== want.change),
     Number(when !== want.when),
     Math.abs(endYear(when) - endYear(want.when)),
@@ -49,36 +62,52 @@ export function nearestStatistic(items, areas, want) {
     Number(area !== want.area),
     Math.abs((areas[area]?.[2] ?? 9) - size),
     areas[area]?.[2] ?? 9,
-  ]);
+    ];
+  });
 }
 
 /**
- * What a card opens on: the newest figures by county or council (or the nearest size it has), in
- * the place last chosen if it has it.
+ * What a card opens on: its first measure there is, the newest figures by county or council (or the
+ * nearest size it has), in the place last chosen if it has it.
  * @param {StatisticItem[]} items @param {StatisticArea[]} areas @param {number | null} [place]
  */
 export function startingStatistic(items, areas, place = null) {
   const size = (/** @type {number} */ area) => areas[area]?.[2] ?? 9;
-  return least(items, ({ at: [p, when, area, change] }) => [
-    Number(place !== null && p !== place), p, change, Math.abs(size(area) - 1), -endYear(when), when.length, area,
-  ]);
+  return least(items, (item) => {
+    const [p, when, area, change] = item.at;
+    return [Number(place !== null && p !== place), p, measureOf(item), change, Math.abs(size(area) - 1), -endYear(when), when.length, area];
+  });
 }
 
 /**
- * The choices as the card shows them with one of its statistics chosen.
+ * The choices as the card shows them with one of its statistics chosen. `measures` names the card's
+ * measures (none for a card of one): those of the place shown first, then those only found elsewhere,
+ * each labelled with its place, a choice of which changes the place too.
  * @param {StatisticItem[]} items @param {StatisticArea[]} areas @param {string} id
+ * @param {string[]} [measures] the card's measures, in its order
  * @returns {StatisticChoices | null}
  */
-export function statisticChoices(items, areas, id) {
+export function statisticChoices(items, areas, id, measures = []) {
   const chosen = items.find((item) => item.id === id);
   if (!chosen) return null;
   const [place, when, area, change, note = ''] = chosen.at;
-  const want = { place, when, change, area };
-  const here = items.filter((item) => item.at[0] === place);
-  const places = PLACES.map((label, p) => ({
-    label,
-    short: String(PLACES_SHORT[p]),
-    id: p === place ? id : items.some((item) => item.at[0] === p) ? String(nearestStatistic(items, areas, { ...want, place: p })?.id) : '',
+  const measure = measureOf(chosen);
+  const want = { place, when, change, area, measure };
+  const here = items.filter((item) => item.at[0] === place && measureOf(item) === measure);
+  const places = PLACES.map((label, p) => {
+    const to = p === place ? chosen : items.some((item) => item.at[0] === p) ? nearestStatistic(items, areas, { ...want, place: p }) : undefined;
+    // A place without this measure leads to another, and says which.
+    const other = to && measureOf(to) !== measure ? measures[measureOf(to)] : '';
+    return { label: other ? `${label}: ${other}` : label, short: String(PLACES_SHORT[p]), id: to ? to.id : '' };
+  });
+  const there = new Set(items.filter((item) => item.at[0] === place).map(measureOf));
+  const elsewhere = (/** @type {number} */ m) => items.filter((item) => measureOf(item) === m).map((item) => item.at[0]).sort((a, b) => a - b)[0] ?? place;
+  const options = measures.length > 1 ? measures.map((label, m) => ({ m, label, here: there.has(m) })).filter((o) => o.here || items.some((item) => measureOf(item) === o.m)) : [];
+  const measureOptions = [...options.filter((o) => o.here), ...options.filter((o) => !o.here)].map((o) => ({
+    label: o.here ? o.label : `${o.label} (${PLACES_SHORT[elsewhere(o.m)]})`,
+    short: o.label,
+    change: !o.here,
+    id: o.m === measure ? id : String(nearestStatistic(items, areas, { ...want, measure: o.m }, 'measure')?.id),
   }));
   const years = [...new Map(here.map((item) => [`${item.at[3]} ${item.at[1]}`, item.at])).values()]
     .sort((a, b) => a[3] - b[3] || endYear(b[1]) - endYear(a[1]) || b[1].localeCompare(a[1]))
@@ -92,7 +121,7 @@ export function statisticChoices(items, areas, id) {
   // Two measures of one area type (a deprivation rank and its tenths) are told apart by their notes.
   const same = (/** @type {StatisticItem} */ item) => now.filter((x) => name(x) === name(item)).length > 1 && item.at[4];
   return {
-    id, places, years, note,
+    id, places, years, note, measures: measureOptions, measure: measures[measure] || '',
     areas: now.map((item) => ({ id: item.id, label: same(item) ? `${name(item)} (${item.at[4]})` : name(item) })),
     official: areas[area]?.[1] || '',
   };
@@ -129,8 +158,9 @@ export function statisticsToRemove(loaded, id, { from = '', compare = false } = 
 const esc = (value) => escapeHtml(String(value ?? ''));
 
 /**
- * The three choices, each a menu whose options are statistics. The menu lies unseen over its short
- * text, so the text can be small without an iPhone zooming the page to the menu.
+ * The three choices, each a menu whose options are statistics, and before them the measure where the
+ * card has more than one. The menu lies unseen over its short text, so the text can be small without
+ * an iPhone zooming the page to the menu.
  * @param {StatisticChoices} c @param {string} name the subject, for a screen reader
  */
 export function statisticChoicesHtml(c, name) {
@@ -143,5 +173,10 @@ export function statisticChoicesHtml(c, name) {
   };
   const changes = c.years.filter((y) => y.change);
   const years = c.years.filter((y) => !y.change).map(option).join('') + (changes.length ? `<optgroup label="Change between years">${changes.map(option).join('')}</optgroup>` : '');
-  return `<div class="stat-choices" role="group" aria-label="${esc(name)}: place, year and area">${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`;
+  // Measures found only in another place follow under their own heading.
+  const elsewhere = c.measures.filter((m) => m.change);
+  const measures = c.measures.filter((m) => !m.change).map(option).join('') + (elsewhere.length ? `<optgroup label="In other places">${elsewhere.map(option).join('')}</optgroup>` : '');
+  return c.measures.length
+    ? `<div class="stat-choices" role="group" aria-label="${esc(name)}: measure, place, year and area">${choice('measure', 'Measure', c.measures, measures)}${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`
+    : `<div class="stat-choices" role="group" aria-label="${esc(name)}: place, year and area">${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`;
 }
