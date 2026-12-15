@@ -5,7 +5,8 @@ import { withoutPayerAddresses } from '../pkg/core/src/register-addresses.mjs';
 import { mergeInterestCategories, repairText } from './record-model.js';
 import { els, ENTITY_CONFIG, state } from './context.js';
 import { renderContributorDetailActions, renderDetailActions, renderRegisterSourcePanel } from './detail.js';
-import { renderCard, renderFilterSummary, renderListPage } from './lists.js';
+import { filterPanelHtml } from './filter-panel.js';
+import { filterPanelOpen, listCountText, renderCard, renderListPage } from './lists.js';
 import { partyLinkHtml } from './printed-labels.js';
 import { renderSimpleTable } from './tables.js';
 import { renderTechnicalPanel } from './technical.js';
@@ -45,43 +46,33 @@ export function renderRegisterInterestList(items) {
   const sorted = sortRegisterInterestItems(filtered);
   const config = /** @type {EntityConfig} */ (ENTITY_CONFIG['register-interests']);
   els.results.innerHTML = `
-    ${renderRegisterInterestControls(items, sorted.length, items.length)}
-    ${renderFilterSummary(sorted.length, items.length)}
+    ${renderRegisterInterestControls(items, listCountText(sorted.length, items.length))}
     ${renderListPage(sorted, (/** @type {BrowseItem} */ item) => renderCard('register-interests', item, config))}
   `;
   state.lastListRender = () => renderRegisterInterestList(items);
 }
 
-/** @param {BrowseItem[] | null} items @param {number} filteredCount @param {number} totalCount @param {Record<string, Json> | null} [facets] */
-export function renderRegisterInterestControls(items, filteredCount, totalCount, facets = null) {
+/** @param {BrowseItem[] | null} items @param {string} status  the list's count @param {Record<string, Json> | null} [facets] */
+export function renderRegisterInterestControls(items, status, facets = null) {
   const controls = state.registerInterestControls;
-  const activeFilters = Object.values(controls.filters || {}).filter(Boolean).length;
-  return `
-    <section class="browse-controls" aria-label="Register interest sorting and filters">
-      <div class="browse-control-group">
-        <span class="browse-control-label">Sort by</span>
-        <div class="browse-segmented" role="group" aria-label="Sort attribute">
-          ${REGISTER_INTEREST_SORT_OPTIONS.map((option) => `
-            <button type="button" class="browse-control-btn${controls.sortKey === option.key ? ' browse-control-btn--active' : ''}" data-register-sort="${escapeAttr(option.key)}" aria-pressed="${controls.sortKey === option.key}">${escapeHtml(option.label)}</button>
-          `).join('')}
-        </div>
-      </div>
-      <div class="browse-control-group">
-        <span class="browse-control-label">Order</span>
-        <div class="browse-segmented" role="group" aria-label="Sort direction">
-          <button type="button" class="browse-control-btn${controls.sortDir === 'desc' ? ' browse-control-btn--active' : ''}" data-register-direction="desc" aria-pressed="${controls.sortDir === 'desc'}">Newest / Desc</button>
-          <button type="button" class="browse-control-btn${controls.sortDir === 'asc' ? ' browse-control-btn--active' : ''}" data-register-direction="asc" aria-pressed="${controls.sortDir === 'asc'}">Oldest / Asc</button>
-        </div>
-      </div>
-      <div class="browse-filter-grid">
-        ${REGISTER_INTEREST_FILTERS.map((filter) => renderRegisterInterestFilter(filter, items, facets)).join('')}
-      </div>
-      <div class="browse-control-footer">
-        <span>${formatNumber(filteredCount)} of ${formatNumber(totalCount)} records after controls${activeFilters ? `, ${activeFilters} active ${activeFilters === 1 ? 'filter' : 'filters'}` : ''}.</span>
-        <button type="button" class="browse-btn" data-register-clear-filters>Clear filters</button>
-      </div>
-    </section>
-  `;
+  const active = Object.values(controls.filters || {}).filter(Boolean).length;
+  const select = (/** @type {string} */ name, /** @type {string} */ label, /** @type {string} */ current, /** @type {{ key: string, label: string }[]} */ options) => `
+    <label class="browse-filter">
+      <span>${escapeHtml(label)}</span>
+      <select ${name} aria-label="${escapeAttr(label)}">
+        ${options.map((option) => `<option value="${escapeAttr(option.key)}"${option.key === current ? ' selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
+      </select>
+    </label>`;
+  return filterPanelHtml({
+    label: 'Register interest sorting and filters',
+    fields: `${REGISTER_INTEREST_FILTERS.map((filter) => renderRegisterInterestFilter(filter, items, facets)).join('')}
+      ${select('data-register-sort', 'Sort by', controls.sortKey, REGISTER_INTEREST_SORT_OPTIONS)}
+      ${select('data-register-direction', 'Order', controls.sortDir === 'asc' ? 'asc' : 'desc', [{ key: 'desc', label: 'Newest / Desc' }, { key: 'asc', label: 'Oldest / Asc' }])}`,
+    status,
+    active,
+    clear: active ? 'data-register-clear-filters' : '',
+    open: filterPanelOpen(),
+  });
 }
 
 /** @param {{ key: string, label: string }} filter @param {BrowseItem[] | null} items @param {Record<string, Json> | null} [facets] */

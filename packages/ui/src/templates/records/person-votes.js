@@ -255,7 +255,7 @@ export function renderPersonVotesPage({ person, facets, rows, index, filter, pag
     cards: true,
     className: 'cg-table--sticky-first',
     columns: [
-      { label: 'Date', rowHeader: true }, { label: 'Chamber' }, { label: 'Division' }, { label: 'Vote' }, { label: 'Result' }, { label: 'Source' },
+      { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Chamber' }, { label: 'Division', className: 'cg-cell--lead' }, { label: 'Vote' }, { label: 'Result' }, { label: 'Source' },
     ],
     rows: rows.map((row) => voteRowCells(row, index)),
   });
@@ -264,8 +264,9 @@ export function renderPersonVotesPage({ person, facets, rows, index, filter, pag
   const body = html`${sectionNav({ items: crumbItems })}<article class="cg-record">${recordHeader({
     kicker: 'Person',
     title,
+    note: html`${factLine([counted(total, 'vote in a division', 'votes in divisions'), narrowed])}, newest first.`,
     actions: [{ href: personPath, label: person.name }],
-  })}<p class="cg-muted">${factLine([counted(total, 'vote in a division', 'votes in divisions'), narrowed])}, newest first.</p>${filterLinks(person, facets, filter, index)}${table}${listPager('persons', state, pathOf)}${sources}</article>`;
+  })}${filterLinks(person, facets, filter, index)}${table}${listPager('persons', state, pathOf)}${sources}</article>`;
   return toHtmlString(page({
     title: `${title}${narrowed ? ` (${narrowed})` : ''}${state.page > 1 ? ` – ${numberText(state.page)}` : ''} – Civgraph`,
     description: factLine([person.name, 'Votes in the chamber', narrowed, counted(total, 'vote', 'votes')]),

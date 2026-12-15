@@ -1,10 +1,84 @@
-/* Record page: the header's aliases, identifiers and actions; a folded section; the layout of
-   the infobox and the main column (two columns from 900 px; below, the infobox comes first). */
+/* Record page: the header's line, aliases and identifiers; a folded section; the layout of the
+   infobox and the main column (two columns from 960 px; below, the infobox comes first). */
+
+/* A record page's tables may use a wide screen; its paragraphs keep a readable line (below). */
+.cg-main:has(> .cg-record) {
+  max-width: 92rem;
+  padding: var(--space-3) var(--space-4) var(--space-8);
+}
+
+.cg-main > .cg-section-nav {
+  margin-bottom: var(--space-2);
+}
+
+.cg-record :where(p:not([class]), .cg-notice, .cg-citations, .cg-record-section__note) {
+  max-width: 48rem;
+}
+
+.cg-record :where(h2) {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+
+/* One line: the title, what it is, a note (a list's count), and its actions at the end. The
+   kicker comes first in the markup, so it is read before the title. */
+.cg-record-header__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+}
+
+.cg-record-header__line h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-2xl);
+  overflow-wrap: anywhere;
+}
+
+.cg-record-header__line .cg-party {
+  white-space: normal;
+}
+
+.cg-record-header__line > .cg-kicker {
+  order: 1;
+  font-size: var(--text-xs);
+}
+
+.cg-record-header__note {
+  order: 2;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.cg-record-header__line > .cg-record-header__actions {
+  order: 3;
+  margin: 0 0 0 auto;
+}
+
+.cg-record-header__actions .cg-button {
+  min-height: 2rem;
+  padding-block: var(--space-1);
+}
+
 .cg-aliases,
 .cg-ids {
   margin: 0 0 var(--space-2);
   font-size: var(--text-sm);
   overflow-wrap: anywhere;
+}
+
+/* The rest of a long list of values (foldedList), under its "Show all". */
+.cg-fold > summary {
+  width: fit-content;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.cg-fold > p {
+  margin: 0;
 }
 
 .cg-aliases__label,
@@ -25,7 +99,7 @@
 }
 
 .cg-record-section {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-2);
   border-bottom: 1px solid var(--border);
 }
 
@@ -33,7 +107,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) 0;
+  padding: var(--space-1) 0;
   cursor: pointer;
   list-style: none;
 }
@@ -60,16 +134,16 @@
 
 .cg-record-section > summary h2 {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
 }
 
 .cg-record-section__body {
   min-width: 0;
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
 }
 
 .cg-record-section__note {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
   font-size: var(--text-sm);
   color: var(--text-muted);
 }
@@ -82,7 +156,7 @@
 .cg-record__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0 var(--space-8);
+  gap: 0 var(--space-6);
   align-items: start;
 }
 
@@ -90,14 +164,14 @@
   min-width: 0;
 }
 
-@media (min-width: 56.25rem) {
+@media (min-width: 60rem) {
   .cg-record__grid:not(.cg-record__grid--single) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 22vw, 18rem);
   }
 
   .cg-record__grid > .cg-infobox {
     position: sticky;
-    top: var(--space-4);
+    top: calc(var(--header-height) + var(--space-3));
     grid-column: 2;
     grid-row: 1;
   }
@@ -105,5 +179,39 @@
   .cg-record__grid > .cg-record__main {
     grid-column: 1;
     grid-row: 1;
+  }
+}
+
+/* A phone's buttons are thumb-sized, and the title a step smaller. */
+@media (max-width: 37.5rem) {
+  .cg-record-header__line h1 {
+    font-size: var(--text-xl);
+  }
+
+  /* The title shares its line with the button; the breadcrumb above says what kind it is, so the
+     kicker is read out but not drawn. */
+  .cg-record-header__line:not(:has(.cg-record-header__note)) h1 {
+    flex: 1 1 10rem;
+  }
+
+  .cg-record-header__line > .cg-kicker {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .cg-fold > summary {
+    padding: var(--space-2) 0;
+  }
+
+  .cg-record-header__actions .cg-button {
+    min-height: 2.5rem;
+  }
+
+  .cg-record-section > summary {
+    min-height: 2.5rem;
   }
 }

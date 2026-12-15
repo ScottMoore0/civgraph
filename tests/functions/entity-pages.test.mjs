@@ -260,7 +260,7 @@ test('a publisher page: names, jurisdiction, sources, maps, categories', async (
   assert.equal(descriptionOf(html), 'Publisher · CSO · Republic of Ireland · 2 sources · 1 map');
   assert.ok(html.includes('<dt>Short name</dt><dd>CSO</dd>'));
   assert.ok(html.includes('<dt>Jurisdiction</dt><dd>Republic of Ireland</dd>'));
-  assert.ok(html.includes('<span class="cg-aliases__label">Also known as</span> CSO</p>'), 'the spellings other than its name');
+  assert.ok(html.includes('<span class="cg-aliases__label">Also known as</span> CSO</div>'), 'the spellings other than its name');
   assert.ok(html.includes('<a href="/browse/sources/census-2022-small-areas">Census 2022 small areas</a>'));
   assert.ok(html.indexOf('census-2022-small-areas') < html.indexOf('census-2016-small-areas'), 'newest first, as built');
   assert.ok(html.includes('<a href="/browse/maps/small-areas-2022">Small Areas 2022</a>'));

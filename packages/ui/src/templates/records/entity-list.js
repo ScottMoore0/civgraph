@@ -194,10 +194,10 @@ export function renderEntityListPage({ type, items, total, page: pageNumber, per
   });
   const search = `/browse/#/search?type=${encodeURIComponent(type)}`;
   const body = html`${sectionNav({ items: crumbItems })}<article class="cg-record">${recordHeader({
-    kicker: 'Browse',
     title: crumb,
+    note: counted(state.total, 'record', 'records'),
     actions: [{ href: search, label: 'Search' }],
-  })}<p class="cg-muted">${counted(state.total, 'record', 'records')}</p>${table}${listPager(type, state)}</article>`;
+  })}${table}${listPager(type, state)}</article>`;
   return toHtmlString(page({
     title: `${crumb}${state.page > 1 ? ` – ${numberText(state.page)}` : ''} – Civgraph`,
     description: factLine([crumb, counted(state.total, 'record', 'records')]),

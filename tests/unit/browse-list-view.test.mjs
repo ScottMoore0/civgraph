@@ -9,6 +9,7 @@ import {
   activeFilterCount, changeList, listAddressParams, listApiQuery, pageStatus, parseListAddress, parseSearchAddress,
   listAddressOfApiUrl, searchRoute, suggestionGroups,
 } from '../../site/browse/list-view.js';
+import { FILTER_FIELDS_ID, filterButtonText, filterPanelHtml } from '../../site/browse/filter-panel.js';
 import {
   SCOPES, foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, optionLabel, searchTabsHtml, suggestionsHtml,
 } from '../../site/browse/list-render.js';
@@ -94,12 +95,32 @@ test('the table, controls and pager draw the answer: sortable headings, live cou
   assert.match(controls, /aria-current="true">.*NI<\/span> <small>100<\/small>/s);
   assert.match(controls, /<option value="general">General elections \(70\)<\/option>/);
   assert.match(controls, /placeholder="1801"/);
+  assert.match(controls, /aria-expanded="false" aria-controls="browseFilters">Filters \(1 set\)<\/button>/, 'the Where filter is set; the sort is not a filter');
+  assert.match(controls, /<span>120 elections<\/span> <button type="button" class="browse-btn" data-list-clear>Clear filters<\/button>/);
+  assert.match(listControlsHtml('elections', address, answer, fmt, true), /aria-expanded="true"/);
+  assert.match(table, /<table class="[^"]*\bcg-table--cards\b/);
   const pager = listPagerHtml('elections', address, answer, fmt, '/_api/lists?type=elections&format=csv');
   assert.match(pager, /Showing 1–50 of 120 elections/);
   assert.match(pager, /rel="next"/);
   assert.doesNotMatch(pager, /rel="prev"/);
   assert.match(pager, /href="\/_api\/lists\?type=elections&amp;format=csv" download/);
   assert.match(listTableHtml('elections', address, { ...answer, items: [], total: 0 }, fmt), /No elections match/);
+});
+
+test('the filters bar: the button says how many are set and controls the fields; no fields, no button', () => {
+  assert.equal(filterButtonText(0), 'Filters');
+  assert.equal(filterButtonText(2), 'Filters (2 set)');
+  const bar = { label: 'Person <filters>', fields: '<label>F</label>', status: '5 of 9 records', active: 2, clear: 'data-list-clear', open: false };
+  const shut = filterPanelHtml(bar);
+  assert.match(shut, /<section class="browse-controls" aria-label="Person &lt;filters&gt;">/);
+  assert.match(shut, new RegExp(`<button type="button" [^>]*data-filters-toggle aria-expanded="false" aria-controls="${FILTER_FIELDS_ID}">Filters \\(2 set\\)</button>`));
+  assert.match(shut, new RegExp(`<div id="${FILTER_FIELDS_ID}" class="browse-controls__fields"><label>F</label></div>`));
+  const open = filterPanelHtml({ ...bar, open: true });
+  assert.match(open, /aria-expanded="true"/);
+  assert.match(open, /class="browse-controls__fields" data-open>/);
+  const plain = filterPanelHtml({ ...bar, fields: '', active: 0, clear: '' });
+  assert.match(plain, /<span>5 of 9 records<\/span>/);
+  assert.doesNotMatch(plain, /<button/);
 });
 
 test('the search tabs, a found record and the typeahead options', () => {

@@ -127,12 +127,12 @@ test('person: header, infobox, sections in the phase-0 order, statements, refere
   assert.match(body, /Belfast West <span class="cg-muted">\(House of Commons of the United Kingdom, 1983, 1997\)<\/span>/);
   assert.match(body, /Sinn Féin <span class="cg-muted">\(1983–2016\)<\/span>/);
   // The career table (w53-display-fixes, owner 13 Dec 2026): the body's short name and the party's
-  // abbreviation, each with the full name on hover and for screen readers; the date, election,
-  // body, constituency and party each on one line.
-  assert.match(body, /<td class="cg-table__nowrap" data-label="Body"><abbr class="cg-abbr" title="House of Commons of the United Kingdom"><span aria-hidden="true">UK House of Commons<\/span><span class="visually-hidden">House of Commons of the United Kingdom<\/span><\/abbr><\/td>/);
+  // abbreviation, each with the full name on hover and for screen readers. The cells may wrap, so
+  // that every column shows at 1280 px (browse-compact, 15 Dec 2026).
+  assert.match(body, /<td data-label="Body"><abbr class="cg-abbr" title="House of Commons of the United Kingdom"><span aria-hidden="true">UK House of Commons<\/span><span class="visually-hidden">House of Commons of the United Kingdom<\/span><\/abbr><\/td>/);
   assert.match(body, /data-label="Body"><abbr class="cg-abbr" title="Dáil Éireann"><span aria-hidden="true">Dáil<\/span>/);
-  assert.match(body, /<td class="cg-table__nowrap" data-label="Party"><abbr class="party-abbr" title="Sinn Féin"><span aria-hidden="true">SF<\/span><span class="visually-hidden">Sinn Féin<\/span><\/abbr> <span class="cg-muted">\(printed: Provisional Sinn Féin\)<\/span><\/td>/);
-  assert.match(body, /<th scope="col" class="cg-table__nowrap">Election<\/th>/);
+  assert.match(body, /<td data-label="Party"><abbr class="party-abbr" title="Sinn Féin"><span aria-hidden="true">SF<\/span><span class="visually-hidden">Sinn Féin<\/span><\/abbr> <span class="cg-muted">\(printed: Provisional Sinn Féin\)<\/span><\/td>/);
+  assert.match(body, /<th scope="col" class="cg-cell--lead">Election<\/th>/);
   // Born cites the work Wikidata names, numbered and linked to the list.
   assert.match(body, /<dt>Born<\/dt><dd>6 October 1948<sup class="cg-ref"><a href="#ref-1">\[1\]<\/a><\/sup>/);
   assert.match(body, /<li id="ref-1"><a href="https:\/\/snaccooperative\.org[^"]*" rel="noopener">SNAC \(via Wikidata\)<\/a>/);

@@ -19,7 +19,7 @@ import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
 import { divisionVoteText } from '@civgraph/core/division-votes.mjs';
 import {
-  backlinks, createRefs, dataTable, infobox, link, notice, portrait, recordHeader, recordLayout, recordSection, refList, refMarks,
+  backlinks, createRefs, dataTable, foldedList, infobox, link, notice, portrait, recordHeader, recordLayout, recordSection, refList, refMarks,
   statements, timeline,
 } from '../components/index.js';
 import { PORTRAITS, SITE } from '@civgraph/config';
@@ -346,7 +346,7 @@ export function personBody(record, { canonical, links } = {}) {
   const picture = portraitView(record.portrait, String(name || ''), { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page });
   const genderRefs = (record.genderCitations || []).map((g) => refs.cite({ label: g.label, url: g.url, licence: g.licence }));
   const box = infobox({
-    title: 'Person',
+    label: 'Person',
     media: picture ? portrait(picture) : undefined,
     rows: [
       { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox, record.bornApproxTo) : '', refs: bornRefs },
@@ -354,13 +354,13 @@ export function personBody(record, { canonical, links } = {}) {
       { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
       { label: 'Occupation', value: join(occupations.map((o) => o.occupation || ''), html`<br>`), refs: occupationRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
-      { label: 'Seats won', value: join(seats.map((s) => html`${s.constituency} <span class="cg-muted">(${[s.body, runsText(s.runs)].filter(Boolean).join(', ')})</span>`), html`<br>`) },
+      { label: 'Seats won', value: foldedList(seats.map((s) => html`${s.constituency} <span class="cg-muted">(${[s.body, runsText(s.runs)].filter(Boolean).join(', ')})</span>`)) },
       {
         label: 'Offices',
-        value: join([
+        value: foldedList([
           ...(record.offices || []).map((o) => html`${officeLabel(o)}${heldText(o) ? html` <span class="cg-muted">(${heldText(o)})</span>` : ''}`),
           ...(record.officesHeld || []).filter((o) => o.office).map((o) => html`${o.office}${heldText(o) ? html` <span class="cg-muted">(${heldText(o)})</span>` : ''}`),
-        ], html`<br>`),
+        ]),
       },
       { label: 'Years active', value: yearSpan(record.firstYear, record.lastYear) },
       { label: 'Contests', value: stood ? `${numberText(stood)} stood · ${numberText(won)} elected` : '' },
@@ -426,13 +426,12 @@ export function personBody(record, { canonical, links } = {}) {
     })}${dataTable({
       label: 'Contests',
       cards: true,
-      className: 'cg-table--sticky-first',
+      className: 'cg-table--compact',
       columns: [
-        // Each row one line (w53-display-fixes): the date, the election, the body's short name, the
-        // constituency and the party keep to a line; the table scrolls sideways past its sticky
-        // date, as it did before, and below 600 px its rows are cards.
-        { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-table__nowrap' },
-        { label: 'Body', className: 'cg-table__nowrap' }, { label: 'Constituency', className: 'cg-table__nowrap' }, { label: 'Party', className: 'cg-table__nowrap' },
+        // Every column fits beside the infobox at 1280 px: the long cells wrap, the date and the
+        // figures keep to a line. On a phone the election leads its row.
+        { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-cell--lead' },
+        { label: 'Body' }, { label: 'Constituency' }, { label: 'Party' },
         { label: 'Votes', num: true }, { label: '%', num: true }, { label: 'Result' },
       ],
       rows: contestRows,
@@ -486,7 +485,7 @@ export function personBody(record, { canonical, links } = {}) {
     body: dataTable({
       label: 'Party membership',
       cards: true,
-      columns: [{ label: 'Party', rowHeader: true }, { label: 'Kind' }, { label: 'From' }, { label: 'To' }, { label: 'Source' }],
+      columns: [{ label: 'Party', rowHeader: true }, { label: 'Kind' }, { label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Source' }],
       rows: (record.affiliationTimeline || []).map((a, i) => [
         partyLink(a), AFFILIATION_KINDS[a.kind || ''] || a.kind || '', a.start ? dateText(a.start) : '', a.end ? dateText(a.end) : '', refMarks(affiliationRefs[i]),
       ]),

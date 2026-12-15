@@ -85,7 +85,7 @@ export function constituencyBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Constituency',
+    label: 'Constituency',
     rows: [
       { label: 'Body', value: body?.slug ? link(recordPagePath('bodies', body.slug), body.name || body.slug) : body?.name || '' },
       { label: 'Seats', value: seatRange(record.seats) },
@@ -99,7 +99,7 @@ export function constituencyBody(record, { canonical, links } = {}) {
   const versionTable = dataTable({
     label: 'Boundary versions',
     cards: true,
-    columns: [{ label: 'From' }, { label: 'To' }, { label: 'Map', rowHeader: true }, { label: 'Feature name' }, { label: 'Contests', num: true }],
+    columns: [{ label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Map', rowHeader: true }, { label: 'Feature name' }, { label: 'Contests', num: true }],
     rows: versions.map((v) => [
       dateText(v.from),
       dateText(v.to),

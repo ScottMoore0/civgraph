@@ -157,3 +157,70 @@ test('the People list offers itself as CSV, with its filters', async ({ page }) 
   expect(lines[0]).toBe('Name,First year,Last year,Parties,Contests,Elected,Address');
   expect(lines.some((line) => line.startsWith('Gerry Adams,'))).toBe(true);
 });
+
+// The compact layout (owner-approved, 15 Dec 2026): a phone's filters wait behind one button.
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  for (const [list, select, value] of [['elections', '[data-list-param="kind"]', 'by-election'], ['persons', '[data-list-filter="decade"]', '1990s']]) {
+    test(`the ${list} filters open from one button, say how many are set, and keep the address`, async ({ page }) => {
+      const seen = watch(page);
+      await page.goto(`${BASE}/browse/#/${list}`);
+      const toggle = page.getByRole('button', { name: /^Filters/ });
+      const fields = page.locator('#browseFilters');
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false', { timeout: 20_000 });
+      await expect(toggle).toHaveText('Filters');
+      await expect(fields).toBeHidden();
+      expect((await toggle.boundingBox())?.height).toBeGreaterThanOrEqual(40);
+      // By keyboard: Enter opens it, and the next Tab is its first filter.
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(fields).toBeVisible();
+      await fields.locator(select).selectOption(value);
+      // Still open after the list is drawn again, the count on the button, the filter in the address.
+      await expect(toggle).toHaveText('Filters (1 set)');
+      await expect(fields).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(value));
+      // The address alone brings the filter back, the panel closed; Clear is on the bar, not in it.
+      await page.reload();
+      await expect(toggle).toHaveText('Filters (1 set)', { timeout: 20_000 });
+      await expect(fields).toBeHidden();
+      await page.getByRole('button', { name: 'Clear filters' }).click();
+      await expect(toggle).toHaveText('Filters');
+      await expect(toggle).toBeFocused();
+      await expect(page).not.toHaveURL(new RegExp(value));
+      expect(seen.errors).toEqual([]);
+    });
+  }
+
+  test('a table row is a few lines, not one to a column, and nothing scrolls sideways at 320px', async ({ page }) => {
+    await page.goto(`${BASE}/browse/#/elections`);
+    const row = page.locator('.browse-list-table tbody tr').first();
+    await expect(row).toBeVisible({ timeout: 20_000 });
+    expect((await row.boundingBox())?.height).toBeLessThan(110);
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const address of ['', '#/elections', '#/persons', '#/maps']) {
+      await page.goto(`${BASE}/browse/${address}`);
+      await expect(page.locator('.browse-portal-section, .browse-grid, .browse-list-table').first()).toBeVisible({ timeout: 20_000 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), address).toBeLessThanOrEqual(0);
+    }
+  });
+});
+
+test('the index page lists each section once; a list loads the shared table and button-group styles', async ({ page }) => {
+  await page.goto(`${BASE}/browse/`);
+  await expect(page.locator('.browse-portal-section').first()).toBeVisible({ timeout: 20_000 });
+  for (const type of ['maps', 'elections', 'persons', 'offices', 'proni']) {
+    expect(await page.locator(`#main-content a[href$="#/${type}"], .browse-shell a[href$="#/${type}"]`).evaluateAll((links) => links.filter((a) => /** @type {HTMLElement} */ (a).offsetParent).length), type).toBe(1);
+  }
+  await page.goto(`${BASE}/browse/#/maps`);
+  await expect(page.locator('.browse-list-table')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.browse-group-link').first()).toBeVisible();
+  expect(await page.locator('.browse-filter--chips .cg-segmented').evaluate((el) => getComputedStyle(el).display)).toMatch(/flex/);
+  expect(await page.locator('.browse-list-table td').first().evaluate((el) => getComputedStyle(el).borderBottomStyle)).toBe('solid');
+  // No placeholder stands in for a picture.
+  await page.goto(`${BASE}/browse/#/persons`);
+  await expect(page.locator('.browse-card').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.browse-thumb--placeholder')).toHaveCount(0);
+});

@@ -1,7 +1,7 @@
 // Browse's page context: the record types (ENTITY_CONFIG), the section this page is scoped to, the
 // shared state, the page's elements and the path-route rule; moved verbatim from browse.js (refactor
 // R8c, 5 Dec 2026).
-import { BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, ROUTER } from './state-machines.js';
+import { BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, FILTER_PANEL, ROUTER } from './state-machines.js';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 /**
  * @typedef {import('./browse-types.js').EntityConfig} EntityConfig
@@ -43,12 +43,10 @@ export const SECTION_LAYER = (() => {
 
 export const SECTION_COPY = {
   source: {
-    kicker: 'Catalogue',
     title: 'Civgraph source catalogue',
     description: 'Original sources as published: books, tables, datasets, map downloads, source files and archival records, with their publisher, licence and files. This is the source layer — material as it was issued, before anything was derived from it.'
   },
   data: {
-    kicker: 'Records',
     title: 'Civgraph records',
     description: 'What has been derived from the sources: map layers, elections, boundary features, parties and labels, people, and register entries, linked to one another and back to the source each came from.'
   }
@@ -109,6 +107,8 @@ export const state = {
   listFilters: {},
   // Parties: whether the one-off ballot-paper labels are listed (?labels=1).
   ballotLabels: BALLOT_LABELS.start(),
+  // A list's filters behind their button on a phone (filter-panel.js).
+  filterPanel: FILTER_PANEL.start(),
   // Sort order of the People and Parties lists (LIST_SORTS key; '' is the list's own order).
   /** @type {Record<string, string>} */
   listSort: {},

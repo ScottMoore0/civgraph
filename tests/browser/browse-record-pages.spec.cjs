@@ -82,6 +82,23 @@ for (const [name, url] of PAGES) {
 
 // A person's election results, page by page (w33-app-followups, 29 Nov 2026): linked from the
 // person's page, whole without JavaScript.
+// Compact layout (owner-approved, 15 Dec 2026): John Hume's contests ran to 1,192px in a 723px box.
+test('at 1280px every column of a person page\'s tables is on screen', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  for (const slug of ['john-hume-58368', 'a-adair-143965', 'gerry-adams-27771']) {
+    const response = await page.goto(`${BASE}/browse/persons/${slug}`, { timeout: 120_000 });
+    expect(response?.status(), slug).toBe(200);
+    const wide = await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((d) => { d.open = true; });
+      return [...document.querySelectorAll('.cg-table-wrap')].filter((w) => w.scrollWidth > w.clientWidth + 1).map((w) => `${w.getAttribute('aria-label')}: ${w.scrollWidth} in ${w.clientWidth}`);
+    });
+    expect(wide, slug).toEqual([]);
+  }
+  await expect(page.locator('#career thead th')).toHaveText(['Date', 'Election', 'Body', 'Constituency', 'Party', 'Votes', '%', 'Result']);
+  await context.close();
+});
+
 test('a person page links to their election results, a table that needs no script', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

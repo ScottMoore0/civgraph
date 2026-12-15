@@ -5,6 +5,7 @@
  * puts them on the page and wires their controls; the browse-list-view unit test holds them.
  */
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { filterPanelHtml } from './filter-panel.js';
 import { electionKindLabels } from '../pkg/registries/src/browser/election-type-names.mjs';
 import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParams, pageStatus } from './list-view.js';
 
@@ -53,10 +54,11 @@ export function listHref(type, address) {
 
 /**
  * The filter bar: Where as the catalogue's buttons, the other filters as selects whose options
- * carry their counts under the other filters, the years, and the active filters' count.
+ * carry their counts under the other filters, the years, and how many entries the list holds.
  * @param {string} type @param {ListAddress} address @param {ListAnswer} answer @param {Formats} fmt
+ * @param {boolean} [open]  whether a phone shows the filters (filter-panel.js)
  */
-export function listControlsHtml(type, address, answer, fmt) {
+export function listControlsHtml(type, address, answer, fmt, open = false) {
   const view = LIST_VIEWS[type];
   if (!view) return '';
   const facets = answer.facets || {};
@@ -71,7 +73,7 @@ export function listControlsHtml(type, address, answer, fmt) {
         return `<a href="${attr(listHref(type, next))}" data-list-link${current === value ? ' aria-current="true"' : ''}><span>${escapeHtml(label)}</span> <small>${escapeHtml(fmt.number(count))}</small></a>`;
       };
       const ordered = Object.keys(SCOPES).map((name) => options.find((o) => o.value === name)).filter((o) => o !== undefined);
-      return `<div class="browse-list-filter browse-list-filter--chips"><span class="browse-list-filter__label" id="list-${attr(filter.param)}-label">${escapeHtml(filter.label)}</span>
+      return `<div class="browse-filter browse-filter--chips"><span id="list-${attr(filter.param)}-label">${escapeHtml(filter.label)}</span>
         <nav class="cg-segmented" aria-labelledby="list-${attr(filter.param)}-label">${chip('', 'All', total)}${ordered.map((o) => chip(o.value, optionLabel(type, filter.param, o), o.count)).join('')}</nav></div>`;
     }
     if (options.length < 2 && !address.filters[filter.param]) return '';
@@ -87,14 +89,16 @@ export function listControlsHtml(type, address, answer, fmt) {
   const yearBox = (/** @type {'from' | 'to'} */ end, /** @type {number | null} */ value, /** @type {string} */ label) =>
     `<input type="number" inputmode="numeric" class="browse-years__box" data-list-year="${end}" min="${attr(years.min ?? '')}" max="${attr(years.max ?? '')}" step="1" value="${attr(value ?? '')}" placeholder="${attr(end === 'from' ? years.min ?? '' : years.max ?? '')}" aria-label="${attr(label)}">`;
   const active = activeFilterCount(type, address);
-  return `
-    <section class="browse-controls browse-list-controls" aria-label="${attr(`Filter the ${view.noun[1]}`)}">
-      <div class="browse-list-controls__row">${parts}
+  return filterPanelHtml({
+    label: `Filter the ${view.noun[1]}`,
+    fields: `${parts}
         <div class="browse-filter browse-years" role="group" aria-labelledby="list-years-label"><span id="list-years-label">Years</span>
-          <span class="browse-years__boxes">${yearBox('from', address.from, 'Earliest year')}<span aria-hidden="true">–</span>${yearBox('to', address.to, 'Latest year')}</span></div>
-      </div>
-      ${active ? `<div class="browse-control-footer"><span>${escapeHtml(fmt.number(active))} active ${active === 1 ? 'filter' : 'filters'}${address.q ? `, including the words “${escapeHtml(address.q)}”` : ''}.</span><button type="button" class="browse-btn" data-list-clear>Clear filters</button></div>` : ''}
-    </section>`;
+          <span class="browse-years__boxes">${yearBox('from', address.from, 'Earliest year')}<span aria-hidden="true">–</span>${yearBox('to', address.to, 'Latest year')}</span></div>`,
+    status: `${fmt.number(answer.total)} ${view.noun[answer.total === 1 ? 0 : 1]}${address.q ? ` matching “${address.q}”` : ''}`,
+    active: active - (address.q ? 1 : 0),
+    clear: active ? 'data-list-clear' : '',
+    open,
+  });
 }
 
 /**
@@ -119,7 +123,7 @@ function cellHtml(type, key, row, fmt) {
 
 /**
  * The table: sortable column headers (buttons, with aria-sort on the sorted one) and a row an entry.
- * Below 600px each row reads as a card, its cells labelled (data-label).
+ * Below 600px each row is two or three lines led by its title (table.css cg-table--cards).
  * @param {string} type @param {ListAddress} address @param {ListAnswer} answer @param {Formats} fmt
  */
 export function listTableHtml(type, address, answer, fmt) {
@@ -135,10 +139,10 @@ export function listTableHtml(type, address, answer, fmt) {
     const arrow = sorted ? (dir === 'asc' ? '▲' : '▼') : '↕';
     return `<th scope="col"${cls}${aria}><button type="button" class="browse-sort" data-list-sort-col="${attr(column.sort)}">${escapeHtml(column.label)} <span aria-hidden="true">${arrow}</span></button></th>`;
   }).join('');
-  const body = answer.items.map((row) => `<tr>${view.columns.map((column) => `<td data-label="${attr(column.label)}"${column.numeric ? ' class="cg-num"' : column.key === 'title' ? ' class="browse-list-title"' : ''}>${cellHtml(type, column.key, row, fmt)}</td>`).join('')}</tr>`).join('');
+  const body = answer.items.map((row) => `<tr>${view.columns.map((column) => `<td data-label="${attr(column.label)}"${column.numeric ? ' class="cg-num"' : column.key === 'title' ? ' class="browse-list-title cg-cell--lead"' : ''}>${cellHtml(type, column.key, row, fmt)}</td>`).join('')}</tr>`).join('');
   return `
     <div class="cg-table-wrap browse-list-table" tabindex="0" role="region" aria-label="${attr(view.noun[1])}">
-      <table class="cg-table cg-table--compact">
+      <table class="cg-table cg-table--cards cg-table--compact">
         <caption class="visually-hidden">${escapeHtml(pageStatus(address.page, address.size, answer.total, view.noun, (n) => fmt.number(n)))}</caption>
         <thead><tr>${head}</tr></thead>
         <tbody>${body}</tbody>

@@ -3,8 +3,8 @@
 import { els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson, loadJsonRetry } from './data.js';
 import {
-  announceList, listSortOption, loadPersonFacets, PERSON_SORTS_BEFORE_APPLIED, renderCard,
-  renderFilterSummary, renderListFilterControls, renderSourceControls,
+  announceList, listCountText, listSortOption, loadPersonFacets, PERSON_SORTS_BEFORE_APPLIED, renderCard,
+  renderListFilterControls, renderSourceControls,
 } from './lists.js';
 import { renderRegisterInterestControls } from './register-interests.js';
 import { renderLoadFailed, renderSeq } from './router.js';
@@ -179,11 +179,11 @@ export async function renderServerList(type, { append = false } = {}) {
   // manifest, so the summary can still read "120 of 40,327" rather than "120 of 120" --
   // which would hide the fact that a filter is doing anything.
   const unfiltered = (state.manifest?.counts || {})[type] || page.total;
+  const status = listCountText(page.total, unfiltered);
   els.results.innerHTML = `
-    ${isRegister ? renderRegisterInterestControls(null, page.total, unfiltered, facets) : ''}
-    ${isSources ? renderSourceControls(page.total, unfiltered, facets) : ''}
-    ${isPersons ? renderListFilterControls('persons', null, personFacets?.facets || {}) : ''}
-    ${renderFilterSummary(page.total, unfiltered)}
+    ${isRegister ? renderRegisterInterestControls(null, status, facets) : ''}
+    ${isSources ? renderSourceControls(status, facets) : ''}
+    ${isPersons ? renderListFilterControls('persons', null, status, personFacets?.facets || {}) : ''}
     <div class="browse-grid">${items.map((item) => renderCard(type, item, config)).join('')}</div>
     ${more}
     ${page.total ? `<p class="browse-list-download"><a class="browse-btn" href="${escapeAttr(indexCsvAddress(type, request))}" download>Download this list (CSV${page.total > INDEX_CSV_ROWS ? `, the first ${formatNumber(INDEX_CSV_ROWS)} rows` : ''})</a></p>` : ''}

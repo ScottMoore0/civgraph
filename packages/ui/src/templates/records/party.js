@@ -182,7 +182,7 @@ export function partyBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Party',
+    label: 'Party',
     rows: [
       { label: 'Short name', value: record.shortName || '' },
       { label: 'Founded', value: profileDateWithEvent(profile?.founded), refs: foundedRefs },
@@ -234,7 +234,7 @@ export function partyBody(record, { canonical, links } = {}) {
     body: dataTable({
       label: 'Leaders and officers',
       cards: true,
-      columns: [{ label: 'Person', rowHeader: true }, { label: 'Office' }, { label: 'From' }, { label: 'To' }, { label: 'Source' }],
+      columns: [{ label: 'Person', rowHeader: true }, { label: 'Office' }, { label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Source' }],
       rows: leaders.map((l, i) => [
         person(l),
         l.officeSlug ? link(recordPagePath('offices', l.officeSlug), l.office || l.officeSlug) : l.office,
@@ -295,7 +295,7 @@ export function partyBody(record, { canonical, links } = {}) {
     body: dataTable({
       label: 'Notable members',
       cards: true,
-      columns: [{ label: 'Person', rowHeader: true }, { label: 'Elected', num: true }, { label: 'Contests', num: true }, { label: 'Years' }, { label: 'Bodies' }],
+      columns: [{ label: 'Person', rowHeader: true }, { label: 'Elected', num: true }, { label: 'Contests', num: true }, { label: 'Years', className: 'cg-table__nowrap' }, { label: 'Bodies' }],
       rows: members.map((m) => [
         m.slug ? link(recordPagePath('persons', m.slug), m.name || m.slug) : m.name || '',
         count(m.elected), count(m.contests), yearSpan(m.firstYear, m.lastYear), (m.bodies || []).join(', '),

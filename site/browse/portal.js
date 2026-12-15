@@ -20,20 +20,20 @@ import { escapeAttr, formatNumber } from './util.js';
 export function setPortalHero() {
   resetDocumentHead();
   const copy = SECTION_COPY[/** @type {'source' | 'data'} null reads undefined: the default copy below */ (SECTION_LAYER)] || {
-    kicker: 'Browse',
     title: 'Civgraph data directory',
     description: 'Maps, elections, boundary features, parties, people, offices, register entries, books, tables and source records. Search them all from the box, or open a section below.'
   };
-  // No grid of totals here: the section rail beside it and the directory below it each give
-  // every section's count, and the grid was a third copy that left Offices out and summed to a
-  // "total" that meant nothing (Browse review A2).
+  // No grid of totals here: the directory below gives every section's count (Browse review A2).
   els.hero.innerHTML = `
-    <p class="browse-kicker">${escapeHtml(copy.kicker)}</p>
     <h1 class="browse-title">${escapeHtml(copy.title)}</h1>
-    <p class="browse-description">${escapeHtml(copy.description)}</p>
+    ${listKicker()}
+    <p class="browse-description browse-description--line">${escapeHtml(copy.description)}</p>
     ${renderSectionSwitch()}
   `;
 }
+
+/** The section's name beside a list's title on /records/ and /catalogue/; on /browse/ it would only repeat the header's link. */
+const listKicker = () => (SECTION_LAYER ? `<p class="browse-kicker">${escapeHtml(sectionName())}</p>` : '');
 
 // A reader who lands in one layer needs a way across to the other.
 function renderSectionSwitch() {
@@ -48,30 +48,26 @@ function renderSectionSwitch() {
   `;
 }
 
+/** The index page's directory: each section once, with its count and the links that filter it. */
 export function renderPortalLanding() {
   els.results.innerHTML = `
-    <nav class="browse-portal-jump" aria-label="Browse directory sections">
-      ${portalSections().map((section) => `<a href="#portal-${escapeAttr(section.id)}" data-portal-jump>${escapeHtml(section.title)}</a>`).join('')}
-    </nav>
-    ${renderPortalSections()}
+    <div class="browse-portal">
+      ${portalSections().map(renderPortalSection).join('')}
+    </div>
   `;
 }
 
-/** The lists' counts in the rail, from the lists themselves (Browse review A2: the rail said 27,928 elections, the list 26,517). */
+/** The lists' counts in the rail and the directory, from the lists themselves (Browse review A2: the rail said 27,928 elections, the list 26,517). */
 export async function loadListTotals() {
   try {
     const answers = await Promise.all(Object.keys(LIST_VIEWS).map((type) => listPage(listApiQuery(type, { ...parseListAddress(type, new URLSearchParams(), slugify), size: 50 }), pageLifetime.signal)));
     state.listTotals = Object.fromEntries(answers.map((answer) => [answer.type, answer.total]));
     renderGroups();
+    for (const [type, total] of Object.entries(state.listTotals)) {
+      const count = els.results.querySelector(`#portal-${type} .browse-count`);
+      if (count) count.textContent = formatNumber(total);
+    }
   } catch { /* the rail keeps the manifest's counts */ }
-}
-
-function renderPortalSections() {
-  return `
-    <div class="browse-portal">
-      ${portalSections().map(renderPortalSection).join('')}
-    </div>
-  `;
 }
 
 function portalSections() {
@@ -80,7 +76,8 @@ function portalSections() {
 
 // Every link under a section filters or searches it. About a hundred of them used to point at
 // the bare section ("Townlands", "2020s", "Seats won" all opened #/maps or #/elections), which
-// looked like a filter and was not one; links that could not be made to filter are gone.
+// looked like a filter and was not one; links that could not be made to filter are gone, and so are
+// links that only open a section this page already lists ("Parties", "Search persons").
 /** @param {string} type @param {Record<string, string>} params */
 const portalLink = (type, params) => `#/${type}?${new URLSearchParams(params)}`;
 
@@ -110,7 +107,7 @@ function allPortalSections() {
       columns: [
         { heading: 'By body', links: [['Dáil Éireann', elections({ 'f.body': 'Dáil Éireann' })], ['Westminster', elections({ 'f.body': 'House of Commons of the United Kingdom' })], ['Stormont', elections({ 'f.body': 'Parliament of Northern Ireland' })], ['NI Assembly', elections({ 'f.body': 'Northern Ireland Assembly' })], ['Referendums', elections({ 'f.kind': 'referendum' })]] },
         { heading: 'By decade', links: [['2020s', elections({ 'f.decade': '2020s' })], ['2010s', elections({ 'f.decade': '2010s' })], ['2000s', elections({ 'f.decade': '2000s' })], ['1990s', elections({ 'f.decade': '1990s' })], ['1920s', elections({ 'f.decade': '1920s' })]] },
-        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })], ['Parties and labels', '#/parties'], ['Candidates and representatives', '#/persons']] },
+        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })]] },
         // Server-rendered lists (Browse review phase 2): pages of their own, not app routes.
         { heading: 'Places and institutions', links: [['Constituencies', '/browse/constituencies/'], ['Bodies', '/browse/bodies/']] }
       ]
@@ -133,7 +130,7 @@ function allPortalSections() {
       count: counts['parties'],
       summary: 'Political parties, tickets, labels, aliases, colours, and observed election appearances.',
       columns: [
-        { heading: 'Party data', links: [['Parties', '#/parties'], ['Ballot-paper labels too', portalLink('parties', { labels: '1' })], ['Independents', portalLink('parties', { q: 'independent' })]] }
+        { heading: 'Party data', links: [['Ballot-paper labels too', portalLink('parties', { labels: '1' })], ['Independents', portalLink('parties', { q: 'independent' })]] }
       ]
     },
     {
@@ -142,9 +139,7 @@ function allPortalSections() {
       href: '#/persons',
       count: counts['persons'],
       summary: 'Candidate and elected-person entries observed across the election data.',
-      columns: [
-        { heading: 'People', links: [['Search persons', '#/persons'], ['Party histories', '#/parties'], ['Register interests', '#/register-interests']] }
-      ]
+      columns: []
     },
     {
       id: 'offices',
@@ -153,7 +148,7 @@ function allPortalSections() {
       count: counts['offices'],
       summary: 'Ministries, mayoralties, party leaderships and other offices, with the holders the loaded sources record.',
       columns: [
-        { heading: 'Offices', links: [['All offices', '#/offices'], ['Taoiseach', '#/offices/taoiseach'], ['Northern Ireland offices', portalLink('offices', { q: 'northern ireland' })]] }
+        { heading: 'Offices', links: [['Taoiseach', '#/offices/taoiseach'], ['Northern Ireland offices', portalLink('offices', { q: 'northern ireland' })]] }
       ]
     },
     {
@@ -185,7 +180,7 @@ function allPortalSections() {
       count: counts['proni'] || 1538177,
       summary: 'Archival catalogue records from the PRONI eCatalogue (Public Record Office of Northern Ireland), browsable by their original hierarchy. Open Government Licence.',
       columns: [
-        { heading: 'Browse the hierarchy', links: [['All fonds', '#/proni'], ['Boards of Guardians (BG)', '#/proni/BG']] }
+        { heading: 'Browse the hierarchy', links: [['Boards of Guardians (BG)', '#/proni/BG']] }
       ]
     }
   ];
@@ -193,25 +188,16 @@ function allPortalSections() {
 
 /** @param {PortalSection} section */
 function renderPortalSection(section) {
+  const count = state.listTotals?.[section.id] ?? section.count ?? 0;
   return `
     <section id="portal-${escapeAttr(section.id)}" class="browse-portal-section">
-      <div class="browse-portal-section__header">
+      <h2><a href="${escapeAttr(section.href)}" data-browse-link><span>${escapeHtml(section.title)}</span> <span class="browse-count">${formatNumber(count)}</span></a></h2>
+      <p>${escapeHtml(section.summary)}</p>
+      ${section.columns.length ? `<div class="browse-portal-links">${section.columns.map((column) => `
         <div>
-          <h2><a href="${escapeAttr(section.href)}" data-browse-link>${escapeHtml(section.title)}</a></h2>
-          <p>${escapeHtml(section.summary)}</p>
-        </div>
-        <a href="${escapeAttr(section.href)}" class="browse-portal-section__count" data-browse-link>${formatNumber(section.count || 0)}</a>
-      </div>
-      <div class="browse-portal-columns">
-        ${section.columns.map((column) => `
-          <div class="browse-portal-column">
-            <h3>${escapeHtml(column.heading)}</h3>
-            <ul>
-              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}
-            </ul>
-          </div>
-        `).join('')}
-      </div>
+          <h3>${escapeHtml(column.heading)}</h3>
+          <ul>${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}</ul>
+        </div>`).join('')}</div>` : ''}
     </section>
   `;
 }
@@ -221,12 +207,12 @@ function renderPortalSection(section) {
 export function setHero(config, item) {
   const title = item ? readerTitle(state.activeType, item) : config.label;
   const description = item ? heroDescriptionForItem(state.activeType, item) : (state.manifest?.groups || []).find((group) => group.id === state.activeType)?.description || '';
-  // The kicker names the record's kind on a record ("Person"), the section on a list
-  // ("Records", "Catalogue"); it said "Browse" on every page of all three shells.
+  // After the title on its line: the record's kind on a record ("Person"), the section on a list
+  // of one of the two section shells.
   els.hero.innerHTML = `
-    <p class="browse-kicker">${escapeHtml(item ? config.singular : sectionName())}</p>
     <h1 class="browse-title">${escapeHtml(title)}</h1>
-    ${description ? `<p class="browse-description">${escapeHtml(description)}</p>` : ''}
+    ${item ? `<p class="browse-kicker">${escapeHtml(config.singular)}</p>` : listKicker()}
+    ${description ? `<p class="browse-description${item ? '' : ' browse-description--line'}">${escapeHtml(description)}</p>` : ''}
     ${description && item?.['descriptionBy'] ? `<p class="browse-description-by">Description: ${escapeHtml(String(item['descriptionBy']))}</p>` : ''}
   `;
   if (item) {
