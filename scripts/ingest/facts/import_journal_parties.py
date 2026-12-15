@@ -161,6 +161,10 @@ EVENTS = [
     ('national-progressive-democrat', 'founded', '1958-05', [C + '94'], {}),
     ('national-progressive-democrat', 'merged-into', '1963-11', [C + '95'], {'relatedParties': [{'partyId': LAB, 'relation': 'merged into'}]}),
     ('community-democrats-of-ireland', 'registered', '1979-05-03', [C + '39'], {}),
+    # the agrarian party of 1922-23 (its four 1923 candidates labelled by source-checked fixes, batch w55-parties-2026-12-15)
+    ('national-democratic-party-1923', 'founded', '1922-04', [C + '83'], {'name': 'Land League of Unpurchased Tenants'}),
+    ('national-democratic-party-1923', 'renamed', '1923-07', [C + '83'],
+     {'name': 'National Democratic Party', 'formerName': 'Land League of Unpurchased Tenants'}),
 ]
 
 # parties Browse lists under a label of its own (the existing slug: build-browse-indexes.mjs) that the party
@@ -171,6 +175,9 @@ NEW_PARTIES = [
     {'id': 'monetary-reform-party', 'name': 'Monetary Reform Party', 'aliases': ['Monetary Reform Party']},
     {'id': 'national-progressive-democrat', 'name': 'National Progressive Democratic Party', 'aliases': ['National Progressive Democrat']},
     {'id': 'community-democrats-of-ireland', 'name': 'Community Democrats of Ireland', 'aliases': ['Community Democrats of Ireland']},
+    # its 1923 candidates carry this label (Gallagher's party; source-checked fixes, w55-parties): the year keeps it
+    # apart from national-democratic-party, the Northern party of 1965-70
+    {'id': 'national-democratic-party-1923', 'name': 'National Democratic Party (1923)', 'aliases': ['National Democratic Party (1923)']},
 ]
 
 # ---------------------------------------------------------------- party leaders
@@ -390,8 +397,7 @@ OUT = {
     's0021121400028856#89': 'the Home Rule party at Westminster (March 1874): whether irish-parliamentary-party dates from it is for the owner',
     C + '76': 'Muintir na hÉireann: a party Civgraph does not hold', C + '77': 'Muintir na hÉireann: a party Civgraph does not hold',
     C + '78': 'National Action: a party Civgraph does not hold', C + '79': 'National Action: a party Civgraph does not hold',
-    C + '83': 'the National Democratic Party of 1923: Civgraph\'s national-democratic-party is the Northern party of 1965-70',
-    C + '84': 'the National Democratic Party of 1923: as above',
+    C + '84': 'seats won: the results hold them (the National Democratic Party of 1923)',
     C + '85': 'National Group (1924): a Dáil group, not a party', C + '86': 'National Group (1924): a Dáil group, not a party',
     C + '87': 'National Guard (Army Comrades Association): a body Civgraph does not hold', C + '88': 'National Guard: as above',
     C + '89': 'National Guard: as above', C + '90': 'National Guard: as above',

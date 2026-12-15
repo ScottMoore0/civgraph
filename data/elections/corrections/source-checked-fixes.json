@@ -80,7 +80,8 @@
     "galway-borough-1979-2026-12-08": "Galway Borough (Corporation) election of 7 June 1979, its three electoral areas: candidates, parties and first preferences from the Galway Advertiser of 14 June 1979, p. 16, every count from IrelandElection.com. Owner approval of 8 Dec 2026 (question 49b), stream w49-roi-2. Facts and citations only.",
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
     "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
-    "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only."
+    "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only.",
+    "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only."
   },
   "records": [
     {
@@ -227460,7 +227461,7 @@
         "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
         "accessed": "2026-11-12"
       },
-      "reason": "Every figure is Gallagher's (p. 36): 35,408 valid votes, the Department of Local Government's official total, a quota of 5,902, and his first preferences, which replace the 34,845 of the first newspaper reports that ElectionsIreland.org imported (its quota of 5,811 fitted neither). Byrne's 6,152 on the 6th count and the five totals on the 10th are Gallagher's too.",
+      "reason": "Every figure is Gallagher's (p. 36): 35,408 valid votes, the Department of Local Government's official total, a quota of 5,902, and his first preferences, which replace the 34,845 of the first newspaper reports that ElectionsIreland.org imported (its quota of 5,811 fitted neither). Byrne's 6,152 on the 6th count and the five totals on the 10th are Gallagher's too. Se\u00e1n O'Farrell stood for the National Democratic Party, not as an Independent: Gallagher (p. 36) prints him as National Democrat; Coakley (Irish Political Studies 25(4), 2010, p. 533) gives the party four candidates and no seat in 1923 (w55-parties, 15 Dec 2026).",
       "category": "first-preferences",
       "operations": [
         {
@@ -227667,11 +227668,20 @@
           "op": "set",
           "path": "meta.quota",
           "value": 5902
+        },
+        {
+          "op": "candidate",
+          "name": "Se\u00e1n O'Farrell",
+          "set": {
+            "party": "National Democratic Party (1923)",
+            "Party_Name": "National Democratic Party (1923)"
+          }
         }
       ],
       "sourceNote": "Gallagher's first preferences are the first reports' figures scaled up by 35,408 / 34,845, his most plausible approximation, since no source gives the candidates' shares of the 563 later votes; the first reports gave 34,845 valid votes and a quota of 5,808. Of the later counts he gives only the order of exclusions and each excluded candidate's total: O'Farrell 138, Carrigy 735, Groarke 924, Phillips 1,203, Gavin 1,244, Redmond 1,396, Victory 1,851, Wilson 2,689, Garahan 2,793.",
       "alsoBatches": [
-        "arith-audit-2026-11-11"
+        "arith-audit-2026-11-11",
+        "w55-parties-2026-12-15"
       ]
     },
     {
@@ -452548,6 +452558,76 @@
           "candidateId": "62427",
           "set": {
             "Party_Name": "Independent Unionist"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w55-parties-2026-12-15",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1923-08-27/cork-west.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis",
+        "publisher": "Michael Gallagher (PSAI Press, 1993), p. 28",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-15"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, at p. 533 (National Democratic Party: founded April 1922 as the Land League of Unpurchased Tenants, renamed July 1923; 1923, 4 candidates, 0 seats) (doi:10.1080/07907184.2010.518695)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "kind": "academic",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "reason": "Joseph O'Mahony (1,336 first preferences) stood for the National Democratic Party, not as an Independent: Gallagher (p. 28) prints him as National Democrats. Coakley (p. 533) gives the party four candidates and no seat in 1923. The label carries the year: Civgraph's national-democratic-party is the Northern party of 1965-70.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joseph O'Mahony",
+          "set": {
+            "party": "National Democratic Party (1923)",
+            "Party_Name": "National Democratic Party (1923)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w55-parties-2026-12-15",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1923-08-27/leix-offaly.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis",
+        "publisher": "Michael Gallagher (PSAI Press, 1993), p. 34",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-15"
+      },
+      "additionalSources": [
+        {
+          "title": "John Coakley, 'The Rise and Fall of Minor Parties in Ireland', Irish Political Studies 25(4) (2010), pp. 503-538, at p. 533 (National Democratic Party: founded April 1922 as the Land League of Unpurchased Tenants, renamed July 1923; 1923, 4 candidates, 0 seats) (doi:10.1080/07907184.2010.518695)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907184.2010.518695",
+          "kind": "academic",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "reason": "Patrick Belton (1,445) and Joseph Delaney (2,049) stood for the National Democratic Party, not as Independents: Gallagher (p. 34) prints both as National Democratic Party. Coakley (p. 533) gives the party four candidates and no seat in 1923. The label carries the year: Civgraph's national-democratic-party is the Northern party of 1965-70.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Belton",
+          "set": {
+            "party": "National Democratic Party (1923)",
+            "Party_Name": "National Democratic Party (1923)"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Delaney",
+          "set": {
+            "party": "National Democratic Party (1923)",
+            "Party_Name": "National Democratic Party (1923)"
           }
         }
       ]
