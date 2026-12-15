@@ -1,6 +1,9 @@
 /** @typedef {import('./labels.js').RendererLayer} RendererLayer */
 /** @typedef {Record<string, unknown>} FeatureProperties */
 
+// Names follow the Schedule to S.R. & O. (N.I.) 1973 No. 94, which lists each area's wards.
+// The source's two DUNGANNON AREA D features: OBJECTID 209 holds Killyman, Moy, Benburb,
+// Aughnacloy and Caledon (Area C); OBJECTID 1624 holds the Dungannon town wards (Area D).
 /** @type {Array<{ name: string, matches: (props: FeatureProperties) => boolean }>} */
 const DEAS_1972_REPAIRS = [
   {
@@ -9,7 +12,7 @@ const DEAS_1972_REPAIRS = [
   },
   {
     name: 'DUNGANNON AREA C',
-    matches: (props) => String(props['OBJECTID'] ?? '').trim() === '1624'
+    matches: (props) => String(props['OBJECTID'] ?? '').trim() === '209'
       && normalizeText(props['NAME']) === 'DUNGANNON AREA D'
   },
   {
@@ -48,7 +51,7 @@ export function buildRepairedLabelValueExpression(layer, fallbackExpression) {
     'ARMAGH AREA D',
     [
       'all',
-      ['==', ['to-string', ['get', 'OBJECTID']], '1624'],
+      ['==', ['to-string', ['get', 'OBJECTID']], '209'],
       ['==', ['upcase', ['to-string', ['get', 'NAME']]], 'DUNGANNON AREA D']
     ],
     'DUNGANNON AREA C',
@@ -66,7 +69,7 @@ export function buildRepairedLabelFilterExpression(layer) {
     deas1972AreaMatchExpression(13.1719213882566),
     [
       'all',
-      ['==', ['to-string', ['get', 'OBJECTID']], '1624'],
+      ['==', ['to-string', ['get', 'OBJECTID']], '209'],
       ['==', ['upcase', ['to-string', ['get', 'NAME']]], 'DUNGANNON AREA D']
     ],
     deas1972AreaMatchExpression(8.44105398081151)
