@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:47:21.000Z",
+  "generatedAt": "2026-12-15T22:47:57.900Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,13 +10,14 @@
   },
   "scopedRun": {
     "ids": [
-      "pc-1885-ireland-vector",
-      "eds-connacht-1911-vector",
-      "eds-connacht-1926-vector",
-      "eds-roi-1921-connacht-vector",
-      "sligo-townlands-vector"
+      "lgd-1972-vector",
+      "pc-1920-vector",
+      "stormont-1920-v2-vector",
+      "counties-county-boroughs-1915-vector",
+      "admin-areas-1930-04-01-vector",
+      "nuts-3-vector"
     ],
-    "checked": 5
+    "checked": 6
   },
   "results": [
     {
@@ -34,17 +35,17 @@
     },
     {
       "layerId": "admin-areas-1930-04-01-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1589629",
+      "contentRange": "bytes 0-15/1626605",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-08T00:41:21.667Z"
+      "checkedAt": "2026-12-15T22:47:56.806Z"
     },
     {
       "layerId": "admin-areas-1936-04-01-vector",
@@ -564,16 +565,17 @@
     },
     {
       "layerId": "counties-county-boroughs-1915-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/637904",
+      "contentRange": "bytes 0-15/656012",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-15T22:47:57.076Z"
     },
     {
       "layerId": "counties-ireland-1915-vector",
@@ -5507,16 +5509,17 @@
     },
     {
       "layerId": "lgd-1972-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1090260",
+      "contentRange": "bytes 0-15/1116026",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-15T22:47:57.290Z"
     },
     {
       "layerId": "lgd-1984-vector",
@@ -6274,16 +6277,17 @@
     },
     {
       "layerId": "nuts-3-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/681814",
+      "contentRange": "bytes 0-15/706040",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-15T22:47:57.469Z"
     },
     {
       "layerId": "oa-2001-vector",
@@ -8017,16 +8021,17 @@
     },
     {
       "layerId": "pc-1920-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/544842",
+      "contentRange": "bytes 0-15/554034",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-15T22:47:57.626Z"
     },
     {
       "layerId": "pc-1948-vector",
@@ -9087,16 +9092,17 @@
     },
     {
       "layerId": "stormont-1920-v2-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/549272",
+      "contentRange": "bytes 0-15/558336",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-15T22:47:57.751Z"
     },
     {
       "layerId": "stormont-1920-vector",
