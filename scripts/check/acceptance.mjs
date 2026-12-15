@@ -13,19 +13,30 @@
  * measure differs from the value config/acceptance.json records (grown: a regression; shrunk:
  * write the new value down, and mark the criterion met when its last gap closes). A summary is
  * printed, and written to tmp/acceptance-report.json.
+ *
+ * A criterion may also list ratchets (w55-rf-t1, 15 Dec 2026): residue left under a met criterion
+ * (code outside a type project, raw colour tokens outside tokens.css, API addresses outside an
+ * app's API module, one app importing another, sentence parts built in code, lint warnings),
+ * judged as a gap is: the recorded value passes, growth is a regression, a fall is written down.
+ * `npm run check:acceptance` (the --measures run) is a step of `npm run check`.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as espree from 'espree';
+import { createContext, excusedBy } from './architecture/lib.mjs';
+import { C6 } from './architecture/state.mjs';
+import { specifiers } from './boundaries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /**
  * @typedef {{ measure: string, value: number, note?: string }} Gap
  * @typedef {{ tests?: string[], npm?: string[], asserts?: string[], browser?: string[] }} Evidence
- * @typedef {{ id: string, title: string, status: 'met' | 'open', note?: string, evidence: Evidence, gaps?: Gap[] }} Criterion
- * @typedef {{ testRoot?: string, criteria: Criterion[] }} AcceptanceFile
+ * @typedef {{ id: string, title: string, status: 'met' | 'open', note?: string, evidence: Evidence, gaps?: Gap[], ratchets?: Gap[] }} Criterion
+ * @typedef {{ clients: Record<string, string>, notReads: Record<string, string> }} ApiAddressLists
+ * @typedef {{ testRoot?: string, codeFilesExclude?: Record<string, string>, apiAddresses?: ApiAddressLists, criteria: Criterion[] }} AcceptanceFile
  * @typedef {{ ok: boolean, detail: string }} Outcome
  */
 
@@ -85,6 +96,140 @@ async function projectFiles() {
   return out;
 }
 
+/** The acceptance file. @returns {AcceptanceFile} */
+const acceptanceFile = () => /** @type {AcceptanceFile} */ (readJson('config/acceptance.json'));
+
+/** Whether a path is under one of the prefixes (one ending in / is a folder, any other a file). @param {string} rel @param {Iterable<string>} prefixes */
+const under = (rel, prefixes) => [...prefixes].some((p) => (p.endsWith('/') ? rel.startsWith(p) : rel === p));
+
+/**
+ * The repository's own code files: tracked .js/.mjs/.cjs outside tests, docs and data, and outside
+ * config/acceptance.json codeFilesExclude (vendored bundles, each with its reason).
+ * @param {AcceptanceFile} [file]
+ */
+export function codeFiles(file = acceptanceFile()) {
+  const exclude = Object.keys(file.codeFilesExclude ?? {});
+  return tracked(['*.js', '*.mjs', '*.cjs'])
+    .filter((f) => !/^(?:tests|docs|data)\//.test(f) && !/\.test\.[cm]?js$/.test(f) && !/\.min\.js$/.test(f) && !under(f, exclude));
+}
+
+/**
+ * Every file some type-check config or package project compiles: its tracked roots and every file
+ * they import (what `tsc --listFilesOnly` lists), over all of them. Parsed files are shared.
+ */
+async function typeCheckedFiles() {
+  const ts = (await import('typescript')).default;
+  const known = new Set(tracked(['*']));
+  /** @type {Map<string, import('typescript').SourceFile | undefined>} */
+  const cache = new Map();
+  /** @type {Set<string>} */
+  const out = new Set();
+  const configs = tracked(['*tsconfig*.json']).filter((f) => f !== 'config/tsconfig.packages.json' && !/^(?:tests|docs|data)\//.test(f));
+  for (const rel of configs) {
+    const abs = path.join(ROOT, rel);
+    const read = ts.readConfigFile(abs, ts.sys.readFile);
+    const parsed = ts.parseJsonConfigFileContent(read.config, ts.sys, path.dirname(abs), undefined, abs);
+    const host = ts.createCompilerHost(parsed.options);
+    const parse = host.getSourceFile.bind(host);
+    host.getSourceFile = (name, version, onError, fresh) => {
+      const key = `${name}|${typeof version === 'object' ? `${version.languageVersion}:${version.impliedNodeFormat}` : version}`;
+      if (!cache.has(key)) cache.set(key, parse(name, version, onError, fresh));
+      return cache.get(key);
+    };
+    const rootNames = parsed.fileNames.filter((f) => known.has(path.relative(ROOT, f).split(path.sep).join('/')));
+    const program = ts.createProgram({ rootNames, options: parsed.options, host, ...(parsed.projectReferences ? { projectReferences: parsed.projectReferences } : {}) });
+    for (const sf of program.getSourceFiles()) out.add(path.relative(ROOT, sf.fileName).split(path.sep).join('/'));
+  }
+  return out;
+}
+
+/** A source's scripts: an HTML file's <script> bodies (its links are not reads), any other file whole. @param {string} rel */
+function scriptTexts(rel) {
+  const source = readText(rel);
+  if (!rel.endsWith('.html')) return [source];
+  return [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => /** @type {string} */ (m[1]));
+}
+
+/** A string or template token that opens with an API address (not one that only continues a template). */
+const API_ADDRESS = /^['"`]\/(?:_api|api\/v1)(?:[/'"`?]|\$\{)/;
+
+/**
+ * The string and template tokens of a script that open with an API address (espree's tokens, so a
+ * comment or a regular expression is never read as one; a script espree cannot read counts by a
+ * plain scan of its text without comments).
+ * @param {string} source
+ */
+export function apiAddressCount(source) {
+  try {
+    const tokens = /** @type {Array<{ type: string, value: string }>} */ (espree.tokenize(source, { ecmaVersion: 'latest', sourceType: 'module' }));
+    return tokens.filter((t) => (t.type === 'String' || t.type === 'Template') && API_ADDRESS.test(t.value)).length;
+  } catch {
+    return stripComments(source).match(/['"`]\/(?:_api|api\/v1)(?=[/'"`?]|\$\{)/g)?.length ?? 0;
+  }
+}
+
+/**
+ * Literal API addresses in browser code under the scope ('a/,b/,!a/c/': prefixes, and prefixes
+ * left out), outside config/acceptance.json apiAddresses: the API client modules (R4's one door
+ * per app) and the files whose addresses are not reads (links shown to readers, a route test).
+ * @param {string} scope
+ * @param {AcceptanceFile} [file]
+ */
+export function apiAddressesOutsideClients(scope, file = acceptanceFile()) {
+  const parts = scope.split(',').map((s) => s.trim()).filter(Boolean);
+  const inside = parts.filter((p) => !p.startsWith('!'));
+  const outside = parts.filter((p) => p.startsWith('!')).map((p) => p.slice(1));
+  const lists = file.apiAddresses ?? { clients: {}, notReads: {} };
+  const skip = [...Object.keys(lists.clients), ...Object.keys(lists.notReads)];
+  return tracked(['*.js', '*.mjs', '*.html'])
+    .filter((f) => under(f, inside) && !under(f, outside) && !under(f, skip) && !f.startsWith('site/pkg/') && !/\.test\.m?js$/.test(f))
+    .reduce((n, f) => n + scriptTexts(f).reduce((m, text) => m + apiAddressCount(text), 0), 0);
+}
+
+/** The app a site/apps path belongs to, or null. @param {string} rel */
+const appOf = (rel) => (/^site\/apps\/([^/]+)\//.exec(rel)?.[1] ?? null);
+
+/**
+ * Imports from one app into another (site/apps/<a>/ importing site/apps/<b>/, by a relative path or
+ * the served /apps/<b>/ address). Shared code belongs in a package (R1, R2).
+ */
+export function crossAppImports() {
+  let n = 0;
+  for (const f of tracked(['site/apps/*.js', 'site/apps/*.mjs', 'site/apps/*.html'])) {
+    const app = appOf(f);
+    for (const spec of scriptTexts(f).flatMap((text) => specifiers(text))) {
+      const bare = /** @type {string} */ (spec.split(/[?#]/)[0]);
+      const target = bare.startsWith('.') ? path.posix.normalize(path.posix.join(path.posix.dirname(f), bare)) : bare.startsWith('/apps/') ? `site${bare}` : null;
+      const to = target ? appOf(target) : null;
+      if (to && to !== app) n++;
+    }
+  }
+  return n;
+}
+
+/** Uses of a value-named colour token (--raw-<hex>) outside packages/ui/assets/tokens.css, which defines them. */
+export function rawTokenUses() {
+  return tracked(['*.css', '*.js', '*.mjs', '*.cjs', '*.html'])
+    .filter((f) => f !== 'packages/ui/assets/tokens.css')
+    .reduce((n, f) => n + (readText(f).match(/var\(\s*--raw-[0-9a-f]/gi)?.length ?? 0), 0);
+}
+
+/** State-machine lint (C6, R7) over every line, not only changed ones: the findings no R7 exception marker excuses. */
+export function c6AllUnexcused() {
+  const config = /** @type {{ checks: Record<string, unknown> }} */ (readJson('config/architecture.json'));
+  const ctx = createContext({ root: ROOT, config: config.checks, changedLines: null, all: true, checkIds: ['C6'] });
+  return C6.run(ctx).filter((f) => !excusedBy(ctx.lines(f.file), f.line, C6.rule)).length;
+}
+
+/** ESLint warnings in tracked files (untracked build output such as dist/ left out), as `npm run lint` reports them. */
+async function lintWarnings() {
+  const { ESLint } = await import('eslint');
+  const known = new Set(tracked(['*']));
+  const eslint = new ESLint({ cwd: ROOT, cache: true, cacheStrategy: 'content', cacheLocation: path.join(ROOT, 'tmp', 'acceptance-eslint-cache') });
+  const results = await eslint.lintFiles(['.']);
+  return results.filter((r) => known.has(path.relative(ROOT, r.filePath).split(path.sep).join('/'))).reduce((n, r) => n + r.warningCount, 0);
+}
+
 /** @type {Record<string, (arg: string) => number | Promise<number>>} */
 export const MEASURES = {
   // A Python scraper that spells its council list out (a literal list opening on its own line).
@@ -98,6 +243,23 @@ export const MEASURES = {
     return tracked(['packages/*.js', 'packages/*.mjs']).filter((f) => !compiled.has(f) && !/\/(?:build|generated)\//.test(f)).length;
   },
   'ingest-parity-blocked': () => Object.values(/** @type {{ steps: Record<string, Record<string, unknown>> }} */ (readJson('scripts/ingest/parity.json')).steps).filter((s) => 'blocked' in s).length,
+  // The ratchets of 15 Dec 2026 (w55-rf-t1; the w55 refactor audit's residue).
+  'code-files-outside-type-projects': async () => {
+    const checked = await typeCheckedFiles();
+    return codeFiles().filter((f) => !checked.has(f)).length;
+  },
+  'c6-all-unexcused': () => c6AllUnexcused(),
+  'raw-token-uses-outside-tokens': () => rawTokenUses(),
+  'api-addresses-outside-clients': (scope) => apiAddressesOutsideClients(scope),
+  'cross-app-imports': () => crossAppImports(),
+  // Sentence parts the interface builds in code (class "part" of data/i18n/review/untranslated-ui.txt,
+  // computed from the source as the list is): a language with another word order cannot translate them.
+  'i18n-code-built-parts': async () => {
+    const { buildReview } = await import('../i18n/extract-ui-strings.mjs');
+    const { missing, classes } = buildReview(ROOT);
+    return missing.filter((e) => classes.get(e.text) === 'part').length;
+  },
+  'lint-warnings': () => lintWarnings(),
 };
 
 /** @type {Record<string, (arg: string) => Outcome>} */
@@ -128,7 +290,7 @@ export const ASSERTS = {
   },
 };
 
-/** Split 'name:arg' into its parts. @param {string} spec */
+/** Split 'name:arg' into its parts. @param {string} spec @returns {[string, string]} */
 const parts = (spec) => { const i = spec.indexOf(':'); return i < 0 ? [spec, ''] : [spec.slice(0, i), spec.slice(i + 1)]; };
 
 /**
@@ -175,7 +337,14 @@ export function shapeProblems(file) {
     if (c.status === 'open' && !c.gaps?.length) problems.push(`${c.id}: open, but lists no gap`);
     for (const t of c.evidence.tests ?? []) if (!existsSync(path.join(ROOT, testPath(file, t)))) problems.push(`${c.id}: no test file ${t}`);
     for (const a of c.evidence.asserts ?? []) if (!(parts(a)[0] in ASSERTS)) problems.push(`${c.id}: unknown assertion ${a}`);
-    for (const g of c.gaps ?? []) if (!(parts(g.measure)[0] in MEASURES)) problems.push(`${c.id}: unknown measure ${g.measure}`);
+    for (const g of [...(c.gaps ?? []), ...(c.ratchets ?? [])]) if (!(parts(g.measure)[0] in MEASURES)) problems.push(`${c.id}: unknown measure ${g.measure}`);
+    for (const g of c.ratchets ?? []) if (!Number.isInteger(g.value) || g.value < 0) problems.push(`${c.id}: ratchet ${g.measure} has no recorded count`);
+  }
+  for (const [name, list] of [['codeFilesExclude', file.codeFilesExclude], ['apiAddresses.clients', file.apiAddresses?.clients], ['apiAddresses.notReads', file.apiAddresses?.notReads]]) {
+    for (const [rel, reason] of Object.entries(/** @type {Record<string, string> | undefined} */ (list) ?? {})) {
+      if (!reason) problems.push(`${name}: ${rel} has no reason`);
+      if (!existsSync(path.join(ROOT, /** @type {string} */ (rel)))) problems.push(`${name}: no such path ${rel}`);
+    }
   }
   return problems;
 }
@@ -257,21 +426,29 @@ async function main() {
       const r = /** @type {(arg: string) => Outcome} */ (ASSERTS[name])(arg);
       if (!r.ok) problems.push(`assertion ${a} does not hold (${r.detail})`);
     }
-    /** @type {{ measure: string, value: number, now: number }[]} */
-    const gaps = [];
-    for (const g of c.gaps ?? []) {
-      const [name, arg] = parts(g.measure);
-      const now = await /** @type {(arg: string) => number | Promise<number>} */ (MEASURES[name])(arg);
-      const verdict = judgeGap(g, now);
-      if (!verdict.ok) problems.push(verdict.detail);
-      gaps.push({ measure: g.measure, value: g.value, now });
-    }
+    /** @type {(list: Gap[]) => Promise<{ measure: string, value: number, now: number }[]>} */
+    const measureAll = async (list) => {
+      const out = [];
+      for (const g of list) {
+        const [name, arg] = parts(g.measure);
+        const measure = MEASURES[name];
+        if (!measure) continue; // reported by shapeProblems
+        const now = await measure(arg);
+        const verdict = judgeGap(g, now);
+        if (!verdict.ok) problems.push(verdict.detail);
+        out.push({ measure: g.measure, value: g.value, now });
+      }
+      return out;
+    };
+    const gaps = await measureAll(c.gaps ?? []);
+    const ratchets = await measureAll(c.ratchets ?? []);
     if (problems.length) failed = true;
     const mark = problems.length ? 'FAIL' : c.status === 'met' ? 'MET ' : 'OPEN';
     console.log(`${mark} ${c.id} ${c.title}`);
     for (const g of c.gaps ?? []) console.log(`       gap: ${g.measure} = ${gaps.find((x) => x.measure === g.measure)?.now} (${g.note ?? ''})`);
+    for (const g of ratchets) console.log(`       ratchet: ${g.measure} = ${g.now} (recorded ${g.value}; may only fall)`);
     for (const p of problems) console.log(`       ${p}`);
-    report.push({ id: c.id, title: c.title, status: c.status, ok: problems.length === 0, problems, gaps });
+    report.push({ id: c.id, title: c.title, status: c.status, ok: problems.length === 0, problems, gaps, ratchets });
   }
   mkdirSync(path.join(ROOT, 'tmp'), { recursive: true });
   writeFileSync(path.join(ROOT, 'tmp', 'acceptance-report.json'), `${JSON.stringify({ date: new Date().toISOString(), browser, measuresOnly, report }, null, 1)}\n`);
