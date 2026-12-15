@@ -75,7 +75,6 @@ function readC1Cards(/** @type {string} */ source) {
     else if (ch === ']') {
       depth -= 1;
       if (depth === 0) {
-        // eslint-disable-next-line no-eval
         return eval(source.slice(open, i + 1));
       }
     }

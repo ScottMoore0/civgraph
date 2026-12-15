@@ -8,11 +8,6 @@ import {
 
 import { initPrintedLabels } from '../src/printed-labels.mjs';
 import {
-  buildCouncilSummary,
-  referendumOutcomeRows as modelReferendumOutcomeRows,
-  withCouncilDeltas as modelWithCouncilDeltas
-} from '../src/election/results-model.mjs';
-import {
   fetchElectionManifest
 } from '../src/election/transport.mjs';
 import {
@@ -100,9 +95,9 @@ import { countNoun } from '../../core/src/format.js';
 /** @typedef {import('../src/election/results-model.mjs').LocalPartyRow} LocalPartyRow */
 /** @typedef {import('../src/election/results-model.mjs').CandidateRow} CandidateRow */
 /** @typedef {import('../src/election/results-model.mjs').PartyRow} PartyRow */
-/** @typedef {ReturnType<typeof buildCouncilSummary>[number]} CouncilSummaryRow */
-/** A council's row with the previous election's and the changes (withCouncilDeltas). @typedef {ReturnType<typeof modelWithCouncilDeltas>[number]} CouncilRow */
-/** @typedef {ReturnType<typeof modelReferendumOutcomeRows>[number]} ReferendumOutcomeRow */
+/** @typedef {ReturnType<typeof import('../src/election/results-model.mjs').buildCouncilSummary>[number]} CouncilSummaryRow */
+/** A council's row with the previous election's and the changes (withCouncilDeltas). @typedef {ReturnType<typeof import('../src/election/results-model.mjs').withCouncilDeltas>[number]} CouncilRow */
+/** @typedef {ReturnType<typeof import('../src/election/results-model.mjs').referendumOutcomeRows>[number]} ReferendumOutcomeRow */
 /**
  * A row with the previous election's row it was matched to and the changes since
  * (withPartyDeltas, withCandidateDeltas).

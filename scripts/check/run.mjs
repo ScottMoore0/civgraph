@@ -33,7 +33,7 @@ import os from 'node:os';
 
 const SERIAL_ONLY = new Set([
   'test:scoped-writes',
-  'lint',
+  'lint:strict',
   'lint:functions-strict'
 ]);
 

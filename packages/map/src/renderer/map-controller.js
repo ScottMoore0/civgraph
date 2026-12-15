@@ -1540,7 +1540,7 @@ export class TestMapLibreController {
   removePointCloudLayer(layerId) {
     const custom = this.pointCloudLayers?.get(layerId);
     if (!custom) return;
-    try { if (this.map.getLayer(custom.id)) this.map.removeLayer(custom.id); } catch (e) { /* ignore */ }
+    try { if (this.map.getLayer(custom.id)) this.map.removeLayer(custom.id); } catch { /* ignore */ }
     // A layer was found in it, so the map of point clouds exists.
     /** @type {Map<string, PointCloudCustomLayer>} */ (this.pointCloudLayers).delete(layerId);
   }

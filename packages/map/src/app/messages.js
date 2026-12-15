@@ -33,7 +33,7 @@ export class MessageMethods {
     let crossOrigin = false;
     try {
       crossOrigin = new URL(url, window.location.href).origin !== window.location.origin;
-    } catch (_) { /* relative/blob URL — treat as same-origin */ }
+    } catch { /* relative/blob URL — treat as same-origin */ }
     if (crossOrigin) {
       link.target = '_blank';
       link.rel = 'noopener';

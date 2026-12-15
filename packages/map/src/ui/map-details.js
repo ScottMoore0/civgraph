@@ -387,7 +387,7 @@ export class MapDetailsMethods {
                 try {
                     const response = await fetch(effectiveFilePath);
                     featureIterator = flatgeobuf.deserialize(response.body)[Symbol.asyncIterator]();
-                } catch (err) {
+                } catch {
                     featureIterator = flatgeobuf.deserialize(effectiveFilePath)[Symbol.asyncIterator]();
                 }
                 while (true) {
@@ -440,7 +440,7 @@ export class MapDetailsMethods {
                 if (typeof value === 'object') {
                     try {
                         return JSON.stringify(value);
-                    } catch (err) {
+                    } catch {
                         return String(value);
                     }
                 }

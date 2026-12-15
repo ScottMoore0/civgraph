@@ -19,7 +19,7 @@ export class LoadButtonMethods {
         if (typeof this.onCheckMapLoaded === 'function') {
             try {
                 return !!this.onCheckMapLoaded(mapId);
-            } catch (err) {
+            } catch {
                 // Fall through to loadedIds fallback below.
             }
         }

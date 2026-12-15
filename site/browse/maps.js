@@ -114,7 +114,7 @@ export async function renderMapFeaturesTable(item, entityId) {
   let related;
   try {
     related = entityId ? await loadGraphRelatedForEntity(entityId) : null;
-  } catch (error) {
+  } catch {
     related = null;
   }
   const features = normalizeArray(related?.reverse).filter((row) =>
@@ -124,7 +124,7 @@ export async function renderMapFeaturesTable(item, entityId) {
   let meta = null;
   try {
     meta = await loadJson(`${MAP_FEATURES_BASE}/${encodeURIComponent(item['id'])}/meta.json`);
-  } catch (error) {
+  } catch {
     meta = null;
   }
   if (meta && meta.total) {
@@ -145,7 +145,7 @@ export async function renderMapFeaturesTable(item, entityId) {
         attrs[statement.propertyLabel || statement.propertyId] = graphStatementValueText(statement);
       }
       return attrs;
-    } catch (error) {
+    } catch {
       return {};
     }
   }));
@@ -189,7 +189,7 @@ async function renderMapFeaturesFromShards(mapId, meta, graphFeatures) {
   let firstPage;
   try {
     firstPage = await loadJson(`${base}/0.json`);
-  } catch (error) {
+  } catch {
     return '';
   }
   /** @type {Record<string, Json>} */
@@ -246,7 +246,7 @@ export async function handleFeatureLoadMore(button) {
   let page;
   try {
     page = await loadJson(`${ctx.base}/${ctx.nextPage}.json`);
-  } catch (error) {
+  } catch {
     button.disabled = false;
     return;
   }

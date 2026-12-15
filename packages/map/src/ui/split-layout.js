@@ -237,7 +237,7 @@ export class SplitLayoutMethods {
             const existing = JSON.parse(readStored(this.storageKey) || '{}');
             Object.assign(existing, pref);
             localStorage.setItem(this.storageKey, JSON.stringify(existing));
-        } catch (err) { /* ignore */ }
+        } catch { /* ignore */ }
     }
 
     /** @this {UIControllerThis} */
@@ -251,6 +251,6 @@ export class SplitLayoutMethods {
             if (saved && this.getAllowedStates().some(s => s.id === saved)) {
                 /** @type {UIControllerFields['currentStateId']} */ this.currentStateId = saved;
             }
-        } catch (err) { /* use default */ }
+        } catch { /* use default */ }
     }
 }

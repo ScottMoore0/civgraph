@@ -11,11 +11,10 @@
 // offset, fitted once from 4 sample conversions) is folded into maplibre's own
 // projection matrix each frame. Precision is kept with a relative-to-center
 // (RTC) reference per node.
-import maplibregl from 'maplibre-gl';
 import { POINT_CLOUD_NODE, moveNode } from './point-cloud-node-state.mjs';
 
 /** @typedef {WebGLRenderingContext | WebGL2RenderingContext} GL */
-/** The MapLibre map the layer is added to. @typedef {InstanceType<typeof maplibregl.Map>} MapLibreMap */
+/** The MapLibre map the layer is added to. @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** A column-major 4x4 matrix. @typedef {number[] | Float32Array} Matrix */
 /** @typedef {import('./point-cloud-node-state.mjs').PointCloudNodeState} PointCloudNodeState */
 /** What MapLibre passes a custom layer's render (see point-cloud-layer.js). @typedef {import('./point-cloud-layer.js').RenderInput} RenderInput */
@@ -939,7 +938,7 @@ export function createStreamingPointCloudLayer(id, tilesetUrl, opts = {}) {
           // The pipeline exists only on a WebGL2 context (_initEDL).
           /** @type {WebGL2RenderingContext} */ (gl).deleteVertexArray(e.vao);
         }
-      } catch (e) { /* ignore */ }
+      } catch { /* ignore */ }
       this._loadedNodes.clear();
     }
   });

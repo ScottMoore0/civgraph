@@ -126,7 +126,7 @@ async function runProniSearch(query) {
     const data = await fetchProniSearch(q, PRONI_SEARCH_LIMIT);
     if ((state.proniQuery || '').trim() !== q) return; // stale response
     renderProniSearchResults(box, data);
-  } catch (error) {
+  } catch {
     // Said on production too, where "not available in this local preview" was untrue.
     if ((state.proniQuery || '').trim() !== q) return;
     box.innerHTML = '<div class="browse-empty">PRONI search is not available just now. Please try again in a moment.</div>';

@@ -228,7 +228,7 @@ export function createPointCloudLayer(id, headerUrl, opts = {}) {
         gl.deleteProgram(this._prog);
         gl.deleteBuffer(this._offBuf);
         gl.deleteBuffer(this._colBuf);
-      } catch (e) { /* ignore */ }
+      } catch { /* ignore */ }
     }
   });
 }

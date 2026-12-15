@@ -473,7 +473,7 @@ export class FlatViewMethods {
         /** @param {string} mapId @param {boolean} loaded */
         const isVisible = (mapId, loaded) => {
             if (typeof this.onCheckMapVisible === 'function') {
-                try { return !!this.onCheckMapVisible(mapId); } catch (err) {}
+                try { return !!this.onCheckMapVisible(mapId); } catch {}
             }
             return loaded && visibleIds.has(mapId);
         };
