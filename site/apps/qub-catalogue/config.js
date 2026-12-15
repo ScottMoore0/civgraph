@@ -6,6 +6,7 @@
  * packages/api/src/handlers/qub/_query.js LIMITS. No DOM: the unit tests import it.
  */
 import { QUB_FORMAT_IDS } from '../../pkg/core/src/qub-formats.mjs';
+import { ADVANCED, SORTS, TAG_LETTERS } from '../../pkg/ui/search-app/catalogue-search.js';
 
 export const API = Object.freeze({ search: '/_api/qub/search', record: '/_api/qub/record', export: '/_api/qub/export' });
 
@@ -34,22 +35,11 @@ export const LINKS = Object.freeze({
 /** The base path of the app's own addresses (/qub, /qub/<mms_id>). */
 export const BASE = '/qub';
 
-/** Civgraph's scope topics, A to H (the server's list, _query.js QUB_TAGS; the names come with the figures). */
-export const TAG_LETTERS = Object.freeze(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
-
-/** The orders a search can take. */
-export const SORTS = Object.freeze(['relevance', 'year', 'title']);
-
 /**
- * The advanced search's fields: each searches one field of the record, as `field:"words"` in the
- * free text the API reads (_query.js buildMatch). Its key is the address's parameter.
+ * The search language the Libraries Search shares (the scope topics, the orders, the advanced
+ * fields): packages/ui/search-app/catalogue-search.js.
  */
-export const ADVANCED = Object.freeze([
-  { key: 'title', label: 'Title', field: 'title' },
-  { key: 'author', label: 'Author', field: 'author' },
-  { key: 'subject', label: 'Subject', field: 'subject' },
-  { key: 'notes', label: 'Notes', field: 'notes' },
-]);
+export { ADVANCED, SORTS, TAG_LETTERS };
 
 /**
  * The address's fields, for the shared URL codec (packages/ui/search-app/url-state.js):

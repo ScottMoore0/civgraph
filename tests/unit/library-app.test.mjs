@@ -202,3 +202,24 @@ test('the palette: Civgraph\'s own tokens, and text passes WCAG AA on the surfac
   for (const [ink, bg] of text) assert.ok(darkRatio(ink, bg) >= 4.5, `dark: ${ink} on ${bg}: ${darkRatio(ink, bg).toFixed(2)}:1`);
   for (const [line, bg] of [['--qs-input', '--qs-panel'], ['--qs-rule', '--qs-page']]) assert.ok(darkRatio(line, bg) >= 3, `dark: ${line} on ${bg}`);
 });
+
+// The search language both library apps speak is one shared module (packages/ui/search-app/catalogue-search.js,
+// 15 Dec 2026, w55-rf-t5), so the Libraries Search no longer imports the QUB app; both re-export the same objects.
+test('the library apps share one search language, from /pkg/ui/search-app/catalogue-search.js', async () => {
+  const shared = await import('../../site/pkg/ui/search-app/catalogue-search.js');
+  const libConfig = await import('../../site/apps/library-search/config.js');
+  const qubConfig = await import('../../site/apps/qub-catalogue/config.js');
+  const libUrl = await import('../../site/apps/library-search/url-state.js');
+  const qubUrl = await import('../../site/apps/qub-catalogue/url-state.js');
+  for (const name of /** @type {const} */ (['ADVANCED', 'SORTS', 'TAG_LETTERS'])) {
+    assert.equal(libConfig[name], shared[name], `library-search config ${name}`);
+    assert.equal(qubConfig[name], shared[name], `qub-catalogue config ${name}`);
+  }
+  for (const name of /** @type {const} */ (['apiText', 'hasAdvanced'])) {
+    assert.equal(libUrl[name], shared[name], `library-search url-state ${name}`);
+    assert.equal(qubUrl[name], shared[name], `qub-catalogue url-state ${name}`);
+  }
+  assert.deepEqual([...shared.SORTS], ['relevance', 'year', 'title']);
+  assert.deepEqual([...shared.TAG_LETTERS], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
+  assert.deepEqual(shared.ADVANCED.map((a) => a.key), ['title', 'author', 'subject', 'notes']);
+});

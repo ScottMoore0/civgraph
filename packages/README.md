@@ -131,6 +131,13 @@ chain of /maps/ with `packages/map/src/renderer/basemap.mjs`, served at
 `/pkg/map/src/renderer/basemap.mjs` (its key before `src/map/` too). It imports nothing; its unit,
 `map-basemap` in `config/boundaries.json`, is narrower than map so `site-pkg` may import it.
 
+**The library search language** (15 Dec 2026, stream w55-rf-t5): the QUB and Libraries Search apps
+share their scope topics, orders and advanced fields, and the folding of those fields into the API's
+`q` (`apiText`, `hasAdvanced`), through `packages/ui/search-app/catalogue-search.js`, served at
+`/pkg/ui/search-app/catalogue-search.js`. Until then the Libraries Search imported them from the QUB
+app's own files; each app is now a unit of its own in `config/boundaries.json`, and no app may
+import another.
+
 **To serve another module:** add `"pkg/<path>": "packages/<path>"` to `packages/served.json` (and
 the same for every module it imports), add it to the list in `tests/unit/served-pkg.test.mjs`,
 add a `site/pkg/<path>` re-export if a page imports it directly, and import it from the page by

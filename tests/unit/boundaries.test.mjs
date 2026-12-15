@@ -34,7 +34,7 @@ test('boundaries: units and rules follow the plan table', () => {
 
 test('boundaries: the served pages are in units and reach packages only through the served shims', () => {
   assert.equal(unitOf('site/browse/browse.js'), 'site');
-  assert.equal(unitOf('site/apps/lawmakers/words.js'), 'site-apps');
+  assert.equal(unitOf('site/apps/lawmakers/words.js'), 'lawmakers-app');
   assert.equal(unitOf('site/assets/ui/state/machine.js'), 'site-served');
   assert.equal(unitOf('src/libs/pako.min.js'), 'frontend');
   assert.equal(unitOf('packages/map/src/ui-controller.js'), 'map');
@@ -45,7 +45,24 @@ test('boundaries: the served pages are in units and reach packages only through 
     assert.equal(allowed('site-apps', unit), false, `site-apps -> ${unit}`);
   }
   assert.equal(allowed('site', 'site-apps'), false, 'shared pages never import an app');
-  assert.equal(allowed('site-apps', 'site'), true);
+  assert.equal(allowed('site-apps', 'site'), false, 'an app imports only /pkg/ and /assets/ui/');
+});
+
+// One unit per app (15 Dec 2026, w55-rf-t5): an app imports the served /pkg/ modules and /assets/ui/ shims, never another app.
+test('boundaries: each app under site/apps/ is a unit of its own, and no app may import another', () => {
+  const APPS = { elections: 'elections-app', lawmakers: 'lawmakers-app', 'library-search': 'library-search-app', 'proni-search': 'proni-search-app', 'qub-catalogue': 'qub-catalogue-app' };
+  for (const [dir, unit] of Object.entries(APPS)) {
+    assert.equal(unitOf(`site/apps/${dir}/app.js`), unit, dir);
+    assert.equal(allowed(unit, 'site-pkg'), true, `${unit} -> site-pkg`);
+    assert.equal(allowed(unit, 'site-served'), true, `${unit} -> site-served`);
+    assert.equal(allowed(unit, 'site'), false, `${unit} -> site`);
+    assert.equal(allowed('site', unit), false, `site -> ${unit}: shared pages never import an app`);
+    for (const other of [...Object.values(APPS), 'site-apps']) if (other !== unit) assert.equal(allowed(unit, other), false, `${unit} -> ${other}`);
+    for (const pkg of ['ui', 'core', 'map', 'api', 'config']) assert.equal(allowed(unit, pkg), false, `${unit} -> ${pkg}: a served page cannot reach packages/`);
+  }
+  // site/apps/ itself (the Apps page) is the catch-all for an app folder with no unit yet.
+  assert.equal(unitOf('site/apps/new-app/app.js'), 'site-apps');
+  for (const unit of Object.values(APPS)) assert.equal(allowed('site-apps', unit), false, `site-apps -> ${unit}`);
 });
 
 // Whether every tracked script is in a unit (C2) is reported by check:architecture (report-only until its enforceFrom date).

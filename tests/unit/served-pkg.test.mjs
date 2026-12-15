@@ -87,6 +87,7 @@ const SERVED = [
   'pkg/registries/src/browser/source-kinds.mjs',
   'pkg/registries/src/browser/statuses.data.mjs',
   'pkg/registries/src/browser/statuses.mjs',
+  'pkg/ui/search-app/catalogue-search.js', // the library search apps' shared search language, so no app imports another (15 Dec 2026, w55-rf-t5)
   'pkg/ui/search-app/catalogue-views.js',
   'pkg/ui/search-app/controller.js',
   'pkg/ui/search-app/state-machines.js',

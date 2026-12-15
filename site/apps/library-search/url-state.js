@@ -5,16 +5,16 @@
  * libraries and their credits, /libraries/<library>/<mms_id> one library's record. Defaults are left
  * out of the address, so the plain /libraries is the default search: every title the app holds, by
  * relevance. The free text and the advanced fields fold into the API's q as QUB's do
- * (../qub-catalogue/url-state.js apiText).
+ * (packages/ui/search-app/catalogue-search.js apiText).
  */
+import { apiText, hasAdvanced } from '../../pkg/ui/search-app/catalogue-search.js';
 import { parseState, serializeState } from '../../pkg/ui/search-app/url-state.js';
-import { apiText, hasAdvanced } from '../qub-catalogue/url-state.js';
 import { BASE, FIELDS, LIBRARY_ID } from './config.js';
 
 export { apiText, hasAdvanced };
 
 /**
- * @typedef {import('../qub-catalogue/url-state.js').SearchState & { libs: string[] }} SearchState
+ * @typedef {import('../../pkg/ui/search-app/catalogue-search.js').CatalogueSearchState & { libs: string[] }} SearchState
  * @typedef {{ view: 'search', search: SearchState } | { view: 'sources', search: SearchState }
  *   | { view: 'record', library: string, id: string, search: SearchState }} Route
  */
