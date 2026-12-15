@@ -10,6 +10,7 @@ import '../src/public-map.mjs';
 import '../src/map-relations.mjs';
 import '../src/storage-keys.mjs';
 import { TestMetadataService } from '../src/renderer/metadata-service.js';
+import { LAYERS_INDEX_URL } from '../src/api-client.mjs';
 import CLIENT_PORT_PLAN from '../src/renderer/port-plan-client.generated.json' with { type: 'json' };
 import '../../core/src/party-names.mjs';
 import '../src/entity-detail-data.mjs';
@@ -202,7 +203,7 @@ class Test2App {
     // (packages/map/src/app/url-compat.mjs resolveLegacyLayerId).
     /** @type {(id: string) => boolean} */
     this.isKnownLayerId = (id) => Boolean(this.metadataService?.getLayer(id));
-    this.metadataService = new TestMetadataService('/_api/layers?view=index', undefined, {
+    this.metadataService = new TestMetadataService(LAYERS_INDEX_URL, undefined, {
       cache: 'default',
       portPlanCache: 'default'
     });

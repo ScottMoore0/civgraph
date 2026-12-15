@@ -16,17 +16,18 @@
 import { esc } from './util.js';
 import { icon } from './icons.js';
 import { setHidden } from '../state-helpers.mjs';
+import { contributionsLoginUrl, fetchAuthStatus, fetchContributorWhoami, submitContribution } from '../api-client.mjs';
 
 /** Who is signed in: the public status first (works signed out), then whoami (inside Access). */
 export async function loadAuth() {
-  /** @type {{ authenticated?: boolean, allowed?: boolean, loginUrl?: string | null, email?: string }} */
+  /** @type {NonNullable<import('../api-client.mjs').AuthAnswer['auth']>} */
   let auth = { authenticated: false, allowed: false, loginUrl: null };
   try {
-    const res = await fetch('/_api/auth/status', { credentials: 'same-origin' });
+    const res = await fetchAuthStatus();
     if (res.ok) auth = { ...auth, ...((await res.json())?.auth || {}) };
   } catch { /* offline or no Functions: stay signed out */ }
   try {
-    const res = await fetch('/_api/contributions/whoami', { credentials: 'same-origin', redirect: 'manual' });
+    const res = await fetchContributorWhoami();
     if (res.ok) auth = { ...auth, ...((await res.json())?.auth || {}) };
   } catch { /* not signed in */ }
   return auth;
@@ -34,7 +35,7 @@ export async function loadAuth() {
 
 /** Where to sign in, coming back to this page. */
 export function loginHref() {
-  return `/_api/contributions/login?return=${encodeURIComponent(`${location.pathname}${location.search}${location.hash}`)}`;
+  return contributionsLoginUrl(`${location.pathname}${location.search}${location.hash}`);
 }
 
 /** Remembers, in this browser, that a contributor opened the site with ?contribute. */
@@ -80,7 +81,7 @@ const asText = (v) => (v === undefined || v === null ? '' : String(v));
  * The fields of a map record the dialog offers for editing.
  * @typedef {{ id: string, name?: unknown, description?: unknown, date?: unknown, licence?: unknown, license?: unknown, keywords?: string[], references?: unknown }} EditableMap
  */
-/** What the review queue answers (/_api/contributions/submit). @typedef {{ ok?: boolean, dryRun?: { errors?: string[] }, hint?: string, error?: string, submission?: { id?: string } }} SubmitAnswer */
+/** What the review queue answers (/_api/contributions/submit). @typedef {import('../api-client.mjs').ContributionSubmitAnswer} SubmitAnswer */
 
 /**
  * Open the edit dialog for map `id` (its current record is `record`).
@@ -179,12 +180,7 @@ export function openEditDialog(record, { onDone, host = document.body } = {}) {
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
-      const res = await fetch('/_api/contributions/submit', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'metadata-edit', entityType: 'map', entityId: record.id, summary, patch, sourceUrls, pageUrl: location.href }),
-      });
+      const res = await submitContribution({ kind: 'metadata-edit', entityType: 'map', entityId: record.id, summary, patch, sourceUrls, pageUrl: location.href });
       /** @type {SubmitAnswer} */
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error((data.dryRun?.errors || []).join(' ') || data.hint || data.error || `${res.status} ${res.statusText}`);

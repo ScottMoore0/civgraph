@@ -21,6 +21,7 @@ import { partyFullName } from '../../../core/src/party-names.mjs';
 import { ENTITY_PAGE_LOAD } from '../ui-state-machines.mjs';
 import { createState } from '../state-helpers.mjs';
 import { loadAllPages } from './paged-fetch.mjs';
+import { fetchParties, fetchParty, fetchPartyMembers, fetchPartyPersons, fetchPerson, fetchPersonSearch } from '../api-client.mjs';
 import { decodeMembers } from '../../../core/src/party-members.mjs';
 import {
   addPartyChanges,
@@ -208,7 +209,7 @@ export class EntityBridgeMethods {
   async loadPartyIndex() {
     if (!this.partyIndexPromise) {
       /** @type {Promise<PartyIndex> | null} */
-      this.partyIndexPromise = fetch('/_api/parties', { cache: 'default' })
+      this.partyIndexPromise = fetchParties()
         .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`parties index ${response.status}`))))
         .then((/** @type {PartiesListAnswer | null} */ payload) => {
           const items = /** @type {PartyItem[]} */ (Array.isArray(payload?.items) ? payload.items : []);
@@ -256,10 +257,10 @@ export class EntityBridgeMethods {
     /** @type {unknown} */
     let failure = null;
     for (const candidateSlug of candidates) {
-      /** @type {Response} */
+      /** @type {import('../api-client.mjs').ApiResponse<PartiesRecordAnswer>} */
       let response;
       try {
-        response = await fetch(`/_api/parties?slug=${encodeURIComponent(candidateSlug)}`, { cache: 'default' });
+        response = await fetchParty(candidateSlug);
       } catch (error) {
         failure = error;
         continue;
@@ -310,7 +311,7 @@ export class EntityBridgeMethods {
 
     /** @param {string} slug @returns {Promise<PersonCard | null>} */
     const fetchOne = async (slug) => {
-      const response = await fetch(`/_api/persons?slug=${encodeURIComponent(slug)}`, { cache: 'default' });
+      const response = await fetchPerson(slug);
       if (response.status === 404) return null;
       if (!response.ok) throw new Error(`persons ${response.status}`);
       const payload = /** @type {PersonsRecordAnswer | null} */ (await response.json());
@@ -329,7 +330,7 @@ export class EntityBridgeMethods {
 
     if (!endpointDown && namePart) {
       try {
-        const response = await fetch(`/_api/persons?q=${encodeURIComponent(namePart)}&limit=50`, { cache: 'default' });
+        const response = await fetchPersonSearch(namePart, 50);
         if (!response.ok) throw new Error(`persons search ${response.status}`);
         const payload = /** @type {PersonsListAnswer | null} */ (await response.json());
         const wanted = normalizeEntityName(namePart);
@@ -401,12 +402,8 @@ export class EntityBridgeMethods {
     // The pages after the first are asked a few at a time (paged-fetch.mjs): one after another,
     // Fianna Fáil's 3,372 candidates took seventeen requests in a row.
     const { rows: persons, capped } = await loadAllPages(async (/** @type {number} */ page) => {
-      const params = new URLSearchParams();
-      for (const alias of aliases) params.append('party', alias);
-      params.set('limit', String(PAGE));
-      if (page) params.set('offset', String(page * PAGE));
       try {
-        const response = await fetch(`/_api/persons?${params}`, { cache: 'default' });
+        const response = await fetchPartyPersons(aliases, { limit: PAGE, offset: page * PAGE });
         const payload = /** @type {PersonsListAnswer | null} */ (response.ok ? await response.json() : null);
         return Array.isArray(payload?.persons) ? { rows: /** @type {PersonCard[]} */ (payload.persons), total: payload.total } : null;
       } catch {
@@ -431,10 +428,8 @@ export class EntityBridgeMethods {
     const PAGE = 500;
     let unavailable = false;
     const result = await loadAllPages(async (/** @type {number} */ page) => {
-      const params = new URLSearchParams({ slug, view: 'members', limit: String(PAGE) });
-      if (page) params.set('offset', String(page * PAGE));
       try {
-        const response = await fetch(`/_api/parties?${params}`, { cache: 'default' });
+        const response = await fetchPartyMembers(slug, { limit: PAGE, offset: page * PAGE });
         const payload = /** @type {PartiesMembersAnswer | null} */ (response.ok ? await response.json() : null);
         if (!Array.isArray(payload?.members)) {
           if (!page) unavailable = true;

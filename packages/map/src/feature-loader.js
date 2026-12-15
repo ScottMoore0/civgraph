@@ -4,6 +4,7 @@
  */
 import { debugLog } from './debug-log.js';
 import { defineFlagFields } from './state-helpers.mjs';
+import { fetchSearch, fetchSpatial, fetchSpatialBatch } from './api-client.mjs';
 
 const FEATURE_THRESHOLD = 50;  // Only use LOD loading for maps with >50 features
 // Most maps one /_api/spatial?mapIds= request names (packages/api/src/handlers/spatial.js MAX_BATCH_MAPS).
@@ -195,9 +196,11 @@ class FeatureLoader {
      */
     async searchViaAPI(query, limit = 20) {
         try {
-            const resp = await fetch(`/_api/search?q=${encodeURIComponent(query)}&limit=${limit}`);
+            const resp = await fetchSearch(query, limit);
             if (!resp.ok) return null;
-            const data = /** @type {{ results?: SpatialFeature[] }} */ (await resp.json());
+            // The v1 contract (SearchResultsAnswer) names only each result's score; a result is a
+            // spatial-index feature with it.
+            const data = /** @type {{ results?: SpatialFeature[] }} */ (/** @type {unknown} */ (await resp.json()));
             return data.results || null;
         } catch {
             return null;
@@ -245,7 +248,7 @@ class FeatureLoader {
                 /** @type {SpatialFeature[] | undefined} */
                 let features;
                 try {
-                    const resp = await fetch(`/_api/spatial?mapId=${encodeURIComponent(mapId)}`);
+                    const resp = await fetchSpatial(mapId);
                     if (resp.ok) {
                         const data = /** @type {{ features?: SpatialFeature[] }} */ (await resp.json());
                         features = data.features || [];
@@ -302,7 +305,7 @@ class FeatureLoader {
             const chunk = missing.slice(start, start + SPATIAL_BATCH_LIMIT);
             const batch = (async () => {
                 try {
-                    const resp = await fetch(`/_api/spatial?mapIds=${chunk.map(encodeURIComponent).join(',')}`);
+                    const resp = await fetchSpatialBatch(chunk);
                     if (!resp.ok) return null;
                     const data = /** @type {{ maps?: Record<string, unknown> } | null} */ (await resp.json());
                     return data && data.maps && typeof data.maps === 'object' ? data.maps : null;
