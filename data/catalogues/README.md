@@ -62,10 +62,24 @@ Built by `scripts/ingest/census/build_nisra_fetch_index.py` (census plugin step
   table that moved by 10% or more (rescaled ones apart): table, period, labels,
   held figure, re-taken figure, change.
 
-The farm census tables FCDEA, FCLGD and FCWARD as held from 16 Jul 2026 give
-the hectares of 2012-2019 ten times too large (FCLGD: Northern Ireland farmed
-9,977,479 hectares in 2015, where NISRA gives 997,747.9). The re-taken copies
-give NISRA's figures. Built by `scripts/ingest/census/build_nisra_portal_retake.py`
+Built by `scripts/ingest/census/build_nisra_portal_retake.py`
 (census plugin step `nisra-portal-retake`), which refuses to write a table that
 misses a figure in `nisra-portal-checks.json` or whose Northern Ireland figure is
 a power of ten away from another table of the same title.
+
+### Wrong figures in three held copies
+
+The farm census tables as held from 16 Jul 2026 give Area farmed, Crops and Grass
+(hectares) ten times too large. FCLGD, for example, has Northern Ireland farming
+9,977,479 hectares in 2015, where NISRA gives 997,747.9. The files are kept as they
+were; use the corrected copies of 15 Dec 2026.
+
+| Wrong file | Years | Figures ten times too large | Corrected copy |
+|---|---|---|---|
+| `data/nisra-portal/cleaned/FCDEA.csv.gz` | 2015-2019 | 953 of 1,215 | [FCDEA](https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCDEA.csv.gz) |
+| `data/nisra-portal/cleaned/FCLGD.csv.gz` | 2013-2019 | 243 of 252 | [FCLGD](https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCLGD.csv.gz) |
+| `data/nisra-portal/cleaned/FCWARD.csv.gz` | 2012-2019 | 5,499 of 9,648 | [FCWARD](https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCWARD.csv.gz) |
+
+`nisra-portal-corrections.json` holds the same notes. Both portal lists give them in
+`earlier_copy_note` and `earlier_copy_corrected`, and the public data index gives them
+beside each file.

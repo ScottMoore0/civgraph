@@ -475,7 +475,7 @@ export const CONTRACTS = Object.freeze({
     errors: OK_FALSE_ERROR,
     variants: [
       v('listing', {}, 'One level of the published files under a prefix (the approved prefixes at the root)', obj({
-        ok: { const: true }, scope: str, prefix: str, folders: arr(obj({ prefix: str, name: str })), files: arr(obj({ key: str, name: str, size: num, url: str })), truncated: bool, cursor: either('string', 'null'),
+        ok: { const: true }, scope: str, prefix: str, folders: arr(obj({ prefix: str, name: str })), files: arr(obj({ key: str, name: str, size: num, url: str, note: str, corrected: str }, ['key', 'name', 'size', 'url'])), truncated: bool, cursor: either('string', 'null'),
       })),
     ],
   },

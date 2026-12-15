@@ -13,7 +13,8 @@ names the earlier copy beside the new one, with what changed between them.
 
 A portal table is compared with its earlier copy cell by cell: a cell is the period and the labels of
 every other dimension, and a figure is the same if the new one, rounded to the earlier copy's decimals,
-equals it (the earlier copies were rounded when they were cleaned).
+equals it (the earlier copies were rounded when they were cleaned). An earlier copy with wrong figures
+(data/catalogues/nisra-portal-corrections.json) has a note saying so and the address of its corrected copy.
 """
 import csv
 import gzip
@@ -31,6 +32,19 @@ LICENCE = 'Open Government Licence v3.0'
 GSS = re.compile(r'^[NKEWS]\d{8}$')
 # Where the fetch manifest's title column holds a note about the fetch, not the file's title.
 TITLES = {'census-2011-commissioned-table-ct0616NI.xlsx': 'CT0616NI Usual resident population by religion'}
+
+
+
+def corrections():
+    """{table code: {note, corrected}} of the held copies with wrong figures."""
+    with open(f'{OUT}/nisra-portal-corrections.json', encoding='utf-8') as stream:
+        return {f['code']: f for f in json.load(stream)['files']}
+
+
+def noted(row, wrong):
+    """A list row with the note on its earlier copy, and the copy to use instead (blank for a sound one)."""
+    found = wrong.get(row['code'], {})
+    return {**row, 'earlier_copy_note': found.get('note', ''), 'earlier_copy_corrected': found.get('corrected', '')}
 
 
 def published_files(path):
@@ -140,7 +154,8 @@ def main():
                       'publication_slug': slug, 'publication_date': date, 'bytes': r['bytes'], 'sha256': r['sha256'],
                       'mirror': mirror, 'source': r['url'], 'licence': LICENCE})
     files.sort(key=lambda f: (f['group'], f['publication_date'], f['source']), reverse=False)
-    portal.sort(key=lambda p: (p['status'], p['code']))
+    wrong = corrections()
+    portal = [noted(p, wrong) for p in sorted(portal, key=lambda p: (p['status'], p['code']))]
     os.makedirs(OUT, exist_ok=True)
     for name, table in (('nisra-files-2026-12-09.csv', files), ('nisra-portal-2026-12-09.csv', portal)):
         buffer = io.StringIO()

@@ -36,6 +36,26 @@ export const PUBLIC_PREFIXES = [
 ];
 
 /**
+ * Published files known to hold wrong figures (data/catalogues/nisra-portal-corrections.json): what is
+ * wrong, and the copy to use.
+ * @type {Record<string, { note: string, corrected: string }>}
+ */
+export const FILE_NOTES = {
+  "data/nisra-portal/cleaned/FCDEA.csv.gz": {
+    "note": "Wrong figures: Area farmed, Crops and Grass in hectares are ten times too large for 2015-2019 (953 of 1,215 figures). Use the corrected copy of 15 Dec 2026.",
+    "corrected": "https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCDEA.csv.gz"
+  },
+  "data/nisra-portal/cleaned/FCLGD.csv.gz": {
+    "note": "Wrong figures: Area farmed, Crops and Grass in hectares are ten times too large for 2013-2019 (243 of 252 figures). Use the corrected copy of 15 Dec 2026.",
+    "corrected": "https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCLGD.csv.gz"
+  },
+  "data/nisra-portal/cleaned/FCWARD.csv.gz": {
+    "note": "Wrong figures: Area farmed, Crops and Grass in hectares are ten times too large for 2012-2019 (5,499 of 9,648 figures). Use the corrected copy of 15 Dec 2026.",
+    "corrected": "https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/FCWARD.csv.gz"
+  }
+};
+
+/**
  * True when a key or prefix sits inside an approved prefix.
  * @param {unknown} key
  */

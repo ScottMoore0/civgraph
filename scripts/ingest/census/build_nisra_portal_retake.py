@@ -46,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'statistics'))
 from beyond_lib import pxstat_area_columns, pxstat_rows  # noqa: E402
-from build_nisra_fetch_index import differs, number  # noqa: E402
+from build_nisra_fetch_index import corrections, differs, noted, number  # noqa: E402
 
 DATE = '2026-12-15'
 OUT_CATALOGUE = 'data/catalogues'
@@ -285,7 +285,8 @@ def main():
     with open(os.path.join(out, 'r2-new-keys.tsv'), 'w', encoding='utf-8', newline='') as stream:
         stream.write('key\tbytes\tsha256\tcontent_type\n' + ''.join(f'{k}\t{b}\t{h}\t{t}\n' for k, b, h, t in keys))
 
-    table_rows.sort(key=lambda t: (t['status'], t['code']))
+    wrong = corrections()
+    table_rows = [noted(t, wrong) for t in sorted(table_rows, key=lambda t: (t['status'], t['code']))]
     write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{DATE}.csv'), table_rows, list(table_rows[0]))
     write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{DATE}-large.csv'), large_rows, ['code', 'period', 'labels', 'held', 'retaken', 'change'])
     revised = [t for t in table_rows if t['status'] == 'updated']

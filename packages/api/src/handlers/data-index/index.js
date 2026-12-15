@@ -32,7 +32,7 @@
  */
 import { jsonResponse, jsonNotAllowed } from '../_auth.js';
 import { listLevel, normalisePrefix, parseLimit, publicUrl } from '../_r2-listing.js';
-import { PUBLIC_PREFIXES, isListablePrefix, isPublicPrefix } from '../_public-prefixes.js';
+import { FILE_NOTES, PUBLIC_PREFIXES, isListablePrefix, isPublicPrefix } from '../_public-prefixes.js';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
 
 const CACHE = 'public, max-age=300, stale-while-revalidate=600';
@@ -97,7 +97,7 @@ export async function onRequest(context) {
   const folders = listing.folders.filter((folder) => isListablePrefix(folder.prefix));
   const files = listing.files
     .filter((file) => isPublicPrefix(file.key))
-    .map((file) => ({ ...file, url: publicUrl(file.key) }));
+    .map((file) => ({ ...file, url: publicUrl(file.key), ...FILE_NOTES[file.key] }));
 
   return jsonResponse({
     ok: true,
