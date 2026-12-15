@@ -177,7 +177,7 @@ test('a constituency found by search opens its page, with its boundary versions 
 });
 
 test('on a phone the long sections start folded, the key one open; on a desktop all stay open', async ({ browser }) => {
-  for (const [url, key] of [['/browse/persons/gerry-adams-27771', 'career'], ['/browse/parties/sinn-fein', 'history'], ['/browse/elections/dail-eireann-2016-02-26', 'result']]) {
+  for (const [url, key] of [['/browse/persons/gerry-adams-27771', 'career'], ['/browse/parties/sinn-fein', 'elections'], ['/browse/elections/dail-eireann-2016-02-26', 'result']]) {
     for (const size of SIZES) {
       const context = await browser.newContext({ viewport: size });
       const page = await context.newPage();
@@ -199,6 +199,101 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
       await context.close();
     }
   }
+});
+
+// Owner, 15 Dec 2026: on a phone the photo and the key dates come first, then the elections, then
+// the other facts; a tablet and a desktop keep the whole infobox first. The elements move, so the
+// order read and tabbed to is the order seen.
+const PHONE_ORDER = [
+  { url: '/browse/persons/john-hume-58368', lead: 'career', key: ['Born', 'Died'], photo: true, jump: true, firstRow: 700 },
+  { url: '/browse/persons/tom-french-99076', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
+  { url: '/browse/persons/a-adair-143965', lead: 'career', key: [], photo: false, jump: true, firstRow: 500 },
+  { url: '/browse/persons/tommy-herron-28030', lead: 'career', key: ['Died'], photo: false, jump: false, firstRow: 500 },
+  { url: '/browse/parties/sdlp', lead: 'elections', key: ['Founded'], photo: false, jump: true, firstRow: 530 },
+  { url: '/browse/parties/ni21', lead: 'elections', key: ['Founded', 'Dissolved'], photo: false, jump: false, firstRow: 420 },
+  { url: '/browse/persons/w-b-yeats-900138', lead: null, key: ['Born', 'Died'], photo: true, jump: false, firstRow: null },
+];
+
+/** What a record page shows of its infobox, its leading section and its facts, in document order. */
+const readOrder = (page) => page.evaluate(() => {
+  const seen = (e) => e.getClientRects().length > 0;
+  const top = (e) => e.getBoundingClientRect().top + window.scrollY;
+  const blocks = [...document.querySelectorAll('.cg-record__grid > .cg-infobox, .cg-record__more, .cg-record__main > *')].filter(seen);
+  const labels = (box) => (box && seen(box) ? [...box.querySelectorAll(':scope > dl > dt')].map((e) => e.textContent) : []);
+  const row = document.querySelector('#career tbody tr, #elections tbody tr');
+  return {
+    blocks: blocks.map((e) => e.id || e.className),
+    tops: blocks.map(top),
+    head: labels(document.querySelector('.cg-record__grid > .cg-infobox')),
+    facts: labels(document.querySelector('#more-facts')),
+    photos: [...document.querySelectorAll('.cg-portrait')].map((e) => !!e.closest('.cg-record__grid > .cg-infobox') && !!e.querySelector('img') && !!e.querySelector('.cg-portrait__credit a')),
+    firstRow: row ? Math.round(top(row)) : null,
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+});
+
+test('on a phone the photo and key dates lead, then the elections, then the other facts; wider screens keep the infobox whole', async ({ browser }) => {
+  for (const { url, lead, key, photo, jump, firstRow } of PHONE_ORDER) {
+    /** @type {string[]} the server's own order, which a wide screen keeps */
+    let labels = [];
+    for (const width of [1280, 768, 375, 320]) {
+      const at = `${url} at ${width}px`;
+      const context = await browser.newContext({ viewport: { width, height: 812 } });
+      const page = await context.newPage();
+      await page.goto(`${BASE}${url}`, { waitUntil: 'load', timeout: 120_000 });
+      const order = await readOrder(page);
+      expect(order.overflow, at).toBeLessThanOrEqual(1);
+      expect(order.photos, at).toEqual(photo ? [true] : []);
+      if (width === 1280) labels = order.head;
+      if (width > 600 || !lead) {
+        expect(order.head, at).toEqual(labels);
+        expect(order.facts, at).toEqual([]);
+        expect(order.blocks[0], at).toBe('cg-infobox');
+        expect(order.blocks, at).not.toContain('cg-record__more');
+      } else {
+        expect(order.head, at).toEqual(key);
+        // every other fact, once, in its own order, below the elections
+        expect(order.facts, at).toEqual(labels.filter((l) => !key.includes(l)));
+        const top = [...(key.length || photo ? ['cg-infobox'] : []), ...(jump ? ['cg-record__more'] : []), lead, 'more-facts'];
+        if (width === 375) expect(order.blocks.slice(0, top.length), at).toEqual(top);
+        // the document's order is the order down the screen
+        expect([...order.tops].sort((a, b) => a - b), at).toEqual(order.tops);
+        if (width === 375) expect(order.firstRow, at).toBeLessThanOrEqual(firstRow);
+      }
+      await context.close();
+    }
+  }
+});
+
+test('the order follows a screen turned across the phone width, keeps the focus, and needs no script to be whole', async ({ browser }) => {
+  const url = `${BASE}/browse/parties/sdlp`;
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: 'load', timeout: 120_000 });
+  const phone = await readOrder(page);
+  // The link above a long list goes to the facts, clear of the sticky header.
+  await page.locator('.cg-record__more a').click();
+  const clear = await page.evaluate(() => document.querySelector('#more-facts').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
+  expect(clear).toBeGreaterThanOrEqual(0);
+  expect(clear).toBeLessThan(40);
+  await page.locator('#more-facts a').first().focus();
+  await page.setViewportSize({ width: 1280, height: 812 });
+  await expect(page.locator('#more-facts')).toBeHidden();
+  const wide = await readOrder(page);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('.cg-record__grid > .cg-infobox'))).toBe(true);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.locator('#more-facts')).toBeVisible();
+  expect((await readOrder(page)).blocks).toEqual(phone.blocks);
+  await context.close();
+  const still = await browser.newContext({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
+  const plain = await still.newPage();
+  await plain.goto(url, { timeout: 120_000 });
+  expect(await plain.locator('.cg-record__grid > .cg-infobox > dl > dt').allTextContents()).toEqual(wide.head);
+  await expect(plain.locator('#more-facts')).toBeHidden();
+  await expect(plain.locator('.cg-record__more')).toBeHidden();
+  const ids = await plain.locator('.cg-record__main > details').evaluateAll((all) => all.map((e) => e.id));
+  expect(wide.blocks.slice(1)).toEqual(ids);
+  await still.close();
 });
 
 test("a register entry never shows a payer's postal address; a party's history is dated facts", async ({ page }) => {

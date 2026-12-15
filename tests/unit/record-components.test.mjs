@@ -89,6 +89,7 @@ test('infobox: rows with a value, their reference marks, an accessible name, esc
   assert.ok(out.includes('<dd>&lt;i&gt;x&lt;/i&gt;</dd>'));
   assert.match(s(infobox({ rows: [{ label: 'A', value: 1 }] })), /aria-label="Summary"/);
   assert.match(s(infobox({ title: html`<b>T</b>`, label: 'Key facts', rows: [{ label: 'A', value: 0 }] })), /aria-label="Key facts"><p class="cg-infobox__title"><b>T<\/b><\/p>/);
+  assert.ok(s(infobox({ rows: [{ label: 'Born', value: '1921', key: true }, { label: 'Party', value: 'x' }] })).includes('<dl><dt data-key>Born</dt><dd data-key>1921</dd><dt>Party</dt><dd>x</dd></dl>'));
   assert.match(s(infobox({ rows: [{ label: 'A', value: 'v' }], media: html`<img src="/x.png" alt="">` })), /<div class="cg-infobox__media"><img src="\/x.png" alt=""><\/div><dl>/);
 });
 
@@ -194,6 +195,15 @@ test('recordLayout: header, the grid (infobox, then main), then what comes after
   const out = s(recordLayout({ header: html`<header>H</header>`, main: html`<p>M</p>`, infobox: html`<aside class="cg-infobox">I</aside>`, after: html`<section>A</section>` }));
   assert.equal(out, '<article class="cg-record"><header>H</header><div class="cg-record__grid"><aside class="cg-infobox">I</aside><div class="cg-record__main"><p>M</p></div></div><section>A</section></article>');
   assert.equal(s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: '' })), '<article class="cg-record"><div class="cg-record__grid cg-record__grid--single"><div class="cg-record__main"><p>M</p></div></div></article>');
+});
+
+test('recordLayout: a leading section for phones has its places, hidden, and the script; none without an infobox', () => {
+  const box = html`<aside class="cg-infobox">I</aside>`;
+  const out = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: box, after: html`<section>A</section>`, phoneLead: 'career' }));
+  assert.ok(out.includes('</aside><p class="cg-record__more" hidden><a href="#more-facts">More facts</a></p><div class="cg-record__main" data-phone-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl></dl></aside><p>M</p></div></div><script>'));
+  assert.ok(out.endsWith('</script><section>A</section></article>'));
+  const plain = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: '', phoneLead: 'career' }));
+  assert.ok(!/more-facts|data-phone-lead|<script/.test(plain));
 });
 
 test('breadcrumbJsonLd: positions, absolute URLs, no item for the page itself', () => {
