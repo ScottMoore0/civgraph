@@ -4,11 +4,14 @@
 
 writes data/census/derived/irish-speakers-*.csv and data/database/data-entries/irish-county.json.
 
-The workbook is Phelim's version of 13 Dec 2026 (irish-2026-12-13.xlsx, sha256 a2a7d568...6e43c8c3, 83,066
-bytes). It replaces his version of 22 Jul 2026 (sha256 c75aaf29...0b2f5b63, 151,746 bytes): the 1926 aged-3+
-figures for Galway city and Kilkenny city are removed (they were total populations, under-3s included), and
-on the NI sheet the "Armagh (city)" label and the Armagh total population rows of 1991-2021 are corrected.
-None of these is drawn: 1926 shows Galway and Kilkenny whole, and the totals are speakers and non-speakers.
+The workbook is Phelim's version of 14 Dec 2026 (irish-2026-12-14.xlsx, sha256 fa140234...edd5a0f6, 83,094
+bytes). It replaces his version of 13 Dec 2026 (sha256 a2a7d568...6e43c8c3, 83,066 bytes) by one fix: the 1926
+(aged 3+) Leinster formulas add County Kilkenny again, so his Leinster and Republic totals for 1926 are the sum
+of the counties. The 13 Dec version replaced his version of 22 Jul 2026 (sha256 c75aaf29...0b2f5b63, 151,746
+bytes): the 1926 aged-3+ figures for Galway city and Kilkenny city are removed (they were total populations,
+under-3s included), and on the NI sheet the "Armagh (city)" label and the Armagh total population rows of
+1991-2021 are corrected. None of these is drawn: 1926 shows Galway and Kilkenny whole, and the totals are
+speakers and non-speakers.
 
 It has two sheets, each with blocks of speakers, non-speakers, total population and percentages:
 - "Irish (Republic of Ireland)": the 26 counties, 1851 to 2022, with the four county boroughs and Galway
@@ -194,11 +197,7 @@ def table(figures, key, names, years, rows_of):
 # Where the workbook's own total is not the sum of its areas (speakers, everyone). 1871 and 1881: its Northern
 # Ireland total is 5,000 above and 80 below the six counties, which add up to the census's 1,359,190 and
 # 1,304,816. 1991: the six counties have 549 fewer speakers than its Northern Ireland total, not settled here.
-# 1926 (age 3+): its Leinster and Republic totals add Kilkenny's city and rest-of-county rows, which the 13 Dec
-# 2026 version leaves blank, so they are short of County Kilkenny (7,375 speakers, 59,554 non-speakers); the
-# counties add up to the CSO's A0902 State totals.
-KNOWN_GAPS = {('island', 1871): (0, 5000), ('island', 1881): (0, -80), ('ni', 1991): (549, 549),
-              ('roi', 1926): (-7375, -7375 - 59554)}
+KNOWN_GAPS = {('island', 1871): (0, 5000), ('island', 1881): (0, -80), ('ni', 1991): (549, 549)}
 
 
 def check_totals(scope, figures, rows, years, whole_rows):
