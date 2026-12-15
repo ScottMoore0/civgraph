@@ -22,7 +22,8 @@ import { renderDetail } from './detail.js';
 import { loadElectionRecord } from './elections.js';
 import { renderEntityRoute } from './entity.js';
 import { sectionName, setDocumentHead } from './head.js';
-import { announceList, LIST_FILTERS, LIST_SORTS, renderList } from './lists.js';
+import { FILTER_FIELDS_ID } from './filter-panel.js';
+import { announceList, filterPanelOpen, LIST_FILTERS, LIST_SORTS, renderList } from './lists.js';
 import { handleFeatureLoadMore, renderFeatureGroups } from './maps.js';
 import { loadListTotals, renderPortalLanding, setHero, setPortalHero } from './portal.js';
 import { initPrintedLabels } from './printed-labels.js';
@@ -44,6 +45,7 @@ import { renderDivisionRoute } from './votes.js';
  */
 
 export async function init() {
+  markHome(parseRoute().isHome);
   state.manifest = await loadJson(`${DATA_ROOT}/index.json`);
   bindEvents();
   initPrintedLabels();
@@ -141,11 +143,12 @@ function bindEvents() {
   }, { passive: true, signal: pageLifetime.signal });
 
   document.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const event = /** @type {ElementEvent<MouseEvent>} */ (rawEvent);
-    const portalJump = event.target.closest('[data-portal-jump]');
-    if (portalJump) {
-      event.preventDefault();
-      const target = document.querySelector(String(portalJump.getAttribute('href')));
-      target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // A phone's "Filters" button: the state outlives the list being drawn again (filterPanelOpen).
+    const filtersToggle = event.target.closest('[data-filters-toggle]');
+    if (filtersToggle) {
+      const open = state.filterPanel.to(state.filterPanel.state() === 'open' ? 'closed' : 'open') === 'open';
+      filtersToggle.setAttribute('aria-expanded', String(open));
+      document.getElementById(FILTER_FIELDS_ID)?.toggleAttribute('data-open', open);
       return;
     }
 
@@ -242,22 +245,6 @@ function bindEvents() {
       event.preventDefault();
       const path = /^\/browse\/([^/?#]+)\/([^?#]+)(?:\?([^#]*))?$/.exec(href);
       navigateTo(path ? `#/${path[1]}/${path[2]}${path[3] ? `?${path[3]}` : ''}` : href.replace(/^.*#/, '#'));
-      return;
-    }
-
-    const registerSort = event.target.closest('[data-register-sort]');
-    if (registerSort) {
-      event.preventDefault();
-      state.registerInterestControls.sortKey = registerSort.dataset['registerSort'] || 'date';
-      rerenderList();
-      return;
-    }
-
-    const registerDirection = event.target.closest('[data-register-direction]');
-    if (registerDirection) {
-      event.preventDefault();
-      state.registerInterestControls.sortDir = registerDirection.dataset['registerDirection'] === 'asc' ? 'asc' : 'desc';
-      rerenderList();
       return;
     }
 
@@ -365,6 +352,20 @@ function bindEvents() {
       return;
     }
 
+    const registerSort = event.target.closest('[data-register-sort]');
+    if (registerSort) {
+      state.registerInterestControls.sortKey = registerSort.value || 'date';
+      rerenderList();
+      return;
+    }
+
+    const registerDirection = event.target.closest('[data-register-direction]');
+    if (registerDirection) {
+      state.registerInterestControls.sortDir = registerDirection.value === 'asc' ? 'asc' : 'desc';
+      rerenderList();
+      return;
+    }
+
     const filter = event.target.closest('[data-register-filter]');
     if (!filter) return;
     const key = filter.dataset['registerFilter'];
@@ -430,6 +431,7 @@ function applyRoute() {
   // link shows the same list (T2-09: without a depth in the address, page one).
   state.listShown = Math.max(LIST_PAGE_SIZE, Math.min(5000, Number(route.params.get('shown')) || LIST_PAGE_SIZE));
   if (!route.id) readListControls(route.type, route.params);
+  settle(state.filterPanel, 'closed');
   labelSearchBox();
   renderGroups();
   // Only the latest navigation moves the router: an earlier render that finishes or fails
@@ -553,7 +555,13 @@ async function rerenderList() {
   const key = focusKeyFor(document.activeElement);
   await renderCurrent();
   const target = key ? /** @type {HTMLElement | null} */ (document.querySelector(key)) : null;
-  (target || /** @type {HTMLElement | null} */ (els.results.querySelector('select, button')))?.focus({ preventScroll: true });
+  (target || firstFilterControl())?.focus({ preventScroll: true });
+}
+
+/** The first of a list's controls on screen (on a phone its "Filters" button): where Clear leaves the focus. */
+function firstFilterControl() {
+  const controls = /** @type {NodeListOf<HTMLElement>} */ (els.results.querySelectorAll('.browse-controls button, .browse-controls select'));
+  return [...controls].find((control) => control.offsetParent !== null);
 }
 
 /** @param {Element | null} element */
@@ -697,8 +705,14 @@ function parseRoute() {
   return { isHome: false, type, id, params };
 }
 
+/** The index page lays its search box over its directory rather than beside it (browse.css). @param {boolean} isHome */
+const markHome = (isHome) => { document.documentElement.toggleAttribute('data-browse-home', isHome); };
+
 export function renderGroups() {
   const counts = state.manifest?.counts || {};
+  // The index page is the sections' own directory (portal.js), so it has no second list of them.
+  markHome(state.isHome);
+  els.groups.hidden = state.isHome;
   els.groups.innerHTML = (state.manifest?.groups || []).filter((group) => inSection(group.id)).map((group) => {
     const count = countForGroup(group.id, counts);
     const active = !state.isHome && group.id === state.activeType ? ' browse-group-link--active' : '';
@@ -706,7 +720,6 @@ export function renderGroups() {
       <a href="#/${group.id}" class="browse-group-link${active}" data-browse-link${active ? ' aria-current="page"' : ''}>
         <span class="browse-group-link__name">${escapeHtml(group.label)}</span>
         <span class="browse-count">${formatNumber(count)}</span>
-        <span class="browse-group-link__description">${escapeHtml(group.description || '')}</span>
       </a>
     `;
   }).join('');
@@ -971,7 +984,7 @@ async function renderTableList(type) {
   }
   if (token !== renderSeq) return;
   els.results.innerHTML = `
-    ${listControlsHtml(type, address, answer, FORMATS)}
+    ${listControlsHtml(type, address, answer, FORMATS, filterPanelOpen())}
     ${listTableHtml(type, address, answer, FORMATS)}
     ${listPagerHtml(type, address, answer, FORMATS, listCsvAddress(query))}`;
   state.lastListRender = () => renderTableList(type);
@@ -1007,8 +1020,10 @@ function changeTableList(change) {
   const active = document.activeElement;
   const key = ['data-list-param', 'data-list-year', 'data-list-size', 'data-list-sort-col']
     .map((name) => (active?.hasAttribute?.(name) ? `[${name}="${CSS.escape(String(active.getAttribute(name)))}"]` : ''))
-    .find(Boolean) || (active?.hasAttribute?.('data-list-clear') ? '.browse-list-controls select' : '');
+    .find(Boolean);
+  const cleared = active?.hasAttribute?.('data-list-clear');
   renderCurrent().then(() => {
-    if (key) /** @type {HTMLElement | null} */ (els.results.querySelector(key))?.focus({ preventScroll: true });
+    const target = key ? /** @type {HTMLElement | null} */ (els.results.querySelector(key)) : cleared ? firstFilterControl() : null;
+    target?.focus({ preventScroll: true });
   });
 }

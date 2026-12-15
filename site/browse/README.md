@@ -9,7 +9,8 @@ A plain HTML/CSS/JS page. No framework, no bundler; the browser loads
 |---|---|
 | `index.html` | The unscoped page at `/browse/` |
 | `browse.js` | All the behaviour: list views, filters, facets, detail records |
-| `browse.css` | All the styling |
+| `browse.css` | The app's own styling; tables, pagers, tabs and button groups come from `/assets/ui/components.css`, linked before it |
+| `filter-panel.js` | The bar over a list: its filters (behind a "Filters" button on a phone), the record count, Clear |
 
 ## Three entry points, one application
 
@@ -24,7 +25,7 @@ shell page declares which layer it shows:
 | `/browse/` | *(none)* | everything, so no existing link breaks |
 
 All three load the **same** `browse.js` and `browse.css`, and take their body from
-`partials/browse-shell.html` through the site-partials mechanism. Forking the page
+`site/partials/browse-shell.html` through the site-partials mechanism. Forking the page
 would have produced three copies to keep in step — the failure this repository has
 already paid for once (see below). A deep link into the other layer still resolves:
 only the directory rail and the default view are scoped.

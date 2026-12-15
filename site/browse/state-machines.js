@@ -81,6 +81,12 @@ export const CONTRIBUTOR_EDITOR = defineToggle('browse inline contributor editor
  */
 export const SUGGESTIONS = defineToggle('browse typeahead', ['closed', 'open']);
 
+/**
+ * UI-L. A list's filters on a phone, folded behind their "Filters" button (filter-panel.js): open
+ * while the reader changes them, closed again on the next list. A wider screen always shows them.
+ */
+export const FILTER_PANEL = defineToggle('browse list filters on a phone', ['closed', 'open']);
+
 /** UI-L. Party labels as printed on historical ballot papers (kept in localStorage when it can be). */
 export const PRINTED_LABELS = defineToggle('browse printed labels', ['hidden', 'shown']);
 

@@ -4,6 +4,7 @@ import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
 import { announce, els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson } from './data.js';
+import { filterPanelHtml } from './filter-panel.js';
 import { renderThumbnail } from './maps.js';
 import { renderRegisterInterestList } from './register-interests.js';
 import { ballotLabelsShown } from './router.js';
@@ -146,7 +147,8 @@ export function renderList(type, items) {
   const config = /** @type {EntityConfig} */ (ENTITY_CONFIG[type]);
   let filtered = sortListItems(type, filterItems(applyListFilters(type, items), state.query));
   // Parties: the ballot-paper labels (a spelling seen on a few ballot papers, in no election's
-  // party table) wait behind a button, so the parties are not lost among them.
+  // party table) wait behind a button, so the parties are not lost among them. The button is among
+  // the filters, but under a search's count, where the labels may be all that matches.
   let labelsNote = '';
   if (type === 'parties') {
     const labels = filtered.filter((item) => item['ballotLabel']).length;
@@ -164,9 +166,8 @@ export function renderList(type, items) {
     }
   }
   els.results.innerHTML = `
-    ${renderListFilterControls(type, items, type === 'persons' ? state.personFacets?.facets : null)}
-    ${renderFilterSummary(filtered.length, items.length)}
-    ${labelsNote}
+    ${renderListFilterControls(type, items, listCountText(filtered.length, items.length), type === 'persons' ? state.personFacets?.facets : null, state.query ? '' : labelsNote)}
+    ${state.query ? labelsNote : ''}
     ${renderListPage(filtered, (/** @type {BrowseItem} */ item) => renderCard(type, item, config))}
   `;
   state.lastListRender = () => renderList(type, items);
@@ -190,12 +191,12 @@ function filterValues(filter, item) {
 /**
  * The filter bar of a static list: one select per LIST_FILTERS entry, options from every
  * record -- or, for a list paged from the server (People), from its precomputed `facets`
- * ({ key: [{ value, label?, count }] }). A sort select where the list has LIST_SORTS.
+ * ({ key: [{ value, label?, count }] }). A sort select where the list has LIST_SORTS. With it the
+ * list's count (status); a list with neither filter nor sort has the count alone.
  */
-/** @param {string} type @param {Json[] | null} items @param {Record<string, Json[]> | null} [facets] */
-export function renderListFilterControls(type, items, facets = null) {
-  const defs = LIST_FILTERS[type];
-  if (!defs) return '';
+/** @param {string} type @param {Json[] | null} items @param {string} status @param {Record<string, Json[]> | null} [facets] @param {string} [more]  more of the bar's HTML, after the selects */
+export function renderListFilterControls(type, items, status, facets = null, more = '') {
+  const defs = LIST_FILTERS[type] || [];
   const current = state.listFilters[type] || {};
   const active = Object.values(current).filter(Boolean).length;
   const selects = defs.map((filter) => {
@@ -236,14 +237,18 @@ export function renderListFilterControls(type, items, facets = null) {
           ${sorts.map((option) => `<option value="${escapeAttr(option.key)}"${option.key === sortKey ? ' selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
         </select>
       </label>` : '';
-  if (!selects && !sortSelect) return '';
-  return `
-    <section class="browse-controls" aria-label="${escapeAttr(/** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label)} filters">
-      <div class="browse-filter-grid">${selects}${sortSelect}</div>
-      ${active ? `<div class="browse-control-footer"><span>${active} active ${active === 1 ? 'filter' : 'filters'}.</span><button type="button" class="browse-btn" data-list-clear-filters>Clear filters</button></div>` : ''}
-    </section>
-  `;
+  return filterPanelHtml({
+    label: `${/** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label} filters`,
+    fields: `${selects}${sortSelect}${more}`,
+    status,
+    active,
+    clear: active ? 'data-list-clear-filters' : '',
+    open: filterPanelOpen(),
+  });
 }
+
+/** Whether a phone shows the list's filters (state-machines.js FILTER_PANEL). */
+export const filterPanelOpen = () => state.filterPanel.state() === 'open';
 
 /**
  * Say what a list now holds through the polite announcer, once per change of list, search or
@@ -266,11 +271,10 @@ export function announceList(config, count) {
  * Options come from `/_api/sources?facets=1`, never from the rendered page: a filter built
  * from the 200 records currently on screen would silently omit every value that appears
  * later in the 40,553.
- * @param {number} filteredCount
- * @param {number} totalCount
+ * @param {string} status  the list's count
  * @param {Record<string, Json> | null | undefined} facets
  */
-export function renderSourceControls(filteredCount, totalCount, facets) {
+export function renderSourceControls(status, facets) {
   const active = SOURCE_FILTERS.filter((f) => state.sourceFilters[f.key]).length;
   const selects = SOURCE_FILTERS.map((filter) => {
     const options = Array.isArray(facets?.[filter.key]) ? facets[filter.key] : [];
@@ -286,19 +290,16 @@ export function renderSourceControls(filteredCount, totalCount, facets) {
       </label>
     `;
   }).join('');
-  if (!selects) return '';
-  return `
-    <section class="browse-controls" aria-label="Catalogue filters">
-      <div class="browse-filter-grid">${selects}</div>
-      <div class="browse-control-footer">
-        <span>${formatNumber(filteredCount)} of ${formatNumber(totalCount)} sources${active ? `, ${active} active ${active === 1 ? 'filter' : 'filters'}` : ''}.</span>
-        <button type="button" class="browse-btn" data-source-clear-filters>Clear filters</button>
-      </div>
-    </section>
-  `;
+  return filterPanelHtml({
+    label: 'Catalogue filters', fields: selects, status, active, clear: active ? 'data-source-clear-filters' : '', open: filterPanelOpen(),
+  });
 }
 
-/** @param {string} type @param {BrowseItem} item @param {EntityConfig} config */
+/**
+ * One record of a list as a flat row: its picture where it has one, its title, its facts, its
+ * links to the map and its source, and a two-line summary. On a phone the facts go under the title.
+ * @param {string} type @param {BrowseItem} item @param {EntityConfig} config
+ */
 export function renderCard(type, item, config, level = 2) {
   const slug = item['slug'] || slugify(item['id'] || item['key'] || item['title']);
   // A card with a map link does not also say where it is on the map ("Not yet on the map" beside
@@ -307,28 +308,26 @@ export function renderCard(type, item, config, level = 2) {
   const summary = item['description'] || summaryForItem(type, item);
   const title = readerTitle(type, item);
   return `
-    <article class="browse-card${type === 'persons' || type === 'parties' ? ' browse-card--compact' : ''}">
+    <article class="browse-card">
       ${renderThumbnail(item, 'card')}
-      <div class="browse-card__main">
-        <h${level} class="browse-card__title"><a href="#/${type}/${encodeURIComponent(slug)}" data-browse-link>${escapeHtml(title)}</a></h${level}>
-        <div class="browse-card__meta">${renderMeta(metaForItem(type, item))}</div>
-      </div>
-      ${status ? `<span class="browse-card__status browse-card__status--${escapeAttr(status)}">${escapeHtml(statusLabel(item['status']) || status.replace(/-/g, ' '))}</span>` : ''}
-      ${summary ? `<p class="browse-card__summary">${escapeHtml(summary)}</p>` : ''}
+      <h${level} class="browse-card__title"><a href="#/${type}/${encodeURIComponent(slug)}" data-browse-link>${escapeHtml(title)}</a></h${level}>
+      <p class="browse-card__meta">${renderMeta([...metaForItem(type, item), status ? statusLabel(item['status']) || status.replace(/-/g, ' ') : ''])}</p>
       ${renderInlineActions(config, item, title)}
+      ${summary ? `<p class="browse-card__summary">${escapeHtml(summary)}</p>` : ''}
     </article>
   `;
 }
 
-// Each button names its record for a screen reader ("Open election layer: 2024 general
-// election"), where a page of identical "Open" links said nothing (WCAG 2.4.4).
-/** @param {EntityConfig} config @param {BrowseItem} item @param {string} [title] */
-function renderInlineActions(config, item, title = item['title'] || item['name'] || '') {
+// Short on the row ("Map", "Source"), in full for a screen reader and on hover, with the record's
+// name ("Latest election on map: Ian Paisley"): a page of identical "Open" links said nothing
+// (WCAG 2.4.4).
+/** @param {EntityConfig} config @param {BrowseItem} item @param {string} title */
+function renderInlineActions(config, item, title) {
+  const button = (/** @type {string} */ href, /** @type {string} */ word, /** @type {string} */ label, /** @type {string} */ rest = '') => `<a class="browse-btn" href="${escapeAttr(href)}"${rest} title="${escapeAttr(label)}" aria-label="${escapeAttr(`${label}: ${title}`)}">${word}</a>`;
   const actions = [];
-  const label = config.action || 'Open in interactive map';
-  if (item['interactiveUrl']) actions.push(`<a class="browse-btn browse-btn--primary" href="${escapeAttr(item['interactiveUrl'])}" aria-label="${escapeAttr(`${label}: ${title}`)}">${escapeHtml(label)}</a>`);
-  if (item['downloads']?.[0]?.url) actions.push(`<a class="browse-btn" href="${escapeAttr(item['downloads'][0].url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(`Download or source: ${title}`)}">Download/source</a>`);
-  return actions.length ? `<div class="browse-actions">${actions.join('')}</div>` : '';
+  if (item['interactiveUrl']) actions.push(button(item['interactiveUrl'], 'Map', config.action || 'Open in interactive map'));
+  if (item['downloads']?.[0]?.url) actions.push(button(item['downloads'][0].url, 'Source', 'Download/source', ' target="_blank" rel="noopener noreferrer"'));
+  return actions.length ? `<div class="browse-card__actions">${actions.join('')}</div>` : '';
 }
 
 /**
@@ -372,10 +371,11 @@ export function renderListPage(items, renderItem) {
 }
 
 /**
+ * How many records a list shows, and of how many when a filter or a search narrows it.
  * @param {number} count
  * @param {number} total
  */
-export function renderFilterSummary(count, total) {
-  const suffix = state.query ? ` matching "${escapeHtml(state.query)}"` : '';
-  return `<p class="browse-description">${formatNumber(count)} of ${formatNumber(total)} records${suffix}.</p>`;
+export function listCountText(count, total) {
+  const suffix = state.query ? ` matching "${state.query}"` : '';
+  return count === total && !suffix ? `${formatNumber(total)} records` : `${formatNumber(count)} of ${formatNumber(total)} records${suffix}`;
 }

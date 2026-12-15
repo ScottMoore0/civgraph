@@ -45,7 +45,6 @@ export async function renderSearchPage() {
   state.query = search.q;
   if (els.search && document.activeElement !== els.search) els.search.value = search.q;
   els.hero.innerHTML = `
-    <p class="browse-kicker">${escapeHtml(sectionName())}</p>
     <h1 class="browse-title">${search.q ? `Search: “${escapeHtml(search.q)}”` : 'Search'}</h1>`;
   setDocumentHead({ title: `${search.q ? `${search.q} – ` : ''}Search – ${sectionName()} – Civgraph` });
   if (search.q.replace(/\s+/g, '').length < 2) {

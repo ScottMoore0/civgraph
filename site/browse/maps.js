@@ -8,7 +8,7 @@ import { announce, els, ENTITY_CONFIG, state, THUMBNAIL_ASSET_VERSION } from './
 import { loadJson } from './data.js';
 import { electionSlug } from './elections.js';
 import { graphStatementValueText, loadGraphRelatedForEntity, loadGraphStatementsForEntity } from './graph.js';
-import { announceList, renderCard, renderFilterSummary, renderListPage } from './lists.js';
+import { announceList, listCountText, renderCard, renderListFilterControls, renderListPage } from './lists.js';
 import { setHero } from './portal.js';
 import { renderNotFound, renderSeq } from './router.js';
 import { renderDefinitionRows, renderTablePanel } from './tables.js';
@@ -324,8 +324,11 @@ export function renderMapVariants(item) {
 }
 
 /**
+ * A record's picture. In a list ('card') only a real one is drawn: a map's thumbnail or a source's
+ * image, never initials or the stand-in map, which said nothing about the row beside them. A map's
+ * own page ('detail') keeps the stand-in where it has no thumbnail.
  * @param {BrowseItem} item
- * @param {string} [context]
+ * @param {'card' | 'detail'} [context]
  */
 export function renderThumbnail(item, context = 'card') {
   const thumbnail = normalizedThumbnail(item);
@@ -335,7 +338,7 @@ export function renderThumbnail(item, context = 'card') {
     const smallUrl = thumbnail.smallUrl ? versionedThumbnailUrl(thumbnail.smallUrl) : null;
     const src = context === 'card' ? (smallUrl || url) : url;
     const srcset = context === 'card' && thumbnail.smallUrl && thumbnail.url
-      ? ` srcset="${escapeAttr(smallUrl)} 60w, ${escapeAttr(url)} 120w" sizes="72px"`
+      ? ` srcset="${escapeAttr(smallUrl)} 60w, ${escapeAttr(url)} 120w" sizes="40px"`
       : '';
     // A card's thumbnail is decoration beside its own title link (alt=""), not the title again.
     const alt = context === 'card' ? '' : thumbnail.alt || item['title'] || '';
@@ -348,7 +351,7 @@ export function renderThumbnail(item, context = 'card') {
   if (thumbnail.kind === 'external' && thumbnail.url) {
     const src = context === 'card' ? (thumbnail.smallUrl || thumbnail.url) : thumbnail.url;
     const srcset = context === 'card' && thumbnail.smallUrl && thumbnail.url
-      ? ` srcset="${escapeAttr(thumbnail.smallUrl)} 120w, ${escapeAttr(thumbnail.url)} 480w" sizes="72px"`
+      ? ` srcset="${escapeAttr(thumbnail.smallUrl)} 120w, ${escapeAttr(thumbnail.url)} 480w" sizes="40px"`
       : '';
     return `
       <figure class="browse-thumb browse-thumb--${escapeAttr(context)} browse-thumb--external">
@@ -356,18 +359,14 @@ export function renderThumbnail(item, context = 'card') {
       </figure>
     `;
   }
-  if (thumbnail.kind === 'map-fallback') {
+  if (thumbnail.kind === 'map-fallback' && context === 'detail') {
     return `
       <figure class="browse-thumb browse-thumb--${escapeAttr(context)} browse-thumb--map-fallback" aria-label="${escapeAttr(thumbnail.alt || item['title'] || 'Map thumbnail')}">
         ${renderMapFallbackSvg(item, thumbnail)}
       </figure>
     `;
   }
-  return `
-    <div class="browse-thumb browse-thumb--${escapeAttr(context)} browse-thumb--placeholder browse-thumb--${escapeAttr(thumbnail.type || item['type'] || 'entry')}" aria-hidden="true">
-      <span>${escapeHtml(thumbnail.label || thumbnailInitials(item['title'] || item['name'] || item['id']))}</span>
-    </div>
-  `;
+  return '';
 }
 
 /**
@@ -394,13 +393,6 @@ function normalizedThumbnail(item) {
  * @param {BrowseItem} item
  */
 function fallbackThumbnail(item) {
-  if (item?.['type'] === 'register-interest') {
-    return {
-      kind: 'placeholder',
-      label: 'RI',
-      type: 'register-interest'
-    };
-  }
   if (item?.['type'] === 'map' || item?.['type'] === 'data-entry' || item?.['category'] || item?.['parentCard']) {
     return {
       kind: 'map-fallback',
@@ -409,11 +401,7 @@ function fallbackThumbnail(item) {
       type: 'map'
     };
   }
-  return {
-    kind: 'placeholder',
-    label: thumbnailInitials(item['title'] || item['name'] || item['id'] || item['key'] || 'C'),
-    type: item['type'] || 'entry'
-  };
+  return { kind: 'placeholder' };
 }
 
 /**
@@ -457,14 +445,6 @@ function mapFallbackColor(item) {
 }
 
 /**
- * @param {unknown} value
- */
-function thumbnailInitials(value) {
-  const words = String(value || '').trim().split(/\s+/).filter(Boolean);
-  return words.slice(0, 2).map((word) => word[0]).join('').toUpperCase() || 'C';
-}
-
-/**
  * @param {Json} data
  */
 export async function renderFeatureGroups(data) {
@@ -483,8 +463,7 @@ export async function renderFeatureGroups(data) {
   if (selected) setHero(/** @type {EntityConfig} */ (ENTITY_CONFIG['features']), { ...selected, description: selected.category || '' });
   els.results.innerHTML = `
     ${selected ? selectedHtml : `
-      <p class="browse-supporting-note">Each map's boundaries by name, grouped by map.</p>
-      ${renderFilterSummary(items.length, data.items?.length || 0)}
+      ${renderListFilterControls('features', null, listCountText(items.length, data.items?.length || 0))}
       ${renderListPage(items, (entry) => renderCard('features', entry, /** @type {EntityConfig} */ (ENTITY_CONFIG['features'])))}
     `}
   `;

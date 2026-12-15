@@ -214,10 +214,10 @@ function recordSpecimens() {
   return [
     {
       id: 'record', title: 'Record page: header, folded section, layout', stylesheet: 'record.css',
-      templates: ['recordHeader', 'recordSection', 'recordLayout', 'breadcrumbJsonLd'],
+      templates: ['recordHeader', 'foldedList', 'recordSection', 'recordLayout', 'breadcrumbJsonLd'],
       render: () => html`${recordLayout({
         header: recordHeader({
-          kicker: 'Person', title: 'Sample person', aliases: ['S. Person', 'Sample P. Person'],
+          kicker: 'Person', title: 'Sample person', note: '3 contests', aliases: ['S. Person', 'Sample P. Person', 'S. P. Person', 'P. Person', 'Sam Person', 'S. Persson', 'Sample Persson', 'S. P. Persson'],
           ids: [{ label: 'Wikidata', value: 'Q0', href: 'https://example.org/Q0' }, { label: 'Civgraph', value: 'sample-person' }],
           actions: [{ href: '#record', label: 'Open on map', primary: true }, { href: '#record', label: 'Download JSON' }],
           badges: badges(['3 contests', { label: 'elected 2 times', tone: 'success' }]),
@@ -495,10 +495,11 @@ export const APP_SPECIMENS = [
   // The id stays browse-portal (its baselines' names); the totals row it also showed left with its
   // renderer (renderPortalStat, Browse phase 0, 28 Nov 2026, 3f0c89ba07) and was dropped (w42b-code).
   {
-    id: 'browse-portal', title: 'Browse: list filters', app: 'browse', source: 'site/browse/lists.js', functions: ['renderListFilterControls'],
+    id: 'browse-portal', title: 'Browse: list filters', app: 'browse', source: 'site/browse/filter-panel.js', functions: ['filterPanelHtml'],
     stylesheets: ['browse/browse.css'],
-    render: () => '<section class="browse-controls" aria-label="Sample filters"><div class="browse-filter-grid"><label class="browse-filter"><span>Body</span><select><option value="">All</option><option>Sample council (12)</option></select></label><label class="browse-filter"><span>Sort by</span><select><option>Newest first</option></select></label></div>'
-      + '<div class="browse-control-footer"><span>1 active filter.</span><button type="button" class="browse-btn">Clear filters</button></div></section>',
+    render: () => '<section class="browse-controls" aria-label="Sample filters"><button type="button" class="browse-btn browse-controls__toggle" aria-expanded="true" aria-controls="sampleFilters">Filters (1 set)</button>'
+      + '<div id="sampleFilters" class="browse-controls__fields" data-open><label class="browse-filter"><span>Body</span><select><option value="">All</option><option selected>Sample council (12)</option></select></label><label class="browse-filter"><span>Sort by</span><select><option>Newest first</option></select></label></div>'
+      + '<p class="browse-controls__status"><span>12 of 40 records</span> <button type="button" class="browse-btn">Clear filters</button></p></section>',
   },
   {
     id: 'browse-table', title: 'Browse: compact record table', app: 'browse', source: 'site/browse/detail.js', functions: ['renderRegisterSourcePanel'],

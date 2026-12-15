@@ -117,10 +117,14 @@ export function metaForItem(type, item) {
   // The subtitle already says the years and the number of linked elections; the counts that
   // followed repeated it ("26 contests 26 contests").
   if (type === 'parties') return [publicSubtitle(item['subtitle']), item['occurrenceCount'] ? countText(item['occurrenceCount'], 'candidacy', 'candidacies') : null];
-  if (type === 'persons') return [publicSubtitle(item['subtitle']), item['totals']?.elected !== undefined ? `${formatNumber(item['totals'].elected)} elected` : null];
+  if (type === 'persons') {
+    // Their parties, the years and the contests: the subtitle opens with the first of the parties.
+    const parties = normalizeArray(item['parties']).slice(0, 3).map((party) => String(party?.name || party));
+    const facts = String(publicSubtitle(item['subtitle']) || '').split(' · ');
+    return [joinList(parties), ...facts.filter((fact) => !parties.includes(fact)), item['totals']?.elected !== undefined ? `${formatNumber(item['totals'].elected)} elected` : null];
+  }
+  // The title already gives the body and the date.
   if (type === 'register-interests') return [
-    formatDate(item['date']),
-    item['electedBody'] || item['memberType'],
     item['constituency'] || joinList(item['constituencies']),
     item['interestCount'] ? countText(item['interestCount'], 'interest') : item['category']
   ];
@@ -161,7 +165,8 @@ export function summaryForItem(type, item) {
   // counts in the line above in other words (owner: no generated text on the site).
   if (type === 'features') return '';
   if (type === 'parties') return '';
-  if (type === 'persons') return joinList(item['parties']?.slice(0, 3).map((/** @type {BrowseItem} */ party) => party['name']));
+  // Already among the facts beside the title (metaForItem).
+  if (type === 'persons' || type === 'offices') return '';
   if (type === 'register-interests') return repairText(item['interestSummary'] || joinList(item['categories']));
   if (type === 'sources') return item['description'] || joinList(item['downloads']?.slice(0, 2).map((/** @type {BrowseItem} */ link) => link['label']));
   return item['subtitle'];
