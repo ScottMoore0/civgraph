@@ -14,7 +14,7 @@ const wardIds = read('scripts/ingest/census/ni-stats-ward1993.json');
 const sumsOf = (year, file, area) => checks[`data/census/derived/ni-${year}-${file}-${area}.csv`].sums;
 
 // The areas on each boundary map.
-const AREAS = { lgd: 11, dea: 80, ward: 462, sdz: 850, dz: 3780, lgd1993: 26, ward1993: 582, soa: 890, sa: 4537, oa: 5022 };
+const AREAS = { lgd: 11, dea: 80, ward: 462, sdz: 850, dz: 3780, lgd1993: 26, ward1993: 582, soa: 890, sa: 4537, oa: 5022, nra: 36 };
 
 test('every entry is a Northern Ireland census map with its own id, and its CSV is on record', () => {
   for (const e of entries) {
@@ -32,7 +32,8 @@ test('every entry is a Northern Ireland census map with its own id, and its CSV 
 test('each CSV has one row for every area on its map', () => {
   for (const [file, { rows }] of Object.entries(checks)) {
     const area = /-([a-z0-9]+)[.]csv$/.exec(file)[1];
-    if (area === 'settlement') assert.ok(rows > 200 && rows < 230, file);
+    if (area === 'settlement' && file.includes('-change-')) assert.equal(rows, 639, file); // the exact counts are for them all
+    else if (area === 'settlement') assert.ok(rows > 200 && rows < 230, file);
     else assert.equal(rows, AREAS[area], file);
   }
 });
@@ -54,8 +55,11 @@ test('the areas add up to NISRA\'s figure for Northern Ireland', () => {
     for (const [column, [sum, national]] of Object.entries(sums)) {
       // Data Zones have owner-occupied homes only with shared ownership (0.9% of households).
       if (year === '2021' && area === 'dz' && column === 'OwnerOccupied') continue;
-      // No figure for Northern Ireland is held for the household deprivation counts.
-      if (file.includes('-deprivation-') && national === null) continue;
+      // Three commissioned files have counts NISRA gives no Northern Ireland total for here.
+      if (national === null) {
+        assert.match(file, /ni-(2011-deprivation-2026-12-16-dz|2021-deprivation-2026-12-16-ward|2021-work-2026-12-16-ward)[.]csv$/);
+        continue;
+      }
       // The commissioned 2011 Data Zone tables leave out the 92 Data Zones with fewer than 200 residents.
       if (year === '2011' && area === 'dz' && file.includes('-2026-12-16-')) {
         assert.ok(sum < national && sum > national * 0.985, `${file} ${column}: ${sum} of ${national}`);
@@ -118,5 +122,16 @@ test('the commissioned 2011 Data Zone maps say why 92 Data Zones have no figure,
   for (const e of dz) assert.match(e.noFigureNote, /fewer than 200 usual residents in 2011/, e.id);
   // The overall measure and housing were not defined alike in the two censuses.
   for (const topic of ['deprived-any', 'deprived-housing']) assert.equal(entries.some((e) => e.topic === `${topic}-change`), false, topic);
-  for (const e of entries) assert.equal(e.hidden === true, /^(deprived-|low-paying|married|crowded)/.test(e.topic), e.id);
+  for (const e of entries) assert.equal(e.hidden === true, /^(deprived-|low-paying|married|never-married|crowded-)/.test(e.topic), e.id);
+});
+
+test('a Neighbourhood Renewal Area map is joined by name and marked as an estimate', () => {
+  const nra = entries.filter((e) => e.geography === 'nra');
+  assert.equal(nra.length, 42);
+  for (const e of nra) {
+    assert.deepEqual([e.joinKey, e.csvKeyColumn, e.estimate, e.source.licence.short], ['NRA', 'Geography', true, 'OGL v3.0'], e.id);
+    assert.match(e.source.title, /^NISRA Census 2021, commissioned table CT0\d{3} /, e.id);
+  }
+  // CT0080 counts empty homes as well as households, so it makes no map.
+  assert.equal(nra.some((e) => e.topic === 'detached-houses'), false);
 });

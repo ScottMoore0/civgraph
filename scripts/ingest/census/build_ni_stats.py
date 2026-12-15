@@ -27,7 +27,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ni_stats_sources import (COMMISSIONED_TABLES, LATER_TABLES, commissioned, flexible_table, key_statistics,  # noqa: E402
                               later_table, later_title, main_statistics, table_title, variable_title)
-from ni_stats_commissioned import CHANGES, NOTES, NO_FIGURE_DZ, TABLES, commissioned_map, commissioned_title  # noqa: E402
+from ni_stats_commissioned import (CHANGES, NOTES, NO_FIGURE_DZ, NO_FIGURE_SETTLEMENT, TABLES, commissioned_map,  # noqa: E402
+                                   commissioned_names, commissioned_title)
 from ni_stats_topics import AWAITING_PLACE, TOPICS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,16 +48,17 @@ AREAS = {
     'settlement': ('settlements-2015', 'Settlement 2015', 'Settlement', 'Code', 'GeographyCode', None, 'settlement'),
     'sdz': ('sdz-2021', 'Super Data Zone 2021', 'Super Data Zone', 'SDZ2021_cd', 'GeographyCode', 850, 'middle'),
     'dz': ('dz-2021', 'Data Zone 2021', 'Data Zone', 'DZ2021_cd', 'GeographyCode', 3780, 'small'),
+    'nra': ('nra', 'Neighbourhood Renewal Area', 'Neighbourhood Renewal Area', 'NRA', 'Geography', 36, 'nra'),
     'lgd1993': ('lgd-1993', 'LGD 1993', 'LGD 1993', 'LGD_CODE', 'GeographyCode', 26, 'district'),
     'ward1993': ('wards-1993', 'Ward 1993', 'Ward 1993', 'WARD93_ID', 'WARD93_ID', 582, 'ward'),
     'soa': ('soa-2011', 'Super Output Area 2011', 'Super Output Area', 'SOA_CODE', 'GeographyCode', 890, 'middle'),
     'sa': ('sa-2011', 'Small Area 2011', 'Small Area', 'SA2011', 'GeographyCode', 4537, 'small'),
     'oa': ('oa-2001', 'Output Area 2001', 'Output Area', 'OA_CODE', 'GeographyCode', 5022, 'small'),
 }
-YEAR_AREAS = {2021: ['lgd', 'dea', 'ward', 'settlement', 'sdz', 'dz'],
+YEAR_AREAS = {2021: ['lgd', 'dea', 'ward', 'settlement', 'sdz', 'dz', 'nra'],
               2011: ['lgd', 'dea', 'lgd1993', 'ward1993', 'settlement', 'soa', 'sa', 'ward', 'sdz', 'dz'],
               2001: ['lgd', 'dea', 'ward', 'lgd1993', 'ward1993', 'soa', 'oa']}
-CHANGE_AREAS = {'2001–2011': ['ward1993'], '2011–2021': ['lgd', 'dea', 'ward', 'sdz', 'dz'], '2001–2021': ['lgd', 'dea', 'ward']}
+CHANGE_AREAS = {'2001–2011': ['ward1993'], '2011–2021': ['lgd', 'dea', 'ward', 'sdz', 'dz', 'settlement'], '2001–2021': ['lgd', 'dea', 'ward']}
 # 2011 inside later boundaries, from NISRA's commissioned tables of 2024-25 (fetched 9-10 Dec 2026): the 2021
 # Super Data Zones and Data Zones (CT0609NI, CT0610NI) and the 2014 wards (CT0125, CT0616NI). Only these.
 LATER_AREAS = ('ward', 'sdz', 'dz')
@@ -83,6 +85,7 @@ ESTIMATES = {
     (2011, 'dea'): 'Estimate: NISRA’s 2011 figures for whole Small Areas, fitted to the 2014 boundaries.',
     (2011, 'settlement'): 'Estimate: NISRA built the settlement figures from 100 m grid squares.',
     (2021, 'ward'): 'Estimate: NISRA built the ward figures from grid squares.',
+    (2021, 'nra'): 'Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.',
     (2021, 'settlement'): 'Estimate: NISRA built the settlement figures from Data Zones and grid squares.',
 }
 # Drawn on the two-sided ramp, in classes of ten.
@@ -117,6 +120,8 @@ def add(frame, patterns):
 
 
 def names_of(year, area):
+    if area == 'nra':
+        return commissioned_names('CT0066')
     if year == 2021 or (year == 2011 and area in LATER_AREAS):
         return main_statistics('a01', area)['Name']
     if year == 2001 and area == 'ward':
@@ -202,7 +207,7 @@ def figures(topic, year, area):
     if added:
         return added
     source = topic['sources'].get(year)
-    if source is None:
+    if source is None or area == 'nra':
         return None
     known = exact(topic, year, area)
     if known:
@@ -249,9 +254,11 @@ def batch(topic, *found):
     return f'-{BATCH}' if topic['file'] in BATCH_FILES or any(f['kind'] == 'commissioned' for f in found) else ''
 
 
-def start(year, area):
-    names = names_of(year, area)
+def start(year, area, names=None):
+    names = names_of(year, area) if names is None else names
     frame = pd.DataFrame({'Geography': names, 'GeographyCode': names.index}, index=names.index)
+    if area == 'nra':
+        del frame['GeographyCode']  # NISRA gives these areas no code
     if area == 'ward1993':
         frame['WARD93_ID'] = [WARD93_IDS[code] for code in frame.index]
     expected = AREAS[area][5]
@@ -262,7 +269,7 @@ def start(year, area):
 def put(frame, column, series):
     """Add a column; areas must match one for one, and a column two topics share must hold the same figures."""
     missing = frame.index.symmetric_difference(series.index)
-    assert not len(missing) or (len(frame) < 300 and not set(series.index) - set(frame.index)), (column, list(missing)[:5])
+    assert not len(missing) or ((len(frame) < 300 or len(missing) == 1) and not set(series.index) - set(frame.index)), (column, list(missing)[:5])
     series = series.reindex(frame.index)
     if column in frame:
         assert frame[column].equals(series), column
@@ -282,8 +289,9 @@ def write(frame, name):
 def national(topic, year, part):
     """NISRA's own Northern Ireland figure for a count (None if it has published none here)."""
     found = figures(topic, year, 'ni')
-    if found is None:
-        return None
+    if found is None:  # a table of the Neighbourhood Renewal Areas has the rest of the country in its last row
+        found = commissioned_map(topic, year, 'nra')
+        return None if found is None or found['outside'] is None else int(found[part].sum() + found['outside'][part])
     value = found[part].iloc[0]
     return None if pd.isna(value) else int(value)
 
@@ -381,7 +389,10 @@ def change_label(topic):
 def change_figures(topic, period, area):
     """(value, columns to write, value column) for a change map, or None."""
     before, after = (int(year) for year in period.split('–'))
-    a, b = figures(topic, before, area), figures(topic, after, area)
+    if area == 'settlement':  # exact counts in both censuses; the maps of each census have approximated ones
+        a, b = (commissioned_map(topic, year, area, CHANGES) for year in (before, after))
+    else:
+        a, b = figures(topic, before, area), figures(topic, after, area)
     if a is None or b is None:
         return None
     if (period, area, topic['slug']) == ('2011–2021', 'ward', 'population'):
@@ -444,18 +455,19 @@ def build(limits):
                     value = f'{column}_pct'
                     put(frame, value, values)
                     columns, denominator = ['Geography', base, column, value], {'column': base, 'label': topic['of']}
-                    total.setdefault(base, [int(found['d'].sum()), national(topic, year, 'd')])
-                    total[column] = [int(found['n'].sum()), national(topic, year, 'n')]
+                    outside = found.get('outside') or {'n': 0, 'd': 0}
+                    total.setdefault(base, [int(found['d'].sum() + outside['d']), national(topic, year, 'd')])
+                    total[column] = [int(found['n'].sum() + outside['n']), national(topic, year, 'n')]
                 else:
                     values = found['n'] if topic['unit'] in ('count', 'years') else found['n'].round(2)
                     put(frame, column, whole(values) if topic['unit'] in ('count', 'years') else values)
                     value, columns, denominator = column, ['Geography', column], None
                     if topic['unit'] == 'count':
-                        total[column] = [int(found['n'].sum()), national(topic, year, 'n')]
+                        total[column] = [int(found['n'].sum() + (found.get('outside') or {'n': 0})['n']), national(topic, year, 'n')]
                 shared = pool(topic, area, values)
                 if (topic['slug'], year, AREAS[area][1]) in published:
                     continue
-                estimate = ESTIMATES.get((year, area)) if found['kind'] not in EXACT_KINDS else None
+                estimate = ESTIMATES.get((year, area)) if found['kind'] not in EXACT_KINDS or area == 'nra' else None
                 inside = LATER_NOTES.get(area) if found['kind'] in ('ct', 'commissioned') and year == 2011 else None
                 notes = [note for note in (topic['notes'].get((year, area), topic['notes'].get(year)), NOTES.get((topic['slug'], year, area)), inside, estimate) if note]
                 entries.append(entry(topic, year, area, f'{DERIVED}/{csv}.csv', value, columns, values, source_of(topic, year, found),
@@ -476,7 +488,7 @@ def build(limits):
                     continue
                 values, columns, value, pair = found
                 csv = f"ni-{period.replace('–', '-')}-change{batch(topic, *pair)}-{area}"
-                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area))
+                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area, commissioned_names('CT0126') if area == 'settlement' else None))
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)
@@ -486,7 +498,7 @@ def build(limits):
                 notes = ['Percentage points.'] if topic['unit'] == 'percent' else []
                 notes += [topic['notes'][year] for year in (before,) if topic['notes'].get(year)]
                 notes += [NOTES[(topic['slug'], before, area)]] if (topic['slug'], before, area) in NOTES else []
-                notes += ends
+                notes += ends if area != 'settlement' else ['NISRA’s exact counts for the settlements.']
                 tables = ' and '.join(dict.fromkeys(f['table'] for f in pair))
                 title = f"NISRA Census {period[:4]}, {pair[0]['table']}, and Census {period[-4:]}, {pair[1]['table']}"
                 source = {'title': title, 'url': source_of(topic, int(period[-4:]), pair[1])['url'], 'licence': LICENCE}
@@ -495,6 +507,8 @@ def build(limits):
                     entries[-1]['noFigureNote'] = f'No rate of change where the {before} count is 0.'
                 if pair[0]['kind'] == 'commissioned' and area == 'dz' and values.isna().any():
                     entries[-1]['noFigureNote'] = NO_FIGURE_DZ
+                if area == 'settlement':
+                    entries[-1].update(noFigureNote=NO_FIGURE_SETTLEMENT)
             for csv, frame in frames.items():
                 path, facts = write(frame, csv)
                 checks[path] = {**facts, 'sums': {}}

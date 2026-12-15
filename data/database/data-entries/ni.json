@@ -1639,6 +1639,70 @@
    "unit": "percent"
   },
   {
+   "id": "ni-2021-low-paying-lgd",
+   "type": "data-entry",
+   "name": "Low-paying occupations (Census 2021, by LGD)",
+   "slug": "ni-2021-low-paying-lgd",
+   "category": "data-population",
+   "description": "",
+   "geography": "lgd-2012",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-lgd.csv",
+   "joinKey": "LGDCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "LowPaying_pct",
+   "ramp": "viridis",
+   "domain": [
+    33.4,
+    42.7
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkersByOccupation",
+    "LowPaying",
+    "LowPaying_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "low-paying occupations",
+    "lgd"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0129 (Low-paying occupations by sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0129-low-paying-occupations-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "WorkersByOccupation",
+    "label": "usual residents aged 16 and over in employment"
+   },
+   "breaks": [
+    34,
+    38,
+    39,
+    40,
+    41
+   ],
+   "legendNote": "Occupations the Low Pay Commission defines as low-paying.",
+   "topic": "low-paying",
+   "topicLabel": "Low-paying occupations",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "LGD 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0129",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
    "id": "ni-2021-drive-to-work-lgd",
    "type": "data-entry",
    "name": "Drive to work (Census 2021, by LGD)",
@@ -4512,6 +4576,70 @@
    "unit": "percent"
   },
   {
+   "id": "ni-2021-low-paying-dea",
+   "type": "data-entry",
+   "name": "Low-paying occupations (Census 2021, by DEA)",
+   "slug": "ni-2021-low-paying-dea",
+   "category": "data-population",
+   "description": "",
+   "geography": "deas-2012",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-dea.csv",
+   "joinKey": "FinalR_DEA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "LowPaying_pct",
+   "ramp": "viridis",
+   "domain": [
+    25.0,
+    58.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkersByOccupation",
+    "LowPaying",
+    "LowPaying_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "low-paying occupations",
+    "dea"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0129 (Low-paying occupations by sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0129-low-paying-occupations-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "WorkersByOccupation",
+    "label": "usual residents aged 16 and over in employment"
+   },
+   "breaks": [
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "legendNote": "Occupations the Low Pay Commission defines as low-paying.",
+   "topic": "low-paying",
+   "topicLabel": "Low-paying occupations",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "DEA 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0129",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
    "id": "ni-2021-age-0-14-ward",
    "type": "data-entry",
    "name": "Aged 0–14 (Census 2021, by Ward 2014)",
@@ -5064,6 +5192,134 @@
    "table": "MS-E11",
    "unit": "percent",
    "estimate": true
+  },
+  {
+   "id": "ni-2021-deprived-employment-ward",
+   "type": "data-entry",
+   "name": "Households deprived in the employment dimension (Census 2021, by Ward 2014)",
+   "slug": "ni-2021-deprived-employment-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.0,
+    41.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEmploymentDimension",
+    "DeprivedInEmployment",
+    "DeprivedInEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the employment dimension",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0171 (Household Deprivation in the Employment Dimension)",
+    "url": "https://www.nisra.gov.uk/publications/ct0171-household-deprivation-employment-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEmploymentDimension",
+    "label": "households"
+   },
+   "breaks": [
+    10,
+    13,
+    15,
+    17,
+    21
+   ],
+   "legendNote": "Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.",
+   "topic": "deprived-employment",
+   "topicLabel": "Households deprived in the employment dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0171",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-employment-25-64-ward",
+   "type": "data-entry",
+   "name": "Aged 25–64 in a household deprived in the employment dimension (Census 2021, by Ward 2014)",
+   "slug": "ni-2021-deprived-employment-25-64-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "InHouseholdDeprivedInEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.0,
+    48.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged25To64InHouseholds",
+    "InHouseholdDeprivedInEmployment",
+    "InHouseholdDeprivedInEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "aged 25–64 in a household deprived in the employment dimension",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0172 (Household Deprivation in the Employment Dimension - usual residents aged 25 to 64)",
+    "url": "https://www.nisra.gov.uk/publications/ct0172-household-deprivation-employment-dimension-usual-residents-aged-25-64",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged25To64InHouseholds",
+    "label": "usual residents aged 25 to 64 living in households"
+   },
+   "breaks": [
+    13,
+    15,
+    18,
+    21,
+    26
+   ],
+   "legendNote": "Someone in the household, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.",
+   "topic": "deprived-employment-25-64",
+   "topicLabel": "Aged 25–64 in a household deprived in the employment dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0172",
+   "unit": "percent",
+   "hidden": true
   },
   {
    "id": "ni-2021-born-in-roi-ward",
@@ -6056,6 +6312,69 @@
    "table": "MS-D01",
    "unit": "percent",
    "estimate": true
+  },
+  {
+   "id": "ni-2021-below-level-2-ward",
+   "type": "data-entry",
+   "name": "Qualifications below level 2 (aged 25–64) (Census 2021, by Ward 2014)",
+   "slug": "ni-2021-below-level-2-ward",
+   "category": "data-population",
+   "description": "",
+   "geography": "wards-2012",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-ward.csv",
+   "joinKey": "WardCode",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "BelowLevel2Aged25To64_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.0,
+    52.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged25To64ByQualification",
+    "BelowLevel2Aged25To64",
+    "BelowLevel2Aged25To64_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "qualifications below level 2 (aged 25–64)",
+    "ward 2014"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0174 (Highest level of qualifications - below level 2)",
+    "url": "https://www.nisra.gov.uk/publications/ct0174-highest-level-qualifications-below-level-2",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged25To64ByQualification",
+    "label": "usual residents aged 25 to 64"
+   },
+   "breaks": [
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "legendNote": "No qualifications, or level 1 only: 1–4 GCSEs or equivalent.",
+   "topic": "below-level-2",
+   "topicLabel": "Qualifications below level 2 (aged 25–64)",
+   "theme": "education",
+   "year": 2021,
+   "areaType": "Ward 2014",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0174",
+   "unit": "percent"
   },
   {
    "id": "ni-2021-in-employment-ward",
@@ -10990,6 +11309,69 @@
    "unit": "percent"
   },
   {
+   "id": "ni-2021-low-paying-sdz",
+   "type": "data-entry",
+   "name": "Low-paying occupations (Census 2021, by Super Data Zone)",
+   "slug": "ni-2021-low-paying-sdz",
+   "category": "data-population",
+   "description": "",
+   "geography": "sdz-2021",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-sdz.csv",
+   "joinKey": "SDZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "LowPaying_pct",
+   "ramp": "viridis",
+   "domain": [
+    9.0,
+    72.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkersByOccupation",
+    "LowPaying",
+    "LowPaying_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "low-paying occupations",
+    "super data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0129 (Low-paying occupations by sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0129-low-paying-occupations-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "WorkersByOccupation",
+    "label": "usual residents aged 16 and over in employment"
+   },
+   "breaks": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "legendNote": "Occupations the Low Pay Commission defines as low-paying.",
+   "topic": "low-paying",
+   "topicLabel": "Low-paying occupations",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "Super Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0129",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
    "id": "ni-2021-female-share-dz",
    "type": "data-entry",
    "name": "Female population share (Census 2021, by Data Zone)",
@@ -13905,6 +14287,2917 @@
    "provider": "NISRA",
    "table": "Flexible Table Builder, INDUSTRY_1_DIGIT_AGG19",
    "unit": "percent"
+  },
+  {
+   "id": "ni-2021-low-paying-dz",
+   "type": "data-entry",
+   "name": "Low-paying occupations (Census 2021, by Data Zone)",
+   "slug": "ni-2021-low-paying-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "LowPaying_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.0,
+    83.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "WorkersByOccupation",
+    "LowPaying",
+    "LowPaying_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "low-paying occupations",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0129 (Low-paying occupations by sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0129-low-paying-occupations-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "WorkersByOccupation",
+    "label": "usual residents aged 16 and over in employment"
+   },
+   "breaks": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "legendNote": "Occupations the Low Pay Commission defines as low-paying.",
+   "topic": "low-paying",
+   "topicLabel": "Low-paying occupations",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0129",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-population-nra",
+   "type": "data-entry",
+   "name": "Usual resident population (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-population-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Population",
+   "ramp": "viridis",
+   "domain": [
+    984.0,
+    23872.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "usual resident population",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0066 (Usual resident population)",
+    "url": "https://www.nisra.gov.uk/publications/ct0066-usual-resident-population",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    2250,
+    3000,
+    7500,
+    9000,
+    14000
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H1 \"Who usually lives here?\", H2 \"Counting everyone you included in question H1, how many people usually live here?\" and H3 (the names of those people)."
+    }
+   ],
+   "topic": "population",
+   "topicLabel": "Usual resident population",
+   "theme": "population",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0066",
+   "unit": "count",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-female-share-nra",
+   "type": "data-entry",
+   "name": "Female population share (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-female-share-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Female_pct",
+   "ramp": "viridis",
+   "domain": [
+    42.7,
+    54.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsBySex",
+    "Female",
+    "Female_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "female population share",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0068 (Sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0068-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsBySex",
+    "label": "usual residents"
+   },
+   "breaks": [
+    44,
+    48,
+    50,
+    52,
+    54
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 3: \"What is your sex?\""
+    }
+   ],
+   "topic": "female-share",
+   "topicLabel": "Female population share",
+   "theme": "population",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0068",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-age-0-14-nra",
+   "type": "data-entry",
+   "name": "Aged 0–14 (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-age-0-14-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Aged0To14_pct",
+   "ramp": "viridis",
+   "domain": [
+    12.9,
+    26.3
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByAge",
+    "Aged0To14",
+    "Aged0To14_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "aged 0–14",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0067 (Age - single year)",
+    "url": "https://www.nisra.gov.uk/publications/ct0067-age-single-year",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByAge",
+    "label": "usual residents"
+   },
+   "breaks": [
+    18,
+    20,
+    22,
+    24
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 2: \"What is your date of birth?\""
+    }
+   ],
+   "topic": "age-0-14",
+   "topicLabel": "Aged 0–14",
+   "theme": "age",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0067",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-age-65-plus-nra",
+   "type": "data-entry",
+   "name": "Aged 65 and over (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-age-65-plus-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Aged65AndOver_pct",
+   "ramp": "viridis",
+   "domain": [
+    7.6,
+    20.5
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByAge",
+    "Aged65AndOver",
+    "Aged65AndOver_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "aged 65 and over",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0067 (Age - single year)",
+    "url": "https://www.nisra.gov.uk/publications/ct0067-age-single-year",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByAge",
+    "label": "usual residents"
+   },
+   "breaks": [
+    12,
+    14,
+    16,
+    18
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 2: \"What is your date of birth?\""
+    }
+   ],
+   "topic": "age-65-plus",
+   "topicLabel": "Aged 65 and over",
+   "theme": "age",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0067",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-median-age-nra",
+   "type": "data-entry",
+   "name": "Median age (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-median-age-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "MedianAge",
+   "ramp": "viridis",
+   "domain": [
+    27.0,
+    43.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MedianAge"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "median age",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0067 (Age - single year)",
+    "url": "https://www.nisra.gov.uk/publications/ct0067-age-single-year",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    34,
+    36,
+    38,
+    40
+   ],
+   "legendNote": "Worked out from NISRA’s counts by single year of age. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 2: \"What is your date of birth?\""
+    }
+   ],
+   "topic": "median-age",
+   "topicLabel": "Median age",
+   "theme": "age",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0067",
+   "unit": "years",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-median-age-female-nra",
+   "type": "data-entry",
+   "name": "Median age of females (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-median-age-female-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "MedianAgeFemale",
+   "ramp": "viridis",
+   "domain": [
+    26.0,
+    45.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MedianAgeFemale"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "median age of females",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0111 (Single year of age and sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0111-single-year-age-and-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    36,
+    38,
+    40,
+    42
+   ],
+   "legendNote": "Worked out from NISRA’s counts by single year of age. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 2: \"What is your date of birth?\""
+    }
+   ],
+   "topic": "median-age-female",
+   "topicLabel": "Median age of females",
+   "theme": "age",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0111",
+   "unit": "years",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-median-age-male-nra",
+   "type": "data-entry",
+   "name": "Median age of males (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-median-age-male-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "MedianAgeMale",
+   "ramp": "viridis",
+   "domain": [
+    27.0,
+    41.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MedianAgeMale"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "median age of males",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0111 (Single year of age and sex)",
+    "url": "https://www.nisra.gov.uk/publications/ct0111-single-year-age-and-sex",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    32,
+    34,
+    36,
+    38,
+    40
+   ],
+   "legendNote": "Worked out from NISRA’s counts by single year of age. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 2: \"What is your date of birth?\""
+    }
+   ],
+   "topic": "median-age-male",
+   "topicLabel": "Median age of males",
+   "theme": "age",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0111",
+   "unit": "years",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-married-nra",
+   "type": "data-entry",
+   "name": "Married or in a civil partnership (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-married-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Married_pct",
+   "ramp": "viridis",
+   "domain": [
+    16.0,
+    39.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByMaritalStatus",
+    "Married",
+    "Married_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "married or in a civil partnership",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0069 (Marital and civil partnership status)",
+    "url": "https://www.nisra.gov.uk/publications/ct0069-marital-and-civil-partnership-status",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByMaritalStatus",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    22.5,
+    25,
+    27.5,
+    30,
+    32.5
+   ],
+   "legendNote": "Separated people are not included. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "married",
+   "topicLabel": "Married or in a civil partnership",
+   "theme": "population",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0069",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-never-married-nra",
+   "type": "data-entry",
+   "name": "Single: never married or in a civil partnership (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-never-married-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-population-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "NeverMarried_pct",
+   "ramp": "viridis",
+   "domain": [
+    42.0,
+    72.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByMaritalStatus",
+    "NeverMarried",
+    "NeverMarried_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "single: never married or in a civil partnership",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0069 (Marital and civil partnership status)",
+    "url": "https://www.nisra.gov.uk/publications/ct0069-marital-and-civil-partnership-status",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByMaritalStatus",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    47.5,
+    50,
+    52.5,
+    55,
+    57.5
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "never-married",
+   "topicLabel": "Single: never married or in a civil partnership",
+   "theme": "population",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0069",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-households-nra",
+   "type": "data-entry",
+   "name": "Total households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-households-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Households",
+   "ramp": "viridis",
+   "domain": [
+    464.0,
+    11845.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "total households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0078 (Households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0078-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    2000,
+    4000,
+    6000,
+    8000,
+    10000
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H1 \"Who usually lives here?\", H2 \"Counting everyone you included in question H1, how many people usually live here?\" and H3 (the names of those people)."
+    }
+   ],
+   "topic": "households",
+   "topicLabel": "Total households",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0078",
+   "unit": "count",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-one-person-households-nra",
+   "type": "data-entry",
+   "name": "One-person households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-one-person-households-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "OnePerson_pct",
+   "ramp": "viridis",
+   "domain": [
+    27.0,
+    54.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsBySize",
+    "OnePerson",
+    "OnePerson_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "one-person households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0079 (Household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0079-household-size",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsBySize",
+    "label": "households"
+   },
+   "breaks": [
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H1 \"Who usually lives here?\", H2 \"Counting everyone you included in question H1, how many people usually live here?\" and H3 (the names of those people)."
+    }
+   ],
+   "topic": "one-person-households",
+   "topicLabel": "One-person households",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0079",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-couple-family-households-nra",
+   "type": "data-entry",
+   "name": "Couple family households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-couple-family-households-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "CoupleFamily_pct",
+   "ramp": "viridis",
+   "domain": [
+    17.0,
+    39.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByFamilyType",
+    "CoupleFamily",
+    "CoupleFamily_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "couple family households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0084 (Household composition (5 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0084-household-composition-5-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByFamilyType",
+    "label": "households"
+   },
+   "breaks": [
+    20,
+    22.5,
+    25,
+    27.5,
+    30
+   ],
+   "legendNote": "Households of one family: a couple, with or without children. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "couple-family-households",
+   "topicLabel": "Couple family households",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0084",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-lone-parent-family-households-nra",
+   "type": "data-entry",
+   "name": "Lone-parent family households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-lone-parent-family-households-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "LoneParentFamily_pct",
+   "ramp": "viridis",
+   "domain": [
+    15.0,
+    39.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByFamilyType",
+    "LoneParentFamily",
+    "LoneParentFamily_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "lone-parent family households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0084 (Household composition (5 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0084-household-composition-5-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByFamilyType",
+    "label": "households"
+   },
+   "breaks": [
+    20,
+    25,
+    30,
+    35
+   ],
+   "legendNote": "Households of one family: a lone parent with children, dependent or not. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "lone-parent-family-households",
+   "topicLabel": "Lone-parent family households",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0084",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-households-with-children-nra",
+   "type": "data-entry",
+   "name": "Households with children under 16 (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-households-with-children-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "WithChildren_pct",
+   "ramp": "viridis",
+   "domain": [
+    16.0,
+    39.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByAdultsAndChildren",
+    "WithChildren",
+    "WithChildren_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households with children under 16",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0085 (Adults and children in household)",
+    "url": "https://www.nisra.gov.uk/publications/ct0085-adults-and-children-household",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByAdultsAndChildren",
+    "label": "households"
+   },
+   "breaks": [
+    20,
+    25,
+    30,
+    35
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "households-with-children",
+   "topicLabel": "Households with children under 16",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0085",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-multi-family-households-nra",
+   "type": "data-entry",
+   "name": "Households with two or more families (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-multi-family-households-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "TwoOrMoreFamilies_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.4,
+    3.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByFamilies",
+    "TwoOrMoreFamilies",
+    "TwoOrMoreFamilies_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households with two or more families",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0088 (Number of families in household)",
+    "url": "https://www.nisra.gov.uk/publications/ct0088-number-families-household",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByFamilies",
+    "label": "households"
+   },
+   "breaks": [
+    0.8,
+    1.1,
+    1.4,
+    2
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "multi-family-households",
+   "topicLabel": "Households with two or more families",
+   "theme": "households",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0088",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-crowded-persons-per-room-nra",
+   "type": "data-entry",
+   "name": "Households with more than one person per room (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-crowded-persons-per-room-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "OverOnePerRoom_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.8,
+    17.8
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByPersonsPerRoom",
+    "OverOnePerRoom",
+    "OverOnePerRoom_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households with more than one person per room",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0086 (Persons per room)",
+    "url": "https://www.nisra.gov.uk/publications/ct0086-persons-room",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByPersonsPerRoom",
+    "label": "households"
+   },
+   "breaks": [
+    2.8,
+    3.2,
+    3.6,
+    4,
+    5
+   ],
+   "legendNote": "NISRA modelled the number of rooms from property records. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "crowded-persons-per-room",
+   "topicLabel": "Households with more than one person per room",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0086",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-crowded-occupancy-rating-nra",
+   "type": "data-entry",
+   "name": "Households with fewer rooms than needed (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-crowded-occupancy-rating-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "TooFewRooms_pct",
+   "ramp": "viridis",
+   "domain": [
+    8.0,
+    46.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByOccupancyRating",
+    "TooFewRooms",
+    "TooFewRooms_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households with fewer rooms than needed",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0087 (Occupancy rating - rooms)",
+    "url": "https://www.nisra.gov.uk/publications/ct0087-occupancy-rating-rooms",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByOccupancyRating",
+    "label": "households"
+   },
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "legendNote": "An occupancy rating (rooms) of −1 or less. NISRA modelled the number of rooms from property records. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "crowded-occupancy-rating",
+   "topicLabel": "Households with fewer rooms than needed",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0087",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-owner-occupied-nra",
+   "type": "data-entry",
+   "name": "Owner-occupied households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-owner-occupied-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "OwnerOccupied_pct",
+   "ramp": "viridis",
+   "domain": [
+    14.0,
+    63.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByTenure",
+    "OwnerOccupied",
+    "OwnerOccupied_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "owner-occupied households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0081 (Tenure - households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0081-tenure-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByTenure",
+    "label": "households"
+   },
+   "breaks": [
+    25,
+    30,
+    35,
+    40,
+    45
+   ],
+   "legendNote": "Shared ownership is not included. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H11 \"Does your household own or rent this accommodation?\" and H12 \"Who do you rent from?\""
+    }
+   ],
+   "topic": "owner-occupied",
+   "topicLabel": "Owner-occupied households",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0081",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-social-rented-nra",
+   "type": "data-entry",
+   "name": "Social-rented households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-social-rented-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "SocialRented_pct",
+   "ramp": "viridis",
+   "domain": [
+    22.0,
+    58.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByTenure",
+    "SocialRented",
+    "SocialRented_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "social-rented households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0081 (Tenure - households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0081-tenure-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByTenure",
+    "label": "households"
+   },
+   "breaks": [
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H11 \"Does your household own or rent this accommodation?\" and H12 \"Who do you rent from?\""
+    }
+   ],
+   "topic": "social-rented",
+   "topicLabel": "Social-rented households",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0081",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-private-rented-nra",
+   "type": "data-entry",
+   "name": "Private-rented households (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-private-rented-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "PrivateRented_pct",
+   "ramp": "viridis",
+   "domain": [
+    6.0,
+    41.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByTenure",
+    "PrivateRented",
+    "PrivateRented_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "private-rented households",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0081 (Tenure - households)",
+    "url": "https://www.nisra.gov.uk/publications/ct0081-tenure-households",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByTenure",
+    "label": "households"
+   },
+   "breaks": [
+    10,
+    16,
+    22,
+    26,
+    29
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions H11 \"Does your household own or rent this accommodation?\" and H12 \"Who do you rent from?\""
+    }
+   ],
+   "topic": "private-rented",
+   "topicLabel": "Private-rented households",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0081",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-oil-heating-nra",
+   "type": "data-entry",
+   "name": "Households heated by oil only (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-oil-heating-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "OilOnly_pct",
+   "ramp": "viridis",
+   "domain": [
+    7.0,
+    77.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHeating",
+    "OilOnly",
+    "OilOnly_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households heated by oil only",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0082 (Central heating)",
+    "url": "https://www.nisra.gov.uk/publications/ct0082-central-heating",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHeating",
+    "label": "households"
+   },
+   "breaks": [
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "legendNote": "Homes with a second type of central heating are not included. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question H9: \"What type of central heating does this accommodation have?\""
+    }
+   ],
+   "topic": "oil-heating",
+   "topicLabel": "Households heated by oil only",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0082",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-no-car-nra",
+   "type": "data-entry",
+   "name": "Households with no car or van (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-no-car-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-households-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "NoCar_pct",
+   "ramp": "viridis",
+   "domain": [
+    23.0,
+    69.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByCars",
+    "NoCar",
+    "NoCar_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households with no car or van",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0083 (Car or van availability indicator)",
+    "url": "https://www.nisra.gov.uk/publications/ct0083-car-or-van-availability-indicator",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByCars",
+    "label": "households"
+   },
+   "breaks": [
+    35,
+    40,
+    45,
+    50,
+    55
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question H13: \"In total, how many cars or vans are owned, or available for use, by members of this household?\""
+    }
+   ],
+   "topic": "no-car",
+   "topicLabel": "Households with no car or van",
+   "theme": "travel",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0083",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-deprived-any-nra",
+   "type": "data-entry",
+   "name": "Households deprived in one or more dimensions (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-deprived-any-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "DeprivedInAny_pct",
+   "ramp": "viridis",
+   "domain": [
+    69.1,
+    88.1
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByDeprivation",
+    "DeprivedInAny",
+    "DeprivedInAny_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in one or more dimensions",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0089 (Household Deprivation (5 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0089-household-deprivation-5-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByDeprivation",
+    "label": "households"
+   },
+   "breaks": [
+    70,
+    72.5,
+    75,
+    77.5,
+    80
+   ],
+   "legendNote": "The dimensions are education, employment, health and disability, and housing. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "deprived-any",
+   "topicLabel": "Households deprived in one or more dimensions",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0089",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-education-nra",
+   "type": "data-entry",
+   "name": "Households deprived in the education dimension (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-deprived-education-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "DeprivedInEducation_pct",
+   "ramp": "viridis",
+   "domain": [
+    26.0,
+    59.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEducationDimension",
+    "DeprivedInEducation",
+    "DeprivedInEducation_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the education dimension",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0090 (Household deprivation (education dimension))",
+    "url": "https://www.nisra.gov.uk/publications/ct0090-household-deprivation-education-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEducationDimension",
+    "label": "households"
+   },
+   "breaks": [
+    30,
+    35,
+    40,
+    45,
+    50
+   ],
+   "legendNote": "No one has at least level 2 education, and no one aged 16 to 18 is a full-time student. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "deprived-education",
+   "topicLabel": "Households deprived in the education dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0090",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-employment-nra",
+   "type": "data-entry",
+   "name": "Households deprived in the employment dimension (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-deprived-employment-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "DeprivedInEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    20.0,
+    38.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEmploymentDimension",
+    "DeprivedInEmployment",
+    "DeprivedInEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the employment dimension",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0091 (Household deprivation (employment dimension))",
+    "url": "https://www.nisra.gov.uk/publications/ct0091-household-deprivation-employment-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEmploymentDimension",
+    "label": "households"
+   },
+   "breaks": [
+    24,
+    26,
+    28,
+    30,
+    32
+   ],
+   "legendNote": "Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "deprived-employment",
+   "topicLabel": "Households deprived in the employment dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0091",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-health-nra",
+   "type": "data-entry",
+   "name": "Households deprived in the health and disability dimension (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-deprived-health-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "DeprivedInHealth_pct",
+   "ramp": "viridis",
+   "domain": [
+    41.0,
+    67.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHealthDimension",
+    "DeprivedInHealth",
+    "DeprivedInHealth_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the health and disability dimension",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0092 (Household deprivation (health dimension))",
+    "url": "https://www.nisra.gov.uk/publications/ct0092-household-deprivation-health-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHealthDimension",
+    "label": "households"
+   },
+   "breaks": [
+    45,
+    50,
+    55,
+    60,
+    65
+   ],
+   "legendNote": "Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "deprived-health",
+   "topicLabel": "Households deprived in the health and disability dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0092",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-housing-nra",
+   "type": "data-entry",
+   "name": "Households deprived in the housing dimension (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-deprived-housing-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "DeprivedInHousing_pct",
+   "ramp": "viridis",
+   "domain": [
+    8.0,
+    46.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHousingDimension",
+    "DeprivedInHousing",
+    "DeprivedInHousing_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the housing dimension",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0093 (Household deprivation (housing dimension))",
+    "url": "https://www.nisra.gov.uk/publications/ct0093-household-deprivation-housing-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHousingDimension",
+    "label": "households"
+   },
+   "breaks": [
+    17,
+    18.5,
+    20,
+    21.5,
+    25
+   ],
+   "legendNote": "The home is overcrowded or has no central heating; in 2011, also if it was in a shared dwelling. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "deprived-housing",
+   "topicLabel": "Households deprived in the housing dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0093",
+   "unit": "percent",
+   "estimate": true,
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-british-only-nra",
+   "type": "data-entry",
+   "name": "National identity: British only (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-british-only-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "BritishOnly_pct",
+   "ramp": "viridis",
+   "domain": [
+    3.0,
+    64.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByIdentity",
+    "BritishOnly",
+    "BritishOnly_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "national identity: british only",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0071 (National identity (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0071-national-identity-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByIdentity",
+    "label": "usual residents"
+   },
+   "breaks": [
+    10,
+    20,
+    30,
+    50,
+    60
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 11: \"How would you describe your national identity?\""
+    }
+   ],
+   "topic": "british-only",
+   "topicLabel": "National identity: British only",
+   "theme": "identity",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0071",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-irish-only-nra",
+   "type": "data-entry",
+   "name": "National identity: Irish only (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-irish-only-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "IrishOnly_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.0,
+    78.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByIdentity",
+    "IrishOnly",
+    "IrishOnly_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "national identity: irish only",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0071 (National identity (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0071-national-identity-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByIdentity",
+    "label": "usual residents"
+   },
+   "breaks": [
+    6,
+    25,
+    40,
+    55,
+    70
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 11: \"How would you describe your national identity?\""
+    }
+   ],
+   "topic": "irish-only",
+   "topicLabel": "National identity: Irish only",
+   "theme": "identity",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0071",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-northern-irish-only-nra",
+   "type": "data-entry",
+   "name": "National identity: Northern Irish only (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-northern-irish-only-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "NorthernIrishOnly_pct",
+   "ramp": "viridis",
+   "domain": [
+    9.7,
+    29.2
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByIdentity",
+    "NorthernIrishOnly",
+    "NorthernIrishOnly_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "national identity: northern irish only",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0071 (National identity (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0071-national-identity-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByIdentity",
+    "label": "usual residents"
+   },
+   "breaks": [
+    15,
+    17.5,
+    20,
+    22.5,
+    25
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 11: \"How would you describe your national identity?\""
+    }
+   ],
+   "topic": "northern-irish-only",
+   "topicLabel": "National identity: Northern Irish only",
+   "theme": "identity",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0071",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-minority-ethnic-nra",
+   "type": "data-entry",
+   "name": "Minority ethnic groups (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-minority-ethnic-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "MinorityEthnic_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.0,
+    55.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByEthnicGroup",
+    "MinorityEthnic",
+    "MinorityEthnic_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "minority ethnic groups",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0070 (Ethnic group (5 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0070-ethnic-group-5-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByEthnicGroup",
+    "label": "usual residents"
+   },
+   "breaks": [
+    1.8,
+    2.2,
+    4,
+    5,
+    7
+   ],
+   "legendNote": "Every group but White. Includes Irish Travellers. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 12: \"What is your ethnic group?\""
+    }
+   ],
+   "topic": "minority-ethnic",
+   "topicLabel": "Minority ethnic groups",
+   "theme": "ethnicity",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0070",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-religion-catholic-nra",
+   "type": "data-entry",
+   "name": "Religion: Catholic (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-religion-catholic-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Catholic_pct",
+   "ramp": "protestant-catholic",
+   "domain": [
+    0,
+    100
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "Catholic",
+    "Catholic_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "religion: catholic",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0073 (Religion (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0073-religion-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares. Blue towards 0%, green towards 100% Catholic; grey near half.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 13: \"What religion, religious denomination or body do you belong to?\""
+    }
+   ],
+   "topic": "religion-catholic",
+   "topicLabel": "Religion: Catholic",
+   "theme": "religion",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0073",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-religion-presbyterian-nra",
+   "type": "data-entry",
+   "name": "Religion: Presbyterian Church in Ireland (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-religion-presbyterian-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Presbyterian_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    35.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "Presbyterian",
+    "Presbyterian_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "religion: presbyterian church in ireland",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0073 (Religion (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0073-religion-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 13: \"What religion, religious denomination or body do you belong to?\""
+    }
+   ],
+   "topic": "religion-presbyterian",
+   "topicLabel": "Religion: Presbyterian Church in Ireland",
+   "theme": "religion",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0073",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-religion-church-of-ireland-nra",
+   "type": "data-entry",
+   "name": "Religion: Church of Ireland (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-religion-church-of-ireland-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "ChurchOfIreland_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    25.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "ChurchOfIreland",
+    "ChurchOfIreland_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "religion: church of ireland",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0073 (Religion (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0073-religion-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    1,
+    2,
+    5,
+    10,
+    20
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 13: \"What religion, religious denomination or body do you belong to?\""
+    }
+   ],
+   "topic": "religion-church-of-ireland",
+   "topicLabel": "Religion: Church of Ireland",
+   "theme": "religion",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0073",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-no-religion-nra",
+   "type": "data-entry",
+   "name": "No religion (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-no-religion-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "NoReligion_pct",
+   "ramp": "viridis",
+   "domain": [
+    4.0,
+    38.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByReligion",
+    "NoReligion",
+    "NoReligion_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "no religion",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0073 (Religion (8 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0073-religion-8-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByReligion",
+    "label": "usual residents"
+   },
+   "breaks": [
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "legendNote": "Religion not stated: 6.8% in 2011, 1.6% in 2021. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 13: \"What religion, religious denomination or body do you belong to?\""
+    }
+   ],
+   "topic": "no-religion",
+   "topicLabel": "No religion",
+   "theme": "religion",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0073",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-main-language-not-english-nra",
+   "type": "data-entry",
+   "name": "Main language not English (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-main-language-not-english-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-identity-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "MainLanguageNotEnglish_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.0,
+    50.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged3AndOverByLanguage",
+    "MainLanguageNotEnglish",
+    "MainLanguageNotEnglish_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "main language not english",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0072 (Main language (10 categories))",
+    "url": "https://www.nisra.gov.uk/publications/ct0072-main-language-10-categories",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged3AndOverByLanguage",
+    "label": "usual residents aged 3 and over"
+   },
+   "breaks": [
+    2,
+    3.5,
+    6,
+    9,
+    14
+   ],
+   "legendNote": "Includes Irish. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 15: \"What is your main language?\""
+    }
+   ],
+   "topic": "main-language-not-english",
+   "topicLabel": "Main language not English",
+   "theme": "language",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0072",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-good-health-nra",
+   "type": "data-entry",
+   "name": "Good or very good health (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-good-health-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-health-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "GoodHealth_pct",
+   "ramp": "viridis",
+   "domain": [
+    64.5,
+    82.4
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByHealth",
+    "GoodHealth",
+    "GoodHealth_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "good or very good health",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0074 (General health)",
+    "url": "https://www.nisra.gov.uk/publications/ct0074-general-health",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByHealth",
+    "label": "usual residents"
+   },
+   "breaks": [
+    66,
+    68,
+    70,
+    72,
+    74
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Question 19: \"How is your health in general?\""
+    }
+   ],
+   "topic": "good-health",
+   "topicLabel": "Good or very good health",
+   "theme": "health",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0074",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-long-term-condition-nra",
+   "type": "data-entry",
+   "name": "One or more long-term health conditions (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-long-term-condition-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-health-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "LongTermCondition_pct",
+   "ramp": "viridis",
+   "domain": [
+    22.0,
+    50.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByConditions",
+    "LongTermCondition",
+    "LongTermCondition_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "one or more long-term health conditions",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0075 (Long-term health condition indicator)",
+    "url": "https://www.nisra.gov.uk/publications/ct0075-long-term-health-condition-indicator",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByConditions",
+    "label": "usual residents"
+   },
+   "breaks": [
+    35,
+    37.5,
+    40,
+    42.5,
+    45
+   ],
+   "legendNote": "A condition that has lasted, or is expected to last, at least 12 months. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "topic": "long-term-condition",
+   "topicLabel": "One or more long-term health conditions",
+   "theme": "health",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0075",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-no-quals-nra",
+   "type": "data-entry",
+   "name": "No qualifications (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-no-quals-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "NoQualifications_pct",
+   "ramp": "viridis",
+   "domain": [
+    23.0,
+    60.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByQualification",
+    "NoQualifications",
+    "NoQualifications_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "no qualifications",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0076 (Highest level of qualifications)",
+    "url": "https://www.nisra.gov.uk/publications/ct0076-highest-level-qualifications",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByQualification",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    32,
+    33.5,
+    35.5,
+    37,
+    41
+   ],
+   "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions 25 \"Have you achieved a qualification at degree level or above?\", 26 \"Have you achieved any other qualifications?\" and 27 \"Have you completed an apprenticeship?\""
+    }
+   ],
+   "topic": "no-quals",
+   "topicLabel": "No qualifications",
+   "theme": "education",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0076",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-level-4-plus-nra",
+   "type": "data-entry",
+   "name": "Level 4+ qualifications (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-level-4-plus-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Level4Plus_pct",
+   "ramp": "viridis",
+   "domain": [
+    11.0,
+    34.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByQualification",
+    "Level4Plus",
+    "Level4Plus_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "level 4+ qualifications",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0076 (Highest level of qualifications)",
+    "url": "https://www.nisra.gov.uk/publications/ct0076-highest-level-qualifications",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByQualification",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    15,
+    17.5,
+    20,
+    22.5,
+    25
+   ],
+   "legendNote": "The qualifications questions changed between 2011 and 2021. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions 25 \"Have you achieved a qualification at degree level or above?\", 26 \"Have you achieved any other qualifications?\" and 27 \"Have you completed an apprenticeship?\""
+    }
+   ],
+   "topic": "level-4-plus",
+   "topicLabel": "Level 4+ qualifications",
+   "theme": "education",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0076",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-in-employment-nra",
+   "type": "data-entry",
+   "name": "In employment (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-in-employment-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "InEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    36.0,
+    60.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByEmployment",
+    "InEmployment",
+    "InEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "in employment",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0077 (Economic activity)",
+    "url": "https://www.nisra.gov.uk/publications/ct0077-economic-activity",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByEmployment",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    40,
+    45,
+    50,
+    55
+   ],
+   "legendNote": "Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions 28 to 33 on activity in the last seven days (\"In the last seven days, were you doing any of the following?\"), looking for and availability for work, and past paid work."
+    }
+   ],
+   "topic": "in-employment",
+   "topicLabel": "In employment",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0077",
+   "unit": "percent",
+   "estimate": true
+  },
+  {
+   "id": "ni-2021-unemployed-nra",
+   "type": "data-entry",
+   "name": "Unemployed (Census 2021, by Neighbourhood Renewal Area)",
+   "slug": "ni-2021-unemployed-nra",
+   "category": "data-population",
+   "description": "",
+   "geography": "nra",
+   "csv": "data/census/derived/ni-2021-work-2026-12-16-nra.csv",
+   "joinKey": "NRA",
+   "csvKeyColumn": "Geography",
+   "valueColumn": "Unemployed_pct",
+   "ramp": "viridis",
+   "domain": [
+    2.4,
+    5.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Aged16AndOverByActivity",
+    "Unemployed",
+    "Unemployed_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "unemployed",
+    "neighbourhood renewal area"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, commissioned table CT0077 (Economic activity)",
+    "url": "https://www.nisra.gov.uk/publications/ct0077-economic-activity",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "Aged16AndOverByActivity",
+    "label": "usual residents aged 16 and over"
+   },
+   "breaks": [
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5
+   ],
+   "legendNote": "Full-time students are not included. Estimate: NISRA built the figures for Neighbourhood Renewal Areas from grid squares.",
+   "references": [
+    {
+     "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
+     "url": "https://www.nisra.gov.uk/files/nisra/publications/2021-census-household-questionnaire.pdf",
+     "note": "Questions 28 to 33 on activity in the last seven days (\"In the last seven days, were you doing any of the following?\"), looking for and availability for work, and past paid work."
+    }
+   ],
+   "topic": "unemployed",
+   "topicLabel": "Unemployed",
+   "theme": "work",
+   "year": 2021,
+   "areaType": "Neighbourhood Renewal Area",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0077",
+   "unit": "percent",
+   "estimate": true
   },
   {
    "id": "ni-2011-population-lgd",
@@ -52175,6 +55468,192 @@
    "table": "CT0620NI and Flexible Table Builder, ETHNIC_GROUP_AGG5",
    "unit": "change",
    "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-2021-population-change-settlement",
+   "type": "data-entry",
+   "name": "Change: usual resident population (2011–2021, by Settlement)",
+   "slug": "ni-2011-2021-population-change-settlement",
+   "category": "data-population",
+   "description": "",
+   "geography": "settlements-2015",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-settlement.csv",
+   "joinKey": "Code",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Population_change_pct",
+   "ramp": "change",
+   "domain": [
+    -35.0,
+    129.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Population_2011",
+    "Population_2021",
+    "Population_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "usual resident population",
+    "settlement"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0611NI, and Census 2021, CT0126",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "legendNote": "NISRA’s exact counts for the settlements.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in one of the censuses, so NISRA gives no figure.",
+   "valueLabel": "Change (%)",
+   "topic": "population-change",
+   "topicLabel": "Change: usual resident population",
+   "theme": "population",
+   "period": "2011–2021",
+   "areaType": "Settlement 2015",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0611NI and CT0126",
+   "unit": "change"
+  },
+  {
+   "id": "ni-2011-2021-households-change-settlement",
+   "type": "data-entry",
+   "name": "Change: total households (2011–2021, by Settlement)",
+   "slug": "ni-2011-2021-households-change-settlement",
+   "category": "data-population",
+   "description": "",
+   "geography": "settlements-2015",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-settlement.csv",
+   "joinKey": "Code",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "Households_change_pct",
+   "ramp": "change",
+   "domain": [
+    -19.0,
+    123.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Households_2011",
+    "Households_2021",
+    "Households_change_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "total households",
+    "settlement"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0611NI, and Census 2021, CT0126",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    0,
+    10,
+    20,
+    30
+   ],
+   "legendNote": "NISRA’s exact counts for the settlements.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in one of the censuses, so NISRA gives no figure.",
+   "valueLabel": "Change (%)",
+   "topic": "households-change",
+   "topicLabel": "Change: total households",
+   "theme": "households",
+   "period": "2011–2021",
+   "areaType": "Settlement 2015",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0611NI and CT0126",
+   "unit": "change"
+  },
+  {
+   "id": "ni-2011-2021-household-size-change-settlement",
+   "type": "data-entry",
+   "name": "Change: average household size (2011–2021, by Settlement)",
+   "slug": "ni-2011-2021-household-size-change-settlement",
+   "category": "data-population",
+   "description": "",
+   "geography": "settlements-2015",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-settlement.csv",
+   "joinKey": "Code",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "AverageHouseholdSize_change",
+   "ramp": "change",
+   "domain": [
+    -1.17,
+    0.71
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "AverageHouseholdSize_2011",
+    "AverageHouseholdSize_2021",
+    "AverageHouseholdSize_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "average household size",
+    "settlement"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0611NI, and Census 2021, CT0126",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -0.2,
+    -0.1,
+    0,
+    0.1,
+    0.2
+   ],
+   "legendNote": "NISRA’s exact counts for the settlements.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in one of the censuses, so NISRA gives no figure.",
+   "valueLabel": "People per household",
+   "topic": "household-size-change",
+   "topicLabel": "Change: average household size",
+   "theme": "households",
+   "period": "2011–2021",
+   "areaType": "Settlement 2015",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0611NI and CT0126",
+   "unit": "change"
   },
   {
    "id": "ni-2001-2021-population-change-lgd",
