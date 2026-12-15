@@ -4,12 +4,13 @@
  * shared module (packages/ui/search-app/), the markup the library apps' shared views
  * (packages/ui/search-app/catalogue-views.js) with this app's views.js; the libraries themselves
  * (their names, order and credits) are data, from the API. The search language (topics, formats,
- * the advanced fields, the orders) is the Independent QUB Library Search's, as the API's is. The
+ * the advanced fields, the orders) is the Independent QUB Library Search's, as the API's is: the
+ * shared packages/ui/search-app/catalogue-search.js. The
  * server's limits are packages/api/src/handlers/libraries/_query.js (QUB's LIMITS). No DOM: the
  * unit tests import it.
  */
 import { QUB_FORMAT_IDS } from '../../pkg/core/src/qub-formats.mjs';
-import { ADVANCED, SORTS, TAG_LETTERS } from '../qub-catalogue/config.js';
+import { ADVANCED, SORTS, TAG_LETTERS } from '../../pkg/ui/search-app/catalogue-search.js';
 
 export { ADVANCED, SORTS, TAG_LETTERS };
 
