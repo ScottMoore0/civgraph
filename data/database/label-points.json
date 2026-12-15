@@ -33,6 +33,17 @@
    "sourceBytes": 7415376,
    "sourceSha256": "df5f81d5a57eb6eeb076ce8d4e81d91aa75e107a246d534569db2f165972c8de"
   },
+  "admin-areas-1930-04-01-vector": {
+   "level": "district",
+   "features": 66,
+   "bytes": 13576,
+   "gzipBytes": 2241,
+   "sha256": "872354242319a70d8848d34cd862707df5f9e39dea0d13bbde7a87ff9777412a",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/admin-areas-1930-04-01-area-ids-2026-12-15.fgb",
+   "sourceBytes": 12857656,
+   "sourceSha256": "911f11105cf5ece9ac68671bce5184adfd2139d9c183ed9dadcaba39774a3bf3"
+  },
   "admin-areas-1936-04-01-vector": {
    "level": "district",
    "features": 44,
@@ -388,13 +399,14 @@
   },
   "counties-county-boroughs-1915-vector": {
    "level": "county",
-   "features": 2,
-   "bytes": 389,
-   "gzipBytes": 232,
-   "sha256": "fadf598226fafeee77829aeca7c5c01d5b6b72dde37c7d90184238a7e7e08322",
-   "source": "render/source-cache/vector-intake/counties-county-boroughs-1915.fgb",
-   "sourceBytes": 5178096,
-   "sourceSha256": "ee76718d0cd1b935dfbc98c4482460943c4a04a80963aafdc36b67b3acad5f5e"
+   "features": 8,
+   "bytes": 1674,
+   "gzipBytes": 516,
+   "sha256": "8259c9d0e612bd6a774c75ed1dfc687d6cdb69941711d2819d99867f66f455ee",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/counties-county-boroughs-1915-area-ids-2026-12-15.fgb",
+   "sourceBytes": 5178000,
+   "sourceSha256": "2d8691c6dff1820e8ebb95b964043a82b7f860022e25cca946489593f78ccb8b"
   },
   "counties-ireland-1915-vector": {
    "level": "county",
@@ -2048,9 +2060,10 @@
   "ireland-island-vector": {
    "level": "country",
    "features": 1,
-   "bytes": 203,
-   "gzipBytes": 160,
-   "sha256": "9df8b0d11be3db34000cb7c057e8ded6ff6807e263c93e5a14fe89f4ae5a75b8",
+   "bytes": 215,
+   "gzipBytes": 172,
+   "sha256": "086af7e1e5b09be9b9f4f845c978ff71939ca72da9985e00d0610e2cf9aac44f",
+   "version": "areas-2026-12-15",
    "source": "render/source-cache/vector-intake/ireland-island.fgb",
    "sourceBytes": 22862528,
    "sourceSha256": "5e992144d846cc3f60475a505ff9300d19fbfac65a4c88ae36e588769b50617c"
@@ -2107,14 +2120,14 @@
   },
   "lgd-1972-vector": {
    "level": "district",
-   "features": 3,
-   "bytes": 543,
-   "gzipBytes": 265,
-   "sha256": "f2efbf0ae4e4bf59784387a07551fef7a77f6365446f1cbeccb3e8919e2684f2",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/lgd-1972.fgb",
-   "sourceBytes": 8849040,
-   "sourceSha256": "a807544a4763fdd6007c4a3af68eed08a29c4094c873470f7eb09a31aa6b42fd"
+   "features": 26,
+   "bytes": 4574,
+   "gzipBytes": 1089,
+   "sha256": "b76c1cb147cd8b0ef6de3b90f9f3d8571591145315b7cce8e7893a4cfbcdb7a3",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/lgd-1972-area-ids-2026-12-15.fgb",
+   "sourceBytes": 8848312,
+   "sourceSha256": "589f5ea4748781863c8797f56a2823467c5329111db2174a34275f9d86213e8b"
   },
   "lgd-1984-vector": {
    "level": "district",
@@ -2519,9 +2532,10 @@
   "ni-1921-vector": {
    "level": "country",
    "features": 1,
-   "bytes": 221,
-   "gzipBytes": 168,
-   "sha256": "9fc7c51703b8d63bb1e54ea48e811bd5faeba711bdacdba6e91327c21f14f7e2",
+   "bytes": 233,
+   "gzipBytes": 182,
+   "sha256": "4de963d6b00cd00f09913a51f38b291271717c6924dcbbb1bf6f8fa50a6458e7",
+   "version": "areas-2026-12-15",
    "source": "render/source-cache/vector-intake/ni-1921.fgb",
    "sourceBytes": 8067352,
    "sourceSha256": "ea5f090c7650ae1288e79a4e9588aa5c09afe94606d181a34ac45c5bc797b69b"
@@ -2539,9 +2553,10 @@
   "ni-townlands-1844-vector": {
    "level": "townland",
    "features": 60245,
-   "bytes": 11202017,
-   "gzipBytes": 1408351,
-   "sha256": "d5b5a811209543dd8f7af401e9921ee75b99ee38c282033405d1a157312d10d1",
+   "bytes": 11591056,
+   "gzipBytes": 1834128,
+   "sha256": "3759836021dee0a49a27f0f020100f2de87908529945cb0c276dfea49fdb3d59",
+   "version": "areas-2026-12-15",
    "source": "render/source-cache/vector-intake/ni-townlands-1844.fgb",
    "sourceBytes": 642848504,
    "sourceSha256": "020fbc8890df617719838fa8c56606167d406b8fe407fbd60f1f860d0e6be83b"
@@ -2669,6 +2684,17 @@
    "sourceBytes": 33191480,
    "sourceSha256": "0ae31e2118b7e90581b3ea7a01ce3647b011c812823c083da46c8f83b81c724c"
   },
+  "nuts-3-vector": {
+   "level": "province",
+   "features": 5,
+   "bytes": 1041,
+   "gzipBytes": 386,
+   "sha256": "9b93d547c2c03aeac0a561926cc0b683dcf4601aa452a936c24b72711f7061fc",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/nuts-3-area-ids-2026-12-15.fgb",
+   "sourceBytes": 5918656,
+   "sourceSha256": "56d3eebb206893eefe81d4366ee1a59288e3d8cb3d545b018456ae3ae52e01f4"
+  },
   "oa-2001-vector": {
    "level": "small-area",
    "features": 5022,
@@ -2752,14 +2778,14 @@
   },
   "pc-1920-vector": {
    "level": "district",
-   "features": 8,
-   "bytes": 1397,
-   "gzipBytes": 412,
-   "sha256": "4a3d0ee81b1b407cffc1e9eaebf90e06d4090b006f779728e6de86c608cb0f5f",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/pc-1920.fgb",
-   "sourceBytes": 4565968,
-   "sourceSha256": "1ce66ca725689d2e92bd47f93ca27127bca34ed9dc4e1513bcfa54919ddc665c"
+   "features": 9,
+   "bytes": 1584,
+   "gzipBytes": 448,
+   "sha256": "fdd1113dc49d071d8daf64ba7fa58cc3866ef87bec84c668484f25e2fee1e8de",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/pc-1920-area-ids-2026-12-15.fgb",
+   "sourceBytes": 4565688,
+   "sourceSha256": "9ef2892287523c086a862eb7aff9c63bf18ce3f86404e07f8fa8188f64a11127"
   },
   "pc-1948-vector": {
    "level": "district",
@@ -2794,9 +2820,10 @@
   "pc-1995-vector": {
    "level": "district",
    "features": 18,
-   "bytes": 2943,
-   "gzipBytes": 547,
-   "sha256": "213aeb70c7d6a9c100025a87b82b3453a168a4b40127a1e196e8515696f197d0",
+   "bytes": 3108,
+   "gzipBytes": 715,
+   "sha256": "7105bce6c53781170bfd70f26d8e13317580357715cd92c65cb11119644fc543",
+   "version": "areas-2026-12-15",
    "source": "render/source-cache/vector-intake/pc-1995.fgb",
    "sourceBytes": 7521288,
    "sourceSha256": "c6d7f67ccc0d4e0c20367978aa40fb85582ff57e7ba05ae3c482fac6338bd3eb"
@@ -2894,9 +2921,10 @@
   "roi-1938-vector": {
    "level": "country",
    "features": 1,
-   "bytes": 227,
-   "gzipBytes": 173,
-   "sha256": "0866f20f575a59f0f79a656720916948d617d5c762e3ed44ecd7a2ea6b7c3bf2",
+   "bytes": 239,
+   "gzipBytes": 185,
+   "sha256": "c3dee7442cb5f93f4ad5c5a83f10e76ea7c504110bec46c2d0ef62a941daae77",
+   "version": "areas-2026-12-15",
    "source": "render/source-cache/vector-intake/roi-1938.fgb",
    "sourceBytes": 4614936,
    "sourceSha256": "2b31eda48d44e523e21231da196d4181c119640d0182514eb73f3f4c87a588d9"
@@ -3071,14 +3099,14 @@
   },
   "stormont-1920-v2-vector": {
    "level": "district",
-   "features": 8,
-   "bytes": 1397,
-   "gzipBytes": 412,
-   "sha256": "4a3d0ee81b1b407cffc1e9eaebf90e06d4090b006f779728e6de86c608cb0f5f",
-   "version": "2026-12-12",
-   "source": "render/source-cache/vector-intake/stormont-1920-v2.fgb",
-   "sourceBytes": 4565968,
-   "sourceSha256": "1ce66ca725689d2e92bd47f93ca27127bca34ed9dc4e1513bcfa54919ddc665c"
+   "features": 9,
+   "bytes": 1584,
+   "gzipBytes": 448,
+   "sha256": "fdd1113dc49d071d8daf64ba7fa58cc3866ef87bec84c668484f25e2fee1e8de",
+   "version": "area-ids-2026-12-15",
+   "source": "render/source-cache/vector-intake/stormont-1920-v2-area-ids-2026-12-15.fgb",
+   "sourceBytes": 4565696,
+   "sourceSha256": "ca586fc72cac072e8241f4f0b619b50a8d7c84528646ca68de72019ceda0944e"
   },
   "stormont-1920-vector": {
    "level": "district",

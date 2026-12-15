@@ -45,7 +45,7 @@ import { gzipSync } from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
 import { boundaryLevelOf } from '../boundary-levels.mjs';
 import { describeClashes, idClashes } from '../area-ids.mjs';
-import { centreInIreland, labelPointColumns, labelPointSourcePaths } from '../label-data.mjs';
+import { centreInIreland, extentIsIrelandLonLat, labelPointColumns, labelPointSourcePaths } from '../label-data.mjs';
 import { readAreaRows } from './area-rows.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -136,9 +136,9 @@ export const labelPointsUrl = (id) => `${SITE.dataOrigin}/${keyFor(id)}`;
 const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
 
 /**
- * The source's layer names, field names and EPSG code (null when it has none).
+ * The source's layer names, field names, EPSG code (null when it has none) and extent.
  * @param {string} file
- * @returns {{ layerNames: string[], fields: Set<string>, epsg: number | null }}
+ * @returns {{ layerNames: string[], fields: Set<string>, epsg: number | null, extent: unknown }}
  */
 function sourceInfo(file) {
   const r = spawnSync('ogrinfo', ['-json', '-so', file], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
@@ -149,10 +149,11 @@ function sourceInfo(file) {
     return {
       layerNames: /** @type {string[]} */ ((payload.layers || []).map((/** @type {{ name?: string }} */ l) => l.name).filter(Boolean)),
       fields: new Set(/** @type {string[]} */ ((first?.fields || []).map((/** @type {{ name?: string }} */ f) => f.name).filter(Boolean))),
-      epsg: crs?.authority === 'EPSG' ? Number(crs.code) : null
+      epsg: crs?.authority === 'EPSG' ? Number(crs.code) : null,
+      extent: first?.geometryFields?.[0]?.extent
     };
   } catch {
-    return { layerNames: [], fields: /** @type {Set<string>} */ (new Set()), epsg: null };
+    return { layerNames: [], fields: /** @type {Set<string>} */ (new Set()), epsg: null, extent: null };
   }
 }
 
@@ -226,7 +227,7 @@ for (const layer of layers) {
     `SELECT ${idColumn} AS id,`,
     `MIN(${q(layer.labelProperty)}) AS label_name,`,
     irish && info.fields.has(irish) ? `MIN(${q(irish)}) AS label_name_ga,` : '',
-    labelPointColumns(info.epsg).join(', '),
+    labelPointColumns(info.epsg, info.epsg === null && extentIsIrelandLonLat(info.extent)).join(', '),
     `FROM ${q(layerName)}`,
     `WHERE geometry IS NOT NULL AND ${idColumn} IS NOT NULL GROUP BY ${idColumn}`
   ].filter(Boolean).join(' ');

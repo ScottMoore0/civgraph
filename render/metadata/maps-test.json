@@ -4578,7 +4578,7 @@
       "tiles": "/render/tiles/generated/admin-areas-1930-04-01/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/admin-areas-1930-04-01/metadata.json",
       "sourceLayer": "admin_areas_1930_04_01",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -4682,9 +4682,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/admin-areas-1930-04-01.fgb",
-      "sourceDatasetLayer": "admin-areas-1930-04-01",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/admin-areas-1930-04-01-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "admin-areas-1930-04-01-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "AdministrativeArea",
         "OBJECTID",
@@ -4953,23 +4953,24 @@
         "pbfFiles": 758,
         "maxTileBytes": 37103
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/admin-areas-1930-04-01/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
-        "url": "/render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
-        "bytes": 1589629,
+        "localPath": "render/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
+        "bytes": 1626605,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-12-08T00:01:01.903Z",
+        "generatedAt": "2026-12-15T13:59:08.552Z",
         "fallback": "/render/tiles/generated/admin-areas-1930-04-01/{z}/{x}/{y}.pbf",
-        "sourceSha256": "9361b04683a946b927315ec3619d504e801b6823448c008d21e28400b7d94010",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
-        "localUrl": "/render/pmtiles/generated/admin-areas-1930-04-01-vector.pmtiles",
-        "byteRangeVerifiedAt": "2026-12-08T00:41:23.738Z"
-      }
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/admin-areas-1930-04-01-vector-2026-12-15.pmtiles",
+        "sourceSha256": "911f11105cf5ece9ac68671bce5184adfd2139d9c183ed9dadcaba39774a3bf3"
+      },
+      "spatialIdProperty": "OBJECTID",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/admin-areas-1930-04-01-vector-area-ids-2026-12-15.labels.geojson"
     },
     {
       "id": "admin-areas-1930-11-25-alias",
@@ -10101,7 +10102,7 @@
       "aliasOf": "pc-1995",
       "cloneOf": "pc-1995",
       "aliasTargetLayerId": "pc-1995-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "assembly-areas-2008-alias",
@@ -13402,7 +13403,7 @@
       "aliasOf": "pc-1995",
       "cloneOf": "pc-1995",
       "aliasTargetLayerId": "pc-1995-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "belfast-cycle-network-vector",
@@ -13821,7 +13822,7 @@
       "aliasOf": "ni-1921",
       "cloneOf": "ni-1921",
       "aliasTargetLayerId": "ni-1921-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "britain-ireland-seas-vector",
@@ -18460,7 +18461,7 @@
       "aliasOf": "ni-1921",
       "cloneOf": "ni-1921",
       "aliasTargetLayerId": "ni-1921-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "community-scale-coastal-flood-extents-high-end-future-scenario-vector",
@@ -20812,7 +20813,7 @@
       "tiles": "/render/tiles/generated/counties-county-boroughs-1915/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/counties-county-boroughs-1915/metadata.json",
       "sourceLayer": "counties_county_boroughs_1915",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -20898,9 +20899,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/counties-county-boroughs-1915.fgb",
-      "sourceDatasetLayer": "counties-county-boroughs-1915",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/counties-county-boroughs-1915-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "counties-county-boroughs-1915-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "CountyName",
         "OBJECTID",
@@ -20949,24 +20950,24 @@
         "pbfFiles": 752,
         "maxTileBytes": 11587
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/counties-county-boroughs-1915/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
-        "bytes": 637904,
+        "localPath": "render/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
+        "bytes": 656012,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T15:15:34.580Z",
+        "generatedAt": "2026-12-15T13:59:13.823Z",
         "fallback": "/render/tiles/generated/counties-county-boroughs-1915/{z}/{x}/{y}.pbf",
-        "sourceSha256": "ee76718d0cd1b935dfbc98c4482460943c4a04a80963aafdc36b67b3acad5f5e",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/counties-county-boroughs-1915-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T20:48:28.830Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/counties-county-boroughs-1915-vector-2026-12-15.pmtiles",
+        "sourceSha256": "2d8691c6dff1820e8ebb95b964043a82b7f860022e25cca946489593f78ccb8b"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-county-boroughs-1915-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/counties-county-boroughs-1915-vector-area-ids-2026-12-15.labels.geojson",
+      "spatialIdProperty": "OBJECTID"
     },
     {
       "id": "counties-ireland-1915-vector",
@@ -117777,7 +117778,7 @@
       "aliasOf": "pc-1995",
       "cloneOf": "pc-1995",
       "aliasTargetLayerId": "pc-1995-vector",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "galway-townlands-vector",
@@ -135963,7 +135964,7 @@
       },
       "promoteId": "name",
       "idProperty": "name",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ireland-island-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ireland-island-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "ireland-terrain-3d",
@@ -140499,7 +140500,7 @@
       "tiles": "/render/tiles/generated/lgd-1972/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/lgd-1972/metadata.json",
       "sourceLayer": "lgd_1972",
-      "promoteId": "OBJECTID",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -140571,9 +140572,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/lgd-1972.fgb",
-      "sourceDatasetLayer": "lgd-1972",
-      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/lgd-1972-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "lgd-1972-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "NAME",
         "OBJECTID",
@@ -140638,24 +140639,24 @@
         "pbfFiles": 756,
         "maxTileBytes": 22231
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/lgd-1972/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/lgd-1972-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/lgd-1972-vector-test.pmtiles",
-        "bytes": 1090260,
+        "localPath": "render/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+        "bytes": 1116026,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-10-30T14:09:35.222Z",
+        "generatedAt": "2026-12-15T13:59:17.990Z",
         "fallback": "/render/tiles/generated/lgd-1972/{z}/{x}/{y}.pbf",
-        "sourceSha256": "a807544a4763fdd6007c4a3af68eed08a29c4094c873470f7eb09a31aa6b42fd",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/lgd-1972-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/lgd-1972-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-10-30T14:33:05.280Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/lgd-1972-vector-2026-12-15.pmtiles",
+        "sourceSha256": "589f5ea4748781863c8797f56a2823467c5329111db2174a34275f9d86213e8b"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/lgd-1972-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/lgd-1972-vector-area-ids-2026-12-15.labels.geojson",
+      "spatialIdProperty": "OBJECTID"
     },
     {
       "id": "lgd-1984-raster-image",
@@ -147894,7 +147895,7 @@
       "promoteId": "Name",
       "idProperty": "Name",
       "featureIndexUrl": "/render/metadata/feature-indexes/ni-1921-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-1921-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "ireland-before-1921-vector",
@@ -160292,7 +160293,7 @@
       },
       "promoteId": "civ_fid",
       "idProperty": "civ_fid",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-townlands-1844-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/ni-townlands-1844-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "ni-townlands-vector",
@@ -164957,7 +164958,7 @@
       "tiles": "/render/tiles/generated/nuts-3/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/nuts-3/metadata.json",
       "sourceLayer": "nuts_3",
-      "promoteId": "id",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -165014,9 +165015,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/nuts-3.fgb",
-      "sourceDatasetLayer": "nuts-3",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/nuts-3-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "nuts-3-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "NAME",
         "id",
@@ -165058,23 +165059,24 @@
         "pbfFiles": 756,
         "maxTileBytes": 13125
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/nuts-3/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/nuts-3-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/nuts-3-vector-test.pmtiles",
-        "bytes": 681814,
+        "localPath": "render/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
+        "bytes": 706040,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-08-23T00:43:28.687Z",
+        "generatedAt": "2026-12-15T13:59:23.627Z",
         "fallback": "/render/tiles/generated/nuts-3/{z}/{x}/{y}.pbf",
-        "sourceSha256": "f64f8e11beee184768254fe54e1d14492ca4ec7d052ebc0817ec8da0c2b164c1",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/nuts-3-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/nuts-3-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-23T00:45:11.808Z"
-      }
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/nuts-3-vector-2026-12-15.pmtiles",
+        "sourceSha256": "56d3eebb206893eefe81d4366ee1a59288e3d8cb3d545b018456ae3ae52e01f4"
+      },
+      "spatialIdProperty": "id",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/nuts-3-vector-area-ids-2026-12-15.labels.geojson"
     },
     {
       "id": "oa-2001-vector",
@@ -183006,7 +183008,7 @@
       "tiles": "/render/tiles/generated/pc-1920/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/pc-1920/metadata.json",
       "sourceLayer": "pc_1920",
-      "promoteId": "id",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -183096,9 +183098,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/pc-1920.fgb",
-      "sourceDatasetLayer": "pc-1920",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/pc-1920-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "pc-1920-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "Name",
         "id",
@@ -183144,25 +183146,25 @@
         "pbfFiles": 752,
         "maxTileBytes": 11545
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/pc-1920/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/pc-1920-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/pc-1920-vector-test.pmtiles",
-        "bytes": 544842,
+        "localPath": "render/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
+        "bytes": 554034,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T15:15:34.580Z",
+        "generatedAt": "2026-12-15T13:59:28.977Z",
         "fallback": "/render/tiles/generated/pc-1920/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1ce66ca725689d2e92bd47f93ca27127bca34ed9dc4e1513bcfa54919ddc665c",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/pc-1920-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/pc-1920-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T20:48:28.830Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/pc-1920-vector-2026-12-15.pmtiles",
+        "sourceSha256": "9ef2892287523c086a862eb7aff9c63bf18ce3f86404e07f8fa8188f64a11127"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/pc-1920-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1920-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1920-vector-area-ids-2026-12-15.labels.geojson",
+      "spatialIdProperty": "id"
     },
     {
       "id": "pc-1948-vector",
@@ -183836,7 +183838,7 @@
         "byteRangeVerifiedAt": "2026-10-31T18:38:14.836Z"
       },
       "featureIndexUrl": "/render/metadata/feature-indexes/pc-1995-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/pc-1995-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "pc-2008-vector",
@@ -188763,7 +188765,7 @@
       "promoteId": "Name",
       "idProperty": "Name",
       "featureIndexUrl": "/render/metadata/feature-indexes/roi-1938-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/roi-1938-vector-areas-2026-12-15.labels.geojson"
     },
     {
       "id": "roi-baronies-vector",
@@ -205594,7 +205596,7 @@
       "tiles": "/render/tiles/generated/stormont-1920-v2/{z}/{x}/{y}.pbf",
       "metadataUrl": "/render/tiles/generated/stormont-1920-v2/metadata.json",
       "sourceLayer": "stormont_1920_v2",
-      "promoteId": "id",
+      "promoteId": "area_id",
       "minzoom": 0,
       "maxzoom": 12,
       "bounds": [
@@ -205684,9 +205686,9 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/stormont-1920-v2.fgb",
-      "sourceDatasetLayer": "stormont-1920-v2",
-      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/stormont-1920-v2-area-ids-2026-12-15.fgb",
+      "sourceDatasetLayer": "stormont-1920-v2-area-ids-2026-12-15",
+      "idProperty": "area_id",
       "popupProperties": [
         "Name",
         "id",
@@ -205732,24 +205734,24 @@
         "pbfFiles": 752,
         "maxTileBytes": 11554
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
       "tilesFallback": "/render/tiles/generated/stormont-1920-v2/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
-        "bytes": 549272,
+        "localPath": "render/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
+        "url": "/render/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
+        "bytes": 558336,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-11-01T15:15:34.580Z",
+        "generatedAt": "2026-12-15T13:59:34.222Z",
         "fallback": "/render/tiles/generated/stormont-1920-v2/{z}/{x}/{y}.pbf",
-        "sourceSha256": "1ce66ca725689d2e92bd47f93ca27127bca34ed9dc4e1513bcfa54919ddc665c",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/stormont-1920-v2-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-11-01T20:48:28.830Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
+        "localUrl": "/render/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
+        "sourceSha256": "ca586fc72cac072e8241f4f0b619b50a8d7c84528646ca68de72019ceda0944e"
       },
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-v2-vector-2026-12-12.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-v2-vector-area-ids-2026-12-15.labels.geojson",
+      "spatialIdProperty": "id"
     },
     {
       "id": "stormont-1920-vector",
