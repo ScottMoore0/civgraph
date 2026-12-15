@@ -24,7 +24,9 @@ person is joined on evidence (journal_offices_evidence.resolve: a seat in the pe
 or one namesake only). Not taken, each listed in the report with its reason: conflicts, medium and low
 confidence, offices this import does not map (seats, clergy, UK offices, councils), persons Civgraph does not
 hold (no person id is created) or cannot place, and Irish government offices from 26 June 1997 (the
-Oireachtas records' years, ireland-governments.json). Re-running is idempotent: the stage-5 office facts'
+Oireachtas records' years, ireland-governments.json). PLACED joins by hand, on the evidence it names, persons the
+matcher could not place; LEADERSHIP places the party leadership changes the stage-5 party facts name only in their
+text on the party's leader office (w55-stage5, 15 Dec 2026). Re-running is idempotent: the stage-5 office facts'
 citations are taken off every tenure first and the file is written again.
 """
 import argparse
@@ -171,6 +173,83 @@ REGISTERED = {
                                   'Health and Social Services, Economic Development)'),
 }
 
+# persons the evidence matcher could not place (an Irish form of the name, a nickname, a hyphen, an independent,
+# a councillor), placed by hand on the evidence given (w55-stage5, 15 Dec 2026): fact id -> (person id, evidence)
+PLACED = {
+    '07907184.2011.571950#41': ('119411', 'the Fine Gael senator Paddy Burke (Seanad candidacies of the period), '
+                                          'Leas-Chathaoirleach of the Seanad 2007-11'),
+    '07907184.2011.571950#57': ('100500', 'the Green Party TD Paul Gogarty (Dublin Mid-West 2007), the only TD of the name'),
+    '07907184.2011.571950#67': ('103324', 'Jackie Healy-Rae, the independent TD for Kerry South (2007), the only TD of the name'),
+    '07907184.2014.937908#49': ('100486', 'Micheál Martin (printed Michael Martin), leader of Fianna Fáil from 2011'),
+    '07907184.2014.990959#43': ('101084', 'Christy Burke, the independent Dublin city councillor (2014 local election), '
+                                          'the only councillor of the name'),
+    '07907184.2015.1059973#10': ('15468', 'Gearóid Ó hEára, the Sinn Féin Belfast councillor (candidacies 1989-2015), '
+                                          'a political member of the Board'),
+    '07907184.2015.1059973#186': ('57442', 'William Hay, the Speaker (DUP MLA for Foyle), who chaired the Business Committee'),
+    '07907184.2017.1395203#114': ('101205', 'Michael Healy-Rae, the independent TD for Kerry (2016), the only TD of the name'),
+    '07907184.2018.1507700#170': ('101205', 'Michael Healy-Rae, the independent TD for Kerry (2016), the only TD of the name'),
+    '07907184.2018.1507700#174': ('100775', 'Róisín Shortall, the Social Democrats TD for Dublin North-West (2016), '
+                                            'the only TD of the name'),
+    '07907184.2019.1594623#122': ('96241', 'John Blair, the Alliance MLA for South Antrim (2017), a political member of the Board'),
+    '07907184.2017.1395203#123': ('100652', 'Caitríona Ní Chonghaile is the Irish form of Catherine Connolly, TD for Galway West '
+                                            '(2016), who chaired the joint committee from 2016 (committee debate records)'),
+    '07907184.2018.1507700#179': ('100652', 'Caitríona Ní Chonghaile is the Irish form of Catherine Connolly, TD for Galway West '
+                                            '(2016), who chaired the joint committee from 2016 (committee debate records)'),
+    '0790718042000336172#10': ('100645', 'Billy Timmins (printed Bill), the Fine Gael TD for Wicklow (1997-2007), '
+                                         'the only Fine Gael TD of the surname'),
+}
+
+# Party leadership changes the stage-5 party facts give, naming the leader only in the text (the party-events
+# step lists them), placed on the party's leader office (w55-stage5, 15 Dec 2026). fact id -> [(what, office id,
+# person id, date, began/ended)]: 'C' cites the tenure (held or of this import) the date falls in; 'S' and 'E' give a
+# start or an end: on a tenure of this import they set it, on a held tenure they are only cited (a held date is
+# never changed here), and with no tenure a new one is written; 'P' shows the person in post on the date.
+LEADERSHIP = {
+    '00344890308523225#5': [('C', 'fine-gael-leader', '101212', '2002', None), ('C', 'fine-gael-leader', '101112', '2002', None)],
+    '00344890308523225#7': [('C', 'irish-labour-leader', '102097', '2002', None), ('C', 'irish-labour-leader', '101230', '2002', None),
+                            ('S', 'irish-labour-deputy-leader', '101979', '2002', 'elected')],
+    '00344893.2011.596450#10': [('C', 'fianna-fail-leader', '103125', '2011-01-22', None), ('C', 'fianna-fail-leader', '100486', '2011-01', None)],
+    '00344893.2015.1061043#32': [('C', 'irish-labour-leader', '101865', '2014-05', None)],
+    '0261-3794%2882%2990225-6#12': [('C', 'irish-labour-leader', '112791', '1981-06', None), ('C', 'irish-labour-leader', '102023', '1981-06', None)],
+    '0261-3794%2882%2990225-6#20': [('C', 'fianna-fail-leader', '100435', '1982-02-25', None)],
+    '0261-3794%2883%2990061-6#16': [('C', 'irish-labour-leader', '102023', '1982-10', None), ('C', 'irish-labour-leader', '109067', '1982-10', None)],
+    '0261-3794%2887%2990024-2#17': [('C', 'fine-gael-leader', '109291', '1987-03', None), ('C', 'fine-gael-leader', '103082', '1987-03', None)],
+    '0261-3794%2891%2990047-v#8': [('C', 'fine-gael-leader', '103082', '1990-11', None)],
+    '0790718042000311033#44': [('C', 'uup-leader', '84615', '2004-03-27', None)],
+    '07907180701527292#47': [('S', 'pup-leader', '95738', '2007', None)],
+    '07907180701768029#6': [('C', 'progressive-democrats-leader', '103522', '2006-09', None)],
+    '07907184.2011.571950#82': [('C', 'fine-gael-leader', '101112', '2010-06-17', None)],
+    '07907184.2011.571954#32': [('P', 'sdlp-leader', '97762', '2010', None)],
+    '07907184.2012.675169#376': [('S', 'pup-leader', '101355', '2011-10-15', 'elected')],
+    '07907184.2012.675169#377': [('S', 'sdlp-leader', '76322', '2011-11-05', 'elected'), ('E', 'sdlp-leader', '97762', '2011-11-05', None)],
+    '07907184.2012.675170#7': [('C', 'fianna-fail-leader', '103125', '2011-01-18', None)],
+    '07907184.2012.675170#8': [('C', 'fianna-fail-leader', '103125', '2011-01-22', None), ('C', 'fianna-fail-leader', '100486', '2011-01', None)],
+    '07907184.2012.675172#37': [('S', 'uup-leader', '92128', '2010-09', None)],
+    '07907184.2012.675172#38': [('S', 'sdlp-leader', '97762', '2010', None)],
+    '07907184.2012.675172#40': [('E', 'pup-leader', '91884', '2011-06', 'resigned')],
+    '07907184.2014.990959#40': [('C', 'irish-labour-leader', '101865', '2014-05', None), ('C', 'irish-labour-leader', '100702', '2014', None)],
+    '07907184.2016.1255202#30': [('P', 'dup-leader', '57642', '2016-01', None)],
+    '07907184.2016.1255202#31': [('S', 'uup-leader', '31065', '2012-03', None), ('E', 'uup-leader', '92128', '2012-03', None)],
+    '07907184.2016.1255202#32': [('S', 'sdlp-leader', '24256', '2015-11', None), ('E', 'sdlp-leader', '76322', '2015-11', None)],
+    '07907184.2017.1375712#296': [('S', 'alliance-leader', '51102', '2016-10-26', None)],
+    '07907184.2018.1507700#158': [('C', 'fine-gael-leader', '101178', '2017-06', None), ('C', 'fine-gael-leader', '101112', '2017-06', None)],
+    '07907184.2019.1594623#149': [('C', 'sinn-fein-president', '100204', '2018-02-10', None), ('C', 'sinn-fein-president', '27771', '2018-02-10', None)],
+    '07907184.2021.1938360#72': [('S', 'irish-labour-leader', '100637', '2020-04-03', 'elected')],
+    '07907184.2021.1938360#73': [('P', 'green-ie-leader', '100443', '2020-07-23', None)],
+    '07907189808406588#13': [('C', 'irish-labour-leader', '102097', '1997', None)],
+    '07907189808406589#19': [('C', 'irish-labour-leader', '109067', '1997-11', None)],
+    '1364298042000232211#233': [('S', 'pup-leader', '43118', '2002-04', 'elected')],
+    '13689880308413085#7': [('C', 'fine-gael-leader', '103373', '2001-01', None), ('C', 'fine-gael-leader', '101212', '2001', None)],
+    's0261-3794%2803%2900037-4#10': [('C', 'fine-gael-leader', '103373', '2001', None), ('C', 'fine-gael-leader', '101212', '2001', None)],
+    's0261-3794%2803%2900037-4#12': [('C', 'irish-labour-leader', '102097', '2002', None), ('C', 'irish-labour-leader', '101230', '2002', None)],
+    'j.electstud.2011.10.010#12': [('C', 'fine-gael-leader', '101112', '2010-06', None)],
+    'j.electstud.2011.10.010#5': [('C', 'fianna-fail-leader', '103114', '2008-05', None), ('C', 'fianna-fail-leader', '103125', '2008-05', None)],
+    'j.electstud.2011.10.010#6': [('C', 'fianna-fail-leader', '103125', '2011-01-22', None), ('C', 'fianna-fail-leader', '100486', '2011-01', None)],
+    'pa%2Fgsv031#16': [('S', 'uup-leader', '31065', '2012', None)],
+}
+LEADERSHIP_MATCHED = ('the party leader the article names (in its account of the party), joined to the one person Civgraph holds '
+                      'of that name who stood for the party in the period')
+
 
 # one committee printed several ways (folded, apostrophes dropped) -> the name used
 COMMITTEE_NAMES = {
@@ -305,7 +384,7 @@ def main():
         if c['fact_type'] == 'office_holding':
             rows.append(dict(facts[c['fact_id']], status=c['final_status'] or c['status'], verdict=c['verdict'], reason=c['reason'],
                              listed=c['civgraph_person']))
-    mine_facts = {r['fact_id'] for r in rows}
+    mine_facts = {r['fact_id'] for r in rows} | set(LEADERSHIP)
     cites = Citations(a.catalogue)
 
     def cite(fids):
@@ -378,6 +457,9 @@ def main():
         if extra and oid not in have_off:
             NEW_OFFICES.setdefault(oid, extra)
         party = fold(f['party'])
+        if f['fact_id'] in PLACED:   # one group per placed person, however the name and party are printed
+            groups[(oid, 'person ' + PLACED[f['fact_id']][0], '', scope)].append(f)
+            continue
         groups[(oid, fold(f['person']), party, scope)].append(f)
 
     # ---- 2. new facts: joined to a person on evidence, then tenures
@@ -390,7 +472,10 @@ def main():
             for f in gf:
                 note(f, "not taken: after 26 June 1997, the Oireachtas records' years (ireland-governments.json)")
             continue
-        if scope == 'nio':
+        placed = next((PLACED[f['fact_id']] for f in gf if f['fact_id'] in PLACED), None)
+        if placed:
+            pid, how = placed
+        elif scope == 'nio':
             got = REGISTERED.get(pkey)
             if not got:
                 for f in gf:
@@ -413,7 +498,8 @@ def main():
                 continue
             how = (f'{verdict}; ' if verdict != 'clear' else '') + how.replace('stage-3', 'stage-5')
         oir = next((o.split(':', 1)[1] for o in (rec.person(pid) or {}).get('official', []) if o.startswith('oireachtas:')), None)
-        matched = (f'name, party and membership in the period (Oireachtas member code {oir}); {how}' if oir
+        matched = (f'placed by hand (w55-stage5): {how}' if placed
+                   else f'name, party and membership in the period (Oireachtas member code {oir}); {how}' if oir
                    else f'name, party and membership in the period (the seats the records hold for the person); {how}' if scope != 'nio'
                    else how)
         gfacts = [{**f, 'note': f['note'] or ''} for f in gf]
@@ -458,6 +544,9 @@ def main():
         for f in gf:
             if f['fact_id'] not in done:
                 note(f, 'not taken: no date the tenure can rest on')
+
+    # ---- 2b. party leadership changes named in the text of the party facts (LEADERSHIP)
+    leadership(facts, held_by_key, new, taken, cite, add_cites, report, have_off)
 
     # ---- 3. report and write
     for t in new:
@@ -529,6 +618,85 @@ def generated_ids(o):
     if re.match(r'^(fianna-fail|fine-gael|irish-labour|sinn-fein)-spokesperson-', o['id']) and o.get('note') == "A member of the party's front bench in opposition.":
         return {o['id']}
     return set()
+
+
+def leadership(facts, held_by_key, new, taken, cite, add_cites, report, have_off):
+    """LEADERSHIP's start, end, in-post and cite entries, in date order, on the held tenures and this import's."""
+    def contains(t, date):
+        return pad(t['start'] or t.get('startBy')) <= pad(date, True) and pad(date) <= pad(t['end'], True)
+
+    def say(fid, oid, pid, result, target=''):
+        f = facts[fid]
+        report.append({'fact': fid, 'status': 'new', 'confidence': f['confidence'], 'person': pid, 'office': oid,
+                       'date': f['date'] or f['year'], 'result': result, 'target': target})
+
+    order = {'E': 0, 'S': 1, 'P': 2, 'C': 2}
+    ops = sorted(((pad(d), order[w], fid, w, oid, pid, d, how) for fid, entries in LEADERSHIP.items()
+                  for w, oid, pid, d, how in entries), key=lambda x: x[:3])
+    for _, _, fid, what, oid, pid, date, how in ops:
+        if oid not in have_off:
+            sys.exit(f'FAIL: no office {oid} (LEADERSHIP {fid})')
+        mine = [t for t in new if t['officeId'] == oid and t['personId'] == pid]
+        held = held_by_key.get((oid, pid), [])
+        cands = held + mine
+        if what in ('C', 'P'):
+            hit = [t for t in cands if contains(t, date)]
+            if hit:
+                add_cites(hit[0], [fid])
+                say(fid, oid, pid, 'agrees: party leadership, cited on the ' + ('held tenure' if hit[0] in held else 'tenure of this import'), hit[0]['id'])
+                continue
+            if what == 'C':
+                say(fid, oid, pid, 'listed: party leadership: no tenure of the office held for the person at the date')
+                continue
+            t = new_leader(oid, pid, start_by=date, citations=cite([fid]))
+        elif what == 'S':
+            same = [t for t in cands if t['start'] and (t['start'].startswith(date) or date.startswith(t['start']))]
+            later = [t for t in cands if not t['start'] and t.get('startBy') and pad(t['startBy'], True) >= pad(date)
+                     and (not t['end'] or pad(t['end'], True) >= pad(date))]
+            hit = (same or later)[:1]
+            if hit and hit[0] in mine:
+                t = hit[0]
+                if not t['start'] or len(date) > len(t['start']):
+                    t['start'], t['startPrecision'], t['began'] = date, precision(date), how or t['began']
+                    t.pop('startBy', None)
+                add_cites(t, [fid])
+                say(fid, oid, pid, 'added: party leadership, the start of a tenure of this import', t['id'])
+                continue
+            if hit:
+                add_cites(hit[0], [fid])
+                say(fid, oid, pid, 'agrees: party leadership, cited on the held tenure (its start is not changed)', hit[0]['id'])
+                continue
+            t = new_leader(oid, pid, start=date, began=how, citations=cite([fid]))
+        else:
+            same = [t for t in cands if t['end'] and (t['end'].startswith(date) or date.startswith(t['end']))]
+            open_ = [t for t in cands if not t['end'] and pad(t['start'] or t.get('startBy')) <= pad(date, True)]
+            hit = (same or open_)[:1]
+            if hit and hit[0] in mine:
+                t = hit[0]
+                if not t['end'] or len(date) > len(t['end']):
+                    t['end'], t['endPrecision'], t['ended'] = date, precision(date), how
+                    t.pop('stillInPostOn', None)
+                add_cites(t, [fid])
+                say(fid, oid, pid, 'added: party leadership, the end of a tenure of this import', t['id'])
+                continue
+            if hit:
+                add_cites(hit[0], [fid])
+                say(fid, oid, pid, 'agrees: party leadership, cited on the held tenure (its end is not changed)', hit[0]['id'])
+                continue
+            t = new_leader(oid, pid, end=date, ended=how, citations=cite([fid]))
+        t['id'] = tenure_id(t, taken)
+        new.append(t)
+        say(fid, oid, pid, 'added: party leadership, a new tenure', t['id'])
+
+
+def new_leader(oid, pid, start=None, end=None, start_by=None, began=None, ended=None, citations=()):
+    t = {'id': None, 'personId': pid, 'officeId': oid, 'start': start, 'startPrecision': precision(start),
+         'end': end, 'endPrecision': precision(end), 'began': began if start else None, 'ended': ended if end else None}
+    if start_by:
+        t['startBy'] = start_by
+    t['matchedBy'] = LEADERSHIP_MATCHED
+    t['citations'] = list(citations)
+    return t
 
 
 def inside_open(h, t):
