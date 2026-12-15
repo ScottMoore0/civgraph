@@ -51,6 +51,7 @@ OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
 TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
 AFFIL_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'affiliations.json')
 OUT_TENURES = 'journal-parties.json'
+LATER_STEP_TENURES = {'journal-stage5.json'}   # written by journal-stage5-offices, which runs after this step
 
 C = '07907184.2010.518695#'     # Coakley, 'The Rise and Fall of Minor Parties in Ireland', IPS 25(4) (2010), appendix
 LAB = 'irish-labour'
@@ -803,7 +804,10 @@ def main():
         row['matchedBy'] = f"name, party and the period ({t['how']}); named in the sources cited"
         row['citations'] = web(t['web'])
         row['id'] = tenure_key(row)
-        if any(h['personId'] == row['personId'] and h['officeId'] == row['officeId'] for h in held_tenures.values()):
+        # journal-stage5-offices runs after this step and cites a tenure this step holds instead of adding its own,
+        # so its file's tenure of the same person and office (from its last run) is no clash
+        if any(h['personId'] == row['personId'] and h['officeId'] == row['officeId']
+               for name, doc in tenure_docs.items() if name not in LATER_STEP_TENURES for h in doc['tenures']):
             sys.exit(f"FAIL: {row['id']} beside a held tenure")
         new_tenures.append(row)
         researched.append(row['id'])

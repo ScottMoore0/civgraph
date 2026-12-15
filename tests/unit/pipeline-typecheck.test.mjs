@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { REPO_ROOT } from '../../scripts/lib/typecheck.mjs';
@@ -114,15 +114,18 @@ test('no type-check suppressions in the tools and thumbnail scripts', () => {
   assert.deepEqual(found, []);
 });
 
-// scripts/build and scripts/check/rules join tsconfig.pipeline.json file by file as each is typed
+// scripts/build and scripts/check/rules joined tsconfig.pipeline.json file by file as each was typed
 // (stream rf9-build-types, 12 Nov 2026); tests/records/d1-shim.mjs joined tsconfig.records.json.
-// A typed file stays listed: the list only grows until each folder is listed whole.
-const TYPED_BUILD_AND_RULES = config.include.filter((/** @type {string} */ entry) => /^scripts\/(build|check\/rules)\//.test(entry));
+// Since 15 Dec 2026 (stream w55-rf-t2a) the config names whole folders (scripts/build, scripts/check,
+// scripts/lib), so a new file there is checked without being listed; the tests below hold the files
+// the config resolves to, not its include entries.
+const PIPELINE_FILES = await checkedFiles('tsconfig.pipeline.json');
+const TYPED_BUILD_AND_RULES = PIPELINE_FILES.filter((f) => /^scripts\/(build|check\/rules)\//.test(f));
 
 test('the typed scripts/build and scripts/check/rules files stay in tsconfig.pipeline.json', () => {
-  assert.ok(TYPED_BUILD_AND_RULES.length >= 63, `${TYPED_BUILD_AND_RULES.length} build and check-rule files listed; fewer than the 63 typed on 12 Nov 2026`);
+  assert.ok(TYPED_BUILD_AND_RULES.length >= 63, `${TYPED_BUILD_AND_RULES.length} build and check-rule files checked; fewer than the 63 typed on 12 Nov 2026`);
   for (const entry of ['scripts/build/site.mjs', 'scripts/build/shell-assets.mjs', 'scripts/build/app-bundle.mjs', 'scripts/build/build-sitemap.mjs', 'scripts/build/build-site-stats.mjs', 'scripts/build/corpus-index.mjs']) {
-    assert.ok(config.include.includes(entry), entry);
+    assert.ok(PIPELINE_FILES.includes(entry), entry);
   }
   const records = JSON.parse(readFileSync(path.join(REPO_ROOT, 'config', 'tsconfig.records.json'), 'utf8').replaceAll('"../', '"'));
   assert.ok(records.include.includes('tests/records/d1-shim.mjs'), 'tests/records/d1-shim.mjs');
@@ -150,7 +153,7 @@ test('no type-check suppressions in scripts/build, scripts/check/rules or the D1
 // same full-strict options).
 const playwright = JSON.parse(readFileSync(path.join(REPO_ROOT, 'config', 'tsconfig.pipeline-playwright.json'), 'utf8').replaceAll('"../', '"'));
 
-test('every scripts/build and scripts/check/rules file is in a strict pipeline config', () => {
+test('every scripts/build and scripts/check/rules file is in a strict pipeline config', async () => {
   /** @type {string[]} */
   const files = [];
   const walk = (/** @type {string} */ dir) => {
@@ -162,11 +165,39 @@ test('every scripts/build and scripts/check/rules file is in a strict pipeline c
   };
   walk('scripts/build');
   walk('scripts/check/rules');
-  const listed = new Set([...config.include, ...playwright.include]);
-  assert.deepEqual(files.filter((f) => !listed.has(f)), [], 'a new scripts/build or scripts/check/rules file joins tsconfig.pipeline.json (or tsconfig.pipeline-playwright.json if its page callbacks need the DOM)');
+  const listed = new Set([...PIPELINE_FILES, ...(await checkedFiles('tsconfig.pipeline-playwright.json'))]);
+  assert.deepEqual(notIgnored(files).filter((f) => !listed.has(f)), [], 'a scripts/build or scripts/check/rules file is in tsconfig.pipeline.json (or tsconfig.pipeline-playwright.json if its page callbacks need the DOM)');
   // 109 typed on 13 Nov 2026, less the 14 catalogue taxonomy scripts deleted with the
   // catalogue preview on 28 Nov 2026 (deleted, not untyped).
-  assert.ok(TYPED_BUILD_AND_RULES.length >= 109 - 14, `${TYPED_BUILD_AND_RULES.length} build and check-rule files listed in tsconfig.pipeline.json; fewer than the 109 typed on 13 Nov 2026 less the 14 deleted on 28 Nov 2026`);
+  assert.ok(TYPED_BUILD_AND_RULES.length >= 109 - 14, `${TYPED_BUILD_AND_RULES.length} build and check-rule files checked by tsconfig.pipeline.json; fewer than the 109 typed on 13 Nov 2026 less the 14 deleted on 28 Nov 2026`);
+});
+
+// Stream w55-rf-t2a (15 Dec 2026): the pipeline configs name folders, not files, so a new script
+// joins on its own. Every script under these folders is checked by a strict pipeline config, but
+// for the ones tsconfig.pipeline.json excludes, each named there with its reason: the Playwright
+// scripts (checked by tsconfig.pipeline-playwright.json, with the DOM library) and
+// scripts/check/acceptance.mjs (held by stream w55-rf-t1, which is adding measures to it; it joins
+// once that lands). The exclusions may only shrink.
+const PIPELINE_FOLDERS = ['scripts/build', 'scripts/check', 'scripts/lib', 'scripts/publish', 'scripts/i18n', 'scripts/maps', 'scripts/dev'];
+const PIPELINE_GLOBS = ['scripts/build/**/*.mjs', 'scripts/check/**/*.mjs', 'scripts/lib/**/*.mjs', ...FOLDERS.map((f) => `${f}/**/*.mjs`)];
+const NOT_YET_TYPED = ['scripts/check/acceptance.mjs'];
+
+test('every pipeline script is checked: tsconfig.pipeline.json names whole folders', async () => {
+  for (const glob of PIPELINE_GLOBS) assert.ok(config.include.includes(glob), `tsconfig.pipeline.json include names ${glob}`);
+  const checked = new Set([...PIPELINE_FILES, ...(await checkedFiles('tsconfig.pipeline-playwright.json')), ...(await checkedFiles('tsconfig.pipeline-strict.json'))]);
+  const scripts = notIgnored(PIPELINE_FOLDERS.flatMap(scriptsOf).filter((f) => f.endsWith('.mjs')));
+  assert.deepEqual(scripts.filter((f) => !checked.has(f) && !NOT_YET_TYPED.includes(f)), [], 'a pipeline script left every strict pipeline config');
+  const excluded = (config.exclude || []).filter((/** @type {string} */ p) => !p.startsWith('scripts/check/browser/') && !playwright.include.includes(p));
+  assert.deepEqual(excluded, NOT_YET_TYPED, 'tsconfig.pipeline.json excludes only the Playwright scripts and the files not yet typed');
+  for (const rel of NOT_YET_TYPED) assert.ok(existsSync(path.join(REPO_ROOT, rel)), `${rel} is gone: take it off NOT_YET_TYPED and tsconfig.pipeline.json exclude`);
+});
+
+// The root's two configs and the pipeline's browser checks joined on 15 Dec 2026 (stream w55-rf-t2a).
+test('the root configs and the browser checks are checked under strict', async () => {
+  const strict = await checkedFiles('tsconfig.pipeline-strict.json');
+  for (const rel of ['eslint.config.mjs', 'config/playwright.config.cjs']) assert.ok(strict.includes(rel), `${rel} is in tsconfig.pipeline-strict.json`);
+  const browser = await checkedFiles('tsconfig.pipeline-playwright.json');
+  for (const rel of ['scripts/check/browser/cold-load.mjs', 'scripts/check/browser/mobile-performance.mjs', 'scripts/check/browser/shell-visual.mjs']) assert.ok(browser.includes(rel), `${rel} is in tsconfig.pipeline-playwright.json`);
 });
 
 test('tsconfig.pipeline-playwright.json keeps the pipeline options under full strict, with the DOM library', () => {

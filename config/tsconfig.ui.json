@@ -11,10 +11,12 @@
     "Full `strict` here too since 12 Nov 2026 (stream rf8-types: strictPropertyInitialization and strictBuiltinIteratorReturn,",
     "the two flags it lacked, found nothing), so every file of this check, browse.js among them, checks under strict.",
     "noUncheckedIndexedAccess since 19 Nov 2026 (stream w19-refactor-now): an index read is T | undefined; the fixes are JSDoc casts to the type the read had before, and words.js's year spans name their arrays once.",
-    "rootDirs: site/ is the served root, so a served-URL relative import in site/ (../../packages/types/) resolves from the repository root (8 Nov 2026)."
+    "rootDirs: site/ is the served root, so a served-URL relative import in site/ (../../packages/types/) resolves from the repository root (8 Nov 2026).",
+    "The Home and About pages' classic scripts (site/assets/pages/js/, not the vendored GSAP files), the shared header's script (site/assets/site/site-chrome.js) and the served-path shims (site/pkg/, site/assets/ui/state/machine.js) joined on 15 Dec 2026 (stream w55-rf-t2a). site-page-globals.d.ts declares the page globals those classic scripts share (GSAP, ScrollTrigger, window.civgraphAnimateMenu); paths maps a classic script's import('/pkg/...') to the site/pkg/ shims, as the dev servers and the dist build serve it. The service workers need the WebWorker library instead of the DOM's, so tsconfig.service-workers.json checks them."
   ],
   "compilerOptions": {
     "rootDirs": ["..", "../site"],
+    "paths": { "/pkg/*": ["../site/pkg/*"] },
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
@@ -101,6 +103,7 @@
     "../site/apps/proni-search/state-machines.js",
     "../site/apps/proni-search/url-state.js",
     "../packages/ui/src/templates/proni/record-view.js",
+    "../packages/ui/search-app/catalogue-search.js",
     "../packages/ui/search-app/catalogue-views.js",
     "../packages/ui/search-app/controller.js",
     "../packages/ui/search-app/state-machines.js",
@@ -116,6 +119,17 @@
     "../packages/ui/assets/gallery/gallery.js",
     "../packages/ui/assets/gallery/stv-viewer-specimen.js",
     "../packages/ui/assets/state/*.js",
-    "../site/assets/i18n/i18n.js"
+    "../site/assets/i18n/i18n.js",
+    "../site/assets/pages/js/00-legacy-map-links.js",
+    "../site/assets/pages/js/04-constellation.js",
+    "../site/assets/pages/js/06-fallback-shell.js",
+    "../site/assets/pages/js/07-fallback-stats.js",
+    "../site/assets/pages/js/08-fallback-reveal.js",
+    "../site/assets/pages/js/09-animations.js",
+    "../site/assets/site/site-chrome.js",
+    "../site/assets/ui/state/machine.js",
+    "../site/pkg/**/*.js",
+    "../site/pkg/**/*.mjs",
+    "./site-page-globals.d.ts"
   ]
 }

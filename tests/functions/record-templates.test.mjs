@@ -255,6 +255,22 @@ test('election: infobox, previous and next of the same body, result, constituenc
   assert.ok(render(electionBody(ELECTION_PAGE)).includes('<dt>Body</dt><dd>Dáil Éireann</dd>'));
 });
 
+// The 1996 Forum's regional list is the whole electorate again (w55-carried): the infobox showed
+// 2,332,212, twice the 1,166,106 of its 18 constituencies.
+test("election: the 1996 Forum's electorate counts its regional list once", () => {
+  const forum = {
+    ...ELECTION_PAGE,
+    election: { ...ELECTION, key: 'northern-ireland-forum-for-political-dialogue__1996-05-30', slug: 'northern-ireland-forum-for-political-dialogue-1996-05-30', votingSystem: 'party-list-dhondt' },
+    contests: [
+      { seq: 1, name: 'Belfast East', slug: 'belfast-east', seatsTotal: 5, electorate: 62161, turnoutPct: 61.81, winnerName: '5 elected', winnerParty: 'DUP' },
+      { seq: 2, name: 'Upper Bann', slug: 'upper-bann', seatsTotal: 5, electorate: 70000, turnoutPct: 60, winnerName: '5 elected', winnerParty: 'UUP' },
+      { seq: 3, name: 'Northern Ireland', slug: 'regional-list', seatsTotal: 20, electorate: 132161, turnoutPct: 60.9, winnerName: '20 elected', winnerParty: 'UUP' },
+    ],
+    card: { ...ELECTION_PAGE.card, totals: { seats: 30, validPoll: 80000 } },
+  };
+  assert.match(render(electionBody(forum)), /<dt>Electorate<\/dt><dd>132,161<\/dd>/);
+});
+
 const CONTEST_PAGE = {
   kind: /** @type {const} */ ('contest'),
   election: ELECTION,

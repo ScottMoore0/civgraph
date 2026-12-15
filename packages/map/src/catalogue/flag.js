@@ -1,3 +1,5 @@
+import { fetchCataloguePaneCore } from '../api-client.mjs';
+
 /**
  * Whether the rebuilt catalogue (packages/map/src/catalogue/) replaces the classic pane. It is the site's
  * catalogue since 2026-10-12 (civgraph.net/maps): only the archived classic page
@@ -46,16 +48,15 @@ export const initialCatalogueRoute = () => INITIAL;
 // The first load is the pane without its contest index (a third of the whole, read only by
 // search); the index comes from CATALOGUE_CONTESTS_URL on the first search. ?view=pane still
 // answers the whole document.
-export const CATALOGUE_DATA_URL = '/_api/catalogue?view=pane-core';
-export const CATALOGUE_CONTESTS_URL = '/_api/catalogue?view=contests';
-// The maps' own descriptions and the rows' source lists: asked for when a map's Details page
-// first opens (CatalogueNext.ensureMapAbout), never by the first load.
-export const CATALOGUE_MAP_ABOUT_URL = '/_api/catalogue?view=map-about';
+// The maps' own descriptions and the rows' source lists (CATALOGUE_MAP_ABOUT_URL): asked for when a
+// map's Details page first opens (CatalogueNext.ensureMapAbout), never by the first load.
+// The addresses are the API client's (packages/map/src/api-client.mjs), named here as before.
+export { CATALOGUE_PANE_CORE_URL as CATALOGUE_DATA_URL, CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL } from '../api-client.mjs';
 /** @type {Promise<Response> | null} */
 let prefetched = null;
 export function prefetchCatalogueData() {
   if (!prefetched && catalogueNextRequested() && typeof fetch === 'function') {
-    prefetched = fetch(CATALOGUE_DATA_URL, { cache: 'no-cache' });
+    prefetched = fetchCataloguePaneCore();
     prefetched.catch(() => {});
   }
   return prefetched;
@@ -63,5 +64,5 @@ export function prefetchCatalogueData() {
 export function takeCatalogueData() {
   const p = prefetched;
   prefetched = null;
-  return p || fetch(CATALOGUE_DATA_URL, { cache: 'no-cache' });
+  return p || fetchCataloguePaneCore();
 }

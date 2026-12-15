@@ -6,6 +6,7 @@
  * election-poll-totals.test.mjs.
  */
 import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { isRegionalListPool } from './election-domain.mjs';
 import { electionPoll, paperIsOneVote } from './turnout.mjs';
 import { contestPollStatus } from './unopposed.mjs';
 
@@ -38,11 +39,21 @@ export function papersAreVotes(results) {
 }
 
 /**
+ * The contests whose ballots are counted: all but the 1996 Forum's regional pool, whose list
+ * votes are the constituencies' ballots again (its electorate and poll are theirs, summed).
+ * @param {Array<ContestRecord | null | undefined>} results
+ * @returns {Array<ContestRecord | null | undefined>}
+ */
+export function pollCountedResults(results) {
+  return results.filter((result) => !isRegionalListPool(result));
+}
+
+/**
  * @param {Array<ContestRecord | null | undefined>} results
  * @returns {import('./turnout.mjs').ElectionPoll}
  */
 export function pollOfResults(results) {
-  return electionPoll(results.map((result) => {
+  return electionPoll(pollCountedResults(results).map((result) => {
     const candidates = Array.isArray(result?.['candidates']) ? result['candidates'] : [];
     const seats = Number(result?.['seatsTotal']) || 0;
     // No more candidates on file than seats: the losers' votes are missing from the valid poll.
@@ -62,15 +73,23 @@ export function pollOfResults(results) {
  * An election's overall totals (a bundle's mainLikeTotals) with the poll figures of its corrected
  * contests: the raw files' sums leave out the count sheets and the fixes laid over them. The raw
  * totals stand where no contest has votes (a recall petition, unopposed returns) or they give no
- * valid poll (the 1996 Forum, whose regional list counts the same ballots again).
- * @template {{ validPoll: number, totalPoll: number | null, totalElectorate: number | null, totalSpoiled: number | null }} T
+ * valid poll, except for the 1996 Forum: its raw files are party lists with no count rows, so they
+ * give none, and its figures are its constituencies' with the regional pool counted once
+ * (pollCountedResults). Its seats are then its contests' too, the pool's 20 included: the raw sums
+ * gave the Forum 0 seats and no votes (w55-carried).
+ * @template {{ validPoll: number, totalPoll: number | null, totalElectorate: number | null, totalSpoiled: number | null, totalSeats?: number }} T
  * @param {T} totals
  * @param {Array<ContestRecord | null | undefined>} results
  * @returns {T}
  */
 export function withCompletePoll(totals, results) {
-  const validPoll = results.reduce((sum, r) => sum + validVotes(r), 0);
-  if (!(totals.validPoll > 0) || !validPoll) return totals;
-  const poll = pollOfResults(results);
-  return { ...totals, validPoll, totalPoll: poll.totalPoll, totalElectorate: poll.electorate, totalSpoiled: poll.spoiled };
+  const counted = pollCountedResults(results);
+  const pooled = counted.length < results.length;
+  const validPoll = counted.reduce((sum, r) => sum + validVotes(r), 0);
+  if ((!(totals.validPoll > 0) && !pooled) || !validPoll) return totals;
+  const poll = pollOfResults(counted);
+  const seats = pooled && !(Number(totals.totalSeats) > 0)
+    ? { totalSeats: results.reduce((sum, r) => sum + (Number(r?.['seatsTotal']) || 0), 0) }
+    : {};
+  return { ...totals, validPoll, totalPoll: poll.totalPoll, totalElectorate: poll.electorate, totalSpoiled: poll.spoiled, ...seats };
 }

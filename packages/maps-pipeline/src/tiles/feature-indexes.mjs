@@ -234,10 +234,11 @@ function repairFeatureIndexProperties(layer, props = {}) {
   };
 }
 
-/** @param {Props} [props] */
+/** Names per the Schedule to S.R. & O. (N.I.) 1973 No. 94 (OBJECTID 209 = Area C: Killyman, Moy, Benburb, Aughnacloy, Caledon).
+ * @param {Props} [props] */
 function deas1972RepairedName(props = {}) {
   if (isBlank(props['NAME']) && nearly(props['Area_SqKM'], 13.1719213882566)) return 'ARMAGH AREA D';
-  if (String(props['OBJECTID'] ?? '').trim() === '1624' && normalizeText(props['NAME']) === 'DUNGANNON AREA D') return 'DUNGANNON AREA C';
+  if (String(props['OBJECTID'] ?? '').trim() === '209' && normalizeText(props['NAME']) === 'DUNGANNON AREA D') return 'DUNGANNON AREA C';
   if (isBlank(props['NAME']) && nearly(props['Area_SqKM'], 8.44105398081151)) return 'LIMAVADY AREA C';
   return '';
 }

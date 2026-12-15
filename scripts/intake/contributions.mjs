@@ -60,6 +60,20 @@ const CATALOGUE = 'data/database/maps.json';
 const KV_BINDING = 'CIVGRAPH_CONTRIBUTION_QUEUE';
 
 /**
+ * The parts of the queue and the catalogue this script reads and writes.
+ * @typedef {{ kind?: string, entityType?: string, entityId?: string, submittedBy?: string, status?: string }} SubmissionMetadata
+ *   a queue key's KV metadata (decide.js and --mark-applied keep it in step with the record)
+ * @typedef {{ name: string, metadata?: SubmissionMetadata }} QueueKey
+ * @typedef {{ id: string, kind: string, status: string, entityType?: string, entityId?: string, submittedBy?: string,
+ *   patch?: Record<string, unknown>, decisions?: unknown[] }} Submission
+ * @typedef {Record<string, unknown> & { id?: string, hidden?: unknown }} CatalogueRecord  a maps.json record
+ * @typedef {{ maps?: CatalogueRecord[] }} Catalogue
+ * @typedef {{ field: string, before: unknown, after: unknown }} PlannedChange
+ * @typedef {{ record: CatalogueRecord, changes: PlannedChange[] }} ReadyPlan
+ * @typedef {{ error: string, record?: undefined, changes?: undefined } | (ReadyPlan & { error?: undefined })} Plan
+ */
+
+/**
  * The only legal status transitions.
  *
  * Exported and pure so the offline schema test can assert them without a queue,
@@ -71,9 +85,11 @@ const KV_BINDING = 'CIVGRAPH_CONTRIBUTION_QUEUE';
 export const TERMINAL_STATUS = 'applied';
 // The full table (pending-review, approved, rejected, applied) is CONTRIBUTION_STATUS in lib/statuses.mjs.
 
+/** @param {string} status */
 export function canMarkApplied(status) {
   if (status === TERMINAL_STATUS) return { ok: false, reason: 'already marked applied' };
-  if (CONTRIBUTION_STATUS.can(status, TERMINAL_STATUS)) return { ok: true };
+  // A status outside the machine (a hand-edited record) is not a transition, so can() answers false.
+  if (CONTRIBUTION_STATUS.can(/** @type {import('@civgraph/intake/statuses.mjs').ContributionStatus} */ (status), TERMINAL_STATUS)) return { ok: true };
   return { ok: false, reason: `status is "${status}"; only an approved submission can be marked applied` };
 }
 
@@ -82,7 +98,7 @@ const DRY_RUN = argv.includes('--dry-run');
 const LIST = argv.includes('--list');
 const APPLY_ALL = argv.includes('--apply-all-approved');
 const MARK_APPLIED = argv.includes('--mark-applied');
-const markIds = argv.filter((a, i) => argv[i - 1] === '--mark-applied');
+const markIds = argv.filter((_a, i) => argv[i - 1] === '--mark-applied');
 const NOTE = argv.includes('--note') ? String(argv[argv.indexOf('--note') + 1] || '') : '';
 const ids = argv.filter((a, i) => argv[i - 1] === '--apply' || (i > 0 && !a.startsWith('--') && argv.slice(0, i).includes('--apply')));
 
@@ -100,6 +116,7 @@ const ids = argv.filter((a, i) => argv[i - 1] === '--apply' || (i > 0 && !a.star
 // caller-supplied value reaches the command line.
 const IS_WINDOWS = process.platform === 'win32';
 
+/** @param {string[]} args @returns {string} */
 function wrangler(args) {
   return execFileSync(IS_WINDOWS ? 'npx.cmd' : 'npx', ['wrangler', ...args], {
     encoding: 'utf8',
@@ -108,11 +125,13 @@ function wrangler(args) {
   });
 }
 
+/** @returns {QueueKey[]} */
 function listQueue() {
   const raw = wrangler(['kv', 'key', 'list', '--binding', KV_BINDING, '--prefix', 'submissions/', '--remote']);
   return JSON.parse(raw);
 }
 
+/** @param {string} key @returns {Submission} */
 function readSubmission(key) {
   const raw = wrangler(['kv', 'key', 'get', key, '--binding', KV_BINDING, '--remote']);
   return JSON.parse(raw);
@@ -125,11 +144,15 @@ function readSubmission(key) {
  * caller can refuse the whole batch if any single patch is stale. A patch
  * approved last week against a record edited since is exactly the case that must
  * not be applied silently.
+ * @param {Catalogue} catalogue
+ * @param {Submission} submission
+ * @returns {Plan}
  */
 export function planPatch(catalogue, submission) {
   const record = (catalogue.maps || []).find((m) => m.id === submission.entityId);
   if (!record) return { error: `No catalogue record with id "${submission.entityId}"` };
 
+  /** @type {PlannedChange[]} */
   const changes = [];
   for (const [field, value] of Object.entries(submission.patch || {})) {
     const before = record[field];
@@ -144,6 +167,7 @@ export function planPatch(catalogue, submission) {
   return { record, changes };
 }
 
+/** @param {ReadyPlan} plan */
 export function applyPlan(plan) {
   for (const { field, after } of plan.changes) {
     if (after === null) delete plan.record[field];
@@ -151,6 +175,11 @@ export function applyPlan(plan) {
   }
 }
 
+/**
+ * @param {Catalogue} catalogue
+ * @param {Submission} submission
+ * @returns {Plan}
+ */
 export function planRetire(catalogue, submission) {
   const record = (catalogue.maps || []).find((m) => m.id === submission.entityId);
   if (!record) return { error: `No catalogue record with id "${submission.entityId}"` };
@@ -166,6 +195,7 @@ export function planRetire(catalogue, submission) {
  *
  * Writes the same audit shape decide.js uses -- appended, never overwritten --
  * so "who said this was done, when, and what they did" survives.
+ * @param {string} id
  */
 function markApplied(id) {
   const keys = listQueue();
@@ -176,7 +206,7 @@ function markApplied(id) {
     return false;
   }
 
-  const key = matches[0].name;
+  const key = /** @type {QueueKey} */ (matches[0]).name;
   const submission = readSubmission(key);
   const verdict = canMarkApplied(submission.status);
   if (!verdict.ok) {
@@ -268,8 +298,11 @@ function main() {
     process.exit(1);
   }
 
+  /** @type {Catalogue} */
   const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
+  /** @type {{ id: string, entityId?: string, kind: string, changes: PlannedChange[], submittedBy?: string }[]} */
   const applied = [];
+  /** @type {{ key: string, reason: string }[]} */
   const refused = [];
 
   for (const key of selected) {
@@ -294,8 +327,9 @@ function main() {
     }
 
     if (plan.error) { refused.push({ key: key.name, reason: plan.error }); continue; }
-    applyPlan(plan);
-    applied.push({ id: submission.id, entityId: submission.entityId, kind: submission.kind, changes: plan.changes, submittedBy: submission.submittedBy });
+    const ready = /** @type {ReadyPlan} */ (plan);
+    applyPlan(ready);
+    applied.push(/** @type {typeof applied[number]} */ ({ id: submission.id, entityId: submission.entityId, kind: submission.kind, changes: ready.changes, submittedBy: submission.submittedBy }));
   }
 
   console.log(`\nApplied ${applied.length}, refused ${refused.length}.`);

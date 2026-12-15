@@ -47,6 +47,15 @@ SET_ASIDE = {'extraction error', 'definitional', 'genuine disagreement', 'held e
 # they are compared with the 2017 election, re-dated
 REDATE = {'10.1080/07907184.2017.1375712': ('northern-ireland-assembly__2016-05-05', 'northern-ireland-assembly__2017-03-02',
                                             '2017-03-02', '2017 Assembly election')}
+# That yearbook's constituency table (pp. 529-531) is headed 5 May 2016 and its electorate, valid poll and turnout
+# are 2016's; only its "Elected" column (five names a constituency) is 2017's. The constituency rows are compared
+# with 2016, without the seat count, which the extraction took from the five names, and without the "valid poll",
+# which is the total poll (electorate x turnout; the held contests' first preferences are the valid poll)
+# (w55-stage5, 15 Dec 2026).
+REREAD_AGGREGATES = {'10.1080/07907184.2017.1375712'}
+# Rows the extraction filed under the wrong constituency (fact id -> the constituency the table prints them in):
+# Stalford is printed under Belfast South, whose names run on over the page break to p. 530
+FACT_FIXES = {'07907184.2017.1375712#155': {'constituency': 'Belfast South'}}
 FILE_PREFIX = 'data/elections-source/data/elections/'
 # statuses the staging comparison gave; 'conflicts' were reviewed in the core-pdfs batches already
 CHECKED_STATUSES = ('agrees', 'held_unchecked', 'new')
@@ -335,7 +344,11 @@ def redate(row):
     if not fix or row['verdict'] != 'extraction error' or row['date'][:10] != fix[0].split('__')[1]:
         return None
     old, new, date, election = fix
-    return dict(row, date=date, election=election, reason=new, status='new', verdict='re-dated',
+    if row.get('fact_type') == 'election_aggregate' and (row.get('doi') or '').lower() in REREAD_AGGREGATES:
+        return dict(row, seats='', votes='', status='new', verdict='re-read',
+                    redated=f'the table is of {old}; its seat count (the names, which are 2017\'s) and its "valid poll" '
+                            '(the total poll) are not compared')
+    return dict(row, **FACT_FIXES.get(row.get('fact_id'), {}), date=date, election=election, reason=new, status='new', verdict='re-dated',
                 redated=f'printed under {old}; the review found it to be {new}')
 
 
@@ -527,7 +540,8 @@ NOTES = {
              'compared mechanically with the held contests on 13 Dec 2026, as in journal-figures-2026-12-12; rows '
              "the stage-5 review set aside are not compared. The winners list of Irish Political Studies' Northern "
              'Ireland yearbook for 2016, printed under the Assembly election of 2016, is compared with the Assembly '
-             'election of 2 March 2017, whose winners it lists. A record is written only where every figure the '
+             'election of 2 March 2017, whose winners it lists; the same table\'s electorate, valid poll and turnout '
+             'are compared with 2016, the date it is headed with. A record is written only where every figure the '
              'article gives for that contest agrees, and not where an earlier batch cites the article for it. '
              'Subscription works: cited by author, title, journal, volume, year, page and DOI; figures only.'),
 }

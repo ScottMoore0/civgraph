@@ -94,6 +94,13 @@ def portal_rows(table, folder):
         yield from csv.DictReader(file)
 
 
+def pxstat_area_columns(header, body):
+    """[the code column of a PxStat CSV's area dimension]: the first (code, label) dimension whose every
+    code is a GSS area code, or [] when there is none."""
+    pairs = range(4, len(header) - 2, 2)
+    return [i for i in pairs if all(re.match(r'^[NKEWS]\d{8}$', row[i]) for row in body)][:1]
+
+
 def pxstat_rows(path):
     """A PxStat CSV (STATISTIC, its label, the time code and label, (code, label) a dimension, UNIT, VALUE) in the
     cleaned tables' columns: the dimension whose codes are area codes as Geography Code and Label, the others
@@ -102,7 +109,7 @@ def pxstat_rows(path):
         rows = list(csv.reader(file))
     header, body = rows[0], rows[1:]
     pairs = list(range(4, len(header) - 2, 2))
-    areas = [i for i in pairs if all(re.match(r'^[NKEWS]\d{8}$', row[i]) for row in body)][:1]
+    areas = pxstat_area_columns(header, body)
     for row in body:
         out = {'Geography Code': row[areas[0]] if areas else '', 'Geography Label': row[areas[0] + 1] if areas else '', 'Time': row[3]}
         out.update({header[i + 1]: row[i + 1] for i in pairs if i not in areas})

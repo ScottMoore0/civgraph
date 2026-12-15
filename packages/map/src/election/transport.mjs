@@ -8,7 +8,16 @@
  * behaviour: the same URLs, the same request options, the same errors and the same beacons.
  * Caching stays with the caller (packages/map/src/election/cache.mjs). Every function takes its fetch (and,
  * where it reads the page, the global object) as an option, so the tests run it in Node.
+ * The API addresses are the map app's API client's (packages/map/src/api-client.mjs, w55-rf-t3a).
  */
+import {
+  ELECTIONS_MANIFEST_URL,
+  RUM_URL,
+  electionBundleUrl as electionBundleApiUrl,
+  electionCitationsUrl,
+  electionConstituencyUrl,
+  electionProvenanceUrl,
+} from '../api-client.mjs';
 
 export const ELECTION_MANIFEST_URL = '/render/metadata/elections-test2.json?v=test-023';
 /**
@@ -17,7 +26,7 @@ export const ELECTION_MANIFEST_URL = '/render/metadata/elections-test2.json?v=te
  * "test" in it (QA 2026-11-11, M10). Used whenever the API is (useElectionsApi); the old URL stays
  * for the opt-out and keeps answering.
  */
-export const ELECTIONS_API_MANIFEST_URL = '/_api/elections?view=manifest';
+export const ELECTIONS_API_MANIFEST_URL = ELECTIONS_MANIFEST_URL;
 
 /** @param {boolean} [useApi] */
 export function electionManifestUrl(useApi = useElectionsApi()) {
@@ -82,13 +91,13 @@ export function useElectionsApi(env = globalThis) {
  */
 export function electionBundleUrl(entry, useApi = useElectionsApi()) {
   return useApi
-    ? `/_api/elections?key=${encodeURIComponent(entry.key)}&format=bundle&lite=1`
+    ? electionBundleApiUrl(entry.key)
     : `${entry.resultUrl}?v=test-023`;
 }
 
 /** @param {string} key */
 export function provenanceUrl(key) {
-  return `/_api/elections?key=${encodeURIComponent(key)}&view=provenance`;
+  return electionProvenanceUrl(key);
 }
 
 /**
@@ -96,7 +105,7 @@ export function provenanceUrl(key) {
  * @param {number | string} seq
  */
 export function constituencyDetailUrl(key, seq) {
-  return `/_api/elections?key=${encodeURIComponent(key)}&constituency=${seq}`;
+  return electionConstituencyUrl(key, seq);
 }
 
 /**
@@ -144,7 +153,7 @@ export function reportElectionsApiIssue(metric, reason, key, env = globalThis) {
       path: (env.location && env.location.pathname) || '',
       event: { reason: String(reason).slice(0, 240), layerId: String(key || '') }
     });
-    const endpoint = '/_api/rum';
+    const endpoint = RUM_URL;
     if (env.navigator && env.navigator.sendBeacon) {
       env.navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }));
     } else {
@@ -232,8 +241,7 @@ export async function fetchConstituencyDetail(key, seq, { fetchImpl = defaultFet
  * @param {number | string | null} [seq]
  */
 export function citationsUrl(key, seq = null) {
-  const base = `/_api/elections?view=citations&key=${encodeURIComponent(key)}`;
-  return seq === null || seq === undefined || seq === '' ? base : `${base}&constituency=${encodeURIComponent(String(seq))}`;
+  return electionCitationsUrl(key, seq);
 }
 
 /**

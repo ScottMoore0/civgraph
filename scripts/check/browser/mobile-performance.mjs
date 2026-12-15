@@ -4,26 +4,26 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { defineToggle } from '@civgraph/core/state-machine.mjs';
 
-const PORT = Number(process.env.TEST2_PERF_PORT || 5053);
+const PORT = Number(process.env['TEST2_PERF_PORT'] || 5053);
 const BASE = `http://127.0.0.1:${PORT}`;
 // Two modes (state-machine catalogue PL-L, light): the offline fixture or the CDN; 'production'
 // is another spelling of 'cdn', and any other value means the fixture, as before.
 const PERF_MODE = defineToggle('performance mode', ['fixture', 'cdn']);
-const MODE = (process.env.TEST2_PERF_MODE || 'fixture').toLowerCase();
+const MODE = (process.env['TEST2_PERF_MODE'] || 'fixture').toLowerCase();
 /** @type {'fixture' | 'cdn'} */
 const PERF = MODE === 'cdn' || MODE === 'production' ? 'cdn' : PERF_MODE.initial;
 const USE_CDN = PERF === 'cdn';
-const REPORT_PATH = process.env.TEST2_PERF_REPORT || 'site/app/build/mobile-performance-report.json';
+const REPORT_PATH = process.env['TEST2_PERF_REPORT'] || 'site/app/build/mobile-performance-report.json';
 const BUDGETS = {
-  bootMs: Number(process.env.TEST2_PERF_BOOT_MS || 5000),
-  fixtureLayerMs: Number(process.env.TEST2_PERF_FIXTURE_LAYER_MS || 2000),
-  layerLoadMs: Number(process.env.TEST2_PERF_LAYER_MS || 12000),
-  electionBundleMs: Number(process.env.TEST2_PERF_ELECTION_BUNDLE_MS || 5000),
-  electionLoadMs: Number(process.env.TEST2_PERF_ELECTION_MS || 16000),
-  hoverMs: Number(process.env.TEST2_PERF_HOVER_MS || 250),
-  seatCircleMs: Number(process.env.TEST2_PERF_SEAT_CIRCLE_MS || 2500),
-  heapBytes: Number(process.env.TEST2_PERF_HEAP_BYTES || 450 * 1024 * 1024),
-  maxFailedTiles: Number(process.env.TEST2_PERF_MAX_FAILED_TILES || (USE_CDN ? 8 : 0))
+  bootMs: Number(process.env['TEST2_PERF_BOOT_MS'] || 5000),
+  fixtureLayerMs: Number(process.env['TEST2_PERF_FIXTURE_LAYER_MS'] || 2000),
+  layerLoadMs: Number(process.env['TEST2_PERF_LAYER_MS'] || 12000),
+  electionBundleMs: Number(process.env['TEST2_PERF_ELECTION_BUNDLE_MS'] || 5000),
+  electionLoadMs: Number(process.env['TEST2_PERF_ELECTION_MS'] || 16000),
+  hoverMs: Number(process.env['TEST2_PERF_HOVER_MS'] || 250),
+  seatCircleMs: Number(process.env['TEST2_PERF_SEAT_CIRCLE_MS'] || 2500),
+  heapBytes: Number(process.env['TEST2_PERF_HEAP_BYTES'] || 450 * 1024 * 1024),
+  maxFailedTiles: Number(process.env['TEST2_PERF_MAX_FAILED_TILES'] || (USE_CDN ? 8 : 0))
 };
 
 const CDN_LAYER_SCENARIOS = [
@@ -32,6 +32,53 @@ const CDN_LAYER_SCENARIOS = [
   { label: 'Small Areas', ids: ['roi-small-areas-2022-vector', 'roi-small-areas-2011-vector'] },
   { label: 'Counties', ids: ['counties-ireland-vector', 'counties-ireland-1957-vector'] }
 ];
+
+/**
+ * What the page callbacks reach through window. They run in the browser, so they cannot use this
+ * module's names; each casts window to this shape. Only the members the callbacks use are named.
+ * @typedef {{ id: string, loadable?: boolean, sourceMapId?: string, name?: string }} PerfLayer
+ * @typedef {object} PerfMap
+ * @property {(event: string, listener: () => void) => unknown} once
+ * @property {(id: string) => unknown} getLayer
+ * @property {(options: { layers: string[] }) => unknown[]} queryRenderedFeatures
+ * @property {(id: string) => unknown} removeLayer
+ * @property {(id: string) => unknown} getSource
+ * @property {(id: string) => unknown} removeSource
+ * @property {(id: string, source: object) => unknown} addSource
+ * @property {(layer: object) => unknown} addLayer
+ * @property {(bounds: [number, number][], options: object) => unknown} fitBounds
+ * @property {(type: string, data: object) => unknown} fire
+ * @property {(lngLat: unknown) => unknown} project
+ * @property {() => unknown} getCenter
+ * @property {() => { width: number, height: number }} getCanvas
+ * @typedef {{ key: string, body: string, date: string }} PerfElectionEntry
+ * @typedef {object} PerfElectionManager
+ * @property {{ elections?: PerfElectionEntry[] }} [catalogue]
+ * @property {(body: string, date: string) => Promise<unknown>} loadElection
+ * @property {() => { groups?: unknown[], dotCount?: number } | undefined} [getSeatCircleOverlayState]
+ * @property {number} [lastSeatCircleRenderMs]
+ * @property {(options: { unloadBackingLayer: boolean }) => void} unloadElection
+ * @property {(entry: PerfElectionEntry) => Promise<{ results?: unknown[] }>} loadBundle
+ * @typedef {object} PerfHooks
+ * @property {{ ensureElections: (options: { refreshCatalogue: boolean }) => Promise<PerfElectionManager>, getServiceWorkerStatus?: () => Promise<unknown> }} app
+ * @property {{ layers: PerfLayer[], getLayer?: (id: string) => PerfLayer | undefined }} metadataService
+ * @property {{ map: PerfMap, loadLayer: (id: string, options: { fit: boolean }) => Promise<unknown>, unloadLayer: (id: string) => void }} mapController
+ * @typedef {{ __civgraphTest2?: PerfHooks, __civgraphUseLocalTileFallback?: boolean, __civgraphPerformanceSmoke?: boolean }} PerfWindow
+ * @typedef {object} PerfScenario
+ * @property {string} label
+ * @property {string} mode
+ * @property {boolean} [skipped]
+ * @property {string} [reason]
+ * @property {string} [layerId]
+ * @property {string} [election]
+ * @property {number} [durationMs]
+ * @property {number} [features]
+ * @property {number} [hoverMs]
+ * @property {number} [seatCircleMs]
+ * @property {number} [seatGroups]
+ * @property {number} [seatDots]
+ * @property {number} [results]
+ */
 
 const server = spawn('python', ['-m', 'http.server', String(PORT)], {
   stdio: 'ignore'
@@ -60,25 +107,28 @@ try {
   });
 
   await page.addInitScript((useCdn) => {
-    window.__civgraphUseLocalTileFallback = !useCdn;
-    window.__civgraphPerformanceSmoke = true;
+    const hooks = /** @type {PerfWindow} */ (/** @type {unknown} */ (window));
+    hooks.__civgraphUseLocalTileFallback = !useCdn;
+    hooks.__civgraphPerformanceSmoke = true;
   }, USE_CDN);
 
   const started = performance.now();
   await page.goto(`${BASE}/test2/`);
-  await page.waitForFunction(() => window.__civgraphTest2?.metadataService?.layers?.length);
+  await page.waitForFunction(() => /** @type {PerfWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2?.metadataService?.layers?.length);
   const bootMs = Math.round(performance.now() - started);
 
   const result = await page.evaluate(async ({ budgets, cdnScenarios, useCdn }) => {
-    const app = window.__civgraphTest2.app;
-    const metadata = window.__civgraphTest2.metadataService;
-    const controller = window.__civgraphTest2.mapController;
+    const hooks = /** @type {PerfHooks} */ (/** @type {PerfWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2);
+    const app = hooks.app;
+    const metadata = hooks.metadataService;
+    const controller = hooks.mapController;
     const map = controller.map;
+    /** @type {PerfScenario[]} */
     const scenarios = [];
 
-    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
-    const waitForIdle = (timeoutMs = 8000) => new Promise((resolve) => {
+    const wait = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const nextFrame = () => /** @type {Promise<void>} */ (new Promise((resolve) => requestAnimationFrame(() => resolve())));
+    const waitForIdle = (timeoutMs = 8000) => /** @type {Promise<boolean>} */ (new Promise((resolve) => {
       let settled = false;
       const timer = setTimeout(() => {
         if (settled) return;
@@ -91,9 +141,9 @@ try {
         clearTimeout(timer);
         resolve(true);
       });
-    });
+    }));
 
-    const countRenderedFor = (id) => {
+    const countRenderedFor = (/** @type {string} */ id) => {
       const layerIds = [
         `${id}-fill`,
         `${id}-line`,
@@ -105,7 +155,7 @@ try {
       return map.queryRenderedFeatures({ layers: layerIds }).length;
     };
 
-    const waitForRendered = async (id, timeoutMs = 8000) => {
+    const waitForRendered = async (/** @type {string} */ id, timeoutMs = 8000) => {
       const deadline = performance.now() + timeoutMs;
       let count = countRenderedFor(id);
       while (count < 1 && performance.now() < deadline) {
@@ -117,7 +167,7 @@ try {
       return count;
     };
 
-    const findLayer = (ids) => {
+    const findLayer = (/** @type {string[]} */ ids) => {
       for (const id of ids) {
         const layer = metadata.getLayer?.(id) || metadata.layers.find((candidate) => candidate.id === id);
         if (layer?.loadable) return layer;
@@ -128,6 +178,7 @@ try {
       ));
     };
 
+    /** @returns {Promise<PerfScenario>} */
     const runFixtureLayer = async () => {
       const id = 'test2-mobile-fixture';
       const sourceId = `${id}-source`;
@@ -178,6 +229,10 @@ try {
       return { label: 'Offline vector fixture', mode: 'fixture', durationMs, features };
     };
 
+    /**
+     * @param {{ label: string, ids: string[] }} scenario
+     * @returns {Promise<PerfScenario>}
+     */
     const runCdnLayer = async (scenario) => {
       const layer = findLayer(scenario.ids);
       if (!layer) return { label: scenario.label, mode: 'cdn', skipped: true, reason: 'no converted candidate' };
@@ -204,7 +259,8 @@ try {
       const entries = manager.catalogue?.elections || [];
       const dail = entries.find((entry) => entry.key === 'dail-eireann__2024-11-29');
       const local = entries.find((entry) => entry.key === 'local-government-local-government-districts__2023-05-18');
-      const targets = [dail, local].filter(Boolean);
+      const targets = /** @type {PerfElectionEntry[]} */ ([dail, local].filter(Boolean));
+      /** @type {PerfScenario[]} */
       const out = [];
       for (const entry of targets) {
         if (useCdn) {
@@ -249,7 +305,7 @@ try {
       mode: useCdn ? 'cdn' : 'fixture',
       scenarios,
       canvas: { width: map.getCanvas().width, height: map.getCanvas().height },
-      memory: performance.memory?.usedJSHeapSize || 0,
+      memory: /** @type {{ memory?: { usedJSHeapSize?: number } }} */ (/** @type {unknown} */ (performance)).memory?.usedJSHeapSize || 0,
       serviceWorker: await app.getServiceWorkerStatus?.().catch((error) => ({
         available: false,
         reason: String(error?.message || error)
@@ -268,13 +324,15 @@ try {
 
   for (const scenario of result.scenarios) {
     if (scenario.skipped) continue;
+    // Every scenario that was not skipped timed itself.
+    const durationMs = /** @type {number} */ (scenario.durationMs);
     const layerBudget = scenario.mode === 'cdn' ? BUDGETS.layerLoadMs : BUDGETS.fixtureLayerMs;
-    if (/election bundle/i.test(scenario.label) && scenario.durationMs > BUDGETS.electionBundleMs) {
-      failures.push(`${scenario.label} ${scenario.durationMs}ms > ${BUDGETS.electionBundleMs}ms`);
-    } else if (/election layer/i.test(scenario.label) && scenario.durationMs > BUDGETS.electionLoadMs) {
-      failures.push(`${scenario.label} ${scenario.durationMs}ms > ${BUDGETS.electionLoadMs}ms`);
-    } else if (!/election/i.test(scenario.label) && scenario.durationMs > layerBudget) {
-      failures.push(`${scenario.label} ${scenario.durationMs}ms > ${layerBudget}ms`);
+    if (/election bundle/i.test(scenario.label) && durationMs > BUDGETS.electionBundleMs) {
+      failures.push(`${scenario.label} ${durationMs}ms > ${BUDGETS.electionBundleMs}ms`);
+    } else if (/election layer/i.test(scenario.label) && durationMs > BUDGETS.electionLoadMs) {
+      failures.push(`${scenario.label} ${durationMs}ms > ${BUDGETS.electionLoadMs}ms`);
+    } else if (!/election/i.test(scenario.label) && durationMs > layerBudget) {
+      failures.push(`${scenario.label} ${durationMs}ms > ${layerBudget}ms`);
     }
     if (scenario.features !== undefined && scenario.features < 1) failures.push(`${scenario.label} produced no rendered features`);
     if (scenario.hoverMs !== undefined && scenario.hoverMs > BUDGETS.hoverMs) failures.push(`${scenario.label} hover ${scenario.hoverMs}ms > ${BUDGETS.hoverMs}ms`);
@@ -325,6 +383,7 @@ async function waitForServer() {
   throw new Error('local static server did not start');
 }
 
+/** @param {object} report */
 function writeReport(report) {
   mkdirSync('site/app/build', { recursive: true });
   writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);

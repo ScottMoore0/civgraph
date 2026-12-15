@@ -84,9 +84,12 @@ test('committed: every event, tenure and affiliation it wrote is cited to an art
   }
   const tenures = readJson('data/offices/tenures/journal-parties.json').tenures;
   assert.equal(tenures.length, 10);
-  // nine from the articles; one (David Ervine, PUP leader 2002-07) from the w55-parties research, cited to its sources
-  const fromResearch = (/** @type {{citations: Array<{fact?: string}>}} */ r) => r.citations.length >= 2 && r.citations.every((c) => c.fact?.startsWith('w55:'));
-  assert.deepEqual(tenures.filter((/** @type {any} */ t) => !fromJournal(t)).map((/** @type {{id: string}} */ t) => t.id), ['pup-leader:43118:2002-04-13']);
+  // nine from the articles; one (David Ervine, PUP leader 2002-07) from the w55-parties research, cited to its sources;
+  // the journal-stage5-offices step, run after this one, cites its article (IPS 18, p. 93) on that tenure too
+  const fromResearch = (/** @type {{citations: Array<{fact?: string}>}} */ r) => r.citations.filter((c) => c.fact?.startsWith('w55:')).length >= 2;
+  const ervine = tenures.find((/** @type {{id: string}} */ t) => t.id === 'pup-leader:43118:2002-04-13');
+  assert.ok(ervine && fromResearch(ervine), 'the researched Ervine tenure, on at least two research citations');
+  assert.deepEqual(tenures.filter((/** @type {any} */ t) => t !== ervine && !fromJournal(t)).map((/** @type {{id: string}} */ t) => t.id), []);
   for (const t of tenures) {
     assert.ok(offices.has(t.officeId), t.id);
     assert.ok(fromJournal(t) || fromResearch(t), t.id);

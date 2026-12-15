@@ -48,11 +48,14 @@ test('W53R-01 each merged id redirects to the person who keeps his id, is no lon
   assert.ok(persons.get('900441')?.aliases.includes('Edward Synge, Bishop of Raphoe'));
 });
 
-test('W53R-02 the decisions join the persons the research settled; the probable duplicates are not merged', () => {
+test('W53R-02 the decisions join the persons the research settled; the probable duplicates were left to later research (w55-persons)', () => {
   const rows = read('data/facts/journal-person-decisions.csv').trim().split('\n');
-  assert.equal(rows.length - 1, 90, '89 research matches and the Somerville registration that moved');
+  // w55-persons (15 Dec 2026) added 22 decisions after these 90 (persons-w55.test.mjs)
+  assert.equal(rows.filter((r) => !/research of 15 Dec 2026 \(w55-persons/.test(r)).length - 1, 90, '89 research matches and the Somerville registration that moved');
   assert.ok(!rows.some((r) => /,126441,/.test(r)), 'Archdall (126441) is left for the owner');
-  for (const pid of ['900765', '900666', '901109', '901130', '901073', '902076', '125853', '124719', '125883', '125734', '125593', '126238', '173756', '901191']) {
+  // The probable sets were not merged here; w55-persons proved and merged all 13 (its test holds those).
+  // The two the research named as survivors stay unredirected.
+  for (const pid of ['901073', '124719']) {
     assert.ok(!redirect.has(pid), `${pid} is not redirected`);
   }
 });

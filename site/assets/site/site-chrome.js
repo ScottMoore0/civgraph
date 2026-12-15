@@ -13,7 +13,9 @@
   // The page's lifetime (R8): the listeners the chrome puts on document and window pass its signal.
   var pageLifetime = new AbortController();
 
-  var root = document.documentElement;
+  /** @typedef {'system' | 'light' | 'dark'} ThemePreference */
+  /** @typedef {HTMLElement & { dataset: { theme?: string, headerLayout?: string } }} ChromeElement  an element and the data attributes read here */
+  var root = /** @type {ChromeElement} */ (document.documentElement);
   var THEME_KEY = 'theme';
   // The theme preference (state-machine catalogue UI-05): a copy of THEME_PREFERENCE in
   // assets/ui/state/theme.js, which this classic script cannot import. `system` is nothing saved
@@ -23,6 +25,7 @@
   // Must match the collapsed-navigation media queries in site-chrome.css.
   var COLLAPSED_NAV = '(max-width: 900px), (hover: none) and (pointer: coarse) and (max-width: 1180px)';
 
+  /** @returns {'light' | 'dark' | null} */
   function storedTheme() {
     try {
       var value = localStorage.getItem(THEME_KEY);
@@ -44,11 +47,13 @@
 
   // The preference the page is honouring: the saved theme when it is the one shown, otherwise
   // the system's (nothing saved, storage blocked, or another tab saved one since this page drew).
+  /** @returns {ThemePreference} */
   function themePreference() {
     var stored = storedTheme();
     return stored && stored === root.dataset.theme ? stored : 'system';
   }
 
+  /** @param {ChromeElement} header */
   function setupTheme(header) {
     header.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
       button.addEventListener('click', function () {
@@ -61,15 +66,18 @@
     });
   }
 
+  /** @param {ChromeElement} header */
   function setupNavigation(header) {
-    var toggle = header.querySelector('.mobile-menu-toggle');
-    var nav = header.querySelector('.app-header__nav');
+    // Both are checked just below; the functions here run only once they are there.
+    var toggle = /** @type {HTMLElement} */ (header.querySelector('.mobile-menu-toggle'));
+    var nav = /** @type {Element} */ (header.querySelector('.app-header__nav'));
     if (!toggle || !nav) return;
 
     function isOpen() {
       return header.classList.contains('nav-open');
     }
 
+    /** @param {boolean} open */
     function setOpen(open) {
       header.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -83,11 +91,11 @@
     });
 
     nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setOpen(false);
+      if (/** @type {Element} */ (event.target).closest('a')) setOpen(false);
     });
 
     document.addEventListener('click', function (event) {
-      if (isOpen() && !header.contains(event.target)) setOpen(false);
+      if (isOpen() && !header.contains(/** @type {Node | null} */ (event.target))) setOpen(false);
     }, { signal: pageLifetime.signal });
 
     // Only when the menu is open: Escape with it closed must not pull focus to the toggle.
@@ -105,6 +113,7 @@
     else if (collapsed.addListener) collapsed.addListener(onChange);
   }
 
+  /** @param {ChromeElement} header */
   function setupHeaderHeight(header) {
     // The map app pins its header to --header-height and lays the panes out from it, so
     // measuring there would feed the constraint back into itself.
@@ -120,13 +129,15 @@
   }
 
   function setupSupportModal() {
-    var modal = document.getElementById('supportModal');
+    // Checked just below; the functions here run only once it is there.
+    var modal = /** @type {HTMLElement} */ (document.getElementById('supportModal'));
     var openers = document.querySelectorAll('[data-support-open]');
     if (!modal || !openers.length) return;
 
     // role="dialog" aria-modal="true" promises that focus stays inside the dialog, the
     // background is inert, and focus returns to the opener on close (T3-06).
     var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+    /** @type {HTMLElement | null} */
     var lastFocused = null;
 
     function focusables() {
@@ -142,6 +153,7 @@
       });
     }
 
+    /** @param {KeyboardEvent} event */
     function onKeydown(event) {
       if (event.key === 'Escape') {
         // Captured and stopped here, so nothing behind the dialog (an open menu, a map
@@ -166,7 +178,7 @@
     }
 
     function open() {
-      lastFocused = document.activeElement;
+      lastFocused = /** @type {HTMLElement | null} */ (document.activeElement);
       modal.classList.remove('hidden');
       backgroundSiblings().forEach(function (el) {
         el.setAttribute('aria-hidden', 'true');
@@ -191,7 +203,7 @@
     }
 
     Array.prototype.forEach.call(openers, function (button) {
-      button.addEventListener('click', function (event) {
+      button.addEventListener('click', /** @param {Event} event */ function (event) {
         event.preventDefault();
         open();
       });
@@ -203,7 +215,7 @@
   }
 
   function init() {
-    var header = document.querySelector('.app-header[data-site-chrome]');
+    var header = /** @type {ChromeElement | null} */ (document.querySelector('.app-header[data-site-chrome]'));
     if (!header) return;
     setupTheme(header);
     setupNavigation(header);

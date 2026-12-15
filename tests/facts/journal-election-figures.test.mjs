@@ -74,6 +74,15 @@ print(json.dumps([r['date'], r['status'], r['verdict'], r['reason'], m['redate']
   assert.deepEqual(out[6], ['definitional', 'extraction error']);
 });
 
+test('stage 5: the yearbook\'s constituency rows stay 2016 without the seat count and the total poll; Stalford is Belfast South\'s', { skip }, () => {
+  const out = py(`row = {'doi': '10.1080/07907184.2017.1375712', 'verdict': 'extraction error', 'date': '2016-05-05', 'status': 'conflict',
+  'reason': 'northern-ireland-assembly__2016-05-05 (contest: Belfast East)'}
+a = m['redate'](dict(row, fact_type='election_aggregate', fact_id='07907184.2017.1375712#144', seats='5', votes='37623', electorate='65740'))
+c = m['redate'](dict(row, fact_type='election_candidate', fact_id='07907184.2017.1375712#155', constituency='Belfast North'))
+print(json.dumps([a['date'], a['verdict'], a['seats'], a['votes'], a['electorate'], m['reason_key'](a['reason']), c['date'], c['constituency']]))`);
+  assert.deepEqual(out, ['2016-05-05', 're-read', '', '', '65740', 'northern-ireland-assembly__2016-05-05', '2017-03-02', 'Belfast South']);
+});
+
 test('the committed stage-5 records: their own batch, agreeing citations only, none already in the stage-2/4 batch', () => {
   const doc = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/web-checked-sources.json'), 'utf8'));
   assert.ok(doc.batches.some((/** @type {{ id: string }} */ b) => b.id === 'journal-figures-2026-12-13'));

@@ -8,6 +8,7 @@ import { fixText } from '../../lib/manifest-name-key.mjs';
 import { ROOT, OUT_ANCHOR_DIR } from './context.mjs';
 import { clamp, normalizeName, round, unique, readJson, writeJson } from './records.mjs';
 import { nameKeys } from './name-keys.mjs';
+import { repairFeatureProperties } from '@civgraph/map/renderer/feature-property-repairs.js';
 /** @typedef {import('./types.mjs').ElectionEntry} ElectionEntry */
 /** @typedef {import('./types.mjs').MapLayer} MapLayer */
 /** @typedef {import('./types.mjs').Bounds} Bounds */
@@ -43,7 +44,8 @@ export async function loadOrBuildAnchorIndex(layer, featureIndex) {
   if (sourceFile && existsSync(sourceFile) && /\.fgb$/i.test(sourceFile)) {
     try {
       for await (const feature of lonLatFeatures(sourceFile)) {
-        const props = feature.properties || {};
+        // The renderer's source-label repairs (deas-1972), so anchors carry the names the map shows.
+        const props = repairFeatureProperties(layer, feature.properties || {});
         // A layer with no labelProperty looks up 'undefined', which no feature has.
         const name = fixText(props[/** @type {string} */ (layer.labelProperty)] || props['NAME'] || props['Name'] || props['name'] || props['label_name'] || '').normalize('NFC');
         const anchor = geometryAnchor(feature.geometry);

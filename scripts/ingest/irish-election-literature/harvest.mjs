@@ -9,7 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-const OUT = process.argv[2];
+const OUT = /** @type {string} */ (process.argv[2]);
 if (!OUT) { console.error('usage: harvest.mjs <out dir>'); process.exit(1); }
 const BASE = 'https://public-api.wordpress.com/wp/v2/sites/irishelectionliterature.com';
 const PAUSE_MS = 1500;

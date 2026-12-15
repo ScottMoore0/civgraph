@@ -112,3 +112,24 @@ print(json.dumps(m['load_decisions'](p)))`);
     k2: ['new: John Bowes, 1st Baron Bowes', 'decided by research (two sources): c; d'],
   });
 });
+
+test('stage 5, party leaderships (w55-stage5): a held tenure is only cited; this import\'s own gains the date and keeps its id', { skip }, () => {
+  const r = spawnSync('python', ['-c', `import json, runpy, sys
+m = runpy.run_path(sys.argv[1])
+g = m['leadership'].__globals__
+g['LEADERSHIP'] = {'f1': [('S', 'x-leader', '1', '2010-03', None), ('C', 'x-leader', '1', '2010-06', None)],
+                   'f2': [('S', 'x-leader', '2', '2011', 'elected')], 'f3': [('E', 'x-leader', '3', '2012-05', 'resigned')]}
+held = {('x-leader', '1'): [{'id': 'x-leader:1:2010', 'personId': '1', 'officeId': 'x-leader', 'start': '2010', 'startPrecision': 'year',
+                             'end': '2011', 'endPrecision': 'year', 'began': None, 'ended': None, 'citations': []}]}
+mine = {'id': 'x-leader:2:by-2014-05', 'personId': '2', 'officeId': 'x-leader', 'start': None, 'startPrecision': None, 'end': None,
+        'endPrecision': None, 'began': None, 'ended': None, 'startBy': '2014-05', 'citations': []}
+new = [mine]
+facts = {k: {'confidence': 'high', 'date': '', 'year': ''} for k in ('f1', 'f2', 'f3')}
+def add(t, fids): t['citations'].extend({'fact': f} for f in fids)
+m['leadership'](facts, held, new, set(), lambda fids: [{'fact': f} for f in fids], add, [], {'x-leader'})
+h = held[('x-leader', '1')][0]
+print(json.dumps([h['start'], [c['fact'] for c in h['citations']], mine['id'], mine['start'], 'startBy' in mine, mine['began'],
+                  [(t['id'], t['end'], t['ended']) for t in new[1:]]]))`, path.join(ROOT, 'scripts', 'ingest', 'facts', 'import_journal_stage5_offices.py')], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), ['2010', ['f1', 'f1'], 'x-leader:2:by-2014-05', '2011', false, 'elected', [['x-leader:3:to-2012-05', '2012-05', 'resigned']]]);
+});

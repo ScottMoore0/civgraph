@@ -36,7 +36,7 @@ import { loadWikidataPersons } from '../../lib/wikidata-persons.mjs';
 /** @typedef {{ id: string, name?: string, title?: string, wikidata?: string, died?: string, spanImplausible?: boolean }} PersonRecord */
 
 const OUT = path.join(REPO_ROOT, 'data', 'portraits', 'person-portraits.json');
-const THUMB_DIR = path.resolve(REPO_ROOT, process.env['CIVGRAPH_PORTRAITS_DIR'] || BUILD_VARS.CIVGRAPH_PORTRAITS_DIR?.default || 'tmp/portraits');
+const THUMB_DIR = path.resolve(REPO_ROOT, process.env['CIVGRAPH_PORTRAITS_DIR'] || BUILD_VARS['CIVGRAPH_PORTRAITS_DIR']?.default || 'tmp/portraits');
 const SPARQL = 'https://query.wikidata.org/sparql';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const PAUSE_MS = 400;
@@ -91,7 +91,7 @@ async function postJson(url, form, accept = 'application/json') {
     body: new URLSearchParams(form).toString(),
   });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
-  const body = await response.json();
+  const body = /** @type {{ error?: { code?: string } }} */ (await response.json());
   if (body?.error?.code === 'maxlag') { await sleep(10000); return postJson(url, form, accept); }
   return body;
 }
