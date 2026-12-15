@@ -10,6 +10,7 @@
   "apiAddresses": {
     "//": "For the measure api-addresses-outside-clients (charter R4: browser code reads records through its app's one API client module). clients: the modules that are an app's door to /_api or /api/v1 (an endpoint table read only by its app's api.js counts with it). notReads: files whose addresses are not reads (links shown to readers, a route test). A new client module is listed here when it lands.",
     "clients": {
+      "packages/map/src/api-client.mjs": "the map app's typed API client (every /_api address the map app uses; stream T3a)",
       "packages/map/src/election/transport.mjs": "the map's election data transport (elections, provenance, citations and RUM requests)",
       "site/apps/elections/lib/api.js": "the elections app's API module",
       "site/browse/browse-api.js": "Browse's API module",
@@ -131,7 +132,7 @@
         "asserts": ["architecture-baseline-empty:C9"]
       },
       "ratchets": [
-        { "measure": "api-addresses-outside-clients:packages/map/,site/apps/elections/", "value": 23, "note": "literal /_api and /api/v1 addresses in the map and elections apps, outside apiAddresses clients and notReads (R4; streams T3a and T3b): 23 in 10 files, as the 15 Dec audit counted. The charter's R4 'Checked by' line is unchanged: a mechanical R4 check is owner decision 4 of that audit" },
+        { "measure": "api-addresses-outside-clients:packages/map/,site/apps/elections/", "value": 4, "note": "literal /_api and /api/v1 addresses in the map and elections apps, outside apiAddresses clients and notReads (R4; streams T3a and T3b): 23 in 10 files, as the 15 Dec audit counted. The charter's R4 'Checked by' line is unchanged: a mechanical R4 check is owner decision 4 of that audit" },
         { "measure": "api-addresses-outside-clients:site/,packages/ui/,!site/apps/elections/", "value": 41, "note": "the same in Browse (34 in 10 files), PRONI Search (5) and the map page template (2, the RUM beacon); no stream yet" }
       ]
     },
