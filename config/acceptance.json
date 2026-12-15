@@ -96,7 +96,7 @@
         "asserts": ["boundaries-baseline-empty", "measure-zero:old-path-shims"]
       },
       "ratchets": [
-        { "measure": "cross-app-imports", "value": 2, "note": "site/apps/library-search imports site/apps/qub-catalogue (config.js and url-state.js); the shared code moves to packages/ui/search-app (stream T5)" }
+        { "measure": "cross-app-imports", "value": 0, "note": "zero since w55-rf-t5 (15 Dec 2026): the code library-search took from qub-catalogue moved to packages/ui/search-app, and each app has its own import unit in config/boundaries.json" }
       ]
     },
     {
