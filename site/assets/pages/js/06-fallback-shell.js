@@ -4,7 +4,7 @@
   if (!shot) return;
 
   function reveal() {
-    shot.classList.add('is-revealed');
+    /** @type {Element} */ (shot).classList.add('is-revealed');
   }
 
   if (!('IntersectionObserver' in window)) {
@@ -13,7 +13,7 @@
   }
 
   var observer = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
+    if (/** @type {IntersectionObserverEntry} */ (entries[0]).isIntersecting) {
       window.setTimeout(reveal, 40);
       observer.disconnect();
     }

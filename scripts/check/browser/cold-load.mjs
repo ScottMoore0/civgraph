@@ -4,15 +4,21 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-const PORT = Number(process.env.TEST2_COLD_PORT || 5054);
+const PORT = Number(process.env['TEST2_COLD_PORT'] || 5054);
 const BASE = `http://127.0.0.1:${PORT}`;
-const REPORT_PATH = process.env.TEST2_COLD_REPORT || 'test-results/test2-cold-load-report.json';
+const REPORT_PATH = process.env['TEST2_COLD_REPORT'] || 'test-results/test2-cold-load-report.json';
 const BUDGETS = {
-  shellReadyMs: Number(process.env.TEST2_COLD_SHELL_MS || 1800),
-  runtimeReadyMs: Number(process.env.TEST2_COLD_RUNTIME_MS || 5500),
-  initialJsBytes: Number(process.env.TEST2_COLD_INITIAL_JS_BYTES || 140 * 1024),
-  initialCssBytes: Number(process.env.TEST2_COLD_INITIAL_CSS_BYTES || 340 * 1024)
+  shellReadyMs: Number(process.env['TEST2_COLD_SHELL_MS'] || 1800),
+  runtimeReadyMs: Number(process.env['TEST2_COLD_RUNTIME_MS'] || 5500),
+  initialJsBytes: Number(process.env['TEST2_COLD_INITIAL_JS_BYTES'] || 140 * 1024),
+  initialCssBytes: Number(process.env['TEST2_COLD_INITIAL_CSS_BYTES'] || 340 * 1024)
 };
+
+/**
+ * What the page callbacks read through window: the /test2 runtime's timing hooks. The callbacks run
+ * in the browser, so each casts window to this shape.
+ * @typedef {{ __civgraphTest2?: { runtimeReadyAt?: number, runtimeInitStartedAt?: number }, __civgraphTest2RuntimeImportStartedAt?: number }} ColdLoadWindow
+ */
 
 const server = spawn('python', ['-m', 'http.server', String(PORT)], { stdio: 'ignore' });
 
@@ -30,10 +36,11 @@ try {
     const started = Date.now();
     await page.goto(`${BASE}/test2/`, { waitUntil: 'domcontentloaded' });
     const shellReadyMs = Date.now() - started;
-    await page.waitForFunction(() => window.__civgraphTest2?.runtimeReadyAt, null, { timeout: BUDGETS.runtimeReadyMs + 4000 }).catch(() => null);
+    await page.waitForFunction(() => /** @type {ColdLoadWindow} */ (/** @type {unknown} */ (window)).__civgraphTest2?.runtimeReadyAt, null, { timeout: BUDGETS.runtimeReadyMs + 4000 }).catch(() => null);
     const runtimeReadyMs = Date.now() - started;
     const metrics = await page.evaluate(() => {
-      const resources = performance.getEntriesByType('resource')
+      const hooks = /** @type {ColdLoadWindow} */ (/** @type {unknown} */ (window));
+      const resources = /** @type {PerformanceResourceTiming[]} */ (performance.getEntriesByType('resource'))
         .map((entry) => ({
           name: entry.name,
           initiatorType: entry.initiatorType,
@@ -43,7 +50,7 @@ try {
           duration: Math.round(entry.duration || 0),
           startTime: Math.round(entry.startTime || 0)
         }));
-      const nav = performance.getEntriesByType('navigation')[0];
+      const nav = /** @type {PerformanceNavigationTiming | undefined} */ (performance.getEntriesByType('navigation')[0]);
       const paint = Object.fromEntries(performance.getEntriesByType('paint').map((entry) => [entry.name, Math.round(entry.startTime)]));
       return {
         navigation: nav ? {
@@ -53,9 +60,9 @@ try {
           encodedBodySize: nav.encodedBodySize || 0
         } : null,
         civgraph: {
-          runtimeImportStartedAt: Math.round(window.__civgraphTest2RuntimeImportStartedAt || 0),
-          runtimeInitStartedAt: Math.round(window.__civgraphTest2?.runtimeInitStartedAt || 0),
-          runtimeReadyAt: Math.round(window.__civgraphTest2?.runtimeReadyAt || 0)
+          runtimeImportStartedAt: Math.round(hooks.__civgraphTest2RuntimeImportStartedAt || 0),
+          runtimeInitStartedAt: Math.round(hooks.__civgraphTest2?.runtimeInitStartedAt || 0),
+          runtimeReadyAt: Math.round(hooks.__civgraphTest2?.runtimeReadyAt || 0)
         },
         paint,
         resources
@@ -119,8 +126,9 @@ try {
   server.kill();
 }
 
+/** @param {{ transferSize?: number, encodedBodySize?: number }[]} resources */
 function sumBytes(resources) {
-  return resources.reduce((sum, entry) => sum + Number(entry.transferSize || entry.encodedBodySize || 0), 0);
+  return resources.reduce((/** @type {number} */ sum, entry) => sum + Number(entry.transferSize || entry.encodedBodySize || 0), 0);
 }
 
 async function waitForServer() {
@@ -135,6 +143,7 @@ async function waitForServer() {
   throw new Error(`Timed out waiting for local server on ${BASE}`);
 }
 
+/** @param {number} bytes */
 function formatBytes(bytes) {
   const units = ['B', 'KB', 'MB', 'GB'];
   let value = Number(bytes || 0);

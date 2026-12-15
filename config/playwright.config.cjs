@@ -46,7 +46,7 @@ module.exports = defineConfig({
     // Never silently reuse a server already on the port: one left by another checkout or
     // worktree serves that checkout's files, and the specs pass or fail against them (seen
     // 7 Nov 2026 with several worktrees open). Set PW_REUSE_SERVER=1 to reuse your own.
-    reuseExistingServer: process.env.PW_REUSE_SERVER === '1',
+    reuseExistingServer: process.env['PW_REUSE_SERVER'] === '1',
     timeout: 30000
   }
 });

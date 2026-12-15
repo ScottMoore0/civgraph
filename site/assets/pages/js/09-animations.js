@@ -24,7 +24,7 @@
     // script reaches the module by import().
     import('/pkg/core/src/format.js').then(function (format) {
       document.querySelectorAll('.stat__n[data-count]').forEach(function (el) {
-        el.textContent = format.siteNumber(Number(el.dataset.count));
+        el.textContent = format.siteNumber(Number(/** @type {{ dataset: { count?: string } }} */ (/** @type {unknown} */ (el)).dataset.count));
       });
     });
     return;
@@ -217,7 +217,7 @@
       once: true,
       onEnter: function () {
         gsap.fromTo(
-          statsRow.querySelectorAll('.stat'),
+          /** @type {Element} */ (statsRow).querySelectorAll('.stat'),
           { y: 18, autoAlpha: .55 },
           {
             y: 0,

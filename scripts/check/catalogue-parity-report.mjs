@@ -16,8 +16,14 @@ const [csvPath] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const outIdx = process.argv.indexOf('--out');
 if (!csvPath) { console.error('usage: parity-report.mjs <entries.csv> [--out report.md]'); process.exit(2); }
 
+/**
+ * @param {string} text
+ * @returns {string[][]}
+ */
 function parseCsv(text) {
+  /** @type {string[][]} */
   const rows = [];
+  /** @type {string[]} */
   let row = [];
   let field = '';
   let quoted = false;
@@ -36,10 +42,19 @@ function parseCsv(text) {
 }
 
 const rows = parseCsv(readFileSync(csvPath, 'utf8').replace(/^﻿/, ''));
-const head = rows.shift();
-const col = (name) => head.indexOf(name);
+const head = /** @type {string[]} */ (rows.shift());
+const col = (/** @type {string} */ name) => head.indexOf(name);
 const ID = col('Map or election id');
+/**
+ * The parts of data/catalogue/catalogue.json and catalogue.source.json this report reads.
+ * @typedef {{ id: string, members: { id: string }[], local?: { id: string }[] }} CatalogueSeries
+ * @typedef {{ series: CatalogueSeries[], elections: { body: string, date: string }[], maps: Record<string, { name?: string, status?: string } | undefined> }} Catalogue
+ * @typedef {{ toBeAdded?: string[] }} SourceGroup
+ * @typedef {{ subjects: SourceGroup[], series: SourceGroup[], hidden?: { id: string }[] }} CatalogueSource
+ */
+/** @type {Catalogue} */
 const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+/** @type {CatalogueSource} */
 const source = JSON.parse(readFileSync('data/catalogue/catalogue.source.json', 'utf8'));
 
 const { records } = loadRecords();
@@ -82,12 +97,17 @@ const lines = [
   `- Maps in the rebuilt catalogue's series that today's pane does not show: ${added.length}`,
   '',
 ];
+/**
+ * @param {string} title
+ * @param {string[]} ids
+ * @param {(x: string) => string} [fmt]
+ */
 const list = (title, ids, fmt = (x) => x) => { if (ids.length) lines.push(`## ${title}`, '', ...ids.map((x) => `- ${fmt(x)}`), ''); };
 list('Missing maps', missingMaps);
 list('Missing elections', missingElections);
 list('Shown today, now listed as to be added', nowToBeAdded, (id) => `${id} — ${catalogue.maps[id]?.name || ''} (${catalogue.maps[id]?.status || ''})`);
 list('New to the pane', added, (id) => `${id} — ${catalogue.maps[id]?.name || ''} (in ${inSeries.get(id)})`);
 const report = lines.join('\n');
-if (outIdx > 0) writeFileSync(process.argv[outIdx + 1], report);
+if (outIdx > 0) writeFileSync(/** @type {string} */ (process.argv[outIdx + 1]), report);
 console.log(lines.slice(0, 12).join('\n'));
 process.exit(missingMaps.length || missingElections.length ? 1 : 0);

@@ -81,7 +81,7 @@ async function api(params) {
       continue;
     }
     if (!response.ok) throw new Error(`${response.status} ${url.slice(0, 160)}`);
-    const body = await response.json();
+    const body = /** @type {{ error?: { code?: string, info?: string } }} */ (await response.json());
     if (body?.error?.code === 'maxlag') { await sleep(10000); continue; }
     if (body?.error) throw new Error(`${body.error.code}: ${body.error.info}`);
     return body;

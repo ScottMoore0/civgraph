@@ -39,9 +39,20 @@ const num = (/** @type {unknown} */ v) => (typeof v === 'number' && Number.isFin
 const text = (/** @type {unknown} */ v) => (v === null || v === undefined ? '' : String(v).replace(/\s+/g, ' ').trim());
 
 /**
+ * @overload
+ * @param {unknown[][]} rows @param {RegExp} label @param {'number'} kind
+ * @returns {number | null}
+ */
+/**
+ * @overload
+ * @param {unknown[][]} rows @param {RegExp} label @param {'text'} kind
+ * @returns {string | null}
+ */
+/**
  * The value after a labelled cell: the first number to its right on the same row (or the first
  * text, for a name).
  * @param {unknown[][]} rows @param {RegExp} label @param {'number' | 'text'} kind
+ * @returns {number | string | null}
  */
 function labelled(rows, label, kind) {
   for (const row of rows) {
