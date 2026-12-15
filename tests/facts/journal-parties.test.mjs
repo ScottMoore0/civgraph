@@ -52,10 +52,24 @@ test('ids: a tenure by its start, its "in post by" or its end; an affiliation by
 test("the tables never take a fact the journal-offices step cites, nor one fact both as taken and as a conflict", { skip }, () => {
   const out = py(`used, _ = m['journal_offices_facts']()
 taken = [f for e in m['EVENTS'] for f in e[3]] + [f for t in m['TENURES'] for f in t['facts']] + [f for fs in m['AGREE'].values() for f in fs] + [f for x in m['AFFILIATIONS'] for f in x[7]]
-print(json.dumps([sorted(set(taken) & used), sorted(set(taken) & set(m['CONFLICTS'])), sorted(set(taken) & set(m['UNSETTLED']))]))`);
-  // Coakley's row on the Democratic Socialist Party gives its registration (taken) and its merger with
-  // Labour (April 1990, against another article's 1 May: unsettled, for the owner)
-  assert.deepEqual(out, [[], [], ['07907184.2010.518695#47']]);
+print(json.dumps([sorted(set(taken) & used), sorted(set(taken) & set(m['CONFLICTS'])), sorted(set(taken) & set(m['UNSETTLED'])),
+  sorted(set(m['RESOLVED']) & set(m['CONFLICTS']))]))`);
+  // the Democratic Socialist Party's merger with Labour, unsettled on 12 Dec 2026 (April against 1 May 1990),
+  // was settled by research on 15 Dec 2026 (w55-parties): agreed in April, in effect on 1 May
+  assert.deepEqual(out, [[], [], [], []]);
+});
+
+test('research (w55-parties): every source is a dated web or press citation; a date it sets or adds rests on two publishers', { skip }, () => {
+  const out = py(`web = m['WEB']
+pubs = lambda keys: sorted({web[k]['publisher'] for k in keys})
+print(json.dumps({
+  'bad': [k for k, c in web.items() if not (k.startswith('w55:') and c.get('url') and c.get('accessed'))],
+  'set': [[t.get('id') or t['office'], pubs(t['web'])] for t in m['RESEARCHED_TENURES'] if t.get('set')],
+  'new': [[t['office'], t['person'], pubs(t['web'])] for t in m['RESEARCHED_NEW_TENURES']]}))`);
+  assert.deepEqual(out.bad, []);
+  for (const [what, publishers] of [...out.set, ...out.new.map((/** @type {string[]} */ n) => [n[0], n.at(-1)])]) {
+    assert.ok(publishers.length >= 2, `${what}: ${publishers.join(', ')}`);
+  }
 });
 
 test('committed: every event, tenure and affiliation it wrote is cited to an article by DOI, on a party and office Civgraph holds', () => {
@@ -69,10 +83,16 @@ test('committed: every event, tenure and affiliation it wrote is cited to an art
     for (const r of e.relatedParties || []) assert.ok(parties.has(r.partyId), `${e.id}: ${r.partyId}`);
   }
   const tenures = readJson('data/offices/tenures/journal-parties.json').tenures;
-  assert.equal(tenures.length, 9);
+  assert.equal(tenures.length, 10);
+  // nine from the articles; one (David Ervine, PUP leader 2002-07) from the w55-parties research, cited to its sources;
+  // the journal-stage5-offices step, run after this one, cites its article (IPS 18, p. 93) on that tenure too
+  const fromResearch = (/** @type {{citations: Array<{fact?: string}>}} */ r) => r.citations.filter((c) => c.fact?.startsWith('w55:')).length >= 2;
+  const ervine = tenures.find((/** @type {{id: string}} */ t) => t.id === 'pup-leader:43118:2002-04-13');
+  assert.ok(ervine && fromResearch(ervine), 'the researched Ervine tenure, on at least two research citations');
+  assert.deepEqual(tenures.filter((/** @type {any} */ t) => t !== ervine && !fromJournal(t)).map((/** @type {{id: string}} */ t) => t.id), []);
   for (const t of tenures) {
     assert.ok(offices.has(t.officeId), t.id);
-    assert.ok(fromJournal(t), t.id);
+    assert.ok(fromJournal(t) || fromResearch(t), t.id);
     assert.ok(!(t.end && t.stillInPostOn), t.id);
   }
   for (const a of readJson('data/elections/persons/affiliations.json').affiliations.filter(fromJournal)) {

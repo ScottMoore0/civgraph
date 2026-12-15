@@ -20,7 +20,7 @@ const clone = () => structuredClone(registry);
 
 test('parties: the registry passes its schema and cross-file checks', () => {
   assert.deepEqual(registryErrors('parties', registry), []);
-  assert.equal(registry.entities.entities.length, 281); // 257 + the 16 labels of w41-party-labels + ITGWU of w42-merges-labels (owner approvals, 5 Dec 2026) + 2 of w48-councils-fix (7 Dec 2026) + 5 Browse labels the journal party facts date (w53-core-parties, 12 Dec 2026)
+  assert.equal(registry.entities.entities.length, 282); // 257 + the 16 labels of w41-party-labels + ITGWU of w42-merges-labels (owner approvals, 5 Dec 2026) + 2 of w48-councils-fix (7 Dec 2026) + 5 Browse labels the journal party facts date (w53-core-parties, 12 Dec 2026) + the National Democratic Party of 1923 (w55-parties, 15 Dec 2026)
 });
 
 test('parties: data/registries/parties.json names every party file, and party-names reads its abbreviations', () => {

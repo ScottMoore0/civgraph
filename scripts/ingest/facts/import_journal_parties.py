@@ -24,7 +24,9 @@ Writes (with --write), after the 'journal-offices' step (whose party facts it le
 
 Each fact is decided below by hand (EVENTS, TENURES, AGREE, AFFILIATIONS, CONFLICTS, OUT); a fact no table
 names is out of scope, for the reason rule_out() gives. A conflict with a held fact is never written: it is
-listed for the owner with both citations. Re-running is idempotent: this import's citations are taken off
+listed for the owner with both citations, unless research settled it (w55-parties, 15 Dec 2026: WEB, RESEARCHED_TENURES,
+RESEARCHED_NEW_TENURES, RESOLVED; a held date changes only where two independent sources agree, each source cited
+with a 'w55:' key). Re-running is idempotent: this import's citations are taken off
 every record first, a record left with none was its own, and then everything is applied again.
 """
 import argparse
@@ -49,6 +51,7 @@ OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
 TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
 AFFIL_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'affiliations.json')
 OUT_TENURES = 'journal-parties.json'
+LATER_STEP_TENURES = {'journal-stage5.json'}   # written by journal-stage5-offices, which runs after this step
 
 C = '07907184.2010.518695#'     # Coakley, 'The Rise and Fall of Minor Parties in Ireland', IPS 25(4) (2010), appendix
 LAB = 'irish-labour'
@@ -91,6 +94,9 @@ EVENTS = [
     ('democratic-left', 'merged-into', '1999-01-23', ['07907180008406628#74'], {'relatedParties': [{'partyId': LAB, 'relation': 'merged into'}]}),
     ('democratic-socialist', 'founded', '1981-10', [C + '46'], {}),
     ('democratic-socialist', 'registered', '1982-04-20', [C + '47'], {}),
+    # agreed in April 1990 (Coakley's month), in effect on May Day (w55-parties research: two sources)
+    ('democratic-socialist', 'merged-into', '1990-05-01', ['07907184.2010.518702#61'],
+     {'relatedParties': [{'partyId': LAB, 'relation': 'merged into'}], 'web': ['w55:it-1997-09-27']}),
     ('green-ie', 'founded', '1981-12', [C + '54'], {'name': 'Ecology Party of Ireland'}),
     ('green-ie', 'renamed', '1983', [C + '55'], {'name': 'Green Alliance / Comhaontas Glas', 'formerName': 'Ecology Party of Ireland'}),
     ('green-ie', 'registered', '1984-04-12', [C + '57'], {}),
@@ -156,6 +162,10 @@ EVENTS = [
     ('national-progressive-democrat', 'founded', '1958-05', [C + '94'], {}),
     ('national-progressive-democrat', 'merged-into', '1963-11', [C + '95'], {'relatedParties': [{'partyId': LAB, 'relation': 'merged into'}]}),
     ('community-democrats-of-ireland', 'registered', '1979-05-03', [C + '39'], {}),
+    # the agrarian party of 1922-23 (its four 1923 candidates labelled by source-checked fixes, batch w55-parties-2026-12-15)
+    ('national-democratic-party-1923', 'founded', '1922-04', [C + '83'], {'name': 'Land League of Unpurchased Tenants'}),
+    ('national-democratic-party-1923', 'renamed', '1923-07', [C + '83'],
+     {'name': 'National Democratic Party', 'formerName': 'Land League of Unpurchased Tenants'}),
 ]
 
 # parties Browse lists under a label of its own (the existing slug: build-browse-indexes.mjs) that the party
@@ -166,6 +176,9 @@ NEW_PARTIES = [
     {'id': 'monetary-reform-party', 'name': 'Monetary Reform Party', 'aliases': ['Monetary Reform Party']},
     {'id': 'national-progressive-democrat', 'name': 'National Progressive Democratic Party', 'aliases': ['National Progressive Democrat']},
     {'id': 'community-democrats-of-ireland', 'name': 'Community Democrats of Ireland', 'aliases': ['Community Democrats of Ireland']},
+    # its 1923 candidates carry this label (Gallagher's party; source-checked fixes, w55-parties): the year keeps it
+    # apart from national-democratic-party, the Northern party of 1965-70
+    {'id': 'national-democratic-party-1923', 'name': 'National Democratic Party (1923)', 'aliases': ['National Democratic Party (1923)']},
 ]
 
 # ---------------------------------------------------------------- party leaders
@@ -269,25 +282,92 @@ AFFILIATIONS = [
 
 # ---------------------------------------------------------------- conflicts with held facts (for the owner, not written)
 CONFLICTS = {
-    '07907189308406519#98': ('Democratic Left renamed (from New Agenda) 29 Mar 1992', 'party-events democratic-left:renamed:1992-03-28 (Elliott & Flackes, p. 54)'),
-    '07907189508406552#94': ('Bertie Ahern elected Fianna Fáil leader 20 Nov 1994', 'fianna-fail-leader:103114:1994-11-19 (Elliott & Flackes, Wikipedia)'),
-    'j.1475-6765.2009.01860.x#3': ('Brian Cowen succeeded Bertie Ahern as Fianna Fáil leader 6 May 2008', 'fianna-fail-leader:103114:1994-11-19 ends 7 May 2008'),
-    '01402380512331341171#33': ('Michael Noonan became Fine Gael leader in January 2001', 'fine-gael-leader:101212:2001-02-09 (Irish Political Studies 17 sup., p. 22)'),
-    '1475-6765.00052#1': ('Michael Noonan beat Enda Kenny 44-28 for the Fine Gael leadership in January 2001', 'fine-gael-leader:101212:2001-02-09'),
     C + '15': ("Nora Bennis's National Party founded January 1996", 'party_registry national-party-1995 founded 1995-12 and party-events national-party-1995:founded:1995-12 (Irish Political Studies 11, p. 308)'),
     C + '16': ("National Party renamed Christian Democrats (the National Party) in 1999", 'party_registry national-party-1995 notes: renamed the Christian Democrats in 1998 (Wikipedia)'),
-    '07907180008406628#73': ('United Unionist Assembly Party formed 21 Sep 1998', 'party-events united-unionist-coalition:founded:1998-09-14 (Elliott & Flackes, pp. 131, 234, 501)'),
-    '0261-3794%2883%2990063-x#92': ('Unionist Party of Northern Ireland disbanded before the 1982 Assembly election (1982)', 'party-events unionist-party-of-northern-ireland:dissolved:1981-10 (Elliott & Flackes, pp. 232, 499)'),
     C + '117': ("Workers' Party (then Sinn Féin, Gardiner Place) registered from 23 Jul 1971", 'party-lineage workers-party note dated 1971-08: registered to contest Dáil and local elections'),
-    '07907189908406609#243': ('David Ervine named as Progressive Unionist Party leader in the 1998 chronology', 'pup-leader:77039:1978 (Hugh Smyth, leader from 1978, no end)'),
     '07907180008406628#71': ('Northern Ireland Unionist Party launched 5 Jan 1999', 'party_registry niup founded 1999-01-15 (owner, 26 Jul 2026); party-events niup:split:1999-01-05 (Elliott & Flackes) agrees with the day'),
-    '27729722#51': ('Parnell defeated William Shaw for the party chair at a meeting in August 1880 (21 to 18)', 'party-lineage home-rule note 1880-05: Parnell elected sessional chairman after the 1880 general election'),
-    's0021121400025335#51': ('Parnell described as leader of the Irish party in 1880', 'party-lineage home-rule note 1880-05 (no leader office is held for the party)'),
 }
 # two journal sources disagree and Civgraph holds nothing: neither is taken (for the owner)
-UNSETTLED = {
-    C + '47': "Democratic Socialist Party merged with the Labour Party: April 1990 (Coakley, IPS 25, p. 530) against 1 May 1990 (McDaid and Rekawek, IPS 25, p. 635)",
-    '07907184.2010.518702#61': "Labour merged with the Democratic Socialist Party on 1 May 1990 (McDaid and Rekawek, IPS 25, p. 635) against April 1990 (Coakley, IPS 25, p. 530)",
+UNSETTLED = {}
+
+# ---------------------------------------------------------------- settled by research (w55-parties, 15 Dec 2026)
+# The conflicts and the unsettled pair of 12 Dec 2026, researched in press archives and reference works
+# (the w55-parties report in the wave-55 intake folder). A held date changes only where two independent
+# sources agree on it (owner's standing approval of 3 Dec 2026). Each source is a citation of its own; its
+# 'fact' key starts 'w55:', so a re-run takes it off first, as it does this import's article citations.
+ACCESSED = '2026-12-15'
+
+
+def _web(title, publisher, url):
+    return {'kind': 'newspaper' if publisher in ('The Irish Times',) else 'web', 'title': title, 'publisher': publisher, 'url': url,
+            'accessed': ACCESSED}
+
+
+WEB = {
+    'w55:rte-1994-11-19': _web('RTÉ News, "Bertie Elected Leader of Fianna Fáil", 19 November 1994 (RTÉ Archives)', 'RTÉ',
+                               'https://www.rte.ie/archives/2014/1119/660545-bertie-elected-leader-of-fianna-fail'),
+    'w55:it-2008-04-03': _web('Harry McGee, "A career in politics", The Irish Times, 3 April 2008', 'The Irish Times',
+                              'https://www.irishtimes.com/news/a-career-in-politics-1.909249'),
+    'w55:cain-ahern-2008-04-02': _web("Statement by Bertie Ahern, Taoiseach, 2 April 2008 (CAIN copy)", 'CAIN',
+                                      'https://cain.ulster.ac.uk/issues/politics/docs/dott/ba020408.htm'),
+    'w55:it-2008-05-06': _web('Mark Hennessy, "Ahern formally resigns at Aras an Uachtarain", The Irish Times, 6 May 2008', 'The Irish Times',
+                              'https://www.irishtimes.com/news/ahern-formally-resigns-at-aras-an-uachtarain-1.822281'),
+    'w55:rte-2008-05-07': _web('RTÉ News, "Taoiseach reveals new front bench", 7 May 2008', 'RTÉ', 'https://www.rte.ie/news/2008/0507/fiannafail.html'),
+    'w55:rte-2008-04-09': _web("RTÉ News, \"Cowen 'excited but daunted' by new post\", 9 April 2008", 'RTÉ', 'https://www.rte.ie/news/2008/0409/fiannafail.html'),
+    'w55:it-2001-02-09': _web('Pádraig Collins, "Noonan wins Fine Gael race, appoints Mitchell as deputy", The Irish Times, 9 February 2001',
+                              'The Irish Times', 'https://www.irishtimes.com/news/noonan-wins-fine-gael-race-appoints-mitchell-as-deputy-1.373998'),
+    'w55:rte-2001-02-09': _web('RTÉ News, "Noonan is new FG leader", 9 February 2001 (RTÉ Archives)', 'RTÉ',
+                               'https://www.rte.ie/archives/2016/0208/766327-noonan-is-new-fg-leader'),
+    'w55:cain-organisations-p': _web('CAIN, Abstracts on Organisations "P": Progressive Unionist Party', 'CAIN',
+                                     'https://cain.ulster.ac.uk/othelem/organ/porgan.htm'),
+    'w55:it-2002-04-13': _web('"Ervine to become Progressive Unionists\' leader", The Irish Times, 13 April 2002', 'The Irish Times',
+                              'https://www.irishtimes.com/news/ervine-to-become-progressive-unionists-leader-1.419931'),
+    'w55:it-2007-01-08': _web('"PUP leader David Ervine dies in hospital", The Irish Times, 8 January 2007', 'The Irish Times',
+                              'https://www.irishtimes.com/news/pup-leader-david-ervine-dies-in-hospital-1.801502'),
+    'w55:rte-2007-01-08': _web('RTÉ News, 8 January 2007: death of David Ervine', 'RTÉ', 'https://www.rte.ie/news/2007/0108/84317-ervined'),
+    'w55:it-1997-09-27': _web('Mark Brennock, "Passionate worker for disadvantaged", The Irish Times, 27 September 1997', 'The Irish Times',
+                              'https://www.irishtimes.com/news/passionate-worker-for-disadvantaged-1.110254'),
+}
+# held tenures the research corrects or confirms: matched by id, or by office and person (a tenure whose start
+# was unknown has a 'to-' id, which the start re-keys); 'set' changes fields, 'web' and 'facts' are cited
+RESEARCHED_TENURES = [
+    {'id': 'fianna-fail-leader:103114:1994-11-19', 'set': {'end': '2008-05-06', 'endPrecision': 'day', 'ended': 'resigned'},
+     'facts': ['j.1475-6765.2009.01860.x#3'],
+     'web': ['w55:rte-1994-11-19', 'w55:it-2008-04-03', 'w55:cain-ahern-2008-04-02', 'w55:it-2008-05-06', 'w55:rte-2008-05-07']},
+    {'office': 'fianna-fail-leader', 'person': '103125', 'set': {'start': '2008-05-06', 'startPrecision': 'day', 'began': 'elected'},
+     'note': 'Elected leader by the parliamentary party on 9 April 2008 and Uachtarán by the Ard Chomhairle on 6 May 2008.',
+     'facts': ['j.1475-6765.2009.01860.x#3'], 'web': ['w55:rte-2008-04-09', 'w55:it-2008-05-06', 'w55:rte-2008-05-07']},
+    {'id': 'fine-gael-leader:101212:2001-02-09', 'web': ['w55:it-2001-02-09', 'w55:rte-2001-02-09']},
+    {'id': 'pup-leader:77039:1978', 'set': {'end': '2002-04-13', 'endPrecision': 'day', 'ended': 'resigned'},
+     'web': ['w55:cain-organisations-p', 'w55:it-2002-04-13']},
+]
+# new tenures the research proves (person ids checked against the records build)
+RESEARCHED_NEW_TENURES = [
+    {'office': 'pup-leader', 'person': '43118', 'start': '2002-04-13', 'end': '2007-01-08', 'ended': 'died',
+     'how': 'Northern Ireland Assembly member 34; the only David Ervine of the Progressive Unionist Party in the records',
+     'web': ['w55:it-2002-04-13', 'w55:cain-organisations-p', 'w55:it-2007-01-08', 'w55:rte-2007-01-08']},
+]
+# conflicts the research settles without a change, or with the change above: (the article's fact, how it was settled)
+RESOLVED = {
+    '07907189308406519#98': ('Democratic Left renamed (from New Agenda) 29 Mar 1992',
+                             'held 28 Mar 1992 kept (Elliott & Flackes p. 54; Perry, Revisionist Scholarship and Modern Irish Politics, 2016; Rafter, Democratic Left, 2011, p. 106)'),
+    '07907189508406552#94': ('Bertie Ahern elected Fianna Fáil leader 20 Nov 1994',
+                             'held 19 Nov 1994 kept: RTÉ News 19 Nov 1994 and The Irish Times 3 Apr 2008, cited on the tenure'),
+    '01402380512331341171#33': ('Michael Noonan became Fine Gael leader in January 2001',
+                                'held 9 Feb 2001 kept: The Irish Times and RTÉ News, 9 Feb 2001, cited on the tenure; Bruton lost the confidence vote on 31 Jan 2001'),
+    '1475-6765.00052#1': ('Michael Noonan beat Enda Kenny 44-28 for the Fine Gael leadership in January 2001', 'as above'),
+    '07907180008406628#73': ('United Unionist Assembly Party formed 21 Sep 1998',
+                             'held 14 Sep 1998 kept (NI Assembly archive narrative; CAIN chronology; The Irish Times 16 Sep 1998); 21 Sep is its recognition as an Assembly party'),
+    '0261-3794%2883%2990063-x#92': ('Unionist Party of Northern Ireland disbanded before the 1982 Assembly election (1982)',
+                                    'no conflict: disbanded before the 1982 election agrees with the held October 1981'),
+    '07907189908406609#243': ('David Ervine named as Progressive Unionist Party leader in the 1998 chronology',
+                              'Ervine was the party spokesman in 1998 (CAIN chronology 1998); he succeeded Hugh Smyth on 13 Apr 2002 (CAIN; The Irish Times): '
+                              'Smyth\'s tenure ends then and Ervine\'s is added'),
+    '27729722#51': ('Parnell defeated William Shaw for the party chair at a meeting in August 1880 (21 to 18)',
+                    'August not supported: elected on 17 May 1880 (Dictionary of National Biography; Dictionary of Irish Biography); the lineage note gives the day'),
+    's0021121400025335#51': ('Parnell described as leader of the Irish party in 1880', 'agrees with the lineage note of 17 May 1880'),
+    C + '47': ('Democratic Socialist Party merged with the Labour Party: April 1990',
+               'the merger was agreed in April and took effect on 1 May 1990 (McDaid and Rekawek; The Irish Times 27 Sep 1997): event merged-into 1990-05-01'),
 }
 # refinements of a held date by one source only (a date needs two agreeing sources to change a held one): cited, not applied
 REFINE = {
@@ -318,8 +398,7 @@ OUT = {
     's0021121400028856#89': 'the Home Rule party at Westminster (March 1874): whether irish-parliamentary-party dates from it is for the owner',
     C + '76': 'Muintir na hÉireann: a party Civgraph does not hold', C + '77': 'Muintir na hÉireann: a party Civgraph does not hold',
     C + '78': 'National Action: a party Civgraph does not hold', C + '79': 'National Action: a party Civgraph does not hold',
-    C + '83': 'the National Democratic Party of 1923: Civgraph\'s national-democratic-party is the Northern party of 1965-70',
-    C + '84': 'the National Democratic Party of 1923: as above',
+    C + '84': 'seats won: the results hold them (the National Democratic Party of 1923)',
     C + '85': 'National Group (1924): a Dáil group, not a party', C + '86': 'National Group (1924): a Dáil group, not a party',
     C + '87': 'National Guard (Army Comrades Association): a body Civgraph does not hold', C + '88': 'National Guard: as above',
     C + '89': 'National Guard: as above', C + '90': 'National Guard: as above',
@@ -506,13 +585,21 @@ def main():
     conflicts = {**CONFLICTS, **(CONFLICTS5 if a.stage5 else {})}
     out_table = {**OUT, **(OUT5 if a.stage5 else {})}
     named = [f for e in events_table for f in e[3]] + [f for t in TENURES for f in t['facts']] + [f for c in CLOSE for f in c['facts']] \
-        + [f for fs in AGREE.values() for f in fs] + [f for x in AFFILIATIONS for f in x[7]]
+        + [f for fs in AGREE.values() for f in fs] + [f for x in AFFILIATIONS for f in x[7]] \
+        + [f for t in RESEARCHED_TENURES for f in t.get('facts', [])]
     for fid in named:
         if fid not in staged:
             sys.exit(f'FAIL: {fid} is not a staged party fact')
         if fid in w40:
             sys.exit(f'FAIL: {fid} is the journal-offices step\'s')
-    ours = set(named)
+    web_named = [k for e in events_table for k in e[4].get('web', [])] + [k for t in RESEARCHED_TENURES + RESEARCHED_NEW_TENURES for k in t['web']]
+    for k in web_named:
+        if k not in WEB:
+            sys.exit(f'FAIL: no research source {k}')
+    ours = set(named) | set(WEB)
+
+    def web(keys):
+        return [{**WEB[k], 'fact': k} for k in keys]
     rec = Records(a.records, REPO)
 
     # ---- the files as held, with this import's citations off them
@@ -581,7 +668,7 @@ def main():
         if party not in entity_ids:
             sys.exit(f'FAIL: {party} is no party_registry.json id')
         eid = event_id(party, etype, date)
-        cits = cite(fids)
+        cits = cite(fids) + web(extra.get('web', []))
         if eid in held_events:
             add_citations(held_events[eid], cits)
             agreed_events.append(eid)
@@ -687,6 +774,44 @@ def main():
             else:
                 note(f, 'agrees: cited on the tenure Civgraph holds', tid)
 
+    # ---- tenures the research corrects, confirms or adds (w55-parties)
+    researched = []
+    for r in RESEARCHED_TENURES:
+        if r.get('id'):
+            found = [h for h in held_tenures.values() if h['id'] == r['id']]
+        else:
+            found = [h for h in held_tenures.values() if h['officeId'] == r['office'] and h['personId'] == r['person']]
+        if len(found) != 1:
+            sys.exit(f"FAIL: {len(found)} held tenures for {r.get('id') or (r['office'], r['person'])}")
+        h = found[0]
+        for k, v in r.get('set', {}).items():
+            h[k] = v
+        if r.get('note') and r['note'] not in (h.get('note') or ''):
+            h['note'] = f"{h['note']} {r['note']}" if h.get('note') else r['note']
+        add_citations(h, cite(r.get('facts', [])) + web(r['web']))
+        old = h['id']
+        h['id'] = tenure_key(h)
+        researched.append(h['id'] if old == h['id'] else f"{old} -> {h['id']}")
+        for f in r.get('facts', []):
+            note(f, 'agrees: the research (w55) settles the held tenure on this date', h['id'])
+    for t in RESEARCHED_NEW_TENURES:
+        if t['office'] not in office_ids:
+            sys.exit(f"FAIL: no office {t['office']}")
+        row = {'id': None, 'personId': t['person'], 'officeId': t['office'], 'start': t['start'], 'startPrecision': precision(t['start']),
+               'end': t.get('end'), 'endPrecision': precision(t.get('end')), 'began': t.get('began'), 'ended': t.get('ended')}
+        if not rec.person(t['person']):
+            sys.exit(f"FAIL: person {t['person']} is not in the records build")
+        row['matchedBy'] = f"name, party and the period ({t['how']}); named in the sources cited"
+        row['citations'] = web(t['web'])
+        row['id'] = tenure_key(row)
+        # journal-stage5-offices runs after this step and cites a tenure this step holds instead of adding its own,
+        # so its file's tenure of the same person and office (from its last run) is no clash
+        if any(h['personId'] == row['personId'] and h['officeId'] == row['officeId']
+               for name, doc in tenure_docs.items() if name not in LATER_STEP_TENURES for h in doc['tenures']):
+            sys.exit(f"FAIL: {row['id']} beside a held tenure")
+        new_tenures.append(row)
+        researched.append(row['id'])
+
     # ---- affiliations
     held_aff = {x['id'] for x in aff_doc['affiliations']}
     new_aff = []
@@ -713,7 +838,9 @@ def main():
     for fid, r in staged.items():
         if fid in decided:
             continue
-        if fid in conflicts:
+        if fid in RESOLVED:
+            note(fid, 'resolved: settled by research (w55-parties): ' + RESOLVED[fid][1])
+        elif fid in conflicts:
             note(fid, 'conflict: for the owner', conflicts[fid][1])
         elif fid in UNSETTLED:
             note(fid, 'unsettled: two sources disagree, nothing held (for the owner)', UNSETTLED[fid])
@@ -741,7 +868,8 @@ def main():
     with open(os.path.join(a.report, 'owner-list.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['kind', 'fact', 'journal fact', 'journal citation', 'held'])
-        for kind, table in (('conflict', conflicts), ('unsettled', UNSETTLED), ('refinement (one source)', REFINE)):
+        for kind, table in (('conflict', conflicts), ('unsettled', UNSETTLED), ('refinement (one source)', REFINE),
+                            ('resolved by research (w55)', RESOLVED)):
             for fid, v in table.items():
                 c = cite([fid])[0]
                 fact, held = (v if isinstance(v, tuple) else (v, ''))
@@ -751,7 +879,7 @@ def main():
                'new_events': new_events, 'agreed_events': sorted(set(agreed_events)), 'new_parties': [e['id'] for e in new_entities],
                'new_institutions': [i['id'] for i in added_inst], 'new_offices': [o['id'] for o in added_off],
                'new_tenures': [t['id'] for t in new_tenures], 'closed_tenures': closed, 'agreed_tenures': agreed_tenures,
-               'new_affiliations': [x['id'] for x in new_aff]}
+               'new_affiliations': [x['id'] for x in new_aff], 'researched_tenures': researched}
     json.dump(summary, open(os.path.join(a.report, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"{len(staged)} staged party facts: " + ', '.join(f'{k} {v}' for k, v in sorted(counts.items())))
     print(f'{len(new_events)} new events, {len(set(agreed_events))} held events cited, {len(new_entities)} new parties, '
