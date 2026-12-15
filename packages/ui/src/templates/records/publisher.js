@@ -63,7 +63,7 @@ export function publisherBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Publisher',
+    label: 'Publisher',
     rows: [
       { label: 'Full name', value: title },
       { label: 'Short name', value: record.short && record.short !== title ? record.short : '' },

@@ -134,7 +134,7 @@ export function renderPersonResultsPage({ person, rows, total, page: pageNumber,
     cards: true,
     className: 'cg-table--sticky-first',
     columns: [
-      { label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Body' }, { label: 'Area' }, { label: 'Party as printed' },
+      { label: 'Date', rowHeader: true, className: 'cg-table__nowrap' }, { label: 'Election', className: 'cg-cell--lead' }, { label: 'Body' }, { label: 'Area' }, { label: 'Party as printed' },
       { label: 'Votes', num: true }, { label: '%', num: true }, { label: 'Stage' }, { label: 'Result' },
     ],
     rows: rows.map((row) => ({ className: isTrue(row.elected) ? 'cg-elected' : null, cells: resultCells(row, person.name, shares) })),
@@ -142,8 +142,9 @@ export function renderPersonResultsPage({ person, rows, total, page: pageNumber,
   const body = html`${sectionNav({ items: crumbItems })}<article class="cg-record">${recordHeader({
     kicker: 'Person',
     title,
+    note: counted(state.total, 'contest', 'contests'),
     actions: [{ href: personPath, label: person.name }],
-  })}<p class="cg-muted">${counted(state.total, 'contest', 'contests')}</p>${state.total ? table : html`<p>No contests on record.</p>`}${listPager('persons', state, (n) => personResultsPath(person.slug, n))}</article>`;
+  })}${state.total ? table : html`<p>No contests on record.</p>`}${listPager('persons', state, (n) => personResultsPath(person.slug, n))}</article>`;
   return toHtmlString(page({
     title: `${title}${state.page > 1 ? ` – ${numberText(state.page)}` : ''} – Civgraph`,
     description: factLine([person.name, 'Election results', counted(state.total, 'contest', 'contests')]),

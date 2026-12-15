@@ -75,7 +75,7 @@ export function officeBody(record, { canonical, links } = {}) {
   const header = recordHeader({ kicker: 'Office', title, aliases: (record.nameHistory || []).map((n) => n.name || '').filter((n) => n && n !== title) });
 
   const box = infobox({
-    title: 'Office',
+    label: 'Office',
     rows: [
       { label: 'Institution', value: record.institution || '' },
       { label: 'Jurisdiction', value: record.jurisdiction || '' },
@@ -91,7 +91,7 @@ export function officeBody(record, { canonical, links } = {}) {
   const holderTable = dataTable({
     label: 'Holders',
     cards: true,
-    columns: [{ label: 'Holder', rowHeader: true }, { label: 'From' }, { label: 'To' }, { label: 'Began / ended' }, { label: 'Source' }],
+    columns: [{ label: 'Holder', rowHeader: true }, { label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Began / ended' }, { label: 'Source' }],
     rows: holders.map((h, i) => [
       person(h),
       h.start ? dateText(h.start) : '',

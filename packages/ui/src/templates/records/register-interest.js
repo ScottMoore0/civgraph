@@ -84,7 +84,7 @@ export function registerInterestBody(record, { canonical, links } = {}) {
   const header = recordHeader({ kicker: 'Register of interests', title });
 
   const box = infobox({
-    title: 'Register entry',
+    label: 'Register entry',
     rows: [
       { label: 'Member', value: member },
       { label: 'Member type', value: record.memberType || '' },

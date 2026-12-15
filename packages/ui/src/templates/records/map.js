@@ -135,7 +135,7 @@ export function mapBody(record, { canonical, links } = {}) {
 
   const date = typeof record.date === 'string' && /^\d{4}-\d{2}/.test(record.date) ? dateText(record.date) : mapYears(record);
   const box = infobox({
-    title: statistic ? 'Census statistic' : 'Map',
+    label: statistic ? 'Census statistic' : 'Map',
     media: thumb ? html`<a${attrs({ href: safeUrl(thumb.url) })}><img${attrs({ src: safeUrl(thumb.url), alt: thumb.alt || title, loading: 'lazy', decoding: 'async' })}></a>` : '',
     rows: [
       { label: 'Credit', value: join(providers.map((p) => (p.href ? link(p.href, p.name) : html`${p.name}`)), ', '), refs: refNumbers },

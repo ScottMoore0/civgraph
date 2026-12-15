@@ -197,17 +197,34 @@ export function prevNext({ label, previous, next }) {
 }
 
 /**
- * The record's heading block: kicker (its type), h1, the names it is also known as, its
- * identifiers (label: value, linked when there is an href) and its actions.
- * @param {{ kicker?: Interpolation, title: Interpolation, titleHtml?: SafeHtml | null, aliases?: readonly (string | null | undefined)[] | null, ids?: readonly { label: Interpolation, value: Interpolation, href?: string | null | undefined }[] | null, actions?: readonly { href: string, label: Interpolation, primary?: boolean }[] | null, badges?: Interpolation }} options
- *   titleHtml: markup the code wrote for the title (a SafeHtml), shown instead of title;
+ * A list of values run on with a separator; a long one shows its first `shown`, the rest under
+ * "Show all N" (one over is shown, not folded).
+ * @param {readonly Interpolation[]} items
+ * @param {{ shown?: number, separator?: Interpolation }} [options]
+ */
+export function foldedList(items, { shown = 3, separator = html`<br>` } = {}) {
+  const all = items.filter((item) => present(item));
+  if (all.length <= shown + 1) return join(all, separator);
+  return html`${join(all.slice(0, shown), separator)}<details class="cg-fold"><summary>Show all ${numberText(all.length)}</summary><p>${join(all.slice(shown), separator)}</p></details>`;
+}
+
+/** The other names a header shows before it folds the rest (a party's spellings run to dozens). */
+const ALIASES_SHOWN = 6;
+
+/**
+ * The record's heading block: one line of kicker (its type, shown after the title), h1, note and
+ * actions; then the names it is also known as (a long list folds after ALIASES_SHOWN) and its
+ * identifiers (label: value, linked when there is an href).
+ * @param {{ kicker?: Interpolation, title: Interpolation, note?: Interpolation, titleHtml?: SafeHtml | null, aliases?: readonly (string | null | undefined)[] | null, ids?: readonly { label: Interpolation, value: Interpolation, href?: string | null | undefined }[] | null, actions?: readonly { href: string, label: Interpolation, primary?: boolean }[] | null, badges?: Interpolation }} options
+ *   note: a few words beside the title (a list's count); titleHtml: markup the code wrote for the title (a SafeHtml), shown instead of title;
  *   badges: the pills under the identifiers, as badges() renders them
  */
-export function recordHeader({ kicker, title, titleHtml, aliases, ids, actions, badges }) {
+export function recordHeader({ kicker, title, note, titleHtml, aliases, ids, actions, badges }) {
   const names = (aliases || []).filter((a) => present(a));
   const idRows = (ids || []).filter((row) => present(row.value));
   const buttons = (actions || []).filter((a) => safeUrl(a.href));
-  return html`<header class="cg-record-header">${present(kicker) ? html`<p class="cg-kicker">${kicker}</p>` : ''}<h1>${titleHtml || title}</h1>${names.length ? html`<p class="cg-aliases"><span class="cg-aliases__label">Also known as</span> ${join(names, ' · ')}</p>` : ''}${idRows.length ? html`<p class="cg-ids"><span class="cg-ids__label">Identifiers</span> ${join(idRows.map((row) => html`<span class="cg-ids__item">${row.label}: ${row.href ? link(row.href, row.value) : row.value}</span>`), ' · ')}</p>` : ''}${badges}${buttons.length ? html`<p class="cg-record-header__actions">${buttons.map((a) => html`<a${attrs({ class: a.primary ? 'cg-button cg-button--primary' : 'cg-button', href: safeUrl(a.href) })}>${a.label}</a>`)}</p>` : ''}</header>`;
+  const actionLine = buttons.length ? html`<p class="cg-record-header__actions">${buttons.map((a) => html`<a${attrs({ class: a.primary ? 'cg-button cg-button--primary' : 'cg-button', href: safeUrl(a.href) })}>${a.label}</a>`)}</p>` : '';
+  return html`<header class="cg-record-header"><div class="cg-record-header__line">${present(kicker) ? html`<p class="cg-kicker">${kicker}</p>` : ''}<h1>${titleHtml || title}</h1>${present(note) ? html`<p class="cg-record-header__note">${note}</p>` : ''}${actionLine}</div>${names.length ? html`<div class="cg-aliases"><span class="cg-aliases__label">Also known as</span> ${foldedList(names, { shown: ALIASES_SHOWN, separator: ' · ' })}</div>` : ''}${idRows.length ? html`<p class="cg-ids"><span class="cg-ids__label">Identifiers</span> ${join(idRows.map((row) => html`<span class="cg-ids__item">${row.label}: ${row.href ? link(row.href, row.value) : row.value}</span>`), ' · ')}</p>` : ''}${badges}</header>`;
 }
 
 /**
@@ -242,7 +259,7 @@ export const FOLD_ON_PHONES = `<script>(function(){try{var w=window,d=document;i
 /**
  * The page: header, then the grid (the infobox and the main column), then what comes after
  * (statements, what links here, references). The infobox comes first in the markup, so it is
- * read and tabbed to first and sits above the main column on a narrow screen; from 900 px it is
+ * read and tabbed to first and sits above the main column on a narrow screen; from 960 px it is
  * the right-hand column, sticky.
  * @param {{ header: Interpolation, main: Interpolation, infobox?: Interpolation, after?: Interpolation }} options
  */

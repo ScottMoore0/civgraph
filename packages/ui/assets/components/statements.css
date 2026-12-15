@@ -1,16 +1,16 @@
 /* Statements: property groups, each value with its qualifiers, reference marks and rank. */
 .cg-statements {
-  margin: 0 0 var(--space-8);
+  margin: 0 0 var(--space-4);
 }
 
 .cg-statement {
-  padding: var(--space-3) 0;
+  padding: var(--space-2) 0;
   border-top: 1px solid var(--border);
 }
 
 .cg-statement__property {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-base);
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
 }
 
 .cg-statement ul {
@@ -21,7 +21,7 @@
 
 .cg-statement__value {
   position: relative;
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-1);
   padding-left: var(--space-4);
 }
 

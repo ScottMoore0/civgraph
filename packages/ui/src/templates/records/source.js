@@ -118,7 +118,7 @@ export function sourceBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Source',
+    label: 'Source',
     rows: [
       { label: 'Publisher', value: join(providers.map((p) => (p.href ? link(p.href, p.name) : html`${p.name}`)), ', ') },
       { label: 'Date', value: record.date ? dateText(record.date) : '' },

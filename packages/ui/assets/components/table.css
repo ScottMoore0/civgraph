@@ -5,7 +5,7 @@
  */
 .cg-table-wrap {
   overflow-x: auto;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -22,14 +22,14 @@
 .cg-table caption {
   caption-side: top;
   text-align: left;
-  padding: var(--space-3) var(--space-4) var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-1);
   font-weight: var(--weight-semibold);
   color: var(--text-muted);
 }
 
 .cg-table th,
 .cg-table td {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1) var(--space-3);
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--table-rule);
@@ -104,8 +104,29 @@
   color: var(--positive);
 }
 
-/* Cards (dataTable cards: true): below 600 px each row is a card, each cell labelled by its
-   column from data-label, so a record table never scrolls sideways. */
+@media (min-width: 37.5625rem) {
+  /* A name is not squeezed to a word a line by the long notes beside it. */
+  .cg-table--cards tbody th:not(.cg-table__nowrap) {
+    min-width: 8rem;
+  }
+
+  .cg-table--cards thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}
+
+/* Between a phone and a desktop, a wide table's one-line cells (dates) may take two. */
+@media (min-width: 37.5625rem) and (max-width: 68rem) {
+  .cg-table--cards .cg-table__nowrap {
+    white-space: normal;
+  }
+}
+
+/* Cards (dataTable cards: true): below 600 px each row is two or three lines: its lead cell (the
+   row header, or the cell marked cg-cell--lead) on a line of its own, the rest running on after
+   it. A value is named by its column (data-label) unless it is clear alone (the list below), so a
+   record table never scrolls sideways and a row is never one line a column. */
 @media (max-width: 37.5rem) {
   .cg-table--cards thead {
     position: absolute;
@@ -118,13 +139,15 @@
 
   .cg-table--cards,
   .cg-table--cards caption,
-  .cg-table--cards tbody,
-  .cg-table--cards tr {
+  .cg-table--cards tbody {
     display: block;
   }
 
   .cg-table--cards tbody tr {
-    padding: var(--space-2) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
     border-bottom: 1px solid var(--table-rule);
   }
 
@@ -133,34 +156,51 @@
   }
 
   .cg-table--cards tbody th,
-  .cg-table--cards td {
-    display: grid;
-    grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: var(--space-1) var(--space-3);
+  .cg-table--cards tbody td {
+    min-width: 0;
+    padding: 0;
     border-bottom: 0;
     text-align: left;
     overflow-wrap: anywhere;
   }
 
-  .cg-table--cards [data-label]::before {
-    content: attr(data-label);
+  .cg-table--cards tbody th,
+  .cg-table--cards tbody .cg-cell--lead {
+    flex: 0 0 100%;
+    order: -1;
     font-weight: var(--weight-semibold);
+  }
+
+  .cg-table--cards tbody tr:has(.cg-cell--lead) > th {
+    flex: 0 1 auto;
+    order: 0;
+    font-weight: inherit;
+  }
+
+  .cg-table--cards td[data-label]:not(.cg-cell--lead)::before {
+    content: attr(data-label) ' ';
     color: var(--text-muted);
+  }
+
+  .cg-table--cards td:not(.cg-cell--lead):is(
+    [data-label='%'], [data-label='Address'], [data-label='Area'], [data-label='Began / ended'],
+    [data-label='Biography'], [data-label='Body'], [data-label='Category'], [data-label='Chamber'],
+    [data-label='Constituency'], [data-label='Date'], [data-label='Division'], [data-label='Election'],
+    [data-label='Election or party'], [data-label='Event'], [data-label='File'], [data-label='Format'],
+    [data-label='Held'], [data-label='Institution'], [data-label='Jurisdiction'], [data-label='Kind'],
+    [data-label='Licence'], [data-label='Map'], [data-label='Note'], [data-label='Office'],
+    [data-label='Party'], [data-label='Person'], [data-label='Publisher'], [data-label='Record'],
+    [data-label='References'], [data-label='Relation'], [data-label='Result'], [data-label='Short name'],
+    [data-label='Source'], [data-label='Term'], [data-label='Where'], [data-label='Year'],
+    [data-label='Years']
+  )::before {
+    content: none;
   }
 
   .cg-table--cards .cg-num,
   .cg-table--cards .cg-table__nowrap {
     text-align: left;
     white-space: normal;
-  }
-
-  /* A cell's reference marks are a grid item of their own: keep them in the value column, and
-     give their lines a height, so a run that wraps stacks instead of overprinting itself. */
-  .cg-table--cards tbody th > .cg-ref,
-  .cg-table--cards td > .cg-ref {
-    grid-column: 2;
-    line-height: var(--leading-normal);
   }
 
   .cg-table--cards td:empty {

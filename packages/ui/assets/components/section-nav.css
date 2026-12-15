@@ -22,3 +22,12 @@
 .cg-section-nav [aria-current="page"] {
   color: var(--text-muted);
 }
+
+/* The page's own name is its heading too: here it keeps to what is left of the line. */
+.cg-section-nav li:last-child:has([aria-current="page"]) {
+  flex: 1 1 4rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

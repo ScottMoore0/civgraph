@@ -17,7 +17,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { html, toHtmlString } from '@civgraph/core/html.js';
 import {
-  backlinks, breadcrumbJsonLd, citations, createRefs, dataTable, infobox, prevNext, recordHeader, recordLayout,
+  backlinks, breadcrumbJsonLd, citations, createRefs, dataTable, foldedList, infobox, prevNext, recordHeader, recordLayout,
   recordSection, refList, refMarks, statements, timeline,
 } from '@civgraph/ui/templates/components/index.js';
 
@@ -161,18 +161,27 @@ test('prevNext: rel="prev" and rel="next", visible direction words, either alone
 
 test('recordHeader: kicker, h1, aliases, identifiers, badges and actions', () => {
   const out = s(recordHeader({
-    kicker: 'Person', title: 'Sample <person>', aliases: ['A', '', 'B & C'],
+    kicker: 'Person', title: 'Sample <person>', note: '3 contests', aliases: ['A', '', 'B & C'],
     ids: [{ label: 'Wikidata', value: 'Q1', href: 'https://www.wikidata.org/wiki/Q1' }, { label: 'Id', value: 'p-1' }, { label: 'None', value: '' }],
     actions: [{ href: '/maps/?x=1', label: 'Open on map', primary: true }, { href: '/data/x.json', label: 'Download JSON' }, { href: 'javascript:x', label: 'Bad' }],
     badges: html`<ul class="cg-badge-list"></ul>`,
   }));
-  assert.ok(out.startsWith('<header class="cg-record-header"><p class="cg-kicker">Person</p><h1>Sample &lt;person&gt;</h1>'));
-  assert.ok(out.includes('<p class="cg-aliases"><span class="cg-aliases__label">Also known as</span> A · B &amp; C</p>'));
+  assert.ok(out.startsWith('<header class="cg-record-header"><div class="cg-record-header__line"><p class="cg-kicker">Person</p><h1>Sample &lt;person&gt;</h1><p class="cg-record-header__note">3 contests</p>'));
+  assert.ok(out.includes('<div class="cg-aliases"><span class="cg-aliases__label">Also known as</span> A · B &amp; C</div>'));
   assert.ok(out.includes('<p class="cg-ids"><span class="cg-ids__label">Identifiers</span> <span class="cg-ids__item">Wikidata: <a href="https://www.wikidata.org/wiki/Q1" rel="noopener">Q1</a></span> · <span class="cg-ids__item">Id: p-1</span></p>'));
   assert.ok(out.includes('<ul class="cg-badge-list"></ul>'));
-  assert.ok(out.includes('<p class="cg-record-header__actions"><a class="cg-button cg-button--primary" href="/maps/?x=1">Open on map</a><a class="cg-button" href="/data/x.json">Download JSON</a></p></header>'));
+  assert.ok(out.includes('<p class="cg-record-header__actions"><a class="cg-button cg-button--primary" href="/maps/?x=1">Open on map</a><a class="cg-button" href="/data/x.json">Download JSON</a></p></div>'));
   assert.ok(!out.includes('Bad'));
-  assert.equal(s(recordHeader({ title: 'T', titleHtml: html`<span lang="ga">T</span>` })), '<header class="cg-record-header"><h1><span lang="ga">T</span></h1></header>');
+  assert.equal(s(recordHeader({ title: 'T', titleHtml: html`<span lang="ga">T</span>` })), '<header class="cg-record-header"><div class="cg-record-header__line"><h1><span lang="ga">T</span></h1></div></header>');
+  const many = s(recordHeader({ title: 'T', aliases: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] }));
+  assert.ok(many.includes('A · B · C · D · E · F<details class="cg-fold"><summary>Show all 8</summary><p>G · H</p></details>'), 'a long list of names folds');
+});
+
+test('foldedList: a short list whole, one over the limit still whole, a longer one folded, nothing dropped', () => {
+  assert.equal(s(foldedList([])), '');
+  assert.equal(s(foldedList(['A', '', 'B <b>', 'C', 'D'])), 'A<br>B &lt;b&gt;<br>C<br>D');
+  assert.equal(s(foldedList(['A', 'B', 'C', 'D', 'E'])), 'A<br>B<br>C<details class="cg-fold"><summary>Show all 5</summary><p>D<br>E</p></details>');
+  assert.equal(s(foldedList(['A', 'B', 'C'], { shown: 1, separator: ' · ' })), 'A<details class="cg-fold"><summary>Show all 3</summary><p>B · C</p></details>');
 });
 
 test('recordSection: details open by default, h2 in the summary with its count, the note, the body', () => {

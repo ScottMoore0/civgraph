@@ -289,7 +289,7 @@ export function electionBody(page, { canonical, links } = {}) {
     const header = recordHeader({ kicker: 'Contest', title: name, actions });
     nav = prevNext({ label: 'Contests in this constituency', previous: navLink(constituency?.previous), next: navLink(constituency?.next) });
     const box = infobox({
-      title: 'Contest',
+      label: 'Contest',
       rows: [
         { label: 'Election', value: link(base, election.title || election.key) },
         { label: 'Body', value: bodyValue(page, links) },
@@ -374,7 +374,7 @@ export function electionBody(page, { canonical, links } = {}) {
     const header = recordHeader({ kicker: overall ? 'Overall results' : 'Election', title, actions });
     nav = prevNext({ label: 'Elections of this body', previous: navLink(page.previous), next: navLink(page.next) });
     const box = infobox({
-      title: 'Election',
+      label: 'Election',
       rows: [
         { label: 'Election', value: overall ? link(base, election.title || election.key) : '' },
         { label: 'Body', value: bodyValue(page, links) },

@@ -95,7 +95,7 @@ export function bodyBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Body',
+    label: 'Body',
     rows: [
       { label: 'Official name', value: record.officialName || '', refs: sourceRefs },
       { label: 'Jurisdiction', value: record.jurisdiction || '' },
@@ -113,7 +113,7 @@ export function bodyBody(record, { canonical, links } = {}) {
   const termTable = dataTable({
     label: 'Terms',
     cards: true,
-    columns: [{ label: 'From' }, { label: 'To' }, { label: 'Election', rowHeader: true }, { label: 'Seats', num: true }, { label: 'Elected', num: true }, { label: 'By-elections' }, { label: 'Largest parties' }],
+    columns: [{ label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Election', rowHeader: true }, { label: 'Seats', num: true }, { label: 'Elected', num: true }, { label: 'By-elections' }, { label: 'Largest parties' }],
     rows: terms.map((t) => {
       const bys = (t.byElections || []).filter((b) => b.electionSlug);
       return [

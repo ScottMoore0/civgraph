@@ -84,7 +84,7 @@ export function placeBody(record, { canonical, links } = {}) {
   });
 
   const box = infobox({
-    title: 'Place',
+    label: 'Place',
     rows: [
       { label: 'Kind', value: record.kind || '' },
       { label: 'Map', value: record.mapSlug ? link(recordPagePath('maps', record.mapSlug), record.mapTitle || record.mapSlug) : '' },

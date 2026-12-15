@@ -1,7 +1,7 @@
 /* Infobox: a record's key facts beside the main column, an <aside> of definition rows. */
 .cg-infobox {
-  margin: 0 0 var(--space-6);
-  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
@@ -16,7 +16,7 @@
 }
 
 .cg-infobox__media {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-2);
 }
 
 .cg-infobox__media img {
@@ -26,10 +26,24 @@
   border-radius: var(--radius-md);
 }
 
+/* A portrait's credit sits beside it while the infobox is as wide as the page (below two columns). */
+@media (max-width: 59.9375rem) {
+  .cg-infobox .cg-portrait {
+    display: flex;
+    gap: var(--space-3);
+    width: auto;
+  }
+
+  .cg-infobox .cg-portrait__frame {
+    flex: none;
+    width: var(--portrait-width-small, 6rem);
+  }
+}
+
 .cg-infobox dl {
   display: grid;
-  grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
+  grid-template-columns: fit-content(8rem) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
   margin: 0;
 }
 
