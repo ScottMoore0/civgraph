@@ -37,11 +37,8 @@ function registeredBody(bodySlug, body) {
  *                                                takes the month, "June 1927 Irish general election"
  */
 
-const NATIONAL_CONSTITUENCY_NAMES = new Set([
-  'ireland',
-  'republic of ireland',
-  'northern ireland'
-]);
+/** A constituency that is a whole jurisdiction (data/registries/jurisdictions.json), as normalizeName spells it. */
+const NATIONAL_CONSTITUENCY_NAMES = new Set(loadRegistry('jurisdictions').jurisdictions.map((j) => j.name.toLowerCase()));
 
 // Memoised: a pure string function called hundreds of thousands of times on a few thousand
 // distinct names (the largest single cost of the election manifest build). The cache lives on

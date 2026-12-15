@@ -21,6 +21,7 @@
  * | languages | data/registries/languages.json                 | packages/registries/src/languages.mjs  |
  * | catalogue-kinds | data/registries/catalogue-kinds.json     | packages/registries/src/catalogue-kinds.mjs |
  * | source-kinds | data/registries/source-kinds.json           | packages/registries/src/source-kinds.mjs |
+ * | jurisdictions | data/registries/jurisdictions.json         | packages/registries/src/jurisdictions.mjs |
  * | providers | data/registries/providers.json                 | packages/registries/src/providers.mjs  |
  * | legislature-terms | data/registries/legislature-terms.json | packages/registries/src/legislature-terms.mjs |
  * | election-context | data/registries/election-context.json   | packages/registries/src/election-context.mjs |
@@ -44,6 +45,7 @@ import { checkLanguages } from './languages.mjs';
 import { checkProviders } from './providers.mjs';
 import { checkCatalogueKinds } from './catalogue-kinds.mjs';
 import { checkSourceKinds } from './source-kinds.mjs';
+import { checkJurisdictions } from './jurisdictions.mjs';
 import { checkLegislatureTerms } from './legislature-terms.mjs';
 import { checkElectionContext } from './election-context.mjs';
 
@@ -62,6 +64,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** @typedef {import('@civgraph/types').CatalogueKindsRegistry} CatalogueKindsRegistry */
 /** @typedef {import('@civgraph/types').LegislatureTermsRegistry} LegislatureTermsRegistry */
 /** @typedef {import('@civgraph/types').SourceKindsRegistry} SourceKindsRegistry */
+/** @typedef {import('@civgraph/types').JurisdictionsRegistry} JurisdictionsRegistry */
 /** @typedef {import('@civgraph/types').ProvidersRegistry} ProvidersRegistry */
 /** @typedef {import('@civgraph/types').ElectionContextRegistry} ElectionContextRegistry */
 /** @typedef {import('./validate.mjs').Schema} Schema */
@@ -80,6 +83,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
  *   languages: LanguagesRegistry,
  *   'catalogue-kinds': CatalogueKindsRegistry,
  *   'source-kinds': SourceKindsRegistry,
+ *   jurisdictions: JurisdictionsRegistry,
  *   providers: ProvidersRegistry,
  *   'legislature-terms': LegislatureTermsRegistry,
  *   'election-context': ElectionContextRegistry
@@ -155,6 +159,11 @@ export const REGISTRIES = {
     schema: 'packages/registries/schemas/source-kinds.schema.json',
     load: (root) => readJson(root, 'data/registries/source-kinds.json'),
     check: (data) => checkSourceKinds(/** @type {SourceKindsRegistry} */ (data))
+  },
+  jurisdictions: {
+    schema: 'packages/registries/schemas/jurisdictions.schema.json',
+    load: (root) => readJson(root, 'data/registries/jurisdictions.json'),
+    check: (data) => checkJurisdictions(/** @type {JurisdictionsRegistry} */ (data))
   },
   providers: {
     schema: 'packages/registries/schemas/providers.schema.json',

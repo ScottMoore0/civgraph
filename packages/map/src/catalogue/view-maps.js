@@ -7,7 +7,7 @@
  */
 import { cardHtml, isCard, picksHtml } from './statistics.js';
 import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
-import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
+import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast, whereChips } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
@@ -59,7 +59,7 @@ export function toolbarHtml(c) {
   return `<div class="cn-toolbar" id="cn-filterbox" data-cn-toolbar="maps" role="region" aria-label="Filters"${c.filtersOpen ? '' : ' hidden'}>
     <div class="cn-filters">
       <div class="cn-frow">
-        <span class="cn-fgroup" role="group" aria-label="Where">${chip('scope', '', 'All', 'all')}${chip('scope', 'Northern Ireland', /** @type {string} */ (SCOPE_SHORT['Northern Ireland']), 'ni')}${chip('scope', 'Republic of Ireland', /** @type {string} */ (SCOPE_SHORT['Republic of Ireland']), 'roi')}${chip('scope', 'Ireland', /** @type {string} */ (SCOPE_SHORT['Ireland']), 'island')}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${chip('scope', '', 'All', 'all')}${whereChips('scope', 'filter', chip)}</span>
       </div>
       ${providerFilterHtml(c.providerChoices(), c.providerOrder, c.providerListOpen)}
       ${sliderHtml('maps', c.mapBins, i, j, c.yearState('maps'))}

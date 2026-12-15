@@ -44,6 +44,9 @@
  *                        filter): each provider's id, full and short names and the strings it stands for
  *   source-kinds.json    site/browse/graph.js (citationHtml: the label after a contest source's title), at
  *                        /pkg/ through source-kind-labels.mjs (packages/served.json)
+ *   jurisdictions.json   packages/map/src/catalogue (the Where buttons, a row's places), packages/map/src/
+ *                        views/statistic-choices.mjs (a statistic's places), site/browse/list-render.js
+ *                        (at /pkg/ through jurisdiction-names.mjs): the jurisdictions in order, with their names and small maps
  *   election-groups.json packages/map/src/catalogue/view-elections.js (the shelves, with the elections
  *                        also listed on them), packages/map/src/entity-detail-data.mjs (election-history
  *                        groups), site/apps/elections/views/home.js (the home page's groups and the
@@ -64,6 +67,7 @@ import { browserElectionTypes } from '../election-types.mjs';
 import { browserColours } from '../colours.mjs';
 import { browserCatalogueKinds } from '../catalogue-kinds.mjs';
 import { browserSourceKinds } from '../source-kinds.mjs';
+import { browserJurisdictions } from '../jurisdictions.mjs';
 import { browserProviders } from '../providers.mjs';
 import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
 
@@ -170,6 +174,7 @@ export function browserSlices(root = REPO_ROOT) {
     'catalogue-kinds.json': browserCatalogueKinds(loadRegistry('catalogue-kinds', { root })),
     'providers.json': browserProviders(loadRegistry('providers', { root })),
     'source-kinds.json': browserSourceKinds(loadRegistry('source-kinds', { root })),
+    'jurisdictions.json': browserJurisdictions(loadRegistry('jurisdictions', { root })),
     // The Elections app's facts beside the results: designations, governments, result volumes, leaflets.
     'election-context.json': browserElectionContext(loadRegistry('election-context', { root })),
     // Read by the elections API alone (view=outgoing).

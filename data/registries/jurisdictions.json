@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "description": "The jurisdictions a map, a statistic or an election covers, in the order the site lists them: Northern Ireland, the Republic of Ireland and the island as one. `id` is what a statistic's entry says (data/database/data-entries/*.json jurisdiction); `name` is what a map series, an election and a filter's address carry (scope); `body` is the same jurisdiction as the election-bodies registry names it. `short` is its tag before a statistic's year, `filter` its button among the maps' Where buttons, `electionFilter` the same button for elections (before partition the island was one jurisdiction), `choice` its name among a statistic's places. `icon` is its small map (packages/map/src/catalogue/scope-icons.js). Schema: packages/registries/schemas/jurisdictions.schema.json; views: packages/registries/src/jurisdictions.mjs.",
+ "jurisdictions": [
+  { "id": "ni", "name": "Northern Ireland", "body": "northern-ireland", "short": "NI", "filter": "NI", "electionFilter": "NI", "choice": "Northern Ireland", "icon": "ni" },
+  { "id": "roi", "name": "Republic of Ireland", "body": "ireland", "short": "ROI", "filter": "ROI", "electionFilter": "ROI", "choice": "Republic of Ireland", "icon": "roi" },
+  { "id": "ireland", "name": "Ireland", "body": "island", "short": "Ireland", "filter": "All-island", "electionFilter": "Pre-partition", "choice": "All Ireland", "icon": "island" }
+ ]
+}

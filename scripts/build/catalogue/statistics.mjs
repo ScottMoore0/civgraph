@@ -13,8 +13,10 @@
  * and the same question put to other ages or worded anew, share its card. So a new year or area
  * needs only its entry in data/database/data-entries/.
  *
- * Shared by build-catalogue.mjs and scripts/check/rules/catalogue.mjs. Pure.
+ * Shared by build-catalogue.mjs and scripts/check/rules/catalogue.mjs. Pure, but for the jurisdictions
+ * registry it reads once.
  */
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 
 export const STATISTICS_SUBJECT = 'census-statistics';
 
@@ -28,10 +30,11 @@ export const STATISTICS_SUBJECT = 'census-statistics';
 /** @typedef {{ type: string, name: string, official: string, size: number }} Area */
 /** @typedef {{ id: string, series?: string[], themes?: Theme[], categories?: Category[], cards?: Card[], areas?: Area[] }} Subject */
 
-/** The places, in the order the card lists them. */
-const PLACES = ['ni', 'roi', 'ireland'];
-const SCOPES = new Map([['ni', 'Northern Ireland'], ['roi', 'Republic of Ireland'], ['ireland', 'Ireland']]);
-const SHORT = new Map([['ni', 'NI'], ['roi', 'ROI'], ['ireland', 'Ireland']]);
+/** The places, in the order the card lists them, with their names (data/registries/jurisdictions.json). */
+const { jurisdictions } = loadRegistry('jurisdictions');
+const PLACES = jurisdictions.map((j) => j.id);
+const SCOPES = new Map(jurisdictions.map((j) => [j.id, j.name]));
+const SHORT = new Map(jurisdictions.map((j) => [j.id, j.short]));
 
 /** "2021", "1971–1981". @param {Statistic} e */
 const when = (e) => String(e.year || e.period || '');

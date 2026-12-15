@@ -5,7 +5,7 @@
  */
 import { icon } from './icons.js';
 import { ELECTION_SHELF_COLOURS } from '../views/colours.mjs';
-import { esc, plural, shortDate, ESCOPE_SHORT } from './util.js';
+import { esc, plural, shortDate, whereChips } from './util.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
 import { extrasHtml, aboutHtml } from './view-maps.js';
@@ -65,7 +65,7 @@ export function toolbarHtml(c) {
     <div class="cn-filters">
       <div class="cn-frow">
         <span class="cn-fgroup" role="group" aria-label="Kind"><span class="cn-label">Kind</span>${chip('ekind', 'general', 'General elections')}${chip('ekind', 'by-election', 'By-elections')}${chip('ekind', '', 'All')}</span>
-        <span class="cn-fgroup" role="group" aria-label="Where">${chip('escope', 'Northern Ireland', ESCOPE_SHORT['Northern Ireland'], 'ni')}${chip('escope', 'Republic of Ireland', ESCOPE_SHORT['Republic of Ireland'], 'roi')}${chip('escope', 'Ireland', ESCOPE_SHORT.Ireland, 'island')}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${whereChips('escope', 'electionFilter', chip)}</span>
       </div>
       ${sliderHtml('elections', c.electionBins, i, j, c.yearState('elections'))}
     </div>

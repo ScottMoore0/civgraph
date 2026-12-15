@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 227, prose 107, code 99, part 105, later 0.
+# Counts: interface 0, data 225, prose 107, code 99, part 105, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -81,7 +81,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Assembly Constituencies (1973)
 data	app	packages/map/src/ui/flat-view-render.js	Assembly Constituencies (1982)
 data	catalogue	packages/map/src/catalogue/search.js	Assembly NI Assembly Stormont MLA
 data	pages	scripts/build/build-status.mjs	B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978)
-data	app	packages/map/src/app/url-compat.mjs	Bangor Borough Council
 prose	pages	site/index.html,site/pages/about.html	baronies of Ireland
 data	app	packages/map/src/ui/flat-view-render.js	Belfast Cycle Network
 code	app	packages/map/src/election/results-model.mjs	block vote
@@ -268,7 +267,6 @@ data	app	packages/map/src/ui/flat-view-render.js	LiDAR & 3D
 data	app	packages/map/src/ui/flat-view-render.js	LiDAR Point Clouds
 data	app	packages/map/src/ui/flat-view-render.js	LiDAR Point Clouds (3D)
 part	app	packages/map/src/views/timeline-view.mjs	line gone{x}
-data	app	packages/map/src/app/url-compat.mjs	Lisburn Borough Council
 data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Ireland, pre-partition)
 data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Northern Ireland) (1921)
 data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Republic of Ireland)

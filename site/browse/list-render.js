@@ -7,6 +7,7 @@
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { filterPanelHtml } from './filter-panel.js';
 import { electionKindLabels } from '../pkg/registries/src/browser/election-type-names.mjs';
+import { jurisdictions } from '../pkg/registries/src/browser/jurisdiction-names.mjs';
 import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParams, pageStatus } from './list-view.js';
 
 /** @typedef {import('./list-view.js').ListAddress} ListAddress */
@@ -17,16 +18,8 @@ import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParam
 /** @param {unknown} value */
 const attr = (value) => escapeHtml(String(value ?? '')).replace(/"/g, '&quot;');
 
-// copy-of: packages/map/src/catalogue/util.js SCOPE_SHORT and ESCOPE_SHORT (the catalogue's Where
-// buttons): the short names of the jurisdictions; held equal by the browse-list-view unit test.
-// (The catalogue's small maps beside them, scope-icons.js, are in the map app's unit, which a
-// served page may not import: moving them to packages/map/src/views/ is a follow-up.)
-/** @type {Readonly<Record<string, { short: string, electionShort: string }>>} */
-export const SCOPES = Object.freeze({
-  'Northern Ireland': { short: 'NI', electionShort: 'NI' },
-  'Republic of Ireland': { short: 'ROI', electionShort: 'ROI' },
-  Ireland: { short: 'All-island', electionShort: 'Pre-partition' },
-});
+/** The jurisdictions' short names, as the catalogue's Where buttons have them (data/registries/jurisdictions.json). @type {Readonly<Record<string, { short: string, electionShort: string }>>} */
+export const SCOPES = Object.freeze(Object.fromEntries(jurisdictions.map((j) => [j.name, { short: j.filter, electionShort: j.electionFilter }])));
 
 /** What a list's entry kinds are called (the Show filter). @type {Readonly<Record<string, string>>} */
 const ENTRY_LABELS = Object.freeze({ election: 'Elections only', result: 'Constituency and overall results only', map: 'Maps', statistic: 'Census statistics' });
