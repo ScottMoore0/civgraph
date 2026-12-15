@@ -200,7 +200,8 @@ export const passesProviders = (ids, chosen) => !chosen?.length || chosen.some((
 export function mapTitle(s, id) {
   if (!s) return '';
   const member = [...(s.members || []), ...(s.local || [])].find((m) => m.id === id);
-  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return `${s.name}, ${member.label}`;
+  // A measure of a statistic leads its label: "Religion: Catholic, NI 2021, by council".
+  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return `${s.name}${'measure' in member ? ': ' : ', '}${member.label}`;
   return s.name;
 }
 

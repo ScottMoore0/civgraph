@@ -198,7 +198,27 @@ export function resultsHtml(c) {
     ${c.section === 'statistics' ? picksHtml(c) : ''}
     ${head}
     ${empty}
-    ${shelves.map((x) => shelfHtml(c, x, shelves.length === 1)).join('')}`;
+    ${shelves.map((x) => categoryHtml(c, shelves, x.sh) + shelfHtml(c, x, shelves.length === 1)).join('')}`;
+}
+
+/** The id a category's heading has, for the contents drawer. @param {string} id */
+export const categoryAnchor = (id) => `cn-category-${id}`;
+
+/**
+ * The category (Census, Other) a heading of the Statistics section starts, when it is the first of
+ * its category in the list; none while searching, as a search orders the headings by their hits.
+ * @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh
+ */
+export function categoryStarting(c, shelves, sh) {
+  if (c.query || !sh.category) return undefined;
+  const at = shelves.findIndex((x) => x.sh === sh);
+  return at > 0 && shelves[at - 1]?.sh.category?.id === sh.category.id ? undefined : sh.category;
+}
+
+/** A category's heading, above its first series. @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh */
+function categoryHtml(c, shelves, sh) {
+  const category = categoryStarting(c, shelves, sh);
+  return category ? `<h3 class="cn-category" id="${esc(categoryAnchor(category.id))}">${esc(category.name)}</h3>` : '';
 }
 
 /** What the chip dots mean, beside the section's count (owner, 28 Nov 2026). */
@@ -213,6 +233,8 @@ function keyHtml() {
 const SHELF_NAME_IN = { boundaries: { 'people-and-places': 'Census & Statistical Areas' } };
 /** @param {string} section @param {{ id: string, name: string }} sh */
 export const shelfName = (section, sh) => SHELF_NAME_IN[section]?.[sh.id] || sh.name;
+/** A heading's name with its category, where a search shows it apart from it ("Census: Housing"). @param {CatalogueNext} c @param {{ id: string, name: string, category?: { name: string } }} sh */
+const nameInList = (c, sh) => (c.query && sh.category ? `${sh.category.name}: ${shelfName(c.section, sh)}` : shelfName(c.section, sh));
 
 /** @param {CatalogueNext} c @param {VisibleShelf} shelf @param {boolean} [alone] */
 function shelfHtml(c, { sh, subjects, count }, alone = false) {
@@ -221,7 +243,7 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   if (FLAT_SECTIONS.has(c.section)) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}">${flatHtml(c, subjects, sh)}</section>`;
   }
-  sh = { ...sh, name: shelfName(c.section, sh) };
+  sh = { ...sh, name: nameInList(c, sh) };
   // Shelves start closed (Phelim Birch's review, 2026-10-11); a search, or a section with one
   // shelf, opens them.
   const open = c.opened.has(sh.id) || Boolean(c.query) || alone;

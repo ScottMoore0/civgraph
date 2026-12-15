@@ -46,7 +46,9 @@ export class StatisticStrip {
     // One statistic of several years: the time slider steps through them (timeline/controls.js).
     const one = statistics.length === 1 ? statistics[0] : null;
     const years = one?.card ? statisticYears(one.card.choices) : null;
-    app.setStatisticTimeline?.(years && one?.card ? { ...years, name: one.card.name } : null);
+    // A statistic of several measures names the one it steps through ("Religion: Catholic").
+    const measure = one?.card?.choices.measure;
+    app.setStatisticTimeline?.(years && one?.card ? { ...years, name: measure ? `${one.card.name}: ${measure}` : one.card.name } : null);
     let strip = document.getElementById('statisticStrip');
     const pair = uiController.comparison?.() || null;
     const key = app.mapKey;

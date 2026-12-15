@@ -38,10 +38,27 @@ export function chosenStatistic(c, s) {
   return itemsOf(s).find((m) => c.isLoaded(m.id))?.id || linked?.id || String(startingStatistic(named, areasOf(c, s), c.statisticPlace)?.id);
 }
 
-/** A subject's statistics, or those a search with a year in it found. @param {CatalogueNext} c @param {CatalogueRow} s */
+/**
+ * A subject's statistics, or those a search found: one with a year in it ("catholic 1911"), or one
+ * that names some of its measures only ("presbyterian" under Religion).
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ */
 function items(c, s) {
-  const hits = new Set(/\d{4}/.test(c.query) ? c.hitFor(s)?.members || [] : []);
-  return hits.size && hits.size < s.members.length ? itemsOf(s).filter((m) => hits.has(m.id)) : itemsOf(s);
+  const hits = new Set(c.query ? c.hitFor(s)?.members || [] : []);
+  const measures = new Set(itemsOf(s).filter((m) => hits.has(m.id)).map((m) => m.measure ?? 0));
+  const part = /\d{4}/.test(c.query) || (measures.size > 0 && measures.size < (s.measures?.length || 1));
+  return part && hits.size && hits.size < s.members.length ? itemsOf(s).filter((m) => hits.has(m.id)) : itemsOf(s);
+}
+
+/**
+ * The statistic an old link to one of a statistic's measures opens on (catalogue.json `formerly`):
+ * the one that measure starts on, in the place last chosen. '' for a row it did not join.
+ * @param {CatalogueNext} c @param {CatalogueRow} s @param {string} old the old row's id
+ */
+export function formerStatistic(c, s, old) {
+  const measure = s.formerly?.[old];
+  if (measure === undefined || !isCard(s)) return '';
+  return String(startingStatistic(itemsOf(s).filter((m) => (m.measure ?? 0) === measure), areasOf(c, s), c.statisticPlace)?.id || '');
 }
 
 /** A statistic drawn: the link that chose it has done its work. @param {CatalogueNext} c @param {string} id */
@@ -72,9 +89,11 @@ export function cardHtml(c, s) {
   const { id, name, asked } = target(c, s);
   const places = (s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', ');
   const short = nameUnderHeading(c, s);
+  // What a statistic of several measures holds, under its name.
+  const measures = (s.measures?.length || 0) > 1 ? `<span class="cn-row__meta cn-row__measures">${esc(/** @type {string[]} */ (s.measures).join(' · '))}</span>` : '';
   return `<li class="cn-row cn-stat" data-cn-series="${esc(s.id)}" style="--c:${s.color};--on:${inkOn(String(s.color))}">
     <span class="cn-row__stripe" aria-hidden="true"></span>
-    <span class="cn-row__text"><span class="cn-row__name"${short === s.name ? '' : ` title="${esc(s.name)}"`}>${short === s.name ? '' : `<span class="visually-hidden">${esc(s.name.slice(0, -short.length))}</span>`}${esc(short)}</span><span class="cn-row__meta">${esc(places)}</span><span class="cn-row__meta" data-cn-asked>${esc(asked)}</span></span>
+    <span class="cn-row__text"><span class="cn-row__name"${short === s.name ? '' : ` title="${esc(s.name)}"`}>${short === s.name ? '' : `<span class="visually-hidden">${esc(s.name.slice(0, -short.length))}</span>`}${esc(short)}</span><span class="cn-row__meta">${esc(places)}</span>${measures}<span class="cn-row__meta" data-cn-asked>${esc(asked)}</span></span>
     <span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions"><button type="button" class="cn-add" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button><button type="button" class="cn-iconbtn" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(s.name)}" title="More">${icon('ellipsis')}</button></span>
   </li>`;
 }
@@ -183,8 +202,8 @@ export async function openMore(c, anchor, id) {
 export async function openStripMenu(c, anchor, id, strip) {
   await dataService.ensureStatistics(id);
   const s = cardOf(c, id);
-  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id);
-  const others = choices ? [...choices.years, ...choices.places].filter((o) => o.id && o.id !== id) : [];
+  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id, s.measures);
+  const others = choices ? [...choices.measures, ...choices.years, ...choices.places].filter((o) => o.id && o.id !== id) : [];
   /** @type {import('./menu.js').MenuItem[]} */
   const compare = [
     { heading: `Compare ${s?.name || ''} with` },
@@ -202,14 +221,14 @@ export async function openStripMenu(c, anchor, id, strip) {
 }
 
 /**
- * Two statistics' names side by side in as few words as tell them apart: their subjects, years,
- * places or areas, the first that differs. Null for other maps.
+ * Two statistics' names side by side in as few words as tell them apart: their subjects, measures,
+ * years, places or areas, the first that differs. Null for other maps.
  * @param {CatalogueNext} c @param {string} a @param {string} b @returns {[string, string] | null}
  */
 export function shortPair(c, a, b) {
   const [x, y] = [a, b].map((id) => {
     const card = stripCard(c, id);
-    return card && [card.name, ...[card.choices.years, card.choices.places, card.choices.areas].map((options) => { const o = options.find((option) => option.id === id); return o?.short || o?.label || ''; })];
+    return card && [card.name, card.choices.measure, ...[card.choices.years, card.choices.places, card.choices.areas].map((options) => { const o = options.find((option) => option.id === id); return o?.short || o?.label || ''; })];
   });
   const at = x && y ? x.findIndex((word, i) => word !== y[i]) : -1;
   return x && y && at >= 0 ? [x[at] || '', y[at] || ''] : null;
@@ -222,7 +241,7 @@ export function shortPair(c, a, b) {
  */
 export function stripCard(c, id) {
   const s = cardOf(c, id);
-  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id);
+  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id, s.measures);
   if (!choices) return null;
   const pair = c.compare;
   return { choices, name: s.name, credit: [dataService.getStatistic(id)?.provider || []].flat().map(shortProvider).join(', '), behind: Boolean(pair && id === (pair.value >= 50 ? pair.a : pair.b)) };

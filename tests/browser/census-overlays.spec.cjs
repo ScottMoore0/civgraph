@@ -92,7 +92,7 @@ test.describe('census statistic overlays', () => {
     await page.waitForLoadState('networkidle');
     expect(fetched).toEqual([]);
     await page.locator('[data-cn-tab="statistics"]').click();
-    await page.locator('[data-cn-shelf="statistics-age"]').click();
+    await page.locator('[data-cn-shelf="statistics-census-population"]').click();
     const row = page.locator('[data-cn-series="census-statistics-median-age"]');
     expect(fetched).toEqual([]);
     await row.locator('[data-cn-act="statistic-more"]').click();

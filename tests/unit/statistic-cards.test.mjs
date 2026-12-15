@@ -33,19 +33,43 @@ test('a choice leads to the nearest statistic there is, and a place the card lac
   assert.match(html, /<optgroup label="Change between years">/);
   assert.deepEqual([...html.matchAll(/stat-choices__text" aria-hidden="true">([^<]*)/g)].map((m) => m[1]), ['NI', '2021', 'Ward']);
   assert.equal(statisticChoices(ITEMS, AREAS, 'gone'), null);
+  assert.deepEqual([choices.measures, choices.measure], [[], '']);
+});
+
+test('a card of several measures: a place keeps the measure where it has it, else leads to its first; a measure found only elsewhere changes the place', () => {
+  const M = [
+    { id: 'cath-ni', at: [0, '2021', 0, 0], measure: 0 }, { id: 'cath-roi', at: [1, '2022', 2, 0], measure: 0 },
+    { id: 'pres-ni', at: [0, '2021', 0, 0], measure: 1 }, { id: 'pres-ni-ward', at: [0, '2021', 3, 0], measure: 1 }, { id: 'burg-roi', at: [1, '2022', 2, 0], measure: 2 },
+  ];
+  const measures = ['Catholic', 'Presbyterian', 'Burglary'];
+  // It opens on its first measure, in the place last chosen.
+  assert.deepEqual([startingStatistic(M, AREAS).id, startingStatistic(M, AREAS, 1).id], ['cath-ni', 'cath-roi']);
+  const c = statisticChoices(M, AREAS, 'pres-ni-ward', measures);
+  assert.equal(c.measure, 'Presbyterian');
+  // The measures of the place shown, then those found only elsewhere, with their place; each keeps the area if it can.
+  assert.deepEqual(c.measures.map((o) => [o.label, o.id]), [['Catholic', 'cath-ni'], ['Presbyterian', 'pres-ni-ward'], ['Burglary (ROI)', 'burg-roi']]);
+  assert.deepEqual(c.places.map((p) => [p.label, p.id]), [['Northern Ireland', 'pres-ni-ward'], ['Republic of Ireland: Catholic', 'cath-roi'], ['All Ireland', '']]);
+  assert.deepEqual(c.areas.map((a) => [a.label, a.id]), [['Council', 'pres-ni'], ['Ward', 'pres-ni-ward']]);
+  assert.deepEqual(c.years.map((y) => y.id), ['pres-ni-ward']);
+  // A change of measure keeps the place first: from ROI's Catholic, Presbyterian leads to NI (the only place with it).
+  assert.equal(nearestStatistic(M, AREAS, { place: 1, when: '2022', change: 0, area: 2, measure: 1 }, 'measure').id, 'pres-ni');
+  const html = statisticChoicesHtml(c, 'Religion');
+  assert.match(html, /aria-label="Religion: measure, place, year and area"/);
+  assert.match(html, /<optgroup label="In other places"><option value="burg-roi">Burglary \(ROI\)/);
+  assert.deepEqual([...html.matchAll(/stat-choices__text" aria-hidden="true">([^<]*)/g)].map((m) => m[1]), ['Presbyterian', 'NI', '2021', 'Ward']);
 });
 
 test('every choice of every card in the catalogue leads to a statistic of that card', () => {
   const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const { areas } = doc.subjects.find((s) => s.id === 'census-statistics');
   const cards = doc.series.filter((s) => s.members[0]?.at);
-  assert.ok(cards.length > 100);
+  assert.ok(cards.length > 50);
   for (const card of cards) {
     const ids = new Set(card.members.map((m) => m.id));
     const reached = new Set();
     for (const { id } of card.members) {
-      const c = statisticChoices(card.members, areas, id);
-      for (const list of [c.places, c.years, c.areas]) {
+      const c = statisticChoices(card.members, areas, id, card.measures);
+      for (const list of [c.places, c.years, c.areas, ...(card.measures?.length > 1 ? [c.measures] : [])]) {
         assert.equal(list.filter((o) => o.id === id).length, 1, `${id}: one option is the statistic itself`);
         for (const o of list) if (o.id) { assert.ok(ids.has(o.id)); if (o.id !== id) reached.add(o.id); }
       }
@@ -69,9 +93,11 @@ test('the time slider: the years of the figures in their place, oldest first, ea
 test('Irish speakers by county: a slider of 7, 14 and 4 years, every stop a statistic of the card', () => {
   const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const areas = doc.subjects.find((s) => s.id === 'census-statistics').areas.map((a) => [a.name, a.official, a.size]);
-  const card = doc.series.find((s) => s.id === 'census-statistics-irish-speakers-by-county');
-  const items = card.members.map((m) => ({ id: m.id, at: m.at }));
-  const slider = (id) => statisticYears(statisticChoices(items, areas, id));
+  // One of the two measures of Irish (Ability) (Phelim Birch's arrangement, 13 Dec 2026).
+  const card = doc.series.find((s) => s.id === 'census-statistics-irish-ability');
+  assert.equal(card.measures[1], 'Irish speakers by county');
+  const items = card.members.map((m) => ({ id: m.id, at: m.at, measure: m.measure }));
+  const slider = (id) => statisticYears(statisticChoices(items, areas, id, card.measures));
   assert.deepEqual(slider('ireland-1901-irish-speakers-by-county').years.map((y) => y.year), [1851, 1861, 1871, 1881, 1891, 1901, 1911]);
   const roi = slider('roi-1926-irish-speakers-by-county');
   assert.deepEqual([roi.years.length, roi.index, roi.years.at(-1).id], [14, 0, 'roi-2022-irish-speakers-by-county']);

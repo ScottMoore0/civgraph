@@ -57,7 +57,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
-/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[], cards?: import('./statistics.mjs').Card[], areas?: import('./statistics.mjs').Area[] }} SourceSubject */
+/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[], categories?: import('./statistics.mjs').Category[], cards?: import('./statistics.mjs').Card[], areas?: import('./statistics.mjs').Area[] }} SourceSubject */
 /**
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
@@ -66,7 +66,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
  *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string,
- *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string
+ *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[],
+ *   formerly?: Record<string, number>
  * }} SourceSeries
  */
 /**
@@ -87,7 +88,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   counties?: Labelled[], unit?: string
  * }} MapOut
  */
-/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt }} Member */
+/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number }} Member */
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
@@ -95,7 +96,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[],
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, pick?: string
+ *   description?: string, about?: unknown, pick?: string, measures?: string[], formerly?: Record<string, number>
  * }} SeriesOut
  */
 /**
@@ -535,6 +536,9 @@ for (const s of source.series) {
   for (const m of members) {
     const at = s.at?.[m.id];
     if (at) m.at = at;
+    // Which of a statistic's measures it is (Religion: Catholic, Presbyterian ...).
+    const measure = s.measure?.[m.id];
+    if (at && measure !== undefined) m.measure = measure;
   }
   // Dates in labels follow the site's one form, "1 Apr 1969" (packages/core/src/date-format.mjs), whether they
   // came from a map's name ("01 April 1969") or a curator's label ("04/10/1920").
@@ -553,6 +557,9 @@ for (const s of source.series) {
     // A topic counted both north and south, whichever country is asked for.
     ...(s.scopes ? { scopes: s.scopes } : {}),
     ...(s.pick ? { pick: s.pick } : {}),
+    // A statistic's measures, in its order, and the measure each of its old rows' links opens on.
+    ...(s.measures ? { measures: s.measures } : {}),
+    ...(s.formerly ? { formerly: s.formerly } : {}),
     arrangement: s.arrangement,
     kind: kindOf(s, recs),
     members,
@@ -891,7 +898,7 @@ const catalogue = {
   schemaVersion: 1,
   about: 'Built by scripts/build/catalogue/build-catalogue.mjs from data/catalogue/catalogue.source.json; do not edit.',
   shelves: source.shelves,
-  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}), ...(s.areas ? { areas: s.areas.map((a) => [a.name, a.official, a.size]) } : {}) })),
+  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}), ...(s.categories ? { categories: s.categories } : {}), ...(s.areas ? { areas: s.areas.map((a) => [a.name, a.official, a.size]) } : {}) })),
   series: seriesOut,
   maps: out.maps,
   elections: electionsOut,

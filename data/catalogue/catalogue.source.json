@@ -80,7 +80,6 @@
    ],
    "flat": true,
    "last": [
-    "roads-and-traffic-psni-road-traffic-collisions",
     "roads-and-traffic-pothole-enquiries",
     "roads-and-traffic-ni-road-surface-defects",
     "roads-and-traffic-way-points",
@@ -308,7 +307,6 @@
     "roads-and-traffic-way-points",
     "roads-and-traffic-gdf2s",
     "roads-and-traffic-traffic-management-and-signs",
-    "roads-and-traffic-psni-road-traffic-collisions",
     "roads-and-traffic-pothole-enquiries",
     "roads-and-traffic-ni-road-surface-defects"
    ],
@@ -700,258 +698,586 @@
     "census-statistics-population-aged-10-19",
     "census-statistics-median-age",
     "census-statistics-ns-sec-1-3-abc1-proxy",
-    "census-statistics-population-change-1971-1981"
+    "census-statistics-population-change-1971-1981",
+    "roads-and-traffic-psni-road-traffic-collisions"
    ],
    "toBeAdded": [],
    "themes": [
     {
-     "id": "population",
+     "id": "census-population",
+     "category": "census",
      "name": "Population",
      "themes": [
-      "population"
-     ],
-     "topics": [
       "population",
-      "county-population",
-      "population-density",
-      "roi-population-density",
-      "population-density-historic",
-      "population-present",
-      "female-share",
-      "estimated-population",
-      "estimated-population-april",
-      "estimated-aged-65-plus"
-     ]
-    },
-    {
-     "id": "age",
-     "name": "Age",
-     "themes": [
       "age"
      ],
-     "topics": [
-      "median-age",
-      "age-0-14",
-      "roi-age-0-14",
-      "age-10-19",
-      "roi-age-15-24",
-      "age-65-plus",
-      "roi-age-65-plus"
+     "statistics": [
+      {
+       "id": "census-statistics-usual-resident-population",
+       "name": "Usual Resident Population",
+       "rows": [
+        "census-statistics-usual-resident-population",
+        "census-statistics-population-density"
+       ]
+      },
+      {
+       "id": "census-statistics-age",
+       "name": "Age",
+       "rows": [
+        "census-statistics-age-0-14",
+        "census-statistics-population-aged-10-19",
+        "census-statistics-roi-age-15-24",
+        "census-statistics-age-65-plus"
+       ]
+      },
+      {
+       "name": "Sex",
+       "rows": [
+        "census-statistics-female-population-share"
+       ]
+      },
+      {
+       "name": "Age & Sex",
+       "rows": [
+        "census-statistics-median-age"
+       ]
+      }
      ]
     },
     {
-     "id": "births-deaths",
-     "name": "Births and deaths",
+     "id": "census-housing",
+     "category": "census",
+     "name": "Housing",
      "themes": [
-      "births-deaths"
-     ],
-     "topics": [
-      "births-registered-rate",
-      "births-occurring-rate",
-      "natural-increase-rate",
-      "death-rate-standardised",
-      "death-rate-standardised-lea",
-      "under-75-death-rate",
-      "life-expectancy-females",
-      "life-expectancy-males"
-     ]
-    },
-    {
-     "id": "households",
-     "name": "Households",
-     "themes": [
-      "households"
-     ],
-     "topics": [
       "households",
-      "roi-households",
-      "household-size",
-      "one-person-households",
-      "roi-one-person-households",
-      "lone-parent-households",
-      "roi-one-parent-families",
-      "roi-no-internet"
-     ]
-    },
-    {
-     "id": "housing",
-     "name": "Housing and house prices",
-     "themes": [
-      "housing",
-      "house-prices"
+      "housing"
      ],
-     "topics": [
-      "owner-occupied",
-      "roi-home-owned",
-      "private-rented",
-      "roi-home-rented-private",
-      "social-rented",
-      "roi-home-rented-social",
-      "detached-houses",
-      "roi-flats",
-      "no-usual-residents",
-      "roi-vacant-dwellings",
-      "roi-holiday-homes",
-      "roi-built-before-1919",
-      "oil-heating",
-      "house-price-standardised",
-      "median-sale-price",
-      "median-price-paid",
-      "one-room-homes"
+     "statistics": [
+      {
+       "name": "Household Count",
+       "rows": [
+        "census-statistics-total-households"
+       ]
+      },
+      {
+       "id": "census-statistics-household-size",
+       "name": "Household Size",
+       "rows": [
+        "census-statistics-average-household-size",
+        "census-statistics-one-person-households"
+       ]
+      },
+      {
+       "name": "Household Composition",
+       "rows": [
+        "census-statistics-lone-parent-households"
+       ]
+      },
+      {
+       "name": "Internet Access",
+       "rows": [
+        "census-statistics-roi-no-internet"
+       ]
+      },
+      {
+       "id": "census-statistics-ownership",
+       "name": "Ownership",
+       "rows": [
+        "census-statistics-owner-occupied-households",
+        "census-statistics-private-rented-households",
+        "census-statistics-social-rented-households"
+       ]
+      },
+      {
+       "id": "census-statistics-housing-type",
+       "name": "Type",
+       "rows": [
+        "census-statistics-detached-houses",
+        "census-statistics-roi-flats"
+       ]
+      },
+      {
+       "id": "census-statistics-vacancy",
+       "name": "Vacancy",
+       "rows": [
+        "census-statistics-no-usual-residents",
+        "census-statistics-roi-vacant-dwellings",
+        "census-statistics-roi-holiday-homes"
+       ]
+      },
+      {
+       "name": "Age",
+       "rows": [
+        "census-statistics-roi-built-before-1919"
+       ]
+      },
+      {
+       "name": "Oil Heating",
+       "rows": [
+        "census-statistics-oil-heating"
+       ]
+      },
+      {
+       "name": "Car/Van Availability",
+       "rows": [
+        "census-statistics-households-with-no-car-or-van"
+       ]
+      },
+      {
+       "name": "One-Room Homes",
+       "rows": [
+        "census-statistics-one-room-homes"
+       ]
+      }
      ]
     },
     {
-     "id": "identity",
-     "name": "Birthplace, identity and ethnicity",
+     "id": "census-birthplace-identity",
+     "category": "census",
+     "name": "Birthplace & Identity",
      "themes": [
       "birthplace",
       "identity",
-      "ethnicity"
-     ],
-     "topics": [
-      "born-in-ni",
-      "born-in-roi",
-      "born-in-gb",
-      "roi-born-in-uk",
-      "born-outside-ireland-uk",
-      "british-only",
-      "irish-only",
-      "northern-irish-only",
-      "irish-passport",
-      "roi-non-irish",
-      "minority-ethnic",
-      "roi-white-irish",
-      "roi-irish-traveller",
-      "roi-black",
-      "roi-asian"
-     ]
-    },
-    {
-     "id": "religion",
-     "name": "Religion",
-     "themes": [
+      "ethnicity",
       "religion"
      ],
-     "topics": [
-      "religion-catholic",
-      "roi-catholic",
-      "roman-catholics-historic",
-      "religion-presbyterian",
-      "presbyterians-historic",
-      "religion-church-of-ireland",
-      "church-of-ireland-historic",
-      "no-religion",
-      "roi-no-religion",
-      "catholic-background",
-      "protestant-background"
+     "statistics": [
+      {
+       "id": "census-statistics-birthplace",
+       "name": "Birthplace",
+       "rows": [
+        "census-statistics-born-in-northern-ireland",
+        "census-statistics-born-in-gb",
+        "census-statistics-roi-born-in-uk",
+        "census-statistics-born-outside-ireland-uk",
+        "census-statistics-born-in-roi"
+       ]
+      },
+      {
+       "id": "census-statistics-national-identity",
+       "name": "National identity",
+       "rows": [
+        "census-statistics-british-only",
+        "census-statistics-irish-only",
+        "census-statistics-northern-irish-only"
+       ]
+      },
+      {
+       "name": "Foreign Nationality",
+       "rows": [
+        "census-statistics-roi-non-irish"
+       ]
+      },
+      {
+       "name": "Passport",
+       "rows": [
+        "census-statistics-irish-passport"
+       ]
+      },
+      {
+       "id": "census-statistics-ethnicity",
+       "name": "Ethnicity",
+       "rows": [
+        "census-statistics-minority-ethnic",
+        "census-statistics-roi-white-irish",
+        "census-statistics-roi-irish-traveller",
+        "census-statistics-roi-black",
+        "census-statistics-roi-asian",
+        "census-statistics-island-white"
+       ]
+      },
+      {
+       "id": "census-statistics-religion",
+       "name": "Religion",
+       "rows": [
+        "census-statistics-religion-catholic",
+        "census-statistics-religion-presbyterian",
+        "census-statistics-religion-church-of-ireland",
+        "census-statistics-no-religion"
+       ]
+      },
+      {
+       "id": "census-statistics-religious-community-background",
+       "name": "Religious Community Background",
+       "rows": [
+        "census-statistics-catholic-community-background",
+        "census-statistics-protestant-background"
+       ]
+      }
      ]
     },
     {
-     "id": "language",
+     "id": "census-language",
+     "category": "census",
      "name": "Language",
      "themes": [
       "language"
      ],
-     "topics": [
-      "irish-knowledge",
-      "roi-irish-speakers",
-      "roi-irish-daily",
-      "irish-speakers-historic",
-      "irish-speakers-by-county",
-      "ulster-scots-knowledge",
-      "main-language-not-english",
-      "roi-other-language-home"
+     "statistics": [
+      {
+       "id": "census-statistics-irish-ability",
+       "name": "Irish (Ability)",
+       "rows": [
+        "census-statistics-some-ability-in-irish",
+        "census-statistics-irish-speakers-by-county"
+       ]
+      },
+      {
+       "name": "Irish (Speaking Frequency)",
+       "rows": [
+        "census-statistics-roi-irish-daily"
+       ]
+      },
+      {
+       "name": "Ulster-Scots (Ability)",
+       "rows": [
+        "census-statistics-some-ability-in-ulster-scots"
+       ]
+      },
+      {
+       "id": "census-statistics-main-language",
+       "name": "Main Language",
+       "rows": [
+        "census-statistics-main-language-not-english",
+        "census-statistics-roi-other-language-home"
+       ]
+      }
      ]
     },
     {
-     "id": "health",
+     "id": "census-health",
+     "category": "census",
      "name": "Health",
      "themes": [
       "health"
      ],
-     "topics": [
-      "good-health",
-      "roi-good-health",
-      "limiting-condition",
-      "roi-disability",
-      "limiting-long-term-illness",
-      "unpaid-care",
-      "roi-carers"
+     "statistics": [
+      {
+       "name": "General Health",
+       "rows": [
+        "census-statistics-good-health"
+       ]
+      },
+      {
+       "name": "Disability / Long-Term Illness",
+       "rows": [
+        "census-statistics-day-to-day-activities-limited"
+       ]
+      },
+      {
+       "name": "Unpaid Care",
+       "rows": [
+        "census-statistics-provides-unpaid-care"
+       ]
+      }
      ]
     },
     {
-     "id": "education",
-     "name": "Education and schools",
+     "id": "census-education",
+     "category": "census",
+     "name": "Education",
      "themes": [
-      "education",
-      "schools"
+      "education"
      ],
-     "topics": [
-      "no-quals",
-      "roi-primary-education",
-      "level-4-plus",
-      "roi-degree",
-      "cannot-read-or-write"
+     "statistics": [
+      {
+       "id": "census-statistics-highest-qualification",
+       "name": "Highest Qualification",
+       "rows": [
+        "census-statistics-no-qualifications",
+        "census-statistics-roi-primary-education",
+        "census-statistics-level-4-qualifications",
+        "census-statistics-roi-degree"
+       ]
+      },
+      {
+       "name": "Literacy",
+       "rows": [
+        "census-statistics-cannot-read-or-write"
+       ]
+      }
      ]
     },
     {
-     "id": "work",
+     "id": "census-work",
+     "category": "census",
      "name": "Work",
      "themes": [
-      "work"
-     ],
-     "topics": [
-      "in-employment",
-      "roi-at-work",
-      "unemployed",
-      "roi-unemployed",
-      "farming",
-      "roi-farming",
-      "nssec-higher"
-     ]
-    },
-    {
-     "id": "travel",
-     "name": "Travel",
-     "themes": [
+      "work",
       "travel"
      ],
-     "topics": [
-      "no-car",
-      "drive-to-work",
-      "roi-commute-car",
-      "public-transport-to-work",
-      "roi-commute-public-transport",
-      "walk-cycle-to-work",
-      "roi-commute-walk-cycle",
-      "work-from-home",
-      "roi-work-from-home",
-      "roi-long-journey"
+     "statistics": [
+      {
+       "id": "census-statistics-employment",
+       "name": "Employment",
+       "rows": [
+        "census-statistics-in-employment",
+        "census-statistics-unemployed"
+       ]
+      },
+      {
+       "name": "Industry",
+       "rows": [
+        "census-statistics-farming"
+       ]
+      },
+      {
+       "name": "Socio-economic Classification",
+       "rows": [
+        "census-statistics-ns-sec-1-3-abc1-proxy"
+       ]
+      },
+      {
+       "id": "census-statistics-travel-method",
+       "name": "Travel Method",
+       "rows": [
+        "census-statistics-drive-to-work",
+        "census-statistics-public-transport-to-work",
+        "census-statistics-walk-cycle-to-work",
+        "census-statistics-work-mainly-at-or-from-home"
+       ]
+      },
+      {
+       "name": "Travel Time",
+       "rows": [
+        "census-statistics-roi-long-journey"
+       ]
+      }
      ]
     },
     {
-     "id": "benefits",
-     "name": "Benefits and deprivation",
+     "id": "other-mid-year-estimates",
+     "category": "other",
+     "name": "Mid-year Population Estimates",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Population",
+       "rows": [
+        "census-statistics-estimated-population"
+       ]
+      },
+      {
+       "name": "Age",
+       "rows": [
+        "census-statistics-estimated-aged-65-plus"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-births-deaths",
+     "category": "other",
+     "name": "Births and Deaths",
      "themes": [
-      "benefits",
-      "deprivation"
+      "births-deaths"
      ],
-     "topics": [
-      "multiple-deprivation-decile",
-      "multiple-deprivation-rank",
-      "economic-deprivation-decile",
-      "claimant-count",
-      "live-register"
+     "statistics": [
+      {
+       "id": "census-statistics-births-deaths-natural-increase",
+       "name": "Births, Deaths and Natural Increase",
+       "rows": [
+        "census-statistics-births-registered-rate",
+        "census-statistics-natural-increase-rate"
+       ]
+      },
+      {
+       "id": "census-statistics-standardised-death-rate",
+       "name": "Standardised Death Rate",
+       "rows": [
+        "census-statistics-under-75-death-rate",
+        "census-statistics-death-rate-standardised"
+       ]
+      }
      ]
     },
     {
-     "id": "crime",
-     "name": "Crime",
+     "id": "other-life-expectancy",
+     "category": "other",
+     "name": "Life Expectancy",
+     "themes": [],
+     "statistics": [
+      {
+       "id": "census-statistics-life-expectancy",
+       "name": "Life Expectancy",
+       "rows": [
+        "census-statistics-life-expectancy-females",
+        "census-statistics-life-expectancy-males"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-housing",
+     "category": "other",
+     "name": "Housing",
+     "themes": [
+      "house-prices"
+     ],
+     "statistics": [
+      {
+       "name": "Standardised Price",
+       "rows": [
+        "census-statistics-house-price-standardised"
+       ]
+      },
+      {
+       "name": "Median Price",
+       "rows": [
+        "census-statistics-median-sale-price"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-health",
+     "category": "other",
+     "name": "Health",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Standardised Prescription",
+       "rows": [
+        "census-statistics-mood-anxiety-prescribing"
+       ]
+      },
+      {
+       "name": "Emergency Department Attendance",
+       "rows": [
+        "census-statistics-emergency-department-attendance"
+       ]
+      },
+      {
+       "name": "Standardised Admission Rate",
+       "rows": [
+        "census-statistics-alcohol-admissions"
+       ]
+      },
+      {
+       "name": "Smoking During Pregnancy",
+       "rows": [
+        "census-statistics-smoking-in-pregnancy"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-education",
+     "category": "other",
+     "name": "Education",
+     "themes": [
+      "schools"
+     ],
+     "statistics": [
+      {
+       "name": "School Leavers",
+       "rows": [
+        "census-statistics-five-gcses-english-maths"
+       ]
+      },
+      {
+       "id": "census-statistics-primary-schools",
+       "name": "Primary Schools",
+       "rows": [
+        "census-statistics-free-school-meals",
+        "census-statistics-primary-class-size",
+        "census-statistics-primary-through-irish",
+        "census-statistics-primary-catholic-ethos"
+       ]
+      },
+      {
+       "name": "School Attendance",
+       "rows": [
+        "census-statistics-post-primary-absence"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-recorded-crimes",
+     "category": "other",
+     "name": "Recorded Crimes",
      "themes": [
       "crime"
      ],
-     "topics": [
-      "recorded-crime"
+     "statistics": [
+      {
+       "id": "census-statistics-recorded-crimes",
+       "name": "Recorded Crimes",
+       "rows": [
+        "census-statistics-recorded-crime",
+        "census-statistics-criminal-damage",
+        "census-statistics-anti-social-behaviour",
+        "census-statistics-domestic-abuse-crimes",
+        "census-statistics-violence-recorded",
+        "census-statistics-burglary",
+        "census-statistics-theft",
+        "census-statistics-assaults-harassment",
+        "census-statistics-controlled-drug-offences"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-benefits",
+     "category": "other",
+     "name": "Benefits",
+     "themes": [
+      "benefits"
+     ],
+     "statistics": [
+      {
+       "id": "census-statistics-benefits",
+       "name": "Benefits",
+       "rows": [
+        "census-statistics-universal-credit",
+        "census-statistics-attendance-allowance",
+        "census-statistics-working-age-welfare-households",
+        "census-statistics-personal-independence-payment"
+       ]
+      },
+      {
+       "name": "Claimant Count Average",
+       "rows": [
+        "census-statistics-claimant-count"
+       ]
+      },
+      {
+       "name": "Live Register",
+       "rows": [
+        "census-statistics-live-register"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-multiple-deprivation-measure",
+     "category": "other",
+     "name": "Multiple Deprivation Measure",
+     "themes": [
+      "deprivation"
+     ],
+     "statistics": [
+      {
+       "name": "Multiple Deprivation Measure",
+       "rows": [
+        "census-statistics-ni-multiple-deprivation-measure"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "other-road-traffic-collisions",
+     "category": "other",
+     "name": "Road Traffic Collisions",
+     "themes": [],
+     "statistics": [
+      {
+       "name": "Road Traffic Collisions",
+       "rows": [
+        "roads-and-traffic-psni-road-traffic-collisions"
+       ]
+      }
      ]
     }
    ],
@@ -1928,6 +2254,16 @@
      "official": "CSO Small Areas 2022 and NISRA Data Zones 2021",
      "size": 5
     }
+   ],
+   "categories": [
+    {
+     "id": "census",
+     "name": "Census"
+    },
+    {
+     "id": "other",
+     "name": "Other"
+    }
    ]
   },
   {
@@ -2885,7 +3221,7 @@
   {
    "id": "roads-and-traffic-psni-road-traffic-collisions",
    "name": "Road Traffic Collisions",
-   "subject": "roads-and-traffic",
+   "subject": "census-statistics",
    "scope": "Ireland",
    "arrangement": "editions",
    "members": [

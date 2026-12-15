@@ -135,6 +135,9 @@ export const CATALOGUE_CSS = `
 .cn-shelf__toggle[aria-expanded="false"] .cn-shelf__chev { transform: rotate(-90deg); }
 .cn-shelf__blurb { margin: 6px 6px 2px; color: var(--cn-muted); font-size: 13px; }
 .cn-subject { scroll-margin-top: calc(var(--cn-sticky) + 62px + var(--cn-filters-h, 0px)); }
+/* A category of the Statistics section (Census, Other), above its series. */
+.cn-category { margin: 16px 6px 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
+.cn-category:first-of-type { margin-top: 6px; }
 .cn-subject__head { display: flex; align-items: baseline; gap: 8px; margin: 12px 6px 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
 .cn-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--cn-line); border-radius: 10px; overflow: hidden; background: var(--cn-surface); }
 
@@ -274,6 +277,9 @@ export const CATALOGUE_CSS = `
 .cn .cn-stat > .cn-row__text { display: flex; grid-column: 2; gap: 0 8px; }
 .cn .cn-stat .cn-row__name { display: inline; padding: 0; font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
 .cn .cn-stat .cn-row__meta { display: inline; line-height: 1.2; }
+/* A statistic of several measures lists them on a line of their own under its name. */
+.cn .cn-stat > .cn-row__text:has(> .cn-row__measures) { flex-wrap: wrap; }
+.cn .cn-stat .cn-row__measures { flex-basis: 100%; font-size: 12px; }
 .cn .cn-stat > .cn-row__end { grid-column: 3; grid-row: 1; margin: 0; flex-wrap: nowrap; }
 .cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn { min-height: 28px; height: 28px; }
 .cn .cn-stat .cn-iconbtn { width: 28px; border-color: transparent; }
