@@ -2326,7 +2326,7 @@ a.visually-hidden:focus-visible {
    same on every page, so the pages match when a reader moves between them.
    Map thumbnails keep their light ground on purpose -- see .browse-thumb above. */
 :root[data-theme="dark"] {
-  --browse-dark-tint: var(--raw-7aa7dd-a140);
+  --browse-dark-tint: var(--browse-tint-dark);
 }
 
 /* Solid primary fills carry white text, so they keep a dark enough blue. */

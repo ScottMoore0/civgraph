@@ -52,9 +52,10 @@ test('a ratchet names a known measure and a recorded count; the lists it reads g
   assert.match(shapeProblems(ratchet('cross-app-imports', -1))[0] ?? '', /no recorded count/);
   assert.match(shapeProblems({ apiAddresses: { clients: { 'site/no-such-file.js': 'x' }, notReads: {} }, criteria: [] })[0] ?? '', /no such path/);
   assert.match(shapeProblems({ codeFilesExclude: { 'src/libs/': '' }, criteria: [] })[0] ?? '', /no reason/);
-  const listed = FILE.criteria.flatMap((c) => (c.ratchets ?? []).map((r) => r.measure.split(':')[0]));
+  // A measure is recorded as a ratchet, or is at zero and held there by an assertion.
+  const listed = FILE.criteria.flatMap((c) => [...(c.ratchets ?? []).map((r) => r.measure), ...(c.evidence.asserts ?? []).filter((a) => a.startsWith('measure-zero:')).map((a) => a.slice('measure-zero:'.length))].map((m) => m.split(':')[0]));
   for (const m of ['code-files-outside-type-projects', 'raw-token-uses-outside-tokens', 'cross-app-imports', 'i18n-code-built-parts', 'lint-warnings']) {
-    assert.ok(listed.includes(m), `${m} is recorded as a ratchet`);
+    assert.ok(listed.includes(m), `${m} is recorded as a ratchet or held at zero`);
   }
   // Zero since 16 Dec 2026 (w56-refactor, T3b), so assertions now, not ratchets.
   const p5 = FILE.criteria.find((c) => c.id === 'P5').evidence.asserts;

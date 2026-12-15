@@ -135,6 +135,7 @@ const roiPaletteHas = (party, colour) => roiPalette.some((row) => row.party === 
 const labelsSource = dotted(readFileSync('packages/map/src/renderer/labels.js', 'utf8'));
 const featureRepairsSource = dotted(readFileSync('packages/map/src/renderer/feature-property-repairs.js', 'utf8'));
 const test2Css = readFileSync('packages/map/app/test2.css', 'utf8');
+const tokensCss = readFileSync('packages/ui/assets/tokens.css', 'utf8');
 // The trends chart's rules are a lazy sheet beside it, loaded with the election manager (packages/map/src/lazy-stylesheet.mjs).
 const electionTrendsCss = readFileSync('packages/map/app/election-trends.css', 'utf8');
 const mainCss = readFileSync('site/assets/css/main.css', 'utf8');
@@ -425,7 +426,7 @@ assert(appSource.includes('const variantIds = mapConfig.variants') && appSource.
 assertCatalogueMetadata();
 assert(test2Css.includes('.maplibre-dom-label.map-label--hover'), '/test2 DOM labels must expose hover styling');
 assert(test2Css.includes('.maplibre-dom-label.map-label--selected'), '/test2 selected DOM labels must keep the same orange styling as hover labels');
-assert(test2Css.includes('color: var(--raw-ff7a1a) !important'), '/test2 hovered labels must change text colour directly like the main site');
+assert(test2Css.includes('color: var(--map-label-ink-hover) !important') && tokensCss.includes('--map-label-ink-hover: var(--raw-ff7a1a);'), '/test2 hovered labels must change text colour directly like the main site');
 assert(mapControllerSource.includes('const INTERACTION_FILL_COLOR = MAP_COLOURS.interactionFill') && MAP_COLOURS.interactionFill === '#FDBA74', '/test2 selected and hover fills must share the main-style light orange colour');
 assert(mapControllerSource.includes('const INTERACTION_STROKE_COLOR = MAP_COLOURS.interactionStroke') && MAP_COLOURS.interactionStroke === '#FF7A1A', '/test2 selected and hover strokes must share the main-style deep orange colour');
 assert(mapControllerSource.includes('outlineFromFragments') && mapControllerSource.includes('-fallback-selected') && mapControllerSource.includes("['feature-state', 'selected']"), '/test2 polygon selections must be an outline of the whole feature from the interaction overlay (map UI review 28 Nov 2026), not a fill over the party colour');
@@ -546,7 +547,7 @@ assert(electionDataAuditSource.includes('rowsMissingExpectedTransferData') && el
 assert(electionManagerSource.includes('renderSeatCircles') && electionManagerSource.includes('new maplibregl.Marker') && electionManagerSource.includes('seatCircleMarkers'), '/test2 election manager must render map-anchored DOM seat-circle markers for ordinary elections');
 assert(electionManagerSource.includes('ensureSeatCircleOverlay') && electionManagerSource.includes('election-seat-circle') && electionManagerSource.includes('seat-dot'), '/test2 seat circles must use main-style DOM marker structure instead of MapLibre circle paint');
 assert(appSource.includes('unloadActiveElectionForLayer(mapId)') && appSource.includes('isActiveElectionLayerId(mapId)') && (appSource.includes('this.elections.unloadElection()') || appSource.includes('this.elections.unloadElection({ unloadBackingLayer: false })')), '/test2 active-layer removal must route active election source/canonical IDs through the election manager so DOM seat-circle markers are removed');
-assert(test2Css.includes('.test2-election-seat-dot') && test2Css.includes('var(--raw-000000-a600)') && test2Css.includes('box-shadow: 0 0 0 1px var(--raw-ffffff)'), '/test2 election seat-circle DOM dots must use the main-style black stroke plus white outer halo');
+assert(test2Css.includes('.test2-election-seat-dot') && test2Css.includes('1px solid var(--map-seat-edge)') && tokensCss.includes('--map-seat-edge: var(--raw-000000-a600);') && test2Css.includes('box-shadow: 0 0 0 1px var(--map-seat-ring)') && tokensCss.includes('--map-seat-ring: var(--raw-ffffff);'), '/test2 election seat-circle DOM dots must use the main-style black stroke plus white outer halo');
 assert(electionManagerSource.includes('SEAT_CIRCLE_COLLISION_MARGIN = 4') && electionManagerSource.includes('SEAT_CIRCLE_MIN_TOTAL_EXTENT = 120'), '/test2 seat-circle zoom collision constants must match the main Leaflet overlay rules');
 assert(electionManagerSource.includes('scheduleElectionOverlayRefresh') && electionManagerSource.includes('overlayRefreshPending'), '/test2 seat-circle overlays must coalesce zoomend/moveend refreshes instead of running overlapping rebuilds');
 assert(electionManagerSource.includes('Math.abs(group.point.x - existing.point.x)') && electionManagerSource.includes('Math.abs(group.point.y - existing.point.y)'), '/test2 seat-circle collision must use main-style centre distance and half-extent checks');

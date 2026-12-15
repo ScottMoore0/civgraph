@@ -139,13 +139,13 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600
    text have no token of their own; they lighten in dark mode here, as they always have. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-gray-600: var(--raw-b3c2d1);
-    --color-gray-700: var(--raw-cdd9e5);
+    --color-gray-600: var(--pages-gray-600-dark);
+    --color-gray-700: var(--pages-gray-700-dark);
   }
 }
 :root[data-theme="dark"] {
-  --color-gray-600: var(--raw-b3c2d1);
-  --color-gray-700: var(--raw-cdd9e5);
+  --color-gray-600: var(--pages-gray-600-dark);
+  --color-gray-700: var(--pages-gray-700-dark);
 }
 
 /* ------------------------------------------------------------------ figures

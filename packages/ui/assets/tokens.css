@@ -132,8 +132,9 @@
 /* Raw palette: every colour literal that stood in an app stylesheet or served script on
  * 12 Nov 2026, moved here unchanged (rf8-styling) so that no file outside the token files spells a
  * colour (docs/ARCHITECTURE-RULES.md R9, check C8). Each is named by its value and has that value in
- * every theme: nothing overrides these, so moving a rule onto one changed no pixel. The styling plan
- * replaces them with semantic tokens; until then, add no new raw token where a semantic one fits.
+ * every theme: nothing overrides these, so moving a rule onto one changed no pixel. Only the two blocks
+ * below read them (Roles and Named colours), never a stylesheet: add no new raw token where a
+ * semantic one fits.
  */
 :root {
   --raw-000000: #000;
@@ -146,7 +147,6 @@
   --raw-000000-a100: rgba(0, 0, 0, 0.1);
   --raw-000000-a120: rgba(0, 0, 0, .12);
   --raw-000000-a150: rgba(0, 0, 0, .15);
-  --raw-000000-a160: rgba(0, 0, 0, .16);
   --raw-000000-a180: rgba(0, 0, 0, .18);
   --raw-000000-a200: rgba(0, 0, 0, .2);
   --raw-000000-a220: rgba(0, 0, 0, .22);
@@ -180,20 +180,12 @@
   --raw-0f1722: #0f1722;
   --raw-0f172a: #0f172a;
   --raw-0f172a-a040: rgba(15, 23, 42, .04);
-  --raw-0f172a-a045: rgba(15, 23, 42, .045);
   --raw-0f172a-a050: rgba(15, 23, 42, 0.05);
   --raw-0f172a-a060: rgba(15, 23, 42, .06);
-  --raw-0f172a-a090: rgba(15, 23, 42, .09);
-  --raw-0f172a-a100: rgba(15, 23, 42, .1);
   --raw-0f172a-a140: rgba(15, 23, 42, .14);
-  --raw-0f172a-a150: rgba(15, 23, 42, .15);
   --raw-0f172a-a160: rgba(15, 23, 42, .16);
   --raw-0f172a-a180: rgba(15, 23, 42, .18);
   --raw-0f172a-a220: rgba(15, 23, 42, 0.22);
-  --raw-0f172a-a250: rgba(15, 23, 42, .25);
-  --raw-0f172a-a300: rgba(15, 23, 42, .3);
-  --raw-0f172a-a350: rgba(15, 23, 42, .35);
-  --raw-0f172a-a400: rgba(15, 23, 42, .4);
   --raw-0f172a-a500: rgba(15, 23, 42, 0.5);
   --raw-0f172a-a550: rgba(15, 23, 42, .55);
   --raw-0f172a-a650: rgba(15, 23, 42, 0.65);
@@ -203,7 +195,6 @@
   --raw-0f2744-a180: rgba(15, 39, 68, .18);
   --raw-0f2947: #0f2947;
   --raw-0f2947-a550: rgba(15, 41, 71, .55);
-  --raw-0f3154: #0f3154;
   --raw-0f3764: #0f3764;
   --raw-0f7d00: #0f7d00;
   --raw-101820: #101820;
@@ -223,15 +214,12 @@
   --raw-12303a: #12303a;
   --raw-12385f: #12385f;
   --raw-12a35f: #12a35f;
-  --raw-131c26: #131c26;
   --raw-13233d: #13233d;
   --raw-135a9a: #135a9a;
-  --raw-141d28: #141d28;
   --raw-143c7a: #143c7a;
   --raw-143c7a-a200: rgba(20, 60, 122, 0.2);
   --raw-151c26: #151c26;
   --raw-153254: #153254;
-  --raw-15345a: #15345a;
   --raw-153e75: #153e75;
   --raw-15803d: #15803d;
   --raw-16375e: #16375e;
@@ -240,14 +228,12 @@
   --raw-173a26: #173a26;
   --raw-173b6d: #173b6d;
   --raw-174569: #174569;
-  --raw-174a7c: #174a7c;
   --raw-181818: #181818;
   --raw-18222d: #18222d;
   --raw-199e70: #199e70;
   --raw-1a2431: #1a2431;
   --raw-1a365d: #1a365d;
   --raw-1a365d-a300: rgba(26, 54, 93, 0.3);
-  --raw-1a4b8c: #1a4b8c;
   --raw-1a4b8c-a350: rgba(26, 75, 140, .35);
   --raw-1a73c2: #1a73c2;
   --raw-1a73c2-a150: rgba(26,115,194,.15);
@@ -267,7 +253,6 @@
   --raw-1f1f1f: #1f1f1f;
   --raw-1f2937: #1f2937;
   --raw-1f4f97: #1f4f97;
-  --raw-1f7a46: #1f7a46;
   --raw-21262d: #21262d;
   --raw-222222: #222;
   --raw-223044: #223044;
@@ -280,7 +265,6 @@
   --raw-2563eb: #2563eb;
   --raw-2563eb-a160: rgba(37, 99, 235, 0.16);
   --raw-2563eb-a220: rgba(37, 99, 235, 0.22);
-  --raw-262d36: #262d36;
   --raw-27364a: #27364a;
   --raw-276749: #276749;
   --raw-27ae60: #27ae60;
@@ -305,7 +289,6 @@
   --raw-2f3946: #2f3946;
   --raw-2f5677: #2f5677;
   --raw-2f9a56: #2f9a56;
-  --raw-30363d: #30363d;
   --raw-314155: #314155;
   --raw-3182ce-a020: rgba(49, 130, 206, 0.02);
   --raw-3182ce-a030: rgba(49, 130, 206, 0.03);
@@ -334,7 +317,6 @@
   --raw-38a169-a080: rgba(56, 161, 105, 0.08);
   --raw-38a169-a100: rgba(56, 161, 105, 0.1);
   --raw-38a169-a150: rgba(56, 161, 105, 0.15);
-  --raw-38a169-a160: rgba(56, 161, 105, .16);
   --raw-38a169-a250: rgba(56, 161, 105, 0.25);
   --raw-3987e5: #3987e5;
   --raw-3a3217: #3a3217;
@@ -354,7 +336,6 @@
   --raw-48bb78: #48bb78;
   --raw-4a7ab8: #4a7ab8;
   --raw-4ade80: #4ade80;
-  --raw-4b5563: #4b5563;
   --raw-4b5563-a780: rgba(75, 85, 99, .78);
   --raw-4b93ff: #4b93ff;
   --raw-4d3f25: #4d3f25;
@@ -363,8 +344,6 @@
   --raw-55606b: #55606b;
   --raw-595959: #595959;
   --raw-5a6678: #5a6678;
-  --raw-5b21b6: #5b21b6;
-  --raw-5b6b85: #5b6b85;
   --raw-5c6b7a: #5c6b7a;
   --raw-5f6b7a: #5f6b7a;
   --raw-5f6b7c: #5f6b7c;
@@ -377,12 +356,10 @@
   --raw-6a7482: #6a7482;
   --raw-6aa1d8: #6aa1d8;
   --raw-6b7280: #6b7280;
-  --raw-6b7a90: #6b7a90;
   --raw-6ee7b7: #6ee7b7;
   --raw-6fd35f: #6fd35f;
   --raw-78350f: #78350f;
   --raw-78350f-a100: rgba(120, 53, 15, .1);
-  --raw-79b8ff: #79b8ff;
   --raw-7a5c10: #7a5c10;
   --raw-7a7a7a: #7a7a7a;
   --raw-7aa7dd-a140: rgba(122, 167, 221, .14);
@@ -390,17 +367,13 @@
   --raw-7ee2a8-a850: rgba(126, 226, 168, .85);
   --raw-7f7f7f-a100: rgba(127, 127, 127, 0.1);
   --raw-7f7f7f-a120: rgba(127, 127, 127, 0.12);
-  --raw-7f7f7f-a180: rgba(127, 127, 127, 0.18);
   --raw-7f7f7f-a220: rgba(127, 127, 127, 0.22);
-  --raw-7f7f7f-a250: rgba(127, 127, 127, .25);
-  --raw-7f7f7f-a400: rgba(127, 127, 127, 0.4);
   --raw-86efac: #86efac;
   --raw-888888: #888;
   --raw-8a8a8a: #8a8a8a;
   --raw-8ab4d8: #8ab4d8;
   --raw-8b949e: #8b949e;
   --raw-8b95a3: #8b95a3;
-  --raw-8b98a5: #8b98a5;
   --raw-8fb4ff: #8fb4ff;
   --raw-8fb4ff-a400: rgba(143, 180, 255, .4);
   --raw-8fd3ff: #8fd3ff;
@@ -424,7 +397,6 @@
   --raw-9aa7b6: #9aa7b6;
   --raw-9aa8b6: #9aa8b6;
   --raw-9ae6b4: #9ae6b4;
-  --raw-9ae6b4-a450: rgba(154, 230, 180, .45);
   --raw-9dccff: #9dccff;
   --raw-9ec5fe: #9ec5fe;
   --raw-9fc3ff: #9fc3ff;
@@ -442,7 +414,6 @@
   --raw-b45309: #b45309;
   --raw-b7bec8: #b7bec8;
   --raw-b7c1c8: #b7c1c8;
-  --raw-b83a2c: #b83a2c;
   --raw-b8c5d9: #b8c5d9;
   --raw-b8d7ff: #b8d7ff;
   --raw-b91c1c: #b91c1c;
@@ -489,13 +460,11 @@
   --raw-d69e2e-a180: rgba(214, 158, 46, 0.18);
   --raw-d69e2e-a220: rgba(214, 158, 46, 0.22);
   --raw-d6d8dc: #d6d8dc;
-  --raw-d6e0eb: #d6e0eb;
   --raw-d6e6ff: #d6e6ff;
   --raw-d6ffe8-a380: rgba(214, 255, 232, .38);
   --raw-d7dfef: #d7dfef;
   --raw-d7e4f8: #d7e4f8;
   --raw-d8c08a: #d8c08a;
-  --raw-d8e0ea: #d8e0ea;
   --raw-d8e2ef: #d8e2ef;
   --raw-d8e7f8: #d8e7f8;
   --raw-d95926: #d95926;
@@ -506,7 +475,6 @@
   --raw-dbeafe-a420: rgba(219, 234, 254, .42);
   --raw-dc2626: #dc2626;
   --raw-dc2626-a100: rgba(220, 38, 38, 0.1);
-  --raw-dcfce7: #dcfce7;
   --raw-e0e0e0: #e0e0e0;
   --raw-e1efff: #e1efff;
   --raw-e2d4b4: #e2d4b4;
@@ -518,7 +486,6 @@
   --raw-e53e3e: #e53e3e;
   --raw-e53e3e-a150: rgba(229, 62, 62, 0.15);
   --raw-e54e4b: #e54e4b;
-  --raw-e5e7eb: #e5e7eb;
   --raw-e5f0ff: #e5f0ff;
   --raw-e6edf3: #e6edf3;
   --raw-e6edf3-a200: rgba(230, 237, 243, .2);
@@ -540,7 +507,6 @@
   --raw-eceef1: #eceef1;
   --raw-ecfdf5: #ecfdf5;
   --raw-eda100: #eda100;
-  --raw-ede9fe: #ede9fe;
   --raw-ededee: #ededee;
   --raw-eef2f6: #eef2f6;
   --raw-eef2f7: #eef2f7;
@@ -552,10 +518,8 @@
   --raw-efe6c8: #efe6c8;
   --raw-eff6ff: #eff6ff;
   --raw-f0c860: #f0c860;
-  --raw-f0fff4: #f0fff4;
   --raw-f1c40f: #f1c40f;
   --raw-f1f4f8: #f1f4f8;
-  --raw-f1f5f9: #f1f5f9;
   --raw-f2f7fd: #f2f7fd;
   --raw-f2f8ff: #f2f8ff;
   --raw-f3f6f9: #f3f6f9;
@@ -586,7 +550,6 @@
   --raw-fca5a5: #fca5a5;
   --raw-fcd34d: #fcd34d;
   --raw-fcd34d-a100: rgba(252, 211, 77, .1);
-  --raw-fcd34d-a120: rgba(252, 211, 77, .12);
   --raw-fcd34d-a450: rgba(252, 211, 77, .45);
   --raw-fce7f3: #fce7f3;
   --raw-fde68a: #fde68a;
@@ -620,10 +583,7 @@
   --raw-ffffff-a240: rgba(255, 255, 255, .24);
   --raw-ffffff-a280: rgba(255, 255, 255, .28);
   --raw-ffffff-a300: rgba(255, 255, 255, 0.3);
-  --raw-ffffff-a320: rgba(255, 255, 255, .32);
-  --raw-ffffff-a380: rgba(255, 255, 255, .38);
   --raw-ffffff-a400: rgba(255, 255, 255, 0.4);
-  --raw-ffffff-a450: rgba(255, 255, 255, .45);
   --raw-ffffff-a550: rgba(255, 255, 255, .55);
   --raw-ffffff-a580: rgba(255, 255, 255, .58);
   --raw-ffffff-a600: rgba(255, 255, 255, 0.6);
@@ -1117,6 +1077,239 @@
   --lawmakers-stroke-dark-6: var(--raw-008300);
   --lawmakers-stroke-dark-7: var(--raw-9085e9);
   --lawmakers-stroke-dark-8: var(--raw-9aa7b6);
+}
+
+/* Named colours: what a colour is for, where the rule that reads it says (16 Dec 2026, w56-refactor
+ * T4; owner-approved). --<part>-<what it paints>[-dark], -dark (or -light) for a rule that applies only in
+ * that theme. Each starts as the raw colour its rules read before (no pixel changed), so a restyle
+ * gives a name here another colour and edits nothing else. Prefer these to the numbered roles above
+ * for a new colour, and a semantic token of the first block to either. No stylesheet or script reads
+ * the raw palette itself (ui-tokens.test.mjs; check:acceptance raw-token-uses-outside-tokens).
+ */
+:root {
+  /* the map app (site/assets/css/main.css, packages/map/app/test2.css) */
+  --map-accent-deep: var(--raw-276749);
+  --map-accent-glow: var(--raw-38a169-a250);
+  --map-accent-light: var(--raw-48bb78);
+  --map-alert-bg: var(--raw-fffbeb);
+  --map-alert-bg-dark: var(--raw-2b2111);
+  --map-alert-button-hover: var(--raw-78350f-a100);
+  --map-alert-edge: var(--raw-f59e0b);
+  --map-alert-edge-dark: var(--raw-f59e0b);
+  --map-alert-ink: var(--raw-78350f);
+  --map-alert-ink-dark: var(--raw-fde68a);
+  --map-alert-shadow: var(--raw-000000-a120);
+  --map-attribution-bg-dark: var(--raw-0f1419-a850);
+  --map-attribution-ink-dark: var(--raw-e6edf3);
+  --map-attribution-link-dark: var(--raw-8fd3ff);
+  --map-border-dark: var(--raw-3d444d);
+  --map-border-light-dark: var(--raw-21262d);
+  --map-change-accent: var(--raw-d6246e);
+  --map-change-area-bg: var(--raw-d6246e-a300);
+  --map-change-gone: var(--raw-475569);
+  --map-change-tag-bg: var(--raw-d6246e-a120);
+  --map-change-tag-ink: var(--raw-a3154f);
+  --map-change-tag-ink-dark: var(--raw-f472b6);
+  --map-close-bg: var(--raw-c62828);
+  --map-close-bg-hover: var(--raw-e53935);
+  --map-control-bg: var(--raw-ffffff);
+  --map-control-bg-dark: var(--raw-1b2027);
+  --map-control-bg-hover: var(--raw-f4f4f4);
+  --map-control-edge: var(--raw-b7c1c8);
+  --map-control-edge-strong: var(--raw-000000-a350);
+  --map-control-glyph: var(--raw-000000);
+  --map-control-ink: var(--raw-111827);
+  --map-control-link: var(--raw-064f63);
+  --map-control-rule: var(--raw-cfd7df);
+  --map-control-rule-dark: var(--raw-333b45);
+  --map-control-shadow: var(--raw-000000-a350);
+  --map-elected-row-bg: var(--raw-2d9c69-a100);
+  --map-election-current-bg: var(--raw-dbeafe-a420);
+  --map-election-current-bg-dark: var(--raw-1d2b3d);
+  --map-election-current-ink-dark: var(--raw-eef6ff);
+  --map-election-current-mark-dark: var(--raw-8fb4ff);
+  --map-error: var(--raw-e53e3e);
+  --map-event-row-bg: var(--raw-fff7ed);
+  --map-event-row-bg-dark: var(--raw-92400e-a280);
+  --map-event-row-ink: var(--raw-9a3412);
+  --map-event-row-ink-dark: var(--raw-fed7aa);
+  --map-glass-bg: var(--raw-ffffff-a850);
+  --map-glass-bg-dark: var(--raw-0f1419-a900);
+  --map-glass-edge: var(--raw-ffffff-a300);
+  --map-glass-edge-dark: var(--raw-ffffff-a150);
+  --map-gray-100-dark: var(--raw-21262d);
+  --map-gray-200-dark: var(--raw-3d444d);
+  --map-gray-300-dark: var(--raw-484f58);
+  --map-gray-50-dark: var(--raw-1c2128);
+  --map-hatch-ink: var(--raw-4b5563-a780);
+  --map-hatch-ink-dark: var(--raw-cbd5e1-a850);
+  --map-header-control-bg: var(--raw-ffffff-a160);
+  --map-header-control-bg-hover: var(--raw-ffffff-a240);
+  --map-header-control-edge: var(--raw-ffffff-a280);
+  --map-header-control-focus: var(--raw-ffffff-a550);
+  --map-header-control-ink: var(--raw-ffffff);
+  --map-header-control-shadow: var(--raw-000000-a220);
+  --map-here-item-bg: var(--raw-7f7f7f-a100);
+  --map-here-item-bg-hover: var(--raw-7f7f7f-a220);
+  --map-label-halo: var(--raw-ffffff);
+  --map-label-halo-dark: var(--raw-111111);
+  --map-label-ink: var(--raw-3388ff);
+  --map-label-ink-hover: var(--raw-ff7a1a);
+  --map-layer-swatch: var(--raw-888888);
+  --map-note-ink: var(--raw-55606b);
+  --map-notice-bg: var(--raw-eff6ff);
+  --map-notice-bg-dark: var(--raw-13233d);
+  --map-notice-edge: var(--raw-60a5fa);
+  --map-notice-edge-dark: var(--raw-60a5fa);
+  --map-notice-ink: var(--raw-1e3a8a);
+  --map-notice-ink-dark: var(--raw-bfdbfe);
+  --map-on-fill: var(--raw-ffffff);
+  --map-panel-shadow: var(--raw-0f172a-a180);
+  --map-party-swatch-edge: var(--raw-111827-a200);
+  --map-peek-open-bg: var(--raw-065f46);
+  --map-peek-swatch: var(--raw-94a3b8);
+  --map-popover-shadow: var(--raw-000000-a180);
+  --map-primary: var(--raw-1a365d);
+  --map-primary-100: var(--raw-c3dafe);
+  --map-primary-200: var(--raw-a3bffa);
+  --map-primary-50: var(--raw-ebf4ff);
+  --map-primary-50-dark: var(--raw-2c5282-a300);
+  --map-primary-50-light: var(--raw-ebf8ff);
+  --map-primary-deep: var(--raw-0f2744);
+  --map-primary-light: var(--raw-2c5282);
+  --map-ramp-edge: var(--raw-111827-a160);
+  --map-resizer-bg-active: var(--raw-bdd7f3);
+  --map-resizer-bg-dark: var(--raw-314155);
+  --map-resizer-edge-bottom: var(--raw-c4ced8);
+  --map-resizer-edge-bottom-dark: var(--raw-172233);
+  --map-resizer-edge-top: var(--raw-174569);
+  --map-resizer-edge-top-dark: var(--raw-6aa1d8);
+  --map-resizer-grip: var(--raw-5f7184);
+  --map-resizer-grip-dark: var(--raw-d8e7f8);
+  --map-result-link-dark: var(--raw-93c5fd);
+  --map-result-link-hover-dark: var(--raw-bfdbfe);
+  --map-seat-edge: var(--raw-000000-a600);
+  --map-seat-focus: var(--raw-f97316);
+  --map-seat-label-bg: var(--raw-ffffff-a940);
+  --map-seat-label-edge: var(--raw-111827-a720);
+  --map-seat-label-halo: var(--raw-ffffff-a820);
+  --map-seat-label-ink: var(--raw-0f3764);
+  --map-seat-label-shadow: var(--raw-000000-a200);
+  --map-seat-ring: var(--raw-ffffff);
+  --map-seat-shadow: var(--raw-000000-a150);
+  --map-shadow-far: var(--raw-000000-a100);
+  --map-shadow-near: var(--raw-000000-a040);
+  --map-source-link-dark: var(--raw-9ec5fe);
+  --map-stop: var(--raw-b91c1c);
+  --map-surface: var(--raw-ffffff);
+  --map-surface-dark: var(--raw-0f1419);
+  --map-surface-elevated-dark: var(--raw-1c2128);
+  --map-surface-overlay: var(--raw-ffffff-a950);
+  --map-surface-overlay-dark: var(--raw-0f1419-a950);
+  --map-swatch-edge: var(--raw-000000-a180);
+  --map-swatch-neutral: var(--raw-cfd5dd);
+  --map-swatch-split: var(--raw-8b95a3);
+  --map-switch-shadow: var(--raw-000000-a300);
+  --map-switch-thumb: var(--raw-ffffff);
+  --map-table-link-dark: var(--raw-8fb4ff);
+  --map-table-link-rule: var(--raw-1a4b8c-a350);
+  --map-table-link-rule-dark: var(--raw-8fb4ff-a400);
+  --map-text-dark: var(--raw-ffffff);
+  --map-text-inverse: var(--raw-ffffff);
+  --map-text-inverse-dark: var(--raw-0f1419);
+  --map-text-muted: var(--raw-5f6b7c);
+  --map-text-muted-dark: var(--raw-8b949e);
+  --map-thumb-bg: var(--raw-f5f8fb);
+  --map-thumb-bg-start: var(--raw-d8e2ef);
+  --map-toc-button-ink: var(--raw-173b6d);
+  --map-tooltip-shadow: var(--raw-0f172a-a160);
+  --map-turnout-ramp-1: var(--raw-fef3c7);
+  --map-turnout-ramp-2: var(--raw-fde68a);
+  --map-turnout-ramp-3: var(--raw-f59e0b);
+  --map-turnout-ramp-4: var(--raw-d97706);
+  --map-turnout-ramp-5: var(--raw-92400e);
+  --map-vote-bar-bg: var(--raw-6b7280);
+  --map-vote-bar-edge: var(--raw-111827);
+  --map-vote-bar-ink: var(--raw-ffffff);
+  --map-vote-bar-ink-outline: var(--raw-000000);
+  --map-vote-bar-sheen: var(--raw-ffffff);
+  --map-vote-elected-edge: var(--raw-f1c40f);
+  --map-vote-label-ink: var(--raw-222222);
+  --map-vote-meta-ink: var(--raw-334155);
+  --map-vote-title-ink: var(--raw-2c3e50);
+  /* the party-shares-over-time chart (packages/map/app/election-trends.css) */
+  --trend-row-hover: var(--raw-0f172a-a060);
+  --trend-row-hover-dark: var(--raw-ffffff-a080);
+  --trend-series: var(--raw-64748b);
+  --trend-tooltip-shadow: var(--raw-0f172a-a140);
+  --trend-tooltip-shadow-dark: var(--raw-000000-a500);
+  /* the STV count viewer (packages/map/stv-viewer/) */
+  --stv-accent: var(--raw-0a7cff);
+  --stv-close-bg: var(--raw-000000-a550);
+  --stv-close-bg-hover: var(--raw-000000-a750);
+  --stv-close-ink: var(--raw-ffffff);
+  --stv-elected-edge: var(--raw-f1c40f);
+  --stv-elected-ink: var(--raw-27ae60);
+  --stv-excluded-ink: var(--raw-c0392b);
+  --stv-figure-ink: var(--raw-ffffff);
+  --stv-figure-outline: var(--raw-000000);
+  --stv-footer-ink: var(--raw-333333);
+  --stv-heading-ink: var(--raw-2c3e50);
+  --stv-ink: var(--raw-222222);
+  --stv-ink-muted: var(--raw-555555);
+  --stv-loading-veil: var(--raw-ffffff-a850);
+  --stv-menu-bg: var(--raw-34495e);
+  --stv-note-link: var(--raw-444444);
+  --stv-percent-ink: var(--raw-000000);
+  --stv-post-bg: var(--raw-000000);
+  --stv-preview-bg: var(--raw-ffffff);
+  --stv-preview-edge: var(--raw-d0d0d0);
+  --stv-preview-loading-bg: var(--raw-fafafa);
+  --stv-preview-shadow: var(--raw-000000-a080);
+  --stv-quota-line: var(--raw-000000);
+  --stv-row-alt-bg: var(--raw-fafafa);
+  --stv-row-hover-bg: var(--raw-eef5ff);
+  --stv-row-rule: var(--raw-e0e0e0);
+  --stv-spinner-track: var(--raw-cfd9df);
+  --stv-stage-current: var(--raw-ffd700);
+  --stv-stage-current-glow: var(--raw-ffd700-a800);
+  --stv-stage-done: var(--raw-7bed9f);
+  --stv-stage-hover-glow: var(--raw-ffd700-a600);
+  --stv-stage-label-ink: var(--raw-888888);
+  --stv-table-head-bg: var(--raw-2c3e50);
+  --stv-table-head-bg-hover: var(--raw-34495e);
+  --stv-table-head-ink: var(--raw-ffffff);
+  --stv-votes-bg: var(--raw-b0bec5);
+  /* Browse */
+  --browse-tint-dark: var(--raw-7aa7dd-a140);
+  /* the home, about and status pages */
+  --pages-gray-600-dark: var(--raw-b3c2d1);
+  --pages-gray-700-dark: var(--raw-cdd9e5);
+  --pages-status-edge: var(--raw-0f2744-a180);
+  --pages-status-edge-dark: var(--raw-e6edf3-a200);
+  /* PRONI Search */
+  --proni-accent: var(--raw-1a73c2);
+  --proni-accent-deep: var(--raw-135a9a);
+  --proni-brand: var(--raw-053b83);
+  --proni-card-bg: var(--raw-ffffff);
+  --proni-ink: var(--raw-1b2733);
+  --proni-line: var(--raw-d9e0e8);
+  --proni-muted: var(--raw-5c6b7a);
+  --proni-navy: var(--raw-16375e);
+  --proni-navy-deep: var(--raw-0f2947);
+  --proni-navy-light: var(--raw-24507f);
+  --proni-page-bg: var(--raw-fbfcfe);
+  --proni-panel-bg: var(--raw-e9f1fa);
+  --proni-shadow-far: var(--raw-102846-a080);
+  --proni-shadow-near: var(--raw-102846-a120);
+  /* the language control (site/assets/i18n/i18n.js) */
+  --lang-draft-bg: var(--raw-b45309);
+  --lang-draft-ink: var(--raw-ffffff);
+  --lang-floating-bg: var(--raw-ffffff);
+  --lang-floating-ink: var(--raw-111111);
+  --lang-floating-shadow: var(--raw-000000-a250);
+  --lang-option-bg: var(--raw-ffffff);
+  --lang-option-ink: var(--raw-111111);
 }
 
 /* An explicit choice of dark. */

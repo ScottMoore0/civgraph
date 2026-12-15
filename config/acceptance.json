@@ -65,15 +65,12 @@
       "id": "A4",
       "title": "A restyle touches only tokens",
       "status": "met",
-      "note": "Data colours (party colours, palettes a canvas or SVG draws with) are registry data, not tokens (R9, owner-approved 12 Nov 2026).",
+      "note": "Data colours (party colours, palettes a canvas or SVG draws with) are registry data, not tokens (R9, owner-approved 12 Nov 2026). No stylesheet, page or script reads a colour by its old value since 16 Dec 2026 (w56-refactor T4: 685 uses to 0; tokens.css Named colours).",
       "evidence": {
         "tests": ["unit/ui-tokens.test.mjs", "unit/registries-colours.test.mjs", "functions/design-system.test.mjs"],
-        "asserts": ["architecture-baseline-empty:C8"],
+        "asserts": ["architecture-baseline-empty:C8", "measure-zero:raw-token-uses-outside-tokens"],
         "browser": ["test:browser:visual"]
-      },
-      "ratchets": [
-        { "measure": "raw-token-uses-outside-tokens", "value": 685, "note": "var(--raw-<hex>) uses outside packages/ui/assets/tokens.css: tokens named after their old values, so a restyle has to rename them (refactor streams T4a and T4b; owner decision 3 of the 15 Dec 2026 audit)" }
-      ]
+      }
     },
     {
       "id": "A5",

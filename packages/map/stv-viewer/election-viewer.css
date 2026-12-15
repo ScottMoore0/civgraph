@@ -16,7 +16,7 @@
   text-decoration: none;
   margin-top: 2px;
   margin-bottom: 10px;
-  color: var(--raw-444444);
+  color: var(--stv-note-link);
   width: 15px;
   padding: 7px 0 7px 5px;
   border-radius: 50%;
@@ -47,9 +47,9 @@
   margin: 1px 10px 0 0;
   font-size: 20px;
   font-weight: bold;
-  color: var(--raw-ffffff);
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000);
+  color: var(--stv-figure-ink);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline);
 }
 
 .stageNumber {
@@ -59,31 +59,31 @@
   cursor: pointer;
   background: none;
   border: none;
-  color: var(--raw-ffffff);
+  color: var(--stv-figure-ink);
   font-weight: bold;
   font-size: 20px;
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline);
   transition: color 0.15s, text-shadow 0.15s;
   padding: 0 3px;
 }
 
 .stageNumber:hover {
-  color: var(--raw-ffd700);
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000), 0 0 8px var(--raw-ffd700-a600);
+  color: var(--stv-stage-current);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline), 0 0 8px var(--stv-stage-hover-glow);
 }
 
 .stageNumber.completed {
-  color: var(--raw-7bed9f);
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000);
+  color: var(--stv-stage-done);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline);
 }
 
 .stageNumber.active {
-  color: var(--raw-ffd700);
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000), 0 0 10px var(--raw-ffd700-a800);
+  color: var(--stv-stage-current);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline), 0 0 10px var(--stv-stage-current-glow);
   animation: pulsate 1s ease-out infinite;
 }
 
@@ -99,9 +99,9 @@
   height: 35px;
   width: 0;
   position: absolute;
-  fill: var(--raw-b0bec5);
-  background: var(--raw-b0bec5);
-  color: var(--raw-ffffff);
+  fill: var(--stv-votes-bg);
+  background: var(--stv-votes-bg);
+  color: var(--stv-figure-ink);
   overflow: visible;
   padding-top: 0;
   line-height: 17px;
@@ -109,10 +109,10 @@
   font-weight: bold;
   box-sizing: border-box;
   transition: none !important;
-  text-shadow: 3px 3px 0 var(--raw-000000), -2px -2px 0 var(--raw-000000), 2px -2px 0 var(--raw-000000),
-    -2px 2px 0 var(--raw-000000), 2px 2px 0 var(--raw-000000),
-    0 -2px 0 var(--raw-000000), 0 2px 0 var(--raw-000000), -2px 0 0 var(--raw-000000), 2px 0 0 var(--raw-000000);
-  -webkit-text-stroke: 4px var(--raw-000000);
+  text-shadow: 3px 3px 0 var(--stv-figure-outline), -2px -2px 0 var(--stv-figure-outline), 2px -2px 0 var(--stv-figure-outline),
+    -2px 2px 0 var(--stv-figure-outline), 2px 2px 0 var(--stv-figure-outline),
+    0 -2px 0 var(--stv-figure-outline), 0 2px 0 var(--stv-figure-outline), -2px 0 0 var(--stv-figure-outline), 2px 0 0 var(--stv-figure-outline);
+  -webkit-text-stroke: 4px var(--stv-figure-outline);
   paint-order: stroke fill;
 }
 
@@ -134,15 +134,15 @@
 
 @keyframes pulsate {
   0% {
-    color: var(--raw-ffffff);
+    color: var(--stv-figure-ink);
   }
 
   50% {
-    color: var(--raw-ffd700);
+    color: var(--stv-stage-current);
   }
 
   100% {
-    color: var(--raw-ffffff);
+    color: var(--stv-figure-ink);
   }
 }
 
@@ -157,7 +157,7 @@
   font-size: 14px;
   border: 0;
   margin-top: 7px;
-  background: var(--raw-34495e);
+  background: var(--stv-menu-bg);
   color: white;
 }
 
@@ -194,18 +194,18 @@
 
 .animation-preview-unavailable {
   padding: 12px;
-  border: 1px dashed var(--raw-d0d0d0);
+  border: 1px dashed var(--stv-preview-edge);
   border-radius: 8px;
   font-size: 0.9em;
 }
 
 .animation-preview-loading {
   padding: 12px;
-  border: 1px dashed var(--raw-d0d0d0);
+  border: 1px dashed var(--stv-preview-edge);
   border-radius: 8px;
   font-size: 0.9em;
-  color: var(--raw-555555);
-  background: var(--raw-fafafa);
+  color: var(--stv-ink-muted);
+  background: var(--stv-preview-loading-bg);
 }
 
 .animation-preview-launch {
@@ -223,7 +223,7 @@
 }
 
 .animation-preview-launch:focus-visible {
-  outline: 3px solid var(--raw-0a7cff);
+  outline: 3px solid var(--stv-accent);
   outline-offset: 3px;
 }
 
@@ -236,12 +236,12 @@
   position: relative;
   display: inline-block;
   padding: 12px 16px 16px;
-  background: var(--raw-ffffff);
-  border: 1px solid var(--raw-d0d0d0);
+  background: var(--stv-preview-bg);
+  border: 1px solid var(--stv-preview-edge);
   border-radius: 8px;
-  box-shadow: 0 2px 4px var(--raw-000000-a080);
+  box-shadow: 0 2px 4px var(--stv-preview-shadow);
   font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-  color: var(--raw-222222);
+  color: var(--stv-ink);
 }
 
 .transfer-animation-preview::before {
@@ -249,7 +249,7 @@
   display: block;
   font-weight: 600;
   font-size: 0.95em;
-  color: var(--raw-2c3e50);
+  color: var(--stv-heading-ink);
   margin-bottom: 10px;
 }
 
@@ -287,7 +287,7 @@
   content: 'Stages:';
   margin-right: 8px;
   font-size: 14px;
-  color: var(--raw-888888);
+  color: var(--stv-stage-label-ink);
 }
 
 .transfer-animation-preview.preview-westminster .preview-stage-numbers::before {
@@ -298,11 +298,11 @@
   background: none;
   border: none;
   text-align: center;
-  color: var(--raw-ffffff);
+  color: var(--stv-figure-ink);
   font-size: 20px;
   font-weight: bold;
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,10 +310,10 @@
 }
 
 .transfer-animation-preview .stageNumber.active {
-  color: var(--raw-ffd700);
+  color: var(--stv-stage-current);
   background: none;
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000), 0 0 10px var(--raw-ffd700-a800);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline), 0 0 10px var(--stv-stage-current-glow);
 }
 
 .transfer-animation-preview .stageNumber p {
@@ -339,7 +339,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   font-weight: 600;
-  color: var(--raw-222222);
+  color: var(--stv-ink);
 }
 
 .transfer-animation-preview .preview-animation .candidateLabel.nontransferable {
@@ -351,19 +351,19 @@
   position: absolute;
   height: 25px;
   left: 210px;
-  background: var(--raw-b0bec5);
-  color: var(--raw-ffffff);
+  background: var(--stv-votes-bg);
+  color: var(--stv-figure-ink);
   font-weight: 600;
   padding: 3px 8px 0 6px;
   box-sizing: border-box;
   white-space: nowrap;
-  text-shadow: 2px 2px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000),
-    -1px 1px 0 var(--raw-000000), 1px 1px 0 var(--raw-000000);
+  text-shadow: 2px 2px 0 var(--stv-figure-outline), -1px -1px 0 var(--stv-figure-outline), 1px -1px 0 var(--stv-figure-outline),
+    -1px 1px 0 var(--stv-figure-outline), 1px 1px 0 var(--stv-figure-outline);
   border-radius: 0 4px 4px 0;
 }
 
 .transfer-animation-preview .preview-animation .votes.Elected {
-  border: 2px solid var(--raw-f1c40f);
+  border: 2px solid var(--stv-elected-edge);
 }
 
 .transfer-animation-preview .preview-animation .votes::before {
@@ -374,12 +374,12 @@
   position: absolute;
   top: 20px;
   width: 2px;
-  background: var(--raw-000000);
+  background: var(--stv-post-bg);
 }
 
 .transfer-animation-preview .preview-animation .theline {
   position: absolute;
-  border-top: 1px dashed var(--raw-000000);
+  border-top: 1px dashed var(--stv-quota-line);
 }
 
 .transfer-animation-preview .preview-footer {
@@ -388,7 +388,7 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.82em;
-  color: var(--raw-333333);
+  color: var(--stv-footer-ink);
 }
 
 .transfer-animation-preview.preview-westminster .preview-footer {
@@ -398,7 +398,7 @@
 .transfer-animation-preview .preview-hint {
   font-size: 0.78em;
   font-weight: 600;
-  color: var(--raw-0a7cff);
+  color: var(--stv-accent);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -409,7 +409,7 @@
 
 .transfer-animation-preview .preview-quota {
   font-weight: 600;
-  color: var(--raw-2c3e50);
+  color: var(--stv-heading-ink);
 }
 
 .transfer-animation-preview.preview-westminster .preview-quota {
@@ -445,7 +445,7 @@
   height: 100%;
   border: 0;
   display: block;
-  background: var(--raw-ffffff);
+  background: var(--stv-preview-bg);
 }
 
 .animation-iframe-loading {
@@ -456,8 +456,8 @@
   align-items: flex-start;
   justify-content: center;
   gap: 8px;
-  background: var(--raw-ffffff-a850);
-  color: var(--raw-2c3e50);
+  background: var(--stv-loading-veil);
+  color: var(--stv-heading-ink);
   font-weight: 600;
   font-size: 0.9em;
   z-index: 6;
@@ -472,8 +472,8 @@
 .animation-iframe-loading .animation-loading-spinner {
   width: 26px;
   height: 26px;
-  border: 3px solid var(--raw-cfd9df);
-  border-top-color: var(--raw-0a7cff);
+  border: 3px solid var(--stv-spinner-track);
+  border-top-color: var(--stv-accent);
   border-radius: 50%;
   animation: viewer-spin 0.8s linear infinite;
 }
@@ -484,8 +484,8 @@
   right: 10px;
   z-index: 5;
   border: 0;
-  background: var(--raw-000000-a550);
-  color: var(--raw-ffffff);
+  background: var(--stv-close-bg);
+  color: var(--stv-close-ink);
   width: 36px;
   height: 36px;
   border-radius: 18px;
@@ -499,11 +499,11 @@
 
 .animation-iframe-close:hover,
 .animation-iframe-close:focus-visible {
-  background: var(--raw-000000-a750);
+  background: var(--stv-close-bg-hover);
 }
 
 .animation-iframe-close:focus-visible {
-  outline: 3px solid var(--raw-0a7cff);
+  outline: 3px solid var(--stv-accent);
   outline-offset: 2px;
 }
 
@@ -519,20 +519,20 @@
 
 .ev-results-container {
   font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
-  color: var(--raw-222222);
+  color: var(--stv-ink);
   line-height: 1.4;
 }
 
 .ev-results-container h2 {
   margin: 0 0 6px;
   font-size: 1.3em;
-  color: var(--raw-2c3e50);
+  color: var(--stv-heading-ink);
 }
 
 .ev-results-container h3 {
   margin: 0 0 12px;
   font-size: 1em;
-  color: var(--raw-555555);
+  color: var(--stv-ink-muted);
   font-weight: 400;
 }
 
@@ -542,12 +542,12 @@
   gap: 16px;
   margin-bottom: 16px;
   font-size: 0.9em;
-  color: var(--raw-555555);
+  color: var(--stv-ink-muted);
 }
 
 .ev-info-row .ev-stat {
   font-weight: 600;
-  color: var(--raw-2c3e50);
+  color: var(--stv-heading-ink);
 }
 
 .ev-results-table {
@@ -558,8 +558,8 @@
 }
 
 .ev-results-table th {
-  background: var(--raw-2c3e50);
-  color: var(--raw-ffffff);
+  background: var(--stv-table-head-bg);
+  color: var(--stv-table-head-ink);
   font-weight: 600;
   padding: 8px 10px;
   text-align: left;
@@ -572,21 +572,21 @@
 }
 
 .ev-results-table th:hover {
-  background: var(--raw-34495e);
+  background: var(--stv-table-head-bg-hover);
 }
 
 .ev-results-table td {
   padding: 6px 10px;
-  border-bottom: 1px solid var(--raw-e0e0e0);
+  border-bottom: 1px solid var(--stv-row-rule);
   vertical-align: middle;
 }
 
 .ev-results-table tr:nth-child(even) td {
-  background: var(--raw-fafafa);
+  background: var(--stv-row-alt-bg);
 }
 
 .ev-results-table tr:hover td {
-  background: var(--raw-eef5ff);
+  background: var(--stv-row-hover-bg);
 }
 
 .ev-results-table .ev-rank {
@@ -619,11 +619,11 @@
 }
 
 .ev-status-elected {
-  color: var(--raw-27ae60);
+  color: var(--stv-elected-ink);
 }
 
 .ev-status-excluded {
-  color: var(--raw-c0392b);
+  color: var(--stv-excluded-ink);
 }
 
 /* Sort indicator */
