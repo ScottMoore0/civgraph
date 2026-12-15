@@ -1920,7 +1920,8 @@ export function buildEntityIndex(results = []) {
   const candidates = new Map();
   let totalValid = 0;
   for (const result of results) {
-    totalValid += numberOrZero(result.validPoll);
+    // The Forum's regional pool repeats the constituencies' ballots: they are counted once.
+    if (!isRegionalListPool(result)) totalValid += numberOrZero(result.validPoll);
     for (const candidate of result.candidates || []) {
       // Keyed on the person where the source names one, otherwise on name and party, and
       // never on candidate.id. That id is a per-constituency row index on most contests,
