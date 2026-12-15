@@ -1,6 +1,32 @@
 {
   "//": "The refactor's acceptance criteria (REFACTOR-PLAN.md: the owner's five acceptance tests A1-A5 and the eight items; RF9-SURVEY.md), made executable by scripts/check/acceptance.mjs (npm run test:acceptance). Each criterion lists its evidence: test files run with node --test, npm scripts, and named assertions the runner implements. A criterion is 'met' or 'open'; an open one lists its gaps, each with a measure and the value it had when recorded. The runner fails when evidence fails, when a measure grows, and when it shrinks without this file being updated (a ratchet: a gap closed is written down, here, and a met criterion never goes back). --browser adds the browser evidence (Playwright).",
   "testRoot": "tests",
+  "//ratchets": "A criterion may list ratchets (w55-rf-t1, 15 Dec 2026, from the refactor audit of that day): residue under a met criterion, each a measure with the count recorded for it. The runner judges a ratchet as it judges a gap: the recorded count passes, a larger one is a regression, a smaller one must be written down here, so the count only falls. `npm run check:acceptance` (the measures and assertions, no tests) is a step of `npm run check`.",
+  "codeFilesExclude": {
+    "src/libs/": "vendored third-party bundles (duckdb-wasm, maplibre-gl, pmtiles); eslint.config.mjs ignores them too",
+    "src/sql.js-httpvfs/": "a vendored third-party bundle; eslint.config.mjs ignores it too",
+    "site/assets/js/web-vitals-4.iife.js": "a vendored third-party bundle (web-vitals 4, a minified IIFE)"
+  },
+  "apiAddresses": {
+    "//": "For the measure api-addresses-outside-clients (charter R4: browser code reads records through its app's one API client module). clients: the modules that are an app's door to /_api or /api/v1 (an endpoint table read only by its app's api.js counts with it). notReads: files whose addresses are not reads (links shown to readers, a route test). A new client module is listed here when it lands.",
+    "clients": {
+      "packages/map/src/election/transport.mjs": "the map's election data transport (elections, provenance, citations and RUM requests)",
+      "site/apps/elections/lib/api.js": "the elections app's API module",
+      "site/browse/browse-api.js": "Browse's API module",
+      "site/apps/lawmakers/api.js": "the Lawmakers app's API module",
+      "site/apps/lawmakers/config.js": "its endpoint table (API), read only by site/apps/lawmakers/api.js",
+      "site/apps/library-search/api.js": "the library search app's API module",
+      "site/apps/library-search/config.js": "its endpoint table (API), read only by site/apps/library-search/api.js",
+      "site/apps/qub-catalogue/api.js": "the QUB catalogue app's API module",
+      "site/apps/qub-catalogue/config.js": "its endpoint table (API), read only by site/apps/qub-catalogue/api.js"
+    },
+    "notReads": {
+      "site/apps/elections/views/data.js": "the Data page: links to the public API for readers (C9 excuses one)",
+      "site/apps/elections/views/election.js": "a link to the election as JSON from the public API, for readers",
+      "packages/ui/src/templates/records/election.js": "a server-rendered link to the public API, for readers",
+      "site/sw.source.js": "the service worker tests a request path against /_api/ (never cached); it reads nothing"
+    }
+  },
   "criteria": [
     {
       "id": "A1",
@@ -41,7 +67,10 @@
         "tests": ["unit/ui-tokens.test.mjs", "unit/registries-colours.test.mjs", "functions/design-system.test.mjs"],
         "asserts": ["architecture-baseline-empty:C8"],
         "browser": ["test:browser:visual"]
-      }
+      },
+      "ratchets": [
+        { "measure": "raw-token-uses-outside-tokens", "value": 685, "note": "var(--raw-<hex>) uses outside packages/ui/assets/tokens.css: tokens named after their old values, so a restyle has to rename them (refactor streams T4a and T4b; owner decision 3 of the 15 Dec 2026 audit)" }
+      ]
     },
     {
       "id": "A5",
@@ -51,7 +80,10 @@
         "tests": ["unit/i18n-new-language.test.mjs", "unit/i18n-languages.test.mjs", "unit/i18n-untranslated.test.mjs", "unit/site-format.test.mjs"],
         "asserts": ["architecture-baseline-empty:C10"],
         "browser": ["test:i18n"]
-      }
+      },
+      "ratchets": [
+        { "measure": "i18n-code-built-parts", "value": 105, "note": "sentence parts built in code (class part of data/i18n/review/untranslated-ui.txt, computed from the source as that list is); a language with another word order cannot translate them (stream T7)" }
+      ]
     },
     {
       "id": "P1",
@@ -62,7 +94,10 @@
         "tests": ["unit/packages.test.mjs", "unit/boundaries.test.mjs", "unit/served-pkg.test.mjs", "unit/map-served-paths.test.mjs", "unit/map-views.test.mjs", "unit/eslint-boundaries.test.mjs"],
         "npm": ["check:boundaries"],
         "asserts": ["boundaries-baseline-empty", "measure-zero:old-path-shims"]
-      }
+      },
+      "ratchets": [
+        { "measure": "cross-app-imports", "value": 2, "note": "site/apps/library-search imports site/apps/qub-catalogue (config.js and url-state.js); the shared code moves to packages/ui/search-app (stream T5)" }
+      ]
     },
     {
       "id": "P2",
@@ -73,7 +108,11 @@
         "tests": ["unit/typecheck.test.mjs", "unit/packages-typecheck.test.mjs", "unit/map-typecheck.test.mjs", "unit/shared-types.test.mjs", "unit/functions-types.test.mjs", "unit/ui-types.test.mjs"],
         "npm": ["check:types:packages", "check:types:records", "check:types:ui", "check:types:intake", "check:types:pipeline", "check:types:functions"],
         "asserts": ["architecture-baseline-empty:C11", "measure-zero:configs-without:noUncheckedIndexedAccess", "measure-zero:configs-without:noPropertyAccessFromIndexSignature"]
-      }
+      },
+      "ratchets": [
+        { "measure": "code-files-outside-type-projects", "value": 36, "note": "tracked code files (not tests, docs, data or codeFilesExclude) that no type-check config or package project compiles, as a root or an import (streams T2a and T2b). The 15 Dec audit counted 35: it left out the retired-app kill switch sw.js beside the map metadata, a byte-identical twin of the retired test app's sw.js" },
+        { "measure": "lint-warnings", "value": 40, "note": "ESLint warnings in tracked files; `npm run lint` passes with warnings and lint:strict is not in check (stream T6). The 15 Dec audit counted 44: 3 were in untracked dist/ build output and 1 in the gitignored site/app/js/" }
+      ]
     },
     {
       "id": "P3",
@@ -90,7 +129,11 @@
       "evidence": {
         "tests": ["functions/api-v1.test.mjs", "functions/api-v1-contracts.test.mjs", "functions/api-v1-docs.test.mjs"],
         "asserts": ["architecture-baseline-empty:C9"]
-      }
+      },
+      "ratchets": [
+        { "measure": "api-addresses-outside-clients:packages/map/,site/apps/elections/", "value": 23, "note": "literal /_api and /api/v1 addresses in the map and elections apps, outside apiAddresses clients and notReads (R4; streams T3a and T3b): 23 in 10 files, as the 15 Dec audit counted. The charter's R4 'Checked by' line is unchanged: a mechanical R4 check is owner decision 4 of that audit" },
+        { "measure": "api-addresses-outside-clients:site/,packages/ui/,!site/apps/elections/", "value": 41, "note": "the same in Browse (34 in 10 files), PRONI Search (5) and the map page template (2, the RUM beacon); no stream yet" }
+      ]
     },
     {
       "id": "P6",
@@ -118,6 +161,16 @@
       "evidence": {
         "tests": ["intake/plugins.test.mjs", "intake/ingest-plugins.test.mjs", "intake/ingest-typecheck.test.mjs", "intake/offline-replay.test.mjs"],
         "asserts": ["measure-zero:ingest-parity-blocked"]
+      }
+    },
+    {
+      "id": "P9",
+      "title": "State machines: implicit ones found and converted, each machine module tested",
+      "status": "met",
+      "note": "Added 15 Dec 2026 (w55-rf-t1). check:architecture runs C6 (R7's state-machine lint) on changed lines only; c6-all-unexcused runs it over every line and must stay 0 (its two findings today are excused by R7 exception markers: the CLI flag parsers of the PRONI quick-scan and fast-indexer). C12 (every machine module tested) runs in check:architecture with no baseline.",
+      "evidence": {
+        "tests": ["unit/map-state-machines.test.mjs", "unit/map-state-machines-r2.test.mjs", "unit/records-state-machines.test.mjs", "unit/stv-viewer-machines.test.mjs", "unit/ui-state-machines.test.mjs"],
+        "asserts": ["measure-zero:c6-all-unexcused"]
       }
     }
   ]
