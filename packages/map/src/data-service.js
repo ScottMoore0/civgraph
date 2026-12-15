@@ -4,6 +4,7 @@ import { licenceFor } from './census-overlay.mjs';
 import { SHORT_MONTHS } from '../../core/src/date-format.mjs';
 import { MONTH_NAMES } from '../../core/src/format.js';
 import { statisticFile } from '../../core/src/statistic-files.mjs';
+import { fetchCatalogue } from './api-client.mjs';
 
 /** @typedef {import('../../types/index.js').MapEntry} MapEntry */
 /** @typedef {import('../../types/index.js').MapCatalogue} MapCatalogue */
@@ -145,9 +146,11 @@ class DataService {
    */
   async loadCatalogue() {
     try {
-      const response = await fetch('/_api/catalogue', { headers: { Accept: 'application/json' } });
+      const response = await fetchCatalogue();
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const doc = /** @type {CatalogueDocument | null} */ (await response.json());
+      // The v1 contract (CatalogueDocumentAnswer) lists only the fields every client needs; the
+      // document is the whole maps.json, classes and c1s with it.
+      const doc = /** @type {CatalogueDocument | null} */ (/** @type {unknown} */ (await response.json()));
       if (!Array.isArray(doc?.maps) || !doc.maps.length) throw new Error('empty catalogue');
       return doc;
     } catch (error) {
