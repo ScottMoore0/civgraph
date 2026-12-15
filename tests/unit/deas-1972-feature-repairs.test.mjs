@@ -5,7 +5,7 @@
 // OBJECTID 209); Area D is the Dungannon town wards (OBJECTID 1624). Until 15 Dec 2026 the repair
 // renamed the town feature, which put Area C's results on Area D's ground and the reverse.
 //
-//   node --test tests/unit/deas-1972-feature-repairs.test.mjs
+//   node --test deas-1972-feature-repairs.test.mjs (in the unit tests folder)
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { repairFeatureProperties } from '@civgraph/map/renderer/feature-property-repairs.js';
