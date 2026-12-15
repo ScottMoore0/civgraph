@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T11:05:00.603Z",
+  "generatedAt": "2026-12-15T22:56:51.081Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2736,51 +2736,186 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1765,
-          "complete": 1765,
+          "known": 1773,
+          "complete": 1773,
           "partial": 0,
           "notDrawn": 0,
           "versions": 5
         },
         "series": [
           {
-            "id": "census-statistics-usual-resident-population",
-            "name": "Population",
+            "id": "census-statistics-religion",
+            "name": "Religion",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1841,
+              1911,
               2022
             ],
-            "known": 73,
-            "complete": 73,
+            "known": 141,
+            "complete": 141,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "census-statistics-age-65-plus",
-            "name": "Aged 65 and over",
+            "id": "census-statistics-birthplace",
+            "name": "Birthplace",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
               2001,
               2022
             ],
-            "known": 49,
-            "complete": 49,
+            "known": 131,
+            "complete": 131,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "census-statistics-religion-catholic",
-            "name": "Religion: Catholic",
+            "id": "census-statistics-ownership",
+            "name": "Ownership",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1911,
+              2001,
               2022
+            ],
+            "known": 126,
+            "complete": 126,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-age",
+            "name": "Age",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 109,
+            "complete": 109,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-usual-resident-population",
+            "name": "Usual Resident Population",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1841,
+              2022
+            ],
+            "known": 101,
+            "complete": 101,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-ethnicity",
+            "name": "Ethnicity",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 90,
+            "complete": 90,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-household-size",
+            "name": "Household Size",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 85,
+            "complete": 85,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-travel-method",
+            "name": "Travel Method",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2011,
+              2022
+            ],
+            "known": 72,
+            "complete": 72,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-irish-ability",
+            "name": "Irish (Ability)",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1851,
+              2022
+            ],
+            "known": 67,
+            "complete": 67,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-employment",
+            "name": "Employment",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 64,
+            "complete": 64,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-highest-qualification",
+            "name": "Highest Qualification",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 63,
+            "complete": 63,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-religious-community-background",
+            "name": "Religious Community Background",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2021
             ],
             "known": 48,
             "complete": 48,
@@ -2789,53 +2924,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-born-outside-ireland-uk",
-            "name": "Born outside Ireland and the UK",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 47,
-            "complete": 47,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-age-0-14",
-            "name": "Children under 15",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 47,
-            "complete": 47,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-owner-occupied-households",
-            "name": "Homes owned",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 45,
-            "complete": 45,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-households-with-no-car-or-van",
-            "name": "No car or van",
+            "name": "Car/Van Availability",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -2849,38 +2939,23 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-average-household-size",
-            "name": "Average household size",
-            "scope": "Ireland",
+            "id": "census-statistics-national-identity",
+            "name": "National identity",
+            "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2001,
-              2022
+              2011,
+              2021
             ],
-            "known": 44,
-            "complete": 44,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-private-rented-households",
-            "name": "Homes rented privately",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 43,
-            "complete": 43,
+            "known": 45,
+            "complete": 45,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "census-statistics-total-households",
-            "name": "Households",
+            "name": "Household Count",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -2889,43 +2964,13 @@
             ],
             "known": 42,
             "complete": 42,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-some-ability-in-irish",
-            "name": "Irish language",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1911,
-              2022
-            ],
-            "known": 42,
-            "complete": 42,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-one-person-households",
-            "name": "One-person households",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 41,
-            "complete": 41,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "census-statistics-good-health",
-            "name": "Good or very good health",
+            "name": "General Health",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -2939,27 +2984,12 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-social-rented-households",
-            "name": "Social housing",
+            "id": "census-statistics-vacancy",
+            "name": "Vacancy",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
               2001,
-              2022
-            ],
-            "known": 38,
-            "complete": 38,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-no-religion",
-            "name": "No religion",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
               2022
             ],
             "known": 37,
@@ -2970,7 +3000,7 @@
           },
           {
             "id": "census-statistics-lone-parent-households",
-            "name": "Lone parents",
+            "name": "Household Composition",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -2984,38 +3014,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-in-employment",
-            "name": "In work",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 32,
-            "complete": 32,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-unemployed",
-            "name": "Unemployed",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 32,
-            "complete": 32,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-provides-unpaid-care",
-            "name": "Unpaid carers",
+            "name": "Unpaid Care",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3030,7 +3030,7 @@
           },
           {
             "id": "census-statistics-day-to-day-activities-limited",
-            "name": "Disability and long-term illness",
+            "name": "Disability / Long-Term Illness",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3045,7 +3045,7 @@
           },
           {
             "id": "census-statistics-female-population-share",
-            "name": "Female population share",
+            "name": "Sex",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3059,68 +3059,38 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-population-density",
-            "name": "Population density",
+            "id": "census-statistics-main-language",
+            "name": "Main Language",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1911,
+              2011,
               2022
             ],
-            "known": 28,
-            "complete": 28,
+            "known": 27,
+            "complete": 27,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "census-statistics-religion-church-of-ireland",
-            "name": "Religion: Church of Ireland",
+            "id": "census-statistics-housing-type",
+            "name": "Type",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              1911,
-              2021
-            ],
-            "known": 28,
-            "complete": 28,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-religion-presbyterian",
-            "name": "Religion: Presbyterian Church in Ireland",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1911,
-              2021
-            ],
-            "known": 28,
-            "complete": 28,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-irish-speakers-by-county",
-            "name": "Irish speakers by county",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1851,
+              2001,
               2022
             ],
-            "known": 25,
-            "complete": 25,
+            "known": 26,
+            "complete": 26,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "census-statistics-farming",
-            "name": "Work in farming, forestry or fishing",
+            "name": "Industry",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3134,113 +3104,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-born-in-gb",
-            "name": "Born in Great Britain",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-born-in-northern-ireland",
-            "name": "Born in Northern Ireland",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-born-in-roi",
-            "name": "Born in the Republic of Ireland",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-catholic-community-background",
-            "name": "Catholic community background",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-minority-ethnic",
-            "name": "Minority ethnic groups",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-protestant-background",
-            "name": "Protestant and other Christian community background",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 24,
-            "complete": 24,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-no-usual-residents",
-            "name": "Homes with no usual residents",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 21,
-            "complete": 21,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-median-age",
-            "name": "Median age",
+            "name": "Age & Sex",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3254,158 +3119,23 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-roi-asian",
-            "name": "Ethnic group: Asian",
+            "id": "census-statistics-recorded-crimes",
+            "name": "Recorded Crimes",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              2011,
-              2022
+              2015,
+              2026
             ],
             "known": 18,
             "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-black",
-            "name": "Ethnic group: Black",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 18,
-            "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-public-transport-to-work",
-            "name": "Go to work by bus or train",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 18,
-            "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-drive-to-work",
-            "name": "Go to work by car",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 18,
-            "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-walk-cycle-to-work",
-            "name": "Walk or cycle to work",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 18,
-            "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-work-mainly-at-or-from-home",
-            "name": "Work from home",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 18,
-            "complete": 18,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-degree",
-            "name": "Honours degree or higher",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 17,
-            "complete": 17,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-level-4-qualifications",
-            "name": "Level 4 or higher qualifications",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 17,
-            "complete": 17,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-no-qualifications",
-            "name": "No qualifications",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 17,
-            "complete": 17,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-irish-passport",
-            "name": "Holds an Irish passport",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 15,
-            "complete": 15,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "census-statistics-oil-heating",
-            "name": "Households heated by oil only",
+            "name": "Oil Heating",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3419,53 +3149,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-main-language-not-english",
-            "name": "Main language not English",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 15,
-            "complete": 15,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-british-only",
-            "name": "National identity: British only",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 15,
-            "complete": 15,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-irish-only",
-            "name": "National identity: Irish only",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 15,
-            "complete": 15,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-northern-irish-only",
-            "name": "National identity: Northern Irish only",
+            "id": "census-statistics-irish-passport",
+            "name": "Passport",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3480,7 +3165,7 @@
           },
           {
             "id": "census-statistics-some-ability-in-ulster-scots",
-            "name": "Some ability in Ulster-Scots",
+            "name": "Ulster-Scots (Ability)",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3489,21 +3174,6 @@
             ],
             "known": 15,
             "complete": 15,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-detached-houses",
-            "name": "Households in a detached house or bungalow",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2021
-            ],
-            "known": 14,
-            "complete": 14,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3524,98 +3194,8 @@
             "versions": 3
           },
           {
-            "id": "census-statistics-roi-age-15-24",
-            "name": "Aged 15–24",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-born-in-uk",
-            "name": "Born in the UK, including Northern Ireland",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-roi-built-before-1919",
-            "name": "Homes built before 1919",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-flats",
-            "name": "Households in a flat, apartment or bedsit",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-no-internet",
-            "name": "Households with no internet access",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-irish-traveller",
-            "name": "Irish Traveller",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-long-journey",
-            "name": "Journey of an hour or more to work or education",
+            "name": "Age",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3630,7 +3210,7 @@
           },
           {
             "id": "census-statistics-roi-non-irish",
-            "name": "Nationality not Irish",
+            "name": "Foreign Nationality",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3644,8 +3224,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-roi-primary-education",
-            "name": "No more than primary education",
+            "id": "census-statistics-roi-no-internet",
+            "name": "Internet Access",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3659,23 +3239,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-roi-other-language-home",
-            "name": "Speak a language other than English or Irish at home",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2022
-            ],
-            "known": 12,
-            "complete": 12,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-roi-white-irish",
-            "name": "White Irish",
+            "id": "census-statistics-roi-long-journey",
+            "name": "Travel Time",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3690,7 +3255,7 @@
           },
           {
             "id": "census-statistics-estimated-population",
-            "name": "Estimated population",
+            "name": "Population",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3704,23 +3269,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-roi-holiday-homes",
-            "name": "Empty holiday homes",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2016,
-              2022
-            ],
-            "known": 8,
-            "complete": 8,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-roi-irish-daily",
-            "name": "Speak Irish daily outside education",
+            "name": "Irish (Speaking Frequency)",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3734,16 +3284,31 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-roi-vacant-dwellings",
-            "name": "Vacant homes (not holiday homes)",
-            "scope": "Republic of Ireland",
+            "id": "roads-and-traffic-psni-road-traffic-collisions",
+            "name": "Road Traffic Collisions",
+            "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              2016,
-              2022
+              2011,
+              2018
             ],
             "known": 8,
             "complete": 8,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-benefits",
+            "name": "Benefits",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2022,
+              2025
+            ],
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3764,13 +3329,28 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-island-white",
-            "name": "Ethnic group: White, with Irish Travellers",
+            "id": "census-statistics-primary-schools",
+            "name": "Primary Schools",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              2011,
-              2022
+              2017,
+              2025
+            ],
+            "known": 7,
+            "complete": 7,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-births-deaths-natural-increase",
+            "name": "Births, Deaths and Natural Increase",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2014,
+              2024
             ],
             "known": 6,
             "complete": 6,
@@ -3780,7 +3360,7 @@
           },
           {
             "id": "census-statistics-median-sale-price",
-            "name": "Median house price",
+            "name": "Median Price",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3794,43 +3374,28 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-births-registered-rate",
-            "name": "Births per 1,000 people",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2014,
-              2024
-            ],
-            "known": 4,
-            "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-death-rate-standardised",
-            "name": "Death rate, standardised for age",
+            "id": "census-statistics-standardised-death-rate",
+            "name": "Standardised Death Rate",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
               2015,
               2024
             ],
-            "known": 4,
-            "complete": 4,
+            "known": 6,
+            "complete": 6,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "census-statistics-recorded-crime",
-            "name": "Recorded crimes per 1,000 people",
+            "id": "census-statistics-life-expectancy",
+            "name": "Life Expectancy",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2015,
-              2026
+              2012,
+              2024
             ],
             "known": 4,
             "complete": 4,
@@ -3840,7 +3405,7 @@
           },
           {
             "id": "census-statistics-estimated-aged-65-plus",
-            "name": "Estimated population aged 65 and over",
+            "name": "Age",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3900,7 +3465,7 @@
           },
           {
             "id": "census-statistics-house-price-standardised",
-            "name": "Standardised house price",
+            "name": "Standardised Price",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -3914,68 +3479,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-anti-social-behaviour",
-            "name": "Anti-social behaviour incidents per 1,000 people",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2021,
-              2026
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-primary-class-size",
-            "name": "Average primary class size",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2017,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-natural-increase-rate",
-            "name": "Births less deaths per 1,000 people",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2021,
-              2022
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-smoking-in-pregnancy",
-            "name": "Births to mothers who smoked in pregnancy",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2017,
-              2023
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-claimant-count",
-            "name": "Claimant count",
+            "name": "Claimant Count Average",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -4004,102 +3509,12 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-under-75-death-rate",
-            "name": "Deaths under 75 per 100,000 people, standardised for age",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2015,
-              2023
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-working-age-welfare-households",
-            "name": "Households with working-age social welfare as most of their income",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
-              2022
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-life-expectancy-females",
-            "name": "Life expectancy at birth: females",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2012,
-              2024
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-life-expectancy-males",
-            "name": "Life expectancy at birth: males",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2012,
-              2024
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-live-register",
-            "name": "People on the Live Register per 1,000 aged 15 to 64",
+            "name": "Live Register",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
             "years": [
               2022,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-mood-anxiety-prescribing",
-            "name": "People prescribed mood and anxiety medication per 1,000",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2014,
-              2024
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-personal-independence-payment",
-            "name": "Personal Independence Payment claimants per 1,000 people aged 16 and over",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2025,
               2025
             ],
             "known": 2,
@@ -4110,116 +3525,11 @@
           },
           {
             "id": "census-statistics-post-primary-absence",
-            "name": "Post-primary school absence",
+            "name": "School Attendance",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
               2018,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-primary-catholic-ethos",
-            "name": "Primary pupils in schools of Catholic ethos",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2017,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-primary-through-irish",
-            "name": "Primary pupils taught through Irish",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2017,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-assaults-harassment",
-            "name": "Recorded assaults, harassment and threats to murder per 1,000 people",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-burglary",
-            "name": "Recorded burglary per 1,000 people",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-controlled-drug-offences",
-            "name": "Recorded controlled drug offences per 1,000 people",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-criminal-damage",
-            "name": "Recorded criminal damage per 1,000 people",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2021,
-              2026
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-theft",
-            "name": "Recorded theft per 1,000 people",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
               2025
             ],
             "known": 2,
@@ -4274,6 +3584,36 @@
             "versions": 0
           },
           {
+            "id": "census-statistics-smoking-in-pregnancy",
+            "name": "Smoking During Pregnancy",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2017,
+              2023
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-mood-anxiety-prescribing",
+            "name": "Standardised Prescription",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2014,
+              2024
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "census-travel-to-work-areas",
             "name": "Travel To Work Areas",
             "scope": "Northern Ireland",
@@ -4284,51 +3624,6 @@
             ],
             "known": 2,
             "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-universal-credit",
-            "name": "Universal Credit claimants per 1,000 people aged 16 to 64",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2025,
-              2025
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-alcohol-admissions",
-            "name": "Alcohol-related hospital admissions per 100,000 people",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2022,
-              2025
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-attendance-allowance",
-            "name": "Attendance Allowance claimants per 1,000 people aged 65 and over",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2025,
-              2025
-            ],
-            "known": 1,
-            "complete": 1,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4389,7 +3684,7 @@
           },
           {
             "id": "census-statistics-emergency-department-attendance",
-            "name": "Emergency department attendances per 1,000 people",
+            "name": "Emergency Department Attendance",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -4430,13 +3725,13 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-ns-sec-1-3-abc1-proxy",
-            "name": "NS-SeC 1–3 / ABC1 proxy",
-            "scope": "Northern Ireland",
+            "id": "census-statistics-cannot-read-or-write",
+            "name": "Literacy",
+            "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
-              2011,
-              2011
+              1911,
+              1911
             ],
             "known": 1,
             "complete": 1,
@@ -4446,7 +3741,7 @@
           },
           {
             "id": "census-statistics-one-room-homes",
-            "name": "People living in one-room homes",
+            "name": "One-Room Homes",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -4460,38 +3755,8 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-cannot-read-or-write",
-            "name": "People who cannot read or write",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1911,
-              1911
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-population-aged-10-19",
-            "name": "Population aged 10–19",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2011
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-free-school-meals",
-            "name": "Pupils entitled to free school meals",
+            "id": "census-statistics-five-gcses-english-maths",
+            "name": "School Leavers",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
@@ -4505,13 +3770,13 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-domestic-abuse-crimes",
-            "name": "Recorded domestic abuse crimes per 1,000 people",
+            "id": "census-statistics-ns-sec-1-3-abc1-proxy",
+            "name": "Socio-economic Classification",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2025,
-              2026
+              2011,
+              2011
             ],
             "known": 1,
             "complete": 1,
@@ -4520,27 +3785,12 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-violence-recorded",
-            "name": "Recorded violence and harassment per 1,000 people",
+            "id": "census-statistics-alcohol-admissions",
+            "name": "Standardised Admission Rate",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2025,
-              2026
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-five-gcses-english-maths",
-            "name": "School leavers with five GCSEs A*–C including English and maths",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2024,
+              2022,
               2025
             ],
             "known": 1,
@@ -4781,8 +4031,8 @@
         "id": "transport",
         "name": "Transport",
         "totals": {
-          "known": 105,
-          "complete": 105,
+          "known": 97,
+          "complete": 97,
           "partial": 0,
           "notDrawn": 0,
           "versions": 1
@@ -4847,21 +4097,6 @@
             "years": [
               2014,
               2022
-            ],
-            "known": 8,
-            "complete": 8,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "roads-and-traffic-psni-road-traffic-collisions",
-            "name": "Road Traffic Collisions",
-            "scope": "Ireland",
-            "shelf": "transport",
-            "years": [
-              2011,
-              2018
             ],
             "known": 8,
             "complete": 8,
