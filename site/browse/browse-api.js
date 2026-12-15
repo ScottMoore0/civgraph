@@ -1,10 +1,15 @@
 /**
- * Browse's client for its search and list answers (/_api/find, /_api/lists; Browse review phase 1,
- * 28 Nov 2026): the one module the new views read them through (architecture rule R4). Each request
- * is asked once more after a moment when it fails with a 5xx or does not arrive, and takes the
- * view's AbortSignal, so a stale answer is never drawn (R8).
+ * Browse's one API client (architecture rule R4): every /_api address Browse asks for.
  *
- * The answers' shapes are the v1 contracts' (packages/api/src/v1/contracts/v1.js find and lists).
+ * The search and list answers (/_api/find, /_api/lists; Browse review phase 1, 28 Nov 2026) have a
+ * function each: a request is asked once more after a moment when it fails with a 5xx or does not
+ * arrive, and takes the view's AbortSignal, so a stale answer is never drawn (R8). Their shapes are
+ * the v1 contracts' (packages/api/src/v1/contracts/v1.js find and lists).
+ *
+ * The record pages' addresses, and the contributor's requests, moved here from their call sites on
+ * 16 Dec 2026 (w56-refactor, T3b), spelled as they were: each caller keeps its own loader
+ * (data.js loadJson, loadJsonRetry, fetchJsonOrNull) and its own handling of a failed answer.
+ * tests/unit/browse-api-client.test.mjs holds every address.
  */
 
 /** How long a failed request waits before it is asked once more. */
@@ -94,3 +99,99 @@ export function listCsvAddress(query) {
   params.set('format', 'csv');
   return `/_api/lists?${params}`;
 }
+
+// --- Records of a type (elections, persons, parties, sources ...) --------------------------------
+
+/** One record of a type, by its slug or id. @param {string} type @param {string} id */
+export const recordUrl = (type, id) => `/_api/${type}?slug=${encodeURIComponent(id)}`;
+/** A record's detail (its type's recordApi route). @param {string} type @param {string} slug */
+export const recordDetailUrl = (type, slug) => `/_api/${type}?slug=${encodeURIComponent(slug)}&view=detail`;
+/** A page of a type's list, or the list as CSV. @param {string} type @param {URLSearchParams} params */
+export const indexUrl = (type, params) => `/_api/${type}?${params}`;
+/** A type's filter options. @param {string} type */
+export const indexFacetsUrl = (type) => `/_api/${type}?facets=1`;
+
+// --- Elections ----------------------------------------------------------------------------------
+
+/** An election's detail item. @param {string} slug */
+export const electionDetailUrl = (slug) => `/_api/elections?view=detail&key=${encodeURIComponent(slug)}`;
+/** An election's detail item, or a contest's entry with its election. @param {string} slug */
+export const electionRecordUrl = (slug) => `/_api/elections?view=record&slug=${encodeURIComponent(slug)}`;
+/** An election's results by area. @param {string} key */
+export const electionAreasUrl = (key) => `/_api/elections?view=areas&key=${encodeURIComponent(key)}`;
+/** One contest's result by its name (or the election's contests, when no one contest has it). @param {string} key @param {string} name */
+export const contestByNameUrl = (key, name) => `/_api/elections?key=${encodeURIComponent(key)}&constituencyName=${encodeURIComponent(name)}`;
+/** One contest's result by its number in the election. @param {string} key @param {number} seq */
+export const contestBySeqUrl = (key, seq) => `/_api/elections?key=${encodeURIComponent(key)}&constituency=${seq}`;
+/** An election's sources. @param {string} key */
+export const electionCitationsUrl = (key) => `/_api/elections?view=citations&key=${encodeURIComponent(key)}`;
+/** One contest's sources. @param {string} key @param {string} name */
+export const contestCitationsUrl = (key, name) => `/_api/elections?view=citations&key=${encodeURIComponent(key)}&constituencyName=${encodeURIComponent(name)}`;
+/** The sources of a person's candidacies. @param {string} id */
+export const personCitationsUrl = (id) => `/_api/elections?view=citations&person=${encodeURIComponent(id)}`;
+
+// --- Parties and persons ------------------------------------------------------------------------
+
+/** Every party. */
+export const PARTIES_URL = '/_api/parties';
+/** Every name a party is known by, folded, to its slug. */
+export const PARTY_NAMES_URL = '/_api/parties?view=names';
+/** One party. @param {string} slug */
+export const partyUrl = (slug) => `/_api/parties?slug=${encodeURIComponent(slug)}`;
+/** A party's profile. @param {string} slug */
+export const partyProfileUrl = (slug) => `/_api/parties?slug=${encodeURIComponent(slug)}&view=profile`;
+/** The People list's filter options. */
+export const PERSON_FACETS_URL = '/_api/persons?facets=1';
+
+// --- Votes --------------------------------------------------------------------------------------
+
+/** The index of divisions. */
+export const VOTES_INDEX_URL = '/_api/votes?view=index';
+/** A person's votes. @param {string} id */
+export const personVotesUrl = (id) => `/_api/votes?person=${encodeURIComponent(id)}`;
+/** A party's votes. @param {string} slug */
+export const partyVotesUrl = (slug) => `/_api/votes?party=${encodeURIComponent(slug)}`;
+/** One division. @param {string} id */
+export const divisionUrl = (id) => `/_api/votes?division=${encodeURIComponent(id)}`;
+
+// --- The graph ----------------------------------------------------------------------------------
+
+/** The entity a record's Browse keys name, and its statements. @param {URLSearchParams} params  `browse`, once a key */
+export const graphByBrowseKeysUrl = (params) => `/_api/graph?${params}`;
+/** An entity and its statements. @param {string} id */
+export const graphEntityUrl = (id) => `/_api/graph?entity=${encodeURIComponent(id)}`;
+/** What names an entity: the statements of other entities and the sources. @param {string} id */
+export const graphRelatedUrl = (id) => `/_api/graph?entity=${encodeURIComponent(id)}&related=1`;
+/** An entity by its readable slug. @param {string} slug */
+export const graphSlugUrl = (slug) => `/_api/graph?slug=${encodeURIComponent(slug)}`;
+/** Entities by name. @param {string} query */
+export const graphSearchUrl = (query) => `/_api/graph?q=${encodeURIComponent(query)}&limit=200`;
+
+// --- PRONI --------------------------------------------------------------------------------------
+
+/** PRONI's top-level records. */
+export const PRONI_ROOTS_URL = '/_api/proni/node';
+/** One PRONI record, with its ancestors and children. @param {string} ref */
+export const proniNodeUrl = (ref) => `/_api/proni/node?ref=${encodeURIComponent(ref)}`;
+/** A PRONI search. @param {string} query @param {number} limit */
+export const proniSearchUrl = (query, limit) => `/_api/proni/search?q=${encodeURIComponent(query)}&limit=${limit}`;
+
+// --- Contributors (sign-in and the review queue; behind Cloudflare Access, not in v1) ------------
+
+/** Where to sign in, coming back to `returnTo`. @param {string} returnTo */
+export const contributionsLoginUrl = (returnTo) => `/_api/contributions/login?return=${encodeURIComponent(returnTo)}`;
+/** The public sign-in status (works signed out). */
+export const fetchAuthStatus = () => fetch('/_api/auth/status', { credentials: 'same-origin' });
+/** Who is signed in (inside the Access application). */
+export const fetchContributorWhoami = () => fetch('/_api/contributions/whoami', { credentials: 'same-origin', redirect: 'manual' });
+/** The fields a contributor may edit. */
+export const fetchContributionSchema = () => fetch('/_api/contributions/schema', { credentials: 'same-origin' });
+/** One map's catalogue entry, as an edit form opens on it. @param {string} id */
+export const fetchCatalogueEntry = (id) => fetch(`/_api/catalogue?id=${encodeURIComponent(id)}`, { credentials: 'same-origin' });
+/** Send a proposed edit to the review queue. @param {Record<string, unknown>} payload */
+export const submitContribution = (payload) => fetch('/_api/contributions/submit', {
+  method: 'POST',
+  credentials: 'same-origin',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(payload),
+});

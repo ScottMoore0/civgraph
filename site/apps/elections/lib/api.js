@@ -26,7 +26,10 @@
 
 import { contestNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 
-const API = '/_api/elections';
+/** The elections API. The page's first inline script asks it too (index.template.html, which the build writes this into). */
+export const ELECTIONS_URL = '/_api/elections';
+/** A map layer's record (lib/maplibre.js layerRecord). @param {string} layerId */
+export const layerUrl = (layerId) => `/_api/layers/${encodeURIComponent(layerId)}`;
 /** @type {Map<string, Promise<unknown>>} */
 const cache = new Map();
 
@@ -84,7 +87,7 @@ export function readerNames(value) {
 /** GET a JSON answer of the elections API, once per URL. */
 /** @param {Record<string, string | number | null | undefined>} params @returns {Promise<unknown>} */
 export function getJson(params) {
-  return fetchOnce(API, params);
+  return fetchOnce(ELECTIONS_URL, params);
 }
 
 /** GET a JSON answer of a records route, once per URL (the cache above). */

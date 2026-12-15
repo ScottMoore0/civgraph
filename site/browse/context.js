@@ -2,6 +2,7 @@
 // shared state, the page's elements and the path-route rule; moved verbatim from browse.js (refactor
 // R8c, 5 Dec 2026).
 import { BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, FILTER_PANEL, ROUTER } from './state-machines.js';
+import { PARTIES_URL, electionDetailUrl, partyUrl } from './browse-api.js';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 /**
  * @typedef {import('./browse-types.js').EntityConfig} EntityConfig
@@ -22,9 +23,9 @@ export const THUMBNAIL_ASSET_VERSION = '20260604-tight-admin-frame';
 /** @type {Record<string, EntityConfig>} */
 export const ENTITY_CONFIG = {
   maps: { label: 'Maps', singular: 'Map', index: 'maps.json', detailDir: 'maps', action: 'Open in interactive map', layer: 'data' },
-  elections: { label: 'Elections', singular: 'Election', index: 'elections.json', detailDir: 'elections', detailApi: (slug) => `/_api/elections?view=detail&key=${encodeURIComponent(slug)}`, action: 'Open election layer', layer: 'data' },
+  elections: { label: 'Elections', singular: 'Election', index: 'elections.json', detailDir: 'elections', detailApi: electionDetailUrl, action: 'Open election layer', layer: 'data' },
   features: { label: 'Features', singular: 'Feature group', index: 'features.json', detailDir: null, action: 'Open source map', layer: 'data' },
-  parties: { label: 'Parties / Labels', singular: 'Party / label', index: 'parties.json', indexApi: '/_api/parties', detailDir: 'parties', detailApi: (slug) => `/_api/parties?slug=${encodeURIComponent(slug)}`, layer: 'data' },
+  parties: { label: 'Parties / Labels', singular: 'Party / label', index: 'parties.json', indexApi: PARTIES_URL, detailDir: 'parties', detailApi: partyUrl, layer: 'data' },
   persons: { label: 'Persons', singular: 'Person', index: 'persons.json', detailDir: null, action: 'Latest election on map', layer: 'data' },
   // Offices people held (ministries, mayoralties, party leaderships) and their holders, from the
   // facts model (docs/facts-model.md, scripts/build/build-office-pages.mjs). Their files are answered

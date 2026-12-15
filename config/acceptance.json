@@ -8,18 +8,20 @@
     "site/assets/js/web-vitals-4.iife.js": "a vendored third-party bundle (web-vitals 4, a minified IIFE)"
   },
   "apiAddresses": {
-    "//": "For the measure api-addresses-outside-clients (charter R4: browser code reads records through its app's one API client module). clients: the modules that are an app's door to /_api or /api/v1 (an endpoint table read only by its app's api.js counts with it). notReads: files whose addresses are not reads (links shown to readers, a route test). A new client module is listed here when it lands.",
+    "//": "For the measure api-addresses-outside-clients and the assertion one-api-client-per-app (charter R4: browser code reads records through its app's one API client module). clients: each app (its folder) and its one door to /_api or /api/v1. endpointTables: an app's config.js that lists the addresses its client asks (read by the client alone). notReads: files whose addresses are not reads (links shown to readers, a route test). A new app's client is listed here when it lands; a second one for the same app is not.",
     "clients": {
-      "packages/map/src/api-client.mjs": "the map app's typed API client (every /_api address the map app uses; stream T3a)",
-      "packages/map/src/election/transport.mjs": "the map's election data transport (elections, provenance, citations and RUM requests)",
-      "site/apps/elections/lib/api.js": "the elections app's API module",
-      "site/browse/browse-api.js": "Browse's API module",
-      "site/apps/lawmakers/api.js": "the Lawmakers app's API module",
-      "site/apps/lawmakers/config.js": "its endpoint table (API), read only by site/apps/lawmakers/api.js",
-      "site/apps/library-search/api.js": "the library search app's API module",
-      "site/apps/library-search/config.js": "its endpoint table (API), read only by site/apps/library-search/api.js",
-      "site/apps/qub-catalogue/api.js": "the QUB catalogue app's API module",
-      "site/apps/qub-catalogue/config.js": "its endpoint table (API), read only by site/apps/qub-catalogue/api.js"
+      "packages/map/": "packages/map/src/api-client.mjs",
+      "site/browse/": "site/browse/browse-api.js",
+      "site/apps/elections/": "site/apps/elections/lib/api.js",
+      "site/apps/lawmakers/": "site/apps/lawmakers/api.js",
+      "site/apps/library-search/": "site/apps/library-search/api.js",
+      "site/apps/proni-search/": "site/apps/proni-search/api.js",
+      "site/apps/qub-catalogue/": "site/apps/qub-catalogue/api.js"
+    },
+    "endpointTables": {
+      "site/apps/lawmakers/config.js": "site/apps/lawmakers/api.js",
+      "site/apps/library-search/config.js": "site/apps/library-search/api.js",
+      "site/apps/qub-catalogue/config.js": "site/apps/qub-catalogue/api.js"
     },
     "notReads": {
       "site/apps/elections/views/data.js": "the Data page: links to the public API for readers (C9 excuses one)",
@@ -127,14 +129,11 @@
       "id": "P5",
       "title": "Versioned API: /api/v1 with contracts, contract tests and an OpenAPI document",
       "status": "met",
+      "note": "One API client per app since 16 Dec 2026 (w56-refactor, T3b; 23 addresses outside the clients in the map and Elections apps and 41 elsewhere on 15 Dec): no browser script outside an app's client spells an /_api or /api/v1 address, and each app has one client. check:acceptance, a step of check, holds both.",
       "evidence": {
         "tests": ["functions/api-v1.test.mjs", "functions/api-v1-contracts.test.mjs", "functions/api-v1-docs.test.mjs"],
-        "asserts": ["architecture-baseline-empty:C9"]
-      },
-      "ratchets": [
-        { "measure": "api-addresses-outside-clients:packages/map/,site/apps/elections/", "value": 4, "note": "literal /_api and /api/v1 addresses in the map and elections apps, outside apiAddresses clients and notReads (R4; streams T3a and T3b): 23 in 10 files, as the 15 Dec audit counted. The charter's R4 'Checked by' line is unchanged: a mechanical R4 check is owner decision 4 of that audit" },
-        { "measure": "api-addresses-outside-clients:site/,packages/ui/,!site/apps/elections/", "value": 41, "note": "the same in Browse (34 in 10 files), PRONI Search (5) and the map page template (2, the RUM beacon); no stream yet" }
-      ]
+        "asserts": ["architecture-baseline-empty:C9", "one-api-client-per-app", "measure-zero:api-addresses-outside-clients:packages/map/,packages/ui/,site/"]
+      }
     },
     {
       "id": "P6",

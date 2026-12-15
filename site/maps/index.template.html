@@ -765,9 +765,9 @@
           });
           // sendBeacon survives page unload; falls back to fetch keepalive.
           if (navigator.sendBeacon) {
-            navigator.sendBeacon('/_api/rum', payload);
+            navigator.sendBeacon('{{RUM_URL}}', payload);
           } else {
-            fetch('/_api/rum', { method: 'POST', body: payload, keepalive: true }).catch(() => {});
+            fetch('{{RUM_URL}}', { method: 'POST', body: payload, keepalive: true }).catch(() => {});
           }
         } catch {}
       };

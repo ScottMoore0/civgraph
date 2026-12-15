@@ -2,6 +2,7 @@
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
+import { VOTES_INDEX_URL, divisionUrl, partyVotesUrl, personVotesUrl } from './browse-api.js';
 import { announce, els, state } from './context.js';
 import { loadJson } from './data.js';
 import { setDocumentHead } from './head.js';
@@ -24,9 +25,8 @@ import { countText, escapeAttr, formatDate, formatNumber, joinList, normalizeArr
 // NI Assembly; a party's cohesion per body and term; and a record page per division at
 // #/divisions/<division id>. The data is static and read only when a page needs it.
 
-// Votes come from /_api/votes (D1, data design phase 2); the files under /data/browse/votes are
-// answered from the same rows for old links.
-const VOTES_API = '/_api/votes';
+// Votes come from /_api/votes (browse-api.js; D1, data design phase 2); the files under
+// /data/browse/votes are answered from the same rows for old links.
 /** @type {Record<string, string>} */
 const VOTE_WORDS = { aye: 'Aye', no: 'No', abstain: 'Abstained', both: 'Both lobbies' };
 /** @type {Record<string, Record<string, string>>} */
@@ -70,7 +70,7 @@ function termLabel(row) {
 export async function renderPersonVotesPanel(item) {
   const personId = String(item['id'] || '').replace(/^person:/, '');
   if (!/^\d+$/.test(personId)) return '';
-  const data = await loadVotesJson(`${VOTES_API}?person=${encodeURIComponent(personId)}`);
+  const data = await loadVotesJson(personVotesUrl(personId));
   if (!data?.divisions?.length) return '';
   votesView.personId = personId;
   votesView.rows = data.divisions;
@@ -162,7 +162,7 @@ document.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { con
 /** @param {BrowseItem} item */
 export async function renderPartyVotesPanel(item) {
   const slug = item['slug'] || slugify(item['id'] || item['title']);
-  const data = await loadVotesJson(`${VOTES_API}?party=${encodeURIComponent(slug)}`);
+  const data = await loadVotesJson(partyVotesUrl(slug));
   const terms = normalizeArray(data?.terms).filter((row) => row.divisions > 0);
   if (!terms.length) return '';
   const table = renderInlineTable('Cohesion by term', ['Body', 'Term', 'Divisions', 'Cohesion', 'Split divisions'], terms.map((row) => [
@@ -192,9 +192,9 @@ export async function renderDivisionRoute(divisionId) {
   state.currentDetail = null;
   els.results.innerHTML = '<div class="browse-loading">Loading division...</div>';
   // One division, its votes in order (the server finds it; no shard hashing here).
-  const record = divisionId ? await loadVotesJson(`${VOTES_API}?division=${encodeURIComponent(divisionId)}`) : null;
+  const record = divisionId ? await loadVotesJson(divisionUrl(divisionId)) : null;
   if (token !== renderSeq) return;
-  const index = await loadVotesJson(`${VOTES_API}?view=index`);
+  const index = await loadVotesJson(VOTES_INDEX_URL);
   if (token !== renderSeq) return;
   if (!record) {
     els.hero.innerHTML = '<p class="browse-kicker">Division</p><h1 class="browse-title">Division not found</h1>';

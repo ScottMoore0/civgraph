@@ -24,7 +24,8 @@ import { AddressGeocoder, parsePostcode } from './geocoder.js';
 import { CATALOGUE_CSS } from './styles.js';
 import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
-import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
+import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
+import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
@@ -108,9 +109,6 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  */
 /** A part of the catalogue's markup: what it holds are HTML elements. @typedef {{ querySelector(selectors: string): HTMLElement | null }} HtmlScope */
 /** A section of the open tab, for the contents drawer. @typedef {{ id: string, label: string | undefined, count: number, level: number, icon?: string, colour?: string }} ContentsSection */
-// From D1 since data design phase 3 (the /data/catalogue/*.json URLs still answer, from the same rows).
-const PLACES_URL = '/_api/catalogue?view=places';
-const PEOPLE_URL = '/_api/catalogue?view=people';
 const STORE = 'civgraph.catalogueNext.v2';
 /** @type {MapFilters} */
 const BLANK_FILTERS = { scope: '', kind: '', from: null, to: null, onMap: false, undated: false, providers: [] };
@@ -1316,7 +1314,7 @@ export class CatalogueNext {
     if (this.peopleSearch) return Promise.resolve(this.peopleSearch);
     if (!this.peoplePromise) {
       /** @type {Promise<PeopleSearch | null> | undefined} */
-      this.peoplePromise = fetch(PEOPLE_URL).then((r) => (r.ok ? r.json() : null)).then((/** @type {CataloguePeopleDoc | null} */ doc) => {
+      this.peoplePromise = fetch(CATALOGUE_PEOPLE_URL).then((r) => (r.ok ? r.json() : null)).then((/** @type {CataloguePeopleDoc | null} */ doc) => {
         if (!doc) return null;
         /** @type {CataloguePeopleDoc | undefined} */
         this.peopleDoc = doc;
@@ -2479,7 +2477,7 @@ export class CatalogueNext {
   ensurePlaces() {
     if (this.placesReady || this.placesPromise) return this.placesPromise;
     /** @type {Promise<void> | undefined} */
-    this.placesPromise = fetch(PLACES_URL).then((r) => r.json()).then((/** @type {import('./search.js').PlacesDoc} */ doc) => {
+    this.placesPromise = fetch(CATALOGUE_PLACES_URL).then((r) => r.json()).then((/** @type {import('./search.js').PlacesDoc} */ doc) => {
       this.search.setPlaces(doc);
       this.placesReady = true;
       if (this.here && this.drawn) this.refreshResults();

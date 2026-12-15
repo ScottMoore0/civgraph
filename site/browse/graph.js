@@ -7,6 +7,7 @@ import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labe
 import {
   groupElectionSources, isCompiledInReference, orderStatements, publicReferences, qualifierText, repairText,
 } from './record-model.js';
+import { contestCitationsUrl, electionCitationsUrl, graphByBrowseKeysUrl, graphEntityUrl, graphRelatedUrl, graphSearchUrl, graphSlugUrl, personCitationsUrl } from './browse-api.js';
 import { state } from './context.js';
 import { loadJson } from './data.js';
 import { contestSlug, fetchJsonOrNull, isContestItem } from './elections.js';
@@ -311,7 +312,7 @@ export async function renderOriginalSourcesPanel(type, item) {
   if (type === 'elections' && isContestItem(type, item)) {
     const name = item['constituency'] || item['sourceResultName'] || item['resultName'];
     if (!name) return '';
-    const data = await fetchJsonOrNull(`/_api/elections?view=citations&key=${encodeURIComponent(item['parentElectionKey'])}&constituencyName=${encodeURIComponent(name)}`);
+    const data = await fetchJsonOrNull(contestCitationsUrl(item['parentElectionKey'], name));
     const citations = normalizeArray(data?.citations);
     if (!citations.length) return '';
     return `
@@ -324,7 +325,7 @@ export async function renderOriginalSourcesPanel(type, item) {
   }
   // An election (not a grouped year of council rounds, whose councils each have their page).
   if (type === 'elections' && (item['entryKind'] || 'election') === 'election' && item['key'] && !normalizeArray(item['councils']).length) {
-    const data = await fetchJsonOrNull(`/_api/elections?view=citations&key=${encodeURIComponent(item['key'])}`);
+    const data = await fetchJsonOrNull(electionCitationsUrl(item['key']));
     // One row a source: the pages of one site, one a contest, are one row (Browse review C5).
     const sources = groupElectionSources(normalizeArray(data?.sources));
     if (!sources.length) return '';
@@ -337,7 +338,7 @@ export async function renderOriginalSourcesPanel(type, item) {
       .replace(/<\/section>\s*$/, `${COMPILED_IN_NOTE}</section>`);
   }
   if (type === 'persons' && item['id']) {
-    const data = await fetchJsonOrNull(`/_api/elections?view=citations&person=${encodeURIComponent(String(item['id']))}`);
+    const data = await fetchJsonOrNull(personCitationsUrl(String(item['id'])));
     const candidacies = normalizeArray(data?.candidacies);
     if (!candidacies.length) return '';
     const titles = new Map(normalizeArray(item['elections']).map((row) => [row.key, row]));
@@ -466,7 +467,7 @@ async function loadGraphForBrowseItem(type, item) {
   if (!keys.length) return null;
   const params = new URLSearchParams();
   for (const key of keys.slice(0, 20)) params.append('browse', key);
-  return loadGraphJson(`/_api/graph?${params}`);
+  return loadGraphJson(graphByBrowseKeysUrl(params));
 }
 
 /**
@@ -488,7 +489,7 @@ async function loadGraphJson(url) {
  * @param {string} entityId
  */
 export async function loadGraphStatementsForEntity(entityId) {
-  const payload = entityId ? await loadGraphJson(`/_api/graph?entity=${encodeURIComponent(entityId)}`) : null;
+  const payload = entityId ? await loadGraphJson(graphEntityUrl(entityId)) : null;
   return { entityId, statements: normalizeArray(payload?.statements) };
 }
 
@@ -512,7 +513,7 @@ function graphBrowseKeys(type, item) {
  */
 export async function graphEntityIdForSlug(slug) {
   if (/^cg:/.test(slug)) return slug;
-  const payload = await loadGraphJson(`/_api/graph?slug=${encodeURIComponent(slug)}`);
+  const payload = await loadGraphJson(graphSlugUrl(slug));
   return payload?.entityId || '';
 }
 
@@ -520,7 +521,7 @@ export async function graphEntityIdForSlug(slug) {
  * @param {string} query
  */
 export async function loadGraphEntitySearch(query) {
-  const payload = await loadGraphJson(`/_api/graph?q=${encodeURIComponent(query || '')}&limit=200`);
+  const payload = await loadGraphJson(graphSearchUrl(query || ''));
   return { items: normalizeArray(payload?.items) };
 }
 
@@ -529,7 +530,7 @@ export async function loadGraphEntitySearch(query) {
  */
 export async function loadGraphEntitySummary(entityId) {
   if (!entityId) return null;
-  const payload = await loadGraphJson(`/_api/graph?entity=${encodeURIComponent(entityId)}`);
+  const payload = await loadGraphJson(graphEntityUrl(entityId));
   return payload?.summary || null;
 }
 
@@ -539,6 +540,6 @@ export async function loadGraphEntitySummary(entityId) {
  */
 export async function loadGraphRelatedForEntity(entityId) {
   /** @type {(ApiV1GraphEntity & { reverse?: Json[], sourceStatements?: Json[] }) | null} */
-  const payload = entityId ? await loadGraphJson(`/_api/graph?entity=${encodeURIComponent(entityId)}&related=1`) : null;
+  const payload = entityId ? await loadGraphJson(graphRelatedUrl(entityId)) : null;
   return { reverse: normalizeArray(payload?.reverse), sourceStatements: normalizeArray(payload?.sourceStatements) };
 }

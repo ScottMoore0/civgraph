@@ -3,6 +3,7 @@
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
 import { partyDateQualifier, partyDateValue, partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
+import { partyProfileUrl } from './browse-api.js';
 import { state } from './context.js';
 import { loadJson } from './data.js';
 import { electionSlug } from './elections.js';
@@ -26,7 +27,7 @@ export async function loadPartyProfile(item) {
   if (state.details.has(cacheKey)) return state.details.get(cacheKey);
   let profile = null;
   try {
-    profile = await loadJson(`/_api/parties?slug=${encodeURIComponent(slug)}&view=profile`);
+    profile = await loadJson(partyProfileUrl(slug));
   } catch (error) {
     // A party with no profile (a one-off ballot label) keeps the plain record page.
     if (/** @type {HttpError} */ (error).status !== 404) console.warn('Party profile could not be loaded.', error);

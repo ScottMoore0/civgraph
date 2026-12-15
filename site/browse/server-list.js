@@ -1,5 +1,6 @@
 // Browse's lists paged from D1 (/_api index answers): records, pages, facets, the list as CSV; moved
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
+import { PARTY_NAMES_URL, indexFacetsUrl, indexUrl, recordUrl } from './browse-api.js';
 import { els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson, loadJsonRetry } from './data.js';
 import {
@@ -38,7 +39,7 @@ export const RECORD_NOT_FOUND = Symbol('record not found');
  */
 export async function fetchIndexRecord(type, id) {
   try {
-    const response = await fetch(`/_api/${type}?slug=${encodeURIComponent(id)}`);
+    const response = await fetch(recordUrl(type, id));
     if (response.status === 404) return RECORD_NOT_FOUND;
     if (!response.ok) return null;
     const payload = await response.json();
@@ -64,7 +65,7 @@ export async function fetchIndexRecord(type, id) {
 async function fetchIndexPage(type, request) {
   const params = indexPageParams(request);
   try {
-    const payload = await loadJsonRetry(`/_api/${type}?${params}`);
+    const payload = await loadJsonRetry(indexUrl(type, params));
     const items = payload[type] || payload.records || null;
     if (!Array.isArray(items)) return null;
     return { items, total: Number(payload.total) || 0, applied: payload.applied || null };
@@ -99,7 +100,7 @@ async function fetchIndexFacets(type) {
   /** @type {Record<string, Json>} */
   let facets = {};
   try {
-    const response = await fetch(`/_api/${type}?facets=1`);
+    const response = await fetch(indexFacetsUrl(type));
     if (response.ok) facets = (await response.json()).facets || {};
   } catch { /* fall back to no options */ }
   state.serverFacets.set(type, facets);
@@ -204,7 +205,7 @@ function indexCsvAddress(type, request) {
   params.delete('limit');
   params.delete('offset');
   params.set('format', 'csv');
-  return `/_api/${type}?${params}`;
+  return indexUrl(type, params);
 }
 
 /**
@@ -246,7 +247,7 @@ function personRequestHonoured(applied, request) {
  */
 export async function loadPartyNames() {
   if (!state.partyNames) {
-    state.partyNames = loadJson('/_api/parties?view=names').then((payload) => payload.items || {}).catch(() => ({}));
+    state.partyNames = loadJson(PARTY_NAMES_URL).then((payload) => payload.items || {}).catch(() => ({}));
   }
   state.partyNames = await state.partyNames;
   return state.partyNames;

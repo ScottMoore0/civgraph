@@ -7,8 +7,16 @@
  * (scripts/build/page-templates.mjs) before the stampers run. The .html is gitignored; dist/
  * takes it from disk (scripts/build/site.mjs GENERATED_FILES) and never publishes a template.
  *
+ * A template's inline script that asks the API names the address as {{NAME}}; the build writes it in
+ * from the app's API client (API_ADDRESSES), so no page spells one out (rule R4).
+ *
  * Pure: no file access. scripts/build/page-templates.mjs does the reading and writing.
  */
+import { RUM_URL } from '@civgraph/map/api-client.mjs';
+import { ELECTIONS_URL } from '../../site/apps/elections/lib/api.js';
+
+/** The API addresses a template may name as {{NAME}}, each from its app's API client. @type {Readonly<Record<string, string>>} */
+export const API_ADDRESSES = Object.freeze({ RUM_URL, ELECTIONS_URL });
 
 /** The built pages, by served path (site/<path> on disk). */
 export const TEMPLATE_PAGES = Object.freeze([
@@ -33,7 +41,8 @@ export const isTemplate = (/** @type {string} */ file) => file.endsWith('.templa
 export const BANNER = '<!-- TEMPLATE: edit this file, not index.html beside it. npm run build writes index.html from it (scripts/build/page-templates.mjs) and stamps its tokens, import map, partials and critical CSS; index.html is not committed. -->';
 
 /**
- * The page a template gives, before any stamping: the template less its banner line.
+ * The page a template gives, before any stamping: the template less its banner line, with each
+ * {{NAME}} as its address.
  * @param {string} template
  */
 export function pageFromTemplate(template) {
@@ -41,7 +50,11 @@ export function pageFromTemplate(template) {
   const nl = text.indexOf('\n');
   const first = (nl < 0 ? text : text.slice(0, nl)).replace(/\r$/, '');
   if (first !== BANNER) throw new Error('the template does not start with the TEMPLATE banner line');
-  return nl < 0 ? '' : text.slice(nl + 1);
+  return (nl < 0 ? '' : text.slice(nl + 1)).replace(/\{\{([A-Z_]+)\}\}/g, (_, /** @type {string} */ name) => {
+    const address = API_ADDRESSES[name];
+    if (address === undefined) throw new Error(`the template names {{${name}}}, which is no API address (API_ADDRESSES)`);
+    return address;
+  });
 }
 
 /** A template for a page: the banner line, then the page. @param {string} page */

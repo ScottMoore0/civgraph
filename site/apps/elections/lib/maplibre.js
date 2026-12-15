@@ -12,6 +12,7 @@
  * shown in full, never folded behind a button (the OpenStreetMap tile policy).
  */
 import { AREA_MAP, MAPLIBRE_VERSION, PMTILES_VERSION, VENDOR } from '../config.js';
+import { layerUrl } from './api.js';
 import { BasemapManager } from '../../../pkg/map/src/renderer/basemap.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { MAP_LIBRARIES } from '../state-machines.js';
@@ -77,7 +78,7 @@ const layers = new Map();
  */
 export function layerRecord(layerId) {
   if (!layers.has(layerId)) {
-    layers.set(layerId, fetch(`/_api/layers/${encodeURIComponent(layerId)}`).then((r) => {
+    layers.set(layerId, fetch(layerUrl(layerId)).then((r) => {
       if (!r.ok) throw new Error(`layer ${layerId}: ${r.status}`);
       return r.json();
     }).then((j) => j.layer || j.item || j));

@@ -9,10 +9,10 @@
  * where the endpoint has one. fetch is read from the global object at call time, so a test that
  * stubs it sees every request.
  *
- * The election pane's loader (election/transport.mjs) builds its requests from the addresses here.
- * Not yet here (rf stream T3b, held by other branches when this was written): the catalogue's
- * places, people, contests and map-about requests in catalogue/index.js (their addresses are
- * below), and the Elections app (site/apps/elections/), which has its own client, lib/api.js.
+ * The election pane's loader (election/transport.mjs) and the catalogue's later requests
+ * (catalogue/index.js) are built from the addresses here, and the build writes RUM_URL into the
+ * page's inline beacon (scripts/lib/page-templates.mjs API_ADDRESSES). The Elections app
+ * (site/apps/elections/) has its own client, lib/api.js.
  */
 
 /** @typedef {import('../../types/index.js').ApiV1.SearchResultsAnswer} SearchResultsAnswer */

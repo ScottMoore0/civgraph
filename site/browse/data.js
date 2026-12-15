@@ -1,6 +1,7 @@
 // Browse's static readers: an index, a record's detail file or shard, JSON with one retry; moved
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { slugify } from '../pkg/core/src/format.js';
+import { recordDetailUrl } from './browse-api.js';
 import { DATA_ROOT, ENTITY_CONFIG, state } from './context.js';
 /**
  * @typedef {import('./browse-types.js').HttpError} HttpError
@@ -46,7 +47,7 @@ export async function loadDetail(type, item) {
   try {
     if (item['detailUrl'] && config.recordApi) {
       // The record's detail, from D1 (was a shard file holding 200 of them).
-      detail = await loadJson(`/_api/${config.recordApi}?slug=${encodeURIComponent(slug)}&view=detail`);
+      detail = await loadJson(recordDetailUrl(config.recordApi, slug));
       detail = { ...detail, item: { ...item, ...(detail?.item || {}) } };
     } else if (item['detailUrl']) {
       detail = await loadShardDetail(item, slug);

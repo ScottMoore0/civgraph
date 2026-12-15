@@ -2,6 +2,7 @@
 // bar; moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
+import { PERSON_FACETS_URL } from './browse-api.js';
 import { announce, els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson } from './data.js';
 import { filterPanelHtml } from './filter-panel.js';
@@ -126,7 +127,7 @@ export async function loadPersonFacets() {
   /** @type {Record<string, Json[]>} */
   let facets = {};
   try {
-    facets = (await loadJson('/_api/persons?facets=1')).facets || {};
+    facets = (await loadJson(PERSON_FACETS_URL)).facets || {};
   } catch { /* the list still shows, without its filters */ }
   const partyBySpelling = new Map();
   const partyNames = new Map();

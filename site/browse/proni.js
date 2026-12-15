@@ -1,6 +1,7 @@
 // Browse's PRONI catalogue pages: landing, search, a record and its children; moved verbatim from
 // browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { PRONI_ROOTS_URL, proniNodeUrl, proniSearchUrl } from './browse-api.js';
 import { els, ENTITY_CONFIG, state } from './context.js';
 import { loadJson } from './data.js';
 import { setHero } from './portal.js';
@@ -35,7 +36,7 @@ function proniSlugToRef(slug) { return String(slug).replace(/~/g, '/'); }
 /** @param {string} slug @returns {Promise<ProniNode | null>} */
 async function loadProniNode(slug) {
   const ref = proniSlugToRef(slug);
-  const data = await loadJson(`/_api/proni/node?ref=${encodeURIComponent(ref)}`).catch(() => null);
+  const data = await loadJson(proniNodeUrl(ref)).catch(() => null);
   if (!data || !data.item) return null;
   const item = { ...data.item, path: data.ancestors || [], children: data.children || [] };
   return { item };
@@ -51,7 +52,7 @@ export async function renderProniRoute(id) {
     els.results.innerHTML = '<div class="browse-loading">Loading PRONI records...</div>';
     // Every top-level record, from the PRONI database (edge-cached for a day). The static copy,
     // /data/browse/proni-roots.json, was retired in data design phase 3 and answers 301 here.
-    const data = await loadJson('/_api/proni/node').catch(() => null);
+    const data = await loadJson(PRONI_ROOTS_URL).catch(() => null);
     if (token !== renderSeq) return;
     renderProniLanding(config, (data && data.roots) || []);
     return;
@@ -141,7 +142,7 @@ export const PRONI_SEARCH_LIMIT = 30;
  * @returns {Promise<BrowseItem>}
  */
 export async function fetchProniSearch(query, limit) {
-  const resp = await fetch(`/_api/proni/search?q=${encodeURIComponent(query)}&limit=${limit}`);
+  const resp = await fetch(proniSearchUrl(query, limit));
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   return resp.json();
 }
