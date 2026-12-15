@@ -126,7 +126,7 @@ test("a person's page leads with the career; the votes are folded with a summary
   expect(order.indexOf('career')).toBe(0);
   expect(order.indexOf('career')).toBeLessThan(order.indexOf('votes'));
   // The infobox holds the facts once, with no Name row; the person sat in the Dail.
-  const infobox = page.locator('aside.cg-infobox');
+  const infobox = page.locator('.cg-record__grid > aside.cg-infobox');
   await expect(infobox).not.toContainText(/^Name/);
   await expect(infobox).toContainText('Dáil Éireann');
   // The breadcrumb says which section the page is in.

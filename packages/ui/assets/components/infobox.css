@@ -47,6 +47,10 @@
   margin: 0;
 }
 
+.cg-infobox dl[hidden] {
+  display: none;
+}
+
 .cg-infobox dt {
   font-weight: var(--weight-semibold);
   color: var(--text-muted);

@@ -121,7 +121,10 @@ test('person: header, infobox, sections in the phase-0 order, statements, refere
   assert.match(body, /Also known as<\/span> Gerard Adams · Gerard Adams \(formal name\) · G\. Adams \(on ballot papers\)/);
   assert.ok(body.includes('Wikidata: <a href="https://www.wikidata.org/wiki/Q76139"'));
   assert.ok(body.includes('UK Parliament: <a href="https://members.parliament.uk/member/645/career"'));
-  for (const label of ['Born', 'Parties', 'Seats won', 'Offices', 'Years active', 'Contests']) assert.ok(body.includes(`<dt>${label}</dt>`), label);
+  for (const label of ['Parties', 'Seats won', 'Offices', 'Years active', 'Contests']) assert.ok(body.includes(`<dt>${label}</dt>`), label);
+  // The life dates stay above the elections on a phone, the other facts below them (owner, 15 Dec 2026).
+  assert.ok(body.includes('<dt data-key>Born</dt>'));
+  assert.match(body, /<div class="cg-record__main" data-phone-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl><\/dl><\/aside><details class="cg-record-section" id="career" open>/);
   assert.ok(body.includes('<dd>4 stood · 3 elected</dd>'));
   // The seat runs: elected 1983, beaten 1992, elected 1997.
   assert.match(body, /Belfast West <span class="cg-muted">\(House of Commons of the United Kingdom, 1983, 1997\)<\/span>/);
@@ -134,7 +137,7 @@ test('person: header, infobox, sections in the phase-0 order, statements, refere
   assert.match(body, /<td data-label="Party"><abbr class="party-abbr" title="Sinn Féin"><span aria-hidden="true">SF<\/span><span class="visually-hidden">Sinn Féin<\/span><\/abbr> <span class="cg-muted">\(printed: Provisional Sinn Féin\)<\/span><\/td>/);
   assert.match(body, /<th scope="col" class="cg-cell--lead">Election<\/th>/);
   // Born cites the work Wikidata names, numbered and linked to the list.
-  assert.match(body, /<dt>Born<\/dt><dd>6 October 1948<sup class="cg-ref"><a href="#ref-1">\[1\]<\/a><\/sup>/);
+  assert.match(body, /<dt data-key>Born<\/dt><dd data-key>6 October 1948<sup class="cg-ref"><a href="#ref-1">\[1\]<\/a><\/sup>/);
   assert.match(body, /<li id="ref-1"><a href="https:\/\/snaccooperative\.org[^"]*" rel="noopener">SNAC \(via Wikidata\)<\/a>/);
   assert.deepEqual(sectionIds(body), ['career', 'offices', 'relatives', 'register', 'sources']);
   assert.ok(body.indexOf('id="statements"') > body.indexOf('id="sources"'), 'statements after the sections');
@@ -398,6 +401,7 @@ test('party: header with its names, infobox with the colour, elections and spell
   assert.ok(body.includes('<dt>Candidacies</dt><dd>4,107</dd>') && body.includes('<dt>Elected</dt><dd>2,111</dd>'));
   assert.ok(body.includes('<dt>Colour</dt>'));
   assert.deepEqual(sectionIds(body), ['elections', 'labels']);
+  assert.ok(body.includes('<div class="cg-record__main" data-phone-lead="elections">'), 'on a phone the elections lead');
   assert.ok(body.indexOf('2024 Irish general election') < body.indexOf('2020 Irish general election'), 'newest first');
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2024-11-29">'));
   assert.ok(body.includes('data-label="Kind">On ballot papers</td>'));
@@ -418,7 +422,7 @@ test('party: founding and dissolution dates shown to their precision, each with 
     slug: 'sinn-fein', title: 'Sinn Féin',
     profile: { founded: { date: '1905-11-28', precision: 'day', citations: [{ title: 'Civgraph party registry (x)' }, { title: 'National Library of Ireland', url: 'https://www.nli.ie/x.pdf' }] } },
   }, { canonical: CANONICAL }));
-  assert.match(body, /<dt>Founded<\/dt><dd>28 November 1905<sup/);
+  assert.match(body, /<dt data-key>Founded<\/dt><dd data-key>28 November 1905<sup/);
   assert.ok(body.includes('National Library of Ireland') && !body.includes('Civgraph party registry'), 'the published source, never the registry');
 });
 
@@ -805,7 +809,7 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   const out = partyBody({ slug: 'sinn-fein', title: 'Sinn Féin', colour: '#326760', profile: PROFILE }, { canonical: CANONICAL });
   const body = render(out);
   const ld = anatomy(body, out.jsonLd, 'PoliticalParty');
-  assert.match(body, /<dt>Founded<\/dt><dd>28 November 1905<sup class="cg-ref"><a href="#ref-\d+">/);
+  assert.match(body, /<dt data-key>Founded<\/dt><dd data-key>28 November 1905<sup class="cg-ref"><a href="#ref-\d+">/);
   assert.match(body, /<dt>Ideology<\/dt><dd>Irish republicanism<sup/);
   assert.ok(body.includes('<dt>Wikidata</dt><dd><a href="https://www.wikidata.org/wiki/Q76382"'));
   assert.deepEqual(sectionIds(body), ['history', 'leaders', 'lineage', 'bodies', 'results-by-election', 'members']);
@@ -855,9 +859,9 @@ test('party profile: each date says what its source records (registered, launche
     ],
   };
   const body = render(partyBody({ slug: 'x', title: 'X', profile }, { canonical: CANONICAL }));
-  assert.match(body, /<dt>Founded<\/dt><dd>7 December 2007 <small>\(launched\)<\/small><sup class="cg-ref">/);
+  assert.match(body, /<dt data-key>Founded<\/dt><dd data-key>7 December 2007 <small>\(launched\)<\/small><sup class="cg-ref">/);
   assert.match(body, /<dt>Registered<\/dt><dd>10 October 2007<sup class="cg-ref">/);
-  assert.match(body, /<dt>Dissolved<\/dt><dd>4 September 2008 <small>\(voluntarily deregistered\)<\/small><sup class="cg-ref">/);
+  assert.match(body, /<dt data-key>Dissolved<\/dt><dd data-key>4 September 2008 <small>\(voluntarily deregistered\)<\/small><sup class="cg-ref">/);
   const history = body.slice(body.indexOf('id="history"'));
   assert.ok(history.includes('<td data-label="Event">Founded</td><td data-label="Election or party">Independent Unionist Group</td>'));
   assert.ok(history.includes('<td data-label="Event">Renamed</td><td data-label="Election or party">Independent Unionist Group → Progressive Unionist Party</td>'));

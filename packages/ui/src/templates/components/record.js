@@ -8,7 +8,7 @@
  * html`` (escaped by default), or '' when it has nothing to show, and matches a stylesheet in
  * assets/ui/components/ (record.css holds the header, section and layout parts).
  */
-import { attrs, html, join } from '../../../../core/src/html.js';
+import { attrs, html, join, raw } from '../../../../core/src/html.js';
 import { numberText, safeUrl } from '../../../../core/src/format.js';
 import { citationLine, link, present } from './parts.js';
 
@@ -81,14 +81,15 @@ export function refList(refs, { title = 'References' } = {}) {
 /**
  * The record's key facts beside the main column. Rows with an empty value are left out (the
  * facts() rule); a row's refs are marked after its value.
- * @param {{ title?: Interpolation, label?: string, rows: readonly { label: Interpolation, value: Interpolation, refs?: RefNumbers }[] | null | undefined, media?: Interpolation }} options
- *   label: the aside's accessible name (default the title when it is text, else "Summary")
+ * @param {{ title?: Interpolation, label?: string, rows: readonly { label: Interpolation, value: Interpolation, refs?: RefNumbers, key?: boolean }[] | null | undefined, media?: Interpolation }} options
+ *   label: the aside's accessible name (default the title when it is text, else "Summary");
+ *   key: a row that stays at the top of a phone's page with the media (ORDER_ON_PHONES)
  */
 export function infobox({ title, label, rows, media }) {
   const shown = (rows || []).filter((row) => present(row.value));
   if (!shown.length) return '';
   const name = label || (typeof title === 'string' && title) || 'Summary';
-  return html`<aside class="cg-infobox"${attrs({ 'aria-label': name })}>${present(title) ? html`<p class="cg-infobox__title">${title}</p>` : ''}${present(media) ? html`<div class="cg-infobox__media">${media}</div>` : ''}<dl>${shown.map((row) => html`<dt>${row.label}</dt><dd>${row.value}${refMarks(row.refs)}</dd>`)}</dl></aside>`;
+  return html`<aside class="cg-infobox"${attrs({ 'aria-label': name })}>${present(title) ? html`<p class="cg-infobox__title">${title}</p>` : ''}${present(media) ? html`<div class="cg-infobox__media">${media}</div>` : ''}<dl>${shown.map((row) => html`<dt${attrs({ 'data-key': !!row.key })}>${row.label}</dt><dd${attrs({ 'data-key': !!row.key })}>${row.value}${refMarks(row.refs)}</dd>`)}</dl></aside>`;
 }
 
 /**
@@ -257,15 +258,51 @@ export const FOLD_WIDTH = '37.5rem';
 export const FOLD_ON_PHONES = `<script>(function(){try{var w=window,d=document;if(!w.matchMedia||!w.matchMedia('(max-width: ${FOLD_WIDTH})').matches)return;var r=d.querySelector('.cg-record');if(!r)return;var key=r.querySelector('details.cg-record-section[data-key]')||r.querySelector('.cg-record__main details.cg-record-section');var t=null;try{t=w.location.hash?d.getElementById(decodeURIComponent(w.location.hash.slice(1))):null;}catch(e){}var s=r.querySelectorAll('details.cg-record-section[open]'),limit=w.innerHeight/2;for(var i=0;i<s.length;i++){var x=s[i];if(x===key||(t&&x.contains(t)))continue;if(x.offsetHeight>limit)x.open=false;}}catch(e){}})();</script>`;
 
 /**
+ * Puts a person's or a party's elections near the top of a phone's page (owner, 15 Dec 2026):
+ * on a screen no wider than FOLD_WIDTH the infobox keeps its media and its key rows, then comes
+ * the leading section (recordLayout's phoneLead), then the infobox's other rows, then the other
+ * sections. The elements themselves move, so what is read and tabbed to is in the order seen and
+ * each fact is on the page once. Where the leading section is taller than the screen, a link
+ * above it goes to the facts below it. It runs as soon as the grid is parsed, before
+ * FOLD_ON_PHONES, which then leaves the leading section open; a screen that is turned or resized
+ * across the width gets the order of its new width. Without JavaScript the page is as the server
+ * wrote it: the whole infobox first.
+ */
+export const ORDER_ON_PHONES = `<script>(function(){try{
+var w=window,d=document,main=d.querySelector('.cg-record__main[data-phone-lead]'),lead=d.getElementById(main.getAttribute('data-phone-lead'));
+var box=d.querySelector('.cg-record__grid>.cg-infobox'),more=d.getElementById('more-facts'),jump=d.querySelector('.cg-record__more');
+var list=box.querySelector('dl'),rows=Array.from(list.children),rest=rows.filter(function(e){return !e.hasAttribute('data-key');});
+var home=lead.nextSibling,bare=rest.length===rows.length,screen=w.matchMedia('(max-width: ${FOLD_WIDTH})');
+function order(){
+var phone=screen.matches,focused=d.activeElement;
+if(phone){more.firstChild.append.apply(more.firstChild,rest);main.prepend(lead);}
+else{list.append.apply(list,rows);main.insertBefore(lead,home);}
+list.hidden=phone&&bare;
+box.hidden=phone&&bare&&!box.querySelector('.cg-infobox__media');
+more.hidden=!phone||!rest.length;
+jump.hidden=more.hidden||lead.offsetHeight<=w.innerHeight;
+if(focused&&focused!==d.activeElement)focused.focus({preventScroll:true});
+}
+if(screen.matches)order();
+screen.addEventListener('change',order);
+}catch(e){}})();</script>`;
+
+/**
  * The page: header, then the grid (the infobox and the main column), then what comes after
  * (statements, what links here, references). The infobox comes first in the markup, so it is
  * read and tabbed to first and sits above the main column on a narrow screen; from 960 px it is
  * the right-hand column, sticky.
- * @param {{ header: Interpolation, main: Interpolation, infobox?: Interpolation, after?: Interpolation }} options
+ * @param {{ header: Interpolation, main: Interpolation, infobox?: Interpolation, after?: Interpolation, phoneLead?: string | null }} options
+ *   phoneLead: the id of the main column's section that follows the infobox's key rows on a
+ *   phone (ORDER_ON_PHONES); without one, or without an infobox, every screen has one order
  */
-export function recordLayout({ header, main, infobox: aside, after }) {
+export function recordLayout({ header, main, infobox: aside, after, phoneLead }) {
   const side = present(aside) && String(html`${aside}`).trim() !== '';
-  return html`<article class="cg-record">${header}<div${attrs({ class: side ? 'cg-record__grid' : 'cg-record__grid cg-record__grid--single' })}>${side ? aside : ''}<div class="cg-record__main">${main}</div></div>${after}</article>`;
+  const lead = side && phoneLead ? phoneLead : null;
+  // The phone's empty places: the link to the facts, and the box its other facts move to.
+  const jump = lead ? html`<p class="cg-record__more" hidden><a href="#more-facts">More facts</a></p>` : '';
+  const more = lead ? html`<aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl></dl></aside>` : '';
+  return html`<article class="cg-record">${header}<div${attrs({ class: side ? 'cg-record__grid' : 'cg-record__grid cg-record__grid--single' })}>${side ? aside : ''}${jump}<div class="cg-record__main"${attrs({ 'data-phone-lead': lead })}>${more}${main}</div></div>${lead ? raw(ORDER_ON_PHONES) : ''}${after}</article>`;
 }
 
 /**

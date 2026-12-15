@@ -203,6 +203,23 @@
     white-space: nowrap;
   }
 
+  /* The facts below the leading section clear the sticky header when linked to. */
+  #more-facts {
+    scroll-margin-top: calc(var(--header-height) + var(--space-3));
+  }
+
+  /* Above a long leading section: the way to the facts below it (ORDER_ON_PHONES). */
+  .cg-record__more {
+    margin: calc(-1 * var(--space-3)) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .cg-record__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+
   .cg-fold > summary {
     padding: var(--space-2) 0;
   }

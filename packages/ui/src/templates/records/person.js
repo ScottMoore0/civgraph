@@ -349,8 +349,8 @@ export function personBody(record, { canonical, links } = {}) {
     label: 'Person',
     media: picture ? portrait(picture) : undefined,
     rows: [
-      { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox, record.bornApproxTo) : '', refs: bornRefs },
-      { label: 'Died', value: record.died ? circaText(dateText(record.died), record.diedApprox, record.diedApproxTo) : '', refs: diedRefs },
+      { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox, record.bornApproxTo) : '', refs: bornRefs, key: true },
+      { label: 'Died', value: record.died ? circaText(dateText(record.died), record.diedApprox, record.diedApproxTo) : '', refs: diedRefs, key: true },
       { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
       { label: 'Occupation', value: join(occupations.map((o) => o.occupation || ''), html`<br>`), refs: occupationRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
@@ -646,6 +646,8 @@ export function personBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header: html`${header}${review}${notes}`,
     infobox: box,
+    // On a phone: the photo and the life dates, the elections, then the other facts.
+    phoneLead: career ? 'career' : null,
     main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources, literature],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;

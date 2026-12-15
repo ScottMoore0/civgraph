@@ -185,9 +185,9 @@ export function partyBody(record, { canonical, links } = {}) {
     label: 'Party',
     rows: [
       { label: 'Short name', value: record.shortName || '' },
-      { label: 'Founded', value: profileDateWithEvent(profile?.founded), refs: foundedRefs },
+      { label: 'Founded', value: profileDateWithEvent(profile?.founded), refs: foundedRefs, key: true },
       { label: 'Registered', value: profileDateText(profile?.registered), refs: registeredRefs },
-      { label: 'Dissolved', value: profileDateWithEvent(profile?.dissolved), refs: dissolvedRefs },
+      { label: 'Dissolved', value: profileDateWithEvent(profile?.dissolved), refs: dissolvedRefs, key: true },
       { label: 'Status', value: profile?.status || '' },
       { label: 'Ideology', value: ideologies.map((i) => i.label).join(', '), refs: wdRefs },
       { label: 'Alignment', value: alignment.map((i) => i.label).join(', '), refs: wdRefs },
@@ -369,6 +369,8 @@ export function partyBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header,
     infobox: box,
+    // On a phone: the dates it was founded and dissolved, the elections, then the other facts.
+    phoneLead: contested ? 'elections' : null,
     main: [history, leaderSection, lineage, byBody, series, notable, contested, spellings],
     after: [facts, backlinks({ groups: backlinkGroups(links) }), refList(refs)],
   })}`;
