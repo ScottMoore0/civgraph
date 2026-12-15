@@ -27,13 +27,14 @@ const CHECKED = new Set(checkedFiles());
 /** A TYPED entry (relative to scripts/intake, as the config wrote them) as repository paths. */
 const resolve = (/** @type {string} */ entry) => path.posix.normalize(path.posix.join('scripts/intake', entry));
 
-// Ingest scripts the config excludes until they are typed, with the reason. Each wave-55 branch
-// held these when the folders were opened (15 Dec 2026); stream T2b types them once those land.
+// Ingest scripts the config excludes until they are typed, with the reason. The refactor audit of
+// 15 Dec 2026 reserved them for stream T2b, which types them after the wave-55 data streams that
+// work in their folders land.
 const NOT_YET_TYPED = new Map([
-  ['scripts/ingest/persons/verify-person-redirects.mjs', 'held by stream w55-persons'],
-  ['scripts/ingest/census/island-stats-breaks.mjs', 'held by streams w55-nisra and w55-stats'],
-  ['scripts/ingest/census/ni-stats-breaks.mjs', 'held by streams w55-nisra and w55-stats'],
-  ['scripts/ingest/statistics/read-area-keys.mjs', 'held by stream w55-stats'],
+  ['scripts/ingest/persons/verify-person-redirects.mjs', 'reserved for T2b until w55-persons lands'],
+  ['scripts/ingest/census/island-stats-breaks.mjs', 'reserved for T2b until w55-nisra and w55-stats land'],
+  ['scripts/ingest/census/ni-stats-breaks.mjs', 'reserved for T2b until w55-nisra and w55-stats land'],
+  ['scripts/ingest/statistics/read-area-keys.mjs', 'reserved for T2b until w55-stats lands'],
 ]);
 
 // Paths relative to scripts/intake, as the tsconfig names them.

@@ -1,6 +1,6 @@
 {
   "//": "The strict intake type check (npm run check:types:intake): the intake CLI and its libraries (scripts/intake), every ingest script and plugin (scripts/ingest), and the top of packages/intake/src. Since 15 Dec 2026 (stream w55-rf-t2a) the include list names whole folders, not files, so a new ingest or intake script is checked without being listed (the file-by-file list had left 9 ingest scripts and the 3 intake CLI scripts in no config). Every file the old list named is still checked; ingest-typecheck.test.mjs holds the files the config resolves to.",
-  "//exclude": "Ingest scripts not typed yet, each held by an open wave-55 branch when the folders were opened (stream T2b types them once those land). ingest-typecheck.test.mjs names each with its reason, and the list may only shrink.",
+  "//exclude": "Ingest scripts not typed yet: the refactor audit of 15 Dec 2026 reserved them for stream T2b, which types them after the wave-55 data streams (persons, NISRA, statistics) land. ingest-typecheck.test.mjs names each with its reason, and the list may only shrink.",
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
