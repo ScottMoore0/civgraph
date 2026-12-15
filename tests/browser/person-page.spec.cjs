@@ -99,7 +99,10 @@ test.describe('person page, desktop', () => {
     }
     await expect(history.locator('thead th[data-col="firstPrefPct"]')).toHaveAttribute('aria-label', 'Share (%). Sort and filter');
     // Contest and Win are the result's title, and read to a screen reader.
-    await expect(history.locator('tbody td[data-col="status"] > span[title]').first()).toHaveAttribute('title', '1st contest (1st Local)');
+    // The source's own word comes first where the page's differs from it (entity-detail-data.mjs
+    // normaliseStatus, M4): her 2009 row reads "Not elected", and has said "Excluded" in its count
+    // since the Department's count sheets of the 2004-2019 local elections were imported (6 Dec 2026).
+    await expect(history.locator('tbody td[data-col="status"] > span[title]').first()).toHaveAttribute('title', 'As the source puts it: Excluded. 1st contest (1st Local)');
     await expect(history.locator('tbody td[data-col="status"] .visually-hidden').nth(1)).toHaveText(': 2nd contest (2nd Local), 1st win (1st Local)');
     for (const text of await history.locator('tbody td[data-col="firstPref"]').allTextContents()) expect(text.trim()).toMatch(/^[\d,]+$/);
     for (const text of await history.locator('tbody td[data-col="firstPrefPct"]').allTextContents()) expect(text.trim()).toMatch(/^\d+\.\d%$/);
