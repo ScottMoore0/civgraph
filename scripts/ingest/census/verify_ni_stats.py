@@ -5,21 +5,26 @@ after build_ni_stats.py; needs the held bulk downloads):
   2011  the same by ward, Super Output Area and Small Area, against the 2012 bulk download
   2021  every topic by district, Main Statistics against the Flexible Table Builder
   all   every area code against the boundary files (data/maps)
+  commissioned tables  every count on a map, read again from the workbook's own cells by column position, and
+                 each table's total against other NISRA tables of the same people or households
   2001 and 2011  the DEA sheets used: do a district's DEAs add up to the district?
 """
 import csv
 import glob
 import io
+import functools
 import os
 import re
 import sys
 import zipfile
 
+import openpyxl
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_ni_stats import AREAS, MISALIGNED, from_tables  # noqa: E402
-from ni_stats_sources import flexible_table, key_statistics, main_statistics  # noqa: E402
+from ni_stats_commissioned import TABLES  # noqa: E402
+from ni_stats_sources import FETCHED, flexible_table, key_statistics, later_table, main_statistics  # noqa: E402
 from ni_stats_topics import TOPICS  # noqa: E402
 
 BULK = os.environ.get('NI_STATS_BULK', '')
@@ -101,6 +106,60 @@ def check_2021():
     print(f'2021 districts: {compared} topics agree between the Main Statistics and the Flexible Table Builder, to {worst:.3f} percentage points')
 
 
+# Each map's table again, by the workbook's own column letters (a second reading, apart from the builder's
+# patterns): CSV, numerator column, its letters, denominator column, its letters.
+COMMISSIONED = [
+    ('2011-identity-2026-12-16-dz', 'CT0620NI', 'MinorityEthnic', 'EFGHIJKLMNOP', 'ResidentsByEthnicGroup', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0624NI', 'DeprivedInAny', 'EFGH', 'HouseholdsByDeprivation', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0625NI', 'DeprivedInEducation', 'E', 'HouseholdsByEducationDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0626NI', 'DeprivedInEmployment', 'E', 'HouseholdsByEmploymentDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0627NI', 'DeprivedInHealth', 'E', 'HouseholdsByHealthDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0628NI', 'DeprivedInHousing', 'E', 'HouseholdsByHousingDimension', 'C'),
+]
+
+
+@functools.lru_cache(maxsize=None)
+def cells(table, sheet):
+    """{area: its row} of a commissioned table, as the workbook has them."""
+    rows = openpyxl.load_workbook(f'{FETCHED}/{TABLES[table][0]}', read_only=True)[sheet].iter_rows(values_only=True)
+    out = {}
+    for row in rows:
+        area = next((str(cell).strip() for cell in row[:2] if re.match(r'N\d{8}$', str(cell).strip())), None)
+        if area:
+            out[area] = row
+    return out
+
+
+def check_commissioned():
+    compared = 0
+    for csv_name, table, column, letters, base, base_letters in COMMISSIONED:
+        ours = pd.read_csv(f'data/census/derived/ni-{csv_name}.csv', dtype={'GeographyCode': str}).set_index('GeographyCode')
+        theirs = cells(table, table)
+        assert set(ours.index) == set(theirs), (table, set(ours.index) ^ set(theirs))
+        for area, row in theirs.items():
+            for name, wanted in ((column, letters), (base, base_letters)):
+                values = [row[ord(letter) - 65] for letter in wanted]
+                if '*' in values:
+                    assert pd.isna(ours.at[area, name]), (table, area, name)
+                else:
+                    assert ours.at[area, name] == sum(values), (table, area, name, ours.at[area, name], values)
+                compared += 1
+    print(f'commissioned tables: {compared} counts on the maps are the workbooks\' own')
+    # The 2011 Data Zone tables against NISRA's 2011 counts of households and people by Data Zone.
+    for table, other, column, letter in [(t, 'CT0609NI', 'All households', 'C') for t in ('CT0624NI', 'CT0625NI', 'CT0626NI', 'CT0627NI', 'CT0628NI')] + [('CT0620NI', 'CT0610NI', 'All usual residents', 'C')]:
+        known, mine = later_table(other, 'DZ')[column], {a: row[ord(letter) - 65] for a, row in cells(table, table).items()}
+        given = [a for a, v in mine.items() if v != '*']
+        wrong = [a for a in given if mine[a] != known[a]]
+        assert not wrong, (table, wrong[:5])
+        print(f'{table}: {len(given)} Data Zones have the total {other} gives; {len(mine) - len(given)} suppressed')
+        if table == 'CT0620NI':
+            few = later_table('CT0610NI', 'DZ')['All usual residents']
+            assert set(mine) - set(given) == set(few[few < 200].index), 'suppressed: exactly the Data Zones under 200 residents'
+            shown = sum(sum(cells(table, table)[a][4:16]) for a in given)
+            whole = key_statistics(2011, 'ks201ni', 'ni')
+            print(f'  minority ethnic groups: {shown} in those Data Zones, {int(whole.iloc[0, 2:].sum() - whole.filter(regex=": White$").iloc[0, 0])} in Northern Ireland (KS201NI)')
+
+
 def check_deas(year):
     bad = set()
     for table in tables(year):
@@ -143,3 +202,4 @@ if __name__ == '__main__':
     for place in NEW:
         check_key_statistics(2011, place)
     check_2021()
+    check_commissioned()

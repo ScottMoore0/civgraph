@@ -11808,6 +11808,325 @@
    "unit": "percent"
   },
   {
+   "id": "ni-2021-deprived-any-dz",
+   "type": "data-entry",
+   "name": "Households deprived in one or more dimensions (Census 2021, by Data Zone)",
+   "slug": "ni-2021-deprived-any-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInAny_pct",
+   "ramp": "viridis",
+   "domain": [
+    18.0,
+    95.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByDeprivation",
+    "DeprivedInAny",
+    "DeprivedInAny_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in one or more dimensions",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, Flexible Table Builder (Household Deprivation)",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByDeprivation",
+    "label": "households"
+   },
+   "breaks": [
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "legendNote": "The dimensions are education, employment, health and disability, and housing.",
+   "topic": "deprived-any",
+   "topicLabel": "Households deprived in one or more dimensions",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "Flexible Table Builder, HH_DEPRIVATION",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-education-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the education dimension (Census 2021, by Data Zone)",
+   "slug": "ni-2021-deprived-education-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEducation_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    64.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEducationDimension",
+    "DeprivedInEducation",
+    "DeprivedInEducation_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the education dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, Flexible Table Builder (Household Deprivation (Education))",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEducationDimension",
+    "label": "households"
+   },
+   "breaks": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "legendNote": "No one has at least level 2 education, and no one aged 16 to 18 is a full-time student.",
+   "topic": "deprived-education",
+   "topicLabel": "Households deprived in the education dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "Flexible Table Builder, HH_DEPRIVATION_EDUCATION",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-employment-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the employment dimension (Census 2021, by Data Zone)",
+   "slug": "ni-2021-deprived-employment-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    52.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEmploymentDimension",
+    "DeprivedInEmployment",
+    "DeprivedInEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the employment dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, Flexible Table Builder (Household Deprivation (Employment))",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEmploymentDimension",
+    "label": "households"
+   },
+   "breaks": [
+    9,
+    13,
+    16,
+    20,
+    27.5
+   ],
+   "legendNote": "Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.",
+   "topic": "deprived-employment",
+   "topicLabel": "Households deprived in the employment dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "Flexible Table Builder, HH_DEPRIVATION_EMPLOYMENT",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-health-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the health and disability dimension (Census 2021, by Data Zone)",
+   "slug": "ni-2021-deprived-health-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInHealth_pct",
+   "ramp": "viridis",
+   "domain": [
+    10.0,
+    82.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHealthDimension",
+    "DeprivedInHealth",
+    "DeprivedInHealth_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the health and disability dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, Flexible Table Builder (Household Deprivation (Health))",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHealthDimension",
+    "label": "households"
+   },
+   "breaks": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "legendNote": "Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities.",
+   "topic": "deprived-health",
+   "topicLabel": "Households deprived in the health and disability dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "Flexible Table Builder, HH_DEPRIVATION_HEALTH",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
+   "id": "ni-2021-deprived-housing-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the housing dimension (Census 2021, by Data Zone)",
+   "slug": "ni-2021-deprived-housing-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2021-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInHousing_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    75.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHousingDimension",
+    "DeprivedInHousing",
+    "DeprivedInHousing_pct"
+   ],
+   "keywords": [
+    "census",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the housing dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2021, Flexible Table Builder (Household Deprivation (Housing))",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHousingDimension",
+    "label": "households"
+   },
+   "breaks": [
+    3,
+    5,
+    7,
+    10,
+    15
+   ],
+   "legendNote": "The home is overcrowded or has no central heating; in 2011, also if it was in a shared dwelling.",
+   "topic": "deprived-housing",
+   "topicLabel": "Households deprived in the housing dimension",
+   "theme": "housing",
+   "year": 2021,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "Flexible Table Builder, HH_DEPRIVATION_HOUSING",
+   "unit": "percent",
+   "hidden": true
+  },
+  {
    "id": "ni-2021-born-in-ni-dz",
    "type": "data-entry",
    "name": "Born in Northern Ireland (Census 2021, by Data Zone)",
@@ -34022,6 +34341,394 @@
    "unit": "count"
   },
   {
+   "id": "ni-2011-deprived-any-dz",
+   "type": "data-entry",
+   "name": "Households deprived in one or more dimensions (Census 2011, by Data Zone)",
+   "slug": "ni-2011-deprived-any-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInAny_pct",
+   "ramp": "viridis",
+   "domain": [
+    13.0,
+    95.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByDeprivation",
+    "DeprivedInAny",
+    "DeprivedInAny_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "households deprived in one or more dimensions",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0624NI (Household Deprivation)",
+    "url": "https://www.nisra.gov.uk/publications/ct0624ni-household-deprivation",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByDeprivation",
+    "label": "households"
+   },
+   "breaks": [
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "legendNote": "The dimensions are education, employment, health and disability, and housing. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "deprived-any",
+   "topicLabel": "Households deprived in one or more dimensions",
+   "theme": "housing",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0624NI",
+   "unit": "percent",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-deprived-education-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the education dimension (Census 2011, by Data Zone)",
+   "slug": "ni-2011-deprived-education-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEducation_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    76.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEducationDimension",
+    "DeprivedInEducation",
+    "DeprivedInEducation_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "households deprived in the education dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0625NI (Household Deprivation in the Education Dimension)",
+    "url": "https://www.nisra.gov.uk/publications/ct0625ni-household-deprivation-education-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEducationDimension",
+    "label": "households"
+   },
+   "breaks": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "legendNote": "No one has at least level 2 education, and no one aged 16 to 18 is a full-time student. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "deprived-education",
+   "topicLabel": "Households deprived in the education dimension",
+   "theme": "housing",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0625NI",
+   "unit": "percent",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-deprived-employment-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the employment dimension (Census 2011, by Data Zone)",
+   "slug": "ni-2011-deprived-employment-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEmployment_pct",
+   "ramp": "viridis",
+   "domain": [
+    1.0,
+    53.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByEmploymentDimension",
+    "DeprivedInEmployment",
+    "DeprivedInEmployment_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "households deprived in the employment dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0626NI (Household Deprivation in the Employment Dimension)",
+    "url": "https://www.nisra.gov.uk/publications/ct0626ni-household-deprivation-employment-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByEmploymentDimension",
+    "label": "households"
+   },
+   "breaks": [
+    9,
+    13,
+    16,
+    20,
+    27.5
+   ],
+   "legendNote": "Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "deprived-employment",
+   "topicLabel": "Households deprived in the employment dimension",
+   "theme": "housing",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0626NI",
+   "unit": "percent",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-deprived-health-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the health and disability dimension (Census 2011, by Data Zone)",
+   "slug": "ni-2011-deprived-health-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInHealth_pct",
+   "ramp": "viridis",
+   "domain": [
+    5.0,
+    84.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHealthDimension",
+    "DeprivedInHealth",
+    "DeprivedInHealth_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "households deprived in the health and disability dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0627NI (Household Deprivation in the Health and Disability Dimension)",
+    "url": "https://www.nisra.gov.uk/publications/ct0627ni-household-deprivation-health-and-disability-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHealthDimension",
+    "label": "households"
+   },
+   "breaks": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "legendNote": "Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "deprived-health",
+   "topicLabel": "Households deprived in the health and disability dimension",
+   "theme": "housing",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0627NI",
+   "unit": "percent",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-deprived-housing-dz",
+   "type": "data-entry",
+   "name": "Households deprived in the housing dimension (Census 2011, by Data Zone)",
+   "slug": "ni-2011-deprived-housing-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-deprivation-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInHousing_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    62.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "HouseholdsByHousingDimension",
+    "DeprivedInHousing",
+    "DeprivedInHousing_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "households deprived in the housing dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0628NI (Household Deprivation in the Housing Dimension)",
+    "url": "https://www.nisra.gov.uk/publications/ct0628ni-household-deprivation-housing-dimension",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "HouseholdsByHousingDimension",
+    "label": "households"
+   },
+   "breaks": [
+    3,
+    5,
+    7,
+    10,
+    15
+   ],
+   "legendNote": "The home is overcrowded or has no central heating; in 2011, also if it was in a shared dwelling. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "deprived-housing",
+   "topicLabel": "Households deprived in the housing dimension",
+   "theme": "housing",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0628NI",
+   "unit": "percent",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-minority-ethnic-dz",
+   "type": "data-entry",
+   "name": "Minority ethnic groups (Census 2011, by Data Zone)",
+   "slug": "ni-2011-minority-ethnic-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-identity-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "MinorityEthnic_pct",
+   "ramp": "viridis",
+   "domain": [
+    0.0,
+    47.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "ResidentsByEthnicGroup",
+    "MinorityEthnic",
+    "MinorityEthnic_pct"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "nisra",
+    "data",
+    "minority ethnic groups",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, commissioned table CT0620NI (Ethnic group)",
+    "url": "https://www.nisra.gov.uk/publications/ct0620ni-ethnic-group",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "denominator": {
+    "column": "ResidentsByEthnicGroup",
+    "label": "usual residents"
+   },
+   "breaks": [
+    0.2,
+    0.5,
+    1,
+    2,
+    5
+   ],
+   "legendNote": "Every group but White. Includes Irish Travellers. NISRA matched the 2011 answers to the groups of 2021; the match may not be exact. NISRA’s 2011 count inside the 2021 Data Zones.",
+   "topic": "minority-ethnic",
+   "topicLabel": "Minority ethnic groups",
+   "theme": "ethnicity",
+   "year": 2011,
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0620NI",
+   "unit": "percent",
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
    "id": "ni-2001-population-lgd",
    "type": "data-entry",
    "name": "Usual resident population (Census 2001, by LGD)",
@@ -51217,6 +51924,257 @@
    "table": "CT0609NI and MS-E01",
    "unit": "change",
    "noFigureNote": "No rate of change where the 2011 count is 0."
+  },
+  {
+   "id": "ni-2011-2021-deprived-education-change-dz",
+   "type": "data-entry",
+   "name": "Change: households deprived in the education dimension (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-deprived-education-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEducation_change",
+   "ramp": "change",
+   "domain": [
+    -31.0,
+    14.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "DeprivedInEducation_2011_pct",
+    "DeprivedInEducation_2021_pct",
+    "DeprivedInEducation_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the education dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0625NI, and Census 2021, Flexible Table Builder, HH_DEPRIVATION_EDUCATION",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "legendNote": "Percentage points. No one has at least level 2 education, and no one aged 16 to 18 is a full-time student.",
+   "valueLabel": "Percentage points",
+   "topic": "deprived-education-change",
+   "topicLabel": "Change: households deprived in the education dimension",
+   "theme": "housing",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0625NI and Flexible Table Builder, HH_DEPRIVATION_EDUCATION",
+   "unit": "change",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-2021-deprived-employment-change-dz",
+   "type": "data-entry",
+   "name": "Change: households deprived in the employment dimension (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-deprived-employment-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInEmployment_change",
+   "ramp": "change",
+   "domain": [
+    -24.0,
+    15.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "DeprivedInEmployment_2011_pct",
+    "DeprivedInEmployment_2021_pct",
+    "DeprivedInEmployment_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the employment dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0626NI, and Census 2021, Flexible Table Builder, HH_DEPRIVATION_EMPLOYMENT",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -5,
+    -2.5,
+    0,
+    2.5,
+    5
+   ],
+   "legendNote": "Percentage points. Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.",
+   "valueLabel": "Percentage points",
+   "topic": "deprived-employment-change",
+   "topicLabel": "Change: households deprived in the employment dimension",
+   "theme": "housing",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0626NI and Flexible Table Builder, HH_DEPRIVATION_EMPLOYMENT",
+   "unit": "change",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-2021-deprived-health-change-dz",
+   "type": "data-entry",
+   "name": "Change: households deprived in the health and disability dimension (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-deprived-health-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "DeprivedInHealth_change",
+   "ramp": "change",
+   "domain": [
+    -24.0,
+    39.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "DeprivedInHealth_2011_pct",
+    "DeprivedInHealth_2021_pct",
+    "DeprivedInHealth_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "households deprived in the health and disability dimension",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0627NI, and Census 2021, Flexible Table Builder, HH_DEPRIVATION_HEALTH",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -10,
+    -5,
+    0,
+    5,
+    10
+   ],
+   "legendNote": "Percentage points. Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities.",
+   "valueLabel": "Percentage points",
+   "topic": "deprived-health-change",
+   "topicLabel": "Change: households deprived in the health and disability dimension",
+   "theme": "housing",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0627NI and Flexible Table Builder, HH_DEPRIVATION_HEALTH",
+   "unit": "change",
+   "hidden": true,
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
+  },
+  {
+   "id": "ni-2011-2021-minority-ethnic-change-dz",
+   "type": "data-entry",
+   "name": "Change: minority ethnic groups (2011–2021, by Data Zone)",
+   "slug": "ni-2011-2021-minority-ethnic-change-dz",
+   "category": "data-population",
+   "description": "",
+   "geography": "dz-2021",
+   "csv": "data/census/derived/ni-2011-2021-change-2026-12-16-dz.csv",
+   "joinKey": "DZ2021_cd",
+   "csvKeyColumn": "GeographyCode",
+   "valueColumn": "MinorityEthnic_change",
+   "ramp": "change",
+   "domain": [
+    -15.0,
+    44.0
+   ],
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "MinorityEthnic_2011_pct",
+    "MinorityEthnic_2021_pct",
+    "MinorityEthnic_change"
+   ],
+   "keywords": [
+    "census",
+    "2011",
+    "2021",
+    "nisra",
+    "data",
+    "minority ethnic groups",
+    "data zone"
+   ],
+   "source": {
+    "title": "NISRA Census 2011, CT0620NI, and Census 2021, Flexible Table Builder, ETHNIC_GROUP_AGG5",
+    "url": "https://build.nisra.gov.uk/en/",
+    "licence": {
+     "name": "Open Government Licence v3.0",
+     "short": "OGL v3.0",
+     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+   },
+   "breaks": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "legendNote": "Percentage points. Every group but White. Includes Irish Travellers. NISRA matched the 2011 answers to the groups of 2021; the match may not be exact.",
+   "valueLabel": "Percentage points",
+   "topic": "minority-ethnic-change",
+   "topicLabel": "Change: minority ethnic groups",
+   "theme": "ethnicity",
+   "period": "2011–2021",
+   "areaType": "Data Zone 2021",
+   "jurisdiction": "ni",
+   "provider": "NISRA",
+   "table": "CT0620NI and Flexible Table Builder, ETHNIC_GROUP_AGG5",
+   "unit": "change",
+   "noFigureNote": "Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure."
   },
   {
    "id": "ni-2001-2021-population-change-lgd",

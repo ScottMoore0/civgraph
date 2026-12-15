@@ -3,6 +3,7 @@
   python -P scripts/ingest/census/build_ni_stats.py            (from the repository root)
       data/census/derived/ni-<census>-<file>-<area>.csv        counts, totals and percentages (not in git; served from R2)
       data/census/derived/ni-<period>-change-<area>.csv        changes between censuses
+      (the maps added on 15 Dec 2026 are in files of their own, -2026-12-16- before the area)
       data/database/data-entries/ni.json                       one entry a map
       scripts/ingest/census/ni-stats-checks.json               each CSV's rows, hash, sums and NISRA's own totals
   python -P scripts/ingest/census/build_ni_stats.py --values FILE
@@ -26,7 +27,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ni_stats_sources import (COMMISSIONED_TABLES, LATER_TABLES, commissioned, flexible_table, key_statistics,  # noqa: E402
                               later_table, later_title, main_statistics, table_title, variable_title)
-from ni_stats_topics import TOPICS  # noqa: E402
+from ni_stats_commissioned import CHANGES, NOTES, NO_FIGURE_DZ, TABLES, commissioned_map, commissioned_title  # noqa: E402
+from ni_stats_topics import AWAITING_PLACE, TOPICS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DERIVED = 'data/census/derived'
@@ -70,7 +72,10 @@ LATER_RELIGION = {'religion-catholic': '^Catholic$', 'religion-presbyterian': '^
 LATER_NOTES = {'sdz': 'NISRA’s 2011 count inside the 2021 Super Data Zones.', 'dz': 'NISRA’s 2011 count inside the 2021 Data Zones.',
                'ward': 'NISRA’s 2011 count inside the 2014 wards.'}
 # Counts NISRA made for the boundaries themselves, not fitted to them: never marked as estimates.
-EXACT_KINDS = ('exact', 'ct')
+EXACT_KINDS = ('exact', 'ct', 'commissioned')
+# A CSV on R2 is never overwritten, so the maps added later go in files with the date of their batch.
+BATCH = '2026-12-16'
+BATCH_FILES = ('deprivation',)
 ESTIMATES = {
     (2001, 'lgd'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
     (2001, 'dea'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
@@ -193,6 +198,9 @@ def exact_wards_2021():
 
 def figures(topic, year, area):
     """{'n', 'd', 'table', 'kind'} for a topic in a census at an area type ('ni' too), or None if NISRA has none."""
+    added = commissioned_map(topic, year, area)
+    if added:
+        return added
     source = topic['sources'].get(year)
     if source is None:
         return None
@@ -217,6 +225,8 @@ def figures(topic, year, area):
         dataset, variable, codes = wanted
         frame = flexible_table(dataset, variable, area)
         return {'n': frame[codes.split()].sum(axis=1), 'd': frame.sum(axis=1), 'table': f'Flexible Table Builder, {variable}', 'kind': 'ftb'}
+    if 'ms' not in source:
+        return None
     found = from_tables(lambda table: main_statistics(table, area), source['ms'])
     return {'n': found[0], 'd': found[1], 'table': f"MS-{source['ms']['t'].upper()}", 'kind': 'ms'}
 
@@ -232,6 +242,11 @@ def percent(found):
 
 def base_column(topic, found):
     return 'Population' if found['kind'] == 'exact' and topic['base'] else topic['base']
+
+
+def batch(topic, *found):
+    """'-2026-12-16' where a map belongs in the files of that batch, else ''."""
+    return f'-{BATCH}' if topic['file'] in BATCH_FILES or any(f['kind'] == 'commissioned' for f in found) else ''
 
 
 def start(year, area):
@@ -265,8 +280,10 @@ def write(frame, name):
 
 
 def national(topic, year, part):
-    """NISRA's own Northern Ireland figure for a count."""
+    """NISRA's own Northern Ireland figure for a count (None if it has published none here)."""
     found = figures(topic, year, 'ni')
+    if found is None:
+        return None
     value = found[part].iloc[0]
     return None if pd.isna(value) else int(value)
 
@@ -290,6 +307,9 @@ def source_of(topic, year, found):
         phase = PHASES.get(number) or PHASES[number[0]]
         return {'title': f'NISRA Census 2021, Main Statistics Phase {phase}, {table} ({table_title(2021, number)})',
                 'url': f'{SITE}publications/census-2021-main-statistics-for-northern-ireland-phase-{phase}', 'licence': LICENCE}
+    if found['kind'] == 'commissioned':
+        return {'title': f'NISRA Census {year}, commissioned table {table} ({commissioned_title(table)})',
+                'url': f'{SITE}publications/{TABLES[table][1]}', 'licence': LICENCE}
     if found['kind'] == 'ct':
         return {'title': f'NISRA Census {year}, commissioned table {table} ({later_title(table)})',
                 'url': f'{SITE}publications/{LATER_TABLES[table][1]}', 'licence': LICENCE}
@@ -343,6 +363,8 @@ def entry(topic, when, area, csv, value, columns, values, found_source, table, l
     out.update({'areaType': area_type, 'jurisdiction': 'ni', 'provider': 'NISRA', 'table': table, 'unit': 'change' if change else topic['unit']})
     if estimate:
         out['estimate'] = True
+    if topic['slug'] in AWAITING_PLACE:
+        out['hidden'] = True
     return out
 
 
@@ -411,7 +433,7 @@ def build(limits):
                 if found is None:
                     continue
                 file, column = topic['file'], topic['column']
-                csv = f'ni-{year}-{file}-{area}'
+                csv = f"ni-{year}-{file}{batch(topic, found)}-{area}"
                 frame = frames.setdefault(csv, start(year, area))
                 total = sums.setdefault(csv, {})
                 if topic['unit'] == 'percent':
@@ -434,10 +456,12 @@ def build(limits):
                 if (topic['slug'], year, AREAS[area][1]) in published:
                     continue
                 estimate = ESTIMATES.get((year, area)) if found['kind'] not in EXACT_KINDS else None
-                inside = LATER_NOTES[area] if found['kind'] == 'ct' else None
-                notes = [note for note in (topic['notes'].get((year, area), topic['notes'].get(year)), inside, estimate) if note]
+                inside = LATER_NOTES.get(area) if found['kind'] in ('ct', 'commissioned') and year == 2011 else None
+                notes = [note for note in (topic['notes'].get((year, area), topic['notes'].get(year)), NOTES.get((topic['slug'], year, area)), inside, estimate) if note]
                 entries.append(entry(topic, year, area, f'{DERIVED}/{csv}.csv', value, columns, values, source_of(topic, year, found),
                                      found['table'], shared, bool(estimate), notes, denominator))
+                if found['kind'] == 'commissioned' and area == 'dz' and values.isna().any():
+                    entries[-1]['noFigureNote'] = NO_FIGURE_DZ
             for csv, frame in frames.items():
                 path, facts = write(frame, csv)
                 checks[path] = {**facts, 'sums': sums[csv]}
@@ -445,13 +469,14 @@ def build(limits):
     for period, areas in CHANGE_AREAS.items():
         before = int(period[:4])
         for area in areas:
-            csv = f"ni-{period.replace('–', '-')}-change-{area}"
-            frame = start(before if area == 'ward1993' else 2021, area)
+            frames = {}
             for topic in TOPICS:
                 found = change_figures(topic, period, area) if period in topic['match'] else None
                 if found is None:
                     continue
                 values, columns, value, pair = found
+                csv = f"ni-{period.replace('–', '-')}-change{batch(topic, *pair)}-{area}"
+                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area))
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)
@@ -460,6 +485,7 @@ def build(limits):
                 estimate = bool(ends)
                 notes = ['Percentage points.'] if topic['unit'] == 'percent' else []
                 notes += [topic['notes'][year] for year in (before,) if topic['notes'].get(year)]
+                notes += [NOTES[(topic['slug'], before, area)]] if (topic['slug'], before, area) in NOTES else []
                 notes += ends
                 tables = ' and '.join(dict.fromkeys(f['table'] for f in pair))
                 title = f"NISRA Census {period[:4]}, {pair[0]['table']}, and Census {period[-4:]}, {pair[1]['table']}"
@@ -467,8 +493,11 @@ def build(limits):
                 entries.append(entry(topic, period, area, f'{DERIVED}/{csv}.csv', value, ['Geography', *columns], values, source, tables, shared, estimate, notes))
                 if topic['unit'] == 'count' and values.isna().any():
                     entries[-1]['noFigureNote'] = f'No rate of change where the {before} count is 0.'
-            path, facts = write(frame, csv)
-            checks[path] = {**facts, 'sums': {}}
+                if pair[0]['kind'] == 'commissioned' and area == 'dz' and values.isna().any():
+                    entries[-1]['noFigureNote'] = NO_FIGURE_DZ
+            for csv, frame in frames.items():
+                path, facts = write(frame, csv)
+                checks[path] = {**facts, 'sums': {}}
     return entries, checks, pools, wanted
 
 

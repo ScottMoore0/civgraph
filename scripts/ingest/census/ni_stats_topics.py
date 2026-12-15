@@ -9,7 +9,8 @@ variable and category codes (DEAs, Super Data Zones, Data Zones; `dz` where NISR
 variable for Data Zones, or None).
 
 `match` lists the pairs of censuses that asked the same question of the same people: those, and only
-those, may have a change map. `notes` are shown with the legend.
+those, may have a change map. `notes` are shown with the legend. A topic may also have maps from NISRA's
+commissioned tables (ni_stats_commissioned.py), and some have no others.
 """
 
 MATCH_ALL = ('2001–2011', '2011–2021', '2001–2021')
@@ -48,6 +49,11 @@ Q_CARE = ('Question 22: "Do you look after, or give any help or support to, anyo
 Q_LIMITED = ('Question 20: "Are your day-to-day activities limited because of a health problem or disability which has lasted, or '
              'is expected to last, at least 12 months?"')
 
+# Topics with no natural place in the statistics list (Phelim Birch's arrangement). Their maps are built but
+# hidden until the owner says where each goes; then take the topic out of this set and give its row a place in
+# data/catalogue/catalogue.source.json.
+AWAITING_PLACE = {'deprived-any', 'deprived-education', 'deprived-employment', 'deprived-health', 'deprived-housing'}
+
 # One table behind several topics: the CSV file it goes in, its total's column, and what the total is.
 BASES = {
     'sex': ('population', 'ResidentsBySex', RESIDENTS),
@@ -59,6 +65,11 @@ BASES = {
     'spaces': ('households', 'HouseholdSpaces', 'household spaces'),
     'heating': ('households', 'HouseholdsByHeating', 'households'),
     'cars': ('households', 'HouseholdsByCars', 'households'),
+    'deprivation': ('deprivation', 'HouseholdsByDeprivation', 'households'),
+    'deprivation-education': ('deprivation', 'HouseholdsByEducationDimension', 'households'),
+    'deprivation-employment': ('deprivation', 'HouseholdsByEmploymentDimension', 'households'),
+    'deprivation-health': ('deprivation', 'HouseholdsByHealthDimension', 'households'),
+    'deprivation-housing': ('deprivation', 'HouseholdsByHousingDimension', 'households'),
     'birthplace': ('identity', 'ResidentsByBirthplace', RESIDENTS),
     'identity': ('identity', 'ResidentsByIdentity', RESIDENTS),
     'passport': ('identity', 'ResidentsByPassport', RESIDENTS),
@@ -99,6 +110,15 @@ def figure(slug, label, theme, unit, file, column, sources, match=(), notes=None
 
 def every_year(note, years=ALL_YEARS):
     return {year: note for year in years}
+
+
+
+DIMENSIONS = 'The dimensions are education, employment, health and disability, and housing.'
+
+
+def deprived(slug, label, base, column, variable, codes, match, notes):
+    """Households deprived in a dimension: the 2021 Data Zones from the Flexible Table Builder."""
+    return share(slug, label, 'housing', base, column, {2021: {'dz': ('HOUSEHOLD', variable, codes)}}, match, every_year(notes, (2011, 2021)))
 
 
 def travel(slug, label, column, now, then):
@@ -200,6 +220,19 @@ TOPICS = [
         2011: {'t': 'ks405ni', 'n': ['^No cars or vans in household$']},
         2001: {'t': 'ks17', 'n': ['^No cars or vans$']}}, MATCH_ALL,
         question='Question H13: "In total, how many cars or vans are owned, or available for use, by members of this household?"'),
+
+    # Household deprivation, by NISRA's four dimensions. 2011 is from commissioned tables only.
+    deprived('deprived-any', 'Households deprived in one or more dimensions', 'deprivation', 'DeprivedInAny', 'HH_DEPRIVATION', '2 3 4 5', (), DIMENSIONS),
+    deprived('deprived-education', 'Households deprived in the education dimension', 'deprivation-education', 'DeprivedInEducation',
+             'HH_DEPRIVATION_EDUCATION', '1', SINCE_2011, 'No one has at least level 2 education, and no one aged 16 to 18 is a full-time student.'),
+    deprived('deprived-employment', 'Households deprived in the employment dimension', 'deprivation-employment', 'DeprivedInEmployment',
+             'HH_DEPRIVATION_EMPLOYMENT', '1', SINCE_2011,
+             'Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.'),
+    deprived('deprived-health', 'Households deprived in the health and disability dimension', 'deprivation-health', 'DeprivedInHealth',
+             'HH_DEPRIVATION_HEALTH', '1', SINCE_2011,
+             'Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities.'),
+    deprived('deprived-housing', 'Households deprived in the housing dimension', 'deprivation-housing', 'DeprivedInHousing',
+             'HH_DEPRIVATION_HOUSING', '1', (), 'The home is overcrowded or has no central heating; in 2011, also if it was in a shared dwelling.'),
 
     # Birthplace, identity, ethnic group
     share('born-in-ni', 'Born in Northern Ireland', 'birthplace', 'birthplace', 'BornInNorthernIreland', {

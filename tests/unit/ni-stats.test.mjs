@@ -54,6 +54,13 @@ test('the areas add up to NISRA\'s figure for Northern Ireland', () => {
     for (const [column, [sum, national]] of Object.entries(sums)) {
       // Data Zones have owner-occupied homes only with shared ownership (0.9% of households).
       if (year === '2021' && area === 'dz' && column === 'OwnerOccupied') continue;
+      // No figure for Northern Ireland is held for the household deprivation counts.
+      if (file.includes('-deprivation-') && national === null) continue;
+      // The commissioned 2011 Data Zone tables leave out the 92 Data Zones with fewer than 200 residents.
+      if (year === '2011' && area === 'dz' && file.includes('-2026-12-16-')) {
+        assert.ok(sum < national && sum > national * 0.985, `${file} ${column}: ${sum} of ${national}`);
+        continue;
+      }
       // 2011 is exact. NISRA adjusts small counts in 2001 and perturbs every 2021 count.
       const allowed = year === '2011' ? 0 : Math.max(150, national * 0.0005);
       assert.ok(Math.abs(sum - national) <= allowed, `${file} ${column}: ${sum}, not ${national}`);
@@ -103,4 +110,13 @@ test('the CSVs on this machine are the recorded ones, and have every column thei
     headers.set(file, new Set(lines[0].split(',')));
   }
   for (const e of entries) for (const column of [...e.tableColumns, e.csvKeyColumn, e.valueColumn]) assert.ok(headers.get(e.csv).has(column), `${e.id}: ${column}`);
+});
+
+test('the commissioned 2011 Data Zone maps say why 92 Data Zones have no figure, and the topics with no place yet are hidden', () => {
+  const dz = entries.filter((e) => e.csv.includes('-2026-12-16-dz') && (e.year === 2011 || e.period));
+  assert.ok(dz.length >= 10);
+  for (const e of dz) assert.match(e.noFigureNote, /fewer than 200 usual residents in 2011/, e.id);
+  // The overall measure and housing were not defined alike in the two censuses.
+  for (const topic of ['deprived-any', 'deprived-housing']) assert.equal(entries.some((e) => e.topic === `${topic}-change`), false, topic);
+  for (const e of entries) assert.equal(e.hidden === true, /^(deprived-|low-paying|married|crowded)/.test(e.topic), e.id);
 });
