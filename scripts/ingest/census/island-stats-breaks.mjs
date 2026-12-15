@@ -10,7 +10,7 @@ import { fittedLimits } from '@civgraph/map/statistic-classes.mjs';
 /** @type {Record<string, { unit: string, values: number[] }>} */
 const pools = JSON.parse(readFileSync(String(process.argv[2]), 'utf8'));
 /** Limits set by hand, where the fitted ones are uneven or (density) lump all the countryside together.
- * @type {{ key: string, limits?: Record<string, number[]> }[]} */
+ * @type {{ topics: { key: string, limits?: Record<string, number[]> }[] }} */
 const { topics } = JSON.parse(readFileSync(new URL('island-stats-topics.json', import.meta.url), 'utf8'));
 const lines = Object.entries(pools).map(([key, { unit, values }]) => {
   const [topic, size] = key.split('|');

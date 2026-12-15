@@ -111,7 +111,7 @@
         "asserts": ["architecture-baseline-empty:C11", "measure-zero:configs-without:noUncheckedIndexedAccess", "measure-zero:configs-without:noPropertyAccessFromIndexSignature"]
       },
       "ratchets": [
-        { "measure": "code-files-outside-type-projects", "value": 7, "note": "tracked code files (not tests, docs, data or codeFilesExclude) that no type-check config or package project compiles, as a root or an import (streams T2a and T2b). The 15 Dec audit counted 35: it left out the retired-app kill switch sw.js beside the map metadata, a byte-identical twin of the retired test app's sw.js" },
+        { "measure": "code-files-outside-type-projects", "value": 2, "note": "tracked code files (not tests, docs, data or codeFilesExclude) that no type-check config or package project compiles, as a root or an import (streams T2a and T2b, finished 16 Dec 2026). The 2 left are the retired apps' kill switch and its copy (site/test2/sw.js, render/sw.js): their bytes are pinned, so they cannot take JSDoc types. The 15 Dec audit counted 35: it left out the retired-app kill switch sw.js beside the map metadata, a byte-identical twin of the retired test app's sw.js" },
         { "measure": "lint-warnings", "value": 40, "note": "ESLint warnings in tracked files; `npm run lint` passes with warnings and lint:strict is not in check (stream T6). The 15 Dec audit counted 44: 3 were in untracked dist/ build output and 1 in the gitignored site/app/js/" }
       ]
     },

@@ -1,6 +1,5 @@
 {
-  "//": "The strict intake type check (npm run check:types:intake): the intake CLI and its libraries (scripts/intake), every ingest script and plugin (scripts/ingest), and the top of packages/intake/src. Since 15 Dec 2026 (stream w55-rf-t2a) the include list names whole folders, not files, so a new ingest or intake script is checked without being listed (the file-by-file list had left 9 ingest scripts and the 3 intake CLI scripts in no config). Every file the old list named is still checked; ingest-typecheck.test.mjs holds the files the config resolves to.",
-  "//exclude": "Ingest scripts not typed yet: the refactor audit of 15 Dec 2026 reserved them for stream T2b, which types them after the wave-55 data streams (persons, NISRA, statistics) land. ingest-typecheck.test.mjs names each with its reason, and the list may only shrink.",
+  "//": "The strict intake type check (npm run check:types:intake): the intake CLI and its libraries (scripts/intake), every ingest script and plugin (scripts/ingest), and the top of packages/intake/src. Since 15 Dec 2026 (stream w55-rf-t2a) the include list names whole folders, not files, so a new ingest or intake script is checked without being listed (the file-by-file list had left 9 ingest scripts and the 3 intake CLI scripts in no config). Every file the old list named is still checked; ingest-typecheck.test.mjs holds the files the config resolves to. Nothing under these folders is excluded since 16 Dec 2026 (stream w56-refactor, T2b).",
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
@@ -27,11 +26,5 @@
     "checks/*.mjs",
     "../ingest/**/*.mjs",
     "../../packages/intake/src/*.mjs"
-  ],
-  "exclude": [
-    "../ingest/persons/verify-person-redirects.mjs",
-    "../ingest/census/island-stats-breaks.mjs",
-    "../ingest/census/ni-stats-breaks.mjs",
-    "../ingest/statistics/read-area-keys.mjs"
   ]
 }
