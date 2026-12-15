@@ -81,7 +81,8 @@
     "w52-housing-limerick-2026-12-10": "The Mayor of Limerick election of 7 June 2024 compared figure by figure with the Department of Housing, Local Government and Heritage's results volume and spreadsheet (open data portal, CC BY-SA 4.0; listed on data.gov.ie as 2924-limerick-mayoral-election-results): every count agrees; the electorate, which was not on file, is added from it. Owner approval of 10 Dec 2026, stream w52-housing-elections.",
     "w53-held-fixes-2026-12-12": "Held figures and labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026), settled against the official results volumes and ARK Northern Ireland Elections (stream w53-res-held) and approved by the owner on 12 Dec 2026 (\"Proved ones\"): the Aontacht \u00c9ireann candidates of the February 1973 D\u00e1il election and Des Foley (non-party), Bernard Markey (Fine Gael, Louth 1989), and the two unofficial Ulster Unionists of the 1998 Assembly election (William Wright, North Antrim; John Beattie, Strangford). The uncontested Ards East area of the 2001 council elections is a contest file of its own (local-government/2001-06-07/ards-east.json), cited in web-checked-sources.json. Facts and citations only.",
     "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only.",
-    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only."
+    "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
+    "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only."
   },
   "records": [
     {
@@ -51562,7 +51563,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=362&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held only 1 candidate, without first-preference votes for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 11259, and 5 elected for 5 seats.",
+      "reason": "Civgraph held only 1 candidate, without first-preference votes for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 11259, and 5 elected for 5 seats. Breand\u00e1n Mac Gearailt stood without a party in 1985 (w55-persons, 15 Dec 2026): the Department's results book prints him with no party designation (p. 76), and with this change Civgraph's Fianna F\u00e1il seat total for 1985 is 437, as two journal articles give.",
       "category": "gap-fill",
       "operations": [
         {
@@ -51683,7 +51684,33 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 11365
+        },
+        {
+          "op": "candidate",
+          "name": "Breandan MacGearailt",
+          "set": {
+            "party": "Independent"
+          }
         }
+      ],
+      "additionalSources": [
+        {
+          "title": "Department of the Environment, Local Elections 1985, p. 76 (Kerry County Council, Mid-Kerry LEA): MacGEARAILT, Breand\u00e1n, printed without a party, elected on the seventh count",
+          "publisher": "Department of the Environment (official publication; data.gov.ie)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=86",
+          "kind": "official",
+          "accessed": "2026-12-15"
+        },
+        {
+          "title": "Aodh Quinlivan and Liam Weeks, 'The 2009 Local Elections in the Republic of Ireland', Irish Political Studies 25(2) (2010), pp. 315-324, at p. 318, and Rona Fitzgerald, 'The 1991 local government elections in the republic of Ireland', Irish Political Studies 7(1) (1992), pp. 99-104, at p. 100: Fianna F\u00e1il won 437 seats in 1985",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907181003703607",
+          "kind": "academic",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "alsoBatches": [
+        "w55-persons-2026-12-15"
       ]
     },
     {
@@ -452599,6 +452626,42 @@
           "set": {
             "Party_Name": "Independent Unionist"
           }
+        }
+      ]
+    },
+    {
+      "batch": "w55-persons-2026-12-15",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/2009-06-05/south.json",
+      "source": {
+        "title": "European Parliament Election, 5 June 2009: Election Results and Transfer of Votes, South constituency (Total Electorate 802,696; total poll 509,963; valid poll 498,127; quota 124,532), and the summary tables 'Election Results 2009' and 'Comparison 1979-2009' (South 802,696; State 3,199,289)",
+        "publisher": "Department of the Environment, Heritage and Local Government (official publication; data.gov.ie dataset '2009 European Parliament election results', Department of Housing, Local Government and Heritage)",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/3d0d64c7-bf99-4386-8d18-bd34e41ad455/resource/e94b736e-6861-4283-9bbb-73bc2b5dfe8f/download/european-parliament-election-results-2009.pdf",
+        "kind": "official",
+        "accessed": "2026-12-15"
+      },
+      "additionalSources": [
+        {
+          "title": "Eimear O'Leary, 'Republic of Ireland 2009', Irish Political Studies 25(2) (2010), pp. 155-226, at p. 168 (South electorate 802,696; State 3,199,289) (doi:10.1080/07907181003703565)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907181003703565",
+          "kind": "academic",
+          "accessed": "2026-12-15"
+        },
+        {
+          "title": "Stephen Quinlan, 'The 2009 European Parliament Election in Ireland', Irish Political Studies 25(2) (2010), pp. 289-301, at p. 296 (State electorate 3,199,289) (doi:10.1080/07907181003703581)",
+          "publisher": "Irish Political Studies (Taylor & Francis)",
+          "url": "https://doi.org/10.1080/07907181003703581",
+          "kind": "academic",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "reason": "The electorate of the South constituency was 802,696, as the Department's official results print; the 861,727 imported from ElectionsIreland.org matches no official figure. The valid poll (498,127) and quota (124,532) are unchanged. With this change Civgraph's electorate for the election is 3,199,289, as the official summary gives.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 802696
         }
       ]
     }

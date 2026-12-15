@@ -299972,29 +299972,42 @@
    "personId": 109587,
    "displayName": "Jimmy Miley",
    "aliases": [
-    "Jimmy Miley"
+    "James Miley",
+    "Jimmy Miley",
+    "Jim Miley"
    ],
    "matchKeys": [
+    "james miley",
+    "jim miley",
     "jimmy miley"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:2986"
+    "ei:2986",
+    "ie:16442"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1969,
-   "lastYear": 1977,
+   "lastYear": 1985,
    "bodies": [
-    "dail-eireann"
+    "dail-eireann",
+    "ireland-local"
    ],
    "parties": [
     "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:2986)",
-   "provisional": true
+   "provisional": true,
+   "nameKeyedRows": [
+    "jim miley"
+   ],
+   "mergedFrom": [
+    138444,
+    173756
+   ]
   },
   {
    "id": "p109588",
@@ -534835,16 +534848,19 @@
    "personId": 123960,
    "displayName": "Richard Bellew",
    "aliases": [
+    "Richard Montesquieu Bellew",
     "Richard Bellew"
    ],
    "matchKeys": [
-    "richard bellew"
+    "richard bellew",
+    "richard montesquieu bellew"
    ],
    "sourceIds": [
     "Richard Bellew|Liberal",
     "Richard Bellew|Repeal",
     "Richard Bellew|Repeal ( Whig )",
-    "Richard Bellew|Whig"
+    "Richard Bellew|Whig",
+    "Richard Montesquieu Bellew|"
    ],
    "sourcePersonIds": [
     "wikipedia:Richard Bellew"
@@ -534852,9 +534868,9 @@
    "officialPersonIds": [
     "wikidata:Q7324087"
    ],
-   "candidacies": 7,
-   "contests": 7,
-   "firstYear": 1832,
+   "candidacies": 8,
+   "contests": 8,
+   "firstYear": 1830,
    "lastYear": 1859,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -534867,7 +534883,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Richard Bellew)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    125853
+   ]
   },
   {
    "id": "p123961",
@@ -540351,12 +540370,15 @@
    "personId": 124181,
    "displayName": "Pierce Butler",
    "aliases": [
+    "Lt Col. Hon. Pierce Butler",
     "Pierce Butler"
    ],
    "matchKeys": [
+    "lt col hon pierce butler",
     "pierce butler"
    ],
    "sourceIds": [
+    "Lt Col. Hon. Pierce Butler|",
     "Pierce Butler|Repeal",
     "Pierce Butler|Repeal ( Whig )"
    ],
@@ -540366,9 +540388,9 @@
    "officialPersonIds": [
     "wikidata:Q7191778"
    ],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1832,
+   "candidacies": 6,
+   "contests": 6,
+   "firstYear": 1826,
    "lastYear": 1841,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -540379,7 +540401,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Pierce Butler (Kilkenny MP, born 1774))",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    125593
+   ]
   },
   {
    "id": "p124182",
@@ -540474,7 +540499,11 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Richard Bourke, 6th Earl of Mayo)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    900853,
+    901033
+   ]
   },
   {
    "id": "p124186",
@@ -548827,12 +548856,15 @@
    "personId": 124622,
    "displayName": "Herbert Baldwin",
    "aliases": [
+    "Dr Herbert Baldwin",
     "Herbert Baldwin"
    ],
    "matchKeys": [
+    "dr herbert baldwin",
     "herbert baldwin"
    ],
    "sourceIds": [
+    "Dr Herbert Baldwin|",
     "Herbert Baldwin|Repeal",
     "Herbert Baldwin|Repeal ( Whig )"
    ],
@@ -548842,9 +548874,9 @@
    "officialPersonIds": [
     "wikidata:Q16066056"
    ],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1832,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1830,
    "lastYear": 1835,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -548855,7 +548887,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Herbert Baldwin (politician))",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    125734
+   ]
   },
   {
    "id": "p124624",
@@ -550544,19 +550579,24 @@
    "personId": 124719,
    "displayName": "John Boyle",
    "aliases": [
+    "Hon. John Boyle",
     "John Boyle"
    ],
    "matchKeys": [
+    "hon john boyle",
     "john boyle"
    ],
    "sourceIds": [
+    "Hon. John Boyle|",
     "John Boyle|Whig"
    ],
-   "sourcePersonIds": [],
+   "sourcePersonIds": [
+    "wikipedia:John Boyle (MP)"
+   ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1832,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1827,
    "lastYear": 1832,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -550567,7 +550607,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    126028
+   ]
   },
   {
    "id": "p124721",
@@ -560386,21 +560429,24 @@
    "personId": 125387,
    "displayName": "Rt Hon. Sir John Newport, bt",
    "aliases": [
-    "Rt Hon. Sir John Newport, bt"
+    "Rt Hon. Sir John Newport, bt",
+    "Sir John Newport, bt"
    ],
    "matchKeys": [
-    "rt hon sir john newport bt"
+    "rt hon sir john newport bt",
+    "sir john newport bt"
    ],
    "sourceIds": [
-    "Rt Hon. Sir John Newport, bt|"
+    "Rt Hon. Sir John Newport, bt|",
+    "Sir John Newport, bt|"
    ],
    "sourcePersonIds": [
     "wikipedia:Sir John Newport, 1st Baronet"
    ],
    "officialPersonIds": [],
-   "candidacies": 8,
-   "contests": 8,
-   "firstYear": 1806,
+   "candidacies": 9,
+   "contests": 9,
+   "firstYear": 1802,
    "lastYear": 1831,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -560408,7 +560454,10 @@
    "parties": [],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Sir John Newport, 1st Baronet)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    125883
+   ]
   },
   {
    "id": "p125388",
@@ -562809,7 +562858,10 @@
    "parties": [],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (hop:1820-1832/member/metge-john-1750-1823)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    900765
+   ]
   },
   {
    "id": "p125512",
@@ -563320,21 +563372,24 @@
    "displayName": "Earl of Yarmouth (Francis Charles Seymour Conway)",
    "aliases": [
     "Earl of Yarmouth (Francis Charles Seymour Conway)",
-    "Earl of Yarmouth (Francis Charles Seymour-Conway)"
+    "Earl of Yarmouth (Francis Charles Seymour-Conway)",
+    "Yarmouth"
    ],
    "matchKeys": [
-    "earl of yarmouth francis charles seymour conway"
+    "earl of yarmouth francis charles seymour conway",
+    "yarmouth"
    ],
    "sourceIds": [
     "Earl of Yarmouth (Francis Charles Seymour Conway)|",
-    "Earl of Yarmouth (Francis Charles Seymour-Conway)|"
+    "Earl of Yarmouth (Francis Charles Seymour-Conway)|",
+    "Yarmouth|"
    ],
    "sourcePersonIds": [
     "wikipedia:Francis Seymour-Conway, 3rd Marquess of Hertford"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1802,
    "lastYear": 1812,
    "bodies": [
@@ -563344,7 +563399,10 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Francis Seymour-Conway, 3rd Marquess of Hertford)",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "mergedFrom": [
+    126238
+   ]
   },
   {
    "id": "p125543",
@@ -564355,33 +564413,6 @@
    "provenance": "keyed on the source's own candidate id (hop:1820-1832/member/rochfort-gustavus-1784-1848)",
    "provisional": true,
    "nameVariants": true
-  },
-  {
-   "id": "p125593",
-   "personId": 125593,
-   "displayName": "Lt Col. Hon. Pierce Butler",
-   "aliases": [
-    "Lt Col. Hon. Pierce Butler"
-   ],
-   "matchKeys": [
-    "lt col hon pierce butler"
-   ],
-   "sourceIds": [
-    "Lt Col. Hon. Pierce Butler|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1826,
-   "lastYear": 1831,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p125594",
@@ -565396,7 +565427,10 @@
    "parties": [],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:James Cuffe (died 1828))",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    900666
+   ]
   },
   {
    "id": "p125652",
@@ -566926,33 +566960,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p125734",
-   "personId": 125734,
-   "displayName": "Dr Herbert Baldwin",
-   "aliases": [
-    "Dr Herbert Baldwin"
-   ],
-   "matchKeys": [
-    "dr herbert baldwin"
-   ],
-   "sourceIds": [
-    "Dr Herbert Baldwin|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1830,
-   "lastYear": 1830,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p125735",
@@ -568914,33 +568921,6 @@
    "provisional": true
   },
   {
-   "id": "p125853",
-   "personId": 125853,
-   "displayName": "Richard Montesquieu Bellew",
-   "aliases": [
-    "Richard Montesquieu Bellew"
-   ],
-   "matchKeys": [
-    "richard montesquieu bellew"
-   ],
-   "sourceIds": [
-    "Richard Montesquieu Bellew|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1830,
-   "lastYear": 1830,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p125854",
    "personId": 125854,
    "displayName": "Richard Pennefather",
@@ -569507,33 +569487,6 @@
    "contests": 1,
    "firstYear": 1806,
    "lastYear": 1806,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p125883",
-   "personId": 125883,
-   "displayName": "Sir John Newport, bt",
-   "aliases": [
-    "Sir John Newport, bt"
-   ],
-   "matchKeys": [
-    "sir john newport bt"
-   ],
-   "sourceIds": [
-    "Sir John Newport, bt|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1802,
-   "lastYear": 1802,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
@@ -571174,35 +571127,6 @@
    "parties": [],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:John Bent (politician))",
-   "provisional": true
-  },
-  {
-   "id": "p126028",
-   "personId": 126028,
-   "displayName": "Hon. John Boyle",
-   "aliases": [
-    "Hon. John Boyle"
-   ],
-   "matchKeys": [
-    "hon john boyle"
-   ],
-   "sourceIds": [
-    "Hon. John Boyle|"
-   ],
-   "sourcePersonIds": [
-    "wikipedia:John Boyle (MP)"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1827,
-   "lastYear": 1831,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:John Boyle (MP))",
    "provisional": true
   },
   {
@@ -573424,33 +573348,6 @@
    "contests": 1,
    "firstYear": 1831,
    "lastYear": 1831,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p126238",
-   "personId": 126238,
-   "displayName": "Yarmouth",
-   "aliases": [
-    "Yarmouth"
-   ],
-   "matchKeys": [
-    "yarmouth"
-   ],
-   "sourceIds": [
-    "Yarmouth|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1812,
-   "lastYear": 1812,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
@@ -764811,33 +764708,6 @@
    ],
    "parties": [
     "Fine Gael"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p138444",
-   "personId": 138444,
-   "displayName": "Jim Miley",
-   "aliases": [
-    "Jim Miley"
-   ],
-   "matchKeys": [
-    "jim miley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -1102853,35 +1102723,6 @@
    "provisional": true
   },
   {
-   "id": "p173756",
-   "personId": 173756,
-   "displayName": "James Miley",
-   "aliases": [
-    "James Miley"
-   ],
-   "matchKeys": [
-    "james miley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:16442"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1979,
-   "lastYear": 1979,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:16442)",
-   "provisional": true
-  },
-  {
    "id": "p173757",
    "personId": 173757,
    "displayName": "Pascal Deering",
@@ -1123902,10 +1123743,12 @@
    "personId": 900602,
    "displayName": "Henry Tichborne, 1st baron Ferrard",
    "aliases": [
-    "Henry Tichborne, 1st baron Ferrard"
+    "Henry Tichborne, 1st baron Ferrard",
+    "Sir Henry Tichborne, Baron Ferrard"
    ],
    "matchKeys": [
-    "henry tichborne 1st baron ferrard"
+    "henry tichborne 1st baron ferrard",
+    "sir henry tichborne baron ferrard"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1123918,7 +1123761,10 @@
    "parties": [],
    "keyedBy": "registered",
    "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    901191
+   ]
   },
   {
    "id": "p900603",
@@ -1125264,29 +1125110,6 @@
    "provisional": false
   },
   {
-   "id": "p900666",
-   "personId": 900666,
-   "displayName": "James Cuffe",
-   "aliases": [
-    "James Cuffe"
-   ],
-   "matchKeys": [
-    "james cuffe"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900667",
    "personId": 900667,
    "displayName": "James Dillon, earl of Roscommon",
@@ -1125480,11 +1125303,15 @@
   {
    "id": "p900676",
    "personId": 900676,
-   "displayName": "James Hamilton, Earl of Clanbrassil",
+   "displayName": "James Hamilton, 2nd Earl of Clanbrassil",
    "aliases": [
-    "James Hamilton, Earl of Clanbrassil"
+    "James Hamilton, 2nd Earl of Clanbrassil",
+    "James Hamilton, Earl of Clanbrassil",
+    "2nd Earl of Clanbrassill"
    ],
    "matchKeys": [
+    "2nd earl of clanbrassill",
+    "james hamilton 2nd earl of clanbrassil",
     "james hamilton earl of clanbrassil"
    ],
    "sourceIds": [],
@@ -1125498,7 +1125325,10 @@
    "parties": [],
    "keyedBy": "registered",
    "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    902076
+   ]
   },
   {
    "id": "p900677",
@@ -1127500,29 +1127330,6 @@
    ],
    "matchKeys": [
     "john mcclintock"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900765",
-   "personId": 900765,
-   "displayName": "John Metge",
-   "aliases": [
-    "John Metge"
-   ],
-   "matchKeys": [
-    "john metge"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1129546,29 +1129353,6 @@
    ],
    "matchKeys": [
     "lord kilwarlin"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900853",
-   "personId": 900853,
-   "displayName": "Lord Naas",
-   "aliases": [
-    "Lord Naas"
-   ],
-   "matchKeys": [
-    "lord naas"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1133586,29 +1133370,6 @@
    "provisional": false
   },
   {
-   "id": "p901033",
-   "personId": 901033,
-   "displayName": "Richard Southwell Bourke, Lord Naas",
-   "aliases": [
-    "Richard Southwell Bourke, Lord Naas"
-   ],
-   "matchKeys": [
-    "richard southwell bourke lord naas"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901034",
    "personId": 901034,
    "displayName": "Richard St George",
@@ -1134488,12 +1134249,24 @@
   {
    "id": "p901073",
    "personId": 901073,
-   "displayName": "Robert Jocelyn, Lord Jocelyn",
+   "displayName": "Robert Jocelyn, 2nd Earl of Roden",
    "aliases": [
-    "Robert Jocelyn, Lord Jocelyn"
+    "Rt. Hon. Robert Jocelyn, Viscount Jocelyn",
+    "Robert Jocelyn, 2nd Earl of Roden",
+    "Robert Jocelyn, Lord Jocelyn",
+    "Robert, Lord Jocelyn",
+    "2nd earl of Roden",
+    "Roden, 2nd Earl",
+    "Roden, 2 E."
    ],
    "matchKeys": [
-    "robert jocelyn lord jocelyn"
+    "2nd earl of roden",
+    "robert jocelyn 2nd earl of roden",
+    "robert jocelyn lord jocelyn",
+    "robert lord jocelyn",
+    "roden 2 e",
+    "roden 2nd earl",
+    "rt hon robert jocelyn viscount jocelyn"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1134506,7 +1134279,12 @@
    "parties": [],
    "keyedBy": "registered",
    "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    901109,
+    901111,
+    901130
+   ]
   },
   {
    "id": "p901074",
@@ -1135206,29 +1134984,6 @@
    "provisional": false
   },
   {
-   "id": "p901109",
-   "personId": 901109,
-   "displayName": "Robert, Lord Jocelyn",
-   "aliases": [
-    "Robert, Lord Jocelyn"
-   ],
-   "matchKeys": [
-    "robert lord jocelyn"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901110",
    "personId": 901110,
    "displayName": "Robinson, Baron Rokeby of Armagh",
@@ -1135237,33 +1134992,6 @@
    ],
    "matchKeys": [
     "robinson baron rokeby of armagh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901111",
-   "personId": 901111,
-   "displayName": "Roden, 2nd Earl",
-   "aliases": [
-    "2nd earl of Roden",
-    "Roden, 2nd Earl",
-    "Roden, 2 E."
-   ],
-   "matchKeys": [
-    "2nd earl of roden",
-    "roden 2 e",
-    "roden 2nd earl"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1135690,29 +1135418,6 @@
    ],
    "matchKeys": [
     "rt hon j wolfe"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901130",
-   "personId": 901130,
-   "displayName": "Rt. Hon. Robert Jocelyn, Viscount Jocelyn",
-   "aliases": [
-    "Rt. Hon. Robert Jocelyn, Viscount Jocelyn"
-   ],
-   "matchKeys": [
-    "rt hon robert jocelyn viscount jocelyn"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1137011,29 +1136716,6 @@
    ],
    "matchKeys": [
     "sir henry tichborne"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901191",
-   "personId": 901191,
-   "displayName": "Sir Henry Tichborne, Baron Ferrard",
-   "aliases": [
-    "Sir Henry Tichborne, Baron Ferrard"
-   ],
-   "matchKeys": [
-    "sir henry tichborne baron ferrard"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1145953,31 +1145635,6 @@
    "provisional": false
   },
   {
-   "id": "p902076",
-   "personId": 902076,
-   "displayName": "James Hamilton, 2nd Earl of Clanbrassil",
-   "aliases": [
-    "James Hamilton, 2nd Earl of Clanbrassil",
-    "2nd Earl of Clanbrassill"
-   ],
-   "matchKeys": [
-    "2nd earl of clanbrassill",
-    "james hamilton 2nd earl of clanbrassil"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p902077",
    "personId": 902077,
    "displayName": "John Carteret, 2nd Earl Granville",
@@ -1146536,9 +1146193,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 324,
+  "mergedIds": 332,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 221,
+   "WIKIPEDIA-BIOGRAPHY": 229,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
