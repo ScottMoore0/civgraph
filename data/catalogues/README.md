@@ -44,3 +44,28 @@ Licence v3.0.
 
 Built by `scripts/ingest/census/build_nisra_fetch_index.py` (census plugin step
 `nisra-fetch-index`).
+
+## Portal tables re-taken on 15 December 2026
+
+- `nisra-portal-retake-2026-12-15.csv` — **258 portal tables** cleaned to the
+  columns of `data/nisra-portal/cleaned/` (Geography Code, Geography Label, Time,
+  the other dimensions, Statistic, Unit, Value; a blank figure is left out, a
+  figure is NISRA's text): the 58 updated tables whose figures changed and the
+  200 new ones. Each cleaned copy is on R2 under
+  `data/nisra-portal/cleaned/2026-12-15/`, with a `manifest.json` in the held
+  manifest's form. 9 tables NISRA updated again after 9 Dec 2026 were fetched
+  again on 15 Dec 2026 (`data/nisra-portal/revisions/2026-12-15/`); the rest are
+  the copies of 9 Dec 2026. For a revised table the row gives cells compared,
+  figures changed, `rescaled` (held figures that are NISRA's times a power of
+  ten), large changes, periods changed and added, and cells now blank or gone.
+- `nisra-portal-retake-2026-12-15-large.csv` — every changed figure of a revised
+  table that moved by 10% or more (rescaled ones apart): table, period, labels,
+  held figure, re-taken figure, change.
+
+The farm census tables FCDEA, FCLGD and FCWARD as held from 16 Jul 2026 give
+the hectares of 2012-2019 ten times too large (FCLGD: Northern Ireland farmed
+9,977,479 hectares in 2015, where NISRA gives 997,747.9). The re-taken copies
+give NISRA's figures. Built by `scripts/ingest/census/build_nisra_portal_retake.py`
+(census plugin step `nisra-portal-retake`), which refuses to write a table that
+misses a figure in `nisra-portal-checks.json` or whose Northern Ireland figure is
+a power of ten away from another table of the same title.
