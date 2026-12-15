@@ -291,7 +291,7 @@ UNSETTLED = {}
 
 # ---------------------------------------------------------------- settled by research (w55-parties, 15 Dec 2026)
 # The conflicts and the unsettled pair of 12 Dec 2026, researched in press archives and reference works
-# (D:\civgraph-intake\wave55-2026-12-15\reports\w55-parties.md). A held date changes only where two independent
+# (the w55-parties report in the wave-55 intake folder). A held date changes only where two independent
 # sources agree on it (owner's standing approval of 3 Dec 2026). Each source is a citation of its own; its
 # 'fact' key starts 'w55:', so a re-run takes it off first, as it does this import's article citations.
 ACCESSED = '2026-12-15'
