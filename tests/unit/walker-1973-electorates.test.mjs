@@ -148,8 +148,26 @@ test('Tables 1-3: 75 contests agree and are cited; rows name their register and 
     // Tables 2-3 print the 1862 register (Walker's notes), not 1861.
     if (r.table !== '1' && r.measure === 'electors') assert.equal(r.year, '1862', r.fact);
   }
-  // The 20 Cavan and Donegal elector rows whose division name the OCR lost are named.
-  assert.equal(SERIES.rows.filter((r) => r.division).length, 20);
+  // Every row of the Cavan and Donegal lines whose division name the OCR lost is named (20 elector
+  // rows of Tables 8-9, Donegal's 1885 electors and Table 9's population and adult males: 48), each proved.
+  const named = SERIES.rows.filter((r) => r.division);
+  assert.equal(named.length, 48);
+  assert.equal(SERIES.rows.filter((r) => /name illegible/.test(r.unit) && !r.division).length, 0);
+  for (const r of named) assert.match(String(r.divisionNamed), /^proved: /, r.fact);
+});
+
+test('low-confidence rows settled by other printed sources are held, with their sources; the rest stay out', () => {
+  const byFact = new Map(SERIES.rows.map((r) => [r.fact.split('#')[1], r]));
+  // Galway's four 1915 divisions add to the printed total 27,323 once East Galway is read as 7,362.
+  const galway = ['208', '210', '212', '214'].map((f) => byFact.get(f));
+  assert.deepEqual(galway.map((r) => r?.value), [6482, 7344, 7362, 6135]);
+  assert.equal(galway.reduce((s, r) => s + Number(r?.value), 0), 27323);
+  for (const r of galway) assert.match(String(r?.note), /Hazell's Annual \(1916\)/, r?.fact);
+  assert.equal(byFact.get('982')?.value, 36176);
+  // East Donegal 1915: Walker prints 6,566; the note gives the 6,565 of the other sources.
+  assert.match(String(byFact.get('155')?.note), /give 6,565/);
+  for (const f of ['887', '961', '968']) assert.equal(byFact.get(f), undefined, f);
+  assert.equal(SERIES.counts['lowNotHeld'], 3);
 });
 
 test('the series holds high and medium rows only, medium rows saying their digits were repaired', () => {

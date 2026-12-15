@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Every high- and medium-confidence figure of Tables 1-10 of B. M. Walker, 'The Irish electorate, 1868-1915' (Irish Historical Studies, 1973): MPs, population, adult males and electors by constituency and register year, and the totals of each part of the British Isles. Each row gives its table and printed page; Tables 1-3 rows give the register year of electors (Tables 2-3: the 1862 register) and the census year of population and adult males (1861). Medium rows say that OCR digits were repaired from the totals they reconcile to. Cavan and Donegal rows whose division name the OCR lost are named where other sources settle it (division, divisionNamed). Low-confidence rows are not held. Facts and citations only (owner, 12-13 Dec 2026). Written by scripts/ingest/walker/import_walker_1973_electorates.py.",
+ "description": "Every high- and medium-confidence figure of Tables 1-10 of B. M. Walker, 'The Irish electorate, 1868-1915' (Irish Historical Studies, 1973): MPs, population, adult males and electors by constituency and register year, and the totals of each part of the British Isles. Each row gives its table and printed page; Tables 1-3 rows give the register year of electors (Tables 2-3: the 1862 register) and the census year of population and adult males (1861). Medium rows say that OCR digits were repaired from the totals they reconcile to. Cavan and Donegal rows whose division name the OCR lost are named where other sources settle it (division, divisionNamed). A low-confidence row is held only where other printed sources settle it, and its note cites them; the rest are not held. Facts and citations only (owner, 12-13 Dec 2026). Written by scripts/ingest/walker/import_walker_1973_electorates.py.",
  "source": {
   "kind": "academic",
   "author": "Brian M. Walker",
@@ -67,10 +67,10 @@
   }
  ],
  "counts": {
-  "rows": 1798,
-  "high": 1660,
-  "medium": 138,
-  "lowNotHeld": 8
+  "rows": 1803,
+  "high": 1664,
+  "medium": 139,
+  "lowNotHeld": 3
  },
  "rows": [
   {
@@ -10639,7 +10639,7 @@
    "value": 8469,
    "confidence": "medium",
    "division": "Cavan, West",
-   "divisionNamed": "probable: same printed line as West Cavan 1885",
+   "divisionNamed": "proved: 8,469 is West Cavan's 1915 register in Dod's Parliamentary Companion (1916), Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#146"
   },
@@ -10667,7 +10667,7 @@
    "value": 8821,
    "confidence": "medium",
    "division": "Cavan, East",
-   "divisionNamed": "proved: equals the electorate of the East Cavan by-election of 20 Jun 1918 (8,821), fought on the 1915 register",
+   "divisionNamed": "proved: equals the electorate of the East Cavan by-election of 20 Jun 1918 (8,821), fought on the 1915 register; Dod's Parliamentary Companion (1916), Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give East Cavan 8,821",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#148"
   },
@@ -10692,6 +10692,8 @@
    "measure": "electors",
    "value": 6932,
    "confidence": "medium",
+   "division": "Donegal, North",
+   "divisionNamed": "proved: equals the 1885 electorate Civgraph holds for North Donegal (Walker 1978) and no other division; Table 8 prints Donegal's divisions N, W, E, S",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#150"
   },
@@ -10705,7 +10707,7 @@
    "value": 6622,
    "confidence": "medium",
    "division": "Donegal, North",
-   "divisionNamed": "probable: Table 8 prints Donegal's divisions N, W, E, S (the 1885 column equals the held 1885 figures in that order); four 1915 figures sum 26,411 against a printed 26,410",
+   "divisionNamed": "proved: 6,622 is North Donegal's 1915 register in Dod's Parliamentary Companion (1916), Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17",
    "note": "OCR digits repaired from the totals the table reconciles to; 1915 divisions sum 26,411; printed total 26,410; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#151"
   },
@@ -10718,6 +10720,8 @@
    "measure": "electors",
    "value": 7377,
    "confidence": "medium",
+   "division": "Donegal, West",
+   "divisionNamed": "proved: equals the 1885 electorate Civgraph holds for West Donegal (Walker 1978) and no other division; Table 8 prints Donegal's divisions N, W, E, S",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#152"
   },
@@ -10731,7 +10735,7 @@
    "value": 6914,
    "confidence": "medium",
    "division": "Donegal, West",
-   "divisionNamed": "probable: as North Donegal 1915",
+   "divisionNamed": "proved: 6,914 is West Donegal's 1915 register in Dod's Parliamentary Companion (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17",
    "note": "OCR digits repaired from the totals the table reconciles to; 1915 divisions sum 26,411; printed total 26,410; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#153"
   },
@@ -10744,6 +10748,8 @@
    "measure": "electors",
    "value": 7840,
    "confidence": "medium",
+   "division": "Donegal, East",
+   "divisionNamed": "proved: equals the 1885 electorate Civgraph holds for East Donegal (Walker 1978) and no other division; Table 8 prints Donegal's divisions N, W, E, S",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#154"
   },
@@ -10757,8 +10763,8 @@
    "value": 6566,
    "confidence": "medium",
    "division": "Donegal, East",
-   "divisionNamed": "probable: as North Donegal 1915",
-   "note": "OCR digits repaired from the totals the table reconciles to; 1915 divisions sum 26,411; printed total 26,410; division name lost in OCR",
+   "divisionNamed": "proved: the third Donegal line, as in the 1885 column and Table 9 (N, W, E, S); East Donegal's 1915 register is 6,565 in Dod's Parliamentary Companion (1916), Debrett's House of Commons (1917), Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17",
+   "note": "OCR digits repaired from the totals the table reconciles to; 1915 divisions sum 26,411; printed total 26,410; division name lost in OCR; Walker prints 6,566; Dod's Parliamentary Companion (1916), Debrett's House of Commons (1917), Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give 6,565, with which the four divisions add to the printed total 26,410",
    "fact": "s0021121400025864__t8-10#155"
   },
   {
@@ -10770,6 +10776,8 @@
    "measure": "electors",
    "value": 7854,
    "confidence": "medium",
+   "division": "Donegal, South",
+   "divisionNamed": "proved: equals the 1885 electorate Civgraph holds for South Donegal (Walker 1978) and no other division; Table 8 prints Donegal's divisions N, W, E, S",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#156"
   },
@@ -10783,7 +10791,7 @@
    "value": 6309,
    "confidence": "medium",
    "division": "Donegal, South",
-   "divisionNamed": "probable: as North Donegal 1915",
+   "divisionNamed": "proved: 6,309 is South Donegal's 1915 register in Dod's Parliamentary Companion (1916) and Debrett's House of Commons (1917)",
    "note": "OCR digits repaired from the totals the table reconciles to; 1915 divisions sum 26,411; printed total 26,410; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#157"
   },
@@ -11346,6 +11354,18 @@
   {
    "table": "8",
    "page": 391,
+   "unit": "Galway, Connemara",
+   "unitType": "county division",
+   "year": "1915",
+   "measure": "electors",
+   "value": 6482,
+   "confidence": "high",
+   "note": "low in the staged OCR (the four 1915 divisions summed 27,263 against a printed 27,323, East Galway misread); Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give Connemara 6,482",
+   "fact": "s0021121400025864__t8-10#208"
+  },
+  {
+   "table": "8",
+   "page": 391,
    "unit": "Galway, North",
    "unitType": "county division",
    "year": "1885",
@@ -11353,6 +11373,18 @@
    "value": 5919,
    "confidence": "high",
    "fact": "s0021121400025864__t8-10#209"
+  },
+  {
+   "table": "8",
+   "page": 391,
+   "unit": "Galway, North",
+   "unitType": "county division",
+   "year": "1915",
+   "measure": "electors",
+   "value": 7344,
+   "confidence": "high",
+   "note": "low in the staged OCR (as Connemara 1915); Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give North Galway 7,344",
+   "fact": "s0021121400025864__t8-10#210"
   },
   {
    "table": "8",
@@ -11368,6 +11400,18 @@
   {
    "table": "8",
    "page": 391,
+   "unit": "Galway, East",
+   "unitType": "county division",
+   "year": "1915",
+   "measure": "electors",
+   "value": 7362,
+   "confidence": "medium",
+   "note": "OCR digits repaired from the totals the table reconciles to; the staged OCR read 7,302; Google Books' OCR of p. 391 reads 7,362, which makes the four 1915 divisions add to the printed total 27,323; Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give East Galway 7,362",
+   "fact": "s0021121400025864__t8-10#212"
+  },
+  {
+   "table": "8",
+   "page": 391,
    "unit": "Galway, South",
    "unitType": "county division",
    "year": "1885",
@@ -11375,6 +11419,18 @@
    "value": 7220,
    "confidence": "high",
    "fact": "s0021121400025864__t8-10#213"
+  },
+  {
+   "table": "8",
+   "page": 391,
+   "unit": "Galway, South",
+   "unitType": "county division",
+   "year": "1915",
+   "measure": "electors",
+   "value": 6135,
+   "confidence": "high",
+   "note": "low in the staged OCR (as Connemara 1915); Hazell's Annual (1916) and the return of electors on the register for 1915 (Return relating to parliamentary constituencies, 1915), p. 17 give South Galway 6,135",
+   "fact": "s0021121400025864__t8-10#214"
   },
   {
    "table": "8",
@@ -15754,6 +15810,8 @@
    "measure": "population",
    "value": 57515,
    "confidence": "medium",
+   "division": "Cavan, West",
+   "divisionNamed": "proved: same printed line as West Cavan 1891 electors (the line's 1891 population (57,515) is West Cavan's in the Census of Ireland 1891 county report and the Census of Ireland 1901 general report, p. 505)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#599"
   },
@@ -15766,6 +15824,8 @@
    "measure": "adult males",
    "value": 15843,
    "confidence": "medium",
+   "division": "Cavan, West",
+   "divisionNamed": "proved: same printed line as West Cavan 1891 electors (the line's 1891 population (57,515) is West Cavan's in the Census of Ireland 1891 county report and the Census of Ireland 1901 general report, p. 505)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#600"
   },
@@ -15779,7 +15839,7 @@
    "value": 11281,
    "confidence": "medium",
    "division": "Cavan, West",
-   "divisionNamed": "proved: the line's 1891 population (67,615) is West Cavan's in the Census of Ireland 1891 county report",
+   "divisionNamed": "proved: the line's 1891 population (57,515) is West Cavan's in the Census of Ireland 1891 county report and the Census of Ireland 1901 general report, p. 505",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#601"
   },
@@ -15792,6 +15852,8 @@
    "measure": "population",
    "value": 46958,
    "confidence": "medium",
+   "division": "Cavan, West",
+   "divisionNamed": "proved: same printed line as West Cavan 1891 electors (the line's 1891 population (57,515) is West Cavan's in the Census of Ireland 1891 county report and the Census of Ireland 1901 general report, p. 505)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#602"
   },
@@ -15804,6 +15866,8 @@
    "measure": "adult males",
    "value": 14889,
    "confidence": "medium",
+   "division": "Cavan, West",
+   "divisionNamed": "proved: same printed line as West Cavan 1891 electors (the line's 1891 population (57,515) is West Cavan's in the Census of Ireland 1891 county report and the Census of Ireland 1901 general report, p. 505)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#603"
   },
@@ -15830,6 +15894,8 @@
    "measure": "population",
    "value": 54402,
    "confidence": "medium",
+   "division": "Cavan, East",
+   "divisionNamed": "proved: same printed line as East Cavan 1891 electors (the line's 1891 population (54,402) is East Cavan's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#605"
   },
@@ -15842,6 +15908,8 @@
    "measure": "adult males",
    "value": 15244,
    "confidence": "medium",
+   "division": "Cavan, East",
+   "divisionNamed": "proved: same printed line as East Cavan 1891 electors (the line's 1891 population (54,402) is East Cavan's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#606"
   },
@@ -15868,6 +15936,8 @@
    "measure": "population",
    "value": 44215,
    "confidence": "medium",
+   "division": "Cavan, East",
+   "divisionNamed": "proved: same printed line as East Cavan 1891 electors (the line's 1891 population (54,402) is East Cavan's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#608"
   },
@@ -15880,6 +15950,8 @@
    "measure": "adult males",
    "value": 14350,
    "confidence": "medium",
+   "division": "Cavan, East",
+   "divisionNamed": "proved: same printed line as East Cavan 1891 electors (the line's 1891 population (54,402) is East Cavan's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#609"
   },
@@ -15906,6 +15978,8 @@
    "measure": "population",
    "value": 46248,
    "confidence": "medium",
+   "division": "Donegal, North",
+   "divisionNamed": "proved: same printed line as North Donegal 1891 electors (the line's 1891 population (46,248) is North Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#611"
   },
@@ -15918,6 +15992,8 @@
    "measure": "adult males",
    "value": 12541,
    "confidence": "medium",
+   "division": "Donegal, North",
+   "divisionNamed": "proved: same printed line as North Donegal 1891 electors (the line's 1891 population (46,248) is North Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#612"
   },
@@ -15944,6 +16020,8 @@
    "measure": "population",
    "value": 41065,
    "confidence": "medium",
+   "division": "Donegal, North",
+   "divisionNamed": "proved: same printed line as North Donegal 1891 electors (the line's 1891 population (46,248) is North Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#614"
   },
@@ -15956,6 +16034,8 @@
    "measure": "adult males",
    "value": 11879,
    "confidence": "medium",
+   "division": "Donegal, North",
+   "divisionNamed": "proved: same printed line as North Donegal 1891 electors (the line's 1891 population (46,248) is North Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#615"
   },
@@ -15982,6 +16062,8 @@
    "measure": "population",
    "value": 47346,
    "confidence": "medium",
+   "division": "Donegal, West",
+   "divisionNamed": "proved: same printed line as West Donegal 1891 electors (the line's 1891 population (47,346) is West Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#617"
   },
@@ -15994,6 +16076,8 @@
    "measure": "adult males",
    "value": 12176,
    "confidence": "medium",
+   "division": "Donegal, West",
+   "divisionNamed": "proved: same printed line as West Donegal 1891 electors (the line's 1891 population (47,346) is West Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#618"
   },
@@ -16020,6 +16104,8 @@
    "measure": "population",
    "value": 46339,
    "confidence": "medium",
+   "division": "Donegal, West",
+   "divisionNamed": "proved: same printed line as West Donegal 1891 electors (the line's 1891 population (47,346) is West Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#620"
   },
@@ -16032,6 +16118,8 @@
    "measure": "adult males",
    "value": 12999,
    "confidence": "medium",
+   "division": "Donegal, West",
+   "divisionNamed": "proved: same printed line as West Donegal 1891 electors (the line's 1891 population (47,346) is West Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#621"
   },
@@ -16058,6 +16146,8 @@
    "measure": "population",
    "value": 45417,
    "confidence": "medium",
+   "division": "Donegal, East",
+   "divisionNamed": "proved: same printed line as East Donegal 1891 electors (the line's 1891 population (45,417) is East Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#623"
   },
@@ -16070,6 +16160,8 @@
    "measure": "adult males",
    "value": 12856,
    "confidence": "medium",
+   "division": "Donegal, East",
+   "divisionNamed": "proved: same printed line as East Donegal 1891 electors (the line's 1891 population (45,417) is East Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#624"
   },
@@ -16096,6 +16188,8 @@
    "measure": "population",
    "value": 39643,
    "confidence": "medium",
+   "division": "Donegal, East",
+   "divisionNamed": "proved: same printed line as East Donegal 1891 electors (the line's 1891 population (45,417) is East Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#626"
   },
@@ -16108,6 +16202,8 @@
    "measure": "adult males",
    "value": 12014,
    "confidence": "medium",
+   "division": "Donegal, East",
+   "divisionNamed": "proved: same printed line as East Donegal 1891 electors (the line's 1891 population (45,417) is East Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#627"
   },
@@ -16134,6 +16230,8 @@
    "measure": "population",
    "value": 46624,
    "confidence": "medium",
+   "division": "Donegal, South",
+   "divisionNamed": "proved: same printed line as South Donegal 1891 electors (the line's 1891 population (46,624) is South Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#629"
   },
@@ -16146,6 +16244,8 @@
    "measure": "adult males",
    "value": 12179,
    "confidence": "medium",
+   "division": "Donegal, South",
+   "divisionNamed": "proved: same printed line as South Donegal 1891 electors (the line's 1891 population (46,624) is South Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 20 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#630"
   },
@@ -16172,6 +16272,8 @@
    "measure": "population",
    "value": 41490,
    "confidence": "medium",
+   "division": "Donegal, South",
+   "divisionNamed": "proved: same printed line as South Donegal 1891 electors (the line's 1891 population (46,624) is South Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#632"
   },
@@ -16184,6 +16286,8 @@
    "measure": "adult males",
    "value": 12079,
    "confidence": "medium",
+   "division": "Donegal, South",
+   "divisionNamed": "proved: same printed line as South Donegal 1891 electors (the line's 1891 population (46,624) is South Donegal's in the Census of Ireland 1891 county report)",
    "note": "OCR digits repaired from the totals the table reconciles to; males aged 21 and over; division name lost in OCR",
    "fact": "s0021121400025864__t8-10#633"
   },
@@ -20080,6 +20184,18 @@
    "value": 2350202,
    "confidence": "high",
    "fact": "s0021121400025864__t8-10#981"
+  },
+  {
+   "table": "10",
+   "page": 403,
+   "unit": "United Kingdom (universities)",
+   "unitType": "country",
+   "year": "1891",
+   "measure": "electors",
+   "value": 36176,
+   "confidence": "high",
+   "note": "printed 36,176, as The Home Library of Useful Knowledge (1892), p. 275, gives for the universities' electors in 1891; the printed university rows sum to 36,178, so one of them is 2 too high (not settled: the England and Wales and the Scotland university rows of 1891 stay out)",
+   "fact": "s0021121400025864__t8-10#982"
   },
   {
    "table": "10",

@@ -20,8 +20,14 @@ The checks file (walker-1973-checks.json) holds the second sources and the owner
   return1864     H.C. 1864 (350), the return of electors on the registers of 1862 and 1863: its 1863
                  column is the primary source of the nine 1863 contests (owner's D3); Tables 2-3 give
                  the 1862 register, so a different 1863 figure is not a conflict (listed not comparable);
-  divisions      the Cavan and Donegal elector rows of Tables 8-9 whose division name the OCR lost,
-                 named (owner's D1, D4); alsoIn: a second printed source of a figure filled.
+  divisions      the Cavan and Donegal rows of Tables 8-9 whose division name the OCR lost, named
+                 (owner's D1, D4; every measure of the line, w55-walker); 'note' adds what other
+                 sources give where they differ from the printed figure; alsoIn: a second printed
+                 source of a figure filled.
+  lowResolved    low-confidence rows settled by other printed sources (w55-walker, standing approval:
+                 two independent sources): the figure Walker prints (where the staged OCR misread it,
+                 the corrected figure, saying so), the confidence it is held at, and the note citing
+                 the sources. A row not listed stays low and out of the series.
 
 What the tables hold (the printed page gives the table):
   4  pp. 378-379  each parliamentary borough, 1871: population, adult males (20 and over), electors
@@ -363,8 +369,14 @@ def main():
         by_year[d[:4]].append(d)
     os.makedirs(args.report, exist_ok=True)
 
+    resolved = {x['fact']: x for x in checks.get('lowResolved', [])}
     series, low = [], []
     for row in rows:
+        fix = resolved.pop(row['fact_id'], None)
+        if fix:
+            if row['confidence'] != 'low':
+                raise SystemExit(f"lowResolved names {row['fact_id']}, which is not a low-confidence row")
+            row = {**row, 'value': str(fix['value']), 'confidence': fix['confidence'], 'note': fix['note']}
         page = int(row['page'])
         rec = {
             'table': table_of(page), 'page': page, 'unit': row['unit'], 'unitType': row['unit_type'],
@@ -384,10 +396,14 @@ def main():
             rec['divisionNamed'] = f"{named['status']}: {named['basis']}"
             if named.get('census1891Electors') is not None:
                 note = '; '.join(filter(None, [note, f"differs from the {checks['census1891']}, which gives {n(named['census1891Electors'])} electors"]))
+            if named.get('note'):
+                note = '; '.join(filter(None, [note, named['note']]))
         if note:
             rec['note'] = note
         rec['fact'] = row['fact_id']
         (low if row['confidence'] == 'low' else series).append(rec)
+    if resolved:
+        raise SystemExit(f'lowResolved names rows the staged tables do not hold: {sorted(resolved)}')
 
     records, differs, unmatched, unfilled, unconfirmed, not_comparable = [], [], [], [], [], []
     counts = collections.Counter()
@@ -527,7 +543,8 @@ def main():
                         'give the register year of electors (Tables 2-3: the 1862 register) and the census year of population and adult '
                         'males (1861). Medium rows say that OCR digits were repaired from the totals they reconcile to. Cavan and Donegal '
                         'rows whose division name the OCR lost are named where other sources settle it (division, divisionNamed). '
-                        'Low-confidence rows are not held. Facts and '
+                        'A low-confidence row is held only where other printed sources settle it, and its note cites them; the '
+                        'rest are not held. Facts and '
                         'citations only (owner, 12-13 Dec 2026). Written by scripts/ingest/walker/import_walker_1973_electorates.py.'),
         'source': SOURCE,
         'tables': [{'table': t, 'pages': f'{lo}-{hi}', 'holds': holds} for t, lo, hi, holds in TABLES],
