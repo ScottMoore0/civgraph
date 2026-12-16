@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { readMapAppSource } from '../../lib/map-app-source.mjs';
+import { tokenValue } from '../../lib/token-value.mjs';
 
 /**
  * @param {unknown} condition
@@ -145,9 +146,9 @@ assert(
 assert(
   test2Css.includes(':root:not([data-theme="light"]) .flat-election-entry--active') &&
     test2Css.includes('background: var(--map-election-current-bg-dark)') &&
-    tokensCss.includes('--map-election-current-bg-dark: var(--raw-1d2b3d);') &&
+    tokenValue(tokensCss, '--map-election-current-bg-dark') === '#1d2b3d' &&
     test2Css.includes('color: var(--map-election-current-ink-dark)') &&
-    tokensCss.includes('--map-election-current-ink-dark: var(--raw-eef6ff);') &&
+    tokenValue(tokensCss, '--map-election-current-ink-dark') === '#eef6ff' &&
     test2Css.includes(':root:not([data-theme="light"]) .test2-source-panel') &&
     test2Css.includes(':root:not([data-theme="light"]) .test2-election-table th'),
   '/test2 system dark mode must cover active catalogue rows and test2-specific panels.'

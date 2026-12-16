@@ -297,7 +297,7 @@ export const MEASURES = {
   'lint-warnings': () => lintWarnings(),
 };
 
-/** @type {Record<string, (arg: string) => Outcome>} */
+/** @type {Record<string, (arg: string) => Outcome | Promise<Outcome>>} */
 export const ASSERTS = {
   'architecture-baseline-empty': (check) => {
     const entries = Object.keys(/** @type {Record<string, Record<string, unknown>>} */ (readJson('config/architecture-baseline.json'))[check] ?? {});
@@ -317,16 +317,15 @@ export const ASSERTS = {
     const problems = apiClientProblems();
     return { ok: problems.length === 0, detail: problems.join('; ') || 'one client per app' };
   },
-  // A closed gap stays closed: a met criterion names the measure its last gap had (one of the
-  // measures that answer at once, without the TypeScript API).
+  // A closed gap stays closed: a met criterion names the measure its last gap had.
   'measure-zero': (spec) => {
     const [name, arg] = parts(spec);
     const measure = MEASURES[name];
     if (!measure) return { ok: false, detail: `no measure ${name}` };
-    if (measure.constructor.name === 'AsyncFunction') return { ok: false, detail: `${name} is not a measure that answers at once` };
+    /** @param {number} now @returns {Outcome} */
+    const outcome = (now) => ({ ok: now === 0, detail: `${spec} = ${now}` });
     const now = measure(arg);
-    if (typeof now !== 'number') return { ok: false, detail: `${name} is not a measure that answers at once` };
-    return { ok: now === 0, detail: `${spec} = ${now}` };
+    return typeof now === 'number' ? outcome(now) : now.then(outcome);
   },
 };
 
@@ -463,7 +462,7 @@ async function main() {
     }
     for (const a of c.evidence.asserts ?? []) {
       const [name, arg] = parts(a);
-      const r = /** @type {(arg: string) => Outcome} */ (ASSERTS[name])(arg);
+      const r = await /** @type {(arg: string) => Outcome | Promise<Outcome>} */ (ASSERTS[name])(arg);
       if (!r.ok) problems.push(`assertion ${a} does not hold (${r.detail})`);
     }
     /** @type {(list: Gap[]) => Promise<{ measure: string, value: number, now: number }[]>} */

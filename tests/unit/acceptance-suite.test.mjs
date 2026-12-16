@@ -41,7 +41,11 @@ test('the measures and assertions answer on this tree', async () => {
   assert.equal(ASSERTS['measure-zero']('python-literal-council-lists').ok, true);
   assert.equal(ASSERTS['measure-zero']('ingest-parity-blocked').ok, true);
   assert.match(ASSERTS['measure-zero']('no-such-measure').detail, /no measure/);
-  assert.match(ASSERTS['measure-zero']('package-files-left').detail, /not a measure that answers at once/);
+  // A measure that answers later (it loads the language scan, ESLint or TypeScript) is waited for.
+  assert.deepEqual(await ASSERTS['measure-zero']('i18n-code-built-parts'), { ok: true, detail: 'i18n-code-built-parts = 0' });
+  MEASURES['test-later'] = async () => 2;
+  assert.deepEqual(await ASSERTS['measure-zero']('test-later'), { ok: false, detail: 'test-later = 2' });
+  delete MEASURES['test-later'];
 });
 
 // The ratchets of 15 Dec 2026 (w55-rf-t1): residue under met criteria, judged as gaps are.
