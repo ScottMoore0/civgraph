@@ -2,7 +2,7 @@
  * PRONI Search's one API client (architecture rule R4): the /_api/proni addresses the app asks for,
  * moved from app.js on 16 Dec 2026 (w56-refactor, T3b), spelled as they were. The app keeps its own
  * handling of each answer; the answers' types are the v1 contracts' (ApiV1.Proni* in app.js).
- * tests/unit/browse-api-client.test.mjs holds every address.
+ * browse-api-client.test.mjs holds every address.
  */
 
 /** A page of a search. @param {URLSearchParams | string} query */

@@ -9,7 +9,7 @@
  * The record pages' addresses, and the contributor's requests, moved here from their call sites on
  * 16 Dec 2026 (w56-refactor, T3b), spelled as they were: each caller keeps its own loader
  * (data.js loadJson, loadJsonRetry, fetchJsonOrNull) and its own handling of a failed answer.
- * tests/unit/browse-api-client.test.mjs holds every address.
+ * browse-api-client.test.mjs holds every address.
  */
 
 /** How long a failed request waits before it is asked once more. */
