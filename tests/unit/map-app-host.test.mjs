@@ -62,8 +62,6 @@ test('the controller and election views name members those classes have', () => 
   // The optional members of MapControllerView are the dashboard's defensive reads (see map-app.d.ts).
   for (const { name, method } of members('MapControllerView')) {
     if (['layers', 'metrics', 'runtimeProfile', 'getMetrics'].includes(name)) continue;
-    // waitForMap is the app's own, put on the adapter by its init.
-    if (name === 'waitForMap') { assert.match(APP, /this\.mapController\.waitForMap = /); continue; }
     assert.ok(method ? defines(adapter, name) : assigns(adapter, name), `MapControllerView.${name} is not on the adapter`);
   }
   for (const { name, method } of members('ElectionsView')) {

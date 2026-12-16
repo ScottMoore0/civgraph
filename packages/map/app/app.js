@@ -58,7 +58,7 @@ import { MapUnavailableMethods } from '../src/app/map-unavailable.js';
  *   & MapControlMethods & MobileLayoutMethods & SiteChromeMethods & PerformanceMethods & MessageMethods & MapUnavailableMethods
  *   & import('../src/app/url-state.js').NavigationState & import('../src/app/layers.js').SettleOutcomeState
  *   & import('../src/app/entity-bridge.js').EntityPageState
- *   & { electionCatalogueWarmScheduled: boolean, featuresHereKeepOpen: boolean, _styleLoadedPromise?: Promise<void> | null }} Test2AppThis
+ *   & { electionCatalogueWarmScheduled: boolean, featuresHereKeepOpen: boolean }} Test2AppThis
  */
 
 /**
@@ -279,11 +279,6 @@ class Test2App {
     this.urlSuspend.set(true);
     // False when the browser gives no WebGL: the page goes on without a map (map-unavailable.js).
     this.startMap();
-    // Layers are added only once the style has loaded. The controller's own wait gave up after
-    // 3 s and added them anyway, which threw "Style is not done loading" and dropped them --
-    // in a background tab or hidden pane always, because MapLibre parses even an inline style
-    // on an animation frame, and such a page gets none until it is shown.
-    this.mapController.waitForMap = () => this.whenStyleLoaded();
     this.installOutsideMapHighlightClear();
     this.relocateMobileCatalogueToggle();
     this.installMobilePaneToggle();
@@ -353,36 +348,12 @@ class Test2App {
   }
 
   /**
-   * Resolves once the map's style has loaded, so sources and layers can be added: at once if it
-   * has, else on its 'style.load' (checked every quarter second too, in case the event was
-   * missed). Never on a timer alone: adding a layer to a style still loading throws and the
-   * layer is lost.
+   * Resolves once the map's style has loaded (the renderer's waitForMap); at once with no map.
    * @this {Test2AppThis}
    * @returns {Promise<void>}
    */
-  whenStyleLoaded() {
-    const map = this.mapController?.map;
-    if (!map) return Promise.resolve();
-    const ready = () => Boolean(map.style?._loaded) || Boolean(map.isStyleLoaded?.());
-    if (ready()) return Promise.resolve();
-    if (!this._styleLoadedPromise) {
-      /** @type {Promise<void> | null | undefined} */
-      this._styleLoadedPromise = new Promise((resolve) => {
-        let timer = 0;
-        const check = () => {
-          if (!ready()) return;
-          map.off('style.load', check);
-          map.off('styledata', check);
-          clearInterval(timer);
-          this._styleLoadedPromise = null;
-          resolve();
-        };
-        map.on('style.load', check);
-        map.on('styledata', check);
-        timer = setInterval(check, 250);
-      });
-    }
-    return this._styleLoadedPromise;
+  async whenStyleLoaded() {
+    await this.mapController?.renderer?.waitForMap();
   }
 }
 

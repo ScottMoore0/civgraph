@@ -161,8 +161,6 @@ export interface MapControllerView extends Pick<MainAdapter,
   metrics?: MapMetric[];
   runtimeProfile?: { deviceClass?: string } | null;
   getMetrics?(): MapMetric[];
-  /** Set by the app's init (app.js): the adapter's wait for the style, as the app's whenStyleLoaded. */
-  waitForMap?(): Promise<void>;
 }
 
 /**
