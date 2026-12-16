@@ -443,3 +443,20 @@ export function indexFactsModel(model) {
   const officesByParty = by(model.offices, (o) => o.partyId || institutionById.get(o.institution)?.partyId);
   return { officeById, institutionById, tenuresByPerson, tenuresByOffice, affiliationsByPerson, honoursByPerson, eventsByParty, officesByParty };
 }
+
+/**
+ * The registry entry whose dates and status a Browse party page gives: the party the page is named for
+ * by id, else the one registry entry the page holds, when it is a party (NI Unionist Party, niup). A
+ * page of several parties under none of their ids (Green, the two Vanguards) gives none of their dates.
+ * @template {{ id: string, type?: string }} T
+ * @param {string} slug
+ * @param {string[]} registryIds  the registry ids that fold into the page
+ * @param {Map<string, T>} byId
+ * @returns {T | undefined}
+ */
+export function registryEntryOfPage(slug, registryIds, byId) {
+  const own = byId.get(slug);
+  if (own || registryIds.length !== 1) return own;
+  const only = byId.get(String(registryIds[0]));
+  return only?.type === 'party' ? only : undefined;
+}

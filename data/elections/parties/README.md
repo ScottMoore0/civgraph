@@ -218,6 +218,9 @@ Independent Unionist Group). A registry entity with `matchingWindowOnly: true` h
 and dissolved dates that only bound its candidacies (a contest year): they are kept for
 matching and never shown as a founding or dissolution.
 
+A party page gives the dates and status of the entry it is named for by id, or of the one party it
+holds (`registryEntryOfPage`): `/browse/parties/ni-unionist-party` is `niup`.
+
 ## Strings shared between two parties
 
 Membership is the **half-open interval `[founded, dissolved)`**. A candidacy dated

@@ -40,7 +40,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR } from '@civgraph/loader/paths.mjs';
-import { browsePartySlugResolver, datedFactEvents, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
+import { browsePartySlugResolver, datedFactEvents, formatSpan, indexFactsModel, loadFactsModel, registryEntryOfPage } from '../lib/facts-model.mjs';
 import { PARTY_EVENT_LABELS } from '@civgraph/core/party-events.mjs';
 import { isPartyInternalBody } from '../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -73,7 +73,7 @@ const CONTEST_KINDS = { 'first-contested': 'first-contest', 'last-contested': 'l
 /** An election of elections.json. @typedef {{ key: string, entryKind?: string, title?: string, date?: string, kind?: string, body?: string, totals?: ElectionTotals }} ElectionItem */
 /**
  * A party of party_registry.json.
- * @typedef {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[], source?: string, founded?: string,
+ * @typedef {{ id: string, type?: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[], source?: string, founded?: string,
  *   foundedPrecision?: string, dissolved?: string, dissolvedPrecision?: string, matchingWindowOnly?: boolean, status?: string, nameHistory?: { name: string }[],
  *   splitFrom?: string | string[], predecessor?: string | string[], successor?: string | string[] }} RegistryEntity
  */
@@ -288,10 +288,10 @@ function main() {
   for (const party of parties) {
     const slug = party.slug;
     const detail = readJson(path.join(BROWSE, 'details', 'parties', `${slug}.json`), /** @type {{ item?: { relatedElections?: SummaryRow[] } }} */ ({ item: {} })).item || {};
-    const entry = registry.get(slug);
     const wd = wikidata.matches?.[slug];
     const events = lineageByParty.get(slug) || [];
     const registryIds = registryIdsBySlug.get(slug) || [];
+    const entry = registryEntryOfPage(slug, registryIds, registry);
 
     // Elections: the party row of each election's summary, completed from the candidacies.
     /** @type {Map<string, { key: string, summary?: SummaryRow }>} */
