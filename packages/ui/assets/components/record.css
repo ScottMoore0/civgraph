@@ -1,6 +1,12 @@
 /* Record page: the header's line, aliases and identifiers; a folded section; the layout of the
    infobox and the main column (two columns from 960 px; below, the infobox comes first). */
 
+/* What a link in the page goes to (a reference, a section, the facts) stops clear of the sticky
+   header, as does what is tabbed to. --header-height is the header's measured height. */
+:root:has(.cg-record) {
+  scroll-padding-top: calc(var(--header-height) + var(--space-3));
+}
+
 /* A record page's tables may use a wide screen; its paragraphs keep a readable line (below). */
 .cg-main:has(> .cg-record) {
   max-width: 92rem;
@@ -164,6 +170,18 @@
   min-width: 0;
 }
 
+/* In one column, above a long leading section: the way to the facts below it (ORDER_WHEN_NARROW). */
+.cg-record__more {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  font-size: var(--text-sm);
+}
+
+.cg-record__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
 @media (min-width: 60rem) {
   .cg-record__grid:not(.cg-record__grid--single) {
     grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 22vw, 18rem);
@@ -201,23 +219,6 @@
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-  }
-
-  /* The facts below the leading section clear the sticky header when linked to. */
-  #more-facts {
-    scroll-margin-top: calc(var(--header-height) + var(--space-3));
-  }
-
-  /* Above a long leading section: the way to the facts below it (ORDER_ON_PHONES). */
-  .cg-record__more {
-    margin: calc(-1 * var(--space-3)) 0 0;
-    font-size: var(--text-sm);
-  }
-
-  .cg-record__more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
   }
 
   .cg-fold > summary {

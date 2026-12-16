@@ -646,8 +646,8 @@ export function personBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header: html`${header}${review}${notes}`,
     infobox: box,
-    // On a phone: the photo and the life dates, the elections, then the other facts.
-    phoneLead: career ? 'career' : null,
+    // In one column: the photo and the life dates, the elections, then the other facts.
+    narrowLead: career ? 'career' : null,
     main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources, literature],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;

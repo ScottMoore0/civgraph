@@ -201,10 +201,11 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
   }
 });
 
-// Owner, 15 Dec 2026: on a phone the photo and the key dates come first, then the elections, then
-// the other facts; a tablet and a desktop keep the whole infobox first. The elements move, so the
-// order read and tabbed to is the order seen.
-const PHONE_ORDER = [
+// Owner, 15 and 16 Dec 2026: where the page has one column (a phone held either way, a tablet:
+// under 960 px) the photo and the key dates come first, then the elections, then the other facts;
+// a wider screen keeps the whole infobox, beside the sections. The elements move, so the order
+// read and tabbed to is the order seen.
+const NARROW_ORDER = [
   { url: '/browse/persons/john-hume-58368', lead: 'career', key: ['Born', 'Died'], photo: true, jump: true, firstRow: 700 },
   { url: '/browse/persons/tom-french-99076', lead: 'career', key: [], photo: true, jump: true, firstRow: 640 },
   { url: '/browse/persons/a-adair-143965', lead: 'career', key: [], photo: false, jump: true, firstRow: 500 },
@@ -232,11 +233,11 @@ const readOrder = (page) => page.evaluate(() => {
   };
 });
 
-test('on a phone the photo and key dates lead, then the elections, then the other facts; wider screens keep the infobox whole', async ({ browser }) => {
-  for (const { url, lead, key, photo, jump, firstRow } of PHONE_ORDER) {
+test('in one column the photo and key dates lead, then the elections, then the other facts; from 960 px the infobox is whole', async ({ browser }) => {
+  for (const { url, lead, key, photo, jump, firstRow } of NARROW_ORDER) {
     /** @type {string[]} the server's own order, which a wide screen keeps */
     let labels = [];
-    for (const width of [1280, 768, 375, 320]) {
+    for (const width of [1280, 960, 959, 768, 601, 375, 320]) {
       const at = `${url} at ${width}px`;
       const context = await browser.newContext({ viewport: { width, height: 812 } });
       const page = await context.newPage();
@@ -245,7 +246,7 @@ test('on a phone the photo and key dates lead, then the elections, then the othe
       expect(order.overflow, at).toBeLessThanOrEqual(1);
       expect(order.photos, at).toEqual(photo ? [true] : []);
       if (width === 1280) labels = order.head;
-      if (width > 600 || !lead) {
+      if (width >= 960 || !lead) {
         expect(order.head, at).toEqual(labels);
         expect(order.facts, at).toEqual([]);
         expect(order.blocks[0], at).toBe('cg-infobox');
@@ -255,17 +256,17 @@ test('on a phone the photo and key dates lead, then the elections, then the othe
         // every other fact, once, in its own order, below the elections
         expect(order.facts, at).toEqual(labels.filter((l) => !key.includes(l)));
         const top = [...(key.length || photo ? ['cg-infobox'] : []), ...(jump ? ['cg-record__more'] : []), lead, 'more-facts'];
-        if (width === 375) expect(order.blocks.slice(0, top.length), at).toEqual(top);
+        if (width > 320) expect(order.blocks.slice(0, top.length), at).toEqual(top);
         // the document's order is the order down the screen
         expect([...order.tops].sort((a, b) => a - b), at).toEqual(order.tops);
-        if (width === 375) expect(order.firstRow, at).toBeLessThanOrEqual(firstRow);
+        if (width > 320) expect(order.firstRow, at).toBeLessThanOrEqual(firstRow);
       }
       await context.close();
     }
   }
 });
 
-test('the order follows a screen turned across the phone width, keeps the focus, and needs no script to be whole', async ({ browser }) => {
+test('the order follows a screen widened to two columns and back, keeps the focus, and needs no script to be whole', async ({ browser }) => {
   const url = `${BASE}/browse/parties/sdlp`;
   const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
@@ -284,6 +285,13 @@ test('the order follows a screen turned across the phone width, keeps the focus,
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(page.locator('#more-facts')).toBeVisible();
   expect((await readOrder(page)).blocks).toEqual(phone.blocks);
+  // On paper the infobox is whole, as before; back on the screen, the phone's order.
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#more-facts')).toBeHidden();
+  expect((await readOrder(page)).head).toEqual(wide.head);
+  await page.emulateMedia({ media: 'screen' });
+  await expect(page.locator('#more-facts')).toBeVisible();
+  expect((await readOrder(page)).blocks).toEqual(phone.blocks);
   await context.close();
   const still = await browser.newContext({ viewport: { width: 375, height: 812 }, javaScriptEnabled: false });
   const plain = await still.newPage();
@@ -294,6 +302,44 @@ test('the order follows a screen turned across the phone width, keeps the focus,
   const ids = await plain.locator('.cg-record__main > details').evaluateAll((all) => all.map((e) => e.id));
   expect(wide.blocks.slice(1)).toEqual(ids);
   await still.close();
+});
+
+// Owner, 16 Dec 2026: a source mark such as [1], the "More facts" link, or an address that names a
+// section or a reference, stops clear of the sticky header, whatever the header's height.
+test('what a link in the page goes to is never under the sticky header', async ({ page }) => {
+  test.setTimeout(240_000);
+  const under = (id) => page.evaluate((target) => document.getElementById(target).getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom, id);
+  for (const url of ['/browse/persons/john-hume-58368', '/browse/parties/sdlp', '/browse/offices/sinn-fein-president', '/browse/elections/dail-eireann-2016-02-26', '/browse/maps/pc-2008']) {
+    for (const width of [320, 375, 600, 768, 959, 1280]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`${BASE}${url}`, { timeout: 120_000 });
+      const found = await page.evaluate(async () => {
+        const marks = [...new Map([...document.querySelectorAll('.cg-record a[href^="#"]')].filter((a) => !a.closest('[hidden]')).map((a) => [a.hash.slice(1), a])).values()];
+        // the first, the last and some between
+        const some = marks.filter((_, i) => i % Math.ceil(marks.length / 8) === 0 || i === marks.length - 1);
+        const out = [];
+        for (const mark of some) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          mark.click();
+          await new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); });
+          out.push({ id: mark.hash, clear: document.getElementById(mark.hash.slice(1)).getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom });
+        }
+        return out;
+      });
+      expect(found.length, `${url} at ${width}px has marks`).toBeGreaterThan(0);
+      expect(found.filter(({ clear }) => clear < 0), `${url} at ${width}px`).toEqual([]);
+    }
+  }
+  // Opened at the address itself: a reference and a section.
+  for (const width of [375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const id of ['ref-3', 'career']) {
+      await page.goto('about:blank');
+      await page.goto(`${BASE}/browse/persons/john-hume-58368#${id}`, { waitUntil: 'load', timeout: 120_000 });
+      await expect.poll(() => under(id), { message: `#${id} at ${width}px` }).toBeGreaterThanOrEqual(0);
+      expect(await page.evaluate(() => window.scrollY), `#${id} at ${width}px`).toBeGreaterThan(0);
+    }
+  }
 });
 
 test("a register entry never shows a payer's postal address; a party's history is dated facts", async ({ page }) => {
