@@ -27,15 +27,10 @@ const CHECKED = new Set(checkedFiles());
 /** A TYPED entry (relative to scripts/intake, as the config wrote them) as repository paths. */
 const resolve = (/** @type {string} */ entry) => path.posix.normalize(path.posix.join('scripts/intake', entry));
 
-// Ingest scripts the config excludes until they are typed, with the reason. The refactor audit of
-// 15 Dec 2026 reserved them for stream T2b, which types them after the wave-55 data streams that
-// work in their folders land.
-const NOT_YET_TYPED = new Map([
-  ['scripts/ingest/persons/verify-person-redirects.mjs', 'reserved for T2b until w55-persons lands'],
-  ['scripts/ingest/census/island-stats-breaks.mjs', 'reserved for T2b until w55-nisra and w55-stats land'],
-  ['scripts/ingest/census/ni-stats-breaks.mjs', 'reserved for T2b until w55-nisra and w55-stats land'],
-  ['scripts/ingest/statistics/read-area-keys.mjs', 'reserved for T2b until w55-stats lands'],
-]);
+// Ingest scripts the config excludes until they are typed, with the reason: none since 16 Dec 2026
+// (stream w56-refactor, T2b typed the last four). The list stays empty.
+/** @type {Map<string, string>} */
+const NOT_YET_TYPED = new Map();
 
 // Paths relative to scripts/intake, as the tsconfig names them.
 const TYPED = [
@@ -74,6 +69,11 @@ const TYPED = [
   '../ingest/oireachtas/harvest-oireachtas-opendata.mjs',
   '../ingest/proni/proni-browse-async-fetch.mjs',
   '../ingest/proni/proni-direct-endpoint-probe.mjs',
+  // The last four, typed on 16 Dec 2026 (stream w56-refactor, T2b).
+  '../ingest/persons/verify-person-redirects.mjs',
+  '../ingest/census/island-stats-breaks.mjs',
+  '../ingest/census/ni-stats-breaks.mjs',
+  '../ingest/statistics/read-area-keys.mjs',
 ];
 
 test('check:types:intake is strict and covers the typed ingest scripts', () => {

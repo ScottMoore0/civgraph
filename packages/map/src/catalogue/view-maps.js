@@ -7,7 +7,7 @@
  */
 import { cardHtml, isCard, picksHtml } from './statistics.js';
 import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
-import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
+import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast, whereChips } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
@@ -59,7 +59,7 @@ export function toolbarHtml(c) {
   return `<div class="cn-toolbar" id="cn-filterbox" data-cn-toolbar="maps" role="region" aria-label="Filters"${c.filtersOpen ? '' : ' hidden'}>
     <div class="cn-filters">
       <div class="cn-frow">
-        <span class="cn-fgroup" role="group" aria-label="Where">${chip('scope', '', 'All', 'all')}${chip('scope', 'Northern Ireland', /** @type {string} */ (SCOPE_SHORT['Northern Ireland']), 'ni')}${chip('scope', 'Republic of Ireland', /** @type {string} */ (SCOPE_SHORT['Republic of Ireland']), 'roi')}${chip('scope', 'Ireland', /** @type {string} */ (SCOPE_SHORT['Ireland']), 'island')}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${chip('scope', '', 'All', 'all')}${whereChips('scope', 'filter', chip)}</span>
       </div>
       ${providerFilterHtml(c.providerChoices(), c.providerOrder, c.providerListOpen)}
       ${sliderHtml('maps', c.mapBins, i, j, c.yearState('maps'))}
@@ -162,7 +162,11 @@ export function reorderProviders(bar, choices, order, step) {
 function countLine(c, shown) {
   const sectionLabel = SECTIONS.find(([id]) => id === c.section)?.[2] || '';
   const filtered = c.activeFilterCount('maps');
-  if (c.query) return shown.series ? `${plural(shown.series, 'series', 'series')} match “${esc(c.query)}”${filtered ? ' with these filters' : ''}.` : '';
+  if (c.query) {
+    if (!shown.series) return '';
+    const series = plural(shown.series, 'series', 'series');
+    return filtered ? `${series} match “${esc(c.query)}” with these filters.` : `${series} match “${esc(c.query)}”.`;
+  }
   const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
   const base = `${c.section === 'statistics' ? plural(all.series, 'subject') : plural(all.series, 'series', 'series')}, ${plural(all.maps, c.section === 'statistics' ? 'statistic' : 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
   if (!filtered) return base;
@@ -185,7 +189,9 @@ export function resultsHtml(c) {
   const shown = shelfTotals(shelves);
   const total = shown.series;
   const summary = countLine(c, shown);
-  const empty = !total ? `<p class="cn-empty" role="status">${c.query ? `No maps match “${esc(c.query)}”${c.activeFilterCount('maps') ? ' with these filters' : ''}.` : 'No maps match these filters.'}
+  let none = 'No maps match these filters.';
+  if (c.query) none = c.activeFilterCount('maps') ? `No maps match “${esc(c.query)}” with these filters.` : `No maps match “${esc(c.query)}”.`;
+  const empty = !total ? `<p class="cn-empty" role="status">${none}
     ${c.activeFilterCount('maps') ? ' <button type="button" class="cn-link" data-cn-act="clear-filters">Clear the filters</button>' : ''}${c.otherTabHint()}</p>` : '';
   // "Westminster 2019" on the Maps tab: the election comes first, as a way across to it.
   const elections = c.query && c.electionsFirst ? c.tabCounts()['elections'] : 0;
@@ -701,16 +707,17 @@ export function extrasHtml(c, { places = true } = {}) {
   const x = c.extras;
   const addresses = places ? addressesHtml(c) : '';
   if (!x) return addresses;
-  if (x.loading) return `${addresses}<p class="cn-summary" role="status">Looking for ${places ? 'places and ' : ''}people…</p>`;
+  if (x.loading) return `${addresses}<p class="cn-summary" role="status">${places ? 'Looking for places and people…' : 'Looking for people…'}</p>`;
   return `${addresses}${places && x.places?.length ? placesHtml(c, x.places) : ''}${x.persons?.length ? personsHtml(c, x.persons) : ''}${x.people?.length ? peopleHtml(c, x.people) : ''}`;
 }
 
-// Who to credit for each source of address results (their terms ask for it).
+// Who to credit for each source of address results (their terms ask for it). Each is one sentence
+// with links in it, translated whole (data-i18n-phrase, data/i18n/strings/phrases.txt).
 /** @type {Record<string, string>} */
 const ADDRESS_CREDIT = {
-  photon: 'Addresses © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, found by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>',
-  nominatim: 'Addresses © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, found by <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a>',
-  'postcodes.io': 'Postcode from <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a> (ONS, Royal Mail and OS data © Crown copyright and database right)',
+  photon: '<p class="cn-address-credit" data-i18n-phrase>Addresses © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, found by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a></p>',
+  nominatim: '<p class="cn-address-credit" data-i18n-phrase>Addresses © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, found by <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a></p>',
+  'postcodes.io': '<p class="cn-address-credit" data-i18n-phrase>Postcode from <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a> (ONS, Royal Mail and OS data © Crown copyright and database right)</p>',
 };
 
 /** Addresses and postcodes for the query (index.js loadAddresses), with their credit; or, while
@@ -730,7 +737,7 @@ function addressesHtml(c) {
   return `${note}<section class="cn-block cn-block--addresses" aria-labelledby="cn-addresses-h">
     <h3 class="cn-block__head" id="cn-addresses-h">${icon('map-pin')}<span>Addresses</span><span class="cn-count">${a.results.length}</span></h3>
     <ul class="cn-addresses">${a.results.map((r, i) => `<li><button type="button" class="cn-address" data-cn-address="${i}">${icon('map-pin')}<span class="cn-address__main"><span class="cn-address__name">${esc(r.name)}</span>${r.detail ? `<span class="cn-muted">${esc(r.detail)}</span>` : ''}</span></button></li>`).join('')}</ul>
-    <p class="cn-address-credit">${ADDRESS_CREDIT[/** @type {string} */ (a.source)] || ADDRESS_CREDIT['photon']}</p>
+    ${ADDRESS_CREDIT[/** @type {string} */ (a.source)] || ADDRESS_CREDIT['photon']}
   </section>`;
 }
 
@@ -749,7 +756,7 @@ function personsHtml(c, results) {
       return `<li class="cn-person cn-person--row">${icon('user')}<span class="cn-person__main"><a class="cn-person__name" href="${esc(PeopleSearch.url(row))}" data-cn-open-page="candidate:${esc(PeopleSearch.slug(row))}">${esc(row[1])}</a><span class="cn-muted">${esc(meta.join(' · '))}</span></span>
         <button type="button" class="cn-btn cn-btn--small" data-cn-person="${esc(row[0])}" aria-label="Elections ${esc(row[1])} stood in">${icon('vote')}<span>Elections</span></button></li>`;
     }).join('')}</ul>
-    ${results.length > limit ? `<button type="button" class="cn-link" data-cn-act="show-all" data-what="persons">Show ${results.length >= 200 ? 'the first 200' : `all ${results.length}`}</button>` : ''}
+    ${results.length > limit ? `<button type="button" class="cn-link" data-cn-act="show-all" data-what="persons">${results.length >= 200 ? 'Show the first 200' : `Show all ${results.length}`}</button>` : ''}
   </section>`;
 }
 

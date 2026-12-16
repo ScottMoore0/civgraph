@@ -14,7 +14,9 @@
  * WHAT IT READS
  *   - text between tags and the title / aria-label / placeholder / alt attributes of the static
  *     pages and the partials;
- *   - string literals and the text parts of template literals in the interface scripts.
+ *   - string literals and the text parts of template literals in the interface scripts;
+ *   - the content of an element marked data-i18n-phrase as one string, each child element a
+ *     numbered marker ("provided by <1>Civgraph</1>"), as the runtime reads it (phrases.txt).
  * It is a superset with noise (identifiers, CSS, developer messages); the filters below drop the
  * obvious noise and scripts/i18n/build-i18n.mjs keeps only strings that have a key in en.json.
  *
@@ -123,7 +125,8 @@ export function isCode(t) {
  * @returns {boolean}
  */
 export function looksLikeUi(s) {
-  const whole = s.replace(/\s+/g, ' ').trim();
+  // A phrase's markers (<1>...</1>) are not its text.
+  const whole = s.replace(/<\/?\d+>/g, ' ').replace(/\s+/g, ' ').trim();
   if (whole.length < 2 || whole.length > 400) return false;
   // A template's values ({x}) are judged without them: "Show all {x} maps" is text built from
   // parts (a pattern), "{x}px" is not; a template needs a word or a phrase of its own.
@@ -148,13 +151,46 @@ function decodeEntities(s) {
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 }
 
+/** An element marked data-i18n-phrase: its tag, its attributes and its content (no phrase holds its own tag). */
+const PHRASE = /<([a-z][a-z0-9]*)\b([^>]*\bdata-i18n-phrase\b[^>]*)>([\s\S]*?)<\/\1>/gi;
+const VOID_TAGS = new Set(['img', 'br', 'wbr', 'input', 'hr']);
+
+/**
+ * A phrase's content as the runtime reads it (site/assets/i18n/i18n.js phraseText): one string,
+ * each child element a numbered marker.
+ * @param {string} inner  markup
+ * @returns {string}
+ */
+export function phraseMarkers(inner) {
+  let id = 0;
+  let depth = 0;
+  let out = '';
+  for (const m of inner.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|[^<]+/gi)) {
+    const tag = m[2];
+    if (!tag) out += m[0];
+    else if (m[1]) { depth -= 1; if (!depth) out += `</${id}>`; }
+    else {
+      const empty = VOID_TAGS.has(tag.toLowerCase());
+      if (!depth) { id += 1; out += empty ? `<${id}></${id}>` : `<${id}>`; }
+      if (!empty) depth += 1;
+    }
+  }
+  return decodeEntities(out).replace(/\s+/g, ' ').replace(/(<\d+>) /g, '$1').replace(/ (<\/\d+>)/g, '$1').trim();
+}
+
 /**
  * Text between tags and the readable attributes of an HTML fragment.
  * @param {string} html
  */
 export function htmlStrings(html) {
+  /** @type {string[]} */
   const out = [];
-  const stripped = html
+  // A phrase is one string; its tags stay, for their attributes.
+  const pieces = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(PHRASE, (all, _tag, _attrs, /** @type {string} */ inner) => {
+    out.push(phraseMarkers(inner));
+    return all.replace(/>[^<>]+</g, '><');
+  });
+  const stripped = pieces
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')

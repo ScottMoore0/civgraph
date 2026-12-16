@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { readMapAppSource } from '../../lib/map-app-source.mjs';
+import { tokenValue } from '../../lib/token-value.mjs';
 
 /**
  * @param {unknown} condition
@@ -34,6 +35,7 @@ const rootServiceWorker = read('site/sw.js');
 const appSource = readMapAppSource(); // app.js and the modules split out of it under packages/map/src/app/
 const mainCss = read('site/assets/css/main.css');
 const test2Css = read('packages/map/app/test2.css');
+const tokensCss = read('packages/ui/assets/tokens.css');
 const sharedAssetBuilder = read('scripts/build/shell-assets.mjs');
 const packageJson = JSON.parse(read('package.json'));
 // The retired Leaflet manifest and bundle.mjs used to be asserted present under
@@ -143,8 +145,10 @@ assert(
 );
 assert(
   test2Css.includes(':root:not([data-theme="light"]) .flat-election-entry--active') &&
-    test2Css.includes('background: var(--raw-1d2b3d)') &&
-    test2Css.includes('color: var(--raw-eef6ff)') &&
+    test2Css.includes('background: var(--map-election-current-bg-dark)') &&
+    tokenValue(tokensCss, '--map-election-current-bg-dark') === '#1d2b3d' &&
+    test2Css.includes('color: var(--map-election-current-ink-dark)') &&
+    tokenValue(tokensCss, '--map-election-current-ink-dark') === '#eef6ff' &&
     test2Css.includes(':root:not([data-theme="light"]) .test2-source-panel') &&
     test2Css.includes(':root:not([data-theme="light"]) .test2-election-table th'),
   '/test2 system dark mode must cover active catalogue rows and test2-specific panels.'

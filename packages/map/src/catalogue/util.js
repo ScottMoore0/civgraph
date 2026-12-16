@@ -1,6 +1,7 @@
 /** Small helpers shared by the rebuilt catalogue's views. */
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import providerRegistry from '../../../registries/src/browser/providers.mjs';
+import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
 import { providerIndex } from './row-model.mjs';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 import { siteNumber } from '../../../core/src/format.js';
@@ -115,11 +116,18 @@ export const PEOPLE = (() => {
   return /** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).filter((e) => ids.has(e[0])).flatMap((e) => e[3]);
 })();
 
-/** Short names for the jurisdictions, as the filters and rows show them. @type {Record<string, string>} */
-export const SCOPE_SHORT = { 'Northern Ireland': 'NI', 'Republic of Ireland': 'ROI', Ireland: 'All-island' };
-// An election held before partition (3 May 1921) covered the island because the island was
-// one jurisdiction: Phelim Birch's "pre-partition" says that, where "all-island" would not.
-export const ESCOPE_SHORT = { 'Northern Ireland': 'NI', 'Republic of Ireland': 'ROI', Ireland: 'Pre-partition' };
+/** Short names for the jurisdictions, as the filters and rows show them (data/registries/jurisdictions.json). @type {Record<string, string>} */
+export const SCOPE_SHORT = Object.fromEntries(jurisdictions.map((j) => [j.name, j.filter]));
+/** The same for elections. An election held before partition (3 May 1921) covered the island because the
+ * island was one jurisdiction: Phelim Birch's "pre-partition" says that, where "all-island" would not.
+ * @type {Record<string, string>} */
+export const ESCOPE_SHORT = Object.fromEntries(jurisdictions.map((j) => [j.name, j.electionFilter]));
+/**
+ * The Where buttons of a filter group, one a jurisdiction, each with its small map.
+ * @template {string} G
+ * @param {G} group @param {'filter' | 'electionFilter'} label @param {(group: G, name: string, label: string, icon: string) => string} chip
+ */
+export const whereChips = (group, label, chip) => jurisdictions.map((j) => chip(group, j.name, j[label], j.icon)).join('');
 // What a series draws: areas with edges, places and routes (points and lines), or figures
 // mapped onto areas: the kinds the filters offer, with their labels (the catalogue-kinds registry,
 // data/registries/catalogue-kinds.json).

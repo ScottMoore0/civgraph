@@ -130,20 +130,20 @@ body.app-shell .app-main {
 
 .pane--map > #timelineSlider.timeline-slider .timeline-btn--play.is-playing,
 .pane--map > #timelineSlider.timeline-slider .timeline-btn--play.is-replay {
-  color: var(--raw-ffffff);
+  color: var(--map-on-fill);
   background: var(--color-primary);
   border-color: var(--color-primary);
 }
 
 .pane--map > #timelineSlider.timeline-slider .timeline-btn--stop:not(:disabled) {
-  color: var(--color-danger, var(--raw-b91c1c));
-  border-color: color-mix(in srgb, var(--color-danger, var(--raw-b91c1c)) 42%, var(--color-border));
+  color: var(--map-stop);
+  border-color: color-mix(in srgb, var(--map-stop) 42%, var(--color-border));
 }
 
 .pane--map > #timelineSlider.timeline-slider .timeline-btn--stop:hover:not(:disabled) {
-  color: var(--raw-ffffff);
-  background: var(--color-danger, var(--raw-b91c1c));
-  border-color: var(--color-danger, var(--raw-b91c1c));
+  color: var(--map-on-fill);
+  background: var(--map-stop);
+  border-color: var(--map-stop);
 }
 /* The base map's credits are always shown in full (packages/map/src/renderer/basemap.mjs: the
    OpenStreetMap and OpenFreeMap terms both require it). On a narrow map they wrap beside the
@@ -156,7 +156,7 @@ body.app-shell .app-main {
 }
 
 .maplibregl-ctrl-attrib a {
-  color: var(--raw-064f63);
+  color: var(--map-control-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -183,21 +183,21 @@ body.app-shell .app-main {
 }
 
 #map .maplibregl-ctrl-group {
-  border: 1px solid var(--raw-b7c1c8);
+  border: 1px solid var(--map-control-edge);
   border-radius: 4px;
-  box-shadow: 0 1px 5px var(--raw-000000-a350);
+  box-shadow: 0 1px 5px var(--map-control-shadow);
   overflow: hidden;
 }
 
 #map .maplibregl-ctrl-group button {
   width: 30px;
   height: 30px;
-  background: var(--raw-ffffff);
-  color: var(--raw-111827);
+  background: var(--map-control-bg);
+  color: var(--map-control-ink);
 }
 
 #map .maplibregl-ctrl-group button + button {
-  border-top: 1px solid var(--raw-cfd7df);
+  border-top: 1px solid var(--map-control-rule);
 }
 
 #map .maplibregl-ctrl-compass {
@@ -223,10 +223,10 @@ body.app-shell .app-main {
 #map .test2-main-zoom-control {
   position: static;
   margin: 0;
-  border: 1px solid var(--raw-000000-a350);
+  border: 1px solid var(--map-control-edge-strong);
   border-radius: 4px;
-  background: var(--raw-ffffff);
-  box-shadow: 0 1px 5px var(--raw-000000-a350);
+  background: var(--map-control-bg);
+  box-shadow: 0 1px 5px var(--map-control-shadow);
   overflow: hidden;
 }
 
@@ -236,9 +236,9 @@ body.app-shell .app-main {
   height: 30px;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--raw-cfd7df);
-  background: var(--raw-ffffff);
-  color: var(--raw-000000);
+  border-bottom: 1px solid var(--map-control-rule);
+  background: var(--map-control-bg);
+  color: var(--map-control-glyph);
   font: 700 22px/28px Arial, Helvetica, sans-serif;
   text-align: center;
   cursor: pointer;
@@ -250,7 +250,7 @@ body.app-shell .app-main {
 
 #map .test2-main-zoom-control__button:hover,
 #map .test2-main-zoom-control__button:focus-visible {
-  background: var(--raw-f4f4f4);
+  background: var(--map-control-bg-hover);
   outline: none;
 }
 
@@ -262,13 +262,13 @@ body.app-shell .app-main {
 #map .test2-main-zoom-control__compass-icon {
   width: 18px;
   height: 18px;
-  fill: var(--raw-111827);
+  fill: var(--map-control-ink);
   transform-origin: 50% 50%;
   transition: transform 120ms ease, fill 120ms ease;
 }
 
 #map .test2-main-zoom-control__compass--active .test2-main-zoom-control__compass-icon {
-  fill: var(--raw-064f63);
+  fill: var(--map-control-link);
 }
 
 #map #mobileToggle.mobile-toggle.mobile-toggle--map-stack {
@@ -337,7 +337,7 @@ body.app-shell .app-main {
 }
 
 .test2-election-seat-circle:focus-visible {
-  outline: 2px solid var(--raw-f97316);
+  outline: 2px solid var(--map-seat-focus);
   outline-offset: 3px;
   border-radius: 999px;
 }
@@ -349,11 +349,11 @@ body.app-shell .app-main {
 .test2-election-synthetic-label {
   height: 18px;
   padding: 1px 5px 2px;
-  border: 1px solid var(--raw-111827-a720);
+  border: 1px solid var(--map-seat-label-edge);
   border-radius: 4px;
-  background: var(--raw-ffffff-a940);
-  box-shadow: 0 0 0 1px var(--raw-ffffff-a820), 0 1px 3px var(--raw-000000-a200);
-  color: var(--raw-0f3764);
+  background: var(--map-seat-label-bg);
+  box-shadow: 0 0 0 1px var(--map-seat-label-halo), 0 1px 3px var(--map-seat-label-shadow);
+  color: var(--map-seat-label-ink);
   font: 700 11px/14px Arial, Helvetica, sans-serif;
   text-align: center;
   white-space: nowrap;
@@ -365,8 +365,8 @@ body.app-shell .app-main {
 .test2-election-seat-dot {
   display: block;
   border-radius: 50%;
-  border: 1px solid var(--raw-000000-a600);
-  box-shadow: 0 0 0 1px var(--raw-ffffff), 0 .5px 2px var(--raw-000000-a150);
+  border: 1px solid var(--map-seat-edge);
+  box-shadow: 0 0 0 1px var(--map-seat-ring), 0 .5px 2px var(--map-seat-shadow);
 }
 
 @media (max-width: 768px) {
@@ -389,11 +389,11 @@ body.app-shell .app-main {
     height: 38px;
     margin-left: auto;
     padding: 0;
-    color: var(--raw-ffffff);
-    background: var(--raw-ffffff-a160);
-    border: 1px solid var(--raw-ffffff-a280);
+    color: var(--map-header-control-ink);
+    background: var(--map-header-control-bg);
+    border: 1px solid var(--map-header-control-edge);
     border-radius: 8px;
-    box-shadow: 0 1px 6px var(--raw-000000-a220);
+    box-shadow: 0 1px 6px var(--map-header-control-shadow);
     font: 700 22px/1 Arial, Helvetica, sans-serif;
     cursor: pointer;
     touch-action: manipulation;
@@ -401,8 +401,8 @@ body.app-shell .app-main {
 
   body.app-shell .mobile-pane-toggle:hover,
   body.app-shell .mobile-pane-toggle:focus-visible {
-    background: var(--raw-ffffff-a240);
-    outline: 2px solid var(--raw-ffffff-a550);
+    background: var(--map-header-control-bg-hover);
+    outline: 2px solid var(--map-header-control-focus);
     outline-offset: 2px;
   }
 
@@ -569,14 +569,14 @@ body.app-shell.test2-election-maximised #electionResultsPane .test2-election-pan
   margin-left: auto;
   border: 1px solid var(--color-border, var(--gray-200));
   border-radius: 6px;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
   color: var(--color-text, var(--gray-800));
   cursor: pointer;
 }
 
 .election-pane__collapse:hover,
 .election-pane__collapse:focus-visible {
-  border-color: var(--color-primary-200, var(--raw-a3bffa));
+  border-color: var(--color-primary-200, var(--map-primary-200));
 }
 
 .election-pane__collapse svg {
@@ -601,9 +601,9 @@ body.test2-election-collapsed .election-pane__collapse:not(.election-pane__maxim
   width: 100%;
   min-height: 12px;
   cursor: row-resize;
-  background: var(--color-border, var(--raw-d8e0ea));
-  border-top: 1px solid var(--raw-174569);
-  border-bottom: 1px solid var(--raw-c4ced8);
+  background: var(--color-border);
+  border-top: 1px solid var(--map-resizer-edge-top);
+  border-bottom: 1px solid var(--map-resizer-edge-bottom);
   touch-action: none;
   z-index: 20;
   user-select: none;
@@ -618,35 +618,35 @@ body.test2-election-collapsed .election-pane__collapse:not(.election-pane__maxim
   height: 2px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: var(--raw-5f7184);
+  background: var(--map-resizer-grip);
 }
 
 .test2-election-pane-resizer:hover,
 .test2-election-pane-resizer:focus-visible,
 body.test2-election-pane-resizing .test2-election-pane-resizer {
-  background: var(--raw-bdd7f3);
+  background: var(--map-resizer-bg-active);
   outline: none;
 }
 
 [data-theme="dark"] .test2-election-pane-resizer {
-  background: var(--raw-314155);
-  border-top-color: var(--raw-6aa1d8);
-  border-bottom-color: var(--raw-172233);
+  background: var(--map-resizer-bg-dark);
+  border-top-color: var(--map-resizer-edge-top-dark);
+  border-bottom-color: var(--map-resizer-edge-bottom-dark);
 }
 
 [data-theme="dark"] .test2-election-pane-resizer::before {
-  background: var(--raw-d8e7f8);
+  background: var(--map-resizer-grip-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .test2-election-pane-resizer {
-    background: var(--raw-314155);
-    border-top-color: var(--raw-6aa1d8);
-    border-bottom-color: var(--raw-172233);
+    background: var(--map-resizer-bg-dark);
+    border-top-color: var(--map-resizer-edge-top-dark);
+    border-bottom-color: var(--map-resizer-edge-bottom-dark);
   }
 
   :root:not([data-theme="light"]) .test2-election-pane-resizer::before {
-    background: var(--raw-d8e7f8);
+    background: var(--map-resizer-grip-dark);
   }
 }
 
@@ -664,29 +664,29 @@ body.test2-election-pane-resizing * {
  * cluster, which stayed white beside a #0F1419 panel. */
 [data-theme="dark"] .maplibregl-ctrl-attrib,
 :root:not([data-theme="light"]) .maplibregl-ctrl-attrib {
-  background: var(--raw-0f1419-a850);
-  color: var(--raw-e6edf3);
+  background: var(--map-attribution-bg-dark);
+  color: var(--map-attribution-ink-dark);
 }
 
 [data-theme="dark"] .maplibregl-ctrl-attrib a,
 :root:not([data-theme="light"]) .maplibregl-ctrl-attrib a {
   /* #8fd3ff on rgba(15,20,25,.85) clears 4.5:1. */
-  color: var(--raw-8fd3ff);
+  color: var(--map-attribution-link-dark);
 }
 
 [data-theme="dark"] .maplibregl-ctrl-group,
 :root:not([data-theme="light"]) .maplibregl-ctrl-group {
-  background: var(--raw-1b2027);
+  background: var(--map-control-bg-dark);
 }
 
 [data-theme="dark"] .maplibregl-ctrl-group button,
 :root:not([data-theme="light"]) .maplibregl-ctrl-group button {
-  background: var(--raw-1b2027);
+  background: var(--map-control-bg-dark);
 }
 
 [data-theme="dark"] .maplibregl-ctrl-group button + button,
 :root:not([data-theme="light"]) .maplibregl-ctrl-group button + button {
-  border-top-color: var(--raw-333b45);
+  border-top-color: var(--map-control-rule-dark);
 }
 
 /* MapLibre's control glyphs are inline SVG in a CSS background, so they cannot be
@@ -710,32 +710,32 @@ body.test2-election-pane-resizing * {
   position: relative;
   width: max-content;
   max-width: 140px;
-  color: var(--raw-3388ff);
+  color: var(--map-label-ink);
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
   overflow-wrap: normal;
   word-break: keep-all;
   text-shadow:
-    -1px -1px 0 var(--raw-ffffff),
-    1px -1px 0 var(--raw-ffffff),
-    -1px 1px 0 var(--raw-ffffff),
-    1px 1px 0 var(--raw-ffffff);
+    -1px -1px 0 var(--map-label-halo),
+    1px -1px 0 var(--map-label-halo),
+    -1px 1px 0 var(--map-label-halo),
+    1px 1px 0 var(--map-label-halo);
   transition: color .12s ease, text-shadow .12s ease, text-decoration-color .12s ease;
 }
 
 .maplibre-dom-label.map-label--hover div,
 .maplibre-dom-label.map-label--selected div,
 .maplibre-dom-label:hover div {
-  color: var(--raw-ff7a1a) !important;
+  color: var(--map-label-ink-hover) !important;
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 2px;
   text-shadow:
-    -1px -1px 0 var(--raw-ffffff),
-    1px -1px 0 var(--raw-ffffff),
-    -1px 1px 0 var(--raw-ffffff),
-    1px 1px 0 var(--raw-ffffff);
+    -1px -1px 0 var(--map-label-halo),
+    1px -1px 0 var(--map-label-halo),
+    -1px 1px 0 var(--map-label-halo),
+    1px 1px 0 var(--map-label-halo);
 }
 
 /* A label with the Irish name on a second, smaller italic line (OT22 decision 1;
@@ -758,10 +758,10 @@ body.test2-election-pane-resizing * {
 [data-basemap-tone="dark"] .maplibre-dom-label.map-label--selected div,
 [data-basemap-tone="dark"] .maplibre-dom-label:hover div {
   text-shadow:
-    -1px -1px 0 var(--raw-111111),
-    1px -1px 0 var(--raw-111111),
-    -1px 1px 0 var(--raw-111111),
-    1px 1px 0 var(--raw-111111);
+    -1px -1px 0 var(--map-label-halo-dark),
+    1px -1px 0 var(--map-label-halo-dark),
+    -1px 1px 0 var(--map-label-halo-dark),
+    1px 1px 0 var(--map-label-halo-dark);
 }
 
 @media (max-width: 768px), (pointer: coarse) {
@@ -836,11 +836,11 @@ body.test2-election-pane-resizing * {
   width: max-content;
   max-width: min(460px, calc(100% - 136px));
   padding: 10px 12px;
-  border: 1px solid var(--raw-f59e0b);
+  border: 1px solid var(--map-alert-edge);
   border-radius: 8px;
-  background: var(--raw-fffbeb);
-  color: var(--raw-78350f);
-  box-shadow: 0 8px 20px var(--raw-000000-a120);
+  background: var(--map-alert-bg);
+  color: var(--map-alert-ink);
+  box-shadow: 0 8px 20px var(--map-alert-shadow);
   font-size: 13px;
   /* Text, then Retry and the close button on the same line; they wrap under it on a phone. */
   display: flex;
@@ -883,39 +883,39 @@ body.test2-election-pane-resizing * {
 
 #test2Status .map-error__retry:hover,
 #test2Status .map-error__close:hover {
-  background: var(--raw-78350f-a100);
+  background: var(--map-alert-button-hover);
 }
 
 /* What a shared link asked for and the site lacks: information, not an alarm. */
 #test2Status.map-error--info {
-  border-color: var(--raw-60a5fa);
-  background: var(--raw-eff6ff);
-  color: var(--raw-1e3a8a);
+  border-color: var(--map-notice-edge);
+  background: var(--map-notice-bg);
+  color: var(--map-notice-ink);
 }
 
 [data-theme="dark"] #test2Status.map-error {
-  border-color: var(--raw-f59e0b);
-  background: var(--raw-2b2111);
-  color: var(--raw-fde68a);
+  border-color: var(--map-alert-edge-dark);
+  background: var(--map-alert-bg-dark);
+  color: var(--map-alert-ink-dark);
 }
 
 [data-theme="dark"] #test2Status.map-error--info {
-  border-color: var(--raw-60a5fa);
-  background: var(--raw-13233d);
-  color: var(--raw-bfdbfe);
+  border-color: var(--map-notice-edge-dark);
+  background: var(--map-notice-bg-dark);
+  color: var(--map-notice-ink-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) #test2Status.map-error {
-    border-color: var(--raw-f59e0b);
-    background: var(--raw-2b2111);
-    color: var(--raw-fde68a);
+    border-color: var(--map-alert-edge-dark);
+    background: var(--map-alert-bg-dark);
+    color: var(--map-alert-ink-dark);
   }
 
   :root:not([data-theme="light"]) #test2Status.map-error--info {
-    border-color: var(--raw-60a5fa);
-    background: var(--raw-13233d);
-    color: var(--raw-bfdbfe);
+    border-color: var(--map-notice-edge-dark);
+    background: var(--map-notice-bg-dark);
+    color: var(--map-notice-ink-dark);
   }
 }
 
@@ -949,7 +949,7 @@ body.test2-election-pane-resizing * {
   border-radius: 3px;
   font-size: 10px;
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--raw-000000-a180);
+  box-shadow: inset 0 0 0 1px var(--map-swatch-edge);
 }
 
 .test2-map-legend__swatch--line {
@@ -985,7 +985,7 @@ body.test2-election-pane-resizing * {
 
 #featureInfo .feature-info__statistic-source {
   margin: 4px 0 6px;
-  color: var(--color-text-muted, var(--raw-4b5563));
+  color: var(--color-text-muted);
   font-size: 11.5px;
 }
 
@@ -1002,11 +1002,11 @@ body.test2-election-pane-resizing * {
   align-items: center;
   gap: 6px 8px;
   padding: 8px 6px 8px 12px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-111827));
-  box-shadow: 0 6px 18px var(--raw-000000-a180);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 6px 18px var(--map-popover-shadow);
   font-size: 13px;
   line-height: 1.35;
 }
@@ -1028,8 +1028,8 @@ body.test2-election-pane-resizing * {
   padding: 6px 10px;
   border: 0;
   border-radius: 8px;
-  background: var(--raw-065f46);
-  color: var(--raw-ffffff);
+  background: var(--map-peek-open-bg);
+  color: var(--map-on-fill);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -1068,11 +1068,11 @@ body.test2-election-pane-resizing * {
   max-height: min(620px, calc(100% - 110px));
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
   color: var(--color-text, var(--gray-800));
-  box-shadow: 0 16px 36px var(--raw-0f172a-a180);
+  box-shadow: 0 16px 36px var(--map-panel-shadow);
   overflow: hidden;
 }
 
@@ -1086,7 +1086,7 @@ body.test2-election-pane-resizing * {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border-bottom: 1px solid var(--color-border);
   background: var(--color-surface-elevated, var(--gray-50));
 }
 
@@ -1099,9 +1099,9 @@ body.test2-election-pane-resizing * {
 
 .test2-source-panel__close,
 .test2-source-panel button {
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
   color: var(--color-text, var(--gray-800));
   font: inherit;
   font-size: 12px;
@@ -1123,7 +1123,7 @@ body.test2-election-pane-resizing * {
 
 .test2-source-panel__record + .test2-source-panel__record {
   padding-top: 14px;
-  border-top: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border-top: 1px solid var(--color-border);
 }
 
 .test2-source-panel__record header,
@@ -1143,7 +1143,7 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-source-panel__record dt {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1158,13 +1158,13 @@ body.test2-election-pane-resizing * {
 .test2-source-panel__group p,
 .test2-source-panel__link-row small {
   margin: 0;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 12px;
   line-height: 1.35;
 }
 
 .test2-source-panel__group {
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 8px;
 }
@@ -1192,7 +1192,7 @@ body.test2-election-pane-resizing * {
   width: 100%;
   max-height: none;
   overflow: visible;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
   color: var(--color-text, var(--gray-800));
   border: 0;
   border-radius: 0;
@@ -1216,7 +1216,7 @@ body.test2-election-pane-resizing * {
   margin: 0 0 12px;
   font-size: 12px;
   line-height: 1.45;
-  color: var(--test2-muted, var(--raw-55606b));
+  color: var(--map-note-ink);
 }
 
 .flat-election-entry--loading {
@@ -1225,13 +1225,13 @@ body.test2-election-pane-resizing * {
 }
 
 .flat-election-entry--active {
-  background: var(--raw-dbeafe-a420);
-  box-shadow: inset 3px 0 0 var(--color-primary, var(--raw-1a365d));
+  background: var(--map-election-current-bg);
+  box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
 [data-theme="dark"] .flat-election-entry--active {
-  background: var(--raw-1d2b3d);
-  box-shadow: inset 3px 0 0 var(--raw-8fb4ff);
+  background: var(--map-election-current-bg-dark);
+  box-shadow: inset 3px 0 0 var(--map-election-current-mark-dark);
 }
 
 [data-theme="dark"] .flat-election-entry--active .flat-election-date {
@@ -1240,7 +1240,7 @@ body.test2-election-pane-resizing * {
 
 [data-theme="dark"] .flat-election-entry--active .flat-election-body,
 [data-theme="dark"] .flat-election-entry--active .flat-election-separator {
-  color: var(--raw-eef6ff);
+  color: var(--map-election-current-ink-dark);
 }
 
 .flat-election-link {
@@ -1256,7 +1256,7 @@ body.test2-election-pane-resizing * {
 }
 
 .flat-election-separator {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
 }
 
 .flat-election-body {
@@ -1288,7 +1288,7 @@ body.test2-election-pane-resizing * {
 
 .test2-election-loading,
 .test2-election-loading-badge {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -1302,7 +1302,7 @@ body.test2-election-pane-resizing * {
   align-items: center;
   min-height: 28px;
   padding: 2px 8px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface-elevated, var(--gray-50));
   font-weight: 700;
@@ -1319,7 +1319,7 @@ body.test2-election-pane-resizing * {
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-surface-elevated, var(--gray-50));
 }
@@ -1330,15 +1330,15 @@ body.test2-election-pane-resizing * {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .test2-election-local-mode button.is-active {
-  background: var(--color-primary, var(--raw-1a365d));
-  color: var(--raw-ffffff);
+  background: var(--color-primary);
+  color: var(--map-on-fill);
 }
 
 .election-pane__title-link {
@@ -1382,7 +1382,7 @@ body.test2-election-pane-resizing * {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-primary, var(--raw-1a365d));
+  color: var(--color-primary);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -1393,13 +1393,13 @@ body.test2-election-pane-resizing * {
 
 .test2-election-link:hover,
 .test2-election-link:focus-visible {
-  color: var(--color-primary-dark, var(--raw-0f2744));
+  color: var(--color-primary-dark);
 }
 
 .test2-election-table-wrap {
   min-height: 0;
   overflow: auto;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   margin-top: 8px;
 }
@@ -1417,7 +1417,7 @@ body.test2-election-pane-resizing * {
 .test2-election-table th,
 .test2-election-table td {
   padding: 5px 7px;
-  border-bottom: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
   vertical-align: top;
 }
@@ -1427,13 +1427,13 @@ body.test2-election-pane-resizing * {
   top: 0;
   z-index: 1;
   background: var(--color-surface-elevated, var(--gray-50));
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 11px;
   text-transform: uppercase;
 }
 
 .test2-election-table__elected {
-  background: var(--raw-2d9c69-a100);
+  background: var(--map-elected-row-bg);
   font-weight: 700;
 }
 
@@ -1442,8 +1442,8 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-election-table__event-row th {
-  background: var(--raw-fff7ed);
-  color: var(--raw-9a3412);
+  background: var(--map-event-row-bg);
+  color: var(--map-event-row-ink);
   font-size: 10px;
   text-transform: none;
 }
@@ -1456,7 +1456,7 @@ body.test2-election-pane-resizing * {
 .test2-election-map-display summary {
   width: max-content;
   cursor: pointer;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-weight: 700;
 }
 
@@ -1483,10 +1483,10 @@ body.test2-election-pane-resizing * {
 .test2-election-source-note,
 .test2-election-coverage-notice {
   padding: 8px 10px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-surface-elevated, var(--gray-50));
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -1510,7 +1510,7 @@ body.test2-election-pane-resizing * {
 
 .test2-election-sources {
   margin: 8px 0 0;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -1536,20 +1536,20 @@ body.test2-election-pane-resizing * {
 
 /* A party row's ballot labels, where they differ from the party's name (owner, O3). */
 .election-label-as-printed {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 0.85em;
 }
 
 /* Links inside the note took the navy brand colour, 2.3:1 on the dark pane. */
 [data-theme="dark"] .test2-election-source-note a,
 [data-theme="dark"] .test2-election-sources a {
-  color: var(--raw-9ec5fe);
+  color: var(--map-source-link-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .test2-election-source-note a,
   :root:not([data-theme="light"]) .test2-election-sources a {
-    color: var(--raw-9ec5fe);
+    color: var(--map-source-link-dark);
   }
 }
 
@@ -1561,7 +1561,7 @@ body.test2-election-pane-resizing * {
   display: grid;
   gap: 2px;
   margin-top: 3px;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 400;
 }
@@ -1570,7 +1570,7 @@ body.test2-election-pane-resizing * {
   display: grid;
   gap: 6px;
   padding: 12px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-surface-elevated, var(--gray-50));
   font-size: 13px;
@@ -1622,7 +1622,7 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-fptp-vote-graphic__title {
-  color: var(--raw-2c3e50);
+  color: var(--map-vote-title-ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -1648,7 +1648,7 @@ body.test2-election-pane-resizing * {
 
 .test2-fptp-vote-graphic__candidate-label {
   overflow: hidden;
-  color: var(--raw-222222);
+  color: var(--map-vote-label-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1.15;
@@ -1666,25 +1666,25 @@ body.test2-election-pane-resizing * {
   padding: 2px 6px;
   box-sizing: border-box;
   overflow: visible;
-  background: var(--vote-colour, var(--raw-6b7280));
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vote-colour, var(--raw-6b7280)) 78%, var(--raw-ffffff)), var(--vote-colour, var(--raw-6b7280)));
-  border: 1px solid var(--raw-111827);
+  background: var(--vote-colour, var(--map-vote-bar-bg));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--vote-colour, var(--map-vote-bar-bg)) 78%, var(--map-vote-bar-sheen)), var(--vote-colour, var(--map-vote-bar-bg)));
+  border: 1px solid var(--map-vote-bar-edge);
   border-radius: 0 4px 4px 0;
-  color: var(--raw-ffffff);
+  color: var(--map-vote-bar-ink);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  text-shadow: 1px 1px 0 var(--raw-000000), -1px -1px 0 var(--raw-000000), 1px -1px 0 var(--raw-000000), -1px 1px 0 var(--raw-000000);
+  text-shadow: 1px 1px 0 var(--map-vote-bar-ink-outline), -1px -1px 0 var(--map-vote-bar-ink-outline), 1px -1px 0 var(--map-vote-bar-ink-outline), -1px 1px 0 var(--map-vote-bar-ink-outline);
   white-space: nowrap;
 }
 
 .test2-fptp-vote-graphic__candidate--elected .test2-fptp-vote-graphic__bar {
-  outline: 2px solid var(--raw-f1c40f);
+  outline: 2px solid var(--map-vote-elected-edge);
   outline-offset: 1px;
 }
 
 .test2-fptp-vote-graphic__meta {
-  color: var(--raw-334155);
+  color: var(--map-vote-meta-ink);
   font-size: 11px;
   font-weight: 700;
   text-align: right;
@@ -1717,8 +1717,8 @@ body.test2-election-pane-resizing * {
 [data-theme="dark"] .test2-election-coverage-notice,
 [data-theme="dark"] .test2-election-animation-ready,
 [data-theme="dark"] .test2-fptp-vote-graphic.transfer-animation-preview {
-  background: var(--color-surface, var(--raw-0f1419));
-  border-color: var(--color-border, var(--raw-3d444d));
+  background: var(--color-surface);
+  border-color: var(--color-border);
   color: var(--color-text, var(--gray-50));
 }
 
@@ -1727,14 +1727,14 @@ body.test2-election-pane-resizing * {
 [data-theme="dark"] .test2-election-table th,
 [data-theme="dark"] .test2-election-table__summary,
 [data-theme="dark"] .test2-fptp-vote-graphic__title {
-  background: var(--color-surface-elevated, var(--raw-1c2128));
-  border-color: var(--color-border, var(--raw-3d444d));
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
   color: var(--color-text, var(--gray-50));
 }
 
 [data-theme="dark"] .test2-election-table td,
 [data-theme="dark"] .test2-source-panel__record + .test2-source-panel__record {
-  border-color: var(--color-border, var(--raw-3d444d));
+  border-color: var(--color-border);
 }
 
 [data-theme="dark"] .test2-fptp-vote-graphic__candidate-label,
@@ -1743,14 +1743,14 @@ body.test2-election-pane-resizing * {
 }
 
 [data-theme="dark"] .test2-election-table__event-row th {
-  background: var(--raw-92400e-a280);
-  color: var(--raw-fed7aa);
+  background: var(--map-event-row-bg-dark);
+  color: var(--map-event-row-ink-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .flat-election-entry--active {
-    background: var(--raw-1d2b3d);
-    box-shadow: inset 3px 0 0 var(--raw-8fb4ff);
+    background: var(--map-election-current-bg-dark);
+    box-shadow: inset 3px 0 0 var(--map-election-current-mark-dark);
   }
 
   :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-date {
@@ -1759,7 +1759,7 @@ body.test2-election-pane-resizing * {
 
   :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-body,
   :root:not([data-theme="light"]) .flat-election-entry--active .flat-election-separator {
-    color: var(--raw-eef6ff);
+    color: var(--map-election-current-ink-dark);
   }
 
   :root:not([data-theme="light"]) .test2-source-panel,
@@ -1769,8 +1769,8 @@ body.test2-election-pane-resizing * {
   :root:not([data-theme="light"]) .test2-election-coverage-notice,
   :root:not([data-theme="light"]) .test2-election-animation-ready,
   :root:not([data-theme="light"]) .test2-fptp-vote-graphic.transfer-animation-preview {
-    background: var(--color-surface, var(--raw-0f1419));
-    border-color: var(--color-border, var(--raw-3d444d));
+    background: var(--color-surface);
+    border-color: var(--color-border);
     color: var(--color-text, var(--gray-50));
   }
 
@@ -1779,14 +1779,14 @@ body.test2-election-pane-resizing * {
   :root:not([data-theme="light"]) .test2-election-table th,
   :root:not([data-theme="light"]) .test2-election-table__summary,
   :root:not([data-theme="light"]) .test2-fptp-vote-graphic__title {
-    background: var(--color-surface-elevated, var(--raw-1c2128));
-    border-color: var(--color-border, var(--raw-3d444d));
+    background: var(--color-surface-elevated);
+    border-color: var(--color-border);
     color: var(--color-text, var(--gray-50));
   }
 
   :root:not([data-theme="light"]) .test2-election-table td,
   :root:not([data-theme="light"]) .test2-source-panel__record + .test2-source-panel__record {
-    border-color: var(--color-border, var(--raw-3d444d));
+    border-color: var(--color-border);
   }
 
   :root:not([data-theme="light"]) .test2-fptp-vote-graphic__candidate-label,
@@ -1795,8 +1795,8 @@ body.test2-election-pane-resizing * {
   }
 
   :root:not([data-theme="light"]) .test2-election-table__event-row th {
-    background: var(--raw-92400e-a280);
-    color: var(--raw-fed7aa);
+    background: var(--map-event-row-bg-dark);
+    color: var(--map-event-row-ink-dark);
   }
 }
 
@@ -1824,15 +1824,15 @@ body.test2-election-pane-resizing * {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  border: 1px solid var(--raw-111827-a200);
+  border: 1px solid var(--map-party-swatch-edge);
 }
 
 .test2-election-panel__legend-ramp {
   width: 84px;
   height: 12px;
   border-radius: 999px;
-  border: 1px solid var(--raw-111827-a160);
-  background: linear-gradient(90deg, var(--raw-fef3c7), var(--raw-fde68a), var(--raw-f59e0b), var(--raw-d97706), var(--raw-92400e));
+  border: 1px solid var(--map-ramp-edge);
+  background: linear-gradient(90deg, var(--map-turnout-ramp-1), var(--map-turnout-ramp-2), var(--map-turnout-ramp-3), var(--map-turnout-ramp-4), var(--map-turnout-ramp-5));
 }
 
 .test2-election-panel__stats {
@@ -1843,7 +1843,7 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-election-panel__stats dt {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 
@@ -1929,7 +1929,7 @@ body.test2-election-pane-resizing * {
 
 .test2-performance-dashboard__row {
   align-items: start;
-  background: color-mix(in srgb, var(--color-surface, var(--raw-ffffff)) 92%, var(--color-primary-50, var(--raw-ebf4ff)) 8%);
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-primary-50) 8%);
   border: 1px solid var(--color-border, var(--gray-200));
   border-left: 3px solid var(--color-border, var(--gray-200));
   border-radius: 4px;
@@ -1940,7 +1940,7 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-performance-dashboard__row span {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
 }
 
 .test2-performance-dashboard__row strong {
@@ -1958,7 +1958,7 @@ body.test2-election-pane-resizing * {
 }
 
 .test2-performance-dashboard__row--danger {
-  border-left-color: var(--color-error, var(--raw-e53e3e));
+  border-left-color: var(--color-error);
 }
 
 
@@ -1974,10 +1974,10 @@ body.test2-election-pane-resizing * {
   align-items: center;
   min-height: 28px;
   padding: 4px 10px;
-  border: 1px solid var(--color-border, var(--raw-d6e0eb));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: var(--color-link, var(--raw-173b6d));
+  background: var(--color-surface);
+  color: var(--map-toc-button-ink);
   font-size: 0.74rem;
   font-weight: 700;
   text-decoration: none;
@@ -1985,8 +1985,8 @@ body.test2-election-pane-resizing * {
 
 .catalogue-flat__toc-map-btn:hover,
 .catalogue-flat__toc-map-btn:focus-visible {
-  border-color: var(--color-primary, var(--raw-1a365d));
-  color: var(--color-primary, var(--raw-1a365d));
+  border-color: var(--color-primary);
+  color: var(--color-primary);
   outline: none;
 }
 
@@ -2001,7 +2001,7 @@ body.test2-election-pane-resizing * {
 }
 
 .catalogue-search__summary {
-  color: var(--color-text-muted, var(--raw-5b6b85));
+  color: var(--color-text-muted);
   font-size: 0.86rem;
 }
 
@@ -2021,9 +2021,9 @@ body.test2-election-pane-resizing * {
   gap: 10px;
   align-items: center;
   padding: 8px;
-  border: 1px solid var(--color-border, var(--raw-d6e0eb));
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
 }
 
 .catalogue-search__thumb {
@@ -2032,9 +2032,9 @@ body.test2-election-pane-resizing * {
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--color-border, var(--raw-d6e0eb));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-surface-muted, var(--raw-f5f8fb));
+  background: var(--map-thumb-bg);
 }
 
 .catalogue-search__thumb .thumb-zone,
@@ -2055,11 +2055,11 @@ body.test2-election-pane-resizing * {
 }
 
 .catalogue-search__fallback-thumb {
-  background: linear-gradient(135deg, var(--raw-d8e2ef), var(--raw-f5f8fb));
+  background: linear-gradient(135deg, var(--map-thumb-bg-start), var(--map-thumb-bg));
 }
 
 .catalogue-search__type {
-  color: var(--color-text-muted, var(--raw-6b7a90));
+  color: var(--color-text-muted);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: .04em;
@@ -2068,14 +2068,14 @@ body.test2-election-pane-resizing * {
 
 .catalogue-search__title {
   margin: 1px 0 2px;
-  color: var(--color-text, var(--raw-0f172a));
+  color: var(--color-text);
   font-size: 0.96rem;
   line-height: 1.15;
 }
 
 .catalogue-search__meta,
 .catalogue-search__empty {
-  color: var(--color-text-muted, var(--raw-5b6b85));
+  color: var(--color-text-muted);
   font-size: 0.8rem;
   line-height: 1.25;
 }
@@ -2092,7 +2092,7 @@ body.test2-election-pane-resizing * {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-primary, var(--raw-174a7c));
+  color: var(--color-primary);
   cursor: pointer;
   font: inherit;
   font-weight: 800;
@@ -2104,7 +2104,7 @@ body.test2-election-pane-resizing * {
 
 .catalogue-search__title-link:hover,
 .catalogue-search__title-link:focus-visible {
-  color: var(--color-primary-dark, var(--raw-0f3154));
+  color: var(--color-primary-dark);
   outline: none;
 }
 
@@ -2141,26 +2141,26 @@ body.test2-election-pane-resizing * {
 }
 
 [data-theme="dark"] .catalogue-search__title-link {
-  color: var(--raw-93c5fd);
+  color: var(--map-result-link-dark);
 }
 
 [data-theme="dark"] .catalogue-search__title-link:hover,
 [data-theme="dark"] .catalogue-search__title-link:focus-visible {
-  color: var(--raw-bfdbfe);
+  color: var(--map-result-link-hover-dark);
 }
 
 [data-theme="dark"] .catalogue-flat__toc-map-btn,
 [data-theme="dark"] .catalogue-search__result,
 [data-theme="dark"] .catalogue-search__thumb {
-  background: var(--color-surface, var(--raw-0f1419));
-  border-color: var(--color-border, var(--raw-3d444d));
+  background: var(--color-surface);
+  border-color: var(--color-border);
 }
 
 [data-theme="dark"] .catalogue-search__summary,
 [data-theme="dark"] .catalogue-search__type,
 [data-theme="dark"] .catalogue-search__meta,
 [data-theme="dark"] .catalogue-search__empty {
-  color: var(--color-text-muted, var(--raw-a8b3c5));
+  color: var(--color-text-muted);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2174,26 +2174,26 @@ body.test2-election-pane-resizing * {
   }
 
   :root:not([data-theme="light"]) .catalogue-search__title-link {
-    color: var(--raw-93c5fd);
+    color: var(--map-result-link-dark);
   }
 
   :root:not([data-theme="light"]) .catalogue-search__title-link:hover,
   :root:not([data-theme="light"]) .catalogue-search__title-link:focus-visible {
-    color: var(--raw-bfdbfe);
+    color: var(--map-result-link-hover-dark);
   }
 
   :root:not([data-theme="light"]) .catalogue-flat__toc-map-btn,
   :root:not([data-theme="light"]) .catalogue-search__result,
   :root:not([data-theme="light"]) .catalogue-search__thumb {
-    background: var(--color-surface, var(--raw-0f1419));
-    border-color: var(--color-border, var(--raw-3d444d));
+    background: var(--color-surface);
+    border-color: var(--color-border);
   }
 
   :root:not([data-theme="light"]) .catalogue-search__summary,
   :root:not([data-theme="light"]) .catalogue-search__type,
   :root:not([data-theme="light"]) .catalogue-search__meta,
   :root:not([data-theme="light"]) .catalogue-search__empty {
-    color: var(--color-text-muted, var(--raw-a8b3c5));
+    color: var(--color-text-muted);
   }
 }
 
@@ -2207,16 +2207,13 @@ body.test2-election-pane-resizing * {
    ------------------------------------------------------------------------------------------ */
 .election-pane__content,
 .catalogue-detail__table-wrap {
-  --table-surface: var(--color-surface, var(--raw-ffffff));
-  --table-text: var(--color-text, var(--raw-111827));
-  --table-muted: var(--color-text-muted, var(--raw-6b7280));
-  --table-rule: var(--raw-0f172a-a100);
-  --table-header-rule: var(--raw-0f172a-a350);
-  --table-hover: var(--raw-0f172a-a045);
-  --table-pos: var(--raw-1f7a46);
-  --table-neg: var(--raw-b83a2c);
-  --table-link: var(--color-primary, var(--raw-1a4b8c));
-  --table-link-rule: var(--raw-1a4b8c-a350);
+  --table-surface: var(--color-surface);
+  --table-text: var(--color-text);
+  --table-muted: var(--color-text-muted);
+  --table-pos: var(--positive);
+  --table-neg: var(--negative);
+  --table-link: var(--color-primary);
+  --table-link-rule: var(--map-table-link-rule);
 }
 
 .election-pane__content .election-party-wrapper,
@@ -2286,7 +2283,7 @@ body.test2-election-pane-resizing * {
 
 .election-pane__content .election-th-indicator,
 .catalogue-detail__entity-table .election-th-indicator {
-  color: var(--color-accent, var(--raw-2563eb));
+  color: var(--color-accent);
 }
 
 /* Cell fills and rules. The shared sheet pins frozen columns with their own grey fills and
@@ -2525,27 +2522,17 @@ body.test2-election-pane-resizing * {
 
 [data-theme="dark"] .election-pane__content,
 [data-theme="dark"] .catalogue-detail__table-wrap {
-  --table-link: var(--raw-8fb4ff);
-  --table-link-rule: var(--raw-8fb4ff-a400);
-  --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
-  --table-rule: var(--raw-ffffff-a100);
-  --table-header-rule: var(--raw-ffffff-a380);
-  --table-hover: var(--raw-ffffff-a060);
-  --table-pos: var(--raw-4ade80);
-  --table-neg: var(--raw-f87171);
+  --table-link: var(--map-table-link-dark);
+  --table-link-rule: var(--map-table-link-rule-dark);
+  --table-muted: var(--color-text-muted);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .election-pane__content,
   :root:not([data-theme="light"]) .catalogue-detail__table-wrap {
-    --table-link: var(--raw-8fb4ff);
-    --table-link-rule: var(--raw-8fb4ff-a400);
-    --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
-    --table-rule: var(--raw-ffffff-a100);
-    --table-header-rule: var(--raw-ffffff-a380);
-    --table-hover: var(--raw-ffffff-a060);
-    --table-pos: var(--raw-4ade80);
-    --table-neg: var(--raw-f87171);
+    --table-link: var(--map-table-link-dark);
+    --table-link-rule: var(--map-table-link-rule-dark);
+    --table-muted: var(--color-text-muted);
   }
 }
 
@@ -2609,20 +2596,20 @@ body.test2-election-pane-resizing * {
   top: 0;
   width: 1px;
   height: 4px;
-  background: var(--color-text-muted, var(--raw-64748b));
+  background: var(--color-text-muted);
   opacity: .55;
 }
 
 .timeline-tick--major {
   width: 2px;
   height: 7px;
-  background: var(--color-primary, var(--raw-1a365d));
+  background: var(--color-primary);
   opacity: .9;
 }
 
 .timeline-year {
   top: 8px;
-  color: var(--color-text-muted, var(--raw-64748b));
+  color: var(--color-text-muted);
   font-size: 9px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -2652,7 +2639,7 @@ body.test2-election-pane-resizing * {
 .timeline-sublabel {
   max-width: 100%;
   overflow: hidden;
-  color: var(--color-text-muted, var(--raw-64748b));
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -2666,10 +2653,10 @@ body.test2-election-pane-resizing * {
 .timeline-chip {
   flex: 0 0 auto;
   padding: 3px 8px;
-  border: 1px solid var(--color-border, var(--raw-cbd5e1));
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-surface-elevated, var(--raw-ffffff));
-  color: var(--color-text-muted, var(--raw-475569));
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
@@ -2678,9 +2665,9 @@ body.test2-election-pane-resizing * {
 }
 
 .timeline-chip[aria-pressed="true"] {
-  background: var(--color-primary, var(--raw-1a365d));
-  border-color: var(--color-primary, var(--raw-1a365d));
-  color: var(--raw-ffffff);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--map-on-fill);
 }
 
 .timeline-chip[hidden] {
@@ -2689,7 +2676,7 @@ body.test2-election-pane-resizing * {
 
 @media (hover: hover) {
   .timeline-chip:hover {
-    border-color: var(--color-primary, var(--raw-1a365d));
+    border-color: var(--color-primary);
   }
 }
 
@@ -2697,7 +2684,7 @@ body.test2-election-pane-resizing * {
    and the "N changes" button beside the date, and the list it opens over the map. The accent
    is the one the map draws changes in (maplibre-main-adapter TIMELINE_CHANGE_ACCENT). */
 .timeline-changes {
-  --timeline-change-accent: var(--raw-d6246e);
+  --timeline-change-accent: var(--map-change-accent);
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -2716,7 +2703,7 @@ body.test2-election-pane-resizing * {
   padding: 0 2px;
   border: 0;
   background: transparent;
-  color: var(--color-text-muted, var(--raw-475569));
+  color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -2727,7 +2714,7 @@ body.test2-election-pane-resizing * {
   width: 26px;
   height: 15px;
   border-radius: 999px;
-  background: var(--color-border, var(--raw-cbd5e1));
+  background: var(--color-border);
   transition: background-color .15s ease;
 }
 
@@ -2738,8 +2725,8 @@ body.test2-election-pane-resizing * {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--raw-ffffff);
-  box-shadow: 0 1px 2px var(--raw-000000-a300);
+  background: var(--map-switch-thumb);
+  box-shadow: 0 1px 2px var(--map-switch-shadow);
   transition: transform .15s ease;
 }
 
@@ -2752,7 +2739,7 @@ body.test2-election-pane-resizing * {
 }
 
 .timeline-switch:focus-visible {
-  outline: 2px solid var(--color-primary, var(--raw-1a365d));
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -2765,7 +2752,7 @@ body.test2-election-pane-resizing * {
 .timeline-changes__button[aria-expanded="true"] {
   background: var(--timeline-change-accent);
   border-color: var(--timeline-change-accent);
-  color: var(--raw-ffffff);
+  color: var(--map-on-fill);
 }
 
 .timeline-changes__button[hidden] {
@@ -2784,11 +2771,11 @@ body.test2-election-pane-resizing * {
   max-height: min(60%, 420px);
   overflow: auto;
   padding: 8px 10px 10px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-111827));
-  box-shadow: 0 6px 18px var(--raw-000000-a180);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 6px 18px var(--map-popover-shadow);
   font-size: 12.5px;
   line-height: 1.35;
 }
@@ -2836,7 +2823,7 @@ body.test2-election-pane-resizing * {
   align-items: center;
   gap: 5px;
   min-width: 0;
-  color: var(--color-text-muted, var(--raw-475569));
+  color: var(--color-text-muted);
   font-size: 11.5px;
   white-space: nowrap;
 }
@@ -2846,15 +2833,15 @@ body.test2-election-pane-resizing * {
   max-width: 15em;
   min-height: 26px;
   padding: 2px 4px;
-  border: 1px solid var(--color-border, var(--raw-cbd5e1));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-surface-elevated, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-111827));
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
   font: inherit;
 }
 
 .timeline-changes-panel__since-select:focus-visible {
-  outline: 2px solid var(--color-primary, var(--raw-1a365d));
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
@@ -2866,7 +2853,7 @@ body.test2-election-pane-resizing * {
 .timeline-changes-panel__group {
   margin: 0 0 4px;
   padding-top: 4px;
-  border-top: 1px solid var(--color-border, var(--raw-e5e7eb));
+  border-top: 1px solid var(--color-border);
 }
 
 .timeline-changes-panel__group-title {
@@ -2887,7 +2874,7 @@ body.test2-election-pane-resizing * {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--color-text-muted, var(--raw-475569));
+  color: var(--color-text-muted);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -2897,7 +2884,7 @@ body.test2-election-pane-resizing * {
 .timeline-changes-panel__note,
 .timeline-changes-panel__key {
   margin: 0 0 6px;
-  color: var(--color-text-muted, var(--raw-4b5563));
+  color: var(--color-text-muted);
 }
 
 .timeline-changes-panel__key {
@@ -2916,23 +2903,23 @@ body.test2-election-pane-resizing * {
 }
 
 .timeline-changes-panel__swatch--area {
-  border: 1px solid var(--raw-d6246e);
-  background: var(--raw-d6246e-a300);
+  border: 1px solid var(--map-change-accent);
+  background: var(--map-change-area-bg);
 }
 
 .timeline-changes-panel__swatch--new {
   height: 0;
-  border-top: 3px solid var(--raw-d6246e);
+  border-top: 3px solid var(--map-change-accent);
 }
 
 .timeline-changes-panel__swatch--gone {
   height: 0;
-  border-top: 2px dashed var(--raw-475569);
+  border-top: 2px dashed var(--map-change-gone);
 }
 
 /* A renamed unit is outlined on the map, not filled: its land did not change hands. */
 .timeline-changes-panel__swatch--renamed {
-  border: 1.5px solid var(--raw-d6246e);
+  border: 1.5px solid var(--map-change-accent);
   opacity: .7;
 }
 
@@ -2948,14 +2935,14 @@ body.test2-election-pane-resizing * {
   align-items: center;
   gap: 6px;
   padding: 4px 0;
-  border-top: 1px solid var(--color-border, var(--raw-e5e7eb));
+  border-top: 1px solid var(--color-border);
 }
 
 .timeline-changes-panel__type {
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--raw-d6246e-a120);
-  color: var(--raw-a3154f);
+  background: var(--map-change-tag-bg);
+  color: var(--map-change-tag-ink);
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -2963,12 +2950,12 @@ body.test2-election-pane-resizing * {
 }
 
 .timeline-changes-panel__type--renamed {
-  background: var(--color-surface-elevated, var(--raw-f1f5f9));
-  color: var(--color-text-muted, var(--raw-475569));
+  background: var(--color-surface-elevated);
+  color: var(--color-text-muted);
 }
 
 .timeline-changes-panel__step {
-  color: var(--color-text-muted, var(--raw-6b7280));
+  color: var(--color-text-muted);
 }
 
 .timeline-changes-panel__zoom {
@@ -2976,10 +2963,10 @@ body.test2-election-pane-resizing * {
   place-items: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--color-border, var(--raw-cbd5e1));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-surface-elevated, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-111827));
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -2992,8 +2979,8 @@ body.test2-election-pane-resizing * {
 @media (hover: hover) {
   .timeline-changes-panel__zoom:hover,
   .timeline-changes-panel__close:hover {
-    border-color: var(--raw-d6246e);
-    color: var(--raw-d6246e);
+    border-color: var(--map-change-accent);
+    color: var(--map-change-accent);
   }
 }
 
@@ -3014,10 +3001,10 @@ body.test2-election-pane-resizing * {
   padding: 6px 9px;
   font-size: 12px;
   line-height: 1.35;
-  color: var(--color-text, var(--raw-111827));
-  background: var(--color-surface, var(--raw-ffffff));
-  border: 1px solid var(--color-border, var(--raw-0f172a-a150));
-  box-shadow: 0 2px 8px var(--raw-0f172a-a160);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px var(--map-tooltip-shadow);
 }
 
 .approx-tooltip .maplibregl-popup-tip {
@@ -3026,7 +3013,7 @@ body.test2-election-pane-resizing * {
 
 @media (prefers-color-scheme: dark) {
   .timeline-changes-panel__type {
-    color: var(--raw-f472b6);
+    color: var(--map-change-tag-ink-dark);
   }
 }
 
@@ -3060,7 +3047,7 @@ body.test2-election-pane-resizing * {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--peek-colour, var(--raw-94a3b8));
+  background: var(--peek-colour, var(--map-peek-swatch));
 }
 
 .election-pane__peek-item b {
@@ -3495,7 +3482,7 @@ body.test2-election-collapsed .election-pane__peek {
   padding: 5px 0;
   background: none;
   border-radius: 0;
-  border-bottom: 1px solid var(--color-border-light, var(--raw-7f7f7f-a180));
+  border-bottom: 1px solid var(--color-border-light);
   box-shadow: none;
   transform: none;
 }
@@ -3613,18 +3600,18 @@ body.test2-election-collapsed .election-pane__peek {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2px solid var(--color-surface, var(--raw-ffffff));
-  background: var(--raw-c62828);
-  color: var(--raw-ffffff);
-  box-shadow: 0 1px 4px var(--raw-000000-a350);
+  border: 2px solid var(--color-surface);
+  background: var(--map-close-bg);
+  color: var(--map-on-fill);
+  box-shadow: 0 1px 4px var(--map-control-shadow);
 }
 
 #activeLayers .active-layers__close:hover,
 #featureInfo .feature-info__close:hover,
 #activeLayers .active-layers__close:focus-visible,
 #featureInfo .feature-info__close:focus-visible {
-  background: var(--raw-e53935);
-  color: var(--raw-ffffff);
+  background: var(--map-close-bg-hover);
+  color: var(--map-on-fill);
 }
 
 #activeLayers .active-layers__close svg,
@@ -3666,7 +3653,7 @@ body.test2-election-collapsed .election-pane__peek {
   margin-left: auto;
   margin-right: 14px;
   padding: 1px 8px;
-  border: 1px solid var(--color-border, var(--raw-7f7f7f-a400));
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   background: none;
   color: inherit;
@@ -3677,9 +3664,9 @@ body.test2-election-collapsed .election-pane__peek {
 }
 
 #featureInfo .feature-info__here-btn[aria-expanded="true"] {
-  background: var(--color-primary, var(--raw-2563eb));
-  border-color: var(--color-primary, var(--raw-2563eb));
-  color: var(--raw-ffffff);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--map-on-fill);
 }
 
 /* Closed until its button is pressed: display:grid below would otherwise override [hidden]. */
@@ -3704,7 +3691,7 @@ body.test2-election-collapsed .election-pane__peek {
   padding: 4px 6px;
   border: 0;
   border-radius: 6px;
-  background: var(--raw-7f7f7f-a100);
+  background: var(--map-here-item-bg);
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -3712,11 +3699,11 @@ body.test2-election-collapsed .election-pane__peek {
 
 #featureInfo .feature-info__here-list button:hover,
 #featureInfo .feature-info__here-list button:focus-visible {
-  background: var(--raw-7f7f7f-a220);
+  background: var(--map-here-item-bg-hover);
 }
 
 #featureInfo .feature-info__here-list button[aria-current="true"] {
-  box-shadow: inset 3px 0 0 var(--color-primary, var(--raw-2563eb));
+  box-shadow: inset 3px 0 0 var(--color-primary);
   font-weight: 600;
 }
 
@@ -3755,12 +3742,12 @@ body.test2-election-collapsed .election-pane__peek {
 }
 
 #activeLayers .active-layer-item:focus-visible {
-  outline: 2px solid var(--color-primary, var(--raw-2563eb));
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
 #activeLayers .active-layer-item--hidden {
-  border-left-color: color-mix(in srgb, var(--layer-colour, var(--raw-888888)) 40%, transparent);
+  border-left-color: color-mix(in srgb, var(--layer-colour, var(--map-layer-swatch)) 40%, transparent);
 }
 
 #activeLayers .active-layer-item--dragging {
@@ -3806,7 +3793,7 @@ body.test2-election-collapsed .election-pane__peek {
 .election-party-key summary {
   cursor: pointer;
   min-height: 24px;
-  color: var(--color-text-muted, var(--raw-64748b));
+  color: var(--color-text-muted);
 }
 
 .election-party-key dl {
@@ -3836,15 +3823,15 @@ body.test2-election-collapsed .election-pane__peek {
    councillors or aldermen), the hatch swatch, the area results.
    ------------------------------------------------------------------ */
 .ni-local {
-  --ni-hatch-ink: var(--raw-4b5563-a780);
+  --ni-hatch-ink: var(--map-hatch-ink);
 }
 
 .ni-local-view {
   margin: 0 0 8px;
   font-size: 12px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: var(--color-surface, var(--raw-ffffff));
+  background: var(--color-surface);
 }
 
 .ni-local-view__summary {
@@ -3855,7 +3842,7 @@ body.test2-election-collapsed .election-pane__peek {
   padding: 4px 10px;
   cursor: pointer;
   list-style: none;
-  color: var(--color-text, var(--raw-111827));
+  color: var(--color-text);
 }
 
 .ni-local-view__summary::-webkit-details-marker {
@@ -3882,7 +3869,7 @@ body.test2-election-collapsed .election-pane__peek {
 }
 
 .ni-local-view__current {
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3893,7 +3880,7 @@ body.test2-election-collapsed .election-pane__peek {
 .ni-seg__btn:focus-visible,
 .ni-local-council:focus-visible,
 .ni-local-open:focus-visible {
-  outline: 2px solid var(--color-primary, var(--raw-1a4b8c));
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -3913,7 +3900,7 @@ body.test2-election-collapsed .election-pane__peek {
 .ni-seg__label {
   font-size: 11px;
   font-weight: 700;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
 }
 
 .ni-seg__buttons {
@@ -3931,30 +3918,30 @@ body.test2-election-collapsed .election-pane__peek {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: var(--color-surface, var(--raw-ffffff));
-  color: var(--color-text, var(--raw-1f2937));
+  background: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .ni-seg__btn:hover {
-  background: var(--color-primary-50, var(--raw-ebf4ff));
+  background: var(--color-primary-50);
 }
 
 .ni-seg__btn[aria-pressed="true"] {
-  background: var(--color-primary, var(--raw-1a365d));
-  border-color: var(--color-primary, var(--raw-1a365d));
-  color: var(--raw-ffffff);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--map-on-fill);
 }
 
 .ni-seg__btn[aria-pressed="true"]:hover {
-  background: var(--color-primary-dark, var(--raw-153e75));
+  background: var(--color-primary-dark);
 }
 
 .ni-seg__btn[aria-disabled="true"] {
   cursor: not-allowed;
-  color: var(--color-text-muted, var(--raw-6b7280));
+  color: var(--color-text-muted);
   background: transparent;
   border-style: dashed;
   opacity: .6;
@@ -3966,7 +3953,7 @@ body.test2-election-collapsed .election-pane__peek {
   margin: 0 0 6px;
   font-size: 12px;
   line-height: 1.45;
-  color: var(--color-text-muted, var(--raw-55606b));
+  color: var(--color-text-muted);
 }
 
 .ni-local-caption {
@@ -3988,7 +3975,7 @@ body.test2-election-collapsed .election-pane__peek {
   padding: 6px 8px;
   font-size: 12px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--color-text-muted, var(--raw-6b7280)) 10%, transparent);
+  background: color-mix(in srgb, var(--color-text-muted) 10%, transparent);
 }
 
 .ni-hatch-swatch,
@@ -3998,27 +3985,27 @@ body.test2-election-collapsed .election-pane__peek {
   width: 18px;
   height: 12px;
   border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, var(--ni-hatch-ink, var(--raw-4b5563-a780)) 0 1.5px, transparent 1.5px 5px);
-  box-shadow: inset 0 0 0 1px var(--raw-000000-a180);
+  background: repeating-linear-gradient(-45deg, var(--ni-hatch-ink, var(--map-hatch-ink)) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--map-swatch-edge);
 }
 
 .test2-map-legend__swatch--hatch {
   min-width: 30px;
   height: 18px;
-  --ni-hatch-ink: var(--raw-4b5563-a780);
+  --ni-hatch-ink: var(--map-hatch-ink);
 }
 
 .test2-map-legend__swatch--neutral {
-  background: var(--raw-cfd5dd);
+  background: var(--map-swatch-neutral);
 }
 
 .test2-map-legend__swatch--split {
-  background: var(--raw-8b95a3);
+  background: var(--map-swatch-split);
 }
 
 /* A tie for most seats: the tied parties' stripes, set on the swatch (party-strip-view.mjs). */
 .test2-map-legend__swatch--stripes {
-  box-shadow: inset 0 0 0 1px var(--raw-000000-a180);
+  box-shadow: inset 0 0 0 1px var(--map-swatch-edge);
 }
 
 /* The year's tables are styled here rather than as .election-count-table, which main.css sizes
@@ -4080,7 +4067,7 @@ body.test2-election-collapsed .election-pane__peek {
 .ni-local-councils > summary {
   cursor: pointer;
   font-weight: 700;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
+  color: var(--color-text-muted);
 }
 
 .ni-local-count {
@@ -4109,9 +4096,9 @@ body.test2-election-collapsed .election-pane__peek {
   text-align: left;
   border: 0;
   background: none;
-  color: var(--table-link, var(--color-primary, var(--raw-1a4b8c)));
+  color: var(--table-link, var(--color-primary));
   text-decoration: underline;
-  text-decoration-color: var(--table-link-rule, var(--raw-1a4b8c-a350));
+  text-decoration-color: var(--table-link-rule, var(--map-table-link-rule));
   text-underline-offset: 2px;
   cursor: pointer;
 }
@@ -4124,11 +4111,11 @@ body.test2-election-collapsed .election-pane__peek {
 .ni-local-council__meta {
   font-size: 11px;
   font-weight: 400;
-  color: var(--color-text-muted, var(--raw-6b7280));
+  color: var(--color-text-muted);
 }
 
 .ni-local-council--missing {
-  color: var(--color-text-muted, var(--raw-6b7280));
+  color: var(--color-text-muted);
   align-items: center;
 }
 
@@ -4137,8 +4124,8 @@ body.test2-election-collapsed .election-pane__peek {
   font-size: 10px;
   font-weight: 700;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--color-warning, var(--raw-b45309)) 16%, transparent);
-  color: var(--color-text, var(--raw-1f2937));
+  background: color-mix(in srgb, var(--color-warning) 16%, transparent);
+  color: var(--color-text);
 }
 
 .ni-local-round__title {
@@ -4153,13 +4140,13 @@ body.test2-election-collapsed .election-pane__peek {
 
 [data-theme="dark"] .ni-local,
 [data-theme="dark"] .test2-map-legend__swatch--hatch {
-  --ni-hatch-ink: var(--raw-cbd5e1-a850);
+  --ni-hatch-ink: var(--map-hatch-ink-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ni-local,
   :root:not([data-theme="light"]) .test2-map-legend__swatch--hatch {
-    --ni-hatch-ink: var(--raw-cbd5e1-a850);
+    --ni-hatch-ink: var(--map-hatch-ink-dark);
   }
 }
 

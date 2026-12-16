@@ -6,6 +6,7 @@ import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unop
 import {
   countFigures, electedOrders, NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes,
 } from './record-model.js';
+import { contestByNameUrl, contestBySeqUrl, electionAreasUrl, electionRecordUrl } from './browse-api.js';
 import { state } from './context.js';
 import { loadJsonRetry } from './data.js';
 import { listAddressOfApiUrl } from './list-view.js';
@@ -91,15 +92,14 @@ async function loadContestResult(item) {
   if (!key || !name) return null;
   const wanted = foldName(name);
   const sameName = (/** @type {BrowseItem | null | undefined} */ row) => foldName(row?.['name'] || row?.['constituency']) === wanted;
-  const base = `/_api/elections?key=${encodeURIComponent(key)}`;
 
-  const byName = await fetchJsonOrNull(`${base}&constituencyName=${encodeURIComponent(name)}`);
+  const byName = await fetchJsonOrNull(contestByNameUrl(key, name));
   if (byName && Array.isArray(byName.candidates) && byName.constituency) {
     return { constituency: byName.constituency, candidates: byName.candidates };
   }
   const row = Array.isArray(byName?.constituencies) ? byName.constituencies.find(sameName) : null;
   if (row && Number.isInteger(Number(row.seq))) {
-    const bySeq = await fetchJsonOrNull(`${base}&constituency=${Number(row.seq)}`);
+    const bySeq = await fetchJsonOrNull(contestBySeqUrl(key, Number(row.seq)));
     if (bySeq && Array.isArray(bySeq.candidates)) return { constituency: bySeq.constituency || row, candidates: bySeq.candidates };
   }
 
@@ -185,7 +185,7 @@ function renderGazetteRulesPanel(items) {
           <li>
             <strong>${escapeHtml(entry.label || '')}</strong>
             <span>${escapeHtml(entry.text || '')}</span>
-            ${entry.sources?.length ? `<span class="browse-gazette-source">Source: ${gazetteSourceLinks(entry.sources)}.</span>` : ''}
+            ${entry.sources?.length ? `<span class="browse-gazette-source" data-i18n-phrase>Source: ${gazetteSourceLinks(entry.sources)}.</span>` : ''}
           </li>`).join('')}
       </ul>
       <p class="browse-gazette-source browse-gazette-source--panel">From the Belfast Gazette, Open Government Licence v3.0.</p>
@@ -212,7 +212,7 @@ function renderGazettePollingPanel(table) {
           <tbody>${table.rows.map((/** @type {BrowseItem} */ row) => `<tr><td>${escapeHtml(row['district'] || '')}</td><td>${escapeHtml((row['area'] || []).join(', '))}</td>${hasPlace ? `<td>${escapeHtml(row['place'] || '')}</td>` : ''}</tr>`).join('')}</tbody>
         </table>
       </div>
-      ${table.source ? `<p class="browse-gazette-source browse-gazette-source--panel">Source: ${gazetteSourceLinks([table.source])}. Names corrected from the printed page where the scan misread them; Open Government Licence v3.0.</p>` : ''}
+      ${table.source ? `<p class="browse-gazette-source browse-gazette-source--panel" data-i18n-phrase>Source: ${gazetteSourceLinks([table.source])}. Names corrected from the printed page where the scan misread them; Open Government Licence v3.0.</p>` : ''}
     </section>
   `;
 }
@@ -344,7 +344,7 @@ export async function renderContestResultPanel(item) {
  */
 export async function renderAreaResultsPanel(item) {
   const meta = item['areaResults'] || {};
-  const data = await fetchJsonOrNull(`/_api/elections?view=areas&key=${encodeURIComponent(item['key'] || item['id'] || '')}`);
+  const data = await fetchJsonOrNull(electionAreasUrl(item['key'] || item['id'] || ''));
   const areas = normalizeArray(data?.areas);
   const label = String(data?.areaLabel || meta.label || 'Area');
   const title = `Results by ${label.toLowerCase()}`;
@@ -413,7 +413,7 @@ export async function renderAreaResultsPanel(item) {
         </table>
       </div>
       ${countTables ? `<h3>Every count, by ${escapeHtml(label.toLowerCase())}</h3>${countTables}` : ''}
-      ${sources ? `<p class="browse-gazette-source browse-gazette-source--panel">Source: ${sources}.</p>` : ''}
+      ${sources ? `<p class="browse-gazette-source browse-gazette-source--panel" data-i18n-phrase>Source: ${sources}.</p>` : ''}
     </section>
   `;
 }
@@ -539,7 +539,7 @@ export async function loadElectionRecord(id) {
     /** @type {{ url?: string }} */
     const answered = {};
     /** @type {ApiV1ElectionsRecord & { item?: BrowseItem, parent?: Json }} */
-    const record = await loadJsonRetry(`/_api/elections?view=record&slug=${encodeURIComponent(slug)}`, answered);
+    const record = await loadJsonRetry(electionRecordUrl(slug), answered);
     // A retired council round of several by-elections: the API answered with their list (13 Dec 2026).
     const list = listAddressOfApiUrl(answered.url);
     if (list) return { movedToList: list };

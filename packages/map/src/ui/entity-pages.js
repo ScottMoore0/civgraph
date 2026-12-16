@@ -368,9 +368,10 @@ export class EntityPageMethods {
         const capNote = entry.candidatesCapped
             ? `<p class="catalogue-detail__note">The first ${fmt(candidates.length)} people found; the party has more. ${entry.browseUrl ? `<a href="${esc(entry.browseUrl)}">The full record is in Browse</a>.` : ''}</p>`
             : '';
-        const listNote = entry.listEntriesLeftOut
-            ? `<p class="catalogue-detail__note">${fmt(entry.listEntriesLeftOut)} party-list ${entry.listEntriesLeftOut === 1 ? 'entry' : 'entries'} (such as the 1996 Forum's regional lists) ${entry.listEntriesLeftOut === 1 ? 'is' : 'are'} not a person and ${entry.listEntriesLeftOut === 1 ? 'is' : 'are'} left out.</p>`
-            : '';
+        const leftOut = entry.listEntriesLeftOut === 1
+            ? `${fmt(entry.listEntriesLeftOut)} party-list entry (such as the 1996 Forum's regional lists) is not a person and is left out.`
+            : `${fmt(entry.listEntriesLeftOut)} party-list entries (such as the 1996 Forum's regional lists) are not a person and are left out.`;
+        const listNote = entry.listEntriesLeftOut ? `<p class="catalogue-detail__note">${leftOut}</p>` : '';
         const html = tableSection(entry.candidatesCapped ? `Candidates (first ${fmt(candidates.length)})` : `Candidates (${fmt(candidates.length)})`, 'catalogue-party-candidates-table', capNote + listNote);
         return { html, table: { tableId: 'catalogue-party-candidates-table', columns: candidateColumns, rows: candidates, caption: `${entry.name}: candidates`, pageSize: 50, cards: true } };
     }
@@ -533,7 +534,8 @@ export class EntityPageMethods {
             </footer>`;
         } else if (!isParty && entry.metrics?.latestElected?.length) {
             const latestRow = { electedNames: entry.metrics.latestElected };
-            summaryHtml = `<dl class="catalogue-detail__facts">${fact(`Elected at the ${entry.metrics.latestElection || 'latest election'}`, r.renderElectedNames(latestRow))}</dl>`;
+            const electedAt = entry.metrics.latestElection ? `Elected at the ${entry.metrics.latestElection}` : 'Elected at the latest election';
+            summaryHtml = `<dl class="catalogue-detail__facts">${fact(electedAt, r.renderElectedNames(latestRow))}</dl>`;
         } else if (isParty && (entry.knownAliases || []).length) {
             const names = [...new Set([...(entry.observedNames || []), ...(entry.knownAliases || [])])].filter((name) => name !== entry.name && name !== entry.shortName);
             if (names.length) {

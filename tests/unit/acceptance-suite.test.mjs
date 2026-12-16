@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ASSERTS, MEASURES, apiAddressCount, apiAddressesOutsideClients, codeFiles, crossAppImports, effectiveOptions, isShim, judgeGap, rawTokenUses, shapeProblems } from '../../scripts/check/acceptance.mjs';
+import { ASSERTS, MEASURES, apiAddressCount, apiClientProblems, apiAddressesOutsideClients, codeFiles, crossAppImports, effectiveOptions, isShim, judgeGap, rawTokenUses, shapeProblems } from '../../scripts/check/acceptance.mjs';
 
 const FILE = JSON.parse(readFileSync(new URL('../../config/acceptance.json', import.meta.url), 'utf8'));
 
@@ -41,7 +41,11 @@ test('the measures and assertions answer on this tree', async () => {
   assert.equal(ASSERTS['measure-zero']('python-literal-council-lists').ok, true);
   assert.equal(ASSERTS['measure-zero']('ingest-parity-blocked').ok, true);
   assert.match(ASSERTS['measure-zero']('no-such-measure').detail, /no measure/);
-  assert.match(ASSERTS['measure-zero']('package-files-left').detail, /not a measure that answers at once/);
+  // A measure that answers later (it loads the language scan, ESLint or TypeScript) is waited for.
+  assert.deepEqual(await ASSERTS['measure-zero']('i18n-code-built-parts'), { ok: true, detail: 'i18n-code-built-parts = 0' });
+  MEASURES['test-later'] = async () => 2;
+  assert.deepEqual(await ASSERTS['measure-zero']('test-later'), { ok: false, detail: 'test-later = 2' });
+  delete MEASURES['test-later'];
 });
 
 // The ratchets of 15 Dec 2026 (w55-rf-t1): residue under met criteria, judged as gaps are.
@@ -52,10 +56,17 @@ test('a ratchet names a known measure and a recorded count; the lists it reads g
   assert.match(shapeProblems(ratchet('cross-app-imports', -1))[0] ?? '', /no recorded count/);
   assert.match(shapeProblems({ apiAddresses: { clients: { 'site/no-such-file.js': 'x' }, notReads: {} }, criteria: [] })[0] ?? '', /no such path/);
   assert.match(shapeProblems({ codeFilesExclude: { 'src/libs/': '' }, criteria: [] })[0] ?? '', /no reason/);
-  const listed = FILE.criteria.flatMap((c) => (c.ratchets ?? []).map((r) => r.measure.split(':')[0]));
-  for (const m of ['code-files-outside-type-projects', 'raw-token-uses-outside-tokens', 'api-addresses-outside-clients', 'cross-app-imports', 'i18n-code-built-parts', 'lint-warnings']) {
-    assert.ok(listed.includes(m), `${m} is recorded as a ratchet`);
+  // A measure is recorded as a ratchet, or is at zero and held there by an assertion.
+  const listed = FILE.criteria.flatMap((c) => [...(c.ratchets ?? []).map((r) => r.measure), ...(c.evidence.asserts ?? []).filter((a) => a.startsWith('measure-zero:')).map((a) => a.slice('measure-zero:'.length))].map((m) => m.split(':')[0]));
+  for (const m of ['code-files-outside-type-projects', 'raw-token-uses-outside-tokens', 'cross-app-imports', 'i18n-code-built-parts', 'lint-warnings']) {
+    assert.ok(listed.includes(m), `${m} is recorded as a ratchet or held at zero`);
   }
+  // Zero since 16 Dec 2026 (w56-refactor, T3b), so assertions now, not ratchets.
+  const p5 = FILE.criteria.find((c) => c.id === 'P5').evidence.asserts;
+  assert.ok(p5.includes('measure-zero:api-addresses-outside-clients:packages/map/,packages/ui/,site/'), 'P5 holds API addresses outside the clients at 0');
+  assert.ok(p5.includes('one-api-client-per-app'), 'P5 holds one API client per app');
+  // Zero since T7 (16 Dec 2026): every sentence the code built from pieces is whole, or one pattern.
+  assert.ok(FILE.criteria.some((c) => c.id === 'A5' && c.evidence.asserts.includes('measure-zero:i18n-code-built-parts')), 'A5 holds sentence parts built in code at 0');
   assert.ok(FILE.criteria.some((c) => c.id === 'P9' && c.evidence.asserts.includes('measure-zero:c6-all-unexcused')), 'P9 holds C6 over every line at 0');
 });
 
@@ -76,4 +87,16 @@ test('the code-file list leaves out tests, docs, data and the vendored bundles; 
   assert.equal(apiAddressesOutsideClients('site/apps/elections/lib/api.js'), 0, 'a listed client module is not counted');
   assert.equal(apiAddressesOutsideClients('site/,!site/'), 0, 'a scope left out entirely counts nothing');
   assert.equal(ASSERTS['measure-zero']('c6-all-unexcused').ok, true, 'C6 over every line: no unexcused finding');
+});
+
+test('one API client per app: a second module that asks the API, a missing client and a shared endpoint table are each named', () => {
+  const lists = FILE.apiAddresses;
+  assert.deepEqual(apiClientProblems(FILE), []);
+  const without = (key, name) => ({ ...FILE, apiAddresses: { ...lists, [key]: Object.fromEntries(Object.entries(lists[key]).filter(([k]) => k !== name)) } });
+  assert.match(apiClientProblems(without('clients', 'site/apps/proni-search/')).join('; '), /proni-search\/api\.js asks the API, and its app has no client/);
+  assert.match(apiClientProblems(without('endpointTables', 'site/apps/lawmakers/config.js')).join('; '), /lawmakers\/config\.js asks the API beside its app's client/);
+  const moved = { ...FILE, apiAddresses: { ...lists, clients: { ...lists.clients, 'site/browse/': 'site/apps/proni-search/api.js' } } };
+  assert.match(apiClientProblems(moved).join('; '), /is not in site\/browse\//);
+  const table = { ...FILE, apiAddresses: { ...lists, endpointTables: { ...lists.endpointTables, 'site/apps/lawmakers/config.js': 'site/browse/browse-api.js' } } };
+  assert.match(apiClientProblems(table).join('; '), /is not its app's client/);
 });

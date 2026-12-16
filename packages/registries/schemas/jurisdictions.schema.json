@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/registries/jurisdictions.schema.json",
+  "title": "Jurisdictions registry (data/registries/jurisdictions.json)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "description",
+    "jurisdictions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "body",
+          "short",
+          "filter",
+          "electionFilter",
+          "choice",
+          "icon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(-[a-z]+)*$",
+            "description": "The jurisdiction, as a statistic's entry names it."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its name, as a map series, an election and a filter's address carry it."
+          },
+          "body": {
+            "type": "string",
+            "pattern": "^[a-z]+(-[a-z]+)*$",
+            "description": "The same jurisdiction in the election-bodies registry."
+          },
+          "short": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its tag before a statistic's year."
+          },
+          "filter": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its button among the maps' Where buttons."
+          },
+          "electionFilter": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its button among the elections' Where buttons."
+          },
+          "choice": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its name among a statistic's places."
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z]+$",
+            "description": "Its small map in packages/map/src/catalogue/scope-icons.js."
+          }
+        }
+      }
+    }
+  }
+}

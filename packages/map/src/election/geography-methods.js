@@ -335,10 +335,10 @@ export class GeographyMethods {
     const sample = Array.isArray(entry?.['unmatchedConstituencySample'])
       ? entry['unmatchedConstituencySample'].filter(Boolean).slice(0, 3)
       : [];
-    const scope = total ? ` of ${total}` : '';
-    const examples = sample.length ? ` For example: ${sample.join(', ')}.` : '';
-    const message = `${unmatched}${scope} constituencies in this election could not be matched to a boundary `
-      + `and are drawn without results.${examples}`;
+    const sentence = total
+      ? `${unmatched} of ${total} constituencies in this election could not be matched to a boundary and are drawn without results.`
+      : `${unmatched} constituencies in this election could not be matched to a boundary and are drawn without results.`;
+    const message = sample.length ? `${sentence} For example: ${sample.join(', ')}.` : sentence;
     const announcer = document.getElementById('announcer');
     if (announcer) announcer.textContent = message;
     console.info('[civgraph] %s', message);

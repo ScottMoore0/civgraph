@@ -31,7 +31,10 @@ import { siteNumber } from '../../../core/src/format.js';
 function unopposedSeatsNoteHtml(rows = []) {
   const seats = rows.reduce((sum, row) => sum + (Number(row?.unopposedSeats) || 0), 0);
   if (!seats) return '';
-  return `<p class="election-table-note">${siteNumber(seats)} ${seats === 1 ? 'seat was' : 'seats were'} returned unopposed. ${UNOPPOSED_SEATS_NOTE}</p>`;
+  const note = seats === 1
+    ? `${siteNumber(seats)} seat was returned unopposed. ${UNOPPOSED_SEATS_NOTE}`
+    : `${siteNumber(seats)} seats were returned unopposed. ${UNOPPOSED_SEATS_NOTE}`;
+  return `<p class="election-table-note">${note}</p>`;
 }
 
 /**

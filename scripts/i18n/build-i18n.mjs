@@ -28,7 +28,9 @@
  *
  * The key is "<surface>.<slug of the English>" unless an @key is given. An empty column is a
  * missing translation: the runtime falls back to English and the review list says so. {name}
- * placeholders must appear in every translation that has the English one.
+ * placeholders must appear in every translation that has the English one, and so must the markers
+ * of a phrase (phrases.txt): "provided by <1>Civgraph</1>" is a sentence with a link in it, and <1>
+ * the link, which a translation may put where it likes.
  *
  * Every translation is a DRAFT (each output file carries "_status": "draft") until a fluent
  * speaker has reviewed it; data/i18n/README.md explains how to record a review (the language's
@@ -114,6 +116,9 @@ function slug(text) {
     .slice(0, 56) || 'x';
 }
 
+/** A phrase's markers (phrases.txt): a translation holds each child element of the English once. */
+const markers = (/** @type {string} */ s) => [...String(s).matchAll(/<\/?\d+>/g)].map((m) => m[0]).sort().join('');
+
 const placeholders = (/** @type {string} */ s) => [...String(s).matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort().join(',');
 
 /**
@@ -146,6 +151,7 @@ function readSources() {
         const t = row.text[lang] || '';
         text[lang] = t;
         if (t && placeholders(t) !== placeholders(en)) problems.push(`${where}: ${lang} placeholders {${placeholders(t)}} differ from English {${placeholders(en)}}`);
+        if (t && markers(t) !== markers(en)) problems.push(`${where}: ${lang} markers ${markers(t) || '(none)'} differ from English ${markers(en) || '(none)'}`);
       }
       entries.push({ key: row.key || `${surface}.${slug(en)}`, explicit: Boolean(row.key), surface, en, text, where });
     }

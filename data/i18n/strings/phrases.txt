@@ -1,0 +1,36 @@
+#!columns en ¦ ga ¦ sco
+# Sentences with links or bold words in them, whose element is marked data-i18n-phrase. Each child
+# element is a numbered marker, in the order the English has them: "provided by <1>Civgraph</1>".
+# A translation holds every marker once and may put it where its own word order needs it, with the
+# words inside it translated too. Placeholders are as in patterns.txt ({n} a number, any other name
+# translated in turn when it can be); one may stand for a whole child ("{who}" for "<1>Name</1>") or
+# a list of them ("{links}"). These keys are used for marked elements only, never for plain text.
+# Without a translation here the pieces are translated one at a time, as before.
+# Format: English ¦ Irish ¦ Ulster-Scots. ALL DRAFTS (data/i18n/README.md).
+
+# The map app's catalogue
+{who} stood in {value} here and won {n}. {link} ¦ ¦
+{who} stood in {value} here and won {n} ({value2} hidden by the filters). {link} ¦ ¦
+Addresses © <1>OpenStreetMap contributors</1>, found by <2>Photon</2> ¦ ¦
+Addresses © <1>OpenStreetMap contributors</1>, found by <2>Nominatim</2> ¦ ¦
+Postcode from <1>postcodes.io</1> (ONS, Royal Mail and OS data © Crown copyright and database right) ¦ ¦
+
+# Sources under a figure, and Browse's panels
+Source: {link} ¦ ¦
+Source: {link}, {link2} ¦ ¦
+Source: {links}. ¦ ¦
+Source: {links}. Names corrected from the printed page where the scan misread them; Open Government Licence v3.0. ¦ ¦
+The feature list for this map is not available here. The <1>map's record</1> has its full features table. ¦ ¦
+Logged in as <1>{name}</1>. ¦ ¦
+Logged in as <1>{name}</1>, but this account is not in the contributor allowlist. ¦ ¦
+
+# The search apps: /proni, /qub and /libraries
+provided by <1>Civgraph</1> ¦ ¦
+<1>provided by</1> <2></2> <3>using PRONI data</3> ¦ ¦
+You can find the official PRONI website <1>here</1>, and the official PRONI eCatalogue <2>here</2>. ¦ ¦
+PRONI data is held under Crown copyright and used under the <1>Open Government Licence</1>. ¦ ¦
+<1>The record in QUB Library’s catalogue ↗</1> is the authoritative version. ¦ ¦
+<1>The record in {name}’s catalogue ↗</1> is the authoritative version. ¦ ¦
+Record {id} is not among the records within Civgraph scope. If it is a QUB record, it is in the full catalogue file, and <1>in QUB Library’s catalogue ↗</1>. ¦ ¦
+<1>Independent of Queen’s University Belfast:</1> this app is not an official QUB service. Its catalogue records are reused under QUB’s metadata reuse policy, each with a link back to its record in QUB Library’s catalogue. ¦ ¦
+<1>Independent of the universities:</1> this app is not an official service of any of them. Each record is the library’s own catalogue record, with a link back to it in that library’s catalogue. <2>The libraries and their credits</2> ¦ ¦

@@ -8,6 +8,10 @@
  *   node scripts/maps/rename-layer-ids.mjs --write    rewrite the files and rename the id-named ones
  *   node scripts/maps/rename-layer-ids.mjs --check    exit 1 while any old-suffix id is left in scope
  *
+ * DROPPED: the owner decided in wave 56 (Dec 2026) that the ids will not be renamed. Do not run
+ * --write and do not plan the rename again: both spellings work and will keep working. The tool
+ * stays for the rules its tests and pmtiles-keys.mjs describe; what follows is the plan as it was.
+ *
  * WHEN: the last wave, once the streams editing maps-test.json have landed (it touches about 1,700
  * files) and after the R2 copy of the tile archives (scripts/publish/r2-copy-keys.mjs, owner
  * approval). Idempotent: a second --write changes nothing, so on a conflict, take the other side

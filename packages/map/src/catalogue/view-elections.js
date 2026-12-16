@@ -5,7 +5,7 @@
  */
 import { icon } from './icons.js';
 import { ELECTION_SHELF_COLOURS } from '../views/colours.mjs';
-import { esc, plural, shortDate, ESCOPE_SHORT } from './util.js';
+import { esc, plural, shortDate, whereChips } from './util.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
 import { extrasHtml, aboutHtml } from './view-maps.js';
@@ -65,7 +65,7 @@ export function toolbarHtml(c) {
     <div class="cn-filters">
       <div class="cn-frow">
         <span class="cn-fgroup" role="group" aria-label="Kind"><span class="cn-label">Kind</span>${chip('ekind', 'general', 'General elections')}${chip('ekind', 'by-election', 'By-elections')}${chip('ekind', '', 'All')}</span>
-        <span class="cn-fgroup" role="group" aria-label="Where">${chip('escope', 'Northern Ireland', ESCOPE_SHORT['Northern Ireland'], 'ni')}${chip('escope', 'Republic of Ireland', ESCOPE_SHORT['Republic of Ireland'], 'roi')}${chip('escope', 'Ireland', ESCOPE_SHORT.Ireland, 'island')}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${whereChips('escope', 'electionFilter', chip)}</span>
       </div>
       ${sliderHtml('elections', c.electionBins, i, j, c.yearState('elections'))}
     </div>
@@ -81,7 +81,8 @@ export function resultsHtml(c) {
   const byHidden = c.efilters.ekind === 'general' && !c.person ? c.byElectionsHidden() : 0;
   const showBy = byHidden ? ` <button type="button" class="cn-link" data-cn-filter="ekind" data-value="">Show ${plural(byHidden, 'by-election')} too</button>` : '';
   if (!list.length) {
-    return `${extras}${banner}<p class="cn-empty" role="status">${c.query ? `No general elections match “${esc(c.query)}”` : 'No elections match these filters'}.${showBy}
+    const none = c.query ? `No general elections match “${esc(c.query)}”.` : 'No elections match these filters.';
+    return `${extras}${banner}<p class="cn-empty" role="status">${none}${showBy}
       ${c.activeFilterCount('elections') ? ' <button type="button" class="cn-link" data-cn-act="clear-filters">Clear the filters</button>' : ''}${c.otherTabHint()}</p>`;
   }
   const summary = c.person ? '' : `<p class="cn-summary" role="status">${plural(list.length, c.efilters.ekind === 'general' ? 'general election' : c.efilters.ekind === 'by-election' ? 'by-election' : 'election')}${c.query ? ` match “${esc(c.query)}”` : ''}${c.activeFilterCount('elections') ? ', filtered' : ''}. Open one to draw it on the map with its results.${showBy}</p>`;
@@ -134,12 +135,17 @@ function personBannerHtml(c) {
   const won = shown.filter((e) => p.contests.get(e.key)?.won).length;
   const hidden = p.contests.size - shown.length;
   const hiddenBy = [...p.contests.keys()].filter((key) => !shown.some((e) => e.key === key) && c.electionByKey?.get(key)?.kind === 'by-election').length;
-  const hiddenNote = hidden
-    ? ` (${hiddenBy === hidden ? plural(hidden, 'by-election') : plural(hidden, 'election')} hidden by the filters)`
-    : '';
+  const who = `<strong>${esc(p.name)}</strong>`;
+  const page = `<a href="${esc(PeopleSearch.url(p.row))}" data-cn-open-page="candidate:${esc(PeopleSearch.slug(p.row))}">Their page</a>`;
+  const stood = plural(shown.length, c.efilters.ekind === 'general' ? 'general election' : 'election');
+  const hiddenCount = plural(hidden, hiddenBy === hidden ? 'by-election' : 'election');
+  const summary = hidden
+    ? `<span data-i18n-phrase>${who} stood in ${stood} here and won ${won} (${hiddenCount} hidden by the filters).
+    ${page}</span>`
+    : `<span data-i18n-phrase>${who} stood in ${stood} here and won ${won}.
+    ${page}</span>`;
   return `<div class="cn-person-banner" role="status">${icon('user')}
-    <span><strong>${esc(p.name)}</strong> stood in ${plural(shown.length, c.efilters.ekind === 'general' ? 'general election' : 'election')} here and won ${won}${hiddenNote}.
-    <a href="${esc(PeopleSearch.url(p.row))}" data-cn-open-page="candidate:${esc(PeopleSearch.slug(p.row))}">Their page</a></span>
+    ${summary}
     <button type="button" class="cn-btn cn-btn--small" data-cn-act="clear-person">${icon('x')}<span>All elections</span></button>
   </div>`;
 }

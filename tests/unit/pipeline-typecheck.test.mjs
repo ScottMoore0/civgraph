@@ -175,12 +175,12 @@ test('every scripts/build and scripts/check/rules file is in a strict pipeline c
 // Stream w55-rf-t2a (15 Dec 2026): the pipeline configs name folders, not files, so a new script
 // joins on its own. Every script under these folders is checked by a strict pipeline config, but
 // for the ones tsconfig.pipeline.json excludes, each named there with its reason: the Playwright
-// scripts (checked by tsconfig.pipeline-playwright.json, with the DOM library) and
-// scripts/check/acceptance.mjs (held by stream w55-rf-t1, which is adding measures to it; it joins
-// once that lands). The exclusions may only shrink.
+// scripts (checked by tsconfig.pipeline-playwright.json, with the DOM library). NOT_YET_TYPED is empty
+// since 16 Dec 2026 (stream w56-refactor, T2b: scripts/check/acceptance.mjs joined) and stays empty.
 const PIPELINE_FOLDERS = ['scripts/build', 'scripts/check', 'scripts/lib', 'scripts/publish', 'scripts/i18n', 'scripts/maps', 'scripts/dev'];
 const PIPELINE_GLOBS = ['scripts/build/**/*.mjs', 'scripts/check/**/*.mjs', 'scripts/lib/**/*.mjs', ...FOLDERS.map((f) => `${f}/**/*.mjs`)];
-const NOT_YET_TYPED = ['scripts/check/acceptance.mjs'];
+/** @type {string[]} */
+const NOT_YET_TYPED = [];
 
 test('every pipeline script is checked: tsconfig.pipeline.json names whole folders', async () => {
   for (const glob of PIPELINE_GLOBS) assert.ok(config.include.includes(glob), `tsconfig.pipeline.json include names ${glob}`);

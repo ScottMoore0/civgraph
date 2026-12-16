@@ -27,6 +27,7 @@
  * @typedef {import('../../packages/types/index.js').ApiV1.ProniCountCountAnswer & { levels?: ProniLevelCount[] }} ProniCountAnswer
  */
 import { siteNumber } from '../../pkg/core/src/format.js';
+import { ROOTS_URL, countUrl, exportUrl, letterCountUrl, nodeUrl, searchUrl } from './api.js';
 import { AZ_SCOPE, CARD_CHILDREN, CARD_DESCRIPTION, COPY_FLASH, MODAL, RESULTS, ROOTS, VIEW } from './state-machines.js';
 import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } from '../../pkg/ui/src/templates/proni/record-view.js';
 // The search apps' shared behaviour (routing, the dialog, copying, the sort and advanced-search
@@ -34,10 +35,6 @@ import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } fr
 import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks, setSortDirection } from '../../pkg/ui/search-app/controller.js';
 import { parseSearch, searchQuery, SORTS, yearToDateInput } from './url-state.js';
 
-const API = '/_api/proni/search';
-const COUNT_API = '/_api/proni/count';
-const EXPORT_API = '/_api/proni/export';
-const NODE_API = '/_api/proni/node';
 const ECAT_BROWSE = 'https://apps.proni.gov.uk/eCatNI_IE/BrowseSearchPage.aspx';
 const LIMIT = 25;
 
@@ -87,7 +84,6 @@ const resultsEnded = () => state.results.state() === 'done' || state.results.sta
 // fetch instead of a query per letter, and the grouping and ordering happen locally and
 // instantly. (It was the static /data/browse/proni-roots.json until data design phase 3; that
 // URL answers 301 here.)
-const ROOTS_URL = '/_api/proni/node';
 /** The roots' fetch (state-machines.js ROOTS): idle, loading, ready or failed (then tried again). */
 const roots = ROOTS.start();
 /** @type {Promise<ProniRoot[] | null> | null} */
@@ -260,12 +256,13 @@ function updateStatus() {
     // could not see how many records they were looking at. count.js already returns the
     // per-level numbers; the total is their sum, not another query.
     const total = state.levels.reduce((sum, l) => sum + (Number(l.n) || 0), 0);
-    els.status.textContent = `Reference ${state.letter} - ${siteNumber(total)} record${total === 1 ? '' : 's'}: ${formatLevels(state.levels)}`;
+    els.status.textContent = `Reference ${state.letter} - ${siteNumber(total)} ${total === 1 ? 'record' : 'records'}: ${formatLevels(state.levels)}`;
     return;
   }
   if (state.total != null && !browseMode) {
-    const scope = state.letter ? ` in reference ${state.letter}` : '';
-    els.status.textContent = state.total === 0 ? 'No matching records.' : `${siteNumber(state.total)} result${state.total === 1 ? '' : 's'}${scope}`;
+    const count = `${siteNumber(state.total)} ${state.total === 1 ? 'result' : 'results'}`;
+    if (state.total === 0) els.status.textContent = 'No matching records.';
+    else els.status.textContent = state.letter ? `${count} in reference ${state.letter}` : count;
     return;
   }
   // Deliberately no "N+" while the exact count is in flight. It is only ever wrong for a
@@ -286,8 +283,8 @@ async function fetchCount(qid) {
     // letter + terms (or plain search) -> a normal matching-result count
     const browseMode = state.letter && !hasTextInput();
     const url = browseMode
-      ? `${COUNT_API}?letter=${encodeURIComponent(state.letter)}&breakdown=1`
-      : (() => { const qp = queryParams(); return qp ? `${COUNT_API}?${qp}` : null; })();
+      ? letterCountUrl(state.letter)
+      : (() => { const qp = queryParams(); return qp ? countUrl(qp) : null; })();
     if (!url) return;
     const data = /** @type {ProniCountAnswer} */ (await (await fetch(url)).json());
     if (qid !== state.queryId) return;                 // a newer query superseded this
@@ -385,7 +382,7 @@ async function search(reset) {
       state.results.to('done');
       return;
     }
-    const resp = await fetch(`${API}?${search}`);
+    const resp = await fetch(searchUrl(search));
     const data = /** @type {ProniSearchAnswer} */ (await resp.json());
     if (rid !== state.reqId) return; // stale
     if (data['error']) { els.status.textContent = 'Search error.'; state.results.to('failed'); return; }
@@ -504,7 +501,7 @@ async function toggleExpand(ref, btn) {
   setExpandLabel(btn, false, true);
   btn.disabled = true;
   try {
-    const data = /** @type {ProniNodeAnswer} */ (await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json());
+    const data = /** @type {ProniNodeAnswer} */ (await (await fetch(nodeUrl(ref))).json());
     const records = data.children || [];
     kids.innerHTML = records.length
       ? records.map((c) => card(c, depth + 1)).join('')
@@ -534,7 +531,7 @@ async function renderRecord(ref) {
   /** @type {ProniNodeAnswer | undefined} */
   let data;
   try {
-    data = await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json();
+    data = await (await fetch(nodeUrl(ref))).json();
   } catch {
     if (token === router.token()) els.viewRecord.innerHTML = recordShell('<p class="ps-empty">Could not load this record. Please try again.</p>');
     return;
@@ -709,7 +706,7 @@ async function expandOrOpen(button) {
     const previous = button.textContent;
     button.textContent = 'Loading…';
     try {
-      const data = /** @type {ProniNodeAnswer | null} */ (await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json());
+      const data = /** @type {ProniNodeAnswer | null} */ (await (await fetch(nodeUrl(ref))).json());
       const full = data?.item?.description;
       if (full) { desc.textContent = full; card.dataset['fullLoaded'] = '1'; }
     } catch {
@@ -741,7 +738,7 @@ const modal = createModal({ root: els.modal, body: els.modalBody, machine: MODAL
 async function openModal(ref) {
   modal.open('<p class="ps-loading">Loading record…</p>');
   try {
-    const data = /** @type {ProniNodeAnswer} */ (await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json());
+    const data = /** @type {ProniNodeAnswer} */ (await (await fetch(nodeUrl(ref))).json());
     const it = data.item;
     if (!it) { els.modalBody.innerHTML = '<p class="ps-empty">Record not found.</p>'; return; }
     const rows = [
@@ -794,7 +791,7 @@ bindExport(els.exportResults, {
   href: () => {
     if (!hasAnyInput()) return null;
     const qp = queryParams();
-    return qp ? `${EXPORT_API}?${qp}` : null; // not a query the user cannot have meant
+    return qp ? exportUrl(qp) : null; // not a query the user cannot have meant
   },
   signal,
 });

@@ -2,20 +2,20 @@
    Title in a Rockwell slab-serif (as PRONI headings); body in Verdana (as PRONI
    body text). Brand navy #053B83. */
 :root {
-  --brand: var(--raw-053b83);         /* Civgraph navy — logo, title, dotted line */
-  --navy: var(--raw-16375e);
-  --navy-dark: var(--raw-0f2947);
-  --navy-light: var(--raw-24507f);
-  --accent: var(--raw-1a73c2);
-  --accent-dark: var(--raw-135a9a);
-  --ink: var(--raw-1b2733);
-  --muted: var(--raw-5c6b7a);
-  --line: var(--raw-d9e0e8);
-  --bg: var(--raw-fbfcfe);            /* white-ish page, like the PRONI eCatalogue background */
-  --card: var(--raw-ffffff);
-  --panel-blue: var(--raw-e9f1fa);    /* light-blue search box, like PRONI's search-fields box */
+  --brand: var(--proni-brand);         /* Civgraph navy — logo, title, dotted line */
+  --navy: var(--proni-navy);
+  --navy-dark: var(--proni-navy-deep);
+  --navy-light: var(--proni-navy-light);
+  --accent: var(--proni-accent);
+  --accent-dark: var(--proni-accent-deep);
+  --ink: var(--proni-ink);
+  --muted: var(--proni-muted);
+  --line: var(--proni-line);
+  --bg: var(--proni-page-bg);            /* white-ish page, like the PRONI eCatalogue background */
+  --card: var(--proni-card-bg);
+  --panel-blue: var(--proni-panel-bg);    /* light-blue search box, like PRONI's search-fields box */
   --radius: 8px;
-  --shadow: 0 1px 3px var(--raw-102846-a120), 0 1px 2px var(--raw-102846-a080);
+  --shadow: 0 1px 3px var(--proni-shadow-near), 0 1px 2px var(--proni-shadow-far);
   /* PRONI's fonts: Rockwell slab-serif for headings; Verdana for all body and
      label text — PRONI sets Repository:/PRONI Reference: etc. in Verdana. */
   --serif: "Rockwell Bold", Rockwell, Georgia, "Palatino Linotype", Palatino, "URW Palladio L", Times, "Times New Roman", serif;

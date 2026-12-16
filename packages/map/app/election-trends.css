@@ -9,13 +9,13 @@
  */
 
 .test2-election-trends {
-  --trend-surface: var(--color-surface, var(--raw-ffffff));
-  --trend-text: var(--color-text, var(--raw-111827));
-  --trend-muted: var(--color-text-muted, var(--raw-6b7280));
-  --trend-grid: var(--raw-0f172a-a090);
-  --trend-baseline: var(--raw-0f172a-a300);
-  --trend-crosshair: var(--raw-0f172a-a400);
-  --trend-hover: var(--raw-0f172a-a060);
+  --trend-surface: var(--color-surface);
+  --trend-text: var(--color-text);
+  --trend-muted: var(--color-text-muted);
+  --trend-grid: var(--chart-grid);
+  --trend-baseline: var(--chart-baseline);
+  --trend-crosshair: var(--chart-crosshair);
+  --trend-hover: var(--trend-row-hover);
   display: grid;
   gap: 6px;
   padding: 10px 12px 6px;
@@ -62,7 +62,7 @@
 
 .test2-election-trends__scope input {
   margin: 0;
-  accent-color: var(--color-accent, var(--raw-2563eb));
+  accent-color: var(--color-accent);
 }
 
 .test2-election-trends__chart {
@@ -116,7 +116,7 @@
 }
 
 .test2-election-trends__legend-item:focus-visible {
-  outline: 2px solid var(--color-accent, var(--raw-2563eb));
+  outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
 
@@ -150,7 +150,7 @@
 }
 
 .test2-election-trends__svg:focus-visible {
-  outline: 2px solid var(--color-accent, var(--raw-2563eb));
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -183,7 +183,7 @@
 
 .trend-line {
   fill: none;
-  stroke: var(--trend-colour, var(--raw-64748b));
+  stroke: var(--trend-colour, var(--trend-series));
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -201,12 +201,12 @@
 }
 
 .trend-dot {
-  fill: var(--trend-colour, var(--raw-64748b));
+  fill: var(--trend-colour, var(--trend-series));
 }
 
 .trend-gap {
   fill: none;
-  stroke: var(--trend-colour, var(--raw-64748b));
+  stroke: var(--trend-colour, var(--trend-series));
   stroke-width: 1.25;
   stroke-dasharray: 2 4;
   stroke-linecap: round;
@@ -214,7 +214,7 @@
 }
 
 .trend-marker {
-  fill: var(--trend-colour, var(--raw-64748b));
+  fill: var(--trend-colour, var(--trend-series));
   stroke: var(--trend-surface);
   stroke-width: 1.5;
   opacity: 0;
@@ -249,7 +249,7 @@
 }
 
 .trend-label text {
-  fill: var(--trend-colour, var(--raw-64748b));
+  fill: var(--trend-colour, var(--trend-series));
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   paint-order: stroke;
@@ -263,7 +263,7 @@
 }
 
 .trend-label-leader {
-  stroke: var(--trend-colour, var(--raw-64748b));
+  stroke: var(--trend-colour, var(--trend-series));
   stroke-width: 1;
   opacity: .55;
 }
@@ -287,11 +287,11 @@
   min-width: 150px;
   max-width: 250px;
   padding: 7px 10px 8px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   background: var(--trend-surface);
   color: var(--trend-text);
-  box-shadow: 0 4px 14px var(--raw-0f172a-a140);
+  box-shadow: 0 4px 14px var(--trend-tooltip-shadow);
   font-size: 12px;
   line-height: 1.35;
   pointer-events: none;
@@ -364,33 +364,27 @@
 }
 
 [data-theme="dark"] .test2-election-trends {
-  background: var(--color-surface, var(--raw-0f1419));
-  border-color: var(--color-border, var(--raw-3d444d));
+  background: var(--color-surface);
+  border-color: var(--color-border);
   color: var(--color-text, var(--gray-50));
-  --trend-muted: var(--color-text-muted, var(--raw-a8b3c5));
-  --trend-grid: var(--raw-ffffff-a100);
-  --trend-baseline: var(--raw-ffffff-a320);
-  --trend-crosshair: var(--raw-ffffff-a450);
-  --trend-hover: var(--raw-ffffff-a080);
+  --trend-muted: var(--color-text-muted);
+  --trend-hover: var(--trend-row-hover-dark);
 }
 
 [data-theme="dark"] .trend-tooltip {
-  box-shadow: 0 4px 16px var(--raw-000000-a500);
+  box-shadow: 0 4px 16px var(--trend-tooltip-shadow-dark);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .test2-election-trends {
-    background: var(--color-surface, var(--raw-0f1419));
-    border-color: var(--color-border, var(--raw-3d444d));
+    background: var(--color-surface);
+    border-color: var(--color-border);
     color: var(--color-text, var(--gray-50));
-    --trend-muted: var(--color-text-muted, var(--raw-a8b3c5));
-    --trend-grid: var(--raw-ffffff-a100);
-    --trend-baseline: var(--raw-ffffff-a320);
-    --trend-crosshair: var(--raw-ffffff-a450);
-    --trend-hover: var(--raw-ffffff-a080);
+    --trend-muted: var(--color-text-muted);
+    --trend-hover: var(--trend-row-hover-dark);
   }
 
   :root:not([data-theme="light"]) .trend-tooltip {
-    box-shadow: 0 4px 16px var(--raw-000000-a500);
+    box-shadow: 0 4px 16px var(--trend-tooltip-shadow-dark);
   }
 }

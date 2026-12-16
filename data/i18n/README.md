@@ -54,6 +54,10 @@ node tools/dev-site/server.mjs --port 4177
       translated a part at a time (see `strings/patterns.txt`).
     - Typed placeholders (`{n}` is a number, `{year}` four digits) stop a pattern matching the
       wrong text.
+  - **Sentences with links or bold words in them** are marked `data-i18n-phrase` and translated
+    whole. Each child element is a numbered marker, `"provided by <1>Civgraph</1>"`, which a
+    translation may put where its word order needs it (see `strings/phrases.txt`). Without a
+    translation there, the pieces are translated one at a time, as above.
   - **Fallback:**
     - A string with no translation stays English.
     - `t(key)` falls back to `en.json`, then to the key itself.
@@ -94,7 +98,7 @@ node tools/dev-site/server.mjs --port 4177
 
 | Path | What |
 |---|---|
-| `data/i18n/strings/*.txt` | **The translations**, one per surface: chrome, catalogue, catalogue-names, app, browse, pages, general, units, patterns. The `#!columns en ¦ ga ¦ sco` header names each column by language code, and every line has those columns; `@key` sets an explicit key. Edit these. |
+| `data/i18n/strings/*.txt` | **The translations**, one per surface: chrome, catalogue, catalogue-names, app, browse, pages, general, units, patterns, phrases. The `#!columns en ¦ ga ¦ sco` header names each column by language code, and every line has those columns; `@key` sets an explicit key. Edit these. |
 | `data/registries/languages.json` | **The languages**: code, own name, BCP-47 tag, locale, direction, reviewer. A new language is an entry here and a column in every string file (`node scripts/i18n/add-language-column.mjs <code>`); no code changes (acceptance test A5). |
 | `data/i18n/map-name-glossary.txt` | Phrase glossary for composing Irish map names. |
 | `data/i18n/map-names.overlay.json` | **Map-name overlay**, keyed by `maps.json` id (generated). `maps.json` itself is not touched. |

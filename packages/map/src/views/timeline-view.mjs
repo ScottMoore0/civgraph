@@ -155,11 +155,10 @@ export function timelineChangesPanelHtml(view) {
     ? `<p class="timeline-changes-panel__summary timeline-changes-panel__skipped">${esc(view.skipped === 1 ? '1 earlier step is not listed: choose a later edition to see it.' : `${siteNumber(view.skipped)} earlier steps are not listed: choose a later edition to see them.`)}</p>`
     : '';
   // A rename is outlined, not filled: its land did not change hands. Its swatch shows when one is listed.
-  const renamed = view.changes.some((change) => change.type === 'renamed')
-    ? ` <span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--renamed"></span>renamed`
-    : '';
+  const swatches = [['area', 'changed area'], ['new', 'new line'], ['gone', 'line gone']];
+  if (view.changes.some((change) => change.type === 'renamed')) swatches.push(['renamed', 'renamed']);
   const key = view.changes.length
-    ? `<p class="timeline-changes-panel__key" aria-hidden="true"><span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--area"></span>changed area <span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--new"></span>new line <span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--gone"></span>line gone${renamed}</p>`
+    ? `<p class="timeline-changes-panel__key" aria-hidden="true">${swatches.map(([kind, label]) => `<span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--${kind}"></span>${label}`).join(' ')}</p>`
     : '';
   const note = view.note ? `<p class="timeline-changes-panel__note"><strong>Catalogue note:</strong> ${esc(view.note)}</p>` : '';
   if (!multi) {

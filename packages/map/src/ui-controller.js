@@ -271,7 +271,7 @@ class UIController {
                     } else {
                         this.currentStateId = 'balanced';
                     }
-                } catch (err) {
+                } catch {
                     this.currentStateId = 'balanced';
                 }
             } else {
@@ -284,7 +284,7 @@ class UIController {
                     } else {
                         this.currentStateId = 'map-full';
                     }
-                } catch (err) {
+                } catch {
                     this.currentStateId = 'map-full';
                 }
             }

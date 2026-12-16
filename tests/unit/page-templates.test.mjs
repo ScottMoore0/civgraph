@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { BANNER, TEMPLATE_PAGES, isTemplate, normalisePage, pageFromTemplate, planPage, templateFromPage, templateOf } from '../../scripts/lib/page-templates.mjs';
+import { API_ADDRESSES, BANNER, TEMPLATE_PAGES, isTemplate, normalisePage, pageFromTemplate, planPage, templateFromPage, templateOf } from '../../scripts/lib/page-templates.mjs';
 import { IMPORT_MAP_PAGES } from '../../scripts/lib/import-map.mjs';
 import { GENERATED_FILES, isSiteFile } from '../../scripts/build/site.mjs';
 
@@ -29,6 +29,13 @@ test('a template is the banner line, then the page; the build drops the banner',
   assert.equal(pageFromTemplate(templateFromPage(PAGE)), PAGE);
   assert.equal(pageFromTemplate(`${BANNER}\r\n${PAGE}`), PAGE);
   assert.throws(() => pageFromTemplate(PAGE), /banner/);
+});
+
+test('a template names an API address as {{NAME}}; the build writes the app client\'s address, and an unknown name fails', () => {
+  assert.deepEqual(API_ADDRESSES, { RUM_URL: '/_api/rum', ELECTIONS_URL: '/_api/elections' });
+  assert.equal(pageFromTemplate(`${BANNER}\n<script>f('{{RUM_URL}}', '{{ELECTIONS_URL}}')</script>`), "<script>f('/_api/rum', '/_api/elections')</script>");
+  assert.throws(() => pageFromTemplate(`${BANNER}\n{{NO_SUCH_URL}}`), /NO_SUCH_URL/);
+  for (const page of TEMPLATE_PAGES) assert.doesNotThrow(() => pageFromTemplate(readFileSync(new URL(`../../site/${templateOf(page)}`, import.meta.url), 'utf8')), page);
 });
 
 test('stamps are not differences: tokens, import maps, partial contents, critical CSS', () => {

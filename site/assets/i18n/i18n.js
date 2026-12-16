@@ -21,8 +21,12 @@
  *   2. every other text node and title / aria-label / placeholder / alt attribute is looked up
  *      by its English wording: en.json maps the wording to its key, and the key to the target
  *      language. Strings with values ("{n} maps") are matched as patterns;
- *   3. dates written "01 Apr 1969" / "Apr 1969" take the language's month names (Intl);
- *   4. a MutationObserver repeats this for whatever the application renders later.
+ *   3. a sentence with links or bold words in it is marked data-i18n-phrase and translated whole:
+ *      each child element is a numbered marker ("provided by <1>Civgraph</1>"), so a language can
+ *      put it where its own word order needs it. These are the keys of strings/phrases.txt only;
+ *      with no translation the sentence's pieces are translated apart, as in 2;
+ *   4. dates written "01 Apr 1969" / "Apr 1969" take the language's month names (Intl);
+ *   5. a MutationObserver repeats this for whatever the application renders later.
  * The original English of each node is remembered, so switching back restores it exactly.
  *
  * WHICH LANGUAGES
@@ -61,8 +65,12 @@
   /** @typedef {{ strings?: Record<string, string> }} StringsFile  <lang>.json */
   /** @typedef {{ names?: Record<string, string> }} NamesFile  names.<lang>.json */
   /** @typedef {{ layers?: Record<string, string>, hints?: string[] }} PlaceFieldsFile  place-name-fields.json */
-  /** @typedef {{ re: RegExp, key: string, names: string[], anchor: string, strict: boolean }} Pattern */
+  /** @typedef {{ re: RegExp, key: string, names: string[], anchor: string, strict: boolean, phrase: boolean }} Pattern */
   /** @typedef {{ english: string, written: string }} Memo  the English a node held and what was written over it */
+  /**
+   * A translated phrase: its nodes and texts as the page had them, and what was written over them.
+   * @typedef {{ lang: string, nodes: Node[], texts: Array<string | null>, english: string, written: string }} PhraseMemo
+   */
   /** @typedef {{ short: string[], long: string[] }} MonthNames */
   /**
    * What placeNameField reads of a map layer (the map app's layer config).
@@ -101,7 +109,7 @@
 
   /**
    * @type {{ lang: string, en: Record<string, string>, target: Record<string, string>,
-   *   byEnglish: Map<string, string>, names: Map<string, string>, patterns: Pattern[],
+   *   byEnglish: Map<string, string>, byPhrase: Map<string, string>, names: Map<string, string>, patterns: Pattern[],
    *   units: Map<string, string>, placeFields: Record<string, string>, placeFieldHints: string[],
    *   monthNames: MonthNames | null }}
    */
@@ -110,6 +118,7 @@
     en: {},          // key -> English
     target: {},      // key -> current language
     byEnglish: new Map(), // English wording -> key
+    byPhrase: new Map(), // a data-i18n-phrase sentence, with its markers -> key
     names: new Map(), // English name -> current language (map / catalogue names)
     patterns: [],    // [{re, key, names}]
     units: new Map(), // English counted noun -> form used after a numeral
@@ -123,6 +132,8 @@
   var textMemo = new WeakMap();
   /** @type {WeakMap<Element, Record<string, Memo>>} */
   var attrMemo = new WeakMap();
+  /** @type {WeakMap<Element, PhraseMemo>} */
+  var phraseMemo = new WeakMap();
 
   /** @param {string} name */
   function readParam(name) {
@@ -209,7 +220,7 @@
       // "{name}" alone would match everything; a pattern whose only literal is short
       // (", ", " - ") must have a typed value or translate every untyped one (strict).
       if (literal.trim().length < 1 && !anyTyped && !(names.length === 2 && names.indexOf('unit') >= 0)) return;
-      list.push({ re: new RegExp('^' + src + '$'), key: key, names: names, anchor: literal.trim() ? literal : '', strict: literal.trim().length < 3 });
+      list.push({ re: new RegExp('^' + src + '$'), key: key, names: names, anchor: literal.trim() ? literal : '', strict: literal.trim().length < 3, phrase: key.indexOf('phrases.') === 0 });
     });
     // Longest literal first, so "Show all {n} maps" wins over "Show all {n}".
     list.sort(function (a, b) { return b.anchor.length - a.anchor.length; });
@@ -309,8 +320,14 @@
    * @returns {string}
    */
   function translateValue(name, value, depth) {
+    if (MARKED_RE.test(value)) {
+      // A phrase's value may hold child elements: the words in each are translated, not its marker.
+      return value.replace(MARKER_RE, function (_all, id, inner) {
+        return '<' + id + '>' + (translateString(inner, depth + 1) || inner) + '</' + id + '>';
+      });
+    }
     if (/\d/.test(value) && !/[A-Za-z]{3}/.test(value)) return value;
-    if (name === 'unit') {
+    if (name === 'unit' || name === 'unit2') {
       // Counted nouns: Irish uses the singular after a numeral ("32 contae"); units.txt has them.
       var unit = state.units.get(value) || state.units.get(value.toLowerCase());
       if (unit) return unit;
@@ -318,11 +335,16 @@
     return translateString(value, depth + 1) || value;
   }
 
-  /** @param {string} s @param {number} depth @returns {string | null} */
-  function matchPatterns(s, depth) {
-    if (s.length > 240) return null;
+  /**
+   * @param {string} s @param {number} depth
+   * @param {boolean} [phrase]  a data-i18n-phrase sentence: matched by phrases.txt's patterns only
+   * @returns {string | null}
+   */
+  function matchPatterns(s, depth, phrase) {
+    if (s.length > 400) return null;
     for (var i = 0; i < state.patterns.length; i++) {
       var p = /** @type {(typeof state.patterns)[number]} */ (state.patterns[i]);
+      if (p.phrase !== Boolean(phrase)) continue;
       if (p.anchor && s.indexOf(p.anchor) < 0) continue;
       var match = p.re.exec(s);
       if (!match) continue;
@@ -374,6 +396,17 @@
           return part;
         });
         if (changed) return parts.join(' · ');
+      }
+      // "(checked: the figures; cited for 3 contests)": a bracketed note, each of its parts on its own.
+      var note = /^\((.+)\)$/.exec(s);
+      if (note) {
+        var noted = false;
+        var notes = /** @type {string} */ (note[1]).split('; ').map(function (part) {
+          var out = translateString(part, level + 1);
+          if (out !== null && out !== part) { noted = true; return out; }
+          return part;
+        });
+        if (noted) return '(' + notes.join('; ') + ')';
       }
     }
     var dated = translateDates(s);
@@ -448,6 +481,143 @@
     }
   }
 
+  // ---- a sentence with elements in it (data-i18n-phrase) ----
+  var MARKED_RE = /<\d+>/;
+  var MARKER_RE = /<(\d+)>(.*?)<\/\1>/g;
+
+  /**
+   * A node's text; with `english`, the English of what this runtime has written in it.
+   * @param {Node} node @param {boolean} english
+   * @returns {string}
+   */
+  function nodeText(node, english) {
+    if (node.nodeType === 3) {
+      var value = node.nodeValue || '';
+      var memo = english ? textMemo.get(node) : undefined;
+      return memo && memo.written === value ? memo.english : value;
+    }
+    var out = '';
+    if (node.nodeType === 1) for (var i = 0; i < node.childNodes.length; i++) out += nodeText(/** @type {Node} */ (node.childNodes[i]), english);
+    return out;
+  }
+
+  /**
+   * An element's content as one string, each child element a numbered marker:
+   * "provided by <1>Civgraph</1>".
+   * @param {Element} el @param {boolean} english  see nodeText
+   * @returns {string}
+   */
+  function phraseText(el, english) {
+    var out = '';
+    var id = 0;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var child = /** @type {Node} */ (el.childNodes[i]);
+      if (child.nodeType === 3) out += nodeText(child, english);
+      else if (child.nodeType === 1) { id += 1; out += '<' + id + '>' + norm(nodeText(child, english)) + '</' + id + '>'; }
+    }
+    return norm(out);
+  }
+
+  /**
+   * The translation as the pieces to draw (text, or a child element's number and its words), or
+   * null when it does not use every child element exactly once.
+   * @param {string} text @param {Element[]} children
+   * @returns {Array<string | { id: number, words: string }> | null}
+   */
+  function phrasePieces(text, children) {
+    /** @type {Array<string | { id: number, words: string }>} */
+    var pieces = [];
+    /** @type {Record<number, boolean>} */
+    var used = {};
+    var at = 0;
+    var count = 0;
+    MARKER_RE.lastIndex = 0;
+    for (var m = MARKER_RE.exec(text); m; m = MARKER_RE.exec(text)) {
+      var id = Number(m[1]);
+      if (used[id] || !children[id - 1]) { MARKER_RE.lastIndex = 0; return null; }
+      used[id] = true;
+      count += 1;
+      if (m.index > at) pieces.push(text.slice(at, m.index));
+      pieces.push({ id: id, words: /** @type {string} */ (m[2]) });
+      at = m.index + m[0].length;
+    }
+    if (at < text.length) pieces.push(text.slice(at));
+    return count === children.length ? pieces : null;
+  }
+
+  /** The one text node an element holds, or null. @param {Element} el @returns {Node | null} */
+  function onlyText(el) {
+    return el.childNodes.length === 1 && /** @type {Node} */ (el.firstChild).nodeType === 3 ? el.firstChild : null;
+  }
+
+  /** Put a phrase back as the page had it. @param {Element} el @param {PhraseMemo} memo */
+  function restorePhrase(el, memo) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    memo.nodes.forEach(function (node, i) {
+      var words = node.nodeType === 1 ? onlyText(/** @type {Element} */ (node)) : node;
+      var text = memo.texts[i];
+      if (words && typeof text === 'string' && words.nodeValue !== text) words.nodeValue = text;
+      el.appendChild(node);
+    });
+    phraseMemo.delete(el);
+  }
+
+  /**
+   * Translate a data-i18n-phrase element whole. False when it has no translation as a phrase (its
+   * pieces are then translated one at a time).
+   * @param {Element} el
+   * @returns {boolean}
+   */
+  function translatePhrase(el) {
+    var memo = phraseMemo.get(el);
+    if (memo) {
+      if (phraseText(el, false) !== memo.written) phraseMemo.delete(el); // the application drew it again
+      else if (memo.lang === state.lang) return true;
+      else restorePhrase(el, memo);
+    }
+    if (inSource()) return false;
+    var english = sourceDates(phraseText(el, true));
+    var key = state.byPhrase.get(english);
+    var out = (key !== undefined && state.target[key]) || matchPatterns(english, 0, true);
+    if (!out) return false;
+    /** @type {Element[]} */
+    var children = [];
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var child = /** @type {Node} */ (el.childNodes[i]);
+      if (child.nodeType === 1) children.push(/** @type {Element} */ (child));
+    }
+    var pieces = phrasePieces(out, children);
+    if (!pieces) return false;
+    // A child with elements of its own keeps its words: only a plain one can be rewritten.
+    if (pieces.some(function (p) { return typeof p !== 'string' && !onlyText(/** @type {Element} */ (children[p.id - 1])) && p.words !== norm(nodeText(/** @type {Element} */ (children[p.id - 1]), true)); })) return false;
+    /** @type {PhraseMemo} */
+    var now = { lang: state.lang, nodes: [], texts: [], english: english, written: '' };
+    while (el.firstChild) {
+      var node = /** @type {Node} */ (el.firstChild);
+      var words = node.nodeType === 1 ? onlyText(/** @type {Element} */ (node)) : (node.nodeType === 3 ? node : null);
+      now.nodes.push(node);
+      now.texts.push(words ? nodeText(words, true) : null);
+      if (words) textMemo.delete(words);
+      el.removeChild(node);
+    }
+    pieces.forEach(function (p) {
+      if (typeof p === 'string') { el.appendChild(document.createTextNode(p)); return; }
+      var target = /** @type {Element} */ (children[p.id - 1]);
+      var inner = onlyText(target);
+      if (inner) inner.nodeValue = p.words;
+      el.appendChild(target);
+    });
+    now.written = phraseText(el, false);
+    phraseMemo.set(el, now);
+    translateAttributes(el);
+    children.forEach(function (c) {
+      translateAttributes(c);
+      var inner = c.querySelectorAll('*');
+      for (var j = 0; j < inner.length; j++) translateAttributes(/** @type {Element} */ (inner[j]));
+    });
+    return true;
+  }
+
   /** @type {WeakMap<Element, { text: string | null, html: string }>} */
   var keyedMemo = new WeakMap();
   /** @param {Element} el */
@@ -483,10 +653,14 @@
   /** @param {Node | null} rootNode */
   function walk(rootNode) {
     if (!rootNode) return;
+    // Something drawn inside a phrase: the phrase is translated again as a whole.
+    var holder = rootNode.parentElement && rootNode.parentElement.closest('[data-i18n-phrase]');
+    if (holder && !skipElement(holder) && translatePhrase(holder)) return;
     if (rootNode.nodeType === 3) { translateTextNode(rootNode); return; }
     if (rootNode.nodeType !== 1 && rootNode.nodeType !== 9 && rootNode.nodeType !== 11) return;
     var el = rootNode.nodeType === 1 ? /** @type {Element} */ (rootNode) : null;
     if (el && skipElement(el)) return;
+    if (el && el.hasAttribute('data-i18n-phrase') && translatePhrase(el)) return;
     /** @type {Element[]} */
     var keyed = [];
     if (el && (el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-html') || el.hasAttribute('data-i18n-attr'))) keyed.push(el);
@@ -502,6 +676,7 @@
           var node = /** @type {HTMLElement} */ (child);
           if (SKIP_TAGS[node.tagName.toUpperCase()] || node.getAttribute('translate') === 'no' || node.hasAttribute('data-i18n-skip') || node.isContentEditable || (node.classList && node.classList.contains('notranslate'))) return NodeFilter.FILTER_REJECT;
           if (node.hasAttribute('data-i18n') || node.hasAttribute('data-i18n-html')) return NodeFilter.FILTER_REJECT;
+          if (node.hasAttribute('data-i18n-phrase') && translatePhrase(node)) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -567,13 +742,13 @@
   var CSS = '.lang-switch{position:relative;display:inline-flex;align-items:center;gap:.35rem;flex:0 0 auto;align-self:center;width:max-content;font-size:.8125rem;line-height:1.2;white-space:nowrap;max-width:100%}' +
     '.lang-switch__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.lang-switch__select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.15rem .3rem;max-width:7.5rem;min-height:30px;cursor:pointer}' +
-    '.lang-switch__select option{color:var(--raw-111111);background:var(--raw-ffffff)}' +
+    '.lang-switch__select option{color:var(--lang-option-ink);background:var(--lang-option-bg)}' +
     '@media (pointer:coarse){.lang-switch__select{min-height:40px;font-size:1rem}}' +
-    '.lang-switch__draft{position:absolute;top:-7px;right:-6px;font-size:.5625rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;padding:0 .25rem;border-radius:4px;background:var(--raw-b45309);color:var(--raw-ffffff);pointer-events:auto}' +
+    '.lang-switch__draft{position:absolute;top:-7px;right:-6px;font-size:.5625rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;padding:0 .25rem;border-radius:4px;background:var(--lang-draft-bg);color:var(--lang-draft-ink);pointer-events:auto}' +
     '.lang-switch__hide{font:inherit;font-size:1rem;line-height:1;color:inherit;background:transparent;border:0;border-radius:4px;padding:.1rem .25rem;min-width:24px;min-height:24px;cursor:pointer;opacity:.7}' +
     '.lang-switch__hide:hover,.lang-switch__hide:focus-visible{opacity:1}' +
     '@media (pointer:coarse){.lang-switch__hide{min-width:40px;min-height:40px}}' +
-    '.lang-switch--floating{position:fixed;right:12px;bottom:12px;z-index:9999;background:var(--raw-ffffff);color:var(--raw-111111);padding:.35rem .5rem;border-radius:8px;box-shadow:0 2px 10px var(--raw-000000-a250)}' +
+    '.lang-switch--floating{position:fixed;right:12px;bottom:12px;z-index:9999;background:var(--lang-floating-bg);color:var(--lang-floating-ink);padding:.35rem .5rem;border-radius:8px;box-shadow:0 2px 10px var(--lang-floating-shadow)}' +
     'html[data-ui-lang]:not([data-ui-lang="@source"]) .app-header__link span{overflow-wrap:anywhere}' +
     'html[data-ui-lang]:not([data-ui-lang="@source"]) button,html[data-ui-lang]:not([data-ui-lang="@source"]) .cn-tab{overflow-wrap:anywhere;hyphens:auto}';
   function injectCss() {
@@ -706,6 +881,7 @@
     state.en = en.strings || {};
     state.target = lang === SOURCE ? {} : (target.strings || {});
     state.byEnglish = new Map();
+    state.byPhrase = new Map();
     state.units = new Map();
     Object.keys(state.en).forEach(function (key) {
       var text = state.en[key];
@@ -716,6 +892,7 @@
       if (key.indexOf('months.') === 0) return; // looked up by key only (months())
       if (typeof text === 'string' && text.indexOf('{') < 0) {
         var n = norm(text);
+        if (key.indexOf('phrases.') === 0) { state.byPhrase.set(n, key); return; }
         if (!state.byEnglish.has(n) || state.target[key]) state.byEnglish.set(n, key);
       }
     });

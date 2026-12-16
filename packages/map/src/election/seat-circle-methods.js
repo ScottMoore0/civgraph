@@ -110,7 +110,10 @@ export class SeatCircleMethods {
       seatGroup.dataset['nonGeographic'] = result.syntheticNonGeographic ? 'true' : 'false';
       // The seats in words too, for a screen reader: what the dots show by colour.
       const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
-      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}${seatWords ? `: ${seatWords}` : ''}`);
+      const area = result.constituency || result.matchName;
+      let label = area ? `Show election result for ${area}` : 'Show election result for selected constituency';
+      if (seatWords) label = area ? `Show election result for ${area}: ${seatWords}` : `Show election result for selected constituency: ${seatWords}`;
+      seatGroup.setAttribute('aria-label', label);
       seatGroup.style.width = `${groupWidth}px`;
       seatGroup.style.height = `${groupHeight}px`;
 

@@ -5,11 +5,14 @@
  * - every legacy alias and every var() in base.css and the components resolves to a token;
  * - the raw palette (colours moved unchanged out of app stylesheets and served JS, rf8-styling)
  *   holds one literal colour per token, named by its value, and no theme block overrides it;
+ * - the named colours (tokens.css, refactor stream T4) are words for what each paints, each reads one
+ *   raw colour, each is read somewhere, and no stylesheet, page or script reads the raw palette itself;
  * - components.css imports every file under components/ and nothing else.
  * - a form control's edge (--border-input) is at least 3:1 on the page surfaces in both themes.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,8 +38,9 @@ const darkExplicit = declarations(block(tokens, ':root[data-theme="dark"]'));
 const darkSystem = declarations(block(tokens, '@media (prefers-color-scheme: dark)'));
 const raw = declarations(block(tokens, '/* Raw palette'));
 const roles = declarations(block(tokens, '/* Roles'));
+const named = declarations(block(tokens, '/* Named colours'));
 const legacy = declarations(read('tokens-legacy.css'));
-const defined = new Set([...light.keys(), ...raw.keys(), ...roles.keys(), ...legacy.keys()]);
+const defined = new Set([...light.keys(), ...raw.keys(), ...roles.keys(), ...named.keys(), ...legacy.keys()]);
 
 test('the two dark-mode blocks declare the same values', () => {
   assert.deepEqual([...darkSystem], [...darkExplicit]);
@@ -100,7 +104,7 @@ test('the app stylesheets paint with role tokens, not the raw palette', () => {
       const [, , property, value] = decl;
       for (const m of value.matchAll(/var\((--[a-z0-9-]+)\)/g)) {
         const token = m[1];
-        if (token.startsWith('--raw-')) assert.ok(property.startsWith('--'), `${file}: ${property} reads ${token}; read a role token (tokens.css Roles) instead`);
+        assert.ok(!token.startsWith('--raw-'), `${file}: ${property} reads ${token}; read a named token (tokens.css) instead`);
         if (roles.has(token)) {
           assert.ok(token.startsWith(`--${part}-`), `${file} reads ${token}, another part's role`);
           used.add(token);
@@ -109,6 +113,27 @@ test('the app stylesheets paint with role tokens, not the raw palette', () => {
     }
   }
   assert.deepEqual([...roles.keys()].filter((t) => !used.has(t)), [], 'role tokens nothing reads');
+});
+
+test('the named colours: words for what each paints, one raw colour each, each read somewhere', () => {
+  assert.ok(named.size > 100, `only ${named.size} named colours found`);
+  for (const [name, value] of named) {
+    assert.match(name, /^--(map|trend|stv|browse|pages|proni|lang)(-[a-z]+)+(-\d{1,3})?(-dark|-light)?$/, `${name}: --<part>-<what it paints>[-dark]`);
+    const ref = value.match(/^var\((--raw-[0-9a-f]{6}(?:-a\d+)?)\)$/);
+    assert.ok(ref && raw.has(ref[1]), `${name}: ${value} must read one raw palette colour`);
+    assert.ok(![light, darkExplicit, raw, roles, legacy].some((set) => set.has(name)), `${name} is defined twice`);
+  }
+  const files = execFileSync('git', ['ls-files', '--', 'site/**/*.css', 'site/**/*.js', 'site/**/*.template.html', 'packages/**/*.css', 'packages/**/*.js', 'packages/**/*.mjs'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter((f) => f && !f.endsWith('packages/ui/assets/tokens.css'));
+  const used = new Set();
+  for (const file of files) {
+    const text = readFileSync(path.join(ROOT, file), 'utf8');
+    assert.doesNotMatch(text, /var\(\s*--raw-[0-9a-f]/i, `${file} reads the raw palette; read a named token (tokens.css) instead`);
+    for (const m of text.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) used.add(m[1]);
+  }
+  assert.deepEqual([...named.keys()].filter((name) => !used.has(name)), [], 'named colours nothing reads');
+  const read = new Set([...roles.values(), ...named.values()].map((v) => v.slice(4, -1)));
+  assert.deepEqual([...raw.keys()].filter((name) => !read.has(name)), [], 'raw colours no role or name reads');
 });
 
 test('every legacy alias points at a token and redefines none', () => {

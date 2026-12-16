@@ -7,23 +7,23 @@
    ============================================ */
 :root {
   /* Primary palette - Deep professional blues */
-  --color-primary: var(--raw-1a365d);
-  --color-primary-light: var(--raw-2c5282);
-  --color-primary-dark: var(--raw-0f2744);
-  --color-primary-50: var(--raw-ebf4ff);
-  --color-primary-100: var(--raw-c3dafe);
-  --color-primary-200: var(--raw-a3bffa);
+  --color-primary: var(--map-primary);
+  --color-primary-light: var(--map-primary-light);
+  --color-primary-dark: var(--map-primary-deep);
+  --color-primary-50: var(--map-primary-50);
+  --color-primary-100: var(--map-primary-100);
+  --color-primary-200: var(--map-primary-200);
 
   /* Accent - Vibrant green for CTAs */
   --color-accent: var(--success);
-  --color-accent-light: var(--raw-48bb78);
-  --color-accent-dark: var(--raw-276749);
-  --color-accent-glow: var(--raw-38a169-a250);
+  --color-accent-light: var(--map-accent-light);
+  --color-accent-dark: var(--map-accent-deep);
+  --color-accent-glow: var(--map-accent-glow);
 
   /* Semantic colors */
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --color-error: var(--raw-e53e3e);
+  --color-error: var(--map-error);
   --color-info: var(--info);
 
   /* Neutral palette */
@@ -39,12 +39,12 @@
   --color-gray-900: var(--gray-900);
 
   /* Surface colors (light mode) */
-  --color-surface: var(--raw-ffffff);
+  --color-surface: var(--map-surface);
   --color-surface-elevated: var(--gray-50);
-  --color-surface-overlay: var(--raw-ffffff-a950);
+  --color-surface-overlay: var(--map-surface-overlay);
   --color-text: var(--gray-800);
-  --color-text-muted: var(--raw-5f6b7c);
-  --color-text-inverse: var(--raw-ffffff);
+  --color-text-muted: var(--map-text-muted);
+  --color-text-inverse: var(--map-text-inverse);
   --color-border: var(--gray-200);
   --color-border-light: var(--gray-100);
 
@@ -94,22 +94,18 @@
   --radius-full: 9999px;
 
   /* Shadows - layered depth */
-  --shadow-xs: 0 1px 2px var(--raw-000000-a050);
-  --shadow-sm: 0 1px 3px var(--raw-000000-a100), 0 1px 2px var(--raw-000000-a060);
-  --shadow-md: 0 4px 6px -1px var(--raw-000000-a100), 0 2px 4px -1px var(--raw-000000-a060);
-  --shadow-lg: 0 10px 15px -3px var(--raw-000000-a100), 0 4px 6px -2px var(--raw-000000-a050);
-  --shadow-xl: 0 20px 25px -5px var(--raw-000000-a100), 0 10px 10px -5px var(--raw-000000-a040);
+  --shadow-xl: 0 20px 25px -5px var(--map-shadow-far), 0 10px 10px -5px var(--map-shadow-near);
   --shadow-glow: 0 0 20px var(--color-accent-glow);
 
   /* Glassmorphism */
-  --glass-bg: var(--raw-ffffff-a850);
+  --glass-bg: var(--map-glass-bg);
   --glass-blur: blur(12px);
-  --glass-border: 1px solid var(--raw-ffffff-a300);
+  --glass-border: 1px solid var(--map-glass-edge);
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
   --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
-  --gradient-surface: linear-gradient(180deg, var(--raw-ffffff) 0%, var(--color-gray-50) 100%);
+  --gradient-surface: linear-gradient(180deg, var(--map-surface) 0%, var(--color-gray-50) 100%);
   --gradient-dark: linear-gradient(180deg, var(--color-gray-800) 0%, var(--color-gray-900) 100%);
 
   /* Transitions */
@@ -139,23 +135,23 @@
 @media (prefers-color-scheme: dark) {
   :root {
     /* Keep system-dark tokens identical to manual [data-theme="dark"] tokens. */
-    --color-surface: var(--raw-0f1419);
-    --color-surface-elevated: var(--raw-1c2128);
-    --color-surface-overlay: var(--raw-0f1419-a950);
-    --color-text: var(--raw-ffffff);
-    --color-text-muted: var(--raw-8b949e);
-    --color-text-inverse: var(--raw-0f1419);
-    --color-border: var(--raw-3d444d);
-    --color-border-light: var(--raw-21262d);
-    --color-gray-50: var(--raw-1c2128);
-    --color-gray-100: var(--raw-21262d);
-    --color-gray-200: var(--raw-3d444d);
-    --color-gray-300: var(--raw-484f58);
-    --color-primary-50: var(--raw-2c5282-a300);
+    --color-surface: var(--map-surface-dark);
+    --color-surface-elevated: var(--map-surface-elevated-dark);
+    --color-surface-overlay: var(--map-surface-overlay-dark);
+    --color-text: var(--map-text-dark);
+    --color-text-muted: var(--map-text-muted-dark);
+    --color-text-inverse: var(--map-text-inverse-dark);
+    --color-border: var(--map-border-dark);
+    --color-border-light: var(--map-border-light-dark);
+    --color-gray-50: var(--map-gray-50-dark);
+    --color-gray-100: var(--map-gray-100-dark);
+    --color-gray-200: var(--map-gray-200-dark);
+    --color-gray-300: var(--map-gray-300-dark);
+    --color-primary-50: var(--map-primary-50-dark);
 
-    --glass-bg: var(--raw-0f1419-a900);
-    --glass-border: 1px solid var(--raw-ffffff-a150);
-    --gradient-surface: linear-gradient(180deg, var(--raw-1c2128) 0%, var(--raw-0f1419) 100%);
+    --glass-bg: var(--map-glass-bg-dark);
+    --glass-border: 1px solid var(--map-glass-edge-dark);
+    --gradient-surface: linear-gradient(180deg, var(--map-surface-elevated-dark) 0%, var(--map-surface-dark) 100%);
   }
 }
 
@@ -6490,33 +6486,33 @@ a.visually-hidden:focus-visible {
 
 /* FQI 4: Manual dark mode toggle */
 [data-theme="dark"] {
-  --color-surface: var(--raw-0f1419);
-  --color-surface-elevated: var(--raw-1c2128);
-  --color-surface-overlay: var(--raw-0f1419-a950);
-  --color-text: var(--raw-ffffff);
-  --color-text-muted: var(--raw-8b949e);
-  --color-text-inverse: var(--raw-0f1419);
-  --color-border: var(--raw-3d444d);
-  --color-border-light: var(--raw-21262d);
-  --color-gray-50: var(--raw-1c2128);
-  --color-gray-100: var(--raw-21262d);
-  --color-gray-200: var(--raw-3d444d);
-  --color-gray-300: var(--raw-484f58);
-  --color-primary-50: var(--raw-2c5282-a300);
+  --color-surface: var(--map-surface-dark);
+  --color-surface-elevated: var(--map-surface-elevated-dark);
+  --color-surface-overlay: var(--map-surface-overlay-dark);
+  --color-text: var(--map-text-dark);
+  --color-text-muted: var(--map-text-muted-dark);
+  --color-text-inverse: var(--map-text-inverse-dark);
+  --color-border: var(--map-border-dark);
+  --color-border-light: var(--map-border-light-dark);
+  --color-gray-50: var(--map-gray-50-dark);
+  --color-gray-100: var(--map-gray-100-dark);
+  --color-gray-200: var(--map-gray-200-dark);
+  --color-gray-300: var(--map-gray-300-dark);
+  --color-primary-50: var(--map-primary-50-dark);
 
-  --glass-bg: var(--raw-0f1419-a900);
-  --glass-border: 1px solid var(--raw-ffffff-a150);
+  --glass-bg: var(--map-glass-bg-dark);
+  --glass-border: 1px solid var(--map-glass-edge-dark);
 
-  --gradient-surface: linear-gradient(180deg, var(--raw-1c2128) 0%, var(--raw-0f1419) 100%);
+  --gradient-surface: linear-gradient(180deg, var(--map-surface-elevated-dark) 0%, var(--map-surface-dark) 100%);
 }
 
 [data-theme="light"] {
-  --color-surface: var(--raw-ffffff);
+  --color-surface: var(--map-surface);
   --color-surface-elevated: var(--gray-50);
-  --color-surface-overlay: var(--raw-ffffff-a950);
+  --color-surface-overlay: var(--map-surface-overlay);
   --color-text: var(--gray-800);
-  --color-text-muted: var(--raw-5f6b7c);
-  --color-text-inverse: var(--raw-ffffff);
+  --color-text-muted: var(--map-text-muted);
+  --color-text-inverse: var(--map-text-inverse);
   --color-border: var(--gray-200);
   --color-border-light: var(--gray-100);
 
@@ -6528,12 +6524,12 @@ a.visually-hidden:focus-visible {
   --color-gray-100: var(--gray-100);
   --color-gray-200: var(--gray-200);
   --color-gray-300: var(--gray-300);
-  --color-primary-50: var(--raw-ebf8ff);
+  --color-primary-50: var(--map-primary-50-light);
 
-  --glass-bg: var(--raw-ffffff-a850);
-  --glass-border: 1px solid var(--raw-ffffff-a300);
+  --glass-bg: var(--map-glass-bg);
+  --glass-border: 1px solid var(--map-glass-edge);
 
-  --gradient-surface: linear-gradient(180deg, var(--raw-ffffff) 0%, var(--color-gray-50) 100%);
+  --gradient-surface: linear-gradient(180deg, var(--map-surface) 0%, var(--color-gray-50) 100%);
 }
 
 /* FQI 5: Custom scrollbar styling */

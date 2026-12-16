@@ -8,11 +8,6 @@ import {
 
 import { initPrintedLabels } from '../src/printed-labels.mjs';
 import {
-  buildCouncilSummary,
-  referendumOutcomeRows as modelReferendumOutcomeRows,
-  withCouncilDeltas as modelWithCouncilDeltas
-} from '../src/election/results-model.mjs';
-import {
   fetchElectionManifest
 } from '../src/election/transport.mjs';
 import {
@@ -62,6 +57,7 @@ import { addElectionGroups, withoutGroupMembers } from '../src/election-groups.m
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
+import { loadFailureText } from '../src/app/load-failure-text.mjs';
 import { shortElectionBody } from '../src/election/pane-format.mjs';
 import { withMethods } from '../src/election/manager-this.mjs';
 import { countNoun } from '../../core/src/format.js';
@@ -100,9 +96,9 @@ import { countNoun } from '../../core/src/format.js';
 /** @typedef {import('../src/election/results-model.mjs').LocalPartyRow} LocalPartyRow */
 /** @typedef {import('../src/election/results-model.mjs').CandidateRow} CandidateRow */
 /** @typedef {import('../src/election/results-model.mjs').PartyRow} PartyRow */
-/** @typedef {ReturnType<typeof buildCouncilSummary>[number]} CouncilSummaryRow */
-/** A council's row with the previous election's and the changes (withCouncilDeltas). @typedef {ReturnType<typeof modelWithCouncilDeltas>[number]} CouncilRow */
-/** @typedef {ReturnType<typeof modelReferendumOutcomeRows>[number]} ReferendumOutcomeRow */
+/** @typedef {ReturnType<typeof import('../src/election/results-model.mjs').buildCouncilSummary>[number]} CouncilSummaryRow */
+/** A council's row with the previous election's and the changes (withCouncilDeltas). @typedef {ReturnType<typeof import('../src/election/results-model.mjs').withCouncilDeltas>[number]} CouncilRow */
+/** @typedef {ReturnType<typeof import('../src/election/results-model.mjs').referendumOutcomeRows>[number]} ReferendumOutcomeRow */
 /**
  * A row with the previous election's row it was matched to and the changes since
  * (withPartyDeltas, withCandidateDeltas).
@@ -428,9 +424,8 @@ export class Test2ElectionManager {
         return;
       }
       this.app.navigationPush?.clear();
-      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       const title = entry.displayTitle || `${body} ${date}`;
-      const wrapped = new Error(`${title} could not be loaded: ${offline ? 'you appear to be offline' : (bundleFailed ? 'its results did not arrive' : 'its map did not arrive')}.`);
+      const wrapped = new Error(loadFailureText(title, bundleFailed ? 'results' : 'map'));
       wrapped.cause = error;
       throw wrapped;
     }

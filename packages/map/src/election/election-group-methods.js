@@ -11,6 +11,7 @@
 import { freshPanelState, OVERLAY_MODE, stylingModeFor } from './panel-model.mjs';
 import { escapeHtml } from '../../../core/src/html.js';
 import { mergeMatchExpressions } from '../election-groups.mjs';
+import { loadFailureText } from '../app/load-failure-text.mjs';
 import { unionFlatBbox } from '../renderer/utils.js';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
@@ -65,8 +66,7 @@ export class ElectionGroupMethods {
       manager.loadRun.to('closed');
       manager.pendingLoad = null;
       this.app.navigationPush?.clear();
-      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-      const wrapped = new Error(`${entry.displayTitle || entry.date} could not be loaded: ${offline ? 'you appear to be offline' : 'its results or map did not arrive'}.`);
+      const wrapped = new Error(loadFailureText(String(entry.displayTitle || entry.date), 'resultsOrMap'));
       wrapped.cause = error;
       throw wrapped;
     }

@@ -7,6 +7,7 @@
  * (frontend plan section 5.1) without changing behaviour.
  */
 import { NiLocalGroupedView } from '../../app/ni-local-view.js';
+import { loadFailureText } from '../app/load-failure-text.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('./election-manager').ElectionEntry} ElectionEntry */
@@ -40,8 +41,7 @@ export class GroupedYearMethods {
         this.app.updateActiveLayers();
       }
       this.app.navigationPush?.clear();
-      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-      const wrapped = new Error(`${entry.displayTitle} could not be loaded: ${offline ? 'you appear to be offline' : 'its results or map did not arrive'}.`);
+      const wrapped = new Error(loadFailureText(String(entry.displayTitle), 'resultsOrMap'));
       wrapped.cause = error;
       throw wrapped;
     }

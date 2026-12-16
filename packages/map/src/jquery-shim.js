@@ -480,7 +480,7 @@
                 // Remove transition to stop any CSS-driven animation
                 el.style.transition = 'none';
                 // Force reflow so transition:none takes effect immediately
-                el.offsetHeight; // eslint-disable-line no-unused-expressions
+                el.offsetHeight;
             });
             return this;
         }

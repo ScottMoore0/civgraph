@@ -21,7 +21,7 @@ const BORDER = 'M17.8,8.2L16.5,8.6 15.1,6.5 14.6,7.1 14.8,7.5 14.4,8.1 13.5,8.1 
 
 const coast = (/** @type {string} */ extra = '') => `<path d="${ISLAND}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"${extra}/>`;
 
-/** Each icon's drawing, by name. @type {Record<string, string>} */
+/** Each icon's drawing, by name: the whole map's, and each jurisdiction's `icon` (data/registries/jurisdictions.json; registries-jurisdictions.test). @type {Record<string, string>} */
 const DRAWINGS = {
   all: `${coast()}<path d="${BORDER}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.1 1.9"/>`,
   ni: `${coast(' opacity=".5"')}<path d="${NI}" fill="currentColor"/>`,

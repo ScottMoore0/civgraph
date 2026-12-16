@@ -2,8 +2,8 @@ import globals from 'globals';
 import { plugin as boundaries } from './scripts/check/eslint-boundaries.mjs';
 
 // Deliberately minimal. This gate exists to catch typos and dead bindings —
-// the two classes of bug a bundler will happily ship. Everything is a WARNING
-// so it never blocks a commit; `npm run lint:strict` is the opt-in hard gate.
+// the two classes of bug a bundler will happily ship. Rules are warnings in the editor;
+// `npm run lint:strict` (in `npm run check` since 16 Dec 2026, when the last 40 went) fails on any.
 //
 // SCOPE, WIDENED 2026-08-16.
 //
@@ -32,6 +32,8 @@ export default [
       '**/node_modules/**',
       '.claude/**',
       'site/app/build/**',
+      'site/app/js/**',                    // the build's copy of packages/map/src/jquery-shim.js
+      'dist/**',                           // the assembled site (scripts/build/site.mjs)
       'archive/**',                        // left the repository (docs/ARCHIVE.md); ignored so a
                                            // temporarily restored copy is never linted.
       'data/elections-source/**',
@@ -68,6 +70,15 @@ export default [
       // map/event code; unused *variables* are the real signal.
       'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_' }],
       'no-undef': 'warn',
+    },
+  },
+  // The map app's page globals, each declared with its type and reason in packages/map/src/globals.d.ts
+  // (and __VIEWER_ASSET_VERSIONS__, which app-bundle.mjs defines, in election/election-manager.d.ts):
+  // the main map's controller, and the libraries a page may load as classic scripts.
+  {
+    files: ['packages/map/src/**/*.js'],
+    languageOptions: {
+      globals: { mapController: 'readonly', Fuse: 'readonly', L: 'readonly', flatgeobuf: 'readonly', __VIEWER_ASSET_VERSIONS__: 'readonly' },
     },
   },
   // The STV viewer's classic scripts (packages/map/stv-viewer/, served at

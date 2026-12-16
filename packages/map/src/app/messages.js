@@ -33,7 +33,7 @@ export class MessageMethods {
     let crossOrigin = false;
     try {
       crossOrigin = new URL(url, window.location.href).origin !== window.location.origin;
-    } catch (_) { /* relative/blob URL — treat as same-origin */ }
+    } catch { /* relative/blob URL — treat as same-origin */ }
     if (crossOrigin) {
       link.target = '_blank';
       link.rel = 'noopener';
@@ -79,8 +79,11 @@ export class MessageMethods {
       } else {
         uiController.triggerBlobDownload(new Blob([result.svg], { type: 'image/svg+xml;charset=utf-8' }), result.filename);
       }
-      const what = result.selectedName ? ` with ${result.selectedName} highlighted` : '';
-      progress(`Downloaded ${result.filename.replace(/\.svg$/, `.${format}`)}: ${siteNumber(result.featureCount)} features${what}.`);
+      const file = result.filename.replace(/\.svg$/, `.${format}`);
+      const count = siteNumber(result.featureCount);
+      progress(result.selectedName
+        ? `Downloaded ${file}: ${count} features with ${result.selectedName} highlighted.`
+        : `Downloaded ${file}: ${count} features.`);
       return result;
     })();
     this._mapImageExport = work;

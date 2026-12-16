@@ -62,7 +62,7 @@ export function renderTechnicalPanel(type, item) {
       <details class="browse-technical">
         <summary>
           <span>Technical data</span>
-          <small>Internal IDs and source-map wiring${rawJson ? ', plus raw JSON' : ''}</small>
+          <small>${rawJson ? 'Internal IDs and source-map wiring, plus raw JSON' : 'Internal IDs and source-map wiring'}</small>
         </summary>
         <div class="browse-technical__body">
           ${technicalRows.length ? renderTechnicalTable('Technical fields', technicalRows) : ''}

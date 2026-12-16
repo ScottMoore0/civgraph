@@ -35,7 +35,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
  * @typedef {{ measure: string, value: number, note?: string }} Gap
  * @typedef {{ tests?: string[], npm?: string[], asserts?: string[], browser?: string[] }} Evidence
  * @typedef {{ id: string, title: string, status: 'met' | 'open', note?: string, evidence: Evidence, gaps?: Gap[], ratchets?: Gap[] }} Criterion
- * @typedef {{ clients: Record<string, string>, notReads: Record<string, string> }} ApiAddressLists
+ * @typedef {{ clients: Record<string, string>, endpointTables: Record<string, string>, notReads: Record<string, string> }} ApiAddressLists
  * @typedef {{ testRoot?: string, codeFilesExclude?: Record<string, string>, apiAddresses?: ApiAddressLists, criteria: Criterion[] }} AcceptanceFile
  * @typedef {{ ok: boolean, detail: string }} Outcome
  */
@@ -168,10 +168,45 @@ export function apiAddressCount(source) {
   }
 }
 
+/** @type {ApiAddressLists} */
+const NO_API_LISTS = { clients: {}, endpointTables: {}, notReads: {} };
+
+/**
+ * What breaks "one API client per app" (R4) in apiAddresses: a client that is not in its app's
+ * folder, a served app (site/apps/<app>/) with a script that names an API address and no client
+ * listed, a second module of an app that asks the API (it spells an address and calls fetch), or
+ * an endpoint table some other module than its app's client imports.
+ * @param {AcceptanceFile} [file]
+ * @returns {string[]}
+ */
+export function apiClientProblems(file = acceptanceFile()) {
+  const lists = file.apiAddresses ?? NO_API_LISTS;
+  const problems = [];
+  for (const [app, client] of Object.entries(lists.clients)) {
+    if (!client.startsWith(app)) problems.push(`${client} is not in ${app}`);
+    else if (!existsSync(path.join(ROOT, client))) problems.push(`no such client ${client}`);
+  }
+  for (const [table, client] of Object.entries(lists.endpointTables)) {
+    const app = Object.entries(lists.clients).find(([, c]) => c === client)?.[0];
+    if (!app || !table.startsWith(app)) problems.push(`${table}: ${client} is not its app's client`);
+    if (/\bfetch\(/.test(stripComments(readText(table)))) problems.push(`${table} calls fetch: an endpoint table only lists addresses`);
+  }
+  const scripts = tracked(['site/apps/*.js', 'site/apps/*.mjs', 'site/browse/*.js', 'packages/map/*.js', 'packages/map/*.mjs']).filter((f) => !/\.test\.m?js$/.test(f));
+  for (const f of scripts) {
+    if (f in lists.notReads || f in lists.endpointTables || apiAddressCount(readText(f)) === 0) continue;
+    const app = appOf(f) ? `site/apps/${appOf(f)}/` : Object.keys(lists.clients).find((a) => f.startsWith(a));
+    const client = app ? lists.clients[app] : undefined;
+    if (!client) problems.push(`${f} asks the API, and its app has no client in apiAddresses.clients`);
+    else if (f !== client) problems.push(`${f} asks the API beside its app's client, ${client}`);
+  }
+  return problems;
+}
+
 /**
  * Literal API addresses in browser code under the scope ('a/,b/,!a/c/': prefixes, and prefixes
  * left out), outside config/acceptance.json apiAddresses: the API client modules (R4's one door
- * per app) and the files whose addresses are not reads (links shown to readers, a route test).
+ * per app), their endpoint tables, and the files whose addresses are not reads (links shown to
+ * readers, a route test).
  * @param {string} scope
  * @param {AcceptanceFile} [file]
  */
@@ -179,8 +214,8 @@ export function apiAddressesOutsideClients(scope, file = acceptanceFile()) {
   const parts = scope.split(',').map((s) => s.trim()).filter(Boolean);
   const inside = parts.filter((p) => !p.startsWith('!'));
   const outside = parts.filter((p) => p.startsWith('!')).map((p) => p.slice(1));
-  const lists = file.apiAddresses ?? { clients: {}, notReads: {} };
-  const skip = [...Object.keys(lists.clients), ...Object.keys(lists.notReads)];
+  const lists = file.apiAddresses ?? NO_API_LISTS;
+  const skip = [...Object.values(lists.clients), ...Object.keys(lists.endpointTables), ...Object.keys(lists.notReads)];
   return tracked(['*.js', '*.mjs', '*.html'])
     .filter((f) => under(f, inside) && !under(f, outside) && !under(f, skip) && !f.startsWith('site/pkg/') && !/\.test\.m?js$/.test(f))
     .reduce((n, f) => n + scriptTexts(f).reduce((m, text) => m + apiAddressCount(text), 0), 0);
@@ -262,7 +297,7 @@ export const MEASURES = {
   'lint-warnings': () => lintWarnings(),
 };
 
-/** @type {Record<string, (arg: string) => Outcome>} */
+/** @type {Record<string, (arg: string) => Outcome | Promise<Outcome>>} */
 export const ASSERTS = {
   'architecture-baseline-empty': (check) => {
     const entries = Object.keys(/** @type {Record<string, Record<string, unknown>>} */ (readJson('config/architecture-baseline.json'))[check] ?? {});
@@ -277,16 +312,20 @@ export const ASSERTS = {
     return { ok: n === 0, detail: `import-rule baseline: ${n}` };
   },
   file: (rel) => ({ ok: existsSync(path.join(ROOT, rel)), detail: rel }),
-  // A closed gap stays closed: a met criterion names the measure its last gap had (one of the
-  // measures that answer at once, without the TypeScript API).
+  // R4's one door per app: apiAddresses lists one client for each app, and no other module asks the API.
+  'one-api-client-per-app': () => {
+    const problems = apiClientProblems();
+    return { ok: problems.length === 0, detail: problems.join('; ') || 'one client per app' };
+  },
+  // A closed gap stays closed: a met criterion names the measure its last gap had.
   'measure-zero': (spec) => {
     const [name, arg] = parts(spec);
     const measure = MEASURES[name];
     if (!measure) return { ok: false, detail: `no measure ${name}` };
-    if (measure.constructor.name === 'AsyncFunction') return { ok: false, detail: `${name} is not a measure that answers at once` };
+    /** @param {number} now @returns {Outcome} */
+    const outcome = (now) => ({ ok: now === 0, detail: `${spec} = ${now}` });
     const now = measure(arg);
-    if (typeof now !== 'number') return { ok: false, detail: `${name} is not a measure that answers at once` };
-    return { ok: now === 0, detail: `${spec} = ${now}` };
+    return typeof now === 'number' ? outcome(now) : now.then(outcome);
   },
 };
 
@@ -340,7 +379,7 @@ export function shapeProblems(file) {
     for (const g of [...(c.gaps ?? []), ...(c.ratchets ?? [])]) if (!(parts(g.measure)[0] in MEASURES)) problems.push(`${c.id}: unknown measure ${g.measure}`);
     for (const g of c.ratchets ?? []) if (!Number.isInteger(g.value) || g.value < 0) problems.push(`${c.id}: ratchet ${g.measure} has no recorded count`);
   }
-  for (const [name, list] of [['codeFilesExclude', file.codeFilesExclude], ['apiAddresses.clients', file.apiAddresses?.clients], ['apiAddresses.notReads', file.apiAddresses?.notReads]]) {
+  for (const [name, list] of [['codeFilesExclude', file.codeFilesExclude], ['apiAddresses.clients', file.apiAddresses?.clients], ['apiAddresses.endpointTables', file.apiAddresses?.endpointTables], ['apiAddresses.notReads', file.apiAddresses?.notReads]]) {
     for (const [rel, reason] of Object.entries(/** @type {Record<string, string> | undefined} */ (list) ?? {})) {
       if (!reason) problems.push(`${name}: ${rel} has no reason`);
       if (!existsSync(path.join(ROOT, /** @type {string} */ (rel)))) problems.push(`${name}: no such path ${rel}`);
@@ -423,7 +462,7 @@ async function main() {
     }
     for (const a of c.evidence.asserts ?? []) {
       const [name, arg] = parts(a);
-      const r = /** @type {(arg: string) => Outcome} */ (ASSERTS[name])(arg);
+      const r = await /** @type {(arg: string) => Outcome | Promise<Outcome>} */ (ASSERTS[name])(arg);
       if (!r.ok) problems.push(`assertion ${a} does not hold (${r.detail})`);
     }
     /** @type {(list: Gap[]) => Promise<{ measure: string, value: number, now: number }[]>} */

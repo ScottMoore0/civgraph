@@ -9,6 +9,7 @@
  * that place's first measure, in the card's order.
  */
 import { escapeHtml } from '../../../core/src/html.js';
+import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
 
 /** A statistic's place (index into PLACES), year or years, area type (index into the areas), whether it is a change, and its one short note. @typedef {[place: number, when: string, area: number, change: number, note?: string]} StatisticAt */
 /** A statistic of a card, and which of the card's measures it is (0 when the card has one). @typedef {{ id: string, at: StatisticAt, measure?: number }} StatisticItem */
@@ -16,9 +17,10 @@ import { escapeHtml } from '../../../core/src/html.js';
 /** One option of a choice: an empty id is a choice the card does not have. @typedef {{ id: string, label: string, short?: string, change?: boolean }} ChoiceOption */
 /** @typedef {{ id: string, places: ChoiceOption[], years: ChoiceOption[], areas: ChoiceOption[], measures: ChoiceOption[], measure: string, note: string, official: string }} StatisticChoices */
 
-export const PLACES = Object.freeze(['Northern Ireland', 'Republic of Ireland', 'All Ireland']);
+/** The places, in the jurisdictions registry's order. */
+export const PLACES = Object.freeze(jurisdictions.map((j) => j.choice));
 /** The places as the strip shows them; the menu gives them in full. */
-const PLACES_SHORT = ['NI', 'ROI', 'All-island'];
+const PLACES_SHORT = jurisdictions.map((j) => j.filter);
 
 /** @param {string} when "2021", "2016–2022" */
 const endYear = (when) => Number(when.slice(-4));

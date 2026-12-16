@@ -505,7 +505,10 @@ export class SharedElectionRenderer {
       : '';
     const unmatched = Number(this.host.activeBundle?.unmatchedCount || 0);
     if (!unmatched) return partial;
-    return `${partial}<div class="test2-election-coverage-notice" role="note">${formatNumber(unmatched)} result ${unmatched === 1 ? 'row is' : 'rows are'} not styled on the map because no exact converted geography match is available yet.</div>`;
+    const note = unmatched === 1
+      ? `${formatNumber(unmatched)} result row is not styled on the map because no exact converted geography match is available yet.`
+      : `${formatNumber(unmatched)} result rows are not styled on the map because no exact converted geography match is available yet.`;
+    return `${partial}<div class="test2-election-coverage-notice" role="note">${note}</div>`;
   }
 
   /** @param {ReturnType<typeof buildPartySummary>} [rows] */

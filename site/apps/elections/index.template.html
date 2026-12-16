@@ -98,7 +98,7 @@
     try {
       var lists = JSON.parse(D.getElementById('el-modules').textContent);
       var map = JSON.parse(D.querySelector('script[type="importmap"]').textContent).imports;
-      var files = Object.keys(map).sort(), API = '/_api/elections', SLUG = /^[a-z0-9-]+$/;
+      var files = Object.keys(map).sort(), API = '{{ELECTIONS_URL}}', SLUG = /^[a-z0-9-]+$/;
       var p = location.pathname.replace(/^\/(apps\/)?elections(\/index\.html)?/, '').split('/').filter(Boolean);
       var name = !p.length ? 'home' : p[0] !== 'shell' && Object.hasOwn(lists.views, p[0]) ? p[0] : p.length > 1 ? 'contest' : 'election';
       var link = function (rel, href) {

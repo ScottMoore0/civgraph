@@ -1,5 +1,6 @@
 // Browse's contributor tools: sign-in status, the edit form, the inline editor and the submission;
 // moved verbatim from browse.js (refactor R8c, 5 Dec 2026).
+import { contributionsLoginUrl, fetchAuthStatus, fetchCatalogueEntry, fetchContributionSchema, fetchContributorWhoami, submitContribution } from './browse-api.js';
 import { CONTRIBUTOR_SUBMISSION, settle, SUBMISSION_STATUS_CLASS } from './state-machines.js';
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { announce, els, present, state } from './context.js';
@@ -37,20 +38,17 @@ import { escapeAttr } from './util.js';
 export async function refreshAuth() {
   // Public baseline: gives the login/logout URLs and works signed out.
   try {
-    const response = await fetch('/_api/auth/status', { credentials: 'same-origin' });
+    const response = await fetchAuthStatus();
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const data = await response.json();
     state.auth = data.auth || { authenticated: false, allowed: false };
   } catch {
-    state.auth = { authenticated: false, allowed: false, loginUrl: '/_api/contributions/login?return=%2Fbrowse%2F' };
+    state.auth = { authenticated: false, allowed: false, loginUrl: contributionsLoginUrl('/browse/') };
   }
 
   // Then ask the endpoint that can actually see an Access identity.
   try {
-    const response = await fetch('/_api/contributions/whoami', {
-      credentials: 'same-origin',
-      redirect: 'manual',
-    });
+    const response = await fetchContributorWhoami();
     if (response.ok) {
       const data = await response.json();
       if (data?.auth) state.auth = { ...state.auth, ...data.auth };
@@ -73,7 +71,7 @@ export function renderContributorPanel() {
   if (auth.allowed) {
     els.contributorPanel.innerHTML = `
       <p class="contributor-panel__title">Contributor</p>
-      <p class="contributor-panel__body">Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'contributor')}</span>.</p>
+      <p class="contributor-panel__body" data-i18n-phrase>Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'contributor')}</span>.</p>
       <div class="contributor-panel__actions">
         <button type="button" class="contributor-btn contributor-btn--primary" data-contributor-action="submit-map">Submit map</button>
         <a class="contributor-btn" href="${escapeAttr(auth.logoutUrl || '/cdn-cgi/access/logout')}">Log out</a>
@@ -84,7 +82,7 @@ export function renderContributorPanel() {
   if (auth.authenticated && !auth.allowed) {
     els.contributorPanel.innerHTML = `
       <p class="contributor-panel__title">Contributor</p>
-      <p class="contributor-panel__body">Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'unknown')}</span>, but this account is not in the contributor allowlist.</p>
+      <p class="contributor-panel__body" data-i18n-phrase>Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'unknown')}</span>, but this account is not in the contributor allowlist.</p>
       <div class="contributor-panel__actions">
         <a class="contributor-btn" href="${escapeAttr(auth.logoutUrl || '/cdn-cgi/access/logout')}">Log out</a>
       </div>
@@ -122,7 +120,7 @@ function contributorLinkWanted() {
 /** The sign-in link, returning to the page the reader is on rather than always to /browse/. */
 export function contributorLoginUrl() {
   const here = `${location.pathname}${location.search}${location.hash}`;
-  return `/_api/contributions/login?return=${encodeURIComponent(here)}`;
+  return contributionsLoginUrl(here);
 }
 
 /**
@@ -321,7 +319,7 @@ function showDiscardPrompt(nextEntityId, proceed) {
 async function loadCurrentRecord(entityType, entityId, fallbackItem) {
   if (entityType === 'map') {
     try {
-      const response = await fetch(`/_api/catalogue?id=${encodeURIComponent(entityId)}`, { credentials: 'same-origin' });
+      const response = await fetchCatalogueEntry(entityId);
       if (response.ok) {
         const doc = await response.json();
         const found = (Array.isArray(doc?.maps) ? doc.maps : []).find((/** @type {BrowseItem | null} */ m) => m?.['id'] === entityId);
@@ -624,12 +622,7 @@ export async function submitContributorForm(event) {
   status.textContent = 'Submitting...';
   try {
     const payload = buildContributorPayload(new FormData(els.contributorForm));
-    const response = await fetch('/_api/contributions/submit', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    const response = await submitContribution(payload);
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.ok) {
       // A 422 carries the dry run, which says exactly which field is wrong.
@@ -639,9 +632,10 @@ export async function submitContributorForm(event) {
       throw new Error(detail || data.hint || data.error || `${response.status} ${response.statusText}`);
     }
     const warnings = data.dryRun?.warnings || [];
-    const message = `Submitted for review: ${data.submission?.id || 'pending'}.`
-      + (warnings.length ? ` Note: ${warnings.join(' ')}` : '')
-      + ' Nothing changes on the site until an administrator approves and applies it.';
+    const id = data.submission?.id || 'pending';
+    const message = warnings.length
+      ? `Submitted for review: ${id}. Note: ${warnings.join(' ')} Nothing changes on the site until an administrator approves and applies it.`
+      : `Submitted for review: ${id}. Nothing changes on the site until an administrator approves and applies it.`;
     submission.to('sent');
     show();
     status.textContent = message;
@@ -698,7 +692,7 @@ let contributorSchema = null;
  */
 async function loadContributorSchema() {
   if (contributorSchema) return contributorSchema;
-  const response = await fetch('/_api/contributions/schema', { credentials: 'same-origin' });
+  const response = await fetchContributionSchema();
   if (!response.ok) throw new Error('Could not load the list of editable fields.');
   contributorSchema = await response.json();
   return /** @type {ContributorSchema} */ (contributorSchema);

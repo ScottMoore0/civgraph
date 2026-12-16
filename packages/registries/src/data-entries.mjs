@@ -24,8 +24,12 @@ import path from 'node:path';
 export const PARTS_DIR = 'data/database/data-entries';
 export const JOINED_FILE = 'data/database/data-entries.json';
 
-/** The parts in the order they are joined; a part not named here follows, by name. */
-const PART_ORDER = ['existing', 'ni', 'roi', 'beyond'];
+/**
+ * The parts in the order they are joined: the first statistics, each jurisdiction's census part (the
+ * jurisdictions registry's order), the statistics beyond the census; a part not named here follows, by name.
+ * @param {string} root
+ */
+const partOrder = (root) => ['existing', .../** @type {import('@civgraph/types').JurisdictionsRegistry} */ (JSON.parse(readFileSync(path.join(root, 'data/registries/jurisdictions.json'), 'utf8'))).jurisdictions.map((j) => j.id), 'beyond'];
 
 /**
  * The part files, repository-relative, in the order they are joined.
@@ -33,7 +37,8 @@ const PART_ORDER = ['existing', 'ni', 'roi', 'beyond'];
  * @returns {string[]}
  */
 export function partFiles(root) {
-  const rank = (/** @type {string} */ part) => (PART_ORDER.includes(part) ? PART_ORDER.indexOf(part) : PART_ORDER.length);
+  const order = partOrder(root);
+  const rank = (/** @type {string} */ part) => (order.includes(part) ? order.indexOf(part) : order.length);
   return readdirSync(path.join(root, PARTS_DIR)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
     .sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1))
     .map((part) => `${PARTS_DIR}/${part}.json`);

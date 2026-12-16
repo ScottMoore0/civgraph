@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  buildReview, CURRENT_MARK, hasClassColumn, isCode, LIST_HEADER, looksLikeUi, parseTriage, placeholderShape, REVIEW_FILE, reviewText, TODO_CLASSES, todoCount, unkeyed, withoutGenerated
+  buildReview, CURRENT_MARK, hasClassColumn, htmlStrings, isCode, LIST_HEADER, looksLikeUi, parseTriage, phraseMarkers, placeholderShape, REVIEW_FILE, reviewText, TODO_CLASSES, todoCount, unkeyed, withoutGenerated
 } from '../../scripts/i18n/extract-ui-strings.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -48,8 +48,17 @@ test('the scan drops code, CSS and selectors but keeps text and templates of tex
   for (const text of ['Show labels as printed', 'all contests', '(teller)', ', found by', 'Catalogue note:', 'Loaded division {x}.', 'Search {x} PRONI records - title, reference, or dates…']) {
     assert.equal(looksLikeUi(text), true, text);
   }
+  assert.equal(looksLikeUi('<1>provided by</1> <2></2>'), true, 'a phrase is judged without its markers');
   assert.equal(looksLikeUi('{x}px'), false);
   assert.equal(isCode('No votes match.'), false);
+});
+
+test('an element marked data-i18n-phrase is one string, its child elements numbered markers', () => {
+  assert.equal(phraseMarkers('provided by <a href="/">\n  Civgraph</a>'), 'provided by <1>Civgraph</1>');
+  assert.equal(phraseMarkers('<span>by</span>\n<img src="x.svg" alt="Civgraph">\n<span>using <b>PRONI</b> data</span>'), '<1>by</1> <2></2> <3>using PRONI data</3>');
+  assert.deepEqual(htmlStrings('<p data-i18n-phrase>Source: <a href="#" title="The page">{x}</a>.</p><p>Other text</p>'),
+    ['Source: <1>{x}</1>.', 'Other text', 'The page'], 'its pieces are not listed apart; its attributes are');
+  assert.equal(placeholderShape('Source: <1>{name}</1>.'), 'Source: <1>{x}</1>.');
 });
 
 test('a pattern counts as a key for the template of its shape; names are not interface text', () => {

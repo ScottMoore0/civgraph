@@ -4,7 +4,7 @@
  * The vocabularies are read from the registries (data/registries/): party names and their
  * abbreviations, council ids, body slugs and names, body types, the states and spellings of the
  * status machines the config names (the domain ones: generic words such as held or partial are
- * left out), layer types, and the election types registry's voting systems and kinds of election
+ * left out), layer types, the jurisdictions' ids and names, and the election types registry's voting systems and kinds of election
  * (REG-2); config/architecture.json adds the candidate outcomes until a registry holds them. A literal is an array of
  * strings, the key set of an object, the first column of a table (`new Map([[k, v], ...])` or an
  * array of rows), a `switch`'s case labels, or a regular expression's alternation. Two values
@@ -22,7 +22,7 @@ const norm = (/** @type {unknown} */ v) => String(v).trim().toLowerCase().replac
 
 /**
  * The vocabularies: value -> its category. Values shorter than three characters are left out.
- * @param {{ parties?: { abbreviations?: Array<unknown[] | { abbreviation?: unknown, fullName?: unknown, spellings?: unknown }> } | undefined, councils?: { councils?: Array<Record<string, unknown>>, types?: Record<string, unknown> } | undefined, statuses?: { machines?: Record<string, Record<string, unknown>> } | undefined, statusMachines?: string[] | undefined, layerTypes?: { types?: Record<string, unknown> } | undefined, electionTypes?: { votingSystems?: Record<string, unknown>, electionKinds?: Record<string, unknown> } | undefined, extra?: Record<string, string[]> }} registries
+ * @param {{ parties?: { abbreviations?: Array<unknown[] | { abbreviation?: unknown, fullName?: unknown, spellings?: unknown }> } | undefined, councils?: { councils?: Array<Record<string, unknown>>, types?: Record<string, unknown> } | undefined, statuses?: { machines?: Record<string, Record<string, unknown>> } | undefined, statusMachines?: string[] | undefined, layerTypes?: { types?: Record<string, unknown> } | undefined, electionTypes?: { votingSystems?: Record<string, unknown>, electionKinds?: Record<string, unknown> } | undefined, jurisdictions?: { jurisdictions?: Array<Record<string, unknown>> } | undefined, extra?: Record<string, string[]> }} registries
  * @returns {Map<string, string>}
  */
 export function buildVocabulary(registries) {
@@ -48,6 +48,7 @@ export function buildVocabulary(registries) {
   for (const type of Object.keys(registries.layerTypes?.types || {})) add(type, 'layer type');
   for (const system of Object.keys(registries.electionTypes?.votingSystems || {})) add(system, 'voting system');
   for (const kind of Object.keys(registries.electionTypes?.electionKinds || {})) add(kind, 'election kind');
+  for (const jurisdiction of registries.jurisdictions?.jurisdictions || []) for (const key of ['id', 'name']) if (typeof jurisdiction[key] === 'string') add(jurisdiction[key], 'jurisdiction');
   for (const [category, values] of Object.entries(registries.extra || {})) for (const v of values) add(v, category);
   return vocab;
 }
@@ -65,6 +66,7 @@ function loadVocabulary(ctx) {
     statusMachines: cfg.statusMachines,
     layerTypes: read('data/registries/layer-types.json'),
     electionTypes: read('data/registries/election-types.json'),
+    jurisdictions: read('data/registries/jurisdictions.json'),
     extra: Object.fromEntries(Object.entries(cfg.extraVocabulary || {}).filter(([k]) => k !== '//')),
   });
 }

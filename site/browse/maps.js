@@ -114,7 +114,7 @@ export async function renderMapFeaturesTable(item, entityId) {
   let related;
   try {
     related = entityId ? await loadGraphRelatedForEntity(entityId) : null;
-  } catch (error) {
+  } catch {
     related = null;
   }
   const features = normalizeArray(related?.reverse).filter((row) =>
@@ -124,7 +124,7 @@ export async function renderMapFeaturesTable(item, entityId) {
   let meta = null;
   try {
     meta = await loadJson(`${MAP_FEATURES_BASE}/${encodeURIComponent(item['id'])}/meta.json`);
-  } catch (error) {
+  } catch {
     meta = null;
   }
   if (meta && meta.total) {
@@ -145,7 +145,7 @@ export async function renderMapFeaturesTable(item, entityId) {
         attrs[statement.propertyLabel || statement.propertyId] = graphStatementValueText(statement);
       }
       return attrs;
-    } catch (error) {
+    } catch {
       return {};
     }
   }));
@@ -189,7 +189,7 @@ async function renderMapFeaturesFromShards(mapId, meta, graphFeatures) {
   let firstPage;
   try {
     firstPage = await loadJson(`${base}/0.json`);
-  } catch (error) {
+  } catch {
     return '';
   }
   /** @type {Record<string, Json>} */
@@ -246,7 +246,7 @@ export async function handleFeatureLoadMore(button) {
   let page;
   try {
     page = await loadJson(`${ctx.base}/${ctx.nextPage}.json`);
-  } catch (error) {
+  } catch {
     button.disabled = false;
     return;
   }
@@ -493,7 +493,9 @@ async function renderFeatureGroupDetail(item) {
   }
   const allFeatures = featureData?.features || item['sampleFeatures'] || [];
   const features = filterItems(allFeatures, state.query).slice(0, 500);
-  const mapLink = item['mapSlug'] ? `<a href="#/maps/${encodeURIComponent(item['mapSlug'])}" data-browse-link>map's record</a>` : 'map';
+  const noFeatures = item['mapSlug']
+    ? `<p class="browse-note" data-i18n-phrase>The feature list for this map is not available here. The <a href="#/maps/${encodeURIComponent(item['mapSlug'])}" data-browse-link>map's record</a> has its full features table.</p>`
+    : '<p class="browse-note">The feature list for this map is not available here. The map has its full features table.</p>';
   const related = item['relatedElections'] || [];
   return `
     <div class="browse-detail">
@@ -525,7 +527,7 @@ async function renderFeatureGroupDetail(item) {
           escapeHtml(feature.name || feature.label || 'Unnamed feature'),
           escapeHtml(Array.isArray(feature.bbox) ? feature.bbox.map((/** @type {Json} */ value) => Number(value).toFixed(5)).join(', ') : '')
         ]))
-        : `<section class="browse-detail__panel"><h2>Features</h2><p class="browse-note">The feature list for this map is not available here. The ${mapLink} has its full features table.</p></section>`}
+        : `<section class="browse-detail__panel"><h2>Features</h2>${noFeatures}</section>`}
       ${allFeatures.length > 500 ? `<p class="browse-description">Showing the first 500 of ${formatNumber(allFeatures.length)} features. Use search to narrow the list.</p>` : ''}
       ${renderTechnicalPanel('features', item)}
     </div>
