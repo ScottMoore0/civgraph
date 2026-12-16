@@ -184,6 +184,29 @@ Both also show why `status` matters. NIUP's last candidacy is 2003-11-26, more t
 years before it dissolved; the UKUP's is 2007-03-07, eighteen months before. The derived
 `lastYear` would have reported those parties as ending in 2003 and 2007.
 
+## Subsidiaries (15 Dec 2026)
+
+`subsidiaryOf` says a party is, or was, a subsidiary of another: its region, section or
+affiliate. It is stored once, on the subsidiary, and may name several parties:
+
+```json
+"subsidiaryOf": [{ "party": "green-ie", "from": "2006", "citations": [...] }]
+```
+
+- `from` and the optional `until` are as precise as the source (`2006`, `2006-12`, `2006-12-04`).
+- The parent's subsidiaries are derived, never stored: `subsidiariesOf` in
+  `packages/registries/src/parties.mjs` (`parentPartiesOf` reads the stored way).
+- The parties check (`subsidiaryErrors`) refuses an unknown party, a label that is no party, a
+  self-link, a cycle, an end before the beginning, dates outside either party's life, the same
+  relation twice for one time, and a missing citation.
+- Party pages show "Subsidiary of" and "Subsidiaries". The API's party profile has `subsidiaryOf`
+  and `subsidiaries`. The graph has `subsidiary-of` and `has-subsidiary`.
+- Where one Browse page holds both parties, the page lists the relation once, under
+  "Subsidiaries", without a link to itself. The two Green parties share `/browse/parties/green`.
+
+It is used only for the Green Party in Northern Ireland, a subsidiary of the Green Party
+(Ireland) from 2006. Other parties need the owner's approval.
+
 ## Dates that are what their source records (29 Nov 2026)
 
 A founding or end date shows exactly the event its source records, as a `party-events.json`

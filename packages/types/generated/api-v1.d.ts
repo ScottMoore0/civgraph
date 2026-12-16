@@ -1146,6 +1146,32 @@ export interface PartiesProfileAnswer {
   schemaVersion: number;
   slug: string;
   title: string;
+  subsidiaryOf?: {
+    partyId: string;
+    slug?: string;
+    title: string;
+    from: string;
+    until?: string;
+    citations: {
+      title: string;
+      url?: string;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  }[];
+  subsidiaries?: {
+    partyId: string;
+    slug?: string;
+    title: string;
+    from: string;
+    until?: string;
+    citations: {
+      title: string;
+      url?: string;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  }[];
   [key: string]: unknown;
 }
 

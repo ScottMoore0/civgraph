@@ -110,6 +110,7 @@ export const REGISTRIES = {
   },
   parties: {
     schema: 'packages/registries/schemas/parties.schema.json',
+    schemas: ['data/schemas/citation.schema.json'],
     load: (root) => assembleParties((rel) => readJson(root, rel), /** @type {{ [field: string]: unknown }} */ (readJson(root, 'data/registries/parties.json'))),
     check: (data) => checkParties(/** @type {PartiesRegistry} */ (data))
   },

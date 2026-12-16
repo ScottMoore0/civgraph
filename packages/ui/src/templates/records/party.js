@@ -15,7 +15,7 @@ import {
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
-import { leadingYear, partyDateQualifier, partyDateValue, partyTimelineFacts } from './page-facts.js';
+import { leadingYear, partyDateQualifier, partyDateValue, partyPeriodText, partyTimelineFacts } from './page-facts.js';
 
 /**
  * The party_cards.detail fields this page reads (details/parties/<slug>.json `item`; every one
@@ -35,6 +35,7 @@ import { leadingYear, partyDateQualifier, partyDateValue, partyTimelineFacts } f
  * @typedef {{ date?: string, precision?: string, kind?: string, name?: string, citations?: ProfileCitation[] }} ProfileDate
  * @typedef {{ date?: string, precision?: string, kind?: string, name?: string, text?: string, electionKey?: string, electionTitle?: string, related?: { slug?: string, title?: string, relation?: string }[], citations?: ProfileCitation[] }} ProfileEvent
  * @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string }} ProfileRelation
+ * @typedef {{ partyId?: string, slug?: string, title?: string, from?: string, until?: string, citations?: ProfileCitation[] }} ProfileSubsidiary
  * @typedef {{ office?: string, officeSlug?: string, personSlug?: string, name?: string, start?: string, end?: string,
  *   held?: string, citations?: ProfileCitation[] }} ProfileOfficer
  * @typedef {{ name?: string, qid?: string, personSlug?: string, start?: string, end?: string, office?: string }} ProfileLeader
@@ -46,6 +47,8 @@ import { leadingYear, partyDateQualifier, partyDateValue, partyTimelineFacts } f
  * @property {ProfileDate} [dissolved]
  * @property {ProfileDate} [registered]
  * @property {string} [status]
+ * @property {ProfileSubsidiary[]} [subsidiaryOf]  the parties it is or was a subsidiary of
+ * @property {ProfileSubsidiary[]} [subsidiaries]  the inverse
  * @property {{ label?: string, qid?: string }[]} [ideologies]
  * @property {{ label?: string, qid?: string }[]} [alignment]
  * @property {{ qid?: string, retrieved?: string }} [wikidata]
@@ -166,6 +169,11 @@ export function partyBody(record, { canonical, links } = {}) {
   const foundedRefs = citeAll(refs, profile?.founded?.citations);
   const dissolvedRefs = citeAll(refs, profile?.dissolved?.citations);
   const registeredRefs = citeAll(refs, profile?.registered?.citations);
+  // The party it is a subsidiary of and its own subsidiaries, one property each way.
+  const ownership = [
+    { label: 'Subsidiary of', id: 'p-subsidiary-of', list: profile?.subsidiaryOf || [] },
+    { label: 'Subsidiaries', id: 'p-subsidiaries', list: profile?.subsidiaries || [] },
+  ].map((o) => ({ ...o, list: o.list.map((p) => ({ ...p, name: p.slug ? link(recordPagePath('parties', p.slug), p.title || p.slug) : p.title || '', refs: citeAll(refs, p.citations) })) }));
   const ideologies = (profile?.ideologies || []).filter((i) => i.label);
   const alignment = (profile?.alignment || []).filter((i) => i.label);
   const wdRefs = ideologies.length || alignment.length ? [wikidataRef()] : [];
@@ -189,6 +197,7 @@ export function partyBody(record, { canonical, links } = {}) {
       { label: 'Registered', value: profileDateText(profile?.registered), refs: registeredRefs },
       { label: 'Dissolved', value: profileDateWithEvent(profile?.dissolved), refs: dissolvedRefs, key: true },
       { label: 'Status', value: profile?.status || '' },
+      ...ownership.map((o) => ({ label: o.label, value: join(o.list.map((p) => html`${p.name} <small>${partyPeriodText(p, dateText)}</small>${refMarks(p.refs)}`), ', ') })),
       { label: 'Ideology', value: ideologies.map((i) => i.label).join(', '), refs: wdRefs },
       { label: 'Alignment', value: alignment.map((i) => i.label).join(', '), refs: wdRefs },
       { label: 'Years', value: yearSpan(record.firstYear, record.lastYear) },
@@ -348,6 +357,11 @@ export function partyBody(record, { canonical, links } = {}) {
     groups: [
       { property: 'inception', id: 'p-founded', values: profile?.founded?.date ? [{ value: profileDateText(profile.founded), refs: foundedRefs }] : [] },
       { property: 'dissolved', id: 'p-dissolved', values: profile?.dissolved?.date ? [{ value: profileDateText(profile.dissolved), refs: dissolvedRefs }] : [] },
+      ...ownership.map((o) => ({
+        property: o.label.toLowerCase(),
+        id: o.id,
+        values: o.list.map((p) => ({ value: p.name, qualifiers: [{ label: 'start time', value: p.from ? dateText(p.from) : '' }, { label: 'end time', value: p.until ? dateText(p.until) : '' }], refs: p.refs })),
+      })),
       { property: 'political ideology', id: 'p-ideology', values: ideologies.map((i) => ({ value: i.qid ? link(wikidataUrl(i.qid), i.label || i.qid) : i.label || '', refs: wdRefs })) },
       { property: 'political alignment', id: 'p-alignment', values: alignment.map((i) => ({ value: i.qid ? link(wikidataUrl(i.qid), i.label || i.qid) : i.label || '', refs: wdRefs })) },
       {

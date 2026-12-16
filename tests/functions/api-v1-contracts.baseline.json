@@ -4309,6 +4309,98 @@
             },
             "title": {
               "type": "string"
+            },
+            "subsidiaryOf": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "partyId": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "until": {
+                    "type": "string"
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "partyId",
+                  "title",
+                  "from",
+                  "citations"
+                ]
+              }
+            },
+            "subsidiaries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "partyId": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "until": {
+                    "type": "string"
+                  },
+                  "citations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "partyId",
+                  "title",
+                  "from",
+                  "citations"
+                ]
+              }
             }
           },
           "required": [

@@ -1,13 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { slugify } from '../../lib/graph-entity-id.mjs';
 import { OUTPUT_DIR, REGISTRY_DIR, GENERATED_AT, ENTITY_SHARD_SIZE, STATEMENT_SHARD_SIZE, COMPACT_REFERENCE_LIMIT } from './semantic-graph/context.mjs';
 import { compactObject, sortObjectByKey, compareById, compareStatements, normalizeArray, requireArray, truncateText, searchHintList } from './semantic-graph/records.mjs';
 import { writeLookupIndex, writtenOutputs, keptUnchanged, resetOutputDirectory, removeUnwrittenOutputs, readJson, writeJson } from './semantic-graph/output.mjs';
 import { entities, statements, browseRecordToEntity, addNameStatementsForEntities, addEntity, loadContestProvenance, addSyntheticSource } from './semantic-graph/store.mjs';
-import { inputStamps, loadBrowseItems, loadSourceRecordsWithDetails, loadRegisterInterestRecords } from './semantic-graph/inputs.mjs';
+import { inputStamps, loadBrowseItems, loadPartyNames, loadSourceRecordsWithDetails, loadRegisterInterestRecords } from './semantic-graph/inputs.mjs';
 import { buildSourceEntities, buildMapEntities, buildFeatureEntities } from './semantic-graph/maps-sources.mjs';
-import { buildPartyEntities, buildElectionEntities } from './semantic-graph/elections.mjs';
+import { buildPartyEntities, buildPartySubsidiaries, buildElectionEntities } from './semantic-graph/elections.mjs';
 import { buildPersonEntities } from './semantic-graph/persons.mjs';
 import { buildRegisterInterestEntities } from './semantic-graph/register-interests.mjs';
 import { writeEntityAliases, writeIndexParts, writeBrowseRecordToEntity, writeEntitySearchIndex, writeRelatedIndex, buildPublicEntityIdSet, writeSubjectStatementShards, compactValue, compactReference, writeShards } from './semantic-graph/indexes.mjs';
@@ -67,6 +68,7 @@ async function main() {
   buildMapEntities(maps);
   buildFeatureEntities(features);
   buildPartyEntities(parties);
+  buildPartySubsidiaries(loadRegistry('parties').entities.entities, parties, await loadPartyNames());
   buildElectionEntities(elections, browseElectionSource);
   buildPersonEntities(persons, browsePersonSource);
   buildRegisterInterestEntities(registerRecords);

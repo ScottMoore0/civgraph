@@ -7,8 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import {
-  allTenures, compareDatePrefix, councilForInstitution, councilsForInstitution, institutionsById, jurisdictionFits, officesOfInstitution, tenuresOfOffice
+  allTenures, councilForInstitution, councilsForInstitution, institutionsById, jurisdictionFits, officesOfInstitution, tenuresOfOffice
 } from '@civgraph/registries/offices.mjs';
+import { compareDatePrefix } from '@civgraph/registries/dates.mjs';
 import { partiesById } from '@civgraph/registries/parties.mjs';
 import { loadFactsModel, schemaErrors } from '../../scripts/lib/facts-model.mjs';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';

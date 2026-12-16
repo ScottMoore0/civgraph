@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import {
-  abbreviationIndex, entityAliasStrings, labelFoldIndex, labelInterpretationRules, partiesById, partyInfoFrom,
-  partyLabelKey, retiredPartySlugs
+  abbreviationIndex, entityAliasStrings, labelFoldIndex, labelInterpretationRules, parentPartiesOf, partiesById, partyInfoFrom,
+  partyLabelKey, retiredPartySlugs, subsidiariesOf
 } from '@civgraph/registries/parties.mjs';
 import { isNonParty, partyInfo } from '@civgraph/core/party-names.mjs';
 import { createPartyLabelInterpreter } from '../../scripts/lib/party-label-interpretations.mjs';
@@ -94,4 +94,45 @@ test('parties: the checks reject cross-file contradictions', () => {
   const shape = clone();
   shape.entities.entities[0].colour = 'red';
   assert.ok(registryErrors('parties', shape).some((e) => /colour/.test(e)));
+});
+
+test('parties: a subsidiary is stored once, on the subsidiary, and its parent\'s subsidiaries are derived (owner, 15 Dec 2026)', () => {
+  const stored = registry.entities.entities.filter((e) => e.subsidiaryOf).map((e) => e.id);
+  assert.deepEqual(stored, ['green-party-ni'], 'used only for the Green Party in Northern Ireland until the owner says otherwise');
+  const [up] = parentPartiesOf(registry, 'green-party-ni');
+  assert.deepEqual([up.party, up.from, up.until], ['green-ie', '2006', undefined]);
+  assert.ok(up.citations.length >= 2);
+  assert.deepEqual(subsidiariesOf(registry, 'green-ie'), [{ ...up, party: 'green-party-ni' }]);
+  assert.deepEqual(subsidiariesOf(registry, 'green-party-ni'), []);
+  assert.deepEqual(parentPartiesOf(registry, 'green-ie'), []);
+});
+
+test('parties: a subsidiary relation must name held parties, not itself, make no cycle, be dated sensibly and be cited', () => {
+  const citations = [{ kind: 'web', title: 'A source', url: 'https://example.org/' }];
+  const errorsWith = (/** @type {Record<string, unknown[]>} */ relations) => {
+    const r = clone();
+    for (const [id, subsidiaryOf] of Object.entries(relations)) partiesById(r).get(id).subsidiaryOf = subsidiaryOf;
+    return registryErrors('parties', r);
+  };
+  const one = (/** @type {Record<string, unknown>} */ s) => ({ 'green-party-ni': [{ party: 'green-ie', from: '2006', citations, ...s }] });
+  assert.deepEqual(errorsWith(one({})), []);
+  assert.deepEqual(errorsWith(one({ until: '2010-05' })), []);
+  // several subsidiaries of one party
+  const several = clone();
+  for (const id of ['alliance', 'sdlp']) partiesById(several).get(id).subsidiaryOf = [{ party: 'green-ie', from: '2008', citations }];
+  assert.deepEqual(subsidiariesOf(several, 'green-ie').map((s) => s.party), ['green-party-ni', 'alliance', 'sdlp']);
+  for (const [relations, message] of /** @type {[Record<string, unknown[]>, RegExp][]} */ ([
+    [one({ party: 'no-such-party' }), /unknown entity no-such-party/],
+    [one({ party: 'green-party-ni' }), /not its own subsidiary/],
+    [{ ...one({}), 'green-ie': [{ party: 'green-party-ni', from: '2007', citations }] }, /is a cycle/],
+    [{ ...one({}), 'green-ie': [{ party: 'alliance', from: '2007', citations }], alliance: [{ party: 'green-party-ni', from: '2007', citations }] }, /alliance\.subsidiaryOf is a cycle/],
+    [one({ until: '2005' }), /ends before it begins/],
+    [one({ from: '1989' }), /begins before green-party-ni was founded \(1990-02-12\)/],
+    [{ niup: [{ party: 'green-ie', from: '2006', until: '2009', citations }] }, /outlasts niup \(2008-03-10\)/],
+    [one({ party: 'ind' }), /ind is of type independent-label/],
+    [one({ from: 'about 2006' }), /subsidiaryOf/],
+    [one({ citations: undefined }), /citations/],
+    [one({ citations: [] }), /citation/],
+    [{ 'green-party-ni': [{ party: 'green-ie', from: '2006', citations }, { party: 'green-ie', from: '2010', citations }] }, /overlaps the same relation from 2010/],
+  ])) assert.ok(errorsWith(relations).some((e) => message.test(e)), `${message}: ${errorsWith(relations).join(' | ')}`);
 });

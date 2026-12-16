@@ -280,6 +280,13 @@ export interface Entity {
   splitFrom?: Id;
   successor?: Id;
   predecessor?: Id;
+  /** The party or parties this one is a subsidiary of (its region, section or affiliate), each period dated and cited (owner, 15 Dec 2026). Stored once, on the subsidiary; the parent's subsidiaries are derived (subsidiariesOf in packages/registries/src/parties.mjs). A date is as precise as its source: YYYY, YYYY-MM or YYYY-MM-DD; without until, it still holds. */
+  subsidiaryOf?: {
+    party: Id;
+    from: Date;
+    until?: Date;
+    citations: import('../facts/citation.js').CitationDocument[];
+  }[];
   formerIds?: Id[];
   nameHistory?: {
     name: unknown;

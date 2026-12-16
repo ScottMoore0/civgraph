@@ -63,6 +63,9 @@ const RELATIVE = obj({ relation: str, name: str, slug: str, personId: str, sourc
 const PORTRAIT = obj({ file: str, width: num, height: num, listWidth: num, listHeight: num, author: str, licence: str, licenceUrl: str, source: str }, ['file', 'width', 'height', 'licence', 'source']);
 const PERSON = obj({ id: str, slug: str, type: str, title: str, name: str, browseUrl: str, parties: arr(), elections: arr(PERSON_ELECTION), notes: arr(obj({ kind: str, text: str })), firstYear: num, lastYear: num, bodies: arr(str), relatives: arr(RELATIVE), portrait: PORTRAIT }, ['id', 'slug', 'type', 'title', 'name', 'browseUrl']);
 const PARTY = obj({ id: str, slug: str, type: str, title: str, colour: str, browseUrl: str, knownAliases: arr(str) }, ['id', 'slug', 'type', 'title', 'colour', 'browseUrl']);
+// A party another is a subsidiary of, or its subsidiary (16 Dec 2026): its registry id and name, from when (YYYY, YYYY-MM or
+// YYYY-MM-DD), until when where it ended, and the sources; slug where it has a page of its own.
+const PARTY_RELATION = obj({ partyId: str, slug: str, title: str, from: str, until: str, citations: arr(obj({ title: str, url: str }, ['title'])) }, ['partyId', 'title', 'from', 'citations']);
 const SOURCE = obj({ id: str, slug: str, type: str, title: str, browseUrl: str });
 const REGISTER_ENTRY = obj({ id: str, slug: str, type: str, title: str, memberName: str });
 const VOTES_PERSON = obj({ schemaVersion: num, personId: num, terms: arr(), divisions: arr() });
@@ -341,7 +344,7 @@ export const CONTRACTS = Object.freeze({
     variants: [
       v('names', { view: 'names' }, 'Ballot label -> party slug', obj({ schemaVersion: num, items: dict(str) })),
       v('folds', { view: 'folds' }, 'The curated ballot-label folds', obj({ schemaVersion: num, total: num, folds: arr() })),
-      v('profile', { slug: '*', view: 'profile' }, 'One party\'s profile', obj({ schemaVersion: num, slug: str, title: str })),
+      v('profile', { slug: '*', view: 'profile' }, 'One party\'s profile', obj({ schemaVersion: num, slug: str, title: str, subsidiaryOf: arr(PARTY_RELATION), subsidiaries: arr(PARTY_RELATION) }, ['schemaVersion', 'slug', 'title'])),
       v('members', { slug: '*', view: 'members' }, 'The people who stood for one party, a page at a time (limit, offset), each with the fields of their election rows the party page reads',
         obj({ schemaVersion: num, slug: str, names: arr(str), total: num, count: num, limit: num, offset: num, columns: arr(str),
           dictionaries: obj({ key: arr(str), constituency: arr(str), party: arr(str), status: arr(str) }), members: arr(arr()) })),

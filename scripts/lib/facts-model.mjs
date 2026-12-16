@@ -374,7 +374,7 @@ export function normalizeLabel(value) {
  * keys parties by label, the registry by identity, and the two coincide for most parties
  * (uup, alliance, fianna-fail); otherwise the registry entity's name and aliases are looked up
  * in party-names.json (label -> slug), as a candidacy's label is.
- * @param {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[] }[]} registryEntities
+ * @param {{ id: string, name?: string, shortName?: string | null, aliases?: (string | { string?: string } | null)[] }[]} registryEntities
  *   party_registry.json entities
  * @param {Record<string, string>} partyNames  party-names.json: folded label -> Browse slug
  * @param {Set<string>} browseSlugs

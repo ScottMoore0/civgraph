@@ -112,7 +112,11 @@ export const PROP = {
   dateOfBirth: 'cg:property:date-of-birth',
   dateOfDeath: 'cg:property:date-of-death',
   seatHeld: 'cg:property:seat-held',
-  sameAs: 'cg:property:same-as'
+  sameAs: 'cg:property:same-as',
+  subsidiaryOf: 'cg:property:subsidiary-of',
+  hasSubsidiary: 'cg:property:has-subsidiary',
+  startTime: 'cg:property:start-time',
+  endTime: 'cg:property:end-time'
 };
 
 // Parent-card values that correspond to an elected body, mapped (by slug key)

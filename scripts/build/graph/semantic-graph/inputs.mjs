@@ -36,6 +36,11 @@ export async function loadBrowseItems(fileName) {
   return Array.isArray(data) ? data : requireArray(data.items || [], fileName);
 }
 
+/** Ballot label -> Browse party slug (party-names.json). @returns {Promise<Record<string, string>>} */
+export async function loadPartyNames() {
+  return (await readJson(path.join(BROWSE_DIR, 'party-names.json'))).items || {};
+}
+
 async function loadSourceIndexItems() {
   const index = await readJson(path.join(BROWSE_DIR, 'sources.json'));
   if (index.indexLayout === 'sharded' && Array.isArray(index.shards)) {

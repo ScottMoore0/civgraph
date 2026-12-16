@@ -11,6 +11,8 @@
  * which is handed a reader.
  */
 
+import { compareDatePrefix } from './dates.mjs';
+
 /** @typedef {import('@civgraph/types').PartiesRegistry} PartiesRegistry */
 /** @typedef {import('@civgraph/types').PartiesRegistryTypes.Entity} PartyEntity */
 /** @typedef {{ abbreviation: string, fullName: string }} PartyAbbreviation */
@@ -87,6 +89,100 @@ export function partiesById(registry) {
 }
 
 /**
+ * One party another is a subsidiary of: from when and, where it ended, until when, cited.
+ * @typedef {NonNullable<PartyEntity['subsidiaryOf']>[number]} SubsidiaryOf
+ */
+
+/** @param {SubsidiaryOf} a @param {SubsidiaryOf} b */
+const earliestFirst = (a, b) => a.from.localeCompare(b.from) || a.party.localeCompare(b.party);
+
+/**
+ * The parties a party is or was a subsidiary of, as its own entry states them, earliest first.
+ * @param {Pick<PartiesRegistry, 'entities'>} registry
+ * @param {string} id
+ * @returns {SubsidiaryOf[]}
+ */
+export function parentPartiesOf(registry, id) {
+  return [...(registry.entities.entities.find((e) => e.id === id)?.subsidiaryOf || [])].sort(earliestFirst);
+}
+
+/**
+ * The inverse, derived and stored nowhere: the parties that are or were subsidiaries of a party, each
+ * with the dates and citations its own entry gives, earliest first.
+ * @param {Pick<PartiesRegistry, 'entities'>} registry
+ * @param {string} id
+ * @returns {SubsidiaryOf[]}  `party` is the subsidiary's id
+ */
+export function subsidiariesOf(registry, id) {
+  return registry.entities.entities
+    .flatMap((e) => (e.subsidiaryOf || []).filter((s) => s.party === id).map((s) => ({ ...s, party: e.id })))
+    .sort(earliestFirst);
+}
+
+/**
+ * A party's founding and end as far as their precision goes; a window that only matches candidacies
+ * (matchingWindowOnly) is neither.
+ * @param {PartyEntity} e
+ */
+function partyLife(e) {
+  const cut = (/** @type {string | null | undefined} */ date, /** @type {string | null | undefined} */ precision) =>
+    (date && !e.matchingWindowOnly ? date.slice(0, precision === 'year' ? 4 : precision === 'month' ? 7 : 10) : null);
+  return { from: cut(e.founded, e.foundedPrecision), until: cut(e.dissolved, e.dissolvedPrecision) };
+}
+
+/**
+ * Whether the parents of a party lead back to it.
+ * @param {Map<string, PartyEntity>} byId
+ * @param {string} id
+ */
+function isOwnAncestor(byId, id) {
+  const parents = (/** @type {string} */ p) => (byId.get(p)?.subsidiaryOf || []).map((s) => s.party);
+  const seen = new Set();
+  const queue = parents(id).filter((p) => p !== id); // a self-link is an error of its own
+  for (let p = queue.shift(); p !== undefined; p = queue.shift()) {
+    if (p === id) return true;
+    if (!seen.has(p)) { seen.add(p); queue.push(...parents(p)); }
+  }
+  return false;
+}
+
+/**
+ * The rules on `subsidiaryOf`: both are parties the registry holds, none is its own subsidiary nor,
+ * through others, its own parent; a relation ends no earlier than it begins, falls within both
+ * parties' lives where the registry dates them, is given once for one time, and is cited.
+ * @param {Pick<PartiesRegistry, 'entities'>} registry
+ * @returns {string[]} errors
+ */
+export function subsidiaryErrors(registry) {
+  /** @type {string[]} */
+  const errors = [];
+  const byId = partiesById(registry);
+  for (const e of registry.entities.entities) {
+    const relations = e.subsidiaryOf || [];
+    relations.forEach((s, i) => {
+      const at = `entities: ${e.id}.subsidiaryOf ${s.party} from ${s.from}`;
+      const parent = byId.get(s.party);
+      if (!parent) errors.push(`${at} names unknown entity ${s.party}`);
+      if (parent === e) { errors.push(`${at}: a party is not its own subsidiary`); return; }
+      if (!s.citations?.length) errors.push(`${at} has no citation`);
+      if (s.until && compareDatePrefix(s.until, s.from) < 0) errors.push(`${at} ends before it begins (${s.until})`);
+      for (const p of parent ? [e, parent] : [e]) {
+        const life = partyLife(p);
+        if (p.type !== 'party') errors.push(`${at}: ${p.id} is of type ${p.type}, not a party`);
+        if (life.from && compareDatePrefix(s.from, life.from) < 0) errors.push(`${at} begins before ${p.id} was founded (${life.from})`);
+        if (life.until && compareDatePrefix(s.until || s.from, life.until) > 0) errors.push(`${at} outlasts ${p.id} (${life.until})`);
+      }
+      for (const o of relations.slice(i + 1)) {
+        const apart = (s.until && compareDatePrefix(o.from, s.until) >= 0) || (o.until && compareDatePrefix(s.from, o.until) >= 0);
+        if (o.party === s.party && !apart) errors.push(`${at} overlaps the same relation from ${o.from}`);
+      }
+    });
+    if (isOwnAncestor(byId, e.id)) errors.push(`entities: ${e.id}.subsidiaryOf is a cycle: its parents lead back to it`);
+  }
+  return errors;
+}
+
+/**
  * Every alias string of an entity (corrupted spellings included).
  * @param {Pick<PartyEntity, 'aliases'>} entity
  * @returns {string[]}
@@ -150,6 +246,7 @@ export function checkParties(registry) {
     }
     for (const old of e.formerIds || []) if (ids.has(old)) errors.push(`entities: ${e.id}.formerIds ${old} is still a live id`);
   }
+  errors.push(...subsidiaryErrors(registry));
   const byId = partiesById(registry);
   for (const p of registry.lifespans.parties) {
     const e = byId.get(p.id);

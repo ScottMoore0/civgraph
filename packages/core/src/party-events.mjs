@@ -90,6 +90,18 @@ export function partyDateQualifier(d) {
   return words ? `${words}, as ${name}` : `as ${name}`;
 }
 
+/**
+ * When one party was another's subsidiary, in words: "from 2006", "from 2006 to May 2010" (patterns
+ * keyed in patterns.txt).
+ * @param {{ from?: string, until?: string }} relation
+ * @param {(date: string) => string} dateWords  the page's date format
+ * @returns {string}
+ */
+export function partyPeriodText({ from, until }, dateWords) {
+  if (!from) return '';
+  return until ? `from ${dateWords(from)} to ${dateWords(until)}` : `from ${dateWords(from)}`;
+}
+
 /** The build's sentence for an election event, whose title the fact links. */
 const RECORDS_EVENT_TEXT = /^(?:First|Latest) contest in Civgraph['’]s records: (.+?)\.?$/;
 

@@ -14,7 +14,8 @@
  *   data/browse/person-shards/*.json                        every candidacy: contests,
  *                                                            candidates and members
  *   data/browse/party-names.json                            ballot-paper label -> party
- *   data/elections/parties/party_registry.json              curated dates (owner-supplied)
+ *   data/elections/parties/party_registry.json              curated dates (owner-supplied), and which party
+ *                                                            is a subsidiary of which
  *   data/elections/parties/party-lineage.json               cited founding/split/rename events
  *   data/elections/parties/party-wikidata.json              Wikidata (CC0) facts, fetched by
  *                                                            scripts/ingest/wikipedia/fetch-party-wikidata.mjs
@@ -43,6 +44,7 @@ import { browsePartySlugResolver, datedFactEvents, formatSpan, indexFactsModel, 
 import { PARTY_EVENT_LABELS } from '@civgraph/core/party-events.mjs';
 import { isPartyInternalBody } from '../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { parentPartiesOf, subsidiariesOf } from '@civgraph/registries/parties.mjs';
 import { partyCharts } from '@civgraph/registries/election-bodies.mjs';
 import { firstGroup } from '@civgraph/registries/browser/body-groups.mjs';
 
@@ -120,6 +122,11 @@ const CONTEST_KINDS = { 'first-contested': 'first-contest', 'last-contested': 'l
  *   persons?: unknown[], citations?: unknown[] | undefined, electionKey?: string | undefined, electionTitle?: string | undefined }} TimelineItem
  */
 /** @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string, source?: string }} Relation */
+/**
+ * A party this one is a subsidiary of, or a subsidiary of it: the registry's `subsidiaryOf`, and its
+ * derived inverse. slug is left out where this same page holds it.
+ * @typedef {import('@civgraph/registries/parties.mjs').SubsidiaryOf} SubsidiaryOf
+ */
 
 /** @type {<T>(rel: string, fallback: T) => T} */
 const readJson = (rel, fallback) => {
@@ -201,6 +208,8 @@ function main() {
     // the key was set on the line before if it was missing
     /** @type {string[]} */ (registryIdsBySlug.get(s)).push(e.id);
   }
+  const partiesRegistry = loadRegistry('parties');
+  const registryName = new Map(partiesRegistry.entities.entities.map((e) => [e.id, e.name]));
   const personById = new Map(persons.map((p) => [String(p.id), p]));
   // A Wikidata leader is linked to the Civgraph person of the same Q-id, when exactly one person
   // record carries it (Browse review C10: the leaders linked only to wikidata.org).
@@ -530,6 +539,19 @@ function main() {
       }
     }
 
+    // The parties it is or was a subsidiary of, and its own subsidiaries. A page can hold several of the
+    // registry's parties (Browse lists every party printed as Green on one page): a relation between two
+    // of them is listed once, under Subsidiaries, with no link to the page it is on.
+    const related = (/** @type {SubsidiaryOf} */ s) => {
+      const target = slugOfParty(s.party);
+      return compact({
+        partyId: s.party, slug: target === slug ? undefined : target, title: registryName.get(s.party), from: s.from, until: s.until,
+        citations: s.citations.map(shortCitation)
+      });
+    };
+    const subsidiaryOf = registryIds.flatMap((id) => parentPartiesOf(partiesRegistry, id)).filter((s) => !registryIds.includes(s.party)).map(related);
+    const subsidiaries = registryIds.flatMap((id) => subsidiariesOf(partiesRegistry, id)).map(related);
+
     // Leaders and officers from the facts model's tenures (each cited), leader first.
     const officerOffices = registryIds.flatMap((id) => factsIndex.officesByParty.get(id) || []);
     const officers = officerOffices.flatMap((office) => (factsIndex.tenuresByOffice.get(office.id) || []).map((t) => compact({
@@ -592,6 +614,8 @@ function main() {
       registered: registered ? compact(registered) : undefined,
       otherFoundingDates,
       status,
+      subsidiaryOf,
+      subsidiaries,
       timeline: timeline.map(compact),
       relations,
       officers,

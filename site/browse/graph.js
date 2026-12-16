@@ -36,6 +36,8 @@ const GRAPH_STATEMENT_PROPERTY_ORDER = [
   'cg:property:contest',
   'cg:property:candidate',
   'cg:property:member-of-political-party',
+  'cg:property:subsidiary-of',
+  'cg:property:has-subsidiary',
   'cg:property:appeared-in-election',
   'cg:property:elected-body',
   'cg:property:political-office',

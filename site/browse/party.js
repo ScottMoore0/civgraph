@@ -2,7 +2,7 @@
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
 import { slugify } from '../pkg/core/src/format.js';
-import { partyDateQualifier, partyDateValue, partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
+import { partyDateQualifier, partyDateValue, partyPeriodText, partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
 import { partyProfileUrl } from './browse-api.js';
 import { state } from './context.js';
 import { loadJson } from './data.js';
@@ -120,6 +120,14 @@ function partyDateFact(d) {
   return `${escapeHtml(formatDate(partyDateValue(d)))}${what ? ` <small>(${escapeHtml(what)})</small>` : ''}${PARTY_SOURCE_LABELS[d['source']] ? ` <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[d['source']])}</small>` : ''}${citationLinks(d['citations'])}`;
 }
 
+/**
+ * The parties a party is a subsidiary of, or its own subsidiaries: each linked, with its dates and references.
+ * @param {Json} list
+ */
+function partySubsidiaryFact(list) {
+  return normalizeArray(list).map((row) => `${partyRecordLink(row.slug, row.title)} <small>${escapeHtml(partyPeriodText(row, formatDate))}</small>${citationLinks(row.citations)}`).join(', ');
+}
+
 /** @param {BrowseItem} item @param {BrowseItem} profile */
 function renderPartyHistoryPanel(item, profile) {
   const relationGroups = ['predecessor', 'successor', 'related'].map((relation) => {
@@ -135,6 +143,8 @@ function renderPartyHistoryPanel(item, profile) {
     ['Other founding date recorded', normalizeArray(profile['otherFoundingDates']).map((row) => `${escapeHtml(formatDate(row.date))} <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[row.source] || '')}</small>${citationLinks(row.citations)}`).join('; ')],
     ['Dissolved', profile['dissolved']?.date ? partyDateFact(profile['dissolved']) : ''],
     ['Status', profile['status'] ? escapeHtml(profile['status'].charAt(0).toUpperCase() + profile['status'].slice(1)) : ''],
+    ['Subsidiary of', partySubsidiaryFact(profile['subsidiaryOf'])],
+    ['Subsidiaries', partySubsidiaryFact(profile['subsidiaries'])],
     ['Ideology', normalizeArray(profile['ideologies']).length ? `${profile['ideologies'].map((/** @type {BrowseItem} */ row) => escapeHtml(row['label'])).join(', ')} <small class="browse-party-source">Wikidata</small>` : ''],
     ['Political position', normalizeArray(profile['alignment']).length ? `${profile['alignment'].map((/** @type {BrowseItem} */ row) => escapeHtml(row['label'])).join(', ')} <small class="browse-party-source">Wikidata</small>` : ''],
     ['Elsewhere', [

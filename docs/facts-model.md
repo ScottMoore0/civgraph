@@ -67,6 +67,7 @@ A leadership or nomination ballot is an ordinary election whose electorate is a 
 - **Party pages** (`scripts/build/build-party-profiles.mjs`):
   - **Leaders and officers** from tenures;
   - party events in the **Timeline**;
+  - **Subsidiary of** and **Subsidiaries**: the parties registry's `subsidiaryOf` and its derived inverse (data/elections/parties/README.md, "Subsidiaries");
   - **Internal contests** with their ballots.
 - **Office pages:** `/browse/offices/<id>` (`scripts/build/build-office-pages.mjs`, `functions/browse/offices/`) lists the holders.
 

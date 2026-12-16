@@ -476,5 +476,5 @@ export function cardReferences(references, cited = []) {
 
 // A party's timeline as dated facts: the one module for both pages (packages/core/src/party-events.mjs).
 export {
-  PARTY_DATE_QUALIFIERS, PARTY_EVENT_LABELS, partyDateQualifier, partyDateValue, partyEventFacts, partyTimelineFacts,
+  PARTY_DATE_QUALIFIERS, PARTY_EVENT_LABELS, partyDateQualifier, partyDateValue, partyEventFacts, partyPeriodText, partyTimelineFacts,
 } from '@civgraph/core/party-events.mjs';
