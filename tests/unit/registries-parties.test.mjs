@@ -98,13 +98,16 @@ test('parties: the checks reject cross-file contradictions', () => {
 
 test('parties: a subsidiary is stored once, on the subsidiary, and its parent\'s subsidiaries are derived (owner, 15 Dec 2026)', () => {
   const stored = registry.entities.entities.filter((e) => e.subsidiaryOf).map((e) => e.id);
-  assert.deepEqual(stored, ['green-party-ni'], 'used only for the Green Party in Northern Ireland until the owner says otherwise');
-  const [up] = parentPartiesOf(registry, 'green-party-ni');
+  assert.deepEqual(stored, [], 'used for no party until the owner says otherwise: the Green Party is one all-island party (16 Dec 2026)');
+  const r = clone();
+  const citations = [{ kind: 'web', title: 'A source', url: 'https://example.org/' }];
+  partiesById(r).get('green-party-ni').subsidiaryOf = [{ party: 'green-ie', from: '2006', citations }];
+  const [up] = parentPartiesOf(r, 'green-party-ni');
   assert.deepEqual([up.party, up.from, up.until], ['green-ie', '2006', undefined]);
-  assert.ok(up.citations.length >= 2);
-  assert.deepEqual(subsidiariesOf(registry, 'green-ie'), [{ ...up, party: 'green-party-ni' }]);
-  assert.deepEqual(subsidiariesOf(registry, 'green-party-ni'), []);
-  assert.deepEqual(parentPartiesOf(registry, 'green-ie'), []);
+  assert.deepEqual(up.citations, citations);
+  assert.deepEqual(subsidiariesOf(r, 'green-ie'), [{ ...up, party: 'green-party-ni' }]);
+  assert.deepEqual(subsidiariesOf(r, 'green-party-ni'), []);
+  assert.deepEqual(parentPartiesOf(r, 'green-ie'), []);
 });
 
 test('parties: a subsidiary relation must name held parties, not itself, make no cycle, be dated sensibly and be cited', () => {
@@ -119,7 +122,7 @@ test('parties: a subsidiary relation must name held parties, not itself, make no
   assert.deepEqual(errorsWith(one({ until: '2010-05' })), []);
   // several subsidiaries of one party
   const several = clone();
-  for (const id of ['alliance', 'sdlp']) partiesById(several).get(id).subsidiaryOf = [{ party: 'green-ie', from: '2008', citations }];
+  for (const id of ['green-party-ni', 'alliance', 'sdlp']) partiesById(several).get(id).subsidiaryOf = [{ party: 'green-ie', from: '2008', citations }];
   assert.deepEqual(subsidiariesOf(several, 'green-ie').map((s) => s.party), ['green-party-ni', 'alliance', 'sdlp']);
   for (const [relations, message] of /** @type {[Record<string, unknown[]>, RegExp][]} */ ([
     [one({ party: 'no-such-party' }), /unknown entity no-such-party/],

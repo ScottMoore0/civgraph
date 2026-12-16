@@ -112,8 +112,8 @@ def web(title, publisher, url, accessed='2026-12-16', kind='web'):
     return {'kind': kind, 'title': title, 'publisher': publisher, 'url': url, 'accessed': accessed}
 
 
-# The Green Party in Northern Ireland became a region of the Green Party (Ireland) in 2006. The same two
-# sources are cited on green-party-ni's `subsidiaryOf` in data/elections/parties/party_registry.json.
+# The Green Party in Northern Ireland became a region of the Green Party (Ireland) in 2006 (the two sources
+# of its Northern Ireland period below).
 GREENS_2006 = [
     web('Newton Emerson, "Why Northerners will take a big interest in all-Ireland Green Party", The Irish Times, 7 May 2020', 'The Irish Times',
         'https://www.irishtimes.com/opinion/why-northerners-will-take-a-big-interest-in-all-ireland-green-party-1.4246472', kind='newspaper'),

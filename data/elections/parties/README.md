@@ -202,10 +202,10 @@ affiliate. It is stored once, on the subsidiary, and may name several parties:
 - Party pages show "Subsidiary of" and "Subsidiaries". The API's party profile has `subsidiaryOf`
   and `subsidiaries`. The graph has `subsidiary-of` and `has-subsidiary`.
 - Where one Browse page holds both parties, the page lists the relation once, under
-  "Subsidiaries", without a link to itself. The two Green parties share `/browse/parties/green`.
+  "Subsidiaries", without a link to itself.
 
-It is used only for the Green Party in Northern Ireland, a subsidiary of the Green Party
-(Ireland) from 2006. Other parties need the owner's approval.
+No party uses it today. The Green Party is shown as one all-island party, on
+`/browse/parties/green` (owner, 16 Dec 2026). Any use needs the owner's approval.
 
 ## Dates that are what their source records (29 Nov 2026)
 
