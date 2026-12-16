@@ -46,6 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_irish_parliament import (Citations, clean_date, constituency_display, name_key,  # noqa: E402
                                      precision, resolve_constituency, slug, year)
+from ef_offices import PARTY_JURISDICTION_PERIODS  # noqa: E402
 from journal_offices_evidence import Records, fold, resolve  # noqa: E402
 import journal_offices_national as nat  # noqa: E402
 
@@ -67,7 +68,8 @@ INSTITUTIONS = [
     {'id': 'ie-provisional-government-1922', 'name': 'Provisional Government of Ireland (1922)', 'kind': 'government', 'jurisdiction': 'ireland'},
     {'id': 'ni-executive-1999', 'name': 'Northern Ireland Executive (from 1999)', 'kind': 'government', 'jurisdiction': 'northern-ireland'},
     {'id': 'irish-privy-council', 'name': 'Privy Council of Ireland (to 1922)', 'kind': 'government', 'jurisdiction': 'ireland'},
-    {'id': 'party-green-ie', 'name': 'Green Party / Comhaontas Glas', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'green-ie'},
+    {'id': 'party-green-ie', 'name': 'Green Party / Comhaontas Glas', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'green-ie',
+     'jurisdictions': PARTY_JURISDICTION_PERIODS['green-ie']},
     {'id': 'party-social-democrats', 'name': 'Social Democrats', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'social-democrats'},
 ]
 
