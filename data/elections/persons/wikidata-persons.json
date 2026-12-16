@@ -19,11 +19,11 @@
   "scripts": "built by the wikidata-all stream (11 Nov 2026): pop.py, harvest.py, match.py, finalize.py; re-run match.py and finalize.py after a person-id re-stamp. Extended by w8-wikilink (12 Nov 2026: harvest2.py, match2.py, apply.mjs in the batch-4 intake folder): Irish and Northern Irish office holders, party members, election candidates (P3602) and politicians not yet linked."
  },
  "counts": {
-  "links": 4929,
+  "links": 4930,
   "confidence:high": 1060,
   "confidence:medium": 316,
-  "confidence:official": 3553,
-  "elected:commons": 1399,
+  "confidence:official": 3554,
+  "elected:commons": 1400,
   "elected:convention": 72,
   "elected:council": 1381,
   "elected:dail": 1425,
@@ -59396,6 +59396,16 @@
    "evidence": [
     "P39 senator of Ireland 1988-12-19 to 1989-07-05 (statement Q1263044-0C688665-2C98-4F97-A1D6-C7480CA7771A) vs Civgraph ireland-local 1974-06-18 Limerick No 1",
     "re-keyed from 130634, merged into 158781"
+   ]
+  },
+  "174019": {
+   "qid": "Q24239141",
+   "name": "Mervyn Archdall",
+   "label": "Mervyn Archdall",
+   "confidence": "official",
+   "evidence": [
+    "wikipedia:Mervyn Archdall (senior) (English Wikipedia page's item)",
+    "hop:1790-1820/member/archdall-mervyn-i-1724-1813 (hop-person-links.json, Wikidata P1614)"
    ]
   },
   "900001": {

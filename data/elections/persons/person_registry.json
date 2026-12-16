@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 174018,
+ "idHighWater": 174019,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -573639,9 +573639,9 @@
     "wikipedia:Mervyn Archdall (British Army officer, born 1763)"
    ],
    "officialPersonIds": [],
-   "candidacies": 11,
-   "contests": 11,
-   "firstYear": 1801,
+   "candidacies": 10,
+   "contests": 10,
+   "firstYear": 1802,
    "lastYear": 1832,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -1110009,6 +1110009,38 @@
    "provisional": true
   },
   {
+   "id": "p174019",
+   "personId": 174019,
+   "displayName": "Mervyn Archdall",
+   "aliases": [
+    "Mervyn Archdall"
+   ],
+   "matchKeys": [
+    "mervyn archdall"
+   ],
+   "sourceIds": [
+    "Mervyn Archdall|"
+   ],
+   "sourcePersonIds": [
+    "wikipedia:Mervyn Archdall (senior)"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1801,
+   "lastYear": 1801,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (wikipedia:Mervyn Archdall (senior))",
+   "provisional": true,
+   "mergedFrom": [
+    900886
+   ]
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1130045,29 +1130077,6 @@
    "matchKeys": [
     "mayo 7 e",
     "mayo 7th earl"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900886",
-   "personId": 900886,
-   "displayName": "Mervyn Archdall",
-   "aliases": [
-    "Mervyn Archdall"
-   ],
-   "matchKeys": [
-    "mervyn archdall"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
