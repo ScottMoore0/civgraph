@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T22:56:51.081Z",
+  "generatedAt": "2026-12-16T00:25:14.149Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2736,8 +2736,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1773,
-          "complete": 1773,
+          "known": 1812,
+          "complete": 1812,
           "partial": 0,
           "notDrawn": 0,
           "versions": 5
@@ -2752,8 +2752,8 @@
               1911,
               2022
             ],
-            "known": 141,
-            "complete": 141,
+            "known": 145,
+            "complete": 145,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2782,8 +2782,8 @@
               2001,
               2022
             ],
-            "known": 126,
-            "complete": 126,
+            "known": 129,
+            "complete": 129,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2797,8 +2797,8 @@
               2001,
               2022
             ],
-            "known": 109,
-            "complete": 109,
+            "known": 111,
+            "complete": 111,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2812,8 +2812,8 @@
               1841,
               2022
             ],
-            "known": 101,
-            "complete": 101,
+            "known": 103,
+            "complete": 103,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2827,8 +2827,8 @@
               2001,
               2022
             ],
-            "known": 90,
-            "complete": 90,
+            "known": 93,
+            "complete": 93,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2842,8 +2842,8 @@
               2001,
               2022
             ],
-            "known": 85,
-            "complete": 85,
+            "known": 87,
+            "complete": 87,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2887,8 +2887,8 @@
               2001,
               2022
             ],
-            "known": 64,
-            "complete": 64,
+            "known": 66,
+            "complete": 66,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2902,8 +2902,23 @@
               2001,
               2022
             ],
-            "known": 63,
-            "complete": 63,
+            "known": 66,
+            "complete": 66,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-national-identity",
+            "name": "National identity",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2011,
+              2021
+            ],
+            "known": 48,
+            "complete": 48,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2932,23 +2947,8 @@
               2001,
               2022
             ],
-            "known": 45,
-            "complete": 45,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-national-identity",
-            "name": "National identity",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 45,
-            "complete": 45,
+            "known": 46,
+            "complete": 46,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2962,8 +2962,8 @@
               2001,
               2022
             ],
-            "known": 42,
-            "complete": 42,
+            "known": 44,
+            "complete": 44,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2977,8 +2977,23 @@
               2011,
               2022
             ],
-            "known": 38,
-            "complete": 38,
+            "known": 39,
+            "complete": 39,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-lone-parent-households",
+            "name": "Household Composition",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 39,
+            "complete": 39,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2999,16 +3014,31 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-lone-parent-households",
-            "name": "Household Composition",
+            "id": "census-statistics-day-to-day-activities-limited",
+            "name": "Disability / Long-Term Illness",
             "scope": "Ireland",
             "shelf": "people-and-places",
             "years": [
               2001,
               2022
             ],
-            "known": 35,
-            "complete": 35,
+            "known": 32,
+            "complete": 32,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-female-population-share",
+            "name": "Sex",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2022
+            ],
+            "known": 32,
+            "complete": 32,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3029,36 +3059,6 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-day-to-day-activities-limited",
-            "name": "Disability / Long-Term Illness",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 31,
-            "complete": 31,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "census-statistics-female-population-share",
-            "name": "Sex",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2001,
-              2022
-            ],
-            "known": 31,
-            "complete": 31,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-main-language",
             "name": "Main Language",
             "scope": "Ireland",
@@ -3067,8 +3067,8 @@
               2011,
               2022
             ],
-            "known": 27,
-            "complete": 27,
+            "known": 28,
+            "complete": 28,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3112,8 +3112,8 @@
               2001,
               2021
             ],
-            "known": 19,
-            "complete": 19,
+            "known": 22,
+            "complete": 22,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3142,8 +3142,8 @@
               2011,
               2021
             ],
-            "known": 15,
-            "complete": 15,
+            "known": 16,
+            "complete": 16,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
