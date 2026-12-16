@@ -67,6 +67,12 @@ Built by `scripts/ingest/census/build_nisra_portal_retake.py`
 misses a figure in `nisra-portal-checks.json` or whose Northern Ireland figure is
 a power of ten away from another table of the same title.
 
+`nisra-portal-retake-2026-12-16.csv` is a second batch: WMMEQ and WMMLGD (Most pressing
+issues in day-to-day lives), new on the portal on 10 Dec 2026, and INDHLEFEQ and INDHLEMEQ
+(healthy life expectancy), revised on 15 Dec 2026. The revision adds 2023-25 and the 95%
+confidence intervals; none of the 208 figures held before changed. The files are under
+`data/nisra-portal/cleaned/2026-12-16/` and `data/nisra-portal/revisions/2026-12-16/`.
+
 ### Wrong figures in three held copies
 
 The farm census tables as held from 16 Jul 2026 give Area farmed, Crops and Grass

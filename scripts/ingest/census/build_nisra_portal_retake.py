@@ -30,6 +30,13 @@ Writes data/catalogues/nisra-portal-retake-2026-12-15.csv (one row a table) and
 nisra-portal-retake-2026-12-15-large.csv (one row a large change), and under OUT the cleaned tables
 (data/nisra-portal/cleaned/2026-12-15/), the tables fetched again (data/nisra-portal/revisions/2026-12-15/)
 and r2-new-keys.tsv.
+
+A later batch (w56-nisra, 16 Dec 2026) names its tables and its date; every one of them must be in REFETCH, a
+table with no held copy is new, and its list also has the area level, periods and size that
+emit-nisra-portal-table-records.mjs reads. The same guards apply, with the published figures of its own tables:
+
+  python -P scripts/ingest/census/build_nisra_portal_retake.py --batch 2026-12-16 WMMEQ,WMMLGD,INDHLEFEQ,INDHLEMEQ \\
+      COLLECTION9 COLLECTION REFETCH HELD OUT
 """
 import csv
 import gzip
@@ -53,8 +60,6 @@ OUT_CATALOGUE = 'data/catalogues'
 PORTAL_LIST = 'data/catalogues/nisra-portal-2026-12-09.csv'
 CHECKS = os.path.join(HERE, 'nisra-portal-checks.json')
 R2 = 'https://data.civgraph.net/'
-CLEANED = f'data/nisra-portal/cleaned/{DATE}/'
-REFETCHED = f'data/nisra-portal/revisions/{DATE}/'
 EARLIER = 'data/nisra-portal/cleaned/'
 SOURCE = 'https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{}/CSV/1.0/en'
 LICENCE = 'Open Government Licence v3.0'
@@ -169,7 +174,8 @@ def check_known(figures, cleaned):
         if rows is None:
             problems.append(f"{f['table']}: not re-taken")
             continue
-        hits = [r['Value'] for r in rows if r['Geography Code'] == f['area'] and r['Time'] == f['period'] and r['Statistic'] == f['statistic']]
+        hits = [r['Value'] for r in rows if r['Geography Code'] == f['area'] and r['Time'] == f['period'] and r['Statistic'] == f['statistic']
+                and all(r[column] == value for column, value in f.get('where', {}).items())]
         if hits != [f['value']]:
             problems.append(f"{f['table']} {f['area']} {f['period']} {f['statistic']}: {hits} where NISRA publishes {f['value']}")
     return problems
@@ -195,28 +201,59 @@ def write_csv(path, rows, fields):
         stream.write(buffer.getvalue())
 
 
-def main():
-    manifest, collection9, collection_now, refetch, held, out = sys.argv[1:7]
+def first_batch(manifest):
+    """The 58 revised and 200 new tables of 9 Dec 2026, and where each copy of that day is."""
     with open(manifest, encoding='utf-8', newline='') as stream:
         copies = {r['r2_key'].rsplit('/', 1)[1][:-4]: r for r in csv.DictReader(stream) if r['group'] == 'portal'}
     with open(PORTAL_LIST, encoding='utf-8', newline='') as stream:
         listed = list(csv.DictReader(stream))
     wanted = [r for r in listed if r['status'] == 'new' or r['figures_changed'] not in ('', '0')]
+    return copies, wanted
+
+
+def batch_rows(codes, now, held):
+    """The rows of a named batch: a table with a held copy is updated, one without is new."""
+    for code in codes:
+        if code not in now:
+            sys.exit(f'FAIL: {code} is not on the portal')
+    return [{'code': code, 'status': 'updated' if os.path.exists(os.path.join(held, f'{code}.csv.gz')) else 'new'} for code in codes]
+
+
+def extent(path, rows, meta):
+    """What the portal list says of a table: its area level (NISRA's name for the column), periods and size."""
+    with open(path, encoding='utf-8-sig', newline='') as stream:
+        header = next(csv.reader(stream))
+    periods = sorted({r['Time'] for r in rows})
+    return {'geography': header[header.index(meta['geo_dim']) + 1] if meta['geo_dim'] else '', 'first_period': periods[0],
+            'last_period': periods[-1], 'bytes': os.path.getsize(path)}
+
+
+def main():
+    args, only, date = sys.argv[1:], None, DATE
+    if args[0] == '--batch':
+        date, only = args[1], args[2].split(',')
+        args = [None, *args[3:]]
+    cleaned_at, refetched_at = f'data/nisra-portal/cleaned/{date}/', f'data/nisra-portal/revisions/{date}/'
+    manifest, collection9, collection_now, refetch, held, out = args[:6]
     before, now = collection(collection9), collection(collection_now)
+    if only:
+        copies, wanted = {}, batch_rows(only, now, held)
+    else:
+        copies, wanted = first_batch(manifest)
     with open(CHECKS, encoding='utf-8') as stream:
-        figures = json.load(stream)['figures']
+        figures = [f for f in json.load(stream)['figures'] if f.get('batch', DATE) == date]
     with open(os.path.join(held, 'manifest.json'), encoding='utf-8') as stream:
         held_titles = {t['code']: t['label'] for t in json.load(stream)['tables']}
 
     cleaned, metas, used = {}, {}, {}
     for r in wanted:
         code = r['code']
-        later = code in now and code in before and stamp(now[code]['updated']) > stamp(before[code]['updated'])
+        later = only or code in now and code in before and stamp(now[code]['updated']) > stamp(before[code]['updated'])
         if later:
             path = os.path.join(refetch, f'{code}.csv')
             if not os.path.exists(path):
                 sys.exit(f'FAIL: {code} was updated on the portal on {now[code]["updated"][:10]}; fetch it again into {refetch}')
-            used[code] = {'path': path, 'taken': DATE, 'mirror': R2 + REFETCHED + f'{code}.csv', 'updated': now[code]['updated']}
+            used[code] = {'path': path, 'taken': date, 'mirror': R2 + refetched_at + f'{code}.csv', 'updated': now[code]['updated']}
         else:
             used[code] = {'path': copies[code]['local_path'], 'taken': '2026-12-09', 'mirror': R2 + copies[code]['r2_key'], 'updated': before[code]['updated']}
         cleaned[code], metas[code] = clean(used[code]['path'])
@@ -234,17 +271,17 @@ def main():
         sys.exit('FAIL:\n  ' + '\n  '.join(problems))
 
     keys, table_rows, large_rows, manifest_tables = [], [], [], []
-    os.makedirs(os.path.join(out, CLEANED), exist_ok=True)
-    os.makedirs(os.path.join(out, REFETCHED), exist_ok=True)
+    os.makedirs(os.path.join(out, cleaned_at), exist_ok=True)
+    os.makedirs(os.path.join(out, refetched_at), exist_ok=True)
     for r in wanted:
         code, rows, use = r['code'], cleaned[r['code']], used[r['code']]
         data = gz_bytes(rows)
-        key = CLEANED + f'{code}.csv.gz'
+        key = cleaned_at + f'{code}.csv.gz'
         with open(os.path.join(out, key), 'wb') as stream:
             stream.write(data)
         keys.append((key, len(data), hashlib.sha256(data).hexdigest(), 'application/gzip'))
-        if use['taken'] == DATE:
-            raw_key = REFETCHED + f'{code}.csv'
+        if use['taken'] == date:
+            raw_key = refetched_at + f'{code}.csv'
             shutil.copyfile(use['path'], os.path.join(out, raw_key))
             with open(use['path'], 'rb') as stream:
                 raw = stream.read()
@@ -272,41 +309,45 @@ def main():
                 large_rows.append({'code': code, 'period': period, 'labels': ' | '.join(labels), 'held': '' if o is None else repr(o),
                                    'retaken': '' if n is None else repr(n),
                                    'change': '' if o in (None, 0) or n is None else f'{(n - o) / abs(o):+.1%}'})
+        if only:
+            row.update(extent(use['path'], rows, metas[code]))
         table_rows.append(row)
 
-    manifest_out = {'about': 'NISRA Data Portal (PxStat) tables revised since the copies of 16 Jul 2026 or new since then, taken on 9 or 15 Dec 2026 '
+    manifest_out = {'about': 'NISRA Data Portal (PxStat) tables revised since the copies of 16 Jul 2026 or new since then, ' + (f'taken on {date} ' if only else 'taken on 9 or 15 Dec 2026 ') +
                              'and cleaned to the tidy schema of data/nisra-portal/cleaned/ (Geography, Time, dims, Statistic, Unit, Value).',
                     'schema': 'https://civgraph.net/agent/schema-contract.md', 'source': 'https://data.nisra.gov.uk/', 'licence': LICENCE,
                     'count': len(manifest_tables), 'tables': manifest_tables}
     data = (json.dumps(manifest_out, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
-    with open(os.path.join(out, CLEANED, 'manifest.json'), 'wb') as stream:
+    with open(os.path.join(out, cleaned_at, 'manifest.json'), 'wb') as stream:
         stream.write(data)
-    keys.append((CLEANED + 'manifest.json', len(data), hashlib.sha256(data).hexdigest(), 'application/json'))
+    keys.append((cleaned_at + 'manifest.json', len(data), hashlib.sha256(data).hexdigest(), 'application/json'))
     with open(os.path.join(out, 'r2-new-keys.tsv'), 'w', encoding='utf-8', newline='') as stream:
         stream.write('key\tbytes\tsha256\tcontent_type\n' + ''.join(f'{k}\t{b}\t{h}\t{t}\n' for k, b, h, t in keys))
 
     wrong = corrections()
     table_rows = [noted(t, wrong) for t in sorted(table_rows, key=lambda t: (t['status'], t['code']))]
-    write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{DATE}.csv'), table_rows, list(table_rows[0]))
-    write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{DATE}-large.csv'), large_rows, ['code', 'period', 'labels', 'held', 'retaken', 'change'])
+    write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{date}.csv'), table_rows, list(table_rows[0]))
+    write_csv(os.path.join(OUT_CATALOGUE, f'nisra-portal-retake-{date}-large.csv'), large_rows, ['code', 'period', 'labels', 'held', 'retaken', 'change'])
     revised = [t for t in table_rows if t['status'] == 'updated']
     index_path = os.path.join(OUT_CATALOGUE, 'nisra-files-index.json')
     with open(index_path, encoding='utf-8') as stream:
         index = json.load(stream)
-    index['retaken_2026_12_15'] = {
-        'about': 'The 58 portal tables revised since the copies of 16 Jul 2026 and the 200 new ones, cleaned like the held tables, '
+    what = (f"{len(revised)} more portal tables revised since the copies of 16 Jul 2026 and {len(table_rows) - len(revised)} more new ones, " if only
+            else 'The 58 portal tables revised since the copies of 16 Jul 2026 and the 200 new ones, ')
+    index[f"retaken_{date.replace('-', '_')}"] = {
+        'about': what + 'cleaned like the held tables, '
                  'each on R2 under a new key; earlier copies unchanged. Crown copyright, Open Government Licence v3.0.',
         'tables': len(table_rows), 'revised': len(revised), 'new': len(table_rows) - len(revised),
-        'taken_again_2026_12_15': sum(1 for t in table_rows if t['taken'] == DATE),
-        'list': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{DATE}.csv',
-        'large_changes': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{DATE}-large.csv',
-        'manifest': R2 + CLEANED + 'manifest.json',
-        'r2_prefixes': [CLEANED, REFETCHED],
+        f"taken_again_{date.replace('-', '_')}": sum(1 for t in table_rows if t['taken'] == date),
+        'list': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{date}.csv',
+        'large_changes': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{date}-large.csv',
+        'manifest': R2 + cleaned_at + 'manifest.json',
+        'r2_prefixes': [cleaned_at, refetched_at],
     }
     with open(index_path, 'w', encoding='utf-8', newline='\n') as stream:
         stream.write(json.dumps(index, indent=1, ensure_ascii=False) + '\n')
     print(f"{len(table_rows)} tables cleaned ({len(revised)} revised, {len(table_rows) - len(revised)} new; "
-          f"{sum(1 for t in table_rows if t['taken'] == DATE)} taken again on {DATE}); "
+          f"{sum(1 for t in table_rows if t['taken'] == date)} taken again on {date}); "
           f"{sum(int(t['figures_changed'] or 0) for t in revised)} figures changed, {sum(1 for t in revised if t['rescaled'])} tables rescaled, "
           f"{len(large_rows)} large changes; {len(figures)} published figures held; {len(keys)} new R2 keys")
 

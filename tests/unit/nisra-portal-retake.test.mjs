@@ -94,7 +94,7 @@ test('the farm census hectares are held to the figures NISRA publishes', (t) => 
   const checks = JSON.parse(readFileSync(path.join(DIR, 'nisra-portal-checks.json'), 'utf8')).figures;
   const ni2015 = checks.find((/** @type {{ table: string, area: string, period: string }} */ f) => f.table === 'FCLGD' && f.area === 'N92000002' && f.period === '2015');
   assert.equal(ni2015?.value, '997747.9', 'NISRA: Northern Ireland, area farmed in 2015, 997,747.9 hectares');
-  assert.deepEqual([...new Set(checks.map((/** @type {{ table: string }} */ f) => f.table))].sort(), ['FCDEA', 'FCLGD', 'FCWARD']);
+  assert.deepEqual([...new Set(checks.map((/** @type {{ table: string }} */ f) => f.table))].sort(), ['FCDEA', 'FCLGD', 'FCWARD', 'INDHLEFEQ', 'INDHLEMEQ', 'WMMEQ', 'WMMLGD']);
   const out = py(t, `
 from build_nisra_portal_retake import check_known
 figures = json.load(open(${JSON.stringify(path.join(DIR, 'nisra-portal-checks.json'))}, encoding='utf-8'))['figures']
@@ -119,4 +119,32 @@ test('the re-take list records the rescaled farm census tables and a cleaned cop
     assert.equal(r.cleaned, `https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/${r.code}.csv.gz`);
     assert.match(r.cleaned_sha256, /^[0-9a-f]{64}$/);
   }
+});
+
+test('a named batch: a table with a held copy is updated, one without is new, one not on the portal stops it', (t) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'nisra-batch-'));
+  try {
+    writeFileSync(path.join(dir, 'INDHLEFEQ.csv.gz'), '');
+    const out = py(t, `
+from build_nisra_portal_retake import batch_rows
+now = {'WMMLGD': {}, 'INDHLEFEQ': {}}
+stopped = False
+try:
+    batch_rows(['NOTTHERE'], now, '.')
+except SystemExit:
+    stopped = True
+print(json.dumps([[r['status'] for r in batch_rows(['WMMLGD', 'INDHLEFEQ'], now, ${JSON.stringify(dir)})], stopped]))`);
+    if (!out) return;
+    assert.deepEqual(out, [['new', 'updated'], true]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the batch of 16 Dec 2026: two new tables, two revised with no held figure changed', () => {
+  const rows = parseCsv(readFileSync(path.join(ROOT, 'data/catalogues/nisra-portal-retake-2026-12-16.csv'), 'utf8'));
+  assert.deepEqual(rows.map((r) => [r.code, r.status, r.cells_compared, r.figures_changed, r.periods_added]), [
+    ['WMMEQ', 'new', '', '', ''], ['WMMLGD', 'new', '', '', ''],
+    ['INDHLEFEQ', 'updated', '104', '0', '2023-25'], ['INDHLEMEQ', 'updated', '104', '0', '2023-25']]);
+  for (const r of rows) assert.equal(r.cleaned, `https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-16/${r.code}.csv.gz`);
 });
