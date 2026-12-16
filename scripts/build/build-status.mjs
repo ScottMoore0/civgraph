@@ -124,6 +124,15 @@ export function isUnopposedContest(result) {
 
 const ROOT = process.cwd();
 const CHECK = process.argv.includes('--check');
+
+/**
+ * A census report's cell in the "Converted to text" column.
+ * @param {number | undefined} parts  the converted parts
+ */
+function convertedText(parts) {
+  if (!parts) return 'No';
+  return parts === 1 ? `Yes (${parts} part)` : `Yes (${parts} parts)`;
+}
 const OUT = path.join(ROOT, 'data/database/status.json');
 const PAGE = path.join(ROOT, 'site/pages/status.html');
 
@@ -208,7 +217,7 @@ const SOURCE_FIGURES = {
       detail: snap && {
         columns: ['Census', 'Report held', 'Converted to text', 'Tables extracted', 'In the Census Explorer'],
         rows: rows.map((r) => [String(r.year), r.held ? 'Yes' : 'No',
-          r.convertedParts ? `Yes (${r.convertedParts} ${r.convertedParts === 1 ? 'part' : 'parts'})` : 'No',
+          convertedText(r.convertedParts),
           (r.tables || 0).toLocaleString('en-GB'), r.explorer ? 'Yes' : 'No']),
       },
     };
@@ -237,7 +246,9 @@ const SOURCE_FIGURES = {
       known: snap?.datasetsListed ?? null,
       stages: { mirrored: snap?.datasetsMirrored ?? null, used: snap?.datasetsUsed ?? null },
       facts: [
-        snap?.linksToUnlistedDatasets && `The map catalogue also links to ${snap.linksToUnlistedDatasets} Open Data NI ${snap.linksToUnlistedDatasets === 1 ? 'dataset that is' : 'datasets that are'} no longer listed.`,
+        snap?.linksToUnlistedDatasets && (snap.linksToUnlistedDatasets === 1
+          ? `The map catalogue also links to ${snap.linksToUnlistedDatasets} Open Data NI dataset that is no longer listed.`
+          : `The map catalogue also links to ${snap.linksToUnlistedDatasets} Open Data NI datasets that are no longer listed.`),
       ],
     };
   },
@@ -461,7 +472,7 @@ function roundSegments(group) {
       full: rounds.filter((r) => r.every((c) => c.full)).length,
       verified: rounds.filter((r) => r.every((c) => c.verified)).length,
       notHeld: notHeld.length,
-      basis: notHeld.length ? `Known rounds so far: ${plural(rounds.length, 'round', 'rounds')} on the site and ${fmt(notHeld.length)} documented as not held.` : null,
+      basis: notHeld.length ? `Known rounds so far: ${fmt(rounds.length)} ${rounds.length === 1 ? 'round' : 'rounds'} on the site and ${fmt(notHeld.length)} documented as not held.` : null,
     };
   }).sort((a, b) => a.label.localeCompare(b.label));
 }
@@ -644,7 +655,7 @@ ${facts}${note}${detail}${when}
  * @returns {Stage[]}
  */
 const electionParts = (s, unit) => [
-  { label: `${unit === 'rounds' ? 'Rounds' : 'Contests'} on the site`, value: s.onSite },
+  { label: unit === 'rounds' ? 'Rounds on the site' : 'Contests on the site', value: s.onSite },
   { label: 'with full figures', value: s.full },
   { label: 'verified against a source', value: s.verified },
 ];
@@ -696,22 +707,39 @@ function mapBar(t, label) {
   return `<div class="sbar" role="img" aria-label="${esc(`${label}: ${fmt(t.complete)} complete and ${fmt(t.partial)} partial on the site, ${fmt(t.notDrawn)} not yet drawn, of ${fmt(t.known)} known editions`)}">${segs.join('')}</div>`;
 }
 
+/**
+ * A series' editions in words: "12 complete, 3 partial, 2 not yet drawn."
+ * @param {{ complete: number, partial: number, notDrawn: number }} r
+ */
+function seriesCounts(r) {
+  if (r.partial && r.notDrawn) return `${fmt(r.complete)} complete, ${fmt(r.partial)} partial, ${fmt(r.notDrawn)} not yet drawn.`;
+  if (r.partial) return `${fmt(r.complete)} complete, ${fmt(r.partial)} partial.`;
+  if (r.notDrawn) return `${fmt(r.complete)} complete, ${fmt(r.notDrawn)} not yet drawn.`;
+  return `${fmt(r.complete)} complete.`;
+}
+
 /** @param {(typeof mapShelves)[number]} shelf */
 function renderShelf(shelf) {
   const t = shelf.totals;
   const rows = shelf.series.map((r) => {
     const years = r.years ? (r.years[0] === r.years[1] ? `${r.years[0]}` : `${r.years[0]}–${r.years[1]}`) : '';
     const meta = [r.scope, years].filter(Boolean).join(', ');
-    const versions = r.versions ? ` Also ${plural(r.versions, 'other version or local copy', 'other versions or local copies')}.` : '';
+    const counts = seriesCounts(r);
+    let basis = counts;
+    if (r.versions) {
+      basis = r.versions === 1
+        ? `${counts} Also ${fmt(r.versions)} other version or local copy.`
+        : `${counts} Also ${fmt(r.versions)} other versions or local copies.`;
+    }
     return `<li class="srow">
 <div class="srow__head"><span class="srow__label">${esc(r.name)}${meta ? ` <span class="srow__span">${esc(meta)}</span>` : ''}</span><span class="srow__total">${fmt(r.complete + r.partial)} of ${fmt(r.known)}</span></div>
 ${mapBar(r, r.name)}
-<p class="srow__basis">${fmt(r.complete)} complete${r.partial ? `, ${fmt(r.partial)} partial` : ''}${r.notDrawn ? `, ${fmt(r.notDrawn)} not yet drawn` : ''}.${versions}</p>
+<p class="srow__basis">${basis}</p>
 </li>`;
   }).join('\n');
   return `<article class="status-item">
 <h3 id="maps-${esc(shelf.id)}">${esc(shelf.name)}</h3>
-<p class="status-total"><strong>${fmt(t.complete + t.partial)}</strong> of ${fmt(t.known)} known editions on the site, in ${plural(shelf.series.length, 'series', 'series')}.</p>
+<p class="status-total"><strong>${fmt(t.complete + t.partial)}</strong> of ${fmt(t.known)} known editions on the site, in ${fmt(shelf.series.length)} series.</p>
 ${mapBar(t, shelf.name)}
 ${mapFigures(t)}
 <details class="status-details"><summary>Each series (${fmt(shelf.series.length)})</summary>

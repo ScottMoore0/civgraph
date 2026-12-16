@@ -222,6 +222,12 @@ export class MapDetailsMethods {
             files: statisticCsvs(statistic).map((file) => ({ name: String(file.split('/').pop()), url: cdnUrl(file) })),
         }) : '';
 
+        // The label fields' names, with their languages when there is an Irish one.
+        const englishField = labelFields.english ? this.escapeHtml(labelFields.english) : '';
+        const irishField = labelFields.irish ? this.escapeHtml(labelFields.irish) : '';
+        let labelProperty = englishField;
+        if (irishField) labelProperty = englishField ? `${englishField} (English), ${irishField} (Irish)` : `${irishField} (Irish)`;
+
         detailView.innerHTML = `
             <button class="catalogue-detail__back" id="catalogueBackLink">Back to Catalogue</button>
 
@@ -265,7 +271,7 @@ export class MapDetailsMethods {
                 ${labelFields.english || labelFields.irish ? `
                 <div class="catalogue-detail__meta-row">
                     <span class="catalogue-detail__meta-label">Label Property</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${[labelFields.english && `${this.escapeHtml(labelFields.english)}${labelFields.irish ? ' (English)' : ''}`, labelFields.irish && `${this.escapeHtml(labelFields.irish)} (Irish)`].filter(Boolean).join(', ')}</span>
+                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${labelProperty}</span>
                 </div>` : ''}
                 ${map.priorityProperty ? `
                 <div class="catalogue-detail__meta-row">
@@ -757,8 +763,10 @@ export class MapDetailsMethods {
                 menuBtn.type = 'button';
                 menuBtn.className = 'election-th-btn';
                 menuBtn.setAttribute('data-table-filter-sort-btn', '1');
-                menuBtn.setAttribute('aria-label', `Sort or filter by ${labelSpan.textContent.trim() || 'this column'}`);
-                menuBtn.setAttribute('title', `Sort or filter by ${labelSpan.textContent.trim() || 'this column'}`);
+                const columnName = labelSpan.textContent.trim();
+                const menuLabel = columnName ? `Sort or filter by ${columnName}` : 'Sort or filter by this column';
+                menuBtn.setAttribute('aria-label', menuLabel);
+                menuBtn.setAttribute('title', menuLabel);
                 menuBtn.innerHTML = '&#8645;';
                 menuBtn.addEventListener('click', (event) => {
                     event.preventDefault();

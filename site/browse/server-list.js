@@ -187,7 +187,7 @@ export async function renderServerList(type, { append = false } = {}) {
     ${isPersons ? renderListFilterControls('persons', null, status, personFacets?.facets || {}) : ''}
     <div class="browse-grid">${items.map((item) => renderCard(type, item, config)).join('')}</div>
     ${more}
-    ${page.total ? `<p class="browse-list-download"><a class="browse-btn" href="${escapeAttr(indexCsvAddress(type, request))}" download>Download this list (CSV${page.total > INDEX_CSV_ROWS ? `, the first ${formatNumber(INDEX_CSV_ROWS)} rows` : ''})</a></p>` : ''}
+    ${page.total ? `<p class="browse-list-download"><a class="browse-btn" href="${escapeAttr(indexCsvAddress(type, request))}" download>${page.total > INDEX_CSV_ROWS ? `Download this list (CSV, the first ${formatNumber(INDEX_CSV_ROWS)} rows)` : 'Download this list (CSV)'}</a></p>` : ''}
   `;
   state.lastListRender = () => renderServerList(type);
   announceList(config, page.total);

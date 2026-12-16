@@ -319,9 +319,11 @@ export class TimelineChangeMethods {
     /** @param {unknown} names @param {string} fallback */
     const list = (names, fallback) => {
       const all = [...new Set((Array.isArray(names) ? names : []).map((name) => this.timelineChangeName(name)).filter(Boolean))];
+      if (all.length < 2) return all[0] || fallback;
+      const others = all.slice(0, -1).join(', ');
+      const last = all[all.length - 1];
       // A comma before the last 'and' when a name has its own: "Newry and Mourne, and Down".
-      const last = all.some((name) => /\band\b/i.test(name)) ? ', and ' : ' and ';
-      return all.length > 1 ? `${all.slice(0, -1).join(', ')}${last}${all[all.length - 1]}` : all[0] || fallback;
+      return all.some((name) => /\band\b/i.test(name)) ? `${others}, and ${last}` : `${others} and ${last}`;
     };
     switch (change?.type) {
       case 'merged':

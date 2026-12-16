@@ -93,13 +93,13 @@ export function documentDescriptionForItem(type, item) {
     const stood = Number(item['totals']?.stood) || normalizeArray(item['elections']).length;
     const elected = Number(item['totals']?.elected) || normalizeArray(item['elections']).filter((row) => row.elected).length;
     const places = joinList(normalizeArray(item['constituencies']).slice(0, 4).map((place) => place.name));
-    let sentence = `${name}${parties ? ` (${parties})` : ''}`;
-    if (stood) {
-      sentence += ` stood in ${formatNumber(stood)} ${stood === 1 ? 'election' : 'elections'}`;
-      if (places) sentence += ` in ${places}`;
-      if (elected) sentence += `, elected ${formatNumber(elected)} ${elected === 1 ? 'time' : 'times'}`;
-    }
-    return `${sentence}. Election results, parties and sources on Civgraph.`;
+    const who = parties ? `${name} (${parties})` : name;
+    if (!stood) return `${who}. Election results, parties and sources on Civgraph.`;
+    const contests = `${formatNumber(stood)} ${stood === 1 ? 'election' : 'elections'}`;
+    const won = `${formatNumber(elected)} ${elected === 1 ? 'time' : 'times'}`;
+    let sentence = places ? `${who} stood in ${contests} in ${places}.` : `${who} stood in ${contests}.`;
+    if (elected) sentence = places ? `${who} stood in ${contests} in ${places}, elected ${won}.` : `${who} stood in ${contests}, elected ${won}.`;
+    return `${sentence} Election results, parties and sources on Civgraph.`;
   }
   return heroDescriptionForItem(type, item) || readerSummaryText(type, item) || `${item['title']} on Civgraph.`;
 }

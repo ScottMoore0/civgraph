@@ -167,9 +167,13 @@ export function movedHectares(changes) {
  * @returns {string}
  */
 export function timelineSinceSummary({ sinceLabel, steps, count, hectares }) {
-  const lead = `Changes since ${sinceLabel}: ${siteNumber(steps)} step${steps === 1 ? '' : 's'}`;
-  if (!count) return `${lead}, no boundary changes.`;
-  const changes = count === 1 ? '1 change' : `${siteNumber(count)} changes`;
-  return hectares > 0 ? `${lead}, ${changes}, ${formatHectares(hectares)} in all.` : `${lead}, ${changes}.`;
+  const stepCount = siteNumber(steps);
+  const stepWord = steps === 1 ? 'step' : 'steps';
+  if (!count) return `Changes since ${sinceLabel}: ${stepCount} ${stepWord}, no boundary changes.`;
+  const changeCount = siteNumber(count);
+  const changeWord = count === 1 ? 'change' : 'changes';
+  return hectares > 0
+    ? `Changes since ${sinceLabel}: ${stepCount} ${stepWord}, ${changeCount} ${changeWord}, ${formatHectares(hectares)} in all.`
+    : `Changes since ${sinceLabel}: ${stepCount} ${stepWord}, ${changeCount} ${changeWord}.`;
 }
 

@@ -245,7 +245,7 @@ export class ExploreTabMethods {
                 html += `<div class="explore-detail__hero explore-detail__hero--category">
                     <span class="explore-detail__icon">${cat.icon || '[cat]'}</span>
                     <h2 class="explore-detail__title">${this.escapeHtml(cat.name)}</h2>
-                    <p class="explore-detail__subtitle">${maps.length} map${maps.length !== 1 ? 's' : ''} in this category</p>
+                    <p class="explore-detail__subtitle">${maps.length} ${maps.length === 1 ? 'map' : 'maps'} in this category</p>
                 </div>`;
 
                 if (cat.description) {
@@ -275,7 +275,7 @@ export class ExploreTabMethods {
                 html += `<div class="explore-detail__hero explore-detail__hero--class">
                     <span class="explore-detail__icon">[class]</span>
                     <h2 class="explore-detail__title">${this.escapeHtml(cls.name)}</h2>
-                    <p class="explore-detail__subtitle">${clsMaps.length} map${clsMaps.length !== 1 ? 's' : ''} in this class</p>
+                    <p class="explore-detail__subtitle">${clsMaps.length} ${clsMaps.length === 1 ? 'map' : 'maps'} in this class</p>
                 </div>`;
 
                 if (cls.scope) {

@@ -194,6 +194,55 @@ test.describe('language preview flag on', () => {
     await expect(page.locator('h1')).toHaveText('About Civgraph');
   });
 
+  // A sentence with links in it (data-i18n-phrase; data/i18n/strings/phrases.txt has no translation
+  // yet, so the test serves one): translated whole, its links moved to where the language puts them.
+  test('a marked sentence is translated whole, links and all, and put back for English', async ({ page }) => {
+    await page.route(/\/assets\/i18n\/(?:ga|en)\.json/, async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const ga = /ga\.json/.test(route.request().url());
+      Object.assign(body.strings, {
+        'phrases.test_order': ga ? '<2>Beta</2> roimh <1>Alfa</1>, sin é' : '<1>Alpha</1> comes before <2>Beta</2>',
+        'phrases.test_links': ga ? 'Foinse thástála: {links}.' : 'Test source: {links}.',
+        'phrases.test_bad': ga ? 'Gan nasc' : 'No marker for <1>this</1>'
+      });
+      await route.fulfill({ response, json: body });
+    });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/pages/about.html');
+    await ready(page);
+    const ORDER = '<p id="t-order" data-i18n-phrase><a href="#a">Alpha</a> comes before\n <b>Beta</b></p>';
+    await page.evaluate((html) => {
+      document.querySelector('main').insertAdjacentHTML('beforeend', html);
+      document.querySelector('#t-order a').addEventListener('click', (e) => { e.preventDefault(); window.__clicked = true; });
+    }, `${ORDER}<p id="t-links" data-i18n-phrase>Test source: <a href="#1">One</a>; <a href="#2">Two</a> (note).</p><p id="t-bad" data-i18n-phrase>No marker for <i>this</i></p>`);
+    const markup = (id) => page.locator(id).evaluate((el) => el.innerHTML);
+    const english = await Promise.all(['#t-order', '#t-links', '#t-bad'].map(markup));
+    const select = page.locator('[data-lang-switch] select');
+
+    await select.selectOption('ga');
+    await expect(page.locator('#t-order')).toHaveText('Beta roimh Alfa, sin é');
+    expect(await markup('#t-order')).toBe('<b>Beta</b> roimh <a href="#a">Alfa</a>, sin é');
+    await page.locator('#t-order a').click();
+    expect(await page.evaluate(() => window.__clicked)).toBe(true); // the same link, not a copy
+    expect(await markup('#t-links')).toBe('Foinse thástála: <a href="#1">One</a>; <a href="#2">Two</a> (note).');
+    expect(await markup('#t-bad')).toBe(english[2]); // a translation that loses a link is not used
+
+    // The application draws the sentence again: it is translated again.
+    await page.evaluate(() => { document.querySelector('#t-links').innerHTML = 'Test source: <a href="#3">Three</a>.'; });
+    await expect(page.locator('#t-links')).toHaveText('Foinse thástála: Three.');
+
+    await select.selectOption('sco'); // no translation: the English
+    await expect(page.locator('#t-order')).toHaveText(/^Alpha comes before\s+Beta$/);
+    await select.selectOption('ga');
+    await expect(page.locator('#t-order')).toHaveText('Beta roimh Alfa, sin é');
+    await select.selectOption('en');
+    expect(await markup('#t-order')).toBe(english[0]);
+    expect(await markup('#t-links')).toBe('Test source: <a href="#3">Three</a>.');
+    expect(errors).toEqual([]);
+  });
+
   test('the choice persists across reloads and pages, and is in the address', async ({ page }) => {
     await page.goto('/pages/about.html');
     await ready(page);

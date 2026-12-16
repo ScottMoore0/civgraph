@@ -97,7 +97,8 @@ export const statsLine = (s) => `${siteNumber(s.works)} titles within Civgraph s
 export function libraryFilters(libraries, selected, counts = []) {
   return libraries.map((l) => {
     const c = counts.find((x) => x.library === l.id);
-    const n = c ? `${c.capped ? 'more than ' : ''}${siteNumber(c.n)}` : siteNumber(l.works);
+    let n = siteNumber(c ? c.n : l.works);
+    if (c?.capped) n = `more than ${n}`;
     return `<label class="qs-check"><input type="checkbox" name="lib" value="${esc(l.id)}"${selected.includes(l.id) ? ' checked' : ''}>
     <span>${esc(l.name)} <span class="qs-count" data-lib-count="${esc(l.id)}">(${esc(n)})</span></span></label>`;
   }).join('');
@@ -145,7 +146,7 @@ export function recordPage(a, { back, nav }) {
       <p class="qs-rec__actions"><a class="qs-btn" href="${esc(a.holdingUrl)}" target="_blank" rel="noopener">${esc(`View this record in ${lib.library}’s catalogue`)} ↗</a></p>`,
     source: `<p>${esc(a.credit)}</p>
           ${a.sharedSource ? '<p>This record derives at least in part from a shared cataloguing source (such as OCLC WorldCat).</p>' : ''}
-          <p><a href="${esc(a.holdingUrl)}" target="_blank" rel="noopener">${esc(`The record in ${lib.library}’s catalogue`)} ↗</a> is the authoritative version.</p>
+          <p data-i18n-phrase><a href="${esc(a.holdingUrl)}" target="_blank" rel="noopener">The record in ${esc(lib.library)}’s catalogue ↗</a> is the authoritative version.</p>
           <p><a href="${esc(SOURCES_PATH)}" data-go="${esc(SOURCES_PATH)}">The libraries and their credits</a></p>`,
   });
 }

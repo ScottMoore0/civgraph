@@ -155,8 +155,9 @@ export class TrendsMethods {
     const jurisdiction = electionTrendJurisdiction(this.activeEntry || this.activeBundle || {});
     const familyText = family || 'comparable elections';
     const place = jurisdiction === 'Republic of Ireland' ? 'the Republic of Ireland' : jurisdiction;
-    const placeText = place && !familyText.toLowerCase().includes(String(jurisdiction).toLowerCase()) ? ` in ${place}` : '';
-    const scopeText = `Share of the vote at ${familyText}${placeText}.`;
+    const scopeText = place && !familyText.toLowerCase().includes(String(jurisdiction).toLowerCase())
+      ? `Share of the vote at ${familyText} in ${place}.`
+      : `Share of the vote at ${familyText}.`;
     return `
       <section class="test2-election-trends" aria-label="${escapeHtml(title)}">
         <div class="test2-election-trends__header">
@@ -301,9 +302,8 @@ export class TrendsMethods {
       notes.push(`The ${model.series.length} largest parties at the most recent election are shown; ${model.totalSeries - model.series.length} others are not drawn.`);
     }
     if (selectionName && comparableCount > model.elections.length + 1) {
-      notes.push(`Showing ${model.elections.length} of ${comparableCount} comparable elections. `
-        + `${selectionName} appears under this name in those elections only; constituencies are `
-        + 'renamed and redrawn, and a predecessor under a different name is not yet linked to it.');
+      // One literal, so the note is one pattern (data/i18n/strings/patterns.txt).
+      notes.push(`Showing ${model.elections.length} of ${comparableCount} comparable elections. ${selectionName} appears under this name in those elections only; constituencies are renamed and redrawn, and a predecessor under a different name is not yet linked to it.`);
     }
     const footnotes = `<div class="test2-election-trends__notes">${notes.map((note) => `<p class="test2-election-trends__note">${escapeHtml(note)}</p>`).join('')}</div>`;
     const geography = selectedResult?.constituency || selectedResult?.localBody || 'overall results';

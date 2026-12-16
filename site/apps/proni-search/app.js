@@ -256,12 +256,13 @@ function updateStatus() {
     // could not see how many records they were looking at. count.js already returns the
     // per-level numbers; the total is their sum, not another query.
     const total = state.levels.reduce((sum, l) => sum + (Number(l.n) || 0), 0);
-    els.status.textContent = `Reference ${state.letter} - ${siteNumber(total)} record${total === 1 ? '' : 's'}: ${formatLevels(state.levels)}`;
+    els.status.textContent = `Reference ${state.letter} - ${siteNumber(total)} ${total === 1 ? 'record' : 'records'}: ${formatLevels(state.levels)}`;
     return;
   }
   if (state.total != null && !browseMode) {
-    const scope = state.letter ? ` in reference ${state.letter}` : '';
-    els.status.textContent = state.total === 0 ? 'No matching records.' : `${siteNumber(state.total)} result${state.total === 1 ? '' : 's'}${scope}`;
+    const count = `${siteNumber(state.total)} ${state.total === 1 ? 'result' : 'results'}`;
+    if (state.total === 0) els.status.textContent = 'No matching records.';
+    else els.status.textContent = state.letter ? `${count} in reference ${state.letter}` : count;
     return;
   }
   // Deliberately no "N+" while the exact count is in flight. It is only ever wrong for a

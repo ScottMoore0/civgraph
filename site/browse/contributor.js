@@ -71,7 +71,7 @@ export function renderContributorPanel() {
   if (auth.allowed) {
     els.contributorPanel.innerHTML = `
       <p class="contributor-panel__title">Contributor</p>
-      <p class="contributor-panel__body">Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'contributor')}</span>.</p>
+      <p class="contributor-panel__body" data-i18n-phrase>Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'contributor')}</span>.</p>
       <div class="contributor-panel__actions">
         <button type="button" class="contributor-btn contributor-btn--primary" data-contributor-action="submit-map">Submit map</button>
         <a class="contributor-btn" href="${escapeAttr(auth.logoutUrl || '/cdn-cgi/access/logout')}">Log out</a>
@@ -82,7 +82,7 @@ export function renderContributorPanel() {
   if (auth.authenticated && !auth.allowed) {
     els.contributorPanel.innerHTML = `
       <p class="contributor-panel__title">Contributor</p>
-      <p class="contributor-panel__body">Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'unknown')}</span>, but this account is not in the contributor allowlist.</p>
+      <p class="contributor-panel__body" data-i18n-phrase>Logged in as <span class="contributor-panel__email">${escapeHtml(auth.email || 'unknown')}</span>, but this account is not in the contributor allowlist.</p>
       <div class="contributor-panel__actions">
         <a class="contributor-btn" href="${escapeAttr(auth.logoutUrl || '/cdn-cgi/access/logout')}">Log out</a>
       </div>
@@ -632,9 +632,10 @@ export async function submitContributorForm(event) {
       throw new Error(detail || data.hint || data.error || `${response.status} ${response.statusText}`);
     }
     const warnings = data.dryRun?.warnings || [];
-    const message = `Submitted for review: ${data.submission?.id || 'pending'}.`
-      + (warnings.length ? ` Note: ${warnings.join(' ')}` : '')
-      + ' Nothing changes on the site until an administrator approves and applies it.';
+    const id = data.submission?.id || 'pending';
+    const message = warnings.length
+      ? `Submitted for review: ${id}. Note: ${warnings.join(' ')} Nothing changes on the site until an administrator approves and applies it.`
+      : `Submitted for review: ${id}. Nothing changes on the site until an administrator approves and applies it.`;
     submission.to('sent');
     show();
     status.textContent = message;

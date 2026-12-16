@@ -61,6 +61,8 @@ test('a ratchet names a known measure and a recorded count; the lists it reads g
   const p5 = FILE.criteria.find((c) => c.id === 'P5').evidence.asserts;
   assert.ok(p5.includes('measure-zero:api-addresses-outside-clients:packages/map/,packages/ui/,site/'), 'P5 holds API addresses outside the clients at 0');
   assert.ok(p5.includes('one-api-client-per-app'), 'P5 holds one API client per app');
+  // Zero since T7 (16 Dec 2026): every sentence the code built from pieces is whole, or one pattern.
+  assert.ok(FILE.criteria.some((c) => c.id === 'A5' && c.evidence.asserts.includes('measure-zero:i18n-code-built-parts')), 'A5 holds sentence parts built in code at 0');
   assert.ok(FILE.criteria.some((c) => c.id === 'P9' && c.evidence.asserts.includes('measure-zero:c6-all-unexcused')), 'P9 holds C6 over every line at 0');
 });
 

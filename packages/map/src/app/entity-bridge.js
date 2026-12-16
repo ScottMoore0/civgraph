@@ -159,7 +159,8 @@ export class EntityBridgeMethods {
         browseUrl: entityBrowseSearchUrl(pageKind, label),
         retry: () => this.openElectionEntityDetailInCatalogue(pageKind, keyText, { ...options, fromHistory: true })
       }, { addToHistory: false });
-      this.announce(detail ? `More than one person is called ${label}: choose one.` : `${label} could not be ${failure ? 'loaded' : 'found'}.`);
+      if (detail) this.announce(`More than one person is called ${label}: choose one.`);
+      else this.announce(failure ? `${label} could not be loaded.` : `${label} could not be found.`);
       return true;
     }
 

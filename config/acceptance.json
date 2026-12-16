@@ -78,12 +78,9 @@
       "status": "met",
       "evidence": {
         "tests": ["unit/i18n-new-language.test.mjs", "unit/i18n-languages.test.mjs", "unit/i18n-untranslated.test.mjs", "unit/site-format.test.mjs"],
-        "asserts": ["architecture-baseline-empty:C10"],
+        "asserts": ["architecture-baseline-empty:C10", "measure-zero:i18n-code-built-parts"],
         "browser": ["test:i18n"]
-      },
-      "ratchets": [
-        { "measure": "i18n-code-built-parts", "value": 105, "note": "sentence parts built in code (class part of data/i18n/review/untranslated-ui.txt, computed from the source as that list is); a language with another word order cannot translate them (stream T7)" }
-      ]
+      }
     },
     {
       "id": "P1",

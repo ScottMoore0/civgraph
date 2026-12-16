@@ -296,7 +296,10 @@ export class UrlStateMethods {
       const [view, a] = route.split('/');
       if (view === 'map' && a) return `Catalogue: ${this.mapLabel(a)}`;
       if (view === 'elections') return a === 'person' ? 'Elections: a person' : 'Catalogue: Elections';
-      if (view) return `Catalogue: ${view.charAt(0).toUpperCase()}${view.slice(1).replace(/-/g, ' ')}`;
+      if (view) {
+        const name = `${view.charAt(0).toUpperCase()}${view.slice(1).replace(/-/g, ' ')}`;
+        return `Catalogue: ${name}`;
+      }
     } catch { /* fall through */ }
     return 'Map';
   }
@@ -548,7 +551,10 @@ export class UrlStateMethods {
         if (this.elections && !this.elections.findEntryByCanonicalLayerId?.(id)) missing.push(`election “${id}”`);
       }
       if (missing.length) {
-        this.showMapError(`This link asks for ${missing.length === 1 ? 'something' : 'things'} not found here, so ${missing.length === 1 ? 'it was' : 'they were'} left out: ${missing.join(', ')}.`, { kind: 'info' });
+        const names = missing.join(', ');
+        this.showMapError(missing.length === 1
+          ? `This link asks for something not found here, so it was left out: ${names}.`
+          : `This link asks for things not found here, so they were left out: ${names}.`, { kind: 'info' });
       }
 
       // A feature link frames its feature, unless the address names a view of its own

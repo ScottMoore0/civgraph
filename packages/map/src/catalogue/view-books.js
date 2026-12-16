@@ -10,7 +10,10 @@ export function booksHtml(c) {
   const all = c.books?.books || [];
   if (!all.length) return '<p class="cn-empty">The book shelf could not be loaded.</p>';
   const shown = c.query ? all.filter((b) => c.bookHits?.has(b.id)) : all;
-  if (!shown.length) return `<p class="cn-empty" role="status">No books match “${esc(c.query)}”.${c.otherTabHint()}</p>`;
+  if (!shown.length) {
+    const none = `No books match “${esc(c.query)}”.`;
+    return `<p class="cn-empty" role="status">${none}${c.otherTabHint()}</p>`;
+  }
   // Books were listed above, so the list is loaded.
   const cats = (/** @type {import('../data-service.js').BooksDocument} */ (c.books).categories || []).map((cat) => ({ cat, list: shown.filter((b) => b.category === cat.id) })).filter((g) => g.list.length);
   const uncategorised = shown.filter((b) => !(/** @type {import('../data-service.js').BooksDocument} */ (c.books).categories || []).some((cat) => cat.id === b.category));

@@ -57,7 +57,8 @@ export class LegendMethods {
     const rows = district
       ? /** @type {BundleResult[]} */ (/** @type {unknown} */ (buildCouncilSummary(this.currentResults()).map((row) => ({ winnerParty: row.leadingParty, leadingParty: row.leadingParty, colour: this.mainPanePartyColour(row.leadingParty, row.colour), leadingColour: this.mainPanePartyColour(row.leadingParty, row.colour) }))))
       : this.currentResults();
-    const title = `${MODE_LABELS[mode] || mode}${district ? ' by council' : ''}`;
+    const measure = MODE_LABELS[mode] || mode;
+    const title = district ? `${measure} by council` : measure;
     /** @type {import('../views/legend-view.mjs').LegendModel} */
     const model = { title, election: this.activeBundle.displayTitle || this.activeEntry.displayTitle || '', items: [], ramp: null, seats: false };
     if (['winner', 'leadingParty'].includes(mode)) {

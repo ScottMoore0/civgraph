@@ -106,7 +106,7 @@ export function recordPage(a, { back, nav }) {
       <p class="qs-rec__actions"><a class="qs-btn" href="${esc(a.qubUrl)}" target="_blank" rel="noopener">View this record in QUB Library’s catalogue ↗</a></p>`,
     source: `<p>${esc(a.credit)}</p>
           ${a.sharedSource ? '<p>This record derives at least in part from a shared cataloguing source (such as OCLC WorldCat).</p>' : ''}
-          <p><a href="${esc(a.qubUrl)}" target="_blank" rel="noopener">The record in QUB Library’s catalogue ↗</a> is the authoritative version.</p>
+          <p data-i18n-phrase><a href="${esc(a.qubUrl)}" target="_blank" rel="noopener">The record in QUB Library’s catalogue ↗</a> is the authoritative version.</p>
           ${catalogueLinks()}`,
   });
 }
@@ -117,6 +117,6 @@ export function recordPage(a, { back, nav }) {
  */
 export const recordMissing = (id, back) => `<div class="qs-rec__toolbar"><a class="qs-back" href="${esc(back)}" data-go="${esc(back)}">← Back to results</a></div>
   <article class="qs-rec qs-rec--missing"><h2 class="qs-rec__title">Not in this app</h2>
-  <p>Record ${esc(id)} is not among the records within Civgraph scope. If it is a QUB record, it is in the full
+  <p data-i18n-phrase>Record ${esc(id)} is not among the records within Civgraph scope. If it is a QUB record, it is in the full
     catalogue file, and <a href="${esc(qubRecordLink(id))}" target="_blank" rel="noopener">in QUB Library’s catalogue ↗</a>.</p>
   ${catalogueLinks()}</article>`;

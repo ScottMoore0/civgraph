@@ -83,5 +83,5 @@ export const exportBar = (b) => `<div class="${b.cls}">
  */
 export function resultCount(n, { capped = false, fmt, none = 'No matching records.', noun = ['result', 'results'] }) {
   if (!n && !capped) return none;
-  return `${capped ? 'More than ' : ''}${fmt(n)} ${n === 1 && !capped ? noun[0] : noun[1]}`;
+  return capped ? `More than ${fmt(n)} ${noun[1]}` : `${fmt(n)} ${n === 1 ? noun[0] : noun[1]}`;
 }

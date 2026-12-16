@@ -7,6 +7,7 @@
 
 import uiController from '../ui-controller.js';
 import { normalizeEntityName } from './helpers.mjs';
+import { loadFailureText } from './load-failure-text.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 
 /**
@@ -147,7 +148,7 @@ export class UiWiringMethods {
         this.updateActiveLayers();
         this.updateURLState();
         this.undoNavigationSince(navMark);
-        const error = /** @type {Error & { code?: string }} */ (new Error(`${this.mapLabel(mapId)} could not be loaded: ${navigator.onLine === false ? 'you appear to be offline' : 'its map data did not arrive'}.`));
+        const error = /** @type {Error & { code?: string }} */ (new Error(loadFailureText(this.mapLabel(mapId), 'mapData')));
         error.code = 'layer-data-failed';
         this.reportMapLoadFailure(mapId, error, { replace });
         throw error;

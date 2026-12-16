@@ -306,7 +306,9 @@ export class FeatureInfoMethods {
             ? (statistic.licence.url ? `<a href="${esc(statistic.licence.url)}" target="_blank" rel="noopener">${esc(statistic.licence.short || statistic.licence.name)}</a>` : esc(statistic.licence.short || statistic.licence.name))
             : '';
         const cite = source || licence
-            ? `<p class="feature-info__statistic-source">Source: ${source}${source && licence ? ', ' : ''}${licence}</p>`
+            ? (source && licence
+                ? `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source}, ${licence}</p>`
+                : `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source || licence}</p>`)
             : '';
         return `<div class="feature-info__metrics feature-info__statistic" data-census-statistic="${esc(statistic.entryId)}">${rows.join('')}</div>${cite}`;
     }

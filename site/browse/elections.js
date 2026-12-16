@@ -185,7 +185,7 @@ function renderGazetteRulesPanel(items) {
           <li>
             <strong>${escapeHtml(entry.label || '')}</strong>
             <span>${escapeHtml(entry.text || '')}</span>
-            ${entry.sources?.length ? `<span class="browse-gazette-source">Source: ${gazetteSourceLinks(entry.sources)}.</span>` : ''}
+            ${entry.sources?.length ? `<span class="browse-gazette-source" data-i18n-phrase>Source: ${gazetteSourceLinks(entry.sources)}.</span>` : ''}
           </li>`).join('')}
       </ul>
       <p class="browse-gazette-source browse-gazette-source--panel">From the Belfast Gazette, Open Government Licence v3.0.</p>
@@ -212,7 +212,7 @@ function renderGazettePollingPanel(table) {
           <tbody>${table.rows.map((/** @type {BrowseItem} */ row) => `<tr><td>${escapeHtml(row['district'] || '')}</td><td>${escapeHtml((row['area'] || []).join(', '))}</td>${hasPlace ? `<td>${escapeHtml(row['place'] || '')}</td>` : ''}</tr>`).join('')}</tbody>
         </table>
       </div>
-      ${table.source ? `<p class="browse-gazette-source browse-gazette-source--panel">Source: ${gazetteSourceLinks([table.source])}. Names corrected from the printed page where the scan misread them; Open Government Licence v3.0.</p>` : ''}
+      ${table.source ? `<p class="browse-gazette-source browse-gazette-source--panel" data-i18n-phrase>Source: ${gazetteSourceLinks([table.source])}. Names corrected from the printed page where the scan misread them; Open Government Licence v3.0.</p>` : ''}
     </section>
   `;
 }
@@ -413,7 +413,7 @@ export async function renderAreaResultsPanel(item) {
         </table>
       </div>
       ${countTables ? `<h3>Every count, by ${escapeHtml(label.toLowerCase())}</h3>${countTables}` : ''}
-      ${sources ? `<p class="browse-gazette-source browse-gazette-source--panel">Source: ${sources}.</p>` : ''}
+      ${sources ? `<p class="browse-gazette-source browse-gazette-source--panel" data-i18n-phrase>Source: ${sources}.</p>` : ''}
     </section>
   `;
 }
