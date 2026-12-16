@@ -285,7 +285,6 @@ CONFLICTS = {
     C + '15': ("Nora Bennis's National Party founded January 1996", 'party_registry national-party-1995 founded 1995-12 and party-events national-party-1995:founded:1995-12 (Irish Political Studies 11, p. 308)'),
     C + '16': ("National Party renamed Christian Democrats (the National Party) in 1999", 'party_registry national-party-1995 notes: renamed the Christian Democrats in 1998 (Wikipedia)'),
     C + '117': ("Workers' Party (then Sinn Féin, Gardiner Place) registered from 23 Jul 1971", 'party-lineage workers-party note dated 1971-08: registered to contest Dáil and local elections'),
-    '07907180008406628#71': ('Northern Ireland Unionist Party launched 5 Jan 1999', 'party_registry niup founded 1999-01-15 (owner, 26 Jul 2026); party-events niup:split:1999-01-05 (Elliott & Flackes) agrees with the day'),
 }
 # two journal sources disagree and Civgraph holds nothing: neither is taken (for the owner)
 UNSETTLED = {}
@@ -296,11 +295,12 @@ UNSETTLED = {}
 # sources agree on it (owner's standing approval of 3 Dec 2026). Each source is a citation of its own; its
 # 'fact' key starts 'w55:', so a re-run takes it off first, as it does this import's article citations.
 ACCESSED = '2026-12-15'
+W56 = '2026-12-16'          # the day the w56-parties sources were read
 
 
-def _web(title, publisher, url):
+def _web(title, publisher, url, accessed=None):
     return {'kind': 'newspaper' if publisher in ('The Irish Times',) else 'web', 'title': title, 'publisher': publisher, 'url': url,
-            'accessed': ACCESSED}
+            'accessed': accessed or ACCESSED}
 
 
 WEB = {
@@ -327,6 +327,28 @@ WEB = {
     'w55:rte-2007-01-08': _web('RTÉ News, 8 January 2007: death of David Ervine', 'RTÉ', 'https://www.rte.ie/news/2007/0108/84317-ervined'),
     'w55:it-1997-09-27': _web('Mark Brennock, "Passionate worker for disadvantaged", The Irish Times, 27 September 1997', 'The Irish Times',
                               'https://www.irishtimes.com/news/passionate-worker-for-disadvantaged-1.110254'),
+    # the Northern Ireland Unionist Party's founding and the Progressive Unionist leaders from 2007 (w56-parties)
+    'w56:rte-1999-01-05': _web('RTÉ News, "UK Unionist Party splits", 5 January 1999', 'RTÉ', 'https://www.rte.ie/news/1999/0105/287-ukup/', W56),
+    'w56:it-1999-01-06': _web('"McCartney men form new party", The Irish Times, 6 January 1999', 'The Irish Times',
+                              'https://www.irishtimes.com/news/mccartney-men-form-new-party-1.143072', W56),
+    'w56:it-2007-01-22': _web('"Purvis chosen as new PUP leader", The Irish Times, 22 January 2007', 'The Irish Times',
+                              'https://www.irishtimes.com/news/purvis-chosen-as-new-pup-leader-1.802125', W56),
+    'w56:4ni-2007-01-23': _web('"Dawn Purvis chosen as PUP leader", 4NI, 23 January 2007', '4NI',
+                               'https://www.4ni.co.uk/northern-ireland-news/58559/dawn-purvis-chosen-as-pup-leader', W56),
+    'w56:it-2010-06-03': _web('"Dawn Purvis resigns as PUP leader", The Irish Times, 3 June 2010', 'The Irish Times',
+                              'https://www.irishtimes.com/news/dawn-purvis-resigns-as-pup-leader-1.859071', W56),
+    'w56:rte-2010-06-03': _web('RTÉ News, "Dawn Purvis resigns as PUP leader", 3 June 2010', 'RTÉ', 'https://www.rte.ie/news/2010/0603/moffettb.html', W56),
+    'w56:it-2010-10-16': _web('"PUP elects Ervine as leader", The Irish Times, 16 October 2010', 'The Irish Times',
+                              'https://www.irishtimes.com/news/pup-elects-ervine-as-leader-1.865712', W56),
+    'w56:bbc-2010-10-16': _web('BBC News, "Ervine\'s brother is elected new PUP leader", 16 October 2010', 'BBC',
+                               'https://www.bbc.co.uk/news/uk-northern-ireland-11558245', W56),
+    'w56:rte-2011-06-02': _web('RTÉ News, "PUP leader Brian Ervine to resign", 2 June 2011', 'RTÉ', 'https://www.rte.ie/news/2011/0602/301917-pup', W56),
+    'w56:slugger-2011-10-16': _web('Alan Meban, "Round-up of the PUP conference", Slugger O\'Toole, 16 October 2011', "Slugger O'Toole",
+                                   'https://sluggerotoole.com/2011/10/16/round-up-of-the-pup-conference-including-audio-from-speeches/', W56),
+    'w56:belfast-live-2023-06-15': _web('Brendan Hughes, "Coleraine councillor Russell Watton is new PUP leader", Belfast Live, 15 June 2023', 'Belfast Live',
+                                        'https://www.belfastlive.co.uk/news/northern-ireland/coleraine-councillor-russell-watton-new-27130210', W56),
+    'w56:ni-elects-2023-06-15': _web('"PUP appoint Russell Watton as their new leader", Northern Ireland Elects, 15 June 2023', 'Northern Ireland Elects',
+                                     'https://nielects.com/news/2023/06/15/pup-appoint-russell-watton-as-their-new-leader', W56),
 }
 # held tenures the research corrects or confirms: matched by id, or by office and person (a tenure whose start
 # was unknown has a 'to-' id, which the start re-keys); 'set' changes fields, 'web' and 'facts' are cited
@@ -346,6 +368,23 @@ RESEARCHED_NEW_TENURES = [
     {'office': 'pup-leader', 'person': '43118', 'start': '2002-04-13', 'end': '2007-01-08', 'ended': 'died',
      'how': 'Northern Ireland Assembly member 34; the only David Ervine of the Progressive Unionist Party in the records',
      'web': ['w55:it-2002-04-13', 'w55:cain-organisations-p', 'w55:it-2007-01-08', 'w55:rte-2007-01-08']},
+    # the leaders after him (w56-parties, 16 Dec 2026): a day only where two independent sources give it. Hugh
+    # Smyth's interim months (June to October 2011) rest on one source and are the owner's to decide.
+    {'office': 'pup-leader', 'person': '95738', 'start': '2007-01-22', 'end': '2010-06', 'began': 'elected', 'ended': 'resigned',
+     'how': 'Northern Ireland Assembly member for East Belfast; the only Dawn Purvis in the records',
+     'web': ['w56:it-2007-01-22', 'w56:4ni-2007-01-23', 'w56:it-2010-06-03', 'w56:rte-2010-06-03']},
+    {'office': 'pup-leader', 'person': '41035', 'start': '2010-06', 'end': '2010-10-16', 'note': 'Interim leader.',
+     'how': 'Belfast City councillor; the John Kyle of the Progressive Unionist Party at the elections from 2011',
+     'web': ['w56:it-2010-06-03', 'w56:rte-2010-06-03', 'w56:it-2010-10-16', 'w56:bbc-2010-10-16']},
+    {'office': 'pup-leader', 'person': '91884', 'start': '2010-10-16', 'end': '2011-06', 'began': 'elected', 'ended': 'resigned',
+     'how': 'candidate in Belfast East, May 2011; the only Brian Ervine in the records',
+     'web': ['w56:it-2010-10-16', 'w56:bbc-2010-10-16', 'w56:rte-2011-06-02']},
+    {'office': 'pup-leader', 'person': '101355', 'start': '2011-10-15', 'end': '2023-06', 'began': 'elected', 'ended': 'resigned',
+     'how': 'Belfast City councillor; the only Billy Hutchinson of the Progressive Unionist Party in the records',
+     'web': ['w56:slugger-2011-10-16', 'w56:belfast-live-2023-06-15', 'w56:ni-elects-2023-06-15']},
+    {'office': 'pup-leader', 'person': '38454', 'start': '2023-06', 'began': 'appointed',
+     'how': 'Causeway Coast and Glens councillor; the only Russell Watton in the records',
+     'web': ['w56:belfast-live-2023-06-15', 'w56:ni-elects-2023-06-15']},
 ]
 # conflicts the research settles without a change, or with the change above: (the article's fact, how it was settled)
 RESOLVED = {
@@ -440,7 +479,8 @@ EVENTS5 = [
     ('independents-4-change', 'renamed', '2015-09-25', ['07907184.2016.1198108#48'],
      {'name': 'Independents 4 Change', 'formerName': 'Independents for Equality Movement'}),
     ('identity-ireland', 'registered', '2015-11-11', ['07907184.2017.1395203#148'], {}),
-    ('niup', 'founded', '1999', ['1356347042000269747#76'], {}),
+    # 5 January 1999, the day the four left the UK Unionists (owner, 15 Dec 2026: it replaces the 15 January of July 2026)
+    ('niup', 'founded', '1999-01-05', ['07907180008406628#71', '1356347042000269747#76'], {'web': ['w56:rte-1999-01-05', 'w56:it-1999-01-06']}),
 ]
 CONFLICTS5 = {
     '01402382.2011.616669#22': ('Progressive Democrats dissolved November 2009', 'party-events progressive-democrats:dissolved:2009-12-11'),
@@ -801,6 +841,8 @@ def main():
                'end': t.get('end'), 'endPrecision': precision(t.get('end')), 'began': t.get('began'), 'ended': t.get('ended')}
         if not rec.person(t['person']):
             sys.exit(f"FAIL: person {t['person']} is not in the records build")
+        if t.get('note'):
+            row['note'] = t['note']
         row['matchedBy'] = f"name, party and the period ({t['how']}); named in the sources cited"
         row['citations'] = web(t['web'])
         row['id'] = tenure_key(row)

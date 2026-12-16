@@ -12,7 +12,9 @@ Inputs (staged extractions, outside the repository):
                       McCracken IHS 3 before 1801; McColgan IHS 20 on the Provisional Government of 1922)
   --catalogue         the articles' catalogue (catalogue.sqlite), for DOIs
   --records           a records build (its SQLite file): the persons Civgraph holds, to match by evidence
-  --decisions         optional: the owner's filled list of unclear person matches (unclear-persons.csv)
+  --decisions         the filled list of unclear person matches (unclear-persons.csv): the stage-4 seats name
+                      men it registers (SEATS, 'decided'), so the import cannot run without it
+  --id-map            the owner-approved merges of registered persons (old id -> surviving id)
   --report            where the review lists are written (unclear persons, links, new persons, held rows)
 
 Writes (with --write):
@@ -44,6 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from import_irish_parliament import (Citations, clean_date, constituency_display, name_key,  # noqa: E402
                                      precision, resolve_constituency, slug, year)
+from ef_offices import PARTY_JURISDICTION_PERIODS  # noqa: E402
 from journal_offices_evidence import Records, fold, resolve  # noqa: E402
 import journal_offices_national as nat  # noqa: E402
 
@@ -65,7 +68,8 @@ INSTITUTIONS = [
     {'id': 'ie-provisional-government-1922', 'name': 'Provisional Government of Ireland (1922)', 'kind': 'government', 'jurisdiction': 'ireland'},
     {'id': 'ni-executive-1999', 'name': 'Northern Ireland Executive (from 1999)', 'kind': 'government', 'jurisdiction': 'northern-ireland'},
     {'id': 'irish-privy-council', 'name': 'Privy Council of Ireland (to 1922)', 'kind': 'government', 'jurisdiction': 'ireland'},
-    {'id': 'party-green-ie', 'name': 'Green Party / Comhaontas Glas', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'green-ie'},
+    {'id': 'party-green-ie', 'name': 'Green Party / Comhaontas Glas', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'green-ie',
+     'jurisdictions': PARTY_JURISDICTION_PERIODS['green-ie']},
     {'id': 'party-social-democrats', 'name': 'Social Democrats', 'kind': 'party', 'jurisdiction': 'ireland', 'partyId': 'social-democrats'},
 ]
 
@@ -609,7 +613,7 @@ def main():
     ap.add_argument('--stage4', required=True)
     ap.add_argument('--catalogue')
     ap.add_argument('--records', required=True)
-    ap.add_argument('--decisions', help='unclear-persons.csv with its decision column filled (a person id: link; "new: <name>": '
+    ap.add_argument('--decisions', required=True, help='unclear-persons.csv with its decision column filled (a person id: link; "new: <name>": '
                     'register under that name; "none": take none) and its evidence column; a blank decision stays listed')
     ap.add_argument('--id-map', help="the Irish Parliament duplicates stream's id map (old id -> surviving id; owner-approved merges): "
                     'a tenure linked to a merged-away id moves to the survivor; one linked to a split id is listed, not moved')
@@ -933,6 +937,8 @@ def main():
         t = new_tenure(oid, None, s.get('start'), s.get('end'), s.get('startBy'), s.get('stillInPostOn'),
                        s.get('began') or ('elected' if s.get('start') else None), s.get('ended'), s.get('note'), None, cite(s['facts']))
         if 'decided' in s:      # a man a decision registers (owner question 6): joined to his registration
+            if s['decided'] not in decided_regs:
+                sys.exit(f"FAIL: no decision registers {s['decided']!r} (facts {', '.join(s['facts'])}): --decisions is not the filled list")
             t['matchedBy'] = s['evidence']
             decided_regs[s['decided']]['tenures'].append(t)
             continue
@@ -1057,6 +1063,10 @@ def main():
     remapped, unmapped_split = remap_ids(a.id_map, modern + preunion, taken)
     for t, old in remapped:
         report['remapped'].append({'tenure': t['id'], 'old person': old, 'surviving person': t['personId']})
+    for t in modern + preunion:     # a later person merge that re-keyed a tenure says so in its own words: they stand
+        was = previous.get(t['id'], {}).get('matchedBy') or ''
+        if was.startswith(f"joined to {t['personId']}, the same man"):
+            t['matchedBy'] = was
     for t, old, news in unmapped_split:
         report['remap-needed'].append({'tenure': t['id'], 'person (split)': old, 'split into': ';'.join(news)})
     for name in ('remapped', 'remap-needed'):
@@ -1086,8 +1096,8 @@ def main():
     dump(os.path.join(TENURES_DIR, OUT_MODERN), {'schemaVersion': 1, 'description': MODERN_DESCRIPTION, 'tenures': modern})
     dump(os.path.join(TENURES_DIR, OUT_PREUNION), {'schemaVersion': 1, 'description': PREUNION_DESCRIPTION, 'tenures': preunion})
     ours_inst = {i['id'] for i in INSTITUTIONS}
-    offices_doc['institutions'] = [i for i in offices_doc['institutions'] if i['id'] not in ours_inst] + INSTITUTIONS
-    offices_doc['offices'] = [o for o in offices_doc['offices'] if o['id'] not in mine] + add_offices
+    offices_doc['institutions'] = in_place(offices_doc['institutions'], ours_inst, INSTITUTIONS)
+    offices_doc['offices'] = in_place(offices_doc['offices'], mine, add_offices)
     dump(OFFICES_FILE, offices_doc)
     noncand_doc['persons'] = [p for p in noncand_doc['persons'] if int(p['personId']) < FIRST_ID] + sorted(reg_list, key=lambda p: int(p['personId']))
     dump(NONCAND_FILE, noncand_doc)
@@ -1096,6 +1106,14 @@ def main():
     ev['events'] = sorted([e for e in ev['events'] if e['id'] not in ours_ev] + events, key=lambda e: (e['partyId'], e['date'], e['id']))
     dump(EVENTS_FILE, ev)
     return 0
+
+
+def in_place(held, ours, rows):
+    """The held list with this import's rows (ids `ours`) rewritten: a row keeps the place it has, a new one goes to
+    the end, one no longer made goes. A later import's rows so stay where they are, whichever step ran last."""
+    by_id = {r['id']: r for r in rows}
+    out = [by_id.pop(h['id'], None) if h['id'] in ours else h for h in held]
+    return [h for h in out if h is not None] + list(by_id.values())
 
 
 def union_members(con):
@@ -1131,8 +1149,8 @@ def load_decisions(path):
     national office holder, 'new: <name>' (register him under that name). The evidence column ('decision
     evidence', or 'evidence') becomes the tenures' matchedBy; rows with no decision are left unclear."""
     out = {}
-    if not path or not os.path.exists(path):
-        return out
+    if not os.path.exists(path):
+        sys.exit(f'FAIL: --decisions: no such file: {path}')
     for r in csv.DictReader(open(path, encoding='utf-8-sig')):
         d = (r.get('decision (person id, or "none")') or r.get('decision') or '').strip()
         if d:

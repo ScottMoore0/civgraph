@@ -301,6 +301,30 @@
       "label": "same as",
       "description": "The same entity's item in another knowledge base: a person's Wikidata item (CC0), from the person's official ids or Civgraph's Wikidata crosswalk.",
       "valueType": "url"
+    },
+    {
+      "id": "cg:property:subsidiary-of",
+      "label": "subsidiary of",
+      "description": "A party this party is or was a subsidiary of (its region, section or affiliate), dated and cited.",
+      "valueType": "entity"
+    },
+    {
+      "id": "cg:property:has-subsidiary",
+      "label": "subsidiaries",
+      "description": "A party that is or was a subsidiary of this party: the inverse of subsidiary of, with the same dates and sources.",
+      "valueType": "entity"
+    },
+    {
+      "id": "cg:property:start-time",
+      "label": "start time",
+      "description": "When a statement began to hold, as precise as the cited source gives it.",
+      "valueType": "date"
+    },
+    {
+      "id": "cg:property:end-time",
+      "label": "end time",
+      "description": "When a statement ceased to hold, as precise as the cited source gives it.",
+      "valueType": "date"
     }
   ]
 }

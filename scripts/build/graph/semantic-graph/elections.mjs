@@ -1,10 +1,12 @@
 // Stage: Browse parties and elections -> graph entities and statements.
+import { browsePartySlugResolver } from '../../../lib/facts-model.mjs';
 import { makeEntityId, slugify } from '../../../lib/graph-entity-id.mjs';
 import { NOT_A_PARTY, TYPE, PROP } from './context.mjs';
 import { entityValue, stringValue, dateValue, numberValue, qualifier, compactObject, normalizeArray, normalizeKey, searchHintList } from './records.mjs';
-import { electionByKey, contestFileByElectionContest, addEntity, addStatement, getPartyEntity, getBodyEntity, getContestEntity, contestInputsForElection, contestSourceFile, originalSourceReferences, addDateStatements, browseReference, addPartyAliases, addBrowseMappings } from './store.mjs';
+import { entities, electionByKey, contestFileByElectionContest, getGenericSourceEntity, addEntity, addStatement, getPartyEntity, getBodyEntity, getContestEntity, contestInputsForElection, contestSourceFile, originalSourceReferences, addDateStatements, browseReference, addPartyAliases, addBrowseMappings } from './store.mjs';
 /** @typedef {import('./types.mjs').PartyRecord} PartyRecord */
 /** @typedef {import('./types.mjs').ElectionRecord} ElectionRecord */
+/** @typedef {import('@civgraph/types').PartiesRegistryTypes.Entity} RegistryParty */
 
 /** @param {PartyRecord[]} items */
 export function buildPartyEntities(items) {
@@ -28,6 +30,43 @@ export function buildPartyEntities(items) {
     });
     addBrowseMappings('parties', item, id);
     addPartyAliases(id, [item.title, item.canonicalName, item.id, item.slug, ...(item.observedNames || [])]);
+  }
+}
+
+/**
+ * Which party is a subsidiary of which, both ways, from the parties registry (`subsidiaryOf`): the
+ * statement on the subsidiary and its inverse on the parent, with the same dates and sources. A party
+ * is its Browse page's entity. One with no page of its own has an entity under its registry id: where
+ * one page holds both (the two Green parties), that is the subsidiary.
+ * @param {RegistryParty[]} registryParties  party_registry.json entities
+ * @param {PartyRecord[]} items  the Browse parties
+ * @param {Record<string, string>} partyNames  party-names.json: label -> Browse slug
+ */
+export function buildPartySubsidiaries(registryParties, items, partyNames) {
+  const byId = new Map(registryParties.map((p) => [p.id, p]));
+  const slugOf = browsePartySlugResolver(registryParties, partyNames, new Set(items.map((item) => String(item.slug || ''))));
+  const ownEntity = (/** @type {string} */ partyId) => {
+    const id = makeEntityId('party', partyId);
+    addEntity(id, { typeIds: [TYPE.party], label: byId.get(partyId)?.name || partyId });
+    return id;
+  };
+  for (const party of registryParties) {
+    for (const relation of party.subsidiaryOf || []) {
+      const [childSlug, parentSlug] = [slugOf(party.id), slugOf(relation.party)];
+      const shared = childSlug !== null && childSlug === parentSlug;
+      const childId = childSlug && !(shared && childSlug !== party.id) ? makeEntityId('party', childSlug) : ownEntity(party.id);
+      const parentId = parentSlug && !(shared && childSlug === party.id) ? makeEntityId('party', parentSlug) : ownEntity(relation.party);
+      const qualifiers = [
+        qualifier(PROP.startTime, dateValue(relation.from)),
+        qualifier(PROP.endTime, dateValue(relation.until))
+      ].filter(Boolean);
+      const references = relation.citations.map((c) => {
+        const sourceId = getGenericSourceEntity({ label: c.title, ...(c.url ? { url: c.url } : {}) }, { sourceKind: c.kind });
+        return compactObject({ sourceId, sourceTitle: entities.get(sourceId)?.label, sourceUrl: c.url || undefined });
+      });
+      addStatement({ subjectId: childId, propertyId: PROP.subsidiaryOf, value: entityValue(parentId), qualifiers, references });
+      addStatement({ subjectId: parentId, propertyId: PROP.hasSubsidiary, value: entityValue(childId), qualifiers, references });
+    }
   }
 }
 

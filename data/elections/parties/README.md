@@ -55,6 +55,9 @@ Northern Ireland:
 | `joint-ticket` | 2 | `ucunf`, `solidarity-pbp` |
 | `referendum-option` | 2 | `ref-yes`, `ref-no` |
 
+Independent Fianna Fáil (`independent-fianna-fail`) stays an independent label, not a party
+(owner, 15 Dec 2026).
+
 **Resolution is complete**: 29,691 of 29,697 candidacies resolve cleanly, 6 resolve to an
 entity but fall outside its lifespan (the back-labelling cases), 0 unresolved, 0
 ambiguous.
@@ -142,7 +145,7 @@ dates must check `foundedPrecision` before treating one as exact.
 | Ecology (NI) | 1981-05-20 | **dissolved** | 1990-02-12 | 13 | 1981-05-20 | 0y 0m |
 | Green (NI) | 1990-02-12 | active | — | 263 | 1990-05-17 | 0y 3m |
 | UKUP | **1995** *(year only)* | dissolved | 2008-09-04 | 75 | 1995-06-15 | 0y 5m |
-| NIUP | 1999-01-15 | dissolved | 2008-03-10 | 12 | 2001-06-07 | 2y 4m |
+| NIUP | 1999-01-05 | dissolved | 2008-03-10 | 12 | 2001-06-07 | 2y 4m |
 | PBP | 2005-10-21 | active | — | 108 | 2007-03-07 | 1y 4m |
 | TUV | 2007-12-07 | active | — | 264 | 2009-06-04 | 1y 6m |
 | NI21 | 2013-06-06 | dissolved | 2016-11-03 | 49 | 2014-05-22 | 0y 11m |
@@ -181,6 +184,29 @@ Both also show why `status` matters. NIUP's last candidacy is 2003-11-26, more t
 years before it dissolved; the UKUP's is 2007-03-07, eighteen months before. The derived
 `lastYear` would have reported those parties as ending in 2003 and 2007.
 
+## Subsidiaries (15 Dec 2026)
+
+`subsidiaryOf` says a party is, or was, a subsidiary of another: its region, section or
+affiliate. It is stored once, on the subsidiary, and may name several parties:
+
+```json
+"subsidiaryOf": [{ "party": "green-ie", "from": "2006", "citations": [...] }]
+```
+
+- `from` and the optional `until` are as precise as the source (`2006`, `2006-12`, `2006-12-04`).
+- The parent's subsidiaries are derived, never stored: `subsidiariesOf` in
+  `packages/registries/src/parties.mjs` (`parentPartiesOf` reads the stored way).
+- The parties check (`subsidiaryErrors`) refuses an unknown party, a label that is no party, a
+  self-link, a cycle, an end before the beginning, dates outside either party's life, the same
+  relation twice for one time, and a missing citation.
+- Party pages show "Subsidiary of" and "Subsidiaries". The API's party profile has `subsidiaryOf`
+  and `subsidiaries`. The graph has `subsidiary-of` and `has-subsidiary`.
+- Where one Browse page holds both parties, the page lists the relation once, under
+  "Subsidiaries", without a link to itself. The two Green parties share `/browse/parties/green`.
+
+It is used only for the Green Party in Northern Ireland, a subsidiary of the Green Party
+(Ireland) from 2006. Other parties need the owner's approval.
+
 ## Dates that are what their source records (29 Nov 2026)
 
 A founding or end date shows exactly the event its source records, as a `party-events.json`
@@ -191,6 +217,9 @@ National Council's), a founding by a split or a `reunited` merger; an end that i
 Independent Unionist Group). A registry entity with `matchingWindowOnly: true` has founded
 and dissolved dates that only bound its candidacies (a contest year): they are kept for
 matching and never shown as a founding or dissolution.
+
+A party page gives the dates and status of the entry it is named for by id, or of the one party it
+holds (`registryEntryOfPage`): `/browse/parties/ni-unionist-party` is `niup`.
 
 ## Strings shared between two parties
 

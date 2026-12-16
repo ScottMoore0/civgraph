@@ -374,7 +374,7 @@ export function normalizeLabel(value) {
  * keys parties by label, the registry by identity, and the two coincide for most parties
  * (uup, alliance, fianna-fail); otherwise the registry entity's name and aliases are looked up
  * in party-names.json (label -> slug), as a candidacy's label is.
- * @param {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[] }[]} registryEntities
+ * @param {{ id: string, name?: string, shortName?: string | null, aliases?: (string | { string?: string } | null)[] }[]} registryEntities
  *   party_registry.json entities
  * @param {Record<string, string>} partyNames  party-names.json: folded label -> Browse slug
  * @param {Set<string>} browseSlugs
@@ -442,4 +442,21 @@ export function indexFactsModel(model) {
   // A party's offices (leader, chair ...), through the institution or the office's own partyId.
   const officesByParty = by(model.offices, (o) => o.partyId || institutionById.get(o.institution)?.partyId);
   return { officeById, institutionById, tenuresByPerson, tenuresByOffice, affiliationsByPerson, honoursByPerson, eventsByParty, officesByParty };
+}
+
+/**
+ * The registry entry whose dates and status a Browse party page gives: the party the page is named for
+ * by id, else the one registry entry the page holds, when it is a party (NI Unionist Party, niup). A
+ * page of several parties under none of their ids (Green, the two Vanguards) gives none of their dates.
+ * @template {{ id: string, type?: string }} T
+ * @param {string} slug
+ * @param {string[]} registryIds  the registry ids that fold into the page
+ * @param {Map<string, T>} byId
+ * @returns {T | undefined}
+ */
+export function registryEntryOfPage(slug, registryIds, byId) {
+  const own = byId.get(slug);
+  if (own || registryIds.length !== 1) return own;
+  const only = byId.get(String(registryIds[0]));
+  return only?.type === 'party' ? only : undefined;
 }

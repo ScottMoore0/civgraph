@@ -258,6 +258,22 @@
         "status": { "$ref": "#/$defs/status" }, "source": { "type": ["string", "null"] }, "confidence": { "$ref": "#/$defs/confidence" },
         "provisional": { "type": "boolean" }, "notes": { "type": ["string", "null"] },
         "splitFrom": { "$ref": "#/$defs/id" }, "successor": { "$ref": "#/$defs/id" }, "predecessor": { "$ref": "#/$defs/id" },
+        "subsidiaryOf": {
+          "description": "The party or parties this one is a subsidiary of (its region, section or affiliate), each period dated and cited (owner, 15 Dec 2026). Stored once, on the subsidiary; the parent's subsidiaries are derived (subsidiariesOf in packages/registries/src/parties.mjs). A date is as precise as its source: YYYY, YYYY-MM or YYYY-MM-DD; without until, it still holds.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["party", "from", "citations"],
+            "additionalProperties": false,
+            "properties": {
+              "party": { "$ref": "#/$defs/id" },
+              "from": { "$ref": "#/$defs/date" },
+              "until": { "$ref": "#/$defs/date" },
+              "citations": { "type": "array", "minItems": 1, "items": { "$ref": "citation.schema.json" } }
+            }
+          }
+        },
         "formerIds": { "type": "array", "items": { "$ref": "#/$defs/id" } },
         "nameHistory": { "type": "array", "items": { "type": "object", "required": ["name"] } },
         "observed": { "type": "object" },

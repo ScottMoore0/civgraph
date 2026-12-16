@@ -7,8 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import {
-  allTenures, compareDatePrefix, councilForInstitution, councilsForInstitution, institutionsById, jurisdictionFits, officesOfInstitution, tenuresOfOffice
+  allTenures, councilForInstitution, councilsForInstitution, institutionsById, jurisdictionFits, officesOfInstitution, tenuresOfOffice
 } from '@civgraph/registries/offices.mjs';
+import { compareDatePrefix } from '@civgraph/registries/dates.mjs';
 import { partiesById } from '@civgraph/registries/parties.mjs';
 import { loadFactsModel, schemaErrors } from '../../scripts/lib/facts-model.mjs';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
@@ -105,6 +106,18 @@ test('offices: dated jurisdictions: a tenure must fall within a period of its of
   const outside = clone();
   outside.offices.institutions.find((i) => i.id === 'party-sinn-fein').jurisdiction = 'united-kingdom';
   assert.ok(registryErrors('offices', outside).some((e) => /none of its jurisdictions is/.test(e)));
+});
+
+test('offices: Fianna Fáil and the Green Party cover both jurisdictions, open, from cited dates (owner, 15 Dec 2026)', () => {
+  const byId = institutionsById(registry);
+  const periods = (/** @type {string} */ id) => byId.get(id)?.jurisdictions?.map((p) => [p.jurisdiction, p.from, p.until ?? null]);
+  assert.deepEqual(periods('party-fianna-fail'), [['ireland', '1926-05-16', null], ['northern-ireland', '2007-12-10', null]]);
+  assert.deepEqual(periods('party-green-ie'), [['ireland', '1981-12', null], ['northern-ireland', '2006', null]]);
+  for (const id of ['party-fianna-fail', 'party-green-ie']) assert.ok(byId.get(id)?.jurisdictions?.every((p) => p.citations?.length), `${id}: every period is cited`);
+  assert.match(byId.get('party-fianna-fail')?.jurisdictions?.[1].note ?? '', /no candidates there since/);
+  // The Green Party in Northern Ireland keeps its own entity; no second institution stands for it.
+  assert.ok(partiesById(loadRegistry('parties')).has('green-party-ni'));
+  assert.equal(registry.offices.institutions.some((i) => i.partyId === 'green-party-ni'), false);
 });
 
 test('offices: links to the councils and parties registries', () => {

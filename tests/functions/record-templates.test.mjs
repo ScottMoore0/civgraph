@@ -847,6 +847,22 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   assert.deepEqual(sectionIds(render(partyBody({ title: 'X', relatedElections: [{ key: 'a__2000', title: 'A' }] }))), ['elections']);
 });
 
+test('party profile: the party it is a subsidiary of and its subsidiaries, linked, with dates and references (owner, 15 Dec 2026)', () => {
+  const cited = (/** @type {string} */ t) => [{ title: t, url: `https://example.org/${t}` }];
+  const child = render(partyBody({ slug: 'child', title: 'Child', profile: { subsidiaryOf: [{ partyId: 'parent', slug: 'parent', title: 'Parent Party', from: '2006', citations: cited('a') }] } }));
+  assert.match(child, /<dt>Subsidiary of<\/dt><dd><a href="\/browse\/parties\/parent">Parent Party<\/a> <small>from 2006<\/small><sup class="cg-ref"><a href="#ref-1">/);
+  assert.ok(!child.includes('<dt>Subsidiaries</dt>'));
+  assert.match(child, /id="p-subsidiary-of"><h3 class="cg-statement__property">subsidiary of<\/h3>/);
+  assert.match(child, /<dt>start time<\/dt><dd>2006<\/dd>/);
+  const parent = render(partyBody({ slug: 'parent', title: 'Parent', profile: { subsidiaries: [
+    { partyId: 'child', slug: 'child', title: 'Child Party', from: '2006', until: '2010-05', citations: cited('b') },
+    { partyId: 'same-page', title: 'A Party on this Page', from: '2012-03-04', citations: cited('c') },
+  ] } }));
+  assert.match(parent, /<dt>Subsidiaries<\/dt><dd><a href="\/browse\/parties\/child">Child Party<\/a> <small>from 2006 to May 2010<\/small><sup.+?<\/sup>, A Party on this Page <small>from 4 March 2012<\/small><sup/);
+  assert.match(parent, /id="p-subsidiaries"><h3 class="cg-statement__property">subsidiaries<\/h3>/);
+  assert.ok(!parent.includes('<dt>Subsidiary of</dt>'));
+});
+
 test('party profile: each date says what its source records (registered, launched, deregistered; founded as a name)', () => {
   const profile = {
     founded: { date: '2007-12-07', precision: 'day', kind: 'launched', citations: [{ title: 'The Irish Times, 8 December 2007', url: 'https://example.org/it-2007' }] },

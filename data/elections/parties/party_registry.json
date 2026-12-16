@@ -153,15 +153,15 @@
         "NI Unionist Party",
         "Northern Ireland Unionist Party"
       ],
-      "founded": "1999-01-15",
+      "founded": "1999-01-05",
       "foundedPrecision": "day",
       "dissolved": "2008-03-10",
       "status": "dissolved",
-      "source": "supplied by repository owner, 2026-07-26",
+      "source": "RTÉ News, 5 January 1999; The Irish Times, 6 January 1999; Elliott & Flackes (1999), pp. 134, 326; Irish Political Studies 15(1) (2000), p. 318 (owner, 15 Dec 2026)",
       "confidence": "high",
       "provisional": false,
       "splitFrom": "ukup",
-      "notes": "A SPLIT from the UKUP, not a succession: the UKUP continued and contested until 2007, so predecessor/successor would wrongly assert that it ended in 1999. Two strings, both this organisation: 'NI Unionist Party' (4 candidacies, 2001 Westminster and 2003 Assembly) and 'Northern Ireland Unionist Party' (8, 2001 local government). All 12 fall inside the window. The party's last candidacy is 2003-11-26, more than four years before dissolution — a gap that is invisible to the derived lastYear, which would have reported 2003 as the end."
+      "notes": "A SPLIT from the UKUP, not a succession: the UKUP continued and contested until 2007, so predecessor/successor would wrongly assert that it ended in 1999. Two strings, both this organisation: 'NI Unionist Party' (4 candidacies, 2001 Westminster and 2003 Assembly) and 'Northern Ireland Unionist Party' (8, 2001 local government). All 12 fall inside the window. The party's last candidacy is 2003-11-26, more than four years before dissolution — a gap that is invisible to the derived lastYear, which would have reported 2003 as the end. Founded on 5 January 1999, the day its four Assembly members left the UKUP (owner, 15 Dec 2026); the 1999-01-15 supplied on 26 July 2026 is in no source found."
     },
     {
       "id": "pbp",
@@ -285,6 +285,28 @@
       "confidence": "high",
       "provisional": false,
       "predecessor": "ecology-party-ni",
+      "subsidiaryOf": [
+        {
+          "party": "green-ie",
+          "from": "2006",
+          "citations": [
+            {
+              "kind": "newspaper",
+              "title": "Newton Emerson, \"Why Northerners will take a big interest in all-Ireland Green Party\", The Irish Times, 7 May 2020",
+              "publisher": "The Irish Times",
+              "url": "https://www.irishtimes.com/opinion/why-northerners-will-take-a-big-interest-in-all-ireland-green-party-1.4246472",
+              "accessed": "2026-12-16"
+            },
+            {
+              "kind": "web",
+              "title": "Green Party (England and Wales), \"Greens working for peaceful progress in Northern Ireland\", 13 December 2006 (archived)",
+              "publisher": "Green Party of England and Wales",
+              "url": "https://web.archive.org/web/20160304000959/https://www.greenparty.org.uk/archive/news-archive/2791.html",
+              "accessed": "2026-12-16"
+            }
+          ]
+        }
+      ],
       "notes": "The 'Green' string is scoped to NI bodies. The same string carries 264 candidacies in dail-eireann and ireland-european which belong to the Green Party in the Republic, a separate organisation with no dates supplied here; those are deliberately left unattributed rather than folded in. 'Green / Ecology' is a label used only by the local-government dataset, across 1981-2011, and is therefore shared with the predecessor and resolved by date."
     },
     {
@@ -1300,6 +1322,7 @@
       "founded": "1974-01-01",
       "foundedPrecision": "month",
       "dissolved": "1974-09-30",
+      "matchingWindowOnly": true,
       "status": "dissolved",
       "source": "Elliott and Flackes 1999, Election Results 1968-99, pp. 536-538 (seven 'U. Pro-A.' candidates, 94,301 votes in February 1974); Wikipedia, February 1974 United Kingdom general election in Northern Ireland (research 2026-11-06)",
       "confidence": "medium",
@@ -2985,6 +3008,7 @@
       "source": null,
       "confidence": "unreviewed",
       "provisional": true,
+      "notes": "Stays an independent label, not a party, by the owner's decision of 15 Dec 2026.",
       "observed": {
         "candidacies": 4,
         "years": [

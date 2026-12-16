@@ -108,6 +108,19 @@ def both(start, cites, note, until=None, until_cites=None):
     return out
 
 
+def web(title, publisher, url, accessed='2026-12-16', kind='web'):
+    return {'kind': kind, 'title': title, 'publisher': publisher, 'url': url, 'accessed': accessed}
+
+
+# The Green Party in Northern Ireland became a region of the Green Party (Ireland) in 2006. The same two
+# sources are cited on green-party-ni's `subsidiaryOf` in data/elections/parties/party_registry.json.
+GREENS_2006 = [
+    web('Newton Emerson, "Why Northerners will take a big interest in all-Ireland Green Party", The Irish Times, 7 May 2020', 'The Irish Times',
+        'https://www.irishtimes.com/opinion/why-northerners-will-take-a-big-interest-in-all-ireland-green-party-1.4246472', kind='newspaper'),
+    web('Green Party (England and Wales), "Greens working for peaceful progress in Northern Ireland", 13 December 2006 (archived)', 'Green Party of England and Wales',
+        'https://web.archive.org/web/20160304000959/https://www.greenparty.org.uk/archive/news-archive/2791.html'),
+]
+
 # Dated jurisdictions (owner, 13 Dec 2026): from the party's founding (the held party events, cited as they are),
 # open while it is active. checkOffices (packages/registries/src/offices.mjs) holds every tenure inside a period.
 PARTY_JURISDICTION_PERIODS = {
@@ -146,6 +159,25 @@ PARTY_JURISDICTION_PERIODS = {
     'eirigi': both('2006-04', [
         {'kind': 'web', 'title': 'Fourthwrite, Spring 2007, p. 13 (éirígí statement)', 'url': 'https://archive.org/details/fourthwrite-spring-2007-2caa362efa', 'page': '13'}],
         'launched in April 2006; organised as a party from 2007'),
+    # owner, 15 Dec 2026: Ireland from the founding, Northern Ireland from the party's registration there
+    'fianna-fail': [
+        {'jurisdiction': IE, 'from': '1926-05-16', 'note': 'founded 16 May 1926, at its inaugural public meeting in the La Scala Theatre, Dublin',
+         'citations': [web('RTÉ News, 24 February 2026: the centenary of Fianna Fáil', 'RTÉ', 'https://www.rte.ie/news/2026/0224/1560265-fianna-fail-centenary'),
+                       web('Cormac Moore, "The birth of Éamon de Valera\'s Soldiers of Destiny", The Irish News', 'The Irish News',
+                           'https://www.irishnews.com/opinion/cormac-moore-the-birth-of-eamon-de-valeras-soldiers-of-destiny-4DSNRHL4VZFBDJDTW2M677BBB4/', kind='newspaper')]},
+        {'jurisdiction': NI, 'from': '2007-12-10', 'note': 'on the Electoral Commission\'s register for Northern Ireland from 10 December 2007; it has stood no candidates there since',
+         'citations': [web('Electoral Commission, Register of political parties (Northern Ireland): Fianna Fáil, PP689, approved 10 December 2007', 'Electoral Commission',
+                           'https://search.electoralcommission.org.uk/English/Registrations/PP689', '2026-12-15', kind='official'),
+                       web('RTÉ News, 7 December 2007: Fianna Fáil officially recognised in Northern Ireland', 'RTÉ', 'https://www.rte.ie/news/2007/1207/96960-fiannafail/'),
+                       web('"Fianna Fáil registers party in the North", The Irish Times, 7 December 2007', 'The Irish Times',
+                           'https://www.irishtimes.com/news/fianna-fail-registers-party-in-the-north-1.815838', kind='newspaper')]},
+    ],
+    # 'party-green-ie' is an institution of import_journal_offices.py, which takes these periods from here
+    'green-ie': [
+        {'jurisdiction': IE, 'from': '1981-12', 'note': 'founded December 1981, as the Ecology Party of Ireland', 'citations': [coakley('531', '07907184.2010.518695#54')]},
+        {'jurisdiction': NI, 'from': '2006', 'note': 'the Green Party in Northern Ireland a region of the party from 2006; it keeps its own record, green-party-ni (owner, 15 Dec 2026)',
+         'citations': GREENS_2006},
+    ],
 }
 for pid, name in PARTY_INSTITUTIONS.items():
     INSTITUTIONS[f'party-{pid}'] = {'name': name, 'kind': 'party', 'jurisdiction': IE if pid in IE_PARTIES else NI, 'partyId': pid}
