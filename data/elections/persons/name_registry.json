@@ -7,10 +7,10 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33616,
+  "names": 33617,
   "tokens": 8362,
-  "attestations": 40102,
-  "namesSharedBySeveralPersons": 4250,
+  "attestations": 40101,
+  "namesSharedBySeveralPersons": 4249,
   "namesWithNoKnownPerson": 28
  },
  "names": [
@@ -272493,7 +272493,7 @@
     "Jack",
     "Beattie"
    ],
-   "candidacies": 8,
+   "candidacies": 7,
    "persons": [
     99944,
     102198
@@ -321435,7 +321435,6 @@
     102198,
     141092,
     141517,
-    141519,
     143396,
     169857
    ],
@@ -321453,12 +321452,12 @@
    "parties": [
     "DUP",
     "Ind Lab",
+    "Independent Labour",
     "Independent Unionist",
     "Ir Lab",
-    "Irish Labour",
-    "NI Labour"
+    "Irish Labour"
    ],
-   "sharedByPersons": 7
+   "sharedByPersons": 6
   },
   {
    "id": "n-john-beattie-west",
@@ -332424,6 +332423,28 @@
    ]
   },
   {
+   "id": "n-john-gerard-brady",
+   "string": "John Gerard Brady",
+   "normalised": "john gerard brady",
+   "tokens": [
+    "John",
+    "Gerard",
+    "Brady"
+   ],
+   "candidacies": 1,
+   "persons": [
+    174020
+   ],
+   "firstYear": 1953,
+   "lastYear": 1953,
+   "bodies": [
+    "parliament-of-northern-ireland"
+   ],
+   "parties": [
+    "Irish Labour"
+   ]
+  },
+  {
    "id": "n-john-gerard-hanafin",
    "string": "John Gerard Hanafin",
    "normalised": "john gerard hanafin",
@@ -340410,8 +340431,7 @@
    ],
    "candidacies": 5,
    "persons": [
-    41035,
-    117283
+    41035
    ],
    "firstYear": 2011,
    "lastYear": 2019,
@@ -340421,8 +340441,7 @@
    ],
    "parties": [
     "PUP"
-   ],
-   "sharedByPersons": 2
+   ]
   },
   {
    "id": "n-john-l-bailey",
@@ -557830,7 +557849,7 @@
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Irish Labour"
+    "Labour Party (UK)"
    ]
   },
   {
@@ -724226,9 +724245,9 @@
   {
    "id": "t-john",
    "token": "John",
-   "names": 1977,
-   "candidacies": 6521,
-   "persons": 2899,
+   "names": 1978,
+   "candidacies": 6522,
+   "persons": 2898,
    "kind": "word",
    "identifying": false
   },
@@ -724956,7 +724975,7 @@
    "id": "t-jack",
    "token": "Jack",
    "names": 99,
-   "candidacies": 261,
+   "candidacies": 260,
    "persons": 110,
    "kind": "word",
    "identifying": false
@@ -725000,9 +725019,9 @@
   {
    "id": "t-brady",
    "token": "Brady",
-   "names": 69,
-   "candidacies": 252,
-   "persons": 94,
+   "names": 70,
+   "candidacies": 253,
+   "persons": 95,
    "kind": "word",
    "identifying": false
   },
@@ -725027,9 +725046,9 @@
   {
    "id": "t-gerard",
    "token": "Gerard",
-   "names": 116,
-   "candidacies": 245,
-   "persons": 125,
+   "names": 117,
+   "candidacies": 246,
+   "persons": 126,
    "kind": "word",
    "identifying": false
   },
@@ -725592,20 +725611,20 @@
    "identifying": false
   },
   {
-   "id": "t-beattie",
-   "token": "Beattie",
-   "names": 45,
-   "candidacies": 156,
-   "persons": 48,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-o-leary",
    "token": "O'Leary",
    "names": 37,
    "candidacies": 156,
    "persons": 54,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-beattie",
+   "token": "Beattie",
+   "names": 45,
+   "candidacies": 155,
+   "persons": 47,
    "kind": "word",
    "identifying": false
   },
@@ -731392,7 +731411,7 @@
    "token": "Kyle",
    "names": 16,
    "candidacies": 37,
-   "persons": 18,
+   "persons": 17,
    "kind": "word",
    "identifying": false
   },
@@ -944526,7 +944545,7 @@
   {
    "nameId": "n-jack-beattie",
    "personId": 99944,
-   "candidacies": 2,
+   "candidacies": 1,
    "firstYear": 1953,
    "lastYear": 1953,
    "bodies": [
@@ -974642,8 +974661,8 @@
   {
    "nameId": "n-john-beattie",
    "personId": 102198,
-   "candidacies": 7,
-   "firstYear": 1943,
+   "candidacies": 8,
+   "firstYear": 1924,
    "lastYear": 1955,
    "bodies": [
     "belfast-county-borough-council",
@@ -974668,16 +974687,6 @@
    "lastYear": 1926,
    "bodies": [
     "banbridge-urban-district-council"
-   ]
-  },
-  {
-   "nameId": "n-john-beattie",
-   "personId": 141519,
-   "candidacies": 1,
-   "firstYear": 1924,
-   "lastYear": 1924,
-   "bodies": [
-    "belfast-county-borough-council"
    ]
   },
   {
@@ -982704,6 +982713,16 @@
    ]
   },
   {
+   "nameId": "n-john-gerard-brady",
+   "personId": 174020,
+   "candidacies": 1,
+   "firstYear": 1953,
+   "lastYear": 1953,
+   "bodies": [
+    "parliament-of-northern-ireland"
+   ]
+  },
+  {
    "nameId": "n-john-gerard-hanafin",
    "personId": 121133,
    "candidacies": 2,
@@ -987995,22 +988014,12 @@
   {
    "nameId": "n-john-kyle",
    "personId": 41035,
-   "candidacies": 4,
+   "candidacies": 5,
    "firstYear": 2011,
-   "lastYear": 2017,
+   "lastYear": 2019,
    "bodies": [
     "local-government",
     "northern-ireland-assembly"
-   ]
-  },
-  {
-   "nameId": "n-john-kyle",
-   "personId": 117283,
-   "candidacies": 1,
-   "firstYear": 2019,
-   "lastYear": 2019,
-   "bodies": [
-    "local-government"
    ]
   },
   {

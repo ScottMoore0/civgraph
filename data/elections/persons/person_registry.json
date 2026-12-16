@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 174019,
+ "idHighWater": 174020,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -26321,6 +26321,7 @@
    ],
    "sourceIds": [
     "41035",
+    "562615319",
     "T1024963077"
    ],
    "sourcePersonIds": [],
@@ -26328,10 +26329,10 @@
     "democracyclub:13037",
     "wikidata:Q6243511"
    ],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 2011,
-   "lastYear": 2017,
+   "lastYear": 2019,
    "bodies": [
     "local-government",
     "northern-ireland-assembly"
@@ -26342,7 +26343,10 @@
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
    "provisional": false,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    117283
+   ]
   },
   {
    "id": "p41072",
@@ -61030,13 +61034,12 @@
     "jack beattie"
    ],
    "sourceIds": [
-    "12305370",
     "5466601"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 1,
+   "contests": 1,
    "firstYear": 1953,
    "lastYear": 1953,
    "bodies": [
@@ -61048,10 +61051,7 @@
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
    "provisional": false,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    173066
-   ]
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p100001",
@@ -122756,13 +122756,14 @@
     "3805459",
     "5365104",
     "7242579",
-    "8705090"
+    "8705090",
+    "John Beattie|NI Labour"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 13,
-   "contests": 13,
-   "firstYear": 1925,
+   "candidacies": 14,
+   "contests": 14,
+   "firstYear": 1924,
    "lastYear": 1955,
    "bodies": [
     "belfast-county-borough-council",
@@ -122785,7 +122786,8 @@
     104354,
     104430,
     116978,
-    117263
+    117263,
+    141519
    ]
   },
   {
@@ -370650,36 +370652,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p117283",
-   "personId": 117283,
-   "displayName": "John Kyle",
-   "aliases": [
-    "John Kyle"
-   ],
-   "matchKeys": [
-    "john kyle"
-   ],
-   "sourceIds": [
-    "562615319"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2019,
-   "lastYear": 2019,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "PUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p117305",
    "personId": 117305,
    "displayName": "David Campbell",
@@ -526686,7 +526658,7 @@
     "robert gageby"
    ],
    "sourceIds": [
-    "Robert Gageby|Irish Labour"
+    "Robert Gageby|Labour Party (UK)"
    ],
    "sourcePersonIds": [
     "wikipedia:Robert Gageby"
@@ -526700,7 +526672,7 @@
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Irish Labour"
+    "Labour Party (UK)"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Robert Gageby)",
@@ -831849,36 +831821,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p141519",
-   "personId": 141519,
-   "displayName": "John Beattie",
-   "aliases": [
-    "John Beattie"
-   ],
-   "matchKeys": [
-    "john beattie"
-   ],
-   "sourceIds": [
-    "John Beattie|NI Labour"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1924,
-   "lastYear": 1924,
-   "bodies": [
-    "belfast-county-borough-council"
-   ],
-   "parties": [
-    "NI Labour"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p141520",
    "personId": 141520,
    "displayName": "John Bennett",
@@ -1110041,6 +1109983,35 @@
    ]
   },
   {
+   "id": "p174020",
+   "personId": 174020,
+   "displayName": "John Gerard Brady",
+   "aliases": [
+    "John Gerard Brady"
+   ],
+   "matchKeys": [
+    "john gerard brady"
+   ],
+   "sourceIds": [
+    "fix-john-gerard-brady-1953"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1953,
+   "lastYear": 1953,
+   "bodies": [
+    "parliament-of-northern-ireland"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1146203,13 +1146174,13 @@
   }
  ],
  "corrections": {
-  "mergedIds": 332,
+  "mergedIds": 333,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 229,
+   "WIKIPEDIA-BIOGRAPHY": 231,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
-   "STRAY-INTO-CURATED": 5
+   "STRAY-INTO-CURATED": 4
   },
   "note": "Only the two mechanically-caused classes were merged; see scripts/ingest/persons/merge_person_ids.py for the tests applied."
  }
