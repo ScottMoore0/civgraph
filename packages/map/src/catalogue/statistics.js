@@ -8,7 +8,7 @@ import { startingStatistic, statisticChoices, statisticsToRemove } from '../view
 import dataService from '../data-service.js';
 import { icon } from './icons.js';
 import { openMenu } from './menu.js';
-import { esc, inkOn, SCOPE_SHORT, shortProvider } from './util.js';
+import { esc, inkOn, SCOPE_SHORT, shortProvider, span } from './util.js';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
@@ -84,17 +84,25 @@ function nameUnderHeading(c, s) {
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
-/** @param {CatalogueNext} c @param {CatalogueRow} s */
-export function cardHtml(c, s) {
+/**
+ * A statistic's row, drawn as a map's is in Boundaries, Places and Historic (Phelim Birch, 16 Dec
+ * 2026): thumbnail, name, its places and years, its publishers, and the same buttons. What it
+ * measures is chosen in the strip under the map, not listed here.
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ * @param {(id: string) => string} tools a map's own buttons (view-maps.js mapToolsHtml); Zoom is in the row's menu
+ */
+export function cardHtml(c, s, tools) {
   const { id, name, asked } = target(c, s);
   const places = (s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', ');
   const short = nameUnderHeading(c, s);
-  // What a statistic of several measures holds, under its name.
-  const measures = (s.measures?.length || 0) > 1 ? `<span class="cn-row__meta cn-row__measures">${esc(/** @type {string[]} */ (s.measures).join(' · '))}</span>` : '';
+  const dot = '<span class="cn-row__dot" aria-hidden="true">·</span>';
+  const meta = [places, span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join(dot);
+  const credit = [s.provider || []].flat().map(shortProvider).join(', ');
   return `<li class="cn-row cn-stat" data-cn-series="${esc(s.id)}" style="--c:${s.color};--on:${inkOn(String(s.color))}">
     <span class="cn-row__stripe" aria-hidden="true"></span>
-    <span class="cn-row__text"><span class="cn-row__name"${short === s.name ? '' : ` title="${esc(s.name)}"`}>${short === s.name ? '' : `<span class="visually-hidden">${esc(s.name.slice(0, -short.length))}</span>`}${esc(short)}</span><span class="cn-row__meta">${esc(places)}</span>${measures}<span class="cn-row__meta" data-cn-asked>${esc(asked)}</span></span>
-    <span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions"><button type="button" class="cn-add" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button><button type="button" class="cn-iconbtn" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(s.name)}" title="More">${icon('ellipsis')}</button></span>
+    <span class="cn-row__thumb">${c.thumb(s.thumb)}</span>
+    <div class="cn-row__title cn-row__title--static"><span class="cn-row__text"><span class="cn-row__name"${short === s.name ? '' : ` title="${esc(s.name)}"`}>${short === s.name ? '' : `<span class="visually-hidden">${esc(s.name.slice(0, -short.length))}</span>`}${esc(short)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta}</span><span class="cn-row__credit">${esc(credit)}</span></span><span class="cn-row__asked" data-cn-asked>${esc(asked)}</span></span></div>
+    <span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions"><button type="button" class="cn-add" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>${tools(id)}<button type="button" class="cn-iconbtn" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(s.name)}" title="More">${icon('ellipsis')}</button></span>
   </li>`;
 }
 
@@ -109,7 +117,7 @@ export function syncCards(c) {
     button.setAttribute('aria-label', name);
     const row = button.closest('.cn-stat');
     if (!row) continue;
-    /** @type {HTMLElement} */ (row.querySelector('[data-cn-act="statistic-more"]')).dataset['map'] = id;
+    for (const tool of /** @type {NodeListOf<HTMLElement>} */ (row.querySelectorAll('[data-map]'))) tool.dataset['map'] = id;
     /** @type {HTMLElement} */ (row.querySelector('[data-cn-asked]')).textContent = asked;
   }
 }
@@ -175,24 +183,21 @@ export async function changeStatistic(c, id, from) {
   await showStatistic(c, id, { from: last || from });
 }
 
-/** What both menus end with. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id @param {CatalogueRow | null} s @returns {import('./menu.js').MenuItem[]} */
-const shared = (c, anchor, id, s) => [
-  { label: 'Details', icon: 'info', onSelect: () => c.details(id) },
+/** A statistic's link and citation, in both menus. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id @param {CatalogueRow | null} s @returns {import('./menu.js').MenuItem[]} */
+const linkAndCite = (c, anchor, id, s) => [
   { label: 'Copy link', icon: 'link', onSelect: () => { c.copyLink(id, anchor); } },
   { label: 'Cite', icon: 'quote', onSelect: () => { c.cite(id, s || undefined, anchor); } },
-  { separator: true },
-  { heading: 'Download' },
-  ...c.downloadsFor(id),
 ];
 
-/** A row's other actions. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id */
+/** A row's actions beyond its buttons. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id */
 export async function openMore(c, anchor, id) {
   await dataService.ensureStatistics(id);
   const s = cardOf(c, id);
   const compare = !c.isLoaded(id) && statisticsOnMap(c).length > 0;
   openMenu(anchor, [
     ...(compare ? [{ label: 'Compare with the one on the map', icon: 'columns', onSelect: () => { showStatistic(c, id, { compare: true }); } }] : []),
-    ...shared(c, anchor, id, s),
+    ...(c.boundsOf(id) ? [{ label: 'Zoom to', icon: 'maximize', onSelect: () => { c.zoom(id); } }] : []),
+    ...linkAndCite(c, anchor, id, s),
   ], { label: s?.name || 'More' });
 }
 
@@ -216,7 +221,11 @@ export async function openStripMenu(c, anchor, id, strip) {
     { label: 'Remove from map', icon: 'x', onSelect: () => { c.toggleMap(id); } },
     ...(strip.fold ? [{ label: 'Fold to the colours', icon: 'chevron-down', onSelect: strip.fold }] : []),
     { separator: true },
-    ...shared(c, anchor, id, s),
+    { label: 'Details', icon: 'info', onSelect: () => c.details(id) },
+    ...linkAndCite(c, anchor, id, s),
+    { separator: true },
+    { heading: 'Download' },
+    ...c.downloadsFor(id),
   ], { label: s?.name || 'More' });
 }
 

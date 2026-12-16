@@ -48,13 +48,24 @@ for (const [width, use] of Object.entries(SIZES)) {
       const phone = await page.evaluate(() => Boolean(window.uiController.isMobile));
       await page.locator('[data-cn-tab="statistics"]').click();
       await page.locator(`[data-cn-shelf="${IDENTITY}"]`).click();
-      // A statistic of one measure is one line: 44 px to a finger, about 34 to a mouse.
-      const row = await height(card(page, PASSPORT));
-      expect(row).toBeGreaterThanOrEqual(small ? 44 : 33);
-      expect(row).toBeLessThanOrEqual(small ? 50 : 36);
+      // A row is laid out as a map's is in Boundaries, and does not list the measures it holds
+      // (Phelim Birch, 16 Dec 2026): the strip's first choice has them.
       const religion = card(page, RELIGION);
-      // One of several lists them on a line of its own.
-      await expect(religion.locator('.cn-row__measures')).toHaveText('Catholic · Presbyterian Church in Ireland · Church of Ireland · No religion');
+      await expect(religion.locator('.cn-row__name')).toHaveText('Religion');
+      await expect(religion).not.toContainText('Presbyterian');
+      await expect(religion.locator('.cn-row__meta')).toHaveText(/NI, ROI, All-island·1911–2022/);
+      const layout = (row) => row.evaluate((el) => {
+        const style = (selector, ...names) => { const found = getComputedStyle(el.querySelector(selector)); return names.map((n) => found[n]); };
+        return { columns: getComputedStyle(el).gridTemplateColumns.split(' ').slice(0, 2), padding: getComputedStyle(el).padding, name: style('.cn-row__name', 'fontSize', 'fontWeight', 'display'), meta: style('.cn-row__meta', 'fontSize', 'display'), credit: style('.cn-row__credit', 'fontSize'), end: style('.cn-row__end', 'gridRowStart', 'gap'), add: style('.cn-add', 'minHeight', 'borderTopColor'), tool: style('.cn-iconbtn', 'width', 'height', 'borderTopColor'), buttons: el.querySelectorAll('.cn-row__end button').length };
+      });
+      const statistic = await layout(card(page, PASSPORT));
+      await page.locator('[data-cn-tab="boundaries"]').click();
+      await page.locator('[data-cn-shelf]').first().click();
+      const map = page.locator('.cn-row:has(> .cn-row__end > .cn-add)').first();
+      await expect(map).toBeVisible();
+      expect(statistic).toEqual(await layout(map));
+      await page.locator('[data-cn-tab="statistics"]').click();
+      await expect(religion).toBeVisible();
       const add = religion.locator('.cn-add');
       await expect(add).toHaveAccessibleName(/Religion, Catholic/);
       await add.click();

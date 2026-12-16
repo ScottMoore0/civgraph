@@ -95,8 +95,7 @@ test.describe('census statistic overlays', () => {
     await page.locator('[data-cn-shelf="statistics-census-population"]').click();
     const row = page.locator('[data-cn-series="census-statistics-median-age"]');
     expect(fetched).toEqual([]);
-    await row.locator('[data-cn-act="statistic-more"]').click();
-    await page.getByRole('menuitem', { name: 'Details' }).click();
+    await row.locator('[data-cn-act="details"]').click();
     await expect(page.locator('#catalogueDetailView')).toContainText('LGD 2014');
     // One small file of them (packages/core/src/statistic-files.mjs), never the whole list.
     expect(fetched).toHaveLength(1);

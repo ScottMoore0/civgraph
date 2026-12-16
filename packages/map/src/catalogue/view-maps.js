@@ -254,7 +254,7 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   // shelf, opens them.
   const open = c.opened.has(sh.id) || Boolean(c.query) || alone;
   // The statistics are many, so a closed theme's rows are drawn when it is opened (toggleShelf).
-  return `<section class="cn-shelf${c.section === 'statistics' ? ' cn-shelf--compact' : ''}" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
+  return `<section class="cn-shelf" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
     <h3 class="cn-shelf__head" id="cn-shelf-h-${esc(sh.id)}"><button type="button" class="cn-shelf__toggle" data-cn-shelf="${esc(sh.id)}" aria-expanded="${open}">
       <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${c.section === 'statistics' ? siteNumber(count) : plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
     <div class="cn-shelf__body"${open ? '' : ' hidden'}>
@@ -291,7 +291,7 @@ function subjectHtml(c, { sub, series }, heading = true) {
  * @param {RowHit} [hit]
  */
 export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
-  if (isCard(s)) return cardHtml(c, s);
+  if (isCard(s)) return cardHtml(c, s, (id) => mapToolsHtml(c, id, s.name, { zoom: false }));
   const editions = rowEditions(s);
   const todo = s.todo || [];
   const local = s.local || [];
@@ -377,13 +377,13 @@ function mapActionsHtml(c, s, m) {
  * Details (it has a page). Every map, version and part in a row has them beside its chip, except
  * that a part has no Details: parts have no pages of their own (Phelim Birch's review,
  * owner-approved 20 Nov 2026; data-service.js detailPageId opens the map's page for one).
- * @param {CatalogueNext} c @param {string} id @param {string} label @param {{ small?: boolean, details?: boolean }} [options]
+ * @param {CatalogueNext} c @param {string} id @param {string} label @param {{ small?: boolean, details?: boolean, zoom?: boolean }} [options]
  */
-export function mapToolsHtml(c, id, label, { small = false, details = true } = {}) {
+export function mapToolsHtml(c, id, label, { small = false, details = true, zoom = true } = {}) {
   const cls = `cn-iconbtn${small ? ' cn-iconbtn--sm' : ''}`;
   // A statistic always has both; its record may not be fetched yet (data-service.js ensureStatistics).
   const statistic = c.rec(id).kind === 'statistic';
-  return `${c.boundsOf(id) ? `<button type="button" class="${cls}" data-cn-act="zoom" data-map="${esc(id)}" aria-label="Zoom to ${esc(label)}" title="Zoom to">${icon('maximize')}</button>` : ''}${statistic || c.downloadsFor(id).length ? `<button type="button" class="${cls}" data-cn-act="downloads" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Download ${esc(label)}" title="Download">${icon('download')}</button>` : ''}${details && (statistic || c.full(id)) ? `<button type="button" class="${cls}" data-cn-act="details" data-map="${esc(id)}" aria-label="Details of ${esc(label)}" title="Details">${icon('info')}</button>` : ''}`;
+  return `${zoom && c.boundsOf(id) ? `<button type="button" class="${cls}" data-cn-act="zoom" data-map="${esc(id)}" aria-label="Zoom to ${esc(label)}" title="Zoom to">${icon('maximize')}</button>` : ''}${statistic || c.downloadsFor(id).length ? `<button type="button" class="${cls}" data-cn-act="downloads" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Download ${esc(label)}" title="Download">${icon('download')}</button>` : ''}${details && (statistic || c.full(id)) ? `<button type="button" class="${cls}" data-cn-act="details" data-map="${esc(id)}" aria-label="Details of ${esc(label)}" title="Details">${icon('info')}</button>` : ''}`;
 }
 
 /** @param {CatalogueRow} s @param {CatalogueRowMember} m */

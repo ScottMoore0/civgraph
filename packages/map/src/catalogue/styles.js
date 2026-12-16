@@ -271,33 +271,16 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo-toggle[aria-pressed="true"] { background: var(--cn-amber-bg); color: var(--cn-amber-ink); border-color: transparent; }
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
-/* One-click add for a single map */
-.cn .cn-stat { grid-template-columns: 4px minmax(0, 1fr) auto; align-items: center; min-height: 34px; padding: 1px 4px 1px 0; box-sizing: border-box; }
-.cn .cn-stat > .cn-row__stripe { grid-row: 1; margin: -1px 0; }
-.cn .cn-stat > .cn-row__text { display: flex; grid-column: 2; gap: 0 8px; }
-.cn .cn-stat .cn-row__name { display: inline; padding: 0; font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
-.cn .cn-stat .cn-row__meta { display: inline; line-height: 1.2; }
-/* A statistic of several measures lists them on a line of their own under its name. */
-.cn .cn-stat > .cn-row__text:has(> .cn-row__measures) { flex-wrap: wrap; }
-.cn .cn-stat .cn-row__measures { flex-basis: 100%; font-size: 12px; }
-.cn .cn-stat > .cn-row__end { grid-column: 3; grid-row: 1; margin: 0; flex-wrap: nowrap; }
-.cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn { min-height: 28px; height: 28px; }
-.cn .cn-stat .cn-iconbtn { width: 28px; border-color: transparent; }
-.cn .cn-shelf--compact { margin-bottom: 4px; }
-.cn-shelf--compact .cn-shelf__toggle { min-height: 34px; padding: 2px 6px; font-size: 15px; }
-.cn-shelf--compact .cn-shelf__icon { width: 24px; height: 24px; border-radius: 6px; }
-.cn-shelf--compact .cn-shelf__icon .cn-icon { width: 16px; height: 16px; }
+/* A statistic's row is a map's row; this is the one a link or a search chose, when it is not the first. */
+.cn-row__asked { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
+.cn-row__asked:empty { display: none; }
 .cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
 .cn .cn-picks .cn-chip { flex: none; min-height: 28px; padding: 3px 10px; }
 /* A finger's size, on a phone and on any touch screen. */
 @media (max-width: 768px), (pointer: coarse) {
-  .cn .cn-stat { min-height: 44px; padding-block: 0; }
-  .cn .cn-stat .cn-add, .cn .cn-stat .cn-iconbtn, .cn .cn-picks .cn-chip { min-height: 44px; height: 44px; }
-  .cn .cn-stat .cn-iconbtn { width: 44px; }
-  .cn .cn-stat > .cn-row__end { gap: 0; }
-  .cn .cn-stat .cn-add { border-color: transparent; background-clip: padding-box; }
-  .cn-shelf--compact .cn-shelf__toggle { min-height: 44px; }
+  .cn .cn-picks .cn-chip { min-height: 44px; height: 44px; }
 }
+/* One-click add for a single map */
 .cn-add { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 3px 12px 3px 9px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-weight: 700; font-size: 13px; white-space: nowrap; }
 .cn-add:hover { border-color: var(--c, var(--cn-muted)); background: color-mix(in srgb, var(--c, #888) 10%, var(--cn-surface)); }
