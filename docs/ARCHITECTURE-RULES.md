@@ -42,7 +42,7 @@ dependency without the owner's approval.
 API client module (`/_api/*` or `/api/v1/*`), not ad hoc `fetch` calls in views. Functions use
 `@civgraph/storage` and the named queries in `packages/api/src/queries/`. Scripts open the
 records build with `recordPaths()` and the storage adapter.
-- Checked by: `test:unit` (`named-queries.test`, the config-adoption ratchets), and review.
+- Checked by: `check:acceptance` (one API client for each app, no address outside it), `test:unit` (`named-queries.test`, the config-adoption ratchets), and review.
 
 **R5. Every answer a page reads has a v1 contract, and clients use the generated types.** A new
 `/_api` view gets a variant in `packages/api/src/v1/contracts/v1.js`, its fields listed, not
