@@ -113,6 +113,9 @@ test('the 1880 differences keep the figure shown, with both figures and both cit
     assert.ok(note.includes(`Table 1, p. ${r.page}, gives ${r.electorate.toLocaleString('en-GB')}`), note);
     assert.match(note, /Dod's Parliamentary Companion \(1881\), p\. \d+/);
   }
+  // Dundalk also cites the Précis of Official Papers, which prints 553 where Dod's last digit is cut off (owner, 15 Dec 2026).
+  const dundalk = held.find((r) => r.sourceFile.endsWith('1880-03-31/dundalk.json'));
+  assert.ok(String(dundalk?.electorateNote).includes('gives 553 for the register in force (H.C. 1880 (117)), as does the Précis of Official Papers, session 1880, p. 263; Dod'), dundalk?.electorateNote);
 });
 
 test('the 1863 contests: H.C. 1864 (350), 1863 column, on all nine; the 1862 register is not compared with them', () => {
