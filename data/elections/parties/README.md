@@ -55,6 +55,9 @@ Northern Ireland:
 | `joint-ticket` | 2 | `ucunf`, `solidarity-pbp` |
 | `referendum-option` | 2 | `ref-yes`, `ref-no` |
 
+Independent Fianna Fáil (`independent-fianna-fail`) stays an independent label, not a party
+(owner, 15 Dec 2026).
+
 **Resolution is complete**: 29,691 of 29,697 candidacies resolve cleanly, 6 resolve to an
 entity but fall outside its lifespan (the back-labelling cases), 0 unresolved, 0
 ambiguous.
