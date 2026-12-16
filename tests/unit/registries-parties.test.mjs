@@ -122,7 +122,7 @@ test('parties: a subsidiary relation must name held parties, not itself, make no
   assert.deepEqual(errorsWith(one({ until: '2010-05' })), []);
   // several subsidiaries of one party
   const several = clone();
-  for (const id of ['green-party-ni', 'alliance', 'sdlp']) partiesById(several).get(id).subsidiaryOf = [{ party: 'green-ie', from: '2008', citations }];
+  for (const id of ['green-party-ni', 'alliance', 'sdlp']) partiesById(several).get(id).subsidiaryOf = [{ party: 'green-ie', from: id === 'green-party-ni' ? '2006' : '2008', citations }];
   assert.deepEqual(subsidiariesOf(several, 'green-ie').map((s) => s.party), ['green-party-ni', 'alliance', 'sdlp']);
   for (const [relations, message] of /** @type {[Record<string, unknown[]>, RegExp][]} */ ([
     [one({ party: 'no-such-party' }), /unknown entity no-such-party/],
