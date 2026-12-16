@@ -17,6 +17,8 @@ import { statisticYears } from '../views/statistic-choices.mjs';
 // sheet, packages/map/app/statistic-strip.css (loaded with this module, legend.js), whose container
 // queries repeat this width.
 const ONE_LINE = 780;
+// The widest strip, a phone's, whose menus give way where they do not fit beside the name (fitLine).
+const PHONE = 600;
 
 /**
  * Lay a statistic out in as few lines as show its whole key. One line where the strip is wide (two
@@ -24,14 +26,49 @@ const ONE_LINE = 780;
  * would be, the unit and the publisher go under them.
  * It depends on the key and the room alone, never on the layout before, so it cannot go to and fro.
  * @param {HTMLElement} item a statistic's line of the strip
+ * @returns {boolean} whether the whole key shows
  */
 function fitKey(item) {
   const scale = item.querySelector('.test2-statistic-strip__scale');
+  const whole = () => !scale || scale.scrollWidth <= scale.clientWidth;
   delete item.dataset['lines'];
   for (const lines of ['2', '3']) {
-    if (!scale || scale.scrollWidth <= scale.clientWidth) return;
+    if (whole()) return true;
     item.dataset['lines'] = lines;
   }
+  return whole();
+}
+
+/**
+ * Lay a statistic out so that each of its menus is whole and clear of the others. Where one would
+ * run under the "More" button, on a phone's narrow strip, the menus go closer together, their arrows
+ * under their words ('close'); so and the button beside the colours ('under'); or so and on a line of
+ * their own ('own'): the lowest of these in which every menu and every colour is whole. Then its key
+ * (fitKey). It depends on the statistic and the room alone, as fitKey does.
+ * @param {HTMLElement} item a statistic's line of the strip @param {boolean} phone
+ */
+function fitLine(item, phone) {
+  delete item.dataset['menus'];
+  const menus = item.querySelector('.stat-choices');
+  const more = item.querySelector('.test2-statistic-strip__more');
+  if (phone && menus?.lastElementChild && more) {
+    const texts = [...menus.querySelectorAll('.stat-choices__text')];
+    const covered = menus.lastElementChild.getBoundingClientRect().right > more.getBoundingClientRect().left
+      || texts.some((text) => text.scrollWidth > text.clientWidth);
+    if (covered) {
+      // The name keeps the 64 px it has, or its own width where that is less.
+      const words = /** @type {HTMLElement[]} */ ([...item.querySelectorAll('.test2-statistic-strip__name > *')]);
+      item.style.setProperty('--name', `${Math.min(64, Math.max(...words.map((word) => word.offsetWidth)))}px`);
+      let best = { layout: 'own', height: Infinity };
+      for (const layout of ['close', 'under', 'own']) {
+        item.dataset['menus'] = layout;
+        const whole = fitKey(item) && menus.scrollWidth <= menus.clientWidth;
+        if (whole && item.offsetHeight < best.height) best = { layout, height: item.offsetHeight };
+      }
+      item.dataset['menus'] = best.layout;
+    }
+  }
+  fitKey(item);
 }
 
 export class StatisticStrip {
@@ -119,15 +156,15 @@ export class StatisticStrip {
   }
 
   /**
-   * Show every colour of each key (fitKey), before the strip is painted: when it is drawn again, and
-   * when its width or the compare controls beside it change its room.
+   * Show every menu and every colour of each statistic (fitLine), before the strip is painted: when
+   * it is drawn again, and when its width or the compare controls beside it change its room.
    * @param {HTMLElement} strip @param {boolean} [redrawn]
    */
   fitKeys(strip, redrawn = false) {
     const room = `${strip.offsetWidth}${strip.querySelector('.compare-controls') ? ' compared' : ''}`;
     if (!redrawn && room === this.room) return;
     this.room = room;
-    for (const item of /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-census-legend]'))) fitKey(item);
+    for (const item of /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-census-legend]'))) fitLine(item, strip.offsetWidth <= PHONE);
   }
 
   /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair @param {import('../views/map-key.mjs').KeyLayer[]} layers */

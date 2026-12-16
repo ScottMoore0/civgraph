@@ -218,8 +218,9 @@ test('a long key beside another compared, and on a small phone, shows every colo
   await page.goto(`/maps/#layers=roi-2016-2022-population-change-lea,${ONE_ROOM}`);
   await expect(strip(page).locator('[data-census-legend]')).toHaveCount(2, { timeout: 90000 });
   await expect.poll(() => keys(page), { timeout: 30000 }).toEqual({ cut: [0, 0], lines: [2, 2], stale: 0 });
-  // The narrowest phone: the unit and the publisher go under the colours.
-  for (const [width, lines] of [[375, 1], [320, 3]]) {
+  // A phone: the unit and the publisher go under the colours (at 375 px since the "More" button is
+  // beside them, clear of the menus: owner, 16 Dec 2026).
+  for (const [width, lines] of [[375, 3], [320, 3]]) {
     await page.setViewportSize({ width, height: 640 });
     await page.goto('about:blank');
     await page.goto(`/maps/#layers=${ONE_ROOM}`);
@@ -227,6 +228,51 @@ test('a long key beside another compared, and on a small phone, shows every colo
     await expect.poll(() => keys(page), { message: `${width} wide` }).toEqual({ cut: [0], lines: [lines], stale: 0 });
     await expect(strip(page).locator('.test2-statistic-strip__unit')).toBeVisible();
     await expectClear(page);
+  }
+});
+
+// On a phone the last menu ran under the "More" button on three statistics in four (owner, 16 Dec 2026).
+test.describe('the menus on a phone', () => {
+  test.use(touch(375, 812));
+  /** The strip's controls: the pairs that overlap, those outside it or cut, the smallest side, and its height. */
+  const controls = (page) => page.evaluate(() => {
+    const el = document.getElementById('statisticStrip');
+    const room = el.getBoundingClientRect();
+    const found = [...el.querySelectorAll('.test2-statistic-strip__name, .stat-choices__choice, .test2-statistic-strip__more')]
+      .map((control) => ({ name: control.querySelector('select')?.dataset.statisticChoice || control.className.replace(/.*__/, ''), r: control.getBoundingClientRect(), text: control.querySelector('.stat-choices__text') }));
+    const key = { name: 'colours', r: el.querySelector('.test2-statistic-strip__scale').getBoundingClientRect() };
+    return {
+      covered: found.flatMap((a, i) => [...found.slice(i + 1), key].filter((b) => a.r.left < b.r.right - 0.5 && b.r.left < a.r.right - 0.5 && a.r.top < b.r.bottom - 0.5 && b.r.top < a.r.bottom - 0.5).map((b) => `${a.name} and ${b.name}`)),
+      cut: found.filter(({ r, text }) => r.left < room.left - 0.5 || r.right > room.right + 0.5 || r.bottom > room.bottom + 0.5 || (text && text.scrollWidth > text.clientWidth)).map(({ name }) => name),
+      least: Math.round(Math.min(...found.flatMap(({ r }) => [r.width, r.height]))),
+      height: el.offsetHeight,
+    };
+  });
+  // The most height each may take: 76 px is two plain lines.
+  for (const [id, most] of [
+    ['data-2021-religion-catholic-lgd', { 320: 76, 360: 76, 375: 76, 414: 76, 600: 76 }],
+    ['data-2021-population-lgd', { 320: 96, 360: 78, 375: 78, 414: 76, 600: 76 }],
+    ['ni-2025-personal-independence-payment-sdz', { 320: 148, 360: 136, 375: 124, 414: 112, 600: 88 }],
+  ]) {
+    test(`every menu of ${id} is whole and clear of the others, from 320 to 600 px`, async ({ page }) => {
+      test.setTimeout(180000);
+      await page.goto(`/maps/#layers=${id}`);
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+      for (const [width, height] of Object.entries(most)) {
+        await page.setViewportSize({ width: Number(width), height: 812 });
+        await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${width} wide` }).toBe(Number(width));
+        await expect.poll(() => keys(page).then(({ cut, stale }) => ({ cut, stale })), { message: `${width} wide` }).toEqual({ cut: [0], stale: 0 });
+        const now = await controls(page);
+        expect(now, `${width} wide`).toMatchObject({ covered: [], cut: [] });
+        expect(now.least, `${width} wide`).toBeGreaterThanOrEqual(44);
+        expect(now.height, `${width} wide`).toBeLessThanOrEqual(height);
+        await expectClear(page);
+      }
+      // A menu that has moved is still the one that answers.
+      await page.setViewportSize({ width: 320, height: 812 });
+      await strip(page).locator('[data-statistic-more]').click();
+      await expect(page.getByRole('menuitem').first()).toBeVisible();
+    });
   }
 });
 
