@@ -13,9 +13,26 @@ import { statisticYears } from '../views/statistic-choices.mjs';
 
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
 
-// The strip width at which it has one line. Its rules are a lazy sheet, packages/map/app/statistic-strip.css
-// (loaded with this module, legend.js), whose container queries repeat this width.
+// The strip width at which it has one line, if its key fits in it (fitKey). Its rules are a lazy
+// sheet, packages/map/app/statistic-strip.css (loaded with this module, legend.js), whose container
+// queries repeat this width.
 const ONE_LINE = 780;
+
+/**
+ * Lay a statistic out in as few lines as show its whole key. One line where the strip is wide (two
+ * where it is not, which is the sheet's); where the colours would be cut off, two; where they still
+ * would be, the unit and the publisher go under them.
+ * It depends on the key and the room alone, never on the layout before, so it cannot go to and fro.
+ * @param {HTMLElement} item a statistic's line of the strip
+ */
+function fitKey(item) {
+  const scale = item.querySelector('.test2-statistic-strip__scale');
+  delete item.dataset['lines'];
+  for (const lines of ['2', '3']) {
+    if (!scale || scale.scrollWidth <= scale.clientWidth) return;
+    item.dataset['lines'] = lines;
+  }
+}
 
 export class StatisticStrip {
   /** @param {import('./map-app').MapApp} app */
@@ -26,6 +43,8 @@ export class StatisticStrip {
     this.cardsAsked = false;
     /** What the strip shows. @type {CensusLegend[]} */
     this.statistics = [];
+    /** The room the keys were fitted to (fitKeys). */
+    this.room = '';
   }
 
   /**
@@ -72,24 +91,43 @@ export class StatisticStrip {
       const timeline = document.getElementById('timelineSlider');
       const parent = timeline?.parentElement || document.getElementById('map')?.parentElement;
       if (!parent) return;
-      strip = this.makeStrip();
+      strip = this.makeStrip(parent);
       parent.insertBefore(strip, document.getElementById('electionPartyStrip') || (timeline && timeline.parentElement === parent ? timeline : null));
     }
     this.drawCompare(strip, pair, key.layers);
     const items = /** @type {HTMLElement} */ (strip.firstElementChild);
     const html = statisticStripHtml(statistics, { folded: election && !this.open }) + mapKey;
     this.statistics = statistics;
-    if (items.dataset['html'] === html) return;
+    if (items.dataset['html'] === html) {
+      this.fitKeys(strip);
+      return;
+    }
     // A choice made by keyboard keeps the focus while the statistic it chose is drawn.
     const active = /** @type {HTMLElement | null} */ (items.contains(document.activeElement) ? document.activeElement : null);
     const subject = /** @type {HTMLElement | null | undefined} */ (active?.closest('[data-subject]'))?.dataset['subject'];
     const held = active?.dataset['statisticChoice'] ? `[data-statistic-choice="${active.dataset['statisticChoice']}"]` : active?.hasAttribute('data-statistic-more') ? '[data-statistic-more]' : '[data-statistic-key]';
     items.innerHTML = html;
     items.dataset['html'] = html;
+    this.fitKeys(strip, true);
+    // Its words are a little wider or narrower once a font first used here arrives.
+    const drawn = strip;
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(() => { if (drawn.isConnected) this.fitKeys(drawn, true); });
     if (active) {
       const lines = /** @type {HTMLElement[]} */ ([...items.children]);
       /** @type {HTMLElement | null | undefined} */ ((lines.find((line) => line.dataset['subject'] === subject) || lines[0])?.querySelector(held))?.focus({ preventScroll: true });
     }
+  }
+
+  /**
+   * Show every colour of each key (fitKey), before the strip is painted: when it is drawn again, and
+   * when its width or the compare controls beside it change its room.
+   * @param {HTMLElement} strip @param {boolean} [redrawn]
+   */
+  fitKeys(strip, redrawn = false) {
+    const room = `${strip.offsetWidth}${strip.querySelector('.compare-controls') ? ' compared' : ''}`;
+    if (!redrawn && room === this.room) return;
+    this.room = room;
+    for (const item of /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-census-legend]'))) fitKey(item);
   }
 
   /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair @param {import('../views/map-key.mjs').KeyLayer[]} layers */
@@ -119,8 +157,8 @@ export class StatisticStrip {
     if (!drawn && pair.focus) slider.focus({ preventScroll: true });
   }
 
-  /** The strip's element, with what its buttons and menus do. */
-  makeStrip() {
+  /** The strip's element, with what its buttons and menus do. @param {HTMLElement} parent where it goes */
+  makeStrip(parent) {
     const strip = document.createElement('section');
     strip.id = 'statisticStrip';
     strip.className = 'test2-party-strip test2-statistic-strip';
@@ -147,7 +185,7 @@ export class StatisticStrip {
       if (statisticMore) uiController.openStatisticMenu?.(button, statisticMore, {
         key: () => this.openKey(statisticMore, button),
         catalogue: () => this.app.revealCatalogueOnPhone(),
-        // Beside an election only, and only where the strip has two lines.
+        // Beside an election only, and only where the strip is narrow.
         fold: this.open && strip.offsetWidth < ONE_LINE ? () => this.fold(true) : null,
       });
       if (statisticKey) this.openKey(statisticKey, button);
@@ -155,14 +193,22 @@ export class StatisticStrip {
     });
     // Its height follows its width and what it says; the map and the results pane follow it.
     let height = 0;
-    new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
+      if (!strip.isConnected) {
+        observer.disconnect();
+        return;
+      }
+      this.fitKeys(strip);
       const now = strip.offsetHeight;
-      if (!strip.isConnected || now === height) return;
+      if (now === height) return;
       height = now;
       document.body.style.setProperty('--statistic-strip-height', `${now}px`);
       this.app.mapController?.invalidateSize?.();
       /** @type {{ reclampElectionPaneHeight?: () => void }} */ (/** @type {unknown} */ (this.app)).reclampElectionPaneHeight?.();
-    }).observe(strip);
+    });
+    observer.observe(strip);
+    // Its width is its parent's: seen there first, the lines it needs are settled before its height is read.
+    observer.observe(parent);
     return strip;
   }
 
