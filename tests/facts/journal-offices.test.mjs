@@ -133,3 +133,22 @@ print(json.dumps([h['start'], [c['fact'] for c in h['citations']], mine['id'], m
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(JSON.parse(r.stdout), ['2010', ['f1', 'f1'], 'x-leader:2:by-2014-05', '2011', false, 'elected', [['x-leader:3:to-2012-05', '2012-05', 'resigned']]]);
 });
+
+test('the plugin step passes the decisions and the id map the import needs; without the decisions it stops in plain words', { skip }, async () => {
+  const { default: plugin } = await import('../../scripts/ingest/facts/plugin.mjs');
+  const argv = plugin.steps['journal-offices'].argv;
+  assert.equal(argv[argv.indexOf('--decisions') + 1], '{input:journalOfficesDecisions}');
+  assert.equal(argv[argv.indexOf('--id-map') + 1], '{input:journalOfficesIdMap}');
+  const none = spawnSync('python', [IMPORTER, '--stage3', 'x', '--irish-parliament', 'x', '--stage4', 'x', '--records', 'x', '--report', 'x'], { encoding: 'utf8' });
+  assert.notEqual(none.status, 0);
+  assert.match(none.stderr, /--decisions/);
+  const missing = spawnSync('python', ['-c', "import runpy, sys\nm = runpy.run_path(sys.argv[1])\nm['load_decisions']('no-such-file.csv')", IMPORTER], { encoding: 'utf8' });
+  assert.match(missing.stderr, /FAIL: --decisions: no such file/);
+});
+
+test('the import rewrites its own rows where they stand: a later import\'s rows keep their places', { skip }, () => {
+  const out = py(`
+held = [{'id': 'a'}, {'id': 'mine-1', 'v': 1}, {'id': 'b'}, {'id': 'mine-gone'}, {'id': 'c'}]
+print(json.dumps(m['in_place'](held, {'mine-1', 'mine-gone', 'mine-2'}, [{'id': 'mine-2'}, {'id': 'mine-1', 'v': 2}])))`);
+  assert.deepEqual(out, [{ id: 'a' }, { id: 'mine-1', v: 2 }, { id: 'b' }, { id: 'c' }, { id: 'mine-2' }]);
+});

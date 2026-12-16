@@ -29,6 +29,8 @@ export default definePlugin({
     irishParliamentReport: { env: 'CIVGRAPH_IRISH_PARLIAMENT_REPORT', description: 'where the unmapped rows and the person links are written for review' },
     journalStage3: { env: 'CIVGRAPH_JOURNAL_STAGE3', description: 'the staged extraction of the Irish political data yearbooks (core-pdfs-catalogue stage3: facts.csv, import/)' },
     journalStage4: { env: 'CIVGRAPH_JOURNAL_STAGE4', description: 'the staged OCR extraction of the stage-4 articles (core-pdfs-catalogue stage4)' },
+    journalOfficesDecisions: { env: 'CIVGRAPH_JOURNAL_OFFICES_DECISIONS', description: 'the filled list of unclear person matches (unclear-persons.csv with its decision column), which registers or links the men the matching leaves open' },
+    journalOfficesIdMap: { env: 'CIVGRAPH_JOURNAL_OFFICES_ID_MAP', description: 'the owner-approved merges among the registered Irish Parliament persons (id-map-combined.csv: old id, surviving id)' },
     journalOfficesReport: { env: 'CIVGRAPH_JOURNAL_OFFICES_REPORT', description: 'where the unclear person matches, links and new persons are written for review' },
     journalStage5: { env: 'CIVGRAPH_JOURNAL_STAGE5', description: 'the stage-5 extraction of the next journal articles (core-pdfs-catalogue stage5: facts.csv, comparison.csv)' },
     journalStage5Report: { env: 'CIVGRAPH_JOURNAL_STAGE5_REPORT', description: 'where the verdict on every stage-5 office fact, the unplaced persons and the conflicts are written for review' },
@@ -57,7 +59,7 @@ export default definePlugin({
       title: 'Load the offices and tenures of the journal articles (data/offices/tenures/journal-articles.json, irish-parliament-offices.json, non-candidate persons from 902001, party events)',
       argv: ['python', 'scripts/ingest/facts/import_journal_offices.py', '--stage3', '{input:journalStage3}', '--irish-parliament', '{input:irishParliamentFacts}',
         '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
-        '--report', '{input:journalOfficesReport}', '--write'],
+        '--decisions', '{input:journalOfficesDecisions}', '--id-map', '{input:journalOfficesIdMap}', '--report', '{input:journalOfficesReport}', '--write'],
     },
     // The party facts of the same articles (owner's go of 12 Dec 2026): after journal-offices, whose
     // party facts it leaves alone. A conflict with a held fact is listed for the owner, never written.
