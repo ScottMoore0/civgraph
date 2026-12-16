@@ -709,13 +709,11 @@ body.test2-election-pane-resizing * {
 .maplibre-dom-label div {
   position: relative;
   width: max-content;
-  max-width: 140px;
+  white-space: nowrap; /* broken into lines by label-layout.mjs, which measures them */
   color: var(--map-label-ink);
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
-  overflow-wrap: normal;
-  word-break: keep-all;
   text-shadow:
     -1px -1px 0 var(--map-label-halo),
     1px -1px 0 var(--map-label-halo),
