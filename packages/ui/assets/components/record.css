@@ -3,7 +3,7 @@
 
 /* What a link in the page goes to (a reference, a section, the facts) stops clear of the sticky
    header, as does what is tabbed to. --header-height is the header's measured height. */
-:root:has(.cg-record) {
+:root:has(.cg-main > .cg-record) {
   scroll-padding-top: calc(var(--header-height) + var(--space-3));
 }
 
