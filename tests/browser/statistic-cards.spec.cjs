@@ -323,7 +323,9 @@ test('quick changes of area while the maps are still being drawn: the last one i
     const ids = ['Ward', 'Council', 'Ward', 'Council'].map((label) => [...select.options].find((o) => o.label === label).value);
     for (const id of ids) { select.value = id; select.dispatchEvent(new Event('change', { bubbles: true })); }
   });
-  await page.waitForTimeout(1500);
+  // Each change waits up to 3 s for the tiles still on their way (map-controller.js waitForMap), so all
+  // of them are over in 10 s, whatever the connection; then the last one stays.
+  await page.waitForTimeout(10000);
   expect(await onMap(page)).toEqual(['data-2021-religion-catholic-lgd']);
 });
 
