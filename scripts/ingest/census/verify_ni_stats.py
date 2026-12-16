@@ -32,6 +32,7 @@ BULK = os.environ.get('NI_STATS_BULK', '')
 MAPS = os.environ.get('NI_STATS_MAPS', 'data/maps')
 BOUNDARIES = {'lgd': 'local-government/LGD_2012', 'dea': 'local-government/DEAs_2012', 'ward': 'local-government/Wards_2012', 'settlement': 'physical/Settlements_2015',
               'sdz': 'census-areas/SDZ2021', 'dz': 'census-areas/DZ2021', 'lgd1993': 'local-government/LGD_1993', 'ward1993': 'local-government/Wards_1993',
+              'nra': 'census-areas/NRA',
               'soa': 'census-areas/SOA2011', 'sa': 'census-areas/SA2011', 'oa': 'census-areas/OA2001'}
 OLD = {'ward1993': 'Ward', 'lgd1993': 'District Council'}
 NEW = {'ward1993': ('administrative-geographies (2)', 'ELECTORAL WARDS'), 'soa': ('statistical-geographies (1)', 'SUPER OUTPUT AREAS'),

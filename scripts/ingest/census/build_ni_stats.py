@@ -269,7 +269,7 @@ def start(year, area, names=None):
 def put(frame, column, series):
     """Add a column; areas must match one for one, and a column two topics share must hold the same figures."""
     missing = frame.index.symmetric_difference(series.index)
-    assert not len(missing) or ((len(frame) < 300 or len(missing) == 1) and not set(series.index) - set(frame.index)), (column, list(missing)[:5])
+    assert not len(missing) or (len(frame) < 300 and not set(series.index) - set(frame.index)), (column, list(missing)[:5])
     series = series.reindex(frame.index)
     if column in frame:
         assert frame[column].equals(series), column
@@ -386,11 +386,18 @@ def change_label(topic):
     return f"Change{',' if ': ' in text else ':'} {text}"
 
 
+def settlements_2011():
+    """The 527 settlements with 2011 figures: those the boundary map draws. Another 25 have 2021 figures only."""
+    return commissioned_names('CT0611NI', 'All persons')
+
+
 def change_figures(topic, period, area):
     """(value, columns to write, value column) for a change map, or None."""
     before, after = (int(year) for year in period.split('–'))
     if area == 'settlement':  # exact counts in both censuses; the maps of each census have approximated ones
         a, b = (commissioned_map(topic, year, area, CHANGES) for year in (before, after))
+        if a and b:
+            a['n'], b['n'] = (found['n'].reindex(settlements_2011().index) for found in (a, b))
     else:
         a, b = figures(topic, before, area), figures(topic, after, area)
     if a is None or b is None:
@@ -488,7 +495,7 @@ def build(limits):
                     continue
                 values, columns, value, pair = found
                 csv = f"ni-{period.replace('–', '-')}-change{batch(topic, *pair)}-{area}"
-                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area, commissioned_names('CT0126') if area == 'settlement' else None))
+                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area, settlements_2011() if area == 'settlement' else None))
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)

@@ -22,7 +22,7 @@ from ni_stats_sources import CODE, FETCHED, OUTSIDE_SETTLEMENTS, cached, words
 # Everything outside the Neighbourhood Renewal Areas or the settlements: with it, a table adds up to the country.
 ELSEWHERE = 'ELSEWHERE IN NI'
 NO_FIGURE_DZ = 'Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure.'
-NO_FIGURE_SETTLEMENT = 'Outlined: fewer than 50 usual residents and fewer than 20 households in one of the censuses, so NISRA gives no figure.'
+NO_FIGURE_SETTLEMENT = 'Outlined: fewer than 50 usual residents and fewer than 20 households in 2021, so NISRA gives no figure.'
 
 STATISTICS = 'system/files/statistics/'
 
@@ -249,9 +249,10 @@ def commissioned_map(topic, year, area, maps=None):
             'outside': outside}
 
 
-def commissioned_names(table):
-    names = commissioned_table(table, table)['Name']
-    return names[names.index != ELSEWHERE]
+def commissioned_names(table, where=None):
+    """Its areas' names; `where`, a column's name, keeps only those with a count in it."""
+    frame = commissioned_table(table, table)
+    return frame['Name'][(frame.index != ELSEWHERE) & (frame[where].notna() if where else True)]
 
 
 @functools.lru_cache(maxsize=None)

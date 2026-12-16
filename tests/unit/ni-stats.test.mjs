@@ -32,7 +32,7 @@ test('every entry is a Northern Ireland census map with its own id, and its CSV 
 test('each CSV has one row for every area on its map', () => {
   for (const [file, { rows }] of Object.entries(checks)) {
     const area = /-([a-z0-9]+)[.]csv$/.exec(file)[1];
-    if (area === 'settlement' && file.includes('-change-')) assert.equal(rows, 639, file); // the exact counts are for them all
+    if (area === 'settlement' && file.includes('-change-')) assert.equal(rows, 527, file); // every settlement on the map
     else if (area === 'settlement') assert.ok(rows > 200 && rows < 230, file);
     else assert.equal(rows, AREAS[area], file);
   }
