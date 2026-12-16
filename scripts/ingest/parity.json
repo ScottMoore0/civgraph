@@ -10,7 +10,7 @@
     "census/sas-1991-dz": { "proved": "rf9-ingest, from copies of the 1991 SAS ward table and the four boundary FGBs it crosswalks (Wards_1984, LGD_1993, DZ2021, SA2011) in a folder given after --; 6 files identical" },
     "census/ward1972-layer": { "proved": "r2-ingest" },
     "census/ward1972-crosswalk": { "proved": "r2-ingest" },
-    "census/ni-stats": { "proved": "w51-stats, rerun on 8 Dec 2026 from the held NISRA tables (NI_STATS_SOURCES, NI_STATS_2021): the CSVs, data-entries/ni.json and ni-stats-checks.json identical; w56-nisra (16 Dec 2026), with the commissioned tables (NI_STATS_2026) and the four household deprivation tables added to NI_STATS_SOURCES/ftb: run twice, identical, the 849 earlier entries and 110 earlier CSVs unchanged" },
+    "census/ni-stats": { "proved": "w51-stats, rerun on 8 Dec 2026 from the held NISRA tables (NI_STATS_SOURCES, NI_STATS_2021): the CSVs, data-entries/ni.json and ni-stats-checks.json identical; w56-nisra (16 Dec 2026), with the commissioned tables (NI_STATS_2026) and the four household deprivation tables added to NI_STATS_SOURCES/ftb: run twice, identical, the 849 earlier entries and 110 earlier CSVs unchanged; w57-census (16 Dec 2026), with the exact settlement counts: first run unchanged, identical; then run twice, identical, the 127 earlier CSVs unchanged and 4 new" },
     "census/island-stats": { "proved": "w51-stats, rerun on 8 Dec 2026 with the held folders given after --: 18 CSVs and data-entries/island.json identical" },
     "census/cleaning-model": { "proved": "r2-ingest" },
     "census/source-inventory": { "proved": "rf-ingest" },

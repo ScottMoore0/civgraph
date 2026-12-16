@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
+import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
 
 const read = (file) => JSON.parse(readFileSync(path.join(REPO_ROOT, file), 'utf8'));
 const entries = read('data/database/data-entries/ni.json').dataEntries;
@@ -32,7 +33,7 @@ test('every entry is a Northern Ireland census map with its own id, and its CSV 
 test('each CSV has one row for every area on its map', () => {
   for (const [file, { rows }] of Object.entries(checks)) {
     const area = /-([a-z0-9]+)[.]csv$/.exec(file)[1];
-    if (area === 'settlement' && file.includes('-change-')) assert.equal(rows, 527, file); // every settlement on the map
+    if (area === 'settlement' && /-change-|-2026-12-17-/.test(file)) assert.equal(rows, 527, file); // every settlement on the map
     else if (area === 'settlement') assert.ok(rows > 200 && rows < 230, file);
     else assert.equal(rows, AREAS[area], file);
   }
@@ -134,4 +135,40 @@ test('a Neighbourhood Renewal Area map is joined by name and marked as an estima
   }
   // CT0080 counts empty homes as well as households, so it makes no map.
   assert.equal(nra.some((e) => e.topic === 'detached-houses'), false);
+});
+
+test('settlement people, households and household size are NISRA\'s exact counts in both censuses, on the same colours', () => {
+  const all = [...entries, ...read('data/database/data-entries/existing.json').dataEntries];
+  for (const topic of ['population', 'households', 'household-size']) {
+    const [first, second] = [2011, 2021].map((year) => all.find((e) => e.topic === topic && e.year === year && e.areaType === 'Settlement 2015'));
+    assert.deepEqual([first.id, second.id], [`ni-2011-${topic}-settlement`, `data-2021-${topic}-settlement`], 'the ids the maps have always had');
+    assert.deepEqual([first.table, second.table], ['CT0611NI', 'CT0126']);
+    assert.deepEqual([first.source.title, second.source.title].map((t) => /commissioned table (CT\d+(?:NI)?) /.exec(t)[1]), ['CT0611NI', 'CT0126']);
+    assert.deepEqual(first.breaks, second.breaks);
+    for (const e of [first, second]) {
+      assert.equal(e.estimate, undefined, e.id);
+      assert.match(e.csv, /-2026-12-17-settlement[.]csv$/);
+      assert.ok(checks[e.csv], e.csv);
+    }
+    // All 527 settlements on the map have 2011 counts; NISRA withholds six of 2021.
+    const change = entries.find((e) => e.id === `ni-2011-2021-${topic}-change-settlement`);
+    assert.equal(first.noFigureNote, undefined);
+    for (const e of [second, change]) assert.match(e.noFigureNote, /NISRA withholds the counts/, e.id);
+  }
+});
+
+test('a settlement whose 2021 counts NISRA withholds is blank, never nought, and the change maps have the counts of each census', {
+  skip: !existsSync(path.join(REPO_ROOT, 'data/census/derived/ni-2021-population-2026-12-17-settlement.csv')),
+}, () => {
+  const table = (name) => parseCsv(readFileSync(path.join(REPO_ROOT, `data/census/derived/ni-${name}-settlement.csv`), 'utf8'));
+  const change = table('2011-2021-change-2026-12-16');
+  for (const [file, column] of [['population', 'Population'], ['households', 'Households'], ['households', 'AverageHouseholdSize']]) {
+    for (const year of [2011, 2021]) {
+      const rows = table(`${year}-${file}-2026-12-17`);
+      assert.equal(rows.filter((r) => r[column] === '').length, year === 2021 ? 6 : 0, `${year} ${column}`);
+      assert.equal(rows.some((r) => r[column] !== '' && Number(r[column]) <= 0), false);
+      assert.deepEqual(rows.map((r) => [r.GeographyCode, r[column]]), change.map((r) => [r.GeographyCode, r[`${column}_${year}`]]), `${year} ${column}`);
+    }
+  }
+  assert.equal(table('2021-population-2026-12-17').find((r) => r.Geography === 'CRAWFORDSBURN').Population, '632');
 });

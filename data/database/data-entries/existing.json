@@ -195,23 +195,23 @@
    "id": "data-2021-population-settlement",
    "name": "Usual resident population (Census 2021, by Settlement)",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ms-a01-settlement.csv",
+   "csv": "data/census/derived/ni-2021-population-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
-   "valueColumn": "AllUsualResidents",
+   "valueColumn": "Population",
    "ramp": "viridis",
    "domain": [
-    50,
-    350000
+    51.0,
+    291389.0
    ],
-   "logarithmic": true,
+   "logarithmic": false,
    "type": "data-entry",
    "slug": "data-2021-population-settlement",
    "category": "data-population",
    "description": "",
    "tableColumns": [
     "Geography",
-    "AllUsualResidents"
+    "Population"
    ],
    "keywords": [
     "census",
@@ -223,15 +223,15 @@
     "usual residents"
    ],
    "source": {
-    "title": "NISRA Census 2021 Main Statistics Phase 1, MS-A01 (Usual resident population)",
-    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "title": "NISRA Census 2021, commissioned table CT0126 (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
-   "noFigureNote": "Settlements with no figure in the 2021 tables are outlined, not shaded.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "references": [
     {
      "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
@@ -246,17 +246,16 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "MS-A01",
+   "table": "CT0126",
    "unit": "count",
    "breaks": [
+    100,
+    200,
+    500,
     1000,
-    2000,
-    5000,
-    10000,
-    20000
+    2000
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from Data Zones and grid squares.",
-   "estimate": true
+   "legendNote": "NISRA’s exact counts for the settlements."
   },
   {
    "id": "data-2021-population-sdz",
@@ -814,19 +813,19 @@
    "category": "data-population",
    "description": "",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ms-e01-settlement.csv",
+   "csv": "data/census/derived/ni-2021-households-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
-   "valueColumn": "AllHouseholds",
+   "valueColumn": "Households",
    "ramp": "viridis",
    "domain": [
-    200,
-    12000
+    20.0,
+    126925.0
    ],
-   "logarithmic": true,
+   "logarithmic": false,
    "tableColumns": [
     "Geography",
-    "AllHouseholds"
+    "Households"
    ],
    "keywords": [
     "census",
@@ -837,15 +836,15 @@
     "settlement"
    ],
    "source": {
-    "title": "NISRA Census 2021, Main Statistics Phase 1, MS-E01 (Households)",
-    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "title": "NISRA Census 2021, commissioned table CT0126 (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
-   "noFigureNote": "Settlements with no figure in the 2021 tables are outlined, not shaded.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "references": [
     {
      "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
@@ -860,17 +859,16 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "MS-E01",
+   "table": "CT0126",
    "unit": "count",
    "breaks": [
-    250,
+    50,
+    100,
+    200,
     500,
-    1000,
-    2500,
-    5000
+    1000
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from Data Zones and grid squares.",
-   "estimate": true
+   "legendNote": "NISRA’s exact counts for the settlements."
   },
   {
    "id": "data-2021-households-sdz",
@@ -1194,14 +1192,14 @@
    "category": "data-population",
    "description": "",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ms-e02-settlement.csv",
+   "csv": "data/census/derived/ni-2021-households-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
    "valueColumn": "AverageHouseholdSize",
    "ramp": "viridis",
    "domain": [
-    2.15,
-    2.9
+    1.81,
+    3.48
    ],
    "logarithmic": false,
    "tableColumns": [
@@ -1217,15 +1215,15 @@
     "settlement"
    ],
    "source": {
-    "title": "NISRA Census 2021, Main Statistics Phase 1, MS-E02 (Household size)",
-    "url": "https://www.nisra.gov.uk/publications/census-2021-main-statistics-for-northern-ireland-phase-1",
+    "title": "NISRA Census 2021, commissioned table CT0126 (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0126-usual-resident-population-residence-type-households-and-average-household-size",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
     }
    },
-   "noFigureNote": "Settlements with no figure in the 2021 tables are outlined, not shaded.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "references": [
     {
      "label": "nisra.gov.uk — Census 2021 Household Questionnaire (specimen)",
@@ -1240,15 +1238,16 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "MS-E02",
+   "table": "CT0126",
    "unit": "ratio",
    "breaks": [
+    2.2,
     2.4,
     2.6,
-    2.8
+    2.8,
+    3
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from Data Zones and grid squares.",
-   "estimate": true
+   "legendNote": "NISRA’s exact counts for the settlements."
   },
   {
    "id": "data-2021-household-size-sdz",

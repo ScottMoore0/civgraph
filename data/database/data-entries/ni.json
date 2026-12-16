@@ -28660,14 +28660,14 @@
    "category": "data-population",
    "description": "",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ni-2011-population-settlement.csv",
+   "csv": "data/census/derived/ni-2011-population-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
    "valueColumn": "Population",
    "ramp": "viridis",
    "domain": [
-    491.0,
-    280138.0
+    50.0,
+    280211.0
    ],
    "logarithmic": false,
    "tableColumns": [
@@ -28683,8 +28683,8 @@
     "settlement"
    ],
    "source": {
-    "title": "NISRA Census 2011, Key Statistics, KS101NI (Usual Resident Population)",
-    "url": "https://www.nisra.gov.uk/publications/2011-census-key-statistics-tables-demography",
+    "title": "NISRA Census 2011, commissioned table CT0611NI (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0611ni-usual-resident-population-residence-type-households-and-average-household",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
@@ -28692,14 +28692,13 @@
     }
    },
    "breaks": [
+    100,
+    200,
+    500,
     1000,
-    2000,
-    5000,
-    10000,
-    20000
+    2000
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
-   "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
+   "legendNote": "NISRA’s exact counts for the settlements.",
    "topic": "population",
    "topicLabel": "Usual resident population",
    "theme": "population",
@@ -28707,9 +28706,8 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "KS101NI",
-   "unit": "count",
-   "estimate": true
+   "table": "CT0611NI",
+   "unit": "count"
   },
   {
    "id": "ni-2011-female-share-settlement",
@@ -28971,14 +28969,14 @@
    "category": "data-population",
    "description": "",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ni-2011-households-settlement.csv",
+   "csv": "data/census/derived/ni-2011-households-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
    "valueColumn": "Households",
    "ramp": "viridis",
    "domain": [
-    173.0,
-    120285.0
+    20.0,
+    120341.0
    ],
    "logarithmic": false,
    "tableColumns": [
@@ -28994,8 +28992,8 @@
     "settlement"
    ],
    "source": {
-    "title": "NISRA Census 2011, Key Statistics, KS405NI (Car or Van Availability)",
-    "url": "https://www.nisra.gov.uk/publications/2011-census-key-statistics-tables-housing-and-accommodation",
+    "title": "NISRA Census 2011, commissioned table CT0611NI (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0611ni-usual-resident-population-residence-type-households-and-average-household",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
@@ -29003,14 +29001,13 @@
     }
    },
    "breaks": [
-    250,
+    50,
+    100,
+    200,
     500,
-    1000,
-    2500,
-    5000
+    1000
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
-   "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
+   "legendNote": "NISRA’s exact counts for the settlements.",
    "topic": "households",
    "topicLabel": "Total households",
    "theme": "households",
@@ -29018,9 +29015,8 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "KS405NI",
-   "unit": "count",
-   "estimate": true
+   "table": "CT0611NI",
+   "unit": "count"
   },
   {
    "id": "ni-2011-household-size-settlement",
@@ -29030,14 +29026,14 @@
    "category": "data-population",
    "description": "",
    "geography": "settlements-2015",
-   "csv": "data/census/derived/ni-2011-households-settlement.csv",
+   "csv": "data/census/derived/ni-2011-households-2026-12-17-settlement.csv",
    "joinKey": "Code",
    "csvKeyColumn": "GeographyCode",
    "valueColumn": "AverageHouseholdSize",
    "ramp": "viridis",
    "domain": [
-    1.96,
-    3.19
+    1.74,
+    3.57
    ],
    "logarithmic": false,
    "tableColumns": [
@@ -29053,8 +29049,8 @@
     "settlement"
    ],
    "source": {
-    "title": "NISRA Census 2011, Key Statistics, KS403NI (Household Size)",
-    "url": "https://www.nisra.gov.uk/publications/2011-census-key-statistics-tables-housing-and-accommodation",
+    "title": "NISRA Census 2011, commissioned table CT0611NI (Usual resident population by residence type, households, and average household size)",
+    "url": "https://www.nisra.gov.uk/publications/ct0611ni-usual-resident-population-residence-type-households-and-average-household",
     "licence": {
      "name": "Open Government Licence v3.0",
      "short": "OGL v3.0",
@@ -29062,12 +29058,13 @@
     }
    },
    "breaks": [
+    2.2,
     2.4,
     2.6,
-    2.8
+    2.8,
+    3
    ],
-   "legendNote": "Estimate: NISRA built the settlement figures from 100 m grid squares.",
-   "noFigureNote": "Settlements with no figure in the 2011 tables are outlined, not shaded.",
+   "legendNote": "NISRA’s exact counts for the settlements.",
    "topic": "household-size",
    "topicLabel": "Average household size",
    "theme": "households",
@@ -29075,9 +29072,8 @@
    "areaType": "Settlement 2015",
    "jurisdiction": "ni",
    "provider": "NISRA",
-   "table": "KS403NI",
-   "unit": "ratio",
-   "estimate": true
+   "table": "CT0611NI",
+   "unit": "ratio"
   },
   {
    "id": "ni-2011-one-person-households-settlement",
@@ -55519,7 +55515,7 @@
     10
    ],
    "legendNote": "NISRA’s exact counts for the settlements.",
-   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in 2021, so NISRA gives no figure.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "valueLabel": "Change (%)",
    "topic": "population-change",
    "topicLabel": "Change: usual resident population",
@@ -55581,7 +55577,7 @@
     30
    ],
    "legendNote": "NISRA’s exact counts for the settlements.",
-   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in 2021, so NISRA gives no figure.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "valueLabel": "Change (%)",
    "topic": "households-change",
    "topicLabel": "Change: total households",
@@ -55643,7 +55639,7 @@
     0.2
    ],
    "legendNote": "NISRA’s exact counts for the settlements.",
-   "noFigureNote": "Outlined: fewer than 50 usual residents and fewer than 20 households in 2021, so NISRA gives no figure.",
+   "noFigureNote": "Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.",
    "valueLabel": "People per household",
    "topic": "household-size-change",
    "topicLabel": "Change: average household size",

@@ -25,7 +25,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_ni_stats import AREAS, MISALIGNED, from_tables  # noqa: E402
 from ni_stats_commissioned import TABLES  # noqa: E402
-from ni_stats_sources import FETCHED, flexible_table, key_statistics, later_table, main_statistics  # noqa: E402
+from ni_stats_sources import FETCHED, SOURCES, flexible_table, key_statistics, later_table, main_statistics  # noqa: E402
 from ni_stats_topics import TOPICS  # noqa: E402
 
 BULK = os.environ.get('NI_STATS_BULK', '')
@@ -253,20 +253,52 @@ def check_areas_add_up():
 
 
 def check_settlements():
-    """The exact settlement counts against the approximated ones the maps of each census have."""
-    for year, table in ((2011, 'CT0611NI'), (2021, 'CT0126')):
+    """The exact settlement counts on the maps of each census and on the change maps: the workbooks' own cells, the
+    country's totals, the same counts elsewhere at NISRA, and how far the approximated ones were from them."""
+    import pyogrio
+    change = derived('2011-2021-change-2026-12-16-settlement')
+    for year, table, whole in ((2011, 'CT0611NI', key_statistics(2011, 'ks101ni', 'ni').iloc[0, 1]), (2021, 'CT0126', main_statistics('a01', 'ni').iloc[0, 1])):
         rows = cells(table, table)
-        ours = derived('2011-2021-change-2026-12-16-settlement')
-        for area, row in rows.items():
-            if area == 'N11999999' or area not in ours.index:
-                continue
-            for column, place in ((f'Population_{year}', 2), (f'Households_{year}', 5)):
-                assert pd.isna(ours.at[area, column]) if row[place] == '*' else ours.at[area, column] == row[place], (table, area, column)
-            if row[5] != '*':
-                assert abs(row[3] / row[5] - row[6]) < 1e-6 and abs(ours.at[area, f'AverageHouseholdSize_{year}'] - row[6]) <= 0.0051, (table, area)
-        near = derived(f'{year}-population-settlement')['Population'].dropna()
-        ratio = [rows[a][2] / near[a] - 1 for a in near.index]
-        print(f'{table}: {len(rows) - 1} settlements; its {len(ratio)} with a mapped approximation differ from it by a median of {100 * sorted(map(abs, ratio))[len(ratio) // 2]:.1f}%, at most {100 * max(map(abs, ratio)):.1f}%')
+        people, homes = (derived(f'{year}-{file}-2026-12-17-settlement') for file in ('population', 'households'))
+        for frame in (people, homes):
+            assert list(frame.index) == list(change.index), (table, 'one row for each settlement on the map')
+        blank = 0
+        for area in people.index:
+            row = rows[area]
+            blank += row[2] == '*'
+            for frame, column, place in ((people, 'Population', 2), (homes, 'Households', 5)):
+                for shown in (frame.at[area, column], change.at[area, f'{column}_{year}']):
+                    assert pd.isna(shown) if row[place] == '*' else shown == row[place] and shown > 0, (table, area, column)
+            for shown in (homes.at[area, 'AverageHouseholdSize'], change.at[area, f'AverageHouseholdSize_{year}']):
+                assert pd.isna(shown) if row[5] == '*' else abs(shown - row[3] / row[5]) <= 0.0051 and abs(shown - row[6]) <= 0.0051, (table, area)
+        print(f'{table}: {len(people)} settlements on the maps have the workbook\'s people, households and size; {blank} withheld and blank')
+        # With the row for the rest of the country, all but the withheld settlements: each of those has under 100 residents.
+        withheld = sum(row[2] == '*' for row in rows.values())
+        short = whole - sum(row[2] for row in rows.values() if row[2] != '*')
+        assert 0 < short < 100 * withheld, (table, short, withheld)
+        print(f'{table}: {len(rows) - 1} settlements and the rest of the country add up to {short} fewer than the {whole} residents: the {withheld} withheld')
+    # 2011 again, in NISRA's headcounts of 2015 (the boundary map has them too); 2021 again, in NISRA's comparison of
+    # its exact and approximated counts. CT0611NI (2025) gives three settlements other people than the edition of 2015.
+    drawn = pyogrio.read_dataframe(f"{MAPS}/{BOUNDARIES['settlement']}.fgb", read_geometry=False).set_index('Code')
+    path = f'{SOURCES}/lookups/census-2011-headcount-and-household-estimates-for-settlements.xlsx'
+    first = {row[1]: row for row in sheet_rows(path, 'Settlement 2015') if re.match(r'N11\d{6}$', str(row[1]))}
+    people, homes = (derived(f'2011-{file}-2026-12-17-settlement') for file in ('population', 'households'))
+    assert set(first) == set(drawn.index) == set(people.index)
+    assert all((drawn.at[a, 'UR_ex'], drawn.at[a, 'OccHH_ex']) == first[a][2:4] for a in first)
+    other = {row[0]: (row[2], int(people.at[a, 'Population'])) for a, row in first.items() if row[2] != people.at[a, 'Population'] or row[3] != homes.at[a, 'Households']}
+    assert other == {'POYNTZPASS': (614, 556), 'METROPOLITAN CASTLEREAGH': (55783, 55784), 'NEWCASTLE': (7743, 7742)}, other
+    path = f'{FETCHED}/system/files/statistics/settlements-exact-count-vs-approximated-count-of-usual-residents-for-census-2021.xlsx'
+    compared = [row for row in sheet_rows(path, openpyxl.load_workbook(path, read_only=True).sheetnames[-1]) if re.match(r'N11\d{6}$', str(row[1]))]
+    people, before = derived('2021-population-2026-12-17-settlement')['Population'], derived('2021-population-settlement')['Population']
+    off = [abs(people[row[1]] - row[2]) for row in compared]
+    assert len(compared) == len(before) and max(off) <= 3 and all(before[row[1]] == row[3] for row in compared)  # NISRA perturbs each 2021 table
+    print(f'2011: {len(first) - len(other)} of {len(first)} settlements have the count of 2015 too; the others (2015, 2025): {other}')
+    print(f'2021: NISRA\'s comparison has the same {len(compared)} approximated counts, and the same exact count for {off.count(0)}, the rest within {max(off):.0f}')
+    for year in (2011, 2021):
+        for file, column in (('population', 'Population'), ('households', 'Households'), ('households', 'AverageHouseholdSize')):
+            old, new = derived(f'{year}-{file}-settlement')[column].dropna(), derived(f'{year}-{file}-2026-12-17-settlement')[column]
+            off = (100 * (new[old.index] / old - 1)).abs()
+            print(f'{year} {column}: {len(old)} settlements before, {new.notna().sum()} now; the {len(old)} change by a median of {off.median():.2f}%, at most {off.max():.1f}%')
 
 
 def check_low_paying():
