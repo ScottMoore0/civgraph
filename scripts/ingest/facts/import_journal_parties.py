@@ -285,7 +285,6 @@ CONFLICTS = {
     C + '15': ("Nora Bennis's National Party founded January 1996", 'party_registry national-party-1995 founded 1995-12 and party-events national-party-1995:founded:1995-12 (Irish Political Studies 11, p. 308)'),
     C + '16': ("National Party renamed Christian Democrats (the National Party) in 1999", 'party_registry national-party-1995 notes: renamed the Christian Democrats in 1998 (Wikipedia)'),
     C + '117': ("Workers' Party (then Sinn Féin, Gardiner Place) registered from 23 Jul 1971", 'party-lineage workers-party note dated 1971-08: registered to contest Dáil and local elections'),
-    '07907180008406628#71': ('Northern Ireland Unionist Party launched 5 Jan 1999', 'party_registry niup founded 1999-01-15 (owner, 26 Jul 2026); party-events niup:split:1999-01-05 (Elliott & Flackes) agrees with the day'),
 }
 # two journal sources disagree and Civgraph holds nothing: neither is taken (for the owner)
 UNSETTLED = {}
@@ -328,7 +327,10 @@ WEB = {
     'w55:rte-2007-01-08': _web('RTÉ News, 8 January 2007: death of David Ervine', 'RTÉ', 'https://www.rte.ie/news/2007/0108/84317-ervined'),
     'w55:it-1997-09-27': _web('Mark Brennock, "Passionate worker for disadvantaged", The Irish Times, 27 September 1997', 'The Irish Times',
                               'https://www.irishtimes.com/news/passionate-worker-for-disadvantaged-1.110254'),
-    # the Progressive Unionist leaders from 2007 (w56-parties)
+    # the Northern Ireland Unionist Party's founding and the Progressive Unionist leaders from 2007 (w56-parties)
+    'w56:rte-1999-01-05': _web('RTÉ News, "UK Unionist Party splits", 5 January 1999', 'RTÉ', 'https://www.rte.ie/news/1999/0105/287-ukup/', W56),
+    'w56:it-1999-01-06': _web('"McCartney men form new party", The Irish Times, 6 January 1999', 'The Irish Times',
+                              'https://www.irishtimes.com/news/mccartney-men-form-new-party-1.143072', W56),
     'w56:it-2007-01-22': _web('"Purvis chosen as new PUP leader", The Irish Times, 22 January 2007', 'The Irish Times',
                               'https://www.irishtimes.com/news/purvis-chosen-as-new-pup-leader-1.802125', W56),
     'w56:4ni-2007-01-23': _web('"Dawn Purvis chosen as PUP leader", 4NI, 23 January 2007', '4NI',
@@ -477,7 +479,8 @@ EVENTS5 = [
     ('independents-4-change', 'renamed', '2015-09-25', ['07907184.2016.1198108#48'],
      {'name': 'Independents 4 Change', 'formerName': 'Independents for Equality Movement'}),
     ('identity-ireland', 'registered', '2015-11-11', ['07907184.2017.1395203#148'], {}),
-    ('niup', 'founded', '1999', ['1356347042000269747#76'], {}),
+    # 5 January 1999, the day the four left the UK Unionists (owner, 15 Dec 2026: it replaces the 15 January of July 2026)
+    ('niup', 'founded', '1999-01-05', ['07907180008406628#71', '1356347042000269747#76'], {'web': ['w56:rte-1999-01-05', 'w56:it-1999-01-06']}),
 ]
 CONFLICTS5 = {
     '01402382.2011.616669#22': ('Progressive Democrats dissolved November 2009', 'party-events progressive-democrats:dissolved:2009-12-11'),

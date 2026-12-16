@@ -142,7 +142,7 @@ dates must check `foundedPrecision` before treating one as exact.
 | Ecology (NI) | 1981-05-20 | **dissolved** | 1990-02-12 | 13 | 1981-05-20 | 0y 0m |
 | Green (NI) | 1990-02-12 | active | — | 263 | 1990-05-17 | 0y 3m |
 | UKUP | **1995** *(year only)* | dissolved | 2008-09-04 | 75 | 1995-06-15 | 0y 5m |
-| NIUP | 1999-01-15 | dissolved | 2008-03-10 | 12 | 2001-06-07 | 2y 4m |
+| NIUP | 1999-01-05 | dissolved | 2008-03-10 | 12 | 2001-06-07 | 2y 4m |
 | PBP | 2005-10-21 | active | — | 108 | 2007-03-07 | 1y 4m |
 | TUV | 2007-12-07 | active | — | 264 | 2009-06-04 | 1y 6m |
 | NI21 | 2013-06-06 | dissolved | 2016-11-03 | 49 | 2014-05-22 | 0y 11m |
