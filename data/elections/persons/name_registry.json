@@ -9,7 +9,7 @@
  "counts": {
   "names": 33616,
   "tokens": 8362,
-  "attestations": 40101,
+  "attestations": 40102,
   "namesSharedBySeveralPersons": 4250,
   "namesWithNoKnownPerson": 28
  },
@@ -92427,11 +92427,11 @@
     "Archdall",
     "jun"
    ],
-   "candidacies": 2,
+   "candidacies": 1,
    "persons": [
     126441
    ],
-   "firstYear": 1801,
+   "firstYear": 1802,
    "lastYear": 1802,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -436145,21 +436145,23 @@
     "Mervyn",
     "Archdall"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     124166,
-    126441
+    126441,
+    174019
    ],
-   "firstYear": 1832,
+   "firstYear": 1801,
    "lastYear": 1868,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
     "Conservative",
+    "No party recorded",
     "Tory"
    ],
-   "sharedByPersons": 2
+   "sharedByPersons": 3
   },
   {
    "id": "n-mervyn-bailie",
@@ -726310,15 +726312,6 @@
    "identifying": false
   },
   {
-   "id": "t-col",
-   "token": "Col",
-   "names": 51,
-   "candidacies": 113,
-   "persons": 48,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-morrow",
    "token": "Morrow",
    "names": 36,
@@ -726333,6 +726326,15 @@
    "names": 43,
    "candidacies": 113,
    "persons": 46,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-col",
+   "token": "Col",
+   "names": 51,
+   "candidacies": 112,
+   "persons": 48,
    "kind": "word",
    "identifying": false
   },
@@ -726809,7 +726811,7 @@
    "token": "Mervyn",
    "names": 25,
    "candidacies": 95,
-   "persons": 22,
+   "persons": 23,
    "kind": "word",
    "identifying": false
   },
@@ -731989,15 +731991,6 @@
    "identifying": false
   },
   {
-   "id": "t-jun",
-   "token": "jun",
-   "names": 26,
-   "candidacies": 34,
-   "persons": 27,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-abraham",
    "token": "Abraham",
    "names": 14,
@@ -732183,6 +732176,15 @@
    "names": 14,
    "candidacies": 33,
    "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-jun",
+   "token": "jun",
+   "names": 26,
+   "candidacies": 33,
+   "persons": 27,
    "kind": "word",
    "identifying": false
   },
@@ -736268,7 +736270,7 @@
    "token": "Archdall",
    "names": 6,
    "candidacies": 20,
-   "persons": 3,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -847633,8 +847635,8 @@
   {
    "nameId": "n-col-mervyn-archdall-jun",
    "personId": 126441,
-   "candidacies": 2,
-   "firstYear": 1801,
+   "candidacies": 1,
+   "firstYear": 1802,
    "lastYear": 1802,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -1042201,6 +1042203,16 @@
    "candidacies": 1,
    "firstYear": 1832,
    "lastYear": 1832,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ]
+  },
+  {
+   "nameId": "n-mervyn-archdall",
+   "personId": 174019,
+   "candidacies": 1,
+   "firstYear": 1801,
+   "lastYear": 1801,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ]

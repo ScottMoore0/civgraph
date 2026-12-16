@@ -16,7 +16,8 @@ The checks file (walker-1973-checks.json) holds the second sources and the owner
   conflicts1880  the six 1880 contests whose held electorate (Walker 1978, through Wikipedia's boxes)
                  differs from Table 1's (the Home Office return H.C. 1880 (117)), with Dod's Parliamentary
                  Companion (1881) beside them; 'keep' holds the figure shown and notes both, 'walker-1973'
-                 puts Table 1's figure in its place (Dungarvan 1880, owner's D2);
+                 puts Table 1's figure in its place (Dungarvan 1880, owner's D2); 'also' adds a further
+                 source printing Table 1's figure (Dundalk: the Précis of Official Papers, owner 15 Dec 2026);
   return1864     H.C. 1864 (350), the return of electors on the registers of 1862 and 1863: its 1863
                  column is the primary source of the nine 1863 contests (owner's D3); Tables 2-3 give
                  the 1862 register, so a different 1863 figure is not a conflict (listed not comparable);
@@ -169,9 +170,11 @@ def conflict_note(c, rec, titles):
     if c['decision'] == 'walker-1973':
         return (f"{n(rec['electorate'])}: {w1973}, the register in force (H.C. 1880 (117)); also {dod}. "
                 f"{w1978}, gives {n(c['held'])}")
+    # Further sources that print the register's figure (Dundalk: where Dod's last digit is cut off).
+    also = ''.join(f", as does {x['text']}" for x in c.get('also', []))
     sep = ', ' if dod.startswith('as does') else '; '
     return (f"{n(c['held'])} as in {w1978}. {w1973}, gives {n(rec['electorate'])} for the register in force "
-            f"(H.C. 1880 (117)){sep}{dod}")
+            f"(H.C. 1880 (117)){also}{sep}{dod}")
 
 
 def return_note(ret, c):
@@ -470,6 +473,11 @@ def main():
                 out['heldSource'] = {'volume': 'walker-1801-1922', 'page': conflict['heldPage'], 'via': conflict['heldVia']}
                 out['alsoPrintedIn'] = [{'volume': 'dod-1881', 'page': conflict['dod']['page'], 'reads': conflict['dod']['reads'],
                                          'cite': f"{titles['dod-1881']}, p. {conflict['dod']['page']}"}]
+                for x in conflict.get('also', []):
+                    if x['electorate'] != r['value']:
+                        raise SystemExit(f"{source_file}: {titles[x['volume']]} gives {x['electorate']}, Table {r['table']} {r['value']}")
+                    out['alsoPrintedIn'].append({'volume': x['volume'], 'page': x['page'], 'reads': n(x['electorate']),
+                                                 'cite': f"{titles[x['volume']]}, p. {x['page']}"})
                 out['electorateNote'] = conflict_note(conflict, out, titles)
                 if conflict['decision'] == 'walker-1973':
                     # The owner's decision (D2): Table 1's figure in place of the one imported.

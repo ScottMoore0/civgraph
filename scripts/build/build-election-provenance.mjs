@@ -391,8 +391,8 @@ function bibliographyLayer() {
   for (const r of ihs1973File?.records ?? []) {
     const at = `Table ${r.table}, p. ${r.page}${r.confidence === 'medium' ? "; digits of the scan repaired from the table's totals" : ''}`;
     const figure = r.electorate.toLocaleString('en-GB');
-    // Dod's Parliamentary Companion beside an 1880 figure, as its scan reads.
-    const dod = (r.alsoPrintedIn ?? []).filter((x) => x.volume === 'dod-1881').map((x) => `; ${x.cite} reads ${x.reads}`).join('');
+    // Dod's Parliamentary Companion beside an 1880 figure, as its scan reads, and (Dundalk) the Précis of Official Papers.
+    const dod = (r.alsoPrintedIn ?? []).filter((x) => x.volume !== 'walker-1801-1922').map((x) => `; ${x.cite} reads ${x.reads}`).join('');
     if (r.status === 'applied' && r.replaces != null) {
       note(r.sourceFile, ihs1973?.title, `electorate ${figure} taken from this article (${at}; the Home Office return H.C. 1880 (117)) in place of the ${r.replaces.toLocaleString('en-GB')} imported (${r.decision})${dod}`);
       if (r.heldSource) note(r.sourceFile, walker1978?.title, `this volume gives an electorate of ${r.replaces.toLocaleString('en-GB')} (p. ${r.heldSource.page}); the figure shown is Irish Historical Studies 18 (1973), Table ${r.table}`);
