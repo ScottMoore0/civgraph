@@ -1,0 +1,934 @@
+{
+ "dataEntries": [
+  {
+   "id": "roi-1901-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1901 (by county or county borough)",
+   "slug": "roi-1901-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1901",
+   "valueLabel": "One room dwellings 1901 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1901"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1901"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1915",
+   "csv": "data/census/derived/roi-one-room-dwellings-1915-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough 1915",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1901,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together. The table covers the 26 counties only."
+  },
+  {
+   "id": "roi-1911-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1911 (by county or county borough)",
+   "slug": "roi-1911-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1911",
+   "valueLabel": "One room dwellings 1911 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1911"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1911"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1915",
+   "csv": "data/census/derived/roi-one-room-dwellings-1915-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough 1915",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1911,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together. The table covers the 26 counties only."
+  },
+  {
+   "id": "roi-1926-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1926 (by county or county borough)",
+   "slug": "roi-1926-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1926",
+   "valueLabel": "One room dwellings 1926 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1926"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1926"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1921",
+   "csv": "data/census/derived/roi-one-room-dwellings-1921-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1926,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1936-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1936 (by county or county borough)",
+   "slug": "roi-1936-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1936",
+   "valueLabel": "One room dwellings 1936 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1936"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1936"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1931",
+   "csv": "data/census/derived/roi-one-room-dwellings-1931-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1936,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1946-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1946 (by county or county borough)",
+   "slug": "roi-1946-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1946",
+   "valueLabel": "One room dwellings 1946 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1946"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1946"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1944",
+   "csv": "data/census/derived/roi-one-room-dwellings-1944-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1946,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1961-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1961 (by county or county borough)",
+   "slug": "roi-1961-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1961",
+   "valueLabel": "One room dwellings 1961 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1961"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1961"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1957",
+   "csv": "data/census/derived/roi-one-room-dwellings-1957-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1961,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1966-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1966 (by county or county borough)",
+   "slug": "roi-1966-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1966",
+   "valueLabel": "One room dwellings 1966 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1966"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1966"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1966",
+   "csv": "data/census/derived/roi-one-room-dwellings-1966-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1966,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1971-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1971 (by county or county borough)",
+   "slug": "roi-1971-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1971",
+   "valueLabel": "One room dwellings 1971 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1971"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1971"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1966",
+   "csv": "data/census/derived/roi-one-room-dwellings-1966-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1971,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1981-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1981 (by county or county borough)",
+   "slug": "roi-1981-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1981",
+   "valueLabel": "One room dwellings 1981 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1981"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1981"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1980",
+   "csv": "data/census/derived/roi-one-room-dwellings-1980-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1981,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1986-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1986 (by county or county borough)",
+   "slug": "roi-1986-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1986",
+   "valueLabel": "One room dwellings 1986 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1986"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1986"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1986",
+   "csv": "data/census/derived/roi-one-room-dwellings-1986-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1986,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-1991-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 1991 (by county or county borough)",
+   "slug": "roi-1991-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_1991",
+   "valueLabel": "One room dwellings 1991 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_1991"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "1991"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-1986",
+   "csv": "data/census/derived/roi-one-room-dwellings-1986-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or county borough",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 1991,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a county borough with its county: both show the figure for the two together."
+  },
+  {
+   "id": "roi-2002-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 2002 (by county or city)",
+   "slug": "roi-2002-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_2002",
+   "valueLabel": "One room dwellings 2002 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_2002"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "2002"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2002",
+   "csv": "data/census/derived/roi-one-room-dwellings-2002-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or city 2002",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 2002,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a city with its county: both show the figure for the two together. Fingal, South Dublin, Dún Laoghaire–Rathdown and Dublin city each show the figure for all of Dublin."
+  },
+  {
+   "id": "roi-2006-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 2006 (by county or city)",
+   "slug": "roi-2006-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_2006",
+   "valueLabel": "One room dwellings 2006 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_2006"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "2006"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2002",
+   "csv": "data/census/derived/roi-one-room-dwellings-2002-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or city 2002",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 2006,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a city with its county: both show the figure for the two together. Fingal, South Dublin, Dún Laoghaire–Rathdown and Dublin city each show the figure for all of Dublin."
+  },
+  {
+   "id": "roi-2011-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 2011 (by county or city)",
+   "slug": "roi-2011-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_2011",
+   "valueLabel": "One room dwellings 2011 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_2011"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "2011"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2008",
+   "csv": "data/census/derived/roi-one-room-dwellings-2008-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or city 2008",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 2011,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a city with its county: both show the figure for the two together. Fingal, South Dublin, Dún Laoghaire–Rathdown and Dublin city each show the figure for all of Dublin."
+  },
+  {
+   "id": "roi-2016-one-room-dwellings-county",
+   "type": "data-entry",
+   "name": "One room dwellings in permanent private households 2016 (by county or city)",
+   "slug": "roi-2016-one-room-dwellings-county",
+   "category": "data-population",
+   "description": "",
+   "valueColumn": "Dwellings_2016",
+   "valueLabel": "One room dwellings 2016 (dwellings)",
+   "logarithmic": false,
+   "tableColumns": [
+    "Geography",
+    "Dwellings_2016"
+   ],
+   "keywords": [
+    "census",
+    "historic",
+    "data",
+    "housing",
+    "one room",
+    "dwellings",
+    "households",
+    "county",
+    "2016"
+   ],
+   "source": {
+    "title": "CSO, One Room Dwellings in Permanent Private Households (CNA06)",
+    "url": "https://data.cso.ie/table/CNA06",
+    "licence": {
+     "name": "Creative Commons Attribution 4.0 International",
+     "short": "CC BY 4.0",
+     "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   },
+   "geography": "local-authorities-2014",
+   "csv": "data/census/derived/roi-one-room-dwellings-2014-map-2026-12-16.csv",
+   "joinKey": "ENGLISH",
+   "csvKeyColumn": "Authority",
+   "areaType": "County or city 2014",
+   "jurisdiction": "roi",
+   "theme": "housing",
+   "provider": "CSO",
+   "year": 2016,
+   "topic": "one-room-dwellings",
+   "topicLabel": "One room dwellings in permanent private households",
+   "table": "CNA06",
+   "unit": "count",
+   "ramp": "viridis",
+   "domain": [
+    30,
+    28000
+   ],
+   "breaks": [
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+   ],
+   "legendNote": "Dwellings, not people. The table counts a city with its county: both show the figure for the two together. Fingal, South Dublin, Dún Laoghaire–Rathdown and Dublin city each show the figure for all of Dublin."
+  }
+ ]
+}

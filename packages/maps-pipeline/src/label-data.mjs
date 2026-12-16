@@ -87,13 +87,38 @@ export function extentIsIrelandLonLat(extent) {
 }
 
 /**
+ * The published FlatGeobuf (files.fgb) of each map of data/database/maps.json, by map id, and of
+ * each part of a grouped map, by the part's id: a province's civil parishes or a county's townlands
+ * is a layer of its own but a variant of its group (found 15 Dec 2026, when 13 such layers counted
+ * as having no source).
+ * @param {Array<{ id?: string, files?: { fgb?: unknown }, variants?: Array<{ id?: string, files?: { fgb?: unknown } } | null> }>} maps
+ * @returns {Map<string, string>}
+ */
+export function publishedFgbUrls(maps) {
+  /** @type {Map<string, string>} */
+  const urls = new Map();
+  for (const record of [...maps, ...maps.flatMap((map) => map.variants || [])]) {
+    if (record?.id && typeof record.files?.fgb === 'string' && !urls.has(record.id)) urls.set(record.id, record.files.fgb);
+  }
+  return urls;
+}
+
+/**
  * The files a layer's label points may be built from, as paths under the checkout: its
  * sourceFile, then its map's published FlatGeobuf in the local map mirror (data/maps/ repeats
  * the data origin's keys), as tiles/label-points.mjs reads them. A label-point file whose
  * recorded source is neither was built from a source the layer no longer draws from: its
  * names and points can disagree with the tiles (eds-leinster-1910 to 1963 kept the names of
  * the source the 23 Nov 2026 tiles replaced, found 12 Dec 2026).
- * @param {{ sourceFile?: unknown }} layer
+ * The mirror holds a key by its name: the URL's escapes ("Electoral%20Divisions%201986-2019") are
+ * undone and its cache-busting query left off, or a source on disk is taken for missing (10 were,
+ * found 15 Dec 2026).
+ *
+ * Last comes the layer's own tile archive, the very areas and ids the map draws, for a layer whose
+ * source is gone. A layer numbered by row (civ_fid) goes straight there from its sourceFile: the
+ * published FlatGeobuf can hold the same areas in another order (Munster 1986, 1994 and 1997: 1,161
+ * of 1,200 rows; nine of Leinster 1985), and would put most names on the wrong area.
+ * @param {{ sourceFile?: unknown, promoteId?: unknown, tileUrl?: unknown }} layer
  * @param {string} publishedFgbUrl the map's files.fgb in data/database/maps.json, '' for none
  * @param {string} dataOrigin
  * @returns {string[]}
@@ -101,9 +126,13 @@ export function extentIsIrelandLonLat(extent) {
 export function labelPointSourcePaths(layer, publishedFgbUrl, dataOrigin) {
   const own = typeof layer.sourceFile === 'string' ? layer.sourceFile.replace(/^\/+/, '') : '';
   const origin = `${dataOrigin.replace(/\/+$/, '')}/`;
-  const mirrored = publishedFgbUrl.startsWith(origin) ? publishedFgbUrl.slice(origin.length) : '';
-  return [own, mirrored].filter(Boolean);
+  const keyOf = (/** @type {unknown} */ url) => (typeof url === 'string' && url.startsWith(origin) ? decodeURIComponent(url.slice(origin.length).replace(/[?#].*$/, '')) : '');
+  const archive = keyOf(layer.tileUrl);
+  return [own, layer.promoteId === 'civ_fid' ? '' : keyOf(publishedFgbUrl), isTileArchive(archive) ? archive : ''].filter(Boolean);
 }
+
+/** Whether a source path is a tile archive. @param {string} path */
+export const isTileArchive = (path) => path.endsWith('.pmtiles');
 
 /**
  * True when the text holds U+FFFD, the replacement character.

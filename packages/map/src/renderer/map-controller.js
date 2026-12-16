@@ -23,7 +23,8 @@ import {
   getLabelStyle,
   setIrishNameFields
 } from './labels.js';
-import { indexLabelPoints, labelCollisionBox, resolveLabelPointsUrl } from './label-text.mjs';
+import { canvasTextMeasure, createLabelLayout, labelElementsOverlap, labelsCollide, leastLabelSize } from './label-layout.mjs';
+import { indexLabelPoints, resolveLabelPointsUrl } from './label-text.mjs';
 import { MAP_OVERLAY_SELECTOR } from './map-overlay.mjs';
 import { repairFeatureProperties } from './feature-property-repairs.js';
 import { boundsToMapLibre, clamp } from './utils.js';
@@ -197,7 +198,7 @@ import { outlineFromFragments } from './selection-outline.mjs';
 
 /** The camera a two-finger gesture moves to. @typedef {{ center: LngLat, zoom: number, bearing: number, pitch: number }} TwoFingerCamera */
 
-/** A DOM label's element, which keeps the feature it labels and where it was placed. @typedef {HTMLElement & { __civgraphFeature?: FeatureLike, __civgraphLngLatKey?: string }} DomLabelElement */
+/** A DOM label's element, which keeps the feature it labels and where it was placed. @typedef {HTMLElement & { __civgraphFeature?: FeatureLike, __civgraphLngLatKey?: string, __civgraphLayout?: import('./label-layout.mjs').LabelLayout }} DomLabelElement */
 
 /** A map error or source-data event, the fields read here. @typedef {{ sourceId?: string, error?: { message?: string } | null, tile?: { state?: string } | null }} MapSourceEventView */
 
@@ -209,7 +210,6 @@ import { outlineFromFragments } from './selection-outline.mjs';
 
 /** A layer's settings saved by the map controls (localStorage). @typedef {{ opacity?: unknown, strokeWidth?: unknown, color?: string, fillColor?: string, labelsEnabled?: unknown, textScale?: unknown }} SavedLayerPreferences */
 
-/** A label's box on the screen. @typedef {{ left: number, right: number, top: number, bottom: number }} LabelBox */
 
 /** The inline style properties of WebKit's touch handling, which CSSStyleDeclaration does not declare. @typedef {CSSStyleDeclaration & { webkitTouchCallout: string, webkitOverflowScrolling: string }} WebkitTouchStyle */
 
@@ -468,6 +468,8 @@ export class TestMapLibreController {
     this.labelPoints = new Map();
     /** @type {Set<string>} */
     this.labelPointsLoading = new Set();
+    /** The sizes of the labels drawn (label-layout.mjs), from the first refresh on. @type {ReturnType<typeof createLabelLayout> | undefined} */
+    this.labelLayout = undefined;
     this.runtimeProfile = resolveRuntimeProfile();
     // Install-once guards (latches) and two-state toggles (flags), as accessors over the shared
     // typed-state helper (MA-L): reads and writes are unchanged, a non-boolean write throws, and
@@ -3008,8 +3010,11 @@ export class TestMapLibreController {
     }
     /** @type {Set<string>} */
     const nextKeys = new Set();
-    /** @type {LabelBox[]} */
-    const labelBoxes = [];
+    /** @type {import('./label-layout.mjs').PlacedLabel[]} */
+    const placed = [];
+    const textSize = buildLabelTextSizeExpression(layer, record.textScale || DEFAULT_TEXT_SCALE);
+    const least = leastLabelSize(textSize);
+    const layoutLabel = this.labelLayout ??= createLabelLayout(canvasTextMeasure(this.map.getContainer()));
     // Seed with the collision boxes of the layers ABOVE this one, so higher layers'
     // labels take priority: a lower layer skips any position already occupied by a
     // higher layer's label, and the top layer (nothing above it) keeps all of its
@@ -3021,44 +3026,44 @@ export class TestMapLibreController {
       const otherRecord = this.layers.get(/** @type {string} */ (orderedLayerIds[i]));
       if (!otherRecord?.domLabelMarkers) continue;
       for (const otherMarker of otherRecord.domLabelMarkers.values()) {
-        const otherEl = otherMarker.getElement?.();
+        const otherEl = /** @type {DomLabelElement | undefined} */ (otherMarker.getElement?.());
         if (!otherEl || otherEl.hidden || !otherEl.isConnected) continue;
         const otherLngLat = otherMarker.getLngLat?.();
-        const otherLabel = otherEl.querySelector('div')?.textContent;
-        if (!otherLngLat || !otherLabel) continue;
-        const otherSecondary = otherEl.querySelector('.map-label__ga')?.textContent || '';
-        labelBoxes.push(labelCollisionBox(this.map.project(otherLngLat), otherLabel, otherSecondary));
+        if (!otherLngLat || !otherEl.__civgraphLayout) continue;
+        const { x, y } = this.map.project(otherLngLat).round();
+        placed.push({ x, y, size: otherEl.__civgraphLayout });
       }
     }
     for (const feature of features) {
       if (nextKeys.size >= labelLimit) break;
       const id = this.readFeatureId(layer, feature);
       if (id === null) continue;
-      const lines = getLabelLines(layer, feature.properties);
-      const label = lines.primary;
-      if (!label) continue;
-      const secondary = showSecondLine ? lines.secondary : '';
       const key = String(id);
       if (nextKeys.has(key)) continue;
       const labelPoint = labelPoints?.get(rawFeatureId(layer, feature));
       if (labelPoint && viewBounds && !viewBounds.contains(labelPoint.lngLat)) continue;
       const lngLat = labelPoint ? labelPoint.lngLat : featureLabelLngLat(feature);
       if (!lngLat) continue;
-      const point = this.map.project(lngLat);
-      const box = labelCollisionBox(point, label, secondary);
-      if (labelBoxes.some((existing) => boxesOverlap(existing, box))) continue;
-      labelBoxes.push(box);
+      const { x, y } = this.map.project(lngLat).round(); // where MapLibre draws a marker: on a whole pixel
+      /** @type {import('./label-layout.mjs').PlacedLabel} */
+      const here = { x, y, size: least };
+      // Most areas of a crowded map end here, before their names are read or measured.
+      if (placed.some((other) => labelElementsOverlap(other, here))) continue;
+      const lines = getLabelLines(layer, feature.properties);
+      if (!lines.primary) continue;
+      const layout = layoutLabel(lines.primary, showSecondLine ? lines.secondary : '', textSize);
+      here.size = layout;
+      if (placed.some((other) => labelsCollide(other, here))) continue;
+      placed.push(here);
       nextKeys.add(key);
       let marker = record.domLabelMarkers.get(key);
       if (!marker) {
-        marker = this.createDomLabelMarker(layer, feature, id, label);
+        marker = this.createDomLabelMarker(layer, feature, id);
         record.domLabelMarkers.set(key, marker);
       }
       const element = /** @type {DomLabelElement} */ (marker.getElement());
       element.__civgraphFeature = feature;
-      const textElement = element.querySelector('div');
-      if (textElement && textElement.textContent !== label) textElement.textContent = label;
-      setSecondaryLine(element, secondary);
+      if (element.__civgraphLayout !== layout) drawLabelText(element, layout, textSize);
       const isSelected = this.selected?.layerId === layerId && String(/** @type {FeatureSelection} */ (this.selected).id) === key;
       if (element.classList.contains('map-label--selected') !== isSelected) {
         element.classList.toggle('map-label--selected', isSelected);
@@ -3086,10 +3091,9 @@ export class TestMapLibreController {
    * @param {ControllerLayer} layer
    * @param {FeatureLike} feature
    * @param {FeatureId} id
-   * @param {string} label
    * @returns {import('maplibre-gl').Marker}
    */
-  createDomLabelMarker(layer, feature, id, label) {
+  createDomLabelMarker(layer, feature, id) {
     const labelStyle = getLabelStyle(layer, this.layers.get(layer.id)?.color, { darkBase: this.basemapTone === 'dark' });
     const element = /** @type {DomLabelElement} */ (document.createElement('span'));
     element.className = 'map-label map-label--clickable maplibre-dom-label';
@@ -3098,11 +3102,8 @@ export class TestMapLibreController {
     element.__civgraphFeature = feature;
     element.setAttribute('role', 'button');
     element.setAttribute('tabindex', '0');
-    element.setAttribute('aria-label', `Show details for ${label}`);
     const text = document.createElement('div');
-    text.textContent = label;
     text.style.color = labelStyle.color;
-    text.style.fontSize = `${buildLabelTextSizeExpression(layer, this.layers.get(layer.id)?.textScale || DEFAULT_TEXT_SCALE)}px`;
     element.appendChild(text);
     const select = (/** @type {Event} */ event) => {
       event.preventDefault();
@@ -3314,39 +3315,37 @@ function rawFeatureId(layer, feature) {
 }
 
 /**
- * A label's Irish second line (labels.js getLabelLines), added, changed or removed. It is drawn
+ * A label's text as it was measured (label-layout.mjs): the name, and the Irish line under it,
  * smaller and in italic (test2.css .map-label__ga), in the label's own colour.
- * @param {HTMLElement} element
- * @param {string} secondary
+ * @param {DomLabelElement} element
+ * @param {import('./label-layout.mjs').LabelLayout} layout
+ * @param {number} textSize
  */
-function setSecondaryLine(element, secondary) {
-  let line = /** @type {HTMLElement | null} */ (element.querySelector('.map-label__ga'));
-  if (!secondary) {
-    line?.remove();
-    element.classList.remove('map-label--two-line');
-    return;
-  }
-  if (!line) {
-    const first = /** @type {HTMLElement | null} */ (element.querySelector('div'));
-    line = document.createElement('div');
-    line.className = 'map-label__ga';
-    line.lang = 'ga';
-    if (first) {
-      line.style.color = first.style.color;
-      line.style.fontSize = `${Math.max(9, Math.round(parseFloat(first.style.fontSize || '12') * 0.85))}px`;
+function drawLabelText(element, layout, textSize) {
+  const name = /** @type {HTMLElement} */ (element.firstElementChild);
+  setTextLines(name, layout.lines, textSize);
+  element.setAttribute('aria-label', `Show details for ${layout.lines.join('')}`);
+  let second = /** @type {HTMLElement | null} */ (element.querySelector('.map-label__ga'));
+  if (!layout.secondLines.length) {
+    second?.remove();
+  } else {
+    if (!second) {
+      second = document.createElement('div');
+      second.className = 'map-label__ga';
+      second.lang = 'ga';
+      second.style.color = name.style.color;
+      element.appendChild(second);
     }
-    element.appendChild(line);
-    element.classList.add('map-label--two-line');
+    setTextLines(second, layout.secondLines, layout.secondSize);
   }
-  if (line.textContent !== secondary) line.textContent = secondary;
+  element.classList.toggle('map-label--two-line', layout.secondLines.length > 0);
+  element.__civgraphLayout = layout;
 }
 
-/**
- * @param {LabelBox} a
- * @param {LabelBox} b
- */
-function boxesOverlap(a, b) {
-  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+/** @param {HTMLElement} box @param {string[]} lines @param {number} textSize */
+function setTextLines(box, lines, textSize) {
+  box.style.fontSize = `${textSize}px`;
+  box.replaceChildren(...lines.flatMap((line, index) => (index ? [document.createElement('br'), line] : [line])));
 }
 
 /**

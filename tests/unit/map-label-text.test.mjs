@@ -5,7 +5,6 @@ import test from 'node:test';
 import {
   bilingualLines,
   indexLabelPoints,
-  labelCollisionBox,
   resolveLabelPointsUrl,
   titleCaseCaps
 } from '@civgraph/map/renderer/label-text.mjs';
@@ -123,14 +122,6 @@ test('a label-point file is fetched from the data origin, through /_r/ on localh
     'http://localhost:5190/_r/data/maps/labels/dail-2023-vector.labels.geojson');
   assert.equal(resolveLabelPointsUrl({}, null), '');
   assert.equal(resolveLabelPointsUrl({ labelPointsUrl: '/relative' }, null), '');
-});
-
-test('a two-line label takes more room than one line', () => {
-  const one = labelCollisionBox({ x: 100, y: 100 }, 'Ballybough');
-  const two = labelCollisionBox({ x: 100, y: 100 }, 'Ballybough', 'An Baile Bocht');
-  assert.ok(two.bottom - two.top > one.bottom - one.top);
-  assert.ok(two.right - two.left >= one.right - one.left);
-  assert.equal(one.left + one.right, 200, 'centred');
 });
 
 test('map labels: title case on the drawn label only, and the Irish line only with the language control on', () => {

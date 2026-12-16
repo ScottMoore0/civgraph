@@ -215,24 +215,3 @@ export function resolveLabelPointsUrl(layer, loc = (typeof location !== 'undefin
   if (loc?.hostname === 'localhost' && url.startsWith(DATA_ORIGIN)) return `${loc.origin}/_r/${url.slice(DATA_ORIGIN.length)}`;
   return url;
 }
-
-/**
- * The collision box of a label of one or two lines, in screen pixels around its centre.
- * @param {{ x: number, y: number }} point
- * @param {unknown} label
- * @param {string} [secondary]  the second (Irish) line, drawn smaller
- * @returns {{ left: number, right: number, top: number, bottom: number }}
- */
-export function labelCollisionBox(point, label, secondary = '') {
-  const text = String(label);
-  const longest = Math.max(text.length, secondary.length * 0.9);
-  const width = Math.min(Math.max(longest * 7.5, 34), 150);
-  const height = Math.max(16, Math.ceil(text.length / 18) * 15) + (secondary ? Math.ceil(secondary.length / 20) * 13 : 0);
-  const padding = 4;
-  return {
-    left: point.x - width / 2 - padding,
-    right: point.x + width / 2 + padding,
-    top: point.y - height / 2 - padding,
-    bottom: point.y + height / 2 + padding
-  };
-}

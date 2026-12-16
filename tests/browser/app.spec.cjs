@@ -1676,6 +1676,24 @@ test('Settlements 2015 has labels, hover state, and feature details', async ({ p
   expect(state.featureIds.every((id) => id !== undefined && id !== null && id !== '')).toBe(true);
   expect(state.labelCount).toBeGreaterThan(0);
 
+  // Every label is drawn at the size it was measured at (label-layout.mjs), and none over another, at the usual and the largest text size.
+  for (const scale of [100, 200]) {
+    await page.evaluate(async (value) => {
+      window.mapController.setTextScale(value);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, scale);
+    const drawn = await page.evaluate(() => [...document.querySelectorAll('.maplibre-dom-label[data-layer-id="settlements-2015-vector"]:not([hidden])')]
+      .map((element) => ({ name: element.textContent, box: element.getBoundingClientRect().toJSON(), layout: element.__civgraphLayout })));
+    expect(drawn.length).toBeGreaterThan(0);
+    for (const [index, { name, box, layout }] of drawn.entries()) {
+      expect(Math.abs(box.width - layout.width), `${name} at ${scale}%`).toBeLessThan(1);
+      expect(Math.abs(box.height - layout.height), `${name} at ${scale}%`).toBeLessThan(1);
+      const over = drawn.slice(0, index).filter((other) => box.left + 0.1 < other.box.right && other.box.left + 0.1 < box.right && box.top + 0.1 < other.box.bottom && other.box.top + 0.1 < box.bottom);
+      expect(over.map((other) => other.name), `${name} at ${scale}%`).toEqual([]);
+    }
+  }
+  await page.evaluate(() => window.mapController.setTextScale(100));
+
   const firstLabel = page.locator('.maplibre-dom-label[data-layer-id="settlements-2015-vector"]:not([hidden])').first();
   await expect(firstLabel).toBeVisible();
   const labelBox = await firstLabel.boundingBox();

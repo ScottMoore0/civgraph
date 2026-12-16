@@ -824,9 +824,11 @@
        ]
       },
       {
+       "id": "census-statistics-one-room-homes",
        "name": "One-Room Homes",
        "rows": [
-        "census-statistics-one-room-homes"
+        "census-statistics-one-room-homes",
+        "census-statistics-one-room-dwellings"
        ]
       }
      ]
@@ -1573,6 +1575,13 @@
      ]
     },
     {
+     "topic": "one-room-dwellings",
+     "words": [
+      "overcrowding",
+      "county"
+     ]
+    },
+    {
      "topic": "born-outside-ireland-uk",
      "words": [
       "immigrants",
@@ -2072,6 +2081,12 @@
      "type": "County or county borough",
      "name": "County or county borough",
      "official": "Administrative counties and county boroughs (local authority areas, 1921 to 1994)",
+     "size": 1
+    },
+    {
+     "type": "County or county borough 1915",
+     "name": "County or county borough",
+     "official": "Administrative counties and county boroughs of 1915",
      "size": 1
     },
     {

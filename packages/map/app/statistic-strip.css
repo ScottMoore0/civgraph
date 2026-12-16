@@ -4,7 +4,8 @@
  * (packages/map/src/lazy-stylesheet.mjs), loaded with the strip's code.
  *
  * The strip is a party strip (test2.css .test2-party-strip) laid out by its own width, not the
- * window's: two lines, or one where the map is wide (780px, ONE_LINE in statistic-strip.js).
+ * window's: two lines, or one where the map is wide (780px, ONE_LINE in statistic-strip.js) and the
+ * whole key fits in it. data-lines (fitKey in statistic-strip.js) is the lines a longer key needs.
  * --statistic-strip-height, its measured height, is left room for by the results pane (test2.css,
  * election-pane.js).
  */
@@ -45,6 +46,9 @@
 .test2-statistic-strip__none i { width: 14px; height: 10px; border: 1px solid; }
 .test2-statistic-strip__unit,
 .test2-statistic-strip__credit { flex: none; font-size: 12px; }
+/* Two lines are not enough for the colours: the unit and the publisher go under them. */
+.test2-statistic-strip__item[data-lines="3"] .test2-statistic-strip__key { flex-wrap: wrap; row-gap: 1px; }
+.test2-statistic-strip__item[data-lines="3"] .test2-statistic-strip__scale { flex-basis: 100%; }
 /* Gives way to the colours first. */
 .test2-statistic-strip__credit { flex: 0 1000 auto; min-width: 0; max-width: 25%; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .test2-statistic-strip__unfold { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
@@ -80,10 +84,15 @@
   .stat-choices__text { gap: 3px; max-width: 84px; padding-inline: 4px; font-size: 12px; }
 }
 @container statistic-strip (min-width: 780px) {
-  .test2-statistic-strip__item { grid-template-columns: minmax(90px, max-content) auto minmax(0, 1fr) auto; column-gap: 10px; min-height: 40px; padding-block: 2px; }
-  .test2-statistic-strip__name { max-width: 210px; }
-  .test2-statistic-strip__key { grid-column: 3; grid-row: 1; }
-  .test2-statistic-strip__more { grid-column: 4; }
+  .test2-statistic-strip__item:not([data-lines]) {
+    grid-template-columns: minmax(90px, max-content) auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    min-height: 40px;
+    padding-block: 2px;
+    & > .test2-statistic-strip__name { max-width: 210px; }
+    & > .test2-statistic-strip__key { grid-column: 3; grid-row: 1; }
+    & > .test2-statistic-strip__more { grid-column: 4; }
+  }
   .test2-statistic-strip__unfold { display: none; }
 }
 /* The boundary maps: one line, scrolled sideways where it is too long. */
@@ -117,8 +126,8 @@ button.map-key__map { min-height: 28px; text-decoration: underline; text-underli
   .test2-statistic-strip__items:has([data-census-legend] + [data-census-legend]):has(+ .compare-controls) {
     padding-right: 101px;
     /* The colours keep their room: long names wrap. */
-    & .test2-statistic-strip__item { grid-template-columns: minmax(70px, max-content) auto minmax(0, 1fr) auto; column-gap: 6px; }
-    & .test2-statistic-strip__name { max-width: clamp(116px, 100cqw - 740px, 210px); font-size: 11.5px; line-height: 12px; }
+    & .test2-statistic-strip__item:not([data-lines]) { grid-template-columns: minmax(70px, max-content) auto minmax(0, 1fr) auto; column-gap: 6px; }
+    & .test2-statistic-strip__item:not([data-lines]) > .test2-statistic-strip__name { max-width: clamp(116px, 100cqw - 740px, 210px); font-size: 11.5px; line-height: 12px; }
     & .stat-choices { gap: 3px; }
     & .stat-choices__text { max-width: 100px; padding-inline: 4px; font-size: 12px; }
     & .test2-statistic-strip__none { width: min-content; font-size: 11px; line-height: 12px; }

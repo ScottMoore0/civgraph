@@ -161,6 +161,75 @@ test('every colour of a statistic with long limits fits a small phone', async ({
   expect(await scale.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
 });
 
+// One-Room Homes (16 Dec 2026): its CSVs are answered from the working tree until they are uploaded, as
+// the Irish speakers' are below.
+async function localOneRoomCsv(page) {
+  const path = require('node:path');
+  const file = /\/data\/census\/derived\/(roi-one-room-dwellings-[a-z0-9-]+\.csv)$/;
+  await page.route(file, (route) => route.fulfill({ path: path.join(__dirname, '..', '..', 'data', 'census', 'derived', file.exec(new URL(route.request().url()).pathname)[1]), contentType: 'text/csv' }));
+}
+const ONE_ROOM = 'roi-2016-one-room-dwellings-county';
+/** Each key on the map: how much of it is cut off, and the lines it was given. And the height left for the strip. */
+const keys = (page) => page.evaluate(() => {
+  const el = document.getElementById('statisticStrip');
+  return {
+    cut: [...el.querySelectorAll('.test2-statistic-strip__scale')].map((scale) => scale.scrollWidth - scale.clientWidth),
+    lines: [...el.querySelectorAll('[data-census-legend]')].map((item) => Number(item.dataset.lines || 1)),
+    stale: parseInt(document.body.style.getPropertyValue('--statistic-strip-height'), 10) - el.offsetHeight,
+  };
+});
+
+test('a long key has the lines it needs to show every colour, at every width', async ({ page }) => {
+  test.setTimeout(240000);
+  await localOneRoomCsv(page);
+  await page.addInitScript(() => { window.__errors = []; window.addEventListener('error', (event) => window.__errors.push(event.message)); });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/maps/#layers=${ONE_ROOM}`);
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+  // The map and its catalogue: two lines where one would cut the key, one again where there is room.
+  for (const [width, lines] of [[1280, 2], [1440, 2], [1920, 1], [1440, 2], [1024, 1], [1280, 2]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => keys(page), { message: `${width} wide` }).toEqual({ cut: [0], lines: [lines], stale: 0 });
+    await expectClear(page);
+  }
+  // Its last limit and its last colour are inside the strip.
+  const [bar, box] = await Promise.all([strip(page).locator('.test2-statistic-strip__bar li').last().boundingBox(), strip(page).boundingBox()]);
+  expect(bar.x + bar.width).toBeLessThanOrEqual(box.x + box.width);
+  // The year and the measure: a key that fits on one line has one.
+  await choice(strip(page), 'year').selectOption({ label: '1946' });
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['roi-1946-one-room-dwellings-county']);
+  await expect.poll(() => keys(page)).toEqual({ cut: [0], lines: [2], stale: 0 });
+  // Dragged narrower and wider, a frame at a time, it never goes to and fro.
+  await page.evaluate(() => {
+    const seen = window.__lines = [];
+    const look = () => { const lines = document.querySelector('[data-census-legend]')?.dataset.lines || '1'; if (seen.at(-1) !== lines) seen.push(lines); requestAnimationFrame(look); };
+    look();
+  });
+  for (let width = 1280; width <= 1800; width += 20) await page.setViewportSize({ width, height: 900 });
+  await expect.poll(() => keys(page)).toEqual({ cut: [0], lines: [1], stale: 0 });
+  expect(await page.evaluate(() => window.__lines)).toEqual(['2', '1']);
+  expect(await page.evaluate(() => window.__errors)).toEqual([]);
+});
+
+test('a long key beside another compared, and on a small phone, shows every colour', async ({ page }) => {
+  test.setTimeout(240000);
+  await localOneRoomCsv(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/maps/#layers=roi-2016-2022-population-change-lea,${ONE_ROOM}`);
+  await expect(strip(page).locator('[data-census-legend]')).toHaveCount(2, { timeout: 90000 });
+  await expect.poll(() => keys(page), { timeout: 30000 }).toEqual({ cut: [0, 0], lines: [2, 2], stale: 0 });
+  // The narrowest phone: the unit and the publisher go under the colours.
+  for (const [width, lines] of [[375, 1], [320, 3]]) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('about:blank');
+    await page.goto(`/maps/#layers=${ONE_ROOM}`);
+    await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+    await expect.poll(() => keys(page), { message: `${width} wide` }).toEqual({ cut: [0], lines: [lines], stale: 0 });
+    await expect(strip(page).locator('.test2-statistic-strip__unit')).toBeVisible();
+    await expectClear(page);
+  }
+});
+
 test('the list and the strip by keyboard', async ({ page }) => {
   test.setTimeout(180000);
   await page.goto('/maps/');
