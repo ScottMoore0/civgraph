@@ -324,6 +324,17 @@
    "sourceBytes": 670496,
    "sourceSha256": "f0dd10c11edc2f76f420a29c5c1b2c6260bfa6a17f6cd2814677eaf8767f98ba"
   },
+  "bcni2018-vector": {
+   "level": "district",
+   "features": 17,
+   "bytes": 3135,
+   "gzipBytes": 699,
+   "sha256": "6c999c603513a8cb00d364e79cf559e24b851e0dc0d2cc2d117b4cbe1e02cc3b",
+   "version": "2026-12-16",
+   "source": "data/maps/parliamentary/bcni2018.fgb",
+   "sourceBytes": 7527760,
+   "sourceSha256": "5e069abda430ab90cfed4a57cab25e4341d12a96bc8444fb9a9b2d574d1bb84e"
+  },
   "carlow-townlands-vector": {
    "level": "townland",
    "features": 568,
@@ -365,6 +376,28 @@
    "sourceBytes": 18984160,
    "sourceSha256": "41342e1249e5646a9bc86864d3b99798c83116c1ef53061d1c79c7fda729588c"
   },
+  "civil-parishes-leinster-vector": {
+   "level": "ward",
+   "features": 959,
+   "bytes": 190601,
+   "gzipBytes": 32510,
+   "sha256": "41a725c8f09bc395f86fa765b3e1fb3314cbea3e4073fcc87cc5823e1bdf0e7c",
+   "version": "2026-12-16",
+   "source": "data/maps/baronies-parishes/ParishesLeinster.fgb",
+   "sourceBytes": 28407536,
+   "sourceSha256": "d8ee34f3a27cd1498f16efffd9e5e63fb3e59b655255a45d7848b6088ceb0c22"
+  },
+  "civil-parishes-munster-vector": {
+   "level": "ward",
+   "features": 830,
+   "bytes": 165116,
+   "gzipBytes": 28837,
+   "sha256": "3f5d146c8fb5be8a877d6a908f1815f8b7c80b9a086e03c5fcd6b3618aaa3f60",
+   "version": "2026-12-16",
+   "source": "data/maps/baronies-parishes/ParishesMunster.fgb",
+   "sourceBytes": 38324680,
+   "sourceSha256": "e6c9b1e8c415463f57f56bc94f2efcee69c98882818ded269ea9cf71fdfbe6e0"
+  },
   "civil-parishes-ulster-vector": {
    "level": "ward",
    "features": 366,
@@ -386,6 +419,17 @@
    "source": "render/source-cache/vector-intake/civil-parishes-area-ids-2026-12-08.fgb",
    "sourceBytes": 122963560,
    "sourceSha256": "5388fdee11e69a31de8c2e787fbaa929ae006b58f714d8a6d942716cd6f1d246"
+  },
+  "clare-townlands-vector": {
+   "level": "townland",
+   "features": 2237,
+   "bytes": 436379,
+   "gzipBytes": 74159,
+   "sha256": "0cc77af5bf0ba9aee21f8428eb0aeed7706e3ca0ca14302a84123f27df91be3f",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/Townlands_Clare.fgb",
+   "sourceBytes": 30049536,
+   "sourceSha256": "49bd03a21975d670d4ef5d629a490f91004f96e7eea0477c69a3e605ee7f8b68"
   },
   "cork-townlands-vector": {
    "level": "townland",
@@ -1380,6 +1424,17 @@
    "sourceBytes": 38501104,
    "sourceSha256": "ffd576bcb9fa841de544191c89cd01bff0338269f05387358255e12cbbded3a7"
   },
+  "district-electoral-divisions-boundaries-vector": {
+   "level": "ward",
+   "features": 70,
+   "bytes": 14220,
+   "gzipBytes": 2806,
+   "sha256": "9241a4296c24b76f8c3a0c6d5a23535fb361ee688aad541ff3c4a6a900953c5b",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/district-electoral-divisions-boundaries.fgb",
+   "sourceBytes": 2223392,
+   "sourceSha256": "8f2b42198aa4d7b862e2339fa8c62b37fa720b9193455b6e163e1df1057a26d1"
+  },
   "dlr-administrative-area-vector": {
    "level": "county",
    "features": 1,
@@ -1420,6 +1475,17 @@
    "sourceBytes": 1375760,
    "sourceSha256": "7f6a6acb9248e125ae1190164aca506b6dd5f41b40089ab98c03686d785e1600"
   },
+  "donegal-townlands-vector": {
+   "level": "townland",
+   "features": 2663,
+   "bytes": 504634,
+   "gzipBytes": 86738,
+   "sha256": "bd59e1b493248e2a6f62a3a012c55438a6f5dbe5b1f58fe816196240c8469734",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/Townlands_Donegal.fgb",
+   "sourceBytes": 41378424,
+   "sourceSha256": "41091d324ba68c144a3a7b8e4d48775dcb1cb3d22dae60deac993955a2f09a62"
+  },
   "down-townlands-vector": {
    "level": "townland",
    "features": 1284,
@@ -1459,6 +1525,17 @@
    "source": "data/maps/census-areas/DZ2021.fgb",
    "sourceBytes": 29582744,
    "sourceSha256": "d6fa9e6d2ec6b6c02bb142ed7dcdbc519248ca0890cfadd6c07722f9d2dbf015"
+  },
+  "ed-boundaries-dlr-vector": {
+   "level": "ward",
+   "features": 69,
+   "bytes": 11938,
+   "gzipBytes": 2121,
+   "sha256": "bd52acea4a61fcaf4c24c232b80020f15f4ff583f727e9880faeda977f6704fe",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/ed-boundaries-dlr.fgb",
+   "sourceBytes": 438856,
+   "sourceSha256": "2ed5d9fec66caa0a5f0d4ebd8ade0ea629c7e8a1c16b6240658f8ed0221470a1"
   },
   "eds-census-2011-vector": {
    "level": "ward",
@@ -1512,6 +1589,17 @@
    "sourceBytes": 25969560,
    "sourceSha256": "6a09c327d593cc92f259894f7ef4d5c753278b70ce749003ff6a856890434558"
   },
+  "eds-connacht-1957-vector": {
+   "level": "ward",
+   "features": 646,
+   "bytes": 127990,
+   "gzipBytes": 22113,
+   "sha256": "b783f2fa4667f6202b56ae854ff336c8bb85ef652d29a910c38c30f6f99b6722",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-connacht-1957-vector-test.pmtiles",
+   "sourceBytes": 4649446,
+   "sourceSha256": "c9c88416c62253a7e65db37ba36d01db257d4d329a68de7b708ab536a864e800"
+  },
   "eds-connacht-1986-vector": {
    "level": "ward",
    "features": 664,
@@ -1531,6 +1619,17 @@
    "source": "render/source-cache/vector-intake/eds-connacht-1994.fgb",
    "sourceBytes": 26037392,
    "sourceSha256": "32e1c1937823217893032295a910ec053eb9efe66457c65c058bbad0a6104ae2"
+  },
+  "eds-connacht-1996-vector": {
+   "level": "ward",
+   "features": 664,
+   "bytes": 131417,
+   "gzipBytes": 22724,
+   "sha256": "161a9af229cdb067e2adf34ded129b348a622fa66b101fbc8cfcd830440298d8",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-connacht-1996-vector-test.pmtiles",
+   "sourceBytes": 4658001,
+   "sourceSha256": "1f40834d3faab90d3695ec40c886f2539766ea9cab005d6c3e6ab77f6a673ad6"
   },
   "eds-connacht-1997-vector": {
    "level": "ward",
@@ -1756,6 +1855,50 @@
    "sourceBytes": 29478416,
    "sourceSha256": "34489c58ac8125a48604d1e1dabf9c7e2c02a79996536ef9ea5edb074f05a33a"
   },
+  "eds-leinster-1985-vector": {
+   "level": "ward",
+   "features": 1174,
+   "bytes": 234204,
+   "gzipBytes": 38980,
+   "sha256": "705a2e98df3da71dd4dc36ce4e3a27eec9c20a6945c9a68dbe7d9274ae39294a",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-leinster-1985-vector-test.pmtiles",
+   "sourceBytes": 5394207,
+   "sourceSha256": "9df2c0aebbda58b1a8530d274857fe04214961a4301416007503c9af08647d3d"
+  },
+  "eds-leinster-1986-vector": {
+   "level": "ward",
+   "features": 1265,
+   "bytes": 254294,
+   "gzipBytes": 42975,
+   "sha256": "8f52e3cffe33bf0b845e9d29041f322d0ecb7d9837b177969f1a3874c1bbe8f2",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-leinster-1986-vector-test.pmtiles",
+   "sourceBytes": 5444363,
+   "sourceSha256": "458933c487a19e81e46576c571abffe19146bfc83051d019a40a0a1f41995be4"
+  },
+  "eds-leinster-1994-vector": {
+   "level": "ward",
+   "features": 1265,
+   "bytes": 254294,
+   "gzipBytes": 42984,
+   "sha256": "6888fc219c686c8a236f87c820f46974ad6591508f01e6087196a101dd68b564",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-leinster-1994-vector-test.pmtiles",
+   "sourceBytes": 5445038,
+   "sourceSha256": "3b97768d463cfb40ec6c0d60c18dd41f223a68344451dca34d167a051e4b1bfd"
+  },
+  "eds-leinster-1997-vector": {
+   "level": "ward",
+   "features": 1265,
+   "bytes": 260163,
+   "gzipBytes": 43079,
+   "sha256": "4b4f84b5257040545d2dca99d36a00da1fc4c087fb98705a12da2b1cf464218e",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb",
+   "sourceBytes": 29586552,
+   "sourceSha256": "5310bbd1e78f3e59e148088995c2cec474827e264cf4744b5514faa5767069f8"
+  },
   "eds-leinster-2006-vector": {
    "level": "ward",
    "features": 1261,
@@ -1765,6 +1908,17 @@
    "source": "render/source-cache/vector-intake/eds-leinster-2006.fgb",
    "sourceBytes": 2483200,
    "sourceSha256": "7d373e4930fd7805df8387bd8a3808960d32843ee4c4c6e3ac8b5a8c3ca6b2bc"
+  },
+  "eds-leinster-2019-vector": {
+   "level": "ward",
+   "features": 1265,
+   "bytes": 260163,
+   "gzipBytes": 43079,
+   "sha256": "4b4f84b5257040545d2dca99d36a00da1fc4c087fb98705a12da2b1cf464218e",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb",
+   "sourceBytes": 29586552,
+   "sourceSha256": "5310bbd1e78f3e59e148088995c2cec474827e264cf4744b5514faa5767069f8"
   },
   "eds-leinster-2022-vector": {
    "level": "ward",
@@ -1797,6 +1951,17 @@
    "sourceBytes": 42867800,
    "sourceSha256": "9cacf8f382b44303e2886fc2a7ab128c23f60fafd163f118435ac8a3616f6496"
   },
+  "eds-munster-1921-vector": {
+   "level": "ward",
+   "features": 1073,
+   "bytes": 214002,
+   "gzipBytes": 36844,
+   "sha256": "1eaf284125911856aedfbe4822b50d1a5681c7a81e2e4dd8d4688e144b10aafe",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1921-vector-test.pmtiles",
+   "sourceBytes": 7160484,
+   "sourceSha256": "1bdc49afd22e149f2513a4014c81e2dada925e477cbc77e5c4663b1a2f3107ef"
+  },
   "eds-munster-1926-vector": {
    "level": "ward",
    "features": 1073,
@@ -1808,6 +1973,116 @@
    "sourceBytes": 42890064,
    "sourceSha256": "ba8aad549d22ab2a0d09089882bf7271c211d1a29ecc8cf0d048b0593c5b939c"
   },
+  "eds-munster-1944-vector": {
+   "level": "ward",
+   "features": 1076,
+   "bytes": 214610,
+   "gzipBytes": 36933,
+   "sha256": "aafbc9dfca7b096852883fcd60560ea4192ae42bc7aace6afd9b6a63a0248bdd",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1944-vector-test.pmtiles",
+   "sourceBytes": 7161861,
+   "sourceSha256": "a64d0e25390e9d1bf5c521d9c084c04c440518c5c32e120d14bf494d9e4666ee"
+  },
+  "eds-munster-1950-vector": {
+   "level": "ward",
+   "features": 1077,
+   "bytes": 214819,
+   "gzipBytes": 36968,
+   "sha256": "0669d0c7bf0ccae5ad2b8a31f9b6cfbbfcd76d5645fd56bdec2b3811e6899970",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1950-vector-test.pmtiles",
+   "sourceBytes": 7168271,
+   "sourceSha256": "43bfc03691f582edbad2176bbb54a05f2cfa93520a6ddd41cec3fb825202f516"
+  },
+  "eds-munster-1957-vector": {
+   "level": "ward",
+   "features": 1081,
+   "bytes": 215617,
+   "gzipBytes": 37083,
+   "sha256": "5f560b9b2bd0fc9f2a76f634ee6c11f06db3faac9dd06e3db6ca1cb2864054ee",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1957-vector-test.pmtiles",
+   "sourceBytes": 7172758,
+   "sourceSha256": "dc072f9f5faf5228cb9e2a1eef0295fb88d0badd35bfe0017e13108074dfb0cc"
+  },
+  "eds-munster-1971-vector": {
+   "level": "ward",
+   "features": 1187,
+   "bytes": 235532,
+   "gzipBytes": 40322,
+   "sha256": "6ecfa95e1acbdf77b67f1d8c7699a710198790614109caef0265ef1533740efc",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1971-vector-test.pmtiles",
+   "sourceBytes": 7243585,
+   "sourceSha256": "13453ec5b98ab9311c5c107f0218d1dd6afa17eda2ac220ad027d855511cc2f2"
+  },
+  "eds-munster-1980-vector": {
+   "level": "ward",
+   "features": 1190,
+   "bytes": 236123,
+   "gzipBytes": 40397,
+   "sha256": "c89ef9d8b434d5973893c8ab7df72d84032be062d9b795eb262a123a254a8756",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1980-vector-test.pmtiles",
+   "sourceBytes": 7250510,
+   "sourceSha256": "c7a46f666a4fb547aeddfdfec1174a2e413ee6ffcacb1ce0b6c3ceb6f262b6c8"
+  },
+  "eds-munster-1983-vector": {
+   "level": "ward",
+   "features": 1200,
+   "bytes": 238248,
+   "gzipBytes": 40894,
+   "sha256": "25c0739faa8f6c3e94ced25b81f55dd70eff82ed3b96f715a4868ddb86557a1d",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1983-vector-test.pmtiles",
+   "sourceBytes": 7258794,
+   "sourceSha256": "742b18eb5733f1365d6f73a9a50bc9a5c75b2cdc7c325d51ba60601ec5555ac4"
+  },
+  "eds-munster-1986-vector": {
+   "level": "ward",
+   "features": 1179,
+   "bytes": 234117,
+   "gzipBytes": 40444,
+   "sha256": "c68901d02d8469aae28b8668d83b6d5bfb60a46a6028166cd9c40eaaad6daec5",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1986-vector-test.pmtiles",
+   "sourceBytes": 3130338,
+   "sourceSha256": "f0d40dffdf5d4d6e302186ac4d4616fc9a8535b77974aba3e0cd415f3904dc4c"
+  },
+  "eds-munster-1994-vector": {
+   "level": "ward",
+   "features": 1179,
+   "bytes": 234117,
+   "gzipBytes": 40444,
+   "sha256": "c68901d02d8469aae28b8668d83b6d5bfb60a46a6028166cd9c40eaaad6daec5",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1994-vector-test.pmtiles",
+   "sourceBytes": 3130314,
+   "sourceSha256": "511e26f16c05c2ed84bb245dd6e39afdbafaa22734f049b0ab301f0a8464ec1e"
+  },
+  "eds-munster-1996-vector": {
+   "level": "ward",
+   "features": 1200,
+   "bytes": 238248,
+   "gzipBytes": 40894,
+   "sha256": "25c0739faa8f6c3e94ced25b81f55dd70eff82ed3b96f715a4868ddb86557a1d",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1996-vector-test.pmtiles",
+   "sourceBytes": 7235620,
+   "sourceSha256": "b03ab7caeb596456982ed4532fb78d7926d27dcb355b63a942859582bc50f6be"
+  },
+  "eds-munster-1997-vector": {
+   "level": "ward",
+   "features": 1179,
+   "bytes": 234117,
+   "gzipBytes": 40444,
+   "sha256": "c68901d02d8469aae28b8668d83b6d5bfb60a46a6028166cd9c40eaaad6daec5",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-munster-1997-vector-test.pmtiles",
+   "sourceBytes": 3130341,
+   "sourceSha256": "b1f489c1a54213da041b32ebf399441751b014d7a3463e2b2403feec75110f18"
+  },
   "eds-munster-2006-vector": {
    "level": "ward",
    "features": 1190,
@@ -1817,6 +2092,17 @@
    "source": "render/source-cache/vector-intake/eds-munster-2006.fgb",
    "sourceBytes": 3184192,
    "sourceSha256": "c6bf18227bf5cb47efccf6cbde3e6cc872570dbf89e0de24e71748655b505e5d"
+  },
+  "eds-munster-2019-vector": {
+   "level": "ward",
+   "features": 1214,
+   "bytes": 246291,
+   "gzipBytes": 41311,
+   "sha256": "80cde59129b07b6c7bcde44daf9abadfe74d56b696c4715aabf37dbc567c29b8",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Munster_2019.fgb",
+   "sourceBytes": 43503360,
+   "sourceSha256": "1d10bcf759a3a6b98cac7eeaa9e722c1d50916da0df481b9e349ee0f872645b2"
   },
   "eds-munster-2022-vector": {
    "level": "ward",
@@ -1947,6 +2233,17 @@
    "sourceBytes": 14179928,
    "sourceSha256": "d74a6546b81becbbf08c5f1de473a56903707732042714b43df2f892ca653c76"
   },
+  "eds-ulster-1963-vector": {
+   "level": "ward",
+   "features": 312,
+   "bytes": 61903,
+   "gzipBytes": 11327,
+   "sha256": "6dfc5409671a953483372e8509bb3117879fd0b46f4f54b87cf669ac0d583452",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-ulster-1963-vector-test.pmtiles",
+   "sourceBytes": 2498840,
+   "sourceSha256": "7feb4f05fe563bcfc8acaa42e967cd41ae10b11c89e443b82e7984810e602db3"
+  },
   "eds-ulster-1986-vector": {
    "level": "ward",
    "features": 312,
@@ -1966,6 +2263,17 @@
    "source": "render/source-cache/vector-intake/eds-ulster-1994.fgb",
    "sourceBytes": 14263432,
    "sourceSha256": "6249ce64307f1f4d86dcf0cd36fd605f38e6687223f92dec464ad74a9d0cd54a"
+  },
+  "eds-ulster-1996-vector": {
+   "level": "ward",
+   "features": 312,
+   "bytes": 61904,
+   "gzipBytes": 11328,
+   "sha256": "8543b2df8a5fb4c6932ba88e59a808e0f06e371de309ba43d57454871afa405a",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/eds-ulster-1996-vector-test.pmtiles",
+   "sourceBytes": 2846036,
+   "sourceSha256": "550d2e43fd4d573bf5e755aae81e7d74c814085391ab477f14d72440c01045fb"
   },
   "eds-ulster-1997-vector": {
    "level": "ward",
@@ -2027,6 +2335,17 @@
    "sourceBytes": 5599496,
    "sourceSha256": "f2fc19122a8a1b77abfd4700daf6691b326bc9974f1dc13f1e2baa8a6c61c173"
   },
+  "electoral-divisions-fcc2-vector": {
+   "level": "ward",
+   "features": 340,
+   "bytes": 57387,
+   "gzipBytes": 8912,
+   "sha256": "3f479a0565c1ccbdcdfac6fd931e141fa70889336554575a7ab69807d2cae195",
+   "version": "2026-12-16",
+   "source": "data/maps/electoral-divisions/electoral-divisions-fcc2.fgb",
+   "sourceBytes": 2872160,
+   "sourceSha256": "159b94110a825b3fe8422355a5abd71a734afcb5128ef0cad709c4ae67e6b145"
+  },
   "fermanagh-townlands-vector": {
    "level": "townland",
    "features": 2165,
@@ -2067,6 +2386,17 @@
    "source": "render/source-cache/vector-intake/ireland-island.fgb",
    "sourceBytes": 22862528,
    "sourceSha256": "5e992144d846cc3f60475a505ff9300d19fbfac65a4c88ae36e588769b50617c"
+  },
+  "kerry-townlands-vector": {
+   "level": "townland",
+   "features": 2703,
+   "bytes": 549653,
+   "gzipBytes": 93804,
+   "sha256": "e394cbdf1e6bcab2c50cb6cb58ea8df34852db24c7d5cd7d1e0a465d9aec68d5",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/Townlands_Kerry.fgb",
+   "sourceBytes": 39685408,
+   "sourceSha256": "3d214978f36162c7ae077dd33245c73c69b1a5224018e7e2242da84577b00b10"
   },
   "kildare-townlands-vector": {
    "level": "townland",
@@ -2228,6 +2558,28 @@
    "source": "render/source-cache/vector-intake/local-authorities-1920-10-04-2026-08-16.fgb",
    "sourceBytes": 7989584,
    "sourceSha256": "fb04c4a5c04322d1749180848da1dcedd8614ce5d822dd6247fa142dbf21a1b7"
+  },
+  "local-authorities-1921-vector": {
+   "level": "county",
+   "features": 31,
+   "bytes": 7041,
+   "gzipBytes": 1415,
+   "sha256": "e3685c477309bc6a788de926242ce876a74bc6a252bcd59aced79df189b7a72a",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/local-authorities-1921-vector-test.pmtiles",
+   "sourceBytes": 1819014,
+   "sourceSha256": "bd83af3da82c79dd70fa067f5ae52fe81bc6b70288cb46a9e4272295b7fc234f"
+  },
+  "local-authorities-1927-vector": {
+   "level": "county",
+   "features": 31,
+   "bytes": 7038,
+   "gzipBytes": 1416,
+   "sha256": "f01ff0299b789e1bbb22c6be72c0f202b33ba327333cf4812c828950f9ecc05f",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/local-authorities-1927-vector-test.pmtiles",
+   "sourceBytes": 1818588,
+   "sourceSha256": "14bb047e5fa463bf01944d6922b2825a289aaa05d17dc5361fa46d2deba49390"
   },
   "local-authorities-1930-vector": {
    "level": "county",
@@ -2449,6 +2801,17 @@
    "sourceBytes": 7258520,
    "sourceSha256": "ac4a6c8bd798dd3fc0b72101a25e48ff3ce1668a187d16deda5434be72148680"
   },
+  "mayo-townlands-vector": {
+   "level": "townland",
+   "features": 3235,
+   "bytes": 655658,
+   "gzipBytes": 112461,
+   "sha256": "01819dfe8d080decde49a16a742b638b4b2739f050386ba693f8aaa6b4e8fff0",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/Townlands_Mayo.fgb",
+   "sourceBytes": 36085328,
+   "sourceSha256": "9851f140c4b75f9fcaccbae017587ec400c4c27bc75a364e55d789b3d2192734"
+  },
   "meath-townlands-vector": {
    "level": "townland",
    "features": 1645,
@@ -2519,6 +2882,39 @@
    "sourceBytes": 23354216,
    "sourceSha256": "2c9a67f388eae09defdca02a1b73c7128e76809832d99fc4d692e6a505fccaec"
   },
+  "mid-ulster-council-district-electoral-areas2-vector": {
+   "level": "ward",
+   "features": 7,
+   "bytes": 1192,
+   "gzipBytes": 378,
+   "sha256": "69db1e3d67828677347473f8e36b094d477f10c7df8e4fbf7c23554673359214",
+   "version": "2026-12-16",
+   "source": "data/maps/deas/mid-ulster-council-district-electoral-areas2.fgb",
+   "sourceBytes": 1719600,
+   "sourceSha256": "8a166ab965eb34aa14c181ce61c3c2d9357d3f335bc488ec912a02d5ce39132d"
+  },
+  "mid-ulster-council-townlands2-vector": {
+   "level": "townland",
+   "features": 1478,
+   "bytes": 243006,
+   "gzipBytes": 37010,
+   "sha256": "8265f3ebcb823406769c0e01524ad7c56cacbb5187031f52539f6eacb75b8bc6",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/mid-ulster-council-townlands2.fgb",
+   "sourceBytes": 18429192,
+   "sourceSha256": "ecc9b5835911f6062a03ad07f063765e69ad8a6ff04bd5058e3344069fd3e3ff"
+  },
+  "mid-ulster-council-wards2-vector": {
+   "level": "ward",
+   "features": 40,
+   "bytes": 6637,
+   "gzipBytes": 1292,
+   "sha256": "9486fa2a5a84892d1860ec10f5b1c109bc568fe8f4c8de3524ad40a07182b5aa",
+   "version": "2026-12-16",
+   "source": "data/maps/wards/mid-ulster-council-wards2.fgb",
+   "sourceBytes": 3251968,
+   "sourceSha256": "6c0cb71f6ba700cca76f344d84467ffd45ee94194d63ff7a47ebe78e0bc82450"
+  },
   "monaghan-townlands-vector": {
    "level": "townland",
    "features": 1853,
@@ -2560,6 +2956,17 @@
    "source": "render/source-cache/vector-intake/ni-townlands-1844.fgb",
    "sourceBytes": 642848504,
    "sourceSha256": "020fbc8890df617719838fa8c56606167d406b8fe407fbd60f1f860d0e6be83b"
+  },
+  "ni-townlands-vector": {
+   "level": "townland",
+   "features": 9519,
+   "bytes": 1576188,
+   "gzipBytes": 243424,
+   "sha256": "69c2bf46d966f674685aecefb5ae24072861e37da2d4f1969661c536cd082eff",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/ni-townlands-vector-test.pmtiles",
+   "sourceBytes": 17325472,
+   "sourceSha256": "f183918f60fff2058b97cd650a5a1880eb6894cdd548329be96f5cd0419f4140"
   },
   "nuts-1-1981-1992-vector": {
    "level": "country",
@@ -2705,6 +3112,105 @@
    "sourceBytes": 74248232,
    "sourceSha256": "ceb7c895c4f282589b9a50be82fe8c8594371117880f10b75d51dc7ff9ac5762"
   },
+  "oda-map-00101-dail-constituencies-2013-sdcc-vector": {
+   "level": "district",
+   "features": 3,
+   "bytes": 558,
+   "gzipBytes": 252,
+   "sha256": "5f2579df06d5b0ce899fa1b60c6656ba77f40e73e7802b7ab0b31fdd5fbd8834",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00101-dail-constituencies-2013-sdcc-vector-test.pmtiles",
+   "sourceBytes": 58129,
+   "sourceSha256": "3987f6eb1eb68ceaeb5dbad516ab1fe51ad963a4c7fb0849ac2dabd8d5c1224c"
+  },
+  "oda-map-00140-electoral-areas-roscommon-vector": {
+   "level": "ward",
+   "features": 3,
+   "bytes": 574,
+   "gzipBytes": 253,
+   "sha256": "07cc5a36541e29434df9dc1c13781d23a87dd6b78c23e8142001616ddb51792b",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00140-electoral-areas-roscommon-vector-test.pmtiles",
+   "sourceBytes": 72898,
+   "sourceSha256": "7db2dca0d911bdac72200d192743b79e08a55cff3de9d6125e448b63b5a3a668"
+  },
+  "oda-map-00150-co-wicklow-polling-districts-vector": {
+   "level": "ward",
+   "features": 62,
+   "bytes": 10283,
+   "gzipBytes": 1914,
+   "sha256": "9aa7756b06e35823dfe0a93c94cf207da7543931dbea340fe022a49f1c836d55",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00150-co-wicklow-polling-districts-vector-test.pmtiles",
+   "sourceBytes": 431970,
+   "sourceSha256": "10c547928ccecbda584663d7105f46f996cb3d4c1c59b33d7d3b4c1a15b40876"
+  },
+  "oda-map-00153-local-election-areas-vector": {
+   "level": "ward",
+   "features": 7,
+   "bytes": 1209,
+   "gzipBytes": 385,
+   "sha256": "527cc502e527e0bb9635af2b833c243aeff0d32e334a06e4f487b7c752028893",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00153-local-election-areas-vector-test.pmtiles",
+   "sourceBytes": 572617,
+   "sourceSha256": "17f5d880a5390670c743ac04c96906a218db64b7e6712edbd245a0061f84c093"
+  },
+  "oda-map-00156-polling-districts-roscommon-vector": {
+   "level": "ward",
+   "features": 71,
+   "bytes": 12774,
+   "gzipBytes": 2220,
+   "sha256": "cc42b079b4624c256baeae61b069258614083cb287014e3ea3ab59f876b20c7e",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00156-polling-districts-roscommon-vector-test.pmtiles",
+   "sourceBytes": 964524,
+   "sourceSha256": "82d38808e4d240c0ff038972f2c5fb03648db0edd6bf9e9ada99eb21b065c2da"
+  },
+  "oda-map-00157-polling-districts-2019-sdcc-vector": {
+   "level": "ward",
+   "features": 99,
+   "bytes": 16833,
+   "gzipBytes": 2002,
+   "sha256": "bbfe8074c5c0359356904edbedd7924fe9d56420facac355dca6654ad41e7b78",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00157-polling-districts-2019-sdcc-vector-test.pmtiles",
+   "sourceBytes": 216687,
+   "sourceSha256": "80de1692fd532362f18bc64f43f388152e3182b65dc5adab5c37dabe011172e8"
+  },
+  "oda-map-00343-galway-city-electoral-divisions-vector": {
+   "level": "ward",
+   "features": 22,
+   "bytes": 3594,
+   "gzipBytes": 758,
+   "sha256": "868fd28664fdcf0fac5652c38326cfb45b62dfd4e3306f1de5ea08d7b746507b",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00343-galway-city-electoral-divisions-vector-test.pmtiles",
+   "sourceBytes": 68709,
+   "sourceSha256": "a479826f4be609dcafbf2353926333ca8a4f9e7b79b01368444ad76f47f5c661"
+  },
+  "oda-map-00358-galway-city-polling-districts-opendata-vector": {
+   "level": "ward",
+   "features": 16,
+   "bytes": 2560,
+   "gzipBytes": 542,
+   "sha256": "f1cadf09fde7a3422fa5ac0e3962cc4af7496fe1644140a2b066e9938949c053",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00358-galway-city-polling-districts-opendata-vector-test.pmtiles",
+   "sourceBytes": 44486,
+   "sourceSha256": "25905ba4f7290a39afa6e88c7e928d40c44cc6421e560ca047a946bf66c8147e"
+  },
+  "oda-map-00639-municipal-district-vector": {
+   "level": "district",
+   "features": 2,
+   "bytes": 424,
+   "gzipBytes": 244,
+   "sha256": "50ac55cbe15a4c35bc5776bdf87b7b19afacd0adb61441b97f2bc3228f59c796",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/oda-map-00639-municipal-district-vector-test.pmtiles",
+   "sourceBytes": 169450,
+   "sourceSha256": "2f521ab9e8f3dc7c7885c5f1ea5bb2d777b887f646550c17c3f25bee009424e5"
+  },
   "offaly-townlands-vector": {
    "level": "townland",
    "features": 1217,
@@ -2714,6 +3220,72 @@
    "source": "render/source-cache/vector-intake/offaly-townlands.fgb",
    "sourceBytes": 11081576,
    "sourceSha256": "6e68717d6ebbef0fbf0f208ae7767ec002b3d3a3dc369d18c7c8fb752e2a07a4"
+  },
+  "osni-open-data-50k-boundaries-district-electoral-areas-1993-vector": {
+   "level": "ward",
+   "features": 101,
+   "bytes": 16783,
+   "gzipBytes": 3001,
+   "sha256": "5c175e9b462846bef6ca4a92e079733017306582eba47bcebeb688e5ec751418",
+   "version": "2026-12-16",
+   "source": "data/maps/deas/osni-open-data-50k-boundaries-district-electoral-areas-1993.fgb",
+   "sourceBytes": 1547624,
+   "sourceSha256": "591817510dd2956a36e9fb02f2d92e1c86505beabab1661190bdc66178360234"
+  },
+  "osni-open-data-50k-boundaries-local-government-districts-1993-vector": {
+   "level": "district",
+   "features": 26,
+   "bytes": 4298,
+   "gzipBytes": 917,
+   "sha256": "358d3b81e61688cc9c69045ebb89375aea7c27d3f41718e815a99820713319cc",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/osni-open-data-50k-boundaries-local-government-districts-1993.fgb",
+   "sourceBytes": 780024,
+   "sourceSha256": "41ac01f2860848c9372ea725063077c9c9b3854cfccb178567b265363a7bfa74"
+  },
+  "osni-open-data-50k-boundaries-parliamentary-constituencies-vector": {
+   "level": "district",
+   "features": 18,
+   "bytes": 3062,
+   "gzipBytes": 701,
+   "sha256": "1bb84ed3b306f0c87b9ce6b354a9b969d3e5b6372453645c29fcc759d15c6009",
+   "version": "2026-12-16",
+   "source": "data/maps/parliamentary/osni-open-data-50k-boundaries-parliamentary-constituencies.fgb",
+   "sourceBytes": 537720,
+   "sourceSha256": "009b1030014366cdcb89a133975f2b0653fcd16925d7a6af60c637d00914ae6f"
+  },
+  "osni-open-data-50k-boundaries-townlands-vector": {
+   "level": "townland",
+   "features": 9524,
+   "bytes": 1576943,
+   "gzipBytes": 233849,
+   "sha256": "743dcf693775a1cfb257be944242b5fdf476bc99d7036fe2aaa3a292f29bd57c",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/osni-open-data-50k-boundaries-townlands.fgb",
+   "sourceBytes": 13282168,
+   "sourceSha256": "38ca107558d7554f55bc4cfb1a4bc846b074052146d16db30738722d228e6c4c"
+  },
+  "osni-open-data-50k-boundaries-wards-1993-vector": {
+   "level": "ward",
+   "features": 582,
+   "bytes": 92279,
+   "gzipBytes": 12634,
+   "sha256": "72c04b2094f3a22562a9b2c089554f3c17c884ef0931ce7f1205092b328f9591",
+   "version": "2026-12-16",
+   "source": "data/maps/wards/osni-open-data-50k-boundaries-wards-1993.fgb",
+   "sourceBytes": 2385064,
+   "sourceSha256": "c3e45466588e69f5bee0d7fb069518f62a53c59d09faaf0d788f7eed660260a8"
+  },
+  "osni-open-data-largescale-boundaries-local-government-districts-1993-vector": {
+   "level": "district",
+   "features": 68,
+   "bytes": 10867,
+   "gzipBytes": 1688,
+   "sha256": "e397d0252b422a985a9d60879be7362ae96b25129f97faa5a2ba0b8abb478a5f",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/osni-open-data-largescale-boundaries-local-government-districts-1993.fgb",
+   "sourceBytes": 9047600,
+   "sourceSha256": "a87bd0af77b64dfd9bc0c1f7682e0a7bcf0dc025bc4e4c0827b211ab40530653"
   },
   "pc-1884-vector": {
    "level": "district",
@@ -2878,6 +3450,28 @@
    "sourceBytes": 17440392,
    "sourceSha256": "09d85827d3abfc233021eadcda9dfdf54d8fdb7b8ae146bff377e5d148ae3fd2"
   },
+  "plu-1871-vector": {
+   "level": "district",
+   "features": 163,
+   "bytes": 28223,
+   "gzipBytes": 4742,
+   "sha256": "0132efbba75733ec195dab044e17fbeac949ae9fbda7664c4f0b4789a8091508",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/Poor_Law_Unions_1871.fgb",
+   "sourceBytes": 16430056,
+   "sourceSha256": "e73863640a9f372e10a35f03ce667486849072439c3eecb64fbbc708ac3161a2"
+  },
+  "plu-1881-vector": {
+   "level": "district",
+   "features": 163,
+   "bytes": 28223,
+   "gzipBytes": 4741,
+   "sha256": "9582c5dddb8cfa54afc8a508f2005792c58b843abfc12a50b5407ffca4ed6095",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/Poor_Law_Unions_1881.fgb",
+   "sourceBytes": 16209752,
+   "sourceSha256": "4a13c615a4c236b56a345cad16976814e26e8f4f6df72ce1a7aa11be56bfbdb7"
+  },
   "pobal-hp-2006-ed-vector": {
    "level": "ward",
    "features": 3409,
@@ -2979,6 +3573,17 @@
    "sourceBytes": 12858408,
    "sourceSha256": "b516df0a15b326b5a3d95209ecfb54e88c30992356158d62595b5f908ac11cad"
   },
+  "roi-garda-sub-districts-vector": {
+   "level": "ward",
+   "features": 563,
+   "bytes": 114070,
+   "gzipBytes": 20716,
+   "sha256": "d116abdc8ef2d260ce2b6f6a4574e888af23c1bba1883066b7318685f1e6016c",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/ROI_Garda_Sub_Districts.fgb",
+   "sourceBytes": 46841432,
+   "sourceSha256": "eb18eaa37a5cc4dcb100a6844002740127a6d70cda771fa8df4ab702d92e7669"
+  },
   "roi-lea-2008-vector": {
    "level": "ward",
    "features": 171,
@@ -3016,6 +3621,17 @@
    "gzipBytes": 5885,
    "sha256": "7abce62a37b0453fb711ff4c99d4c07dd884f61bfbd701ea4e7f6b2fd77040d5"
   },
+  "roi-municipal-districts-2019-vector": {
+   "level": "district",
+   "features": 100,
+   "bytes": 22561,
+   "gzipBytes": 3428,
+   "sha256": "bf0e926cf4f0150815c5f6a99d55d3b05bd5d8fe5afcf01d2c7763743167d89f",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/ROI_Municipal_Districts_2019.fgb",
+   "sourceBytes": 34145480,
+   "sourceSha256": "50ae6446eaaaaadd8f5edd6f20d61741f4436e8e7481c3fe9927780ad6b1e937"
+  },
   "roi-small-areas-2011-vector": {
    "level": "small-area",
    "features": 18488,
@@ -3035,6 +3651,17 @@
    "source": "data/maps/local-government/ROI_Small_Areas_2022.fgb",
    "sourceBytes": 191045064,
    "sourceSha256": "51e39d5758afd2ab98c64049a3591d88b16900d5ce587c6660d999ceb0d496f2"
+  },
+  "roi-townlands-vector": {
+   "level": "townland",
+   "features": 50580,
+   "bytes": 10188715,
+   "gzipBytes": 1758664,
+   "sha256": "da6e598118fd35a5582f501a16007aac8b13afe26c3d900311a251ad3272e153",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/roi-townlands-vector-test.pmtiles",
+   "sourceBytes": 55157748,
+   "sourceSha256": "6df5168d238e101db657178c773922aeef0cfe4da24583f8955c2ffd1b4c70db"
   },
   "roscommon-townlands-vector": {
    "level": "townland",
@@ -3139,6 +3766,72 @@
    "sourceBytes": 11911072,
    "sourceSha256": "c99b61fc204a4ec80b07207fb2b7309a6a5b3d2b5a0236bfb7687b601ce0ceb4"
   },
+  "tailte-nuts2-boundaries-ungeneralised-vector": {
+   "level": "province",
+   "features": 3,
+   "bytes": 563,
+   "gzipBytes": 262,
+   "sha256": "afddb6e75069504828cd602173c7f22773a3458c232de7d225ea1e9bd1fe3d6a",
+   "version": "2026-12-16",
+   "source": "data/maps/tailte/nuts2_boundaries_ungeneralised.fgb",
+   "sourceBytes": 21103056,
+   "sourceSha256": "e759f34d2f3c0b62a6f5c37a36d1287fd9f31a720cffdea2bed500768d30ec3f"
+  },
+  "tailte-nuts3-boundaries-generalised-20m-vector": {
+   "level": "province",
+   "features": 8,
+   "bytes": 1357,
+   "gzipBytes": 387,
+   "sha256": "aa39576c4a451fd8d271196471d8dd116fb3f89033f2ea7ef435706d63e8ad39",
+   "version": "2026-12-16",
+   "source": "data/maps/tailte/nuts3_boundaries_generalised_20m.fgb",
+   "sourceBytes": 1455128,
+   "sourceSha256": "31aa494f0ab6390c41ee325a2155023b3590348a01376d69c120f25a07a6b6ac"
+  },
+  "tailte-province-boundaries-generalised-20m-vector": {
+   "level": "province",
+   "features": 4,
+   "bytes": 701,
+   "gzipBytes": 275,
+   "sha256": "702ea30a5846f9038ea3744ace7c25f415b22f09e684151bb63613a145521727",
+   "version": "2026-12-16",
+   "source": "data/maps/tailte/province_boundaries_generalised_20m.fgb",
+   "sourceBytes": 1769792,
+   "sourceSha256": "9a769ac3ab231f0972063af40fd9125cebef5f0ecbdb5308791b780efd13b7ae"
+  },
+  "tipperary-townlands-vector": {
+   "level": "townland",
+   "features": 3167,
+   "bytes": 643667,
+   "gzipBytes": 110982,
+   "sha256": "9ed71a9bd0f5d5d0faeed7b40821c6642016a9779a25768ec7191c9ccd0c86c8",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/Townlands_Tipperary.fgb",
+   "sourceBytes": 31654736,
+   "sourceSha256": "0b6d39910b00dfa0b6c29d8a63070bab5463a515acc92013115d014de5b0413d"
+  },
+  "townland-boundaries-vector": {
+   "level": "townland",
+   "features": 1853,
+   "bytes": 371610,
+   "gzipBytes": 61983,
+   "sha256": "787fb05938dc73c4f8556d77a330c9a9b04038e3dc3f7a0595ab1092caf70c2b",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/townland-boundaries.fgb",
+   "sourceBytes": 8791544,
+   "sourceSha256": "1072e55a715ec7b765e8bd33b6b7d98f11130c875e9b1d56ac1e95ff3f696539"
+  },
+  "townlands-2015-sdcc1-vector": {
+   "level": "townland",
+   "features": 242,
+   "bytes": 40007,
+   "gzipBytes": 6339,
+   "sha256": "c384bf97456de382cc54c92724bb0a7d3ed42e04780bee609449c92e97478fd4",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/townlands-2015-sdcc1.fgb",
+   "sourceBytes": 1971680,
+   "sourceSha256": "cfb799e6110a50384b3d227726bb63d85ae3e9ecec46b2cde13ceb6d5554e810"
+  },
   "townlands-cities-and-islands-vector": {
    "level": "townland",
    "features": 1089,
@@ -3148,6 +3841,17 @@
    "source": "render/source-cache/vector-intake/townlands-cities-and-islands.fgb",
    "sourceBytes": 4216552,
    "sourceSha256": "590a3bf379e8c8ebb8c84f8faf5c6862ab20561cb4f36b8269a116fd99730d91"
+  },
+  "townlands-in-fcc3-vector": {
+   "level": "townland",
+   "features": 574,
+   "bytes": 94554,
+   "gzipBytes": 14065,
+   "sha256": "c551a5a263f57cadb0043e56d2657564fb1bd22958d40226b587ffff4a79a397",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/townlands-in-fcc3.fgb",
+   "sourceBytes": 4195136,
+   "sourceSha256": "188c6eaf640a8de488373c5fda6295bd7be04e572d6862fdde70dbd63262a0a3"
   },
   "ttwa-2007-vector": {
    "level": "province",
@@ -3168,6 +3872,17 @@
    "source": "render/source-cache/vector-intake/ttwa-2011.fgb",
    "sourceBytes": 7757024,
    "sourceSha256": "b0e7b9a1d5df9ec8354cd15a6de81ed4ce4df636a1eacb144d0737bb05871444"
+  },
+  "tyrone-townlands-vector": {
+   "level": "townland",
+   "features": 2157,
+   "bytes": 356657,
+   "gzipBytes": 55111,
+   "sha256": "2cfaa7a29979abf97bdc8692267225abdf68cc6a8440b82e85b9bc78ab018ae3",
+   "version": "2026-12-16",
+   "source": "data/maps/townlands/TyroneTownlands.fgb",
+   "sourceBytes": 28028880,
+   "sourceSha256": "cc1b7a2f21ba403cc966e609290ed516cf551d636296ee60a44857167abf6640"
   },
   "wards-1972-vector": {
    "level": "ward",
@@ -3199,6 +3914,17 @@
    "sourceBytes": 13390928,
    "sourceSha256": "16ab8bf7ba9dc330deaab725f56947bc3cd7124d6c71ab2fcb064fe4b5f03012"
   },
+  "wards-1993-largescale-vector": {
+   "level": "ward",
+   "features": 582,
+   "bytes": 96185,
+   "gzipBytes": 15521,
+   "sha256": "8b84aac4bab1404cb605d530d43da177dbe9332eae6b0b2f5267449391a39b06",
+   "version": "2026-12-16",
+   "source": "data/maps/local-government/Wards_1993_Largescale.fgb",
+   "sourceBytes": 28164984,
+   "sourceSha256": "ad5365be0a7278a95c1c188533a145a5e38708cb74555a909fd562927ba00c1e"
+  },
   "wards-1993-vector": {
    "level": "ward",
    "features": 624,
@@ -3208,6 +3934,17 @@
    "source": "render/source-cache/vector-intake/wards-1993.fgb",
    "sourceBytes": 13390928,
    "sourceSha256": "16ab8bf7ba9dc330deaab725f56947bc3cd7124d6c71ab2fcb064fe4b5f03012"
+  },
+  "wards-2012-full-vector": {
+   "level": "ward",
+   "features": 462,
+   "bytes": 76143,
+   "gzipBytes": 12496,
+   "sha256": "c4d80655109bed54d28d38c98218eba4775d3ac9bc9786c35619e26fe19203dc",
+   "version": "2026-12-16",
+   "source": "data/maps/test/pmtiles/generated/wards-2012-full-vector-test.pmtiles",
+   "sourceBytes": 2632140,
+   "sourceSha256": "66b62045dee3e9a6e4023210f5af4697126d9cda06bf9f04237e80512bb1e298"
   },
   "wards-2012-standard-vector": {
    "level": "ward",

@@ -15,6 +15,10 @@
  * areas of different names is refused, and the run fails: one point would put one area's name on
  * another (../area-ids.mjs; area-id-source.mjs cures it).
  *
+ * From what: the layer's source file, else its published FlatGeobuf, else its own tile archive
+ * (label-data.mjs labelPointSourcePaths says when), each in the mirror under its key. An archive's
+ * pieces at its deepest zoom are joined back into areas, so its points are the drawn areas' own.
+ *
  * Where: one GeoJSON FeatureCollection of points per layer, in the local map mirror at
  * data/maps/labels/<layerId>.labels.geojson, uploaded to the same key on the data origin. Each
  * point has `id` (the layer's promoteId value, or the row number for civ_fid layers), `area_m2`,
@@ -45,7 +49,7 @@ import { gzipSync } from 'node:zlib';
 import { SITE } from '@civgraph/config/node';
 import { boundaryLevelOf } from '../boundary-levels.mjs';
 import { describeClashes, idClashes } from '../area-ids.mjs';
-import { centreInIreland, extentIsIrelandLonLat, labelPointColumns, labelPointSourcePaths } from '../label-data.mjs';
+import { centreInIreland, extentIsIrelandLonLat, isTileArchive, labelPointColumns, labelPointSourcePaths, publishedFgbUrls } from '../label-data.mjs';
 import { readAreaRows } from './area-rows.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -66,7 +70,7 @@ const VERSION = argValue('--version');
 /**
  * A layer of maps-test.json, as far as this build reads it.
  * @typedef {{ id: string, sourceMapId?: string, category?: string, geometryType?: string, sourceType?: string,
- *   sourceFile?: string, sourceDatasetLayer?: string, promoteId?: string, labelProperty?: string | null,
+ *   sourceFile?: string, sourceDatasetLayer?: string, tileUrl?: string, sourceLayer?: string, maxzoom?: number, promoteId?: string, labelProperty?: string | null,
  *   aliasOf?: string, aliasTargetLayerId?: string, cloneOf?: string, hidden?: boolean, labelPointsUrl?: string }} Layer
  */
 /** @typedef {{ level: string, features: number, bytes: number, gzipBytes: number, sha256: string, version?: string,
@@ -78,21 +82,22 @@ const metadata = JSON.parse(readFileSync(METADATA_PATH, 'utf8'));
 const record = existsSync(RECORD_PATH) ? JSON.parse(readFileSync(RECORD_PATH, 'utf8')) : { layers: {} };
 record.note = 'Label points (styling plan OT22 decision 3; packages/maps-pipeline/src/tiles/label-points.mjs): the layers with a label-point file in the local map mirror (data/maps/labels/<layerId>.labels.geojson, or <layerId>-<version>.labels.geojson, uploaded to the same key on the data origin), with the layer\'s boundary level, the point count, the file size raw and gzipped, and its SHA-256.';
 
-/** The published FlatGeobuf of each map (maps.json files.fgb), by map id. @type {Map<string, string>} */
-const publishedFgb = new Map();
-for (const map of /** @type {{ maps?: Array<{ id?: string, files?: { fgb?: string } }> }} */ (JSON.parse(readFileSync(CATALOGUE_PATH, 'utf8'))).maps || []) {
-  if (map.id && typeof map.files?.fgb === 'string') publishedFgb.set(map.id, map.files.fgb);
-}
+/** The published FlatGeobuf of each map and group part, by id. */
+const publishedFgb = publishedFgbUrls(/** @type {{ maps?: Parameters<typeof publishedFgbUrls>[0] }} */ (JSON.parse(readFileSync(CATALOGUE_PATH, 'utf8'))).maps || []);
 
 /**
- * A layer's source on disk: its sourceFile, else its map's published FlatGeobuf in the local map
- * mirror (data/maps/ repeats the data origin's keys). Null when neither is there.
+ * A layer's sources on disk, best first: its sourceFile, its map's published FlatGeobuf and its
+ * tile archive in the local map mirror (data/maps/ repeats the data origin's keys).
  * @param {Layer} layer
- * @returns {string | null}
+ * @returns {string[]}
  */
-function sourceOnDisk(layer) {
-  const paths = labelPointSourcePaths(layer, publishedFgb.get(String(layer.sourceMapId || '')) || '', SITE.dataOrigin);
-  return paths.map((path) => resolve(SOURCE_ROOT, path)).find((file) => existsSync(file)) || null;
+function sourcesOnDisk(layer) {
+  return sourcePathsOf(layer).map((path) => resolve(SOURCE_ROOT, path)).filter((file) => existsSync(file));
+}
+
+/** The sources a layer may be read from, best first, on disk or not. @param {Layer} layer */
+function sourcePathsOf(layer) {
+  return labelPointSourcePaths(layer, publishedFgb.get(String(layer.sourceMapId || '')) || '', SITE.dataOrigin);
 }
 
 /** A source's path under the source root, with forward slashes, as the record keeps it. @param {string} file */
@@ -157,6 +162,33 @@ function sourceInfo(file) {
   }
 }
 
+/**
+ * The areas of a tile archive as a FlatGeobuf beside the label files: a layer's pieces at its
+ * deepest zoom joined by id and name, as lon/lat. The caller removes it. Null when the archive
+ * cannot be read or carries no such fields.
+ * @param {string} archive
+ * @param {Layer} layer
+ * @param {string[]} fields  the id, the name, and the Irish name where the map has one
+ * @returns {string | null}
+ */
+function archiveAreas(archive, layer, fields) {
+  const pieces = resolve(ROOT, LABEL_POINTS_PREFIX, `${layer.id}.tmp-pieces.gpkg`);
+  const areas = resolve(ROOT, LABEL_POINTS_PREFIX, `${layer.id}.tmp-areas.fgb`);
+  const clear = (/** @type {string[]} */ ...files) => files.forEach((file) => rmSync(file, { force: true }));
+  clear(pieces, areas);
+  const columns = fields.map(q).join(', ');
+  // ogr2ogr stops at a row it cannot write and leaves the rows before it, so its exit code is the answer.
+  const run = (/** @type {string[]} */ ogrArgs) => spawnSync('ogr2ogr', ogrArgs, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).status === 0;
+  // The row number is _row: a map may have an FID field of its own. A piece with no surface is no area.
+  const done = run(['-f', 'GPKG', pieces, archive, String(layer.sourceLayer), '-oo', `ZOOM_LEVEL=${layer.maxzoom ?? 12}`, '-lco', 'FID=_row',
+    '-t_srs', 'EPSG:4326', '-nln', 'pieces', '-nlt', 'PROMOTE_TO_MULTI', '-select', fields.join(',')])
+    && run(['-f', 'FlatGeobuf', areas, pieces, '-dialect', 'SQLite', '-nlt', 'PROMOTE_TO_MULTI',
+      '-sql', `SELECT * FROM (SELECT ${columns}, ST_Multi(ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3)) AS geometry FROM pieces GROUP BY ${columns}) WHERE ST_Area(geometry) > 0`]);
+  clear(pieces, `${pieces}.aux.xml`);
+  if (!done) clear(areas);
+  return done ? areas : null;
+}
+
 if (args.includes('--apply')) {
   const built = new Set(Object.keys(record.layers));
   let set = 0;
@@ -180,8 +212,12 @@ if (args.includes('--stale')) {
   for (const [id, built] of Object.entries(record.layers)) {
     if (ONLY.size && !ONLY.has(id)) continue;
     const layer = metadata.layers.find((l) => l.id === id);
-    const source = layer ? sourceOnDisk(layer) : null;
+    const sources = layer ? sourcesOnDisk(layer) : [];
+    // A file built from the layer's archive is as current as the archive, whatever else is on disk.
+    const source = sources.find((file) => isTileArchive(file) && built.source === sourcePath(file)) || sources[0];
     if (!layer || !source || !built.source) { unknown += 1; continue; }
+    // Built from a file the layer still reads, which is not on disk here: the archive cannot say.
+    if (isTileArchive(source) && built.source !== sourcePath(source) && sourcePathsOf(layer).includes(built.source)) { unknown += 1; continue; }
     const why = built.source !== sourcePath(source) ? `built from ${built.source}, the layer reads ${sourcePath(source)}`
       : built.sourceBytes !== statSync(source).size || built.sourceSha256 !== fileSha256(source) ? `${built.source} has changed since the build` : '';
     if (why) stale.push(`${id}: ${why}`); else current += 1;
@@ -194,7 +230,7 @@ if (args.includes('--stale')) {
 
 const layers = selectedLayers();
 if (args.includes('--plan')) {
-  const missing = layers.filter((l) => !sourceOnDisk(l));
+  const missing = layers.filter((l) => !sourcesOnDisk(l).length);
   console.log(`${layers.length} layer(s) at a boundary level; ${missing.length} without a source under ${SOURCE_ROOT}:`);
   for (const l of missing) console.log(`  ${l.id} (${l.sourceFile || 'no sourceFile'})`);
   process.exit(0);
@@ -209,19 +245,36 @@ const skipped = [];
 /** @type {string[]} */
 const refused = [];
 for (const layer of layers) {
-  const source = sourceOnDisk(layer);
-  if (!source) { skipped.push(`${layer.id}: no source on disk`); continue; }
-  const info = sourceInfo(source);
-  const layerName = layer.sourceDatasetLayer && info.layerNames.includes(layer.sourceDatasetLayer) ? layer.sourceDatasetLayer : info.layerNames[0];
-  const fid = layer.promoteId === 'civ_fid';
+  const sources = sourcesOnDisk(layer);
+  if (!sources.length) { skipped.push(`${layer.id}: no source on disk`); continue; }
   const idField = layer.promoteId || 'id';
-  if (!layerName || (!fid && !info.fields.has(idField)) || !info.fields.has(String(layer.labelProperty))) {
-    skipped.push(`${layer.id}: the source lacks ${!layerName ? 'a layer' : (!fid && !info.fields.has(idField) ? `the id field ${idField}` : `the label field ${layer.labelProperty}`)}`);
-    continue;
-  }
-  const clashes = fid ? [] : idClashes(readAreaRows(source, layerName, { id: idField, name: String(layer.labelProperty) }));
-  if (clashes.length) { refused.push(`${layer.id}: one ${idField} covers different areas (${describeClashes(clashes)})`); continue; }
   const irish = irishFields[layer.id] || irishFields[String(layer.sourceMapId)] || '';
+  const lacks = [];
+  let source = '';
+  let file = '';
+  let fid = false;
+  let info = sourceInfo('');
+  for (const candidate of sources) {
+    const archive = isTileArchive(candidate);
+    const seen = sourceInfo(candidate);
+    // A source's row number is its civ_fid; the tiles carry it as a field.
+    const byRow = idField === 'civ_fid' && !archive;
+    const missing = !seen.layerNames.length ? 'a layer' : !byRow && !seen.fields.has(idField) ? `the id field ${idField}`
+      : !seen.fields.has(String(layer.labelProperty)) ? `the label field ${layer.labelProperty}` : '';
+    if (missing) { lacks.push(`${sourcePath(candidate)} lacks ${missing}`); continue; }
+    const areas = archive ? archiveAreas(candidate, layer, [...new Set([idField, String(layer.labelProperty), ...(irish && seen.fields.has(irish) ? [irish] : [])])]) : candidate;
+    if (!areas) { lacks.push(`${sourcePath(candidate)} could not be read`); continue; }
+    source = candidate;
+    file = areas;
+    fid = byRow;
+    info = archive ? sourceInfo(areas) : seen;
+    break;
+  }
+  if (!source) { skipped.push(`${layer.id}: ${lacks.join('; ')}`); continue; }
+  const layerName = layer.sourceDatasetLayer && info.layerNames.includes(layer.sourceDatasetLayer) ? layer.sourceDatasetLayer : String(info.layerNames[0]);
+  const clashes = fid ? [] : idClashes(readAreaRows(file, layerName, { id: idField, name: String(layer.labelProperty) }));
+  if (clashes.length && file !== source) rmSync(file, { force: true });
+  if (clashes.length) { refused.push(`${layer.id}: one ${idField} covers different areas (${describeClashes(clashes)})`); continue; }
   const idColumn = fid ? 'rowid' : q(idField);
   const sql = [
     `SELECT ${idColumn} AS id,`,
@@ -233,8 +286,9 @@ for (const layer of layers) {
   ].filter(Boolean).join(' ');
   const tmp = resolve(ROOT, LABEL_POINTS_PREFIX, `${layer.id}.tmp.geojson`);
   rmSync(tmp, { force: true });
-  const r = spawnSync('ogr2ogr', ['-f', 'GeoJSON', tmp, source, '-dialect', 'SQLite', '-sql', sql,
+  const r = spawnSync('ogr2ogr', ['-f', 'GeoJSON', tmp, file, '-dialect', 'SQLite', '-sql', sql,
     '-lco', 'COORDINATE_PRECISION=5', '-lco', 'RFC7946=YES'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (file !== source) rmSync(file, { force: true });
   if (r.status !== 0 || !existsSync(tmp)) { skipped.push(`${layer.id}: ogr2ogr failed: ${(r.stderr || '').trim().split('\n').pop()}`); continue; }
   /** @type {{ features?: Array<{ type: string, properties: Record<string, unknown>, geometry: { coordinates?: number[] } | null }> }} */
   const doc = JSON.parse(readFileSync(tmp, 'utf8'));
