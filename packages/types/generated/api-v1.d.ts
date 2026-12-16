@@ -1930,6 +1930,8 @@ export interface DataIndexListingAnswer {
     name: string;
     size: number;
     url: string;
+    note?: string;
+    corrected?: string;
     [key: string]: unknown;
   }[];
   truncated: boolean;

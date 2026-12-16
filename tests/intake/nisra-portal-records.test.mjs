@@ -39,7 +39,8 @@ test('the gate holds one record for each of the 200 new tables, with the copy li
   const records = new Map(gate.sources.filter((s) => String(s.id).startsWith('approved-publication:nisra-portal-'))
     .map((s) => [String(s.approval?.stagingId).replace('nisra-portal-', '').toUpperCase(),
       /** @type {{ title?: string, downloads: { url?: string, bytes?: number }[] }} a record of the emitter, which always gives downloads */ (s)]));
-  assert.equal(records.size, 200);
+  // The two tables of the batch of 16 Dec 2026 are checked below.
+  assert.equal(records.size, 200 + 2);
   for (const row of listed) {
     const record = records.get(row.code);
     assert.ok(record, row.code);
@@ -47,5 +48,18 @@ test('the gate holds one record for each of the 200 new tables, with the copy li
     assert.equal(record.downloads[0].url, row.mirror, row.code);
     assert.equal(record.downloads[0].bytes, Number(row.bytes), row.code);
     assert.equal(record.title, row.title || row.code);
+  }
+});
+
+test('a later batch has a record for each of its new tables, with the copy of that day', () => {
+  const listed = parseCsv(readFileSync('data/catalogues/nisra-portal-retake-2026-12-16.csv', 'utf8')).filter((r) => r.status === 'new');
+  assert.deepEqual(listed.map((r) => r.code), ['WMMEQ', 'WMMLGD']);
+  const gate = readApprovedPublicationGate();
+  assert.equal(gate.manifest.counts?.nisraPortal20261216?.publish, 2);
+  for (const row of listed) {
+    const expected = recordFor(/** @type {Parameters<typeof recordFor>[0]} */ (/** @type {unknown} the list has every field */ (row)), '2026-12-16');
+    assert.equal(expected.downloads[0].label, 'Civgraph copy of 16 Dec 2026');
+    const record = gate.sources.find((s) => s.id === expected.id);
+    assert.deepEqual([record?.title, record?.downloads?.[0]?.url, record?.approval?.batchId], [row.title, row.mirror, 'cat1-nisra-portal-2026-12-16'], row.code);
   }
 });

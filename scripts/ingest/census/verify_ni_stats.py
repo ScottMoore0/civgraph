@@ -5,27 +5,34 @@ after build_ni_stats.py; needs the held bulk downloads):
   2011  the same by ward, Super Output Area and Small Area, against the 2012 bulk download
   2021  every topic by district, Main Statistics against the Flexible Table Builder
   all   every area code against the boundary files (data/maps)
+  commissioned tables  every count on a map, read again from the workbook's own cells by column position, and
+                 each table's total against other NISRA tables of the same people or households
   2001 and 2011  the DEA sheets used: do a district's DEAs add up to the district?
 """
 import csv
 import glob
+import functools
 import io
 import os
 import re
+import string
 import sys
 import zipfile
 
+import openpyxl
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_ni_stats import AREAS, MISALIGNED, from_tables  # noqa: E402
-from ni_stats_sources import flexible_table, key_statistics, main_statistics  # noqa: E402
+from ni_stats_commissioned import TABLES  # noqa: E402
+from ni_stats_sources import FETCHED, flexible_table, key_statistics, later_table, main_statistics  # noqa: E402
 from ni_stats_topics import TOPICS  # noqa: E402
 
 BULK = os.environ.get('NI_STATS_BULK', '')
 MAPS = os.environ.get('NI_STATS_MAPS', 'data/maps')
 BOUNDARIES = {'lgd': 'local-government/LGD_2012', 'dea': 'local-government/DEAs_2012', 'ward': 'local-government/Wards_2012', 'settlement': 'physical/Settlements_2015',
               'sdz': 'census-areas/SDZ2021', 'dz': 'census-areas/DZ2021', 'lgd1993': 'local-government/LGD_1993', 'ward1993': 'local-government/Wards_1993',
+              'nra': 'census-areas/NRA',
               'soa': 'census-areas/SOA2011', 'sa': 'census-areas/SA2011', 'oa': 'census-areas/OA2001'}
 OLD = {'ward1993': 'Ward', 'lgd1993': 'District Council'}
 NEW = {'ward1993': ('administrative-geographies (2)', 'ELECTORAL WARDS'), 'soa': ('statistical-geographies (1)', 'SUPER OUTPUT AREAS'),
@@ -101,6 +108,199 @@ def check_2021():
     print(f'2021 districts: {compared} topics agree between the Main Statistics and the Flexible Table Builder, to {worst:.3f} percentage points')
 
 
+# Each map's table again, by the workbook's own column letters (a second reading, apart from the builder's
+# patterns): CSV, numerator column, its letters, denominator column, its letters.
+COMMISSIONED = [
+    ('2011-identity-2026-12-16-dz', 'CT0620NI', 'MinorityEthnic', 'E:P', 'ResidentsByEthnicGroup', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0624NI', 'DeprivedInAny', 'E:H', 'HouseholdsByDeprivation', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0625NI', 'DeprivedInEducation', 'E', 'HouseholdsByEducationDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0626NI', 'DeprivedInEmployment', 'E', 'HouseholdsByEmploymentDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0627NI', 'DeprivedInHealth', 'E', 'HouseholdsByHealthDimension', 'C'),
+    ('2011-deprivation-2026-12-16-dz', 'CT0628NI', 'DeprivedInHousing', 'E', 'HouseholdsByHousingDimension', 'C'),
+    # The Neighbourhood Renewal Areas: ranges are first:last, the base every category.
+    ('2021-population-2026-12-16-nra', 'CT0066', 'Population', 'B', None, None),
+    ('2021-population-2026-12-16-nra', 'CT0068', 'Female', 'B', 'ResidentsBySex', 'B:C'),
+    ('2021-population-2026-12-16-nra', 'CT0067', 'Aged0To14', 'B:P', 'ResidentsByAge', 'B:CX'),
+    ('2021-population-2026-12-16-nra', 'CT0067', 'Aged65AndOver', 'BO:CX', 'ResidentsByAge', 'B:CX'),
+    ('2021-population-2026-12-16-nra', 'CT0069', 'Married', 'CD', 'Aged16AndOverByMaritalStatus', 'B:G'),
+    ('2021-population-2026-12-16-nra', 'CT0069', 'NeverMarried', 'B', 'Aged16AndOverByMaritalStatus', 'B:G'),
+    ('2021-identity-2026-12-16-nra', 'CT0070', 'MinorityEthnic', 'C:F', 'ResidentsByEthnicGroup', 'B:F'),
+    ('2021-identity-2026-12-16-nra', 'CT0071', 'BritishOnly', 'B', 'ResidentsByIdentity', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0071', 'IrishOnly', 'C', 'ResidentsByIdentity', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0071', 'NorthernIrishOnly', 'D', 'ResidentsByIdentity', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0072', 'MainLanguageNotEnglish', 'C:K', 'Aged3AndOverByLanguage', 'B:K'),
+    ('2021-identity-2026-12-16-nra', 'CT0073', 'Catholic', 'B', 'ResidentsByReligion', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0073', 'Presbyterian', 'C', 'ResidentsByReligion', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0073', 'ChurchOfIreland', 'D', 'ResidentsByReligion', 'B:I'),
+    ('2021-identity-2026-12-16-nra', 'CT0073', 'NoReligion', 'H', 'ResidentsByReligion', 'B:I'),
+    ('2021-health-2026-12-16-nra', 'CT0074', 'GoodHealth', 'BC', 'ResidentsByHealth', 'B:F'),
+    ('2021-health-2026-12-16-nra', 'CT0075', 'LongTermCondition', 'C', 'ResidentsByConditions', 'B:C'),
+    ('2021-work-2026-12-16-nra', 'CT0076', 'NoQualifications', 'B', 'Aged16AndOverByQualification', 'B:H'),
+    ('2021-work-2026-12-16-nra', 'CT0076', 'Level4Plus', 'G', 'Aged16AndOverByQualification', 'B:H'),
+    ('2021-work-2026-12-16-nra', 'CT0077', 'InEmployment', 'BCDFGH', 'Aged16AndOverByEmployment', 'B:N'),
+    ('2021-work-2026-12-16-nra', 'CT0077', 'Unemployed', 'E', 'Aged16AndOverByActivity', 'B:N'),
+    ('2021-households-2026-12-16-nra', 'CT0078', 'Households', 'B', None, None),
+    ('2021-households-2026-12-16-nra', 'CT0079', 'OnePerson', 'B', 'HouseholdsBySize', 'B:G'),
+    ('2021-households-2026-12-16-nra', 'CT0081', 'OwnerOccupied', 'BC', 'HouseholdsByTenure', 'B:L'),
+    ('2021-households-2026-12-16-nra', 'CT0081', 'SocialRented', 'EF', 'HouseholdsByTenure', 'B:L'),
+    ('2021-households-2026-12-16-nra', 'CT0081', 'PrivateRented', 'G:K', 'HouseholdsByTenure', 'B:L'),
+    ('2021-households-2026-12-16-nra', 'CT0082', 'OilOnly', 'B', 'HouseholdsByHeating', 'B:Y'),
+    ('2021-households-2026-12-16-nra', 'CT0083', 'NoCar', 'B', 'HouseholdsByCars', 'B:C'),
+    ('2021-households-2026-12-16-nra', 'CT0084', 'CoupleFamily', 'C', 'HouseholdsByFamilyType', 'B:F'),
+    ('2021-households-2026-12-16-nra', 'CT0084', 'LoneParentFamily', 'D', 'HouseholdsByFamilyType', 'B:F'),
+    ('2021-households-2026-12-16-nra', 'CT0085', 'WithChildren', 'DHIJ', 'HouseholdsByAdultsAndChildren', 'B:K'),
+    ('2021-households-2026-12-16-nra', 'CT0086', 'OverOnePerRoom', 'DE', 'HouseholdsByPersonsPerRoom', 'B:E'),
+    ('2021-households-2026-12-16-nra', 'CT0087', 'TooFewRooms', 'EF', 'HouseholdsByOccupancyRating', 'B:F'),
+    ('2021-households-2026-12-16-nra', 'CT0088', 'TwoOrMoreFamilies', 'D', 'HouseholdsByFamilies', 'B:D'),
+    ('2021-deprivation-2026-12-16-nra', 'CT0089', 'DeprivedInAny', 'C:F', 'HouseholdsByDeprivation', 'B:F'),
+    ('2021-deprivation-2026-12-16-nra', 'CT0090', 'DeprivedInEducation', 'C', 'HouseholdsByEducationDimension', 'B:C'),
+    ('2021-deprivation-2026-12-16-nra', 'CT0091', 'DeprivedInEmployment', 'C', 'HouseholdsByEmploymentDimension', 'B:C'),
+    ('2021-deprivation-2026-12-16-nra', 'CT0092', 'DeprivedInHealth', 'C', 'HouseholdsByHealthDimension', 'B:C'),
+    ('2021-deprivation-2026-12-16-nra', 'CT0093', 'DeprivedInHousing', 'C', 'HouseholdsByHousingDimension', 'B:C'),
+    ('2021-deprivation-2026-12-16-ward', 'CT0171', 'DeprivedInEmployment', 'D', 'HouseholdsByEmploymentDimension', 'C'),
+    ('2021-deprivation-2026-12-16-ward', 'CT0172', 'InHouseholdDeprivedInEmployment', 'D', 'Aged25To64InHouseholds', 'C'),
+    ('2021-work-2026-12-16-ward', 'CT0174', 'BelowLevel2Aged25To64', 'D', 'Aged25To64ByQualification', 'DE'),
+]
+
+
+@functools.lru_cache(maxsize=None)
+def sheet_rows(path, sheet):
+    return list(openpyxl.load_workbook(path, read_only=True)[sheet].iter_rows(values_only=True))
+
+
+@functools.lru_cache(maxsize=None)
+def cells(table, sheet):
+    """{area: its row} of a commissioned table, as the workbook has them."""
+    out = {}
+    for row in sheet_rows(f'{FETCHED}/{TABLES[table][0]}', sheet):
+        area = next((str(cell).strip() for cell in row[:2] if re.match(r'N\d{8}$', str(cell).strip())), None)
+        if area:
+            out[area] = row
+    return out
+
+
+def named_rows(table):
+    """{area: its row} of a Neighbourhood Renewal Area table."""
+    rows = sheet_rows(f'{FETCHED}/{TABLES[table][0]}', table)
+    return {row[0]: row for row in rows[next(i for i, row in enumerate(rows) if row[0] == 'Geography') + 1:] if row[0]}
+
+
+def derived(name, key='GeographyCode'):
+    return pd.read_csv(f'data/census/derived/ni-{name}.csv', dtype={'GeographyCode': str}).set_index(key)
+
+
+def same(frame, rows, table, column, letters, base, base_letters):
+    """Every count of a map is the sum of the workbook's cells at those column letters."""
+    place = {letter: i for i, letter in enumerate([*string.ascii_uppercase, *(f'{a}{b}' for a in 'ABCD' for b in string.ascii_uppercase)])}
+    assert set(frame.index) == set(rows) - {'ELSEWHERE IN NI'}, (table, set(frame.index) ^ set(rows))
+    for area in frame.index:
+        for name, wanted in ((column, letters), (base, base_letters)):
+            if not name:
+                continue
+            ends = [place[letter] for letter in wanted.split(':')] if ':' in wanted else None
+            values = rows[area][ends[0]:ends[1] + 1] if ends else [rows[area][place[letter]] for letter in wanted]
+            if '*' in values:
+                assert pd.isna(frame.at[area, name]), (table, area, name)
+            else:
+                assert frame.at[area, name] == sum(values), (table, area, name, frame.at[area, name], values)
+    return len(frame) * (2 if base else 1)
+
+
+def check_commissioned():
+    compared = 0
+    for csv_name, table, column, letters, base, base_letters in COMMISSIONED:
+        nra = csv_name.endswith('-nra')
+        compared += same(derived(csv_name, 'Geography' if nra else 'GeographyCode'), named_rows(table) if nra else cells(table, table), table, column, letters, base, base_letters)
+    print(f"commissioned tables: {compared} counts on the maps are the workbooks' own")
+    # The 2011 Data Zone tables against NISRA's 2011 counts of households and people by Data Zone.
+    for table, other, column in [(t, 'CT0609NI', 'All households') for t in ('CT0624NI', 'CT0625NI', 'CT0626NI', 'CT0627NI', 'CT0628NI')] + [('CT0620NI', 'CT0610NI', 'All usual residents')]:
+        known, mine = later_table(other, 'DZ')[column], {a: row[2] for a, row in cells(table, table).items()}
+        given = [a for a, v in mine.items() if v != '*']
+        wrong = [a for a in given if mine[a] != known[a]]
+        assert not wrong, (table, wrong[:5])
+        print(f'{table}: {len(given)} Data Zones have the total {other} gives; {len(mine) - len(given)} suppressed')
+        if table == 'CT0620NI':
+            few = later_table('CT0610NI', 'DZ')['All usual residents']
+            assert set(mine) - set(given) == set(few[few < 200].index), 'suppressed: exactly the Data Zones under 200 residents'
+    check_areas_add_up()
+    check_settlements()
+    check_low_paying()
+    check_irish()
+
+
+def check_areas_add_up():
+    """Each Neighbourhood Renewal Area table, its last row (the rest of the country) included, against the Main Statistics."""
+    totals = {'residents': main_statistics('a01', 'ni').iloc[0, 1], 'households': main_statistics('e02', 'ni').iloc[0, 1],
+              'aged 3 and over': main_statistics('b12', 'ni').iloc[0, 1], 'aged 16 and over': main_statistics('g01', 'ni').iloc[0, 1]}
+    for table in [t for t in TABLES if 'CT0066' <= t <= 'CT0093']:
+        whole = sum(sum(v for v in row[1:] if v is not None) for row in named_rows(table).values())
+        what, known = min(totals.items(), key=lambda item: abs(item[1] - whole))
+        assert abs(whole - known) <= 60, (table, whole, what, known)
+        print(f'{table}: {whole} {what}, Main Statistics {known}')
+    by_age = named_rows('CT0067')
+    ages = sheet_rows(f"{FETCHED}/{TABLES['CT0111'][0]}", 'CT0111')
+    by_sex = {}
+    for row in ages:
+        if row[0] in by_age:
+            by_sex.setdefault(row[0], []).append(row[2] + row[3])
+    off = [abs(a - b) for area, row in by_age.items() for a, b in zip(by_sex[area][:85], row[1:86])]
+    print(f'CT0111 and CT0067: {len(off)} counts by single year of age differ by at most {max(off)} (NISRA perturbs each table)')
+    path = f'{FETCHED}/system/files/statistics/census-2021-commissioned-table-ct0080.xlsx'
+    homes = sum(sum(row[1:]) for row in sheet_rows(path, 'CT0080') if isinstance(row[1], int))
+    spaces = main_statistics('e04', 'ni').iloc[0, 1]
+    assert abs(homes - spaces) <= 60, (homes, spaces)
+    print(f"CT0080: headed \"All households\", but adds up to {homes}: the {spaces} household spaces, not the {totals['households']} households. Not mapped")
+
+
+def check_settlements():
+    """The exact settlement counts against the approximated ones the maps of each census have."""
+    for year, table in ((2011, 'CT0611NI'), (2021, 'CT0126')):
+        rows = cells(table, table)
+        ours = derived('2011-2021-change-2026-12-16-settlement')
+        for area, row in rows.items():
+            if area == 'N11999999' or area not in ours.index:
+                continue
+            for column, place in ((f'Population_{year}', 2), (f'Households_{year}', 5)):
+                assert pd.isna(ours.at[area, column]) if row[place] == '*' else ours.at[area, column] == row[place], (table, area, column)
+            if row[5] != '*':
+                assert abs(row[3] / row[5] - row[6]) < 1e-6 and abs(ours.at[area, f'AverageHouseholdSize_{year}'] - row[6]) <= 0.0051, (table, area)
+        near = derived(f'{year}-population-settlement')['Population'].dropna()
+        ratio = [rows[a][2] / near[a] - 1 for a in near.index]
+        print(f'{table}: {len(rows) - 1} settlements; its {len(ratio)} with a mapped approximation differ from it by a median of {100 * sorted(map(abs, ratio))[len(ratio) // 2]:.1f}%, at most {100 * max(map(abs, ratio)):.1f}%')
+
+
+def check_low_paying():
+    """CT0128 to CT0135 each split the same people another way, so their totals must agree."""
+    for sheet, csv_name in (('NI', None), ('LGD', 'lgd'), ('DEA', 'dea'), ('SDZ', 'sdz'), ('DZ', 'dz')):
+        known = None if csv_name is None else derived(f'2021-work-2026-12-16-{csv_name}')
+        for number in range(128, 136):
+            path = f'{FETCHED}/system/files/statistics/census-2021-commissioned-table-ct0{number}.xlsx'
+            if sheet not in openpyxl.load_workbook(path, read_only=True).sheetnames:
+                continue
+            counts = {}
+            for row in sheet_rows(path, sheet):
+                if len(row) > 3 and row[2] in ('Low-paying occupations', 'Other occupations'):
+                    counts.setdefault(row[1].strip(), {})[row[2]] = sum(v for v in row[3:] if isinstance(v, int))
+            if known is None:
+                known = pd.DataFrame({'LowPaying': {a: c['Low-paying occupations'] for a, c in counts.items()}, 'WorkersByOccupation': {a: sum(c.values()) for a, c in counts.items()}})
+            off = max(abs(c['Low-paying occupations'] - known.at[a, 'LowPaying']) for a, c in counts.items())
+            total = max(abs(sum(c.values()) - known.at[a, 'WorkersByOccupation']) for a, c in counts.items())
+            assert len(counts) == len(known), (number, sheet)
+            assert max(off, total) <= (0 if number == 129 else 10) or number == 130, (number, sheet, off, total)  # CT0130 is of people in households only
+            print(f'CT0{number} {sheet}: {len(counts)} areas, low-paying within {off} and all workers within {total} of the maps')
+
+
+def check_irish():
+    """CT0206 (2 Dec 2026) against the Irish maps, which use the Flexible Table Builder. No map is made from it."""
+    path = f'{FETCHED}/system/files/statistics/2026-12/census-2021-commissioned-table-ct0206.xlsx'
+    for sheet in ('SDZ', 'DZ'):
+        ours = derived(f'2021-identity-{sheet.lower()}')
+        rows = {next(str(c) for c in row[:2] if re.match(r'N\d{8}$', str(c))): row for row in sheet_rows(path, sheet) if any(re.match(r'N\d{8}$', str(c)) for c in row[:2])}
+        assert set(rows) == set(ours.index)
+        off = [abs(row[2] - ours.at[a, 'IrishKnowledge']) for a, row in rows.items()]
+        print(f'CT0206 {sheet}: {sum(o == 0 for o in off)} of {len(off)} areas have the mapped count; the rest differ by at most {max(off)}')
+
+
 def check_deas(year):
     bad = set()
     for table in tables(year):
@@ -143,3 +343,4 @@ if __name__ == '__main__':
     for place in NEW:
         check_key_statistics(2011, place)
     check_2021()
+    check_commissioned()

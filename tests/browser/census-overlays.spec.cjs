@@ -211,7 +211,13 @@ test.describe('census statistic overlays', () => {
     // Entries marked hidden (data-entries.json `hidden: true`: the Pobal 2011 and 2016 indexes,
     // hidden in Phelim's catalogue review, 11 Nov 2026) are left out of the catalogue; every
     // other one is offered, ready to add.
-    expect(status.filter((s) => s.hidden).map((s) => [s.id, s.status])).toEqual([['pobal-hp-2016-ed', 'missing'], ['pobal-hp-2011-ed', 'missing']]);
+    // So are the 28 maps of 16 Dec 2026 that have no place in the Statistics list yet
+    // (ni_stats_topics.py AWAITING_PLACE).
+    const AWAITING_PLACE = /^ni-(2011|2021|2011-2021)-(deprived|low-paying|married|never-married|crowded)-/;
+    const hidden = status.filter((s) => s.hidden);
+    expect(hidden.filter((s) => s.status !== 'missing')).toEqual([]);
+    expect(hidden.filter((s) => !AWAITING_PLACE.test(s.id)).map((s) => s.id)).toEqual(['pobal-hp-2016-ed', 'pobal-hp-2011-ed']);
+    expect(status.filter((s) => AWAITING_PLACE.test(s.id)).map((s) => s.hidden)).toEqual(Array(28).fill(true));
     expect(status.filter((s) => !s.hidden && s.status !== 'ready')).toEqual([]);
   });
 });

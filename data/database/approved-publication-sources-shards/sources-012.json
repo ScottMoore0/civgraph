@@ -68148,6 +68148,136 @@
         "defaultAction": "publish-as-books-tables-sources-entry-after-approval",
         "defaultConfidence": "high"
       }
+    },
+    {
+      "id": "approved-publication:nisra-portal-wmmeq-most-pressing-issues-in-day-to-day-lives",
+      "slug": "approved-publication-nisra-portal-wmmeq-most-pressing-issues-in-day-to-day-lives",
+      "type": "approved-table-source",
+      "title": "Most pressing issues in day-to-day lives",
+      "subtitle": "NISRA / statistical-table / Browse/Tables plus Sources",
+      "category": "Approved tables",
+      "provider": [
+        "NISRA"
+      ],
+      "description": "NISRA data portal table (matrix WMMEQ), 2025/26. Published as a Books/Tables/Sources source-table record under the Open Government Licence v3.0. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "keywords": [
+        "statistical-table",
+        "NISRA",
+        "OGL-v3.0",
+        "publish",
+        "approved-publication",
+        "WMMEQ"
+      ],
+      "proposedBrowsePath": "Browse/Tables plus Sources",
+      "publicationStatus": "approved-staged",
+      "license": "OGL v3.0",
+      "licence": "OGL v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "references": [
+        {
+          "label": "NISRA data portal table WMMEQ",
+          "url": "https://data.nisra.gov.uk/table/WMMEQ",
+          "note": "OGL v3.0"
+        },
+        {
+          "label": "PxStat CSV (WMMEQ)",
+          "url": "https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/WMMEQ/CSV/1.0/en",
+          "note": "OGL v3.0"
+        },
+        {
+          "label": "Civgraph copy of 16 Dec 2026 (PxStat CSV)",
+          "url": "https://data.civgraph.net/data/nisra-portal/revisions/2026-12-16/WMMEQ.csv",
+          "note": "OGL v3.0"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "Civgraph copy of 16 Dec 2026",
+          "url": "https://data.civgraph.net/data/nisra-portal/revisions/2026-12-16/WMMEQ.csv",
+          "type": "CSV",
+          "bytes": 37722
+        },
+        {
+          "label": "NISRA (current edition)",
+          "url": "https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/WMMEQ/CSV/1.0/en",
+          "type": "CSV"
+        }
+      ],
+      "approval": {
+        "stagingId": "nisra-portal-wmmeq",
+        "recommendedAction": "publish",
+        "batchId": "cat1-nisra-portal-2026-12-16",
+        "reviewState": "approval-ready",
+        "sourceResolutionStatus": "resolved-nisra-pxstat",
+        "sourceResolutionConfidence": "high",
+        "defaultAction": "publish-as-books-tables-sources-entry-after-approval",
+        "defaultConfidence": "high"
+      }
+    },
+    {
+      "id": "approved-publication:nisra-portal-wmmlgd-most-pressing-issues-in-day-to-day-lives",
+      "slug": "approved-publication-nisra-portal-wmmlgd-most-pressing-issues-in-day-to-day-lives",
+      "type": "approved-table-source",
+      "title": "Most pressing issues in day-to-day lives",
+      "subtitle": "NISRA / statistical-table / Browse/Tables plus Sources",
+      "category": "Approved tables",
+      "provider": [
+        "NISRA"
+      ],
+      "description": "NISRA data portal table (matrix WMMLGD) by Local Government District, 2025/26. Published as a Books/Tables/Sources source-table record under the Open Government Licence v3.0. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "keywords": [
+        "statistical-table",
+        "NISRA",
+        "OGL-v3.0",
+        "publish",
+        "approved-publication",
+        "WMMLGD"
+      ],
+      "proposedBrowsePath": "Browse/Tables plus Sources",
+      "publicationStatus": "approved-staged",
+      "license": "OGL v3.0",
+      "licence": "OGL v3.0",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "references": [
+        {
+          "label": "NISRA data portal table WMMLGD",
+          "url": "https://data.nisra.gov.uk/table/WMMLGD",
+          "note": "OGL v3.0"
+        },
+        {
+          "label": "PxStat CSV (WMMLGD)",
+          "url": "https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/WMMLGD/CSV/1.0/en",
+          "note": "OGL v3.0"
+        },
+        {
+          "label": "Civgraph copy of 16 Dec 2026 (PxStat CSV)",
+          "url": "https://data.civgraph.net/data/nisra-portal/revisions/2026-12-16/WMMLGD.csv",
+          "note": "OGL v3.0"
+        }
+      ],
+      "downloads": [
+        {
+          "label": "Civgraph copy of 16 Dec 2026",
+          "url": "https://data.civgraph.net/data/nisra-portal/revisions/2026-12-16/WMMLGD.csv",
+          "type": "CSV",
+          "bytes": 12732
+        },
+        {
+          "label": "NISRA (current edition)",
+          "url": "https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/WMMLGD/CSV/1.0/en",
+          "type": "CSV"
+        }
+      ],
+      "approval": {
+        "stagingId": "nisra-portal-wmmlgd",
+        "recommendedAction": "publish",
+        "batchId": "cat1-nisra-portal-2026-12-16",
+        "reviewState": "approval-ready",
+        "sourceResolutionStatus": "resolved-nisra-pxstat",
+        "sourceResolutionConfidence": "high",
+        "defaultAction": "publish-as-books-tables-sources-entry-after-approval",
+        "defaultConfidence": "high"
+      }
     }
   ]
 }

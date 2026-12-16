@@ -737,9 +737,12 @@
        ]
       },
       {
+       "id": "census-statistics-median-age",
        "name": "Age & Sex",
        "rows": [
-        "census-statistics-median-age"
+        "census-statistics-median-age",
+        "census-statistics-median-age-female",
+        "census-statistics-median-age-male"
        ]
       }
      ]
@@ -768,9 +771,14 @@
        ]
       },
       {
+       "id": "census-statistics-lone-parent-households",
        "name": "Household Composition",
        "rows": [
-        "census-statistics-lone-parent-households"
+        "census-statistics-lone-parent-households",
+        "census-statistics-couple-family-households",
+        "census-statistics-lone-parent-family-households",
+        "census-statistics-households-with-children",
+        "census-statistics-multi-family-households"
        ]
       },
       {
@@ -961,9 +969,11 @@
        ]
       },
       {
+       "id": "census-statistics-day-to-day-activities-limited",
        "name": "Disability / Long-Term Illness",
        "rows": [
-        "census-statistics-day-to-day-activities-limited"
+        "census-statistics-day-to-day-activities-limited",
+        "census-statistics-long-term-condition"
        ]
       },
       {
@@ -987,6 +997,7 @@
        "name": "Highest Qualification",
        "rows": [
         "census-statistics-no-qualifications",
+        "census-statistics-below-level-2",
         "census-statistics-roi-primary-education",
         "census-statistics-level-4-qualifications",
         "census-statistics-roi-degree"
@@ -2056,6 +2067,61 @@
       "benefits",
       "poverty"
      ]
+    },
+    {
+     "topic": "median-age-female",
+     "words": [
+      "average age",
+      "women"
+     ]
+    },
+    {
+     "topic": "median-age-male",
+     "words": [
+      "average age",
+      "men"
+     ]
+    },
+    {
+     "topic": "couple-family-households",
+     "words": [
+      "couples",
+      "families"
+     ]
+    },
+    {
+     "topic": "lone-parent-family-households",
+     "words": [
+      "single parents",
+      "one-parent families"
+     ]
+    },
+    {
+     "topic": "households-with-children",
+     "words": [
+      "families",
+      "kids"
+     ]
+    },
+    {
+     "topic": "multi-family-households",
+     "words": [
+      "families sharing a home"
+     ]
+    },
+    {
+     "topic": "long-term-condition",
+     "words": [
+      "chronic illness",
+      "sick"
+     ]
+    },
+    {
+     "topic": "below-level-2",
+     "words": [
+      "education",
+      "no GCSEs"
+     ]
     }
    ],
    "areas": [
@@ -2166,6 +2232,12 @@
      "name": "Electoral area",
      "official": "CSO Local Electoral Areas 2022",
      "size": 2
+    },
+    {
+     "type": "Neighbourhood Renewal Area",
+     "name": "Neighbourhood renewal area",
+     "official": "Neighbourhood Renewal Areas",
+     "size": 3
     },
     {
      "type": "Ward 2014",
@@ -6702,6 +6774,15 @@
  ],
  "signedOff": [
   {
+   "topics": [
+    "one-room-dwellings"
+   ],
+   "maps": 15,
+   "sha256": "0312b5874cf02e2406b4fb3fcfdd796a6d8c465d83fa60933ef96d6ce350cb00",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
    "id": "ded-1925-06-24",
    "by": "Scott Moore (approved in chat, in place of deds-ni-1926)",
    "date": "2026-12-08"
@@ -7459,6 +7540,201 @@
    "id": "ni-2011-2021-households-change-dz",
    "by": "Scott Moore (approved in chat 12 Dec 2026)",
    "date": "2026-12-12"
+  },
+  {
+   "id": "ni-2021-below-level-2-ward",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-population-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-female-share-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-age-0-14-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-age-65-plus-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-median-age-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-median-age-female-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-median-age-male-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-households-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-one-person-households-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-couple-family-households-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-lone-parent-family-households-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-households-with-children-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-multi-family-households-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-owner-occupied-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-social-rented-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-private-rented-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-oil-heating-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-no-car-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-british-only-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-irish-only-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-northern-irish-only-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-minority-ethnic-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-religion-catholic-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-religion-presbyterian-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-religion-church-of-ireland-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-no-religion-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-main-language-not-english-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-good-health-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-long-term-condition-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-no-quals-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-level-4-plus-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-in-employment-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2021-unemployed-nra",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2011-minority-ethnic-dz",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2011-2021-minority-ethnic-change-dz",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2011-2021-population-change-settlement",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2011-2021-households-change-settlement",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "ni-2011-2021-household-size-change-settlement",
+   "by": "Scott Moore (approved in chat)",
+   "date": "2026-12-16"
   }
  ],
  "electionsHidden": [

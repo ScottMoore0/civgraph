@@ -9,7 +9,8 @@ variable and category codes (DEAs, Super Data Zones, Data Zones; `dz` where NISR
 variable for Data Zones, or None).
 
 `match` lists the pairs of censuses that asked the same question of the same people: those, and only
-those, may have a change map. `notes` are shown with the legend.
+those, may have a change map. `notes` are shown with the legend. A topic may also have maps from NISRA's
+commissioned tables (ni_stats_commissioned.py), and some have no others.
 """
 
 MATCH_ALL = ('2001–2011', '2011–2021', '2001–2021')
@@ -48,6 +49,12 @@ Q_CARE = ('Question 22: "Do you look after, or give any help or support to, anyo
 Q_LIMITED = ('Question 20: "Are your day-to-day activities limited because of a health problem or disability which has lasted, or '
              'is expected to last, at least 12 months?"')
 
+# Topics with no natural place in the statistics list (Phelim Birch's arrangement). Their maps are built but
+# hidden until the owner says where each goes; then take the topic out of this set and give its row a place in
+# data/catalogue/catalogue.source.json.
+AWAITING_PLACE = {'deprived-any', 'deprived-education', 'deprived-employment', 'deprived-health', 'deprived-housing',
+                  'deprived-employment-25-64', 'married', 'never-married', 'crowded-persons-per-room', 'crowded-occupancy-rating', 'low-paying'}
+
 # One table behind several topics: the CSV file it goes in, its total's column, and what the total is.
 BASES = {
     'sex': ('population', 'ResidentsBySex', RESIDENTS),
@@ -59,6 +66,20 @@ BASES = {
     'spaces': ('households', 'HouseholdSpaces', 'household spaces'),
     'heating': ('households', 'HouseholdsByHeating', 'households'),
     'cars': ('households', 'HouseholdsByCars', 'households'),
+    'deprivation': ('deprivation', 'HouseholdsByDeprivation', 'households'),
+    'deprivation-education': ('deprivation', 'HouseholdsByEducationDimension', 'households'),
+    'deprivation-employment': ('deprivation', 'HouseholdsByEmploymentDimension', 'households'),
+    'deprivation-health': ('deprivation', 'HouseholdsByHealthDimension', 'households'),
+    'deprivation-housing': ('deprivation', 'HouseholdsByHousingDimension', 'households'),
+    'deprivation-25-64': ('deprivation', 'Aged25To64InHouseholds', 'usual residents aged 25 to 64 living in households'),
+    'marital': ('population', 'Aged16AndOverByMaritalStatus', AGED_16),
+    'family': ('households', 'HouseholdsByFamilyType', 'households'),
+    'children': ('households', 'HouseholdsByAdultsAndChildren', 'households'),
+    'families': ('households', 'HouseholdsByFamilies', 'households'),
+    'persons-per-room': ('households', 'HouseholdsByPersonsPerRoom', 'households'),
+    'occupancy': ('households', 'HouseholdsByOccupancyRating', 'households'),
+    'conditions': ('health', 'ResidentsByConditions', RESIDENTS),
+    'qualification-25-64': ('work', 'Aged25To64ByQualification', 'usual residents aged 25 to 64'),
     'birthplace': ('identity', 'ResidentsByBirthplace', RESIDENTS),
     'identity': ('identity', 'ResidentsByIdentity', RESIDENTS),
     'passport': ('identity', 'ResidentsByPassport', RESIDENTS),
@@ -79,6 +100,7 @@ BASES = {
     'activity74': ('work', 'Aged16To74ByActivity', AGED_16_74),
     'industry': ('work', 'WorkersByIndustry', 'usual residents aged 16 and over in employment'),
     'industry74': ('work', 'WorkersAged16To74ByIndustry', 'usual residents aged 16 to 74 in employment'),
+    'occupation': ('work', 'WorkersByOccupation', 'usual residents aged 16 and over in employment'),
     'travel': ('work', 'WorkersByTravel', 'usual residents aged 16 and over in employment, excluding full-time students'),
     'travel74': ('work', 'WorkersAged16To74ByTravel', 'usual residents aged 16 to 74 in employment and currently working, excluding students'),
 }
@@ -99,6 +121,15 @@ def figure(slug, label, theme, unit, file, column, sources, match=(), notes=None
 
 def every_year(note, years=ALL_YEARS):
     return {year: note for year in years}
+
+
+
+DIMENSIONS = 'The dimensions are education, employment, health and disability, and housing.'
+
+
+def deprived(slug, label, base, column, variable, codes, match, notes):
+    """Households deprived in a dimension: the 2021 Data Zones from the Flexible Table Builder."""
+    return share(slug, label, 'housing', base, column, {2021: {'dz': ('HOUSEHOLD', variable, codes)}}, match, every_year(notes, (2011, 2021)))
 
 
 def travel(slug, label, column, now, then):
@@ -144,6 +175,14 @@ TOPICS = [
         2001: {'t': 'ks02', 'n': ['^Median age']}},
         notes={2021: 'Worked out from NISRA’s counts by single year of age.'}, question=Q_AGE),
 
+    # From commissioned tables only (ni_stats_commissioned.py), as are the other topics with no source here.
+    figure('median-age-female', 'Median age of females', 'age', 'years', 'population', 'MedianAgeFemale', {},
+           notes={2021: 'Worked out from NISRA’s counts by single year of age.'}, question=Q_AGE),
+    figure('median-age-male', 'Median age of males', 'age', 'years', 'population', 'MedianAgeMale', {},
+           notes={2021: 'Worked out from NISRA’s counts by single year of age.'}, question=Q_AGE),
+    share('married', 'Married or in a civil partnership', 'population', 'marital', 'Married', {}, notes={2021: 'Separated people are not included.'}),
+    share('never-married', 'Single: never married or in a civil partnership', 'population', 'marital', 'NeverMarried', {}),
+
     # Households and homes
     figure('households', 'Total households', 'households', 'count', 'households', 'Households', {
         2021: {'ms': {'t': 'e01', 'n': ['^All households$']}, 'every': True},
@@ -165,6 +204,16 @@ TOPICS = [
         2001: {'t': 'ks20', 'n': ['Lone parent households: With dependent children$']}}, MATCH_ALL,
         notes=every_year('Dependent: aged 0–15, or 16–18 in full-time education.'),
         question='Question H6: "How are members of this household related to each other?"'),
+    share('couple-family-households', 'Couple family households', 'households', 'family', 'CoupleFamily', {},
+          notes={2021: 'Households of one family: a couple, with or without children.'}),
+    share('lone-parent-family-households', 'Lone-parent family households', 'households', 'family', 'LoneParentFamily', {},
+          notes={2021: 'Households of one family: a lone parent with children, dependent or not.'}),
+    share('households-with-children', 'Households with children under 16', 'households', 'children', 'WithChildren', {}),
+    share('multi-family-households', 'Households with two or more families', 'households', 'families', 'TwoOrMoreFamilies', {}),
+    share('crowded-persons-per-room', 'Households with more than one person per room', 'housing', 'persons-per-room', 'OverOnePerRoom', {},
+          notes={2021: 'NISRA modelled the number of rooms from property records.'}),
+    share('crowded-occupancy-rating', 'Households with fewer rooms than needed', 'housing', 'occupancy', 'TooFewRooms', {},
+          notes={2021: 'An occupancy rating (rooms) of −1 or less. NISRA modelled the number of rooms from property records.'}),
     share('owner-occupied', 'Owner-occupied households', 'housing', 'tenure', 'OwnerOccupied', {
         2021: {'ms': {'t': 'e15', 'n': OWNS}, 'ftb': ('HOUSEHOLD', 'HH_TENURE', '1 2'), 'dz': ('HOUSEHOLD', 'HH_TENURE_AGG7', '1 2')},
         2011: {'t': 'ks402ni', 'n': OWNS},
@@ -200,6 +249,23 @@ TOPICS = [
         2011: {'t': 'ks405ni', 'n': ['^No cars or vans in household$']},
         2001: {'t': 'ks17', 'n': ['^No cars or vans$']}}, MATCH_ALL,
         question='Question H13: "In total, how many cars or vans are owned, or available for use, by members of this household?"'),
+
+    # Household deprivation, by NISRA's four dimensions. 2011 is from commissioned tables only.
+    deprived('deprived-any', 'Households deprived in one or more dimensions', 'deprivation', 'DeprivedInAny', 'HH_DEPRIVATION', '2 3 4 5', (), DIMENSIONS),
+    deprived('deprived-education', 'Households deprived in the education dimension', 'deprivation-education', 'DeprivedInEducation',
+             'HH_DEPRIVATION_EDUCATION', '1', SINCE_2011, 'No one has at least level 2 education, and no one aged 16 to 18 is a full-time student.'),
+    deprived('deprived-employment', 'Households deprived in the employment dimension', 'deprivation-employment', 'DeprivedInEmployment',
+             'HH_DEPRIVATION_EMPLOYMENT', '1', SINCE_2011,
+             'Someone, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.'),
+    deprived('deprived-health', 'Households deprived in the health and disability dimension', 'deprivation-health', 'DeprivedInHealth',
+             'HH_DEPRIVATION_HEALTH', '1', SINCE_2011,
+             'Someone has bad or very bad general health, or a health problem or disability of 12 months or more that limits day-to-day activities.'),
+    deprived('deprived-housing', 'Households deprived in the housing dimension', 'deprivation-housing', 'DeprivedInHousing',
+             'HH_DEPRIVATION_HOUSING', '1', (), 'The home is overcrowded or has no central heating; in 2011, also if it was in a shared dwelling.'),
+
+    share('deprived-employment-25-64', 'Aged 25–64 in a household deprived in the employment dimension', 'housing', 'deprivation-25-64',
+          'InHouseholdDeprivedInEmployment', {},
+          notes={2021: 'Someone in the household, not a full-time student, is unemployed or economically inactive through long-term sickness or disability.'}),
 
     # Birthplace, identity, ethnic group
     share('born-in-ni', 'Born in Northern Ireland', 'birthplace', 'birthplace', 'BornInNorthernIreland', {
@@ -288,6 +354,8 @@ TOPICS = [
         2021: {'ms': {'t': 'd02', 'n': ['^All usual residents: .*limited a lot$', '^All usual residents: .*limited a little$']},
                'ftb': ('PEOPLE', 'DISABILITY_DVO', '1 2')},
         2011: {'t': 'ks301ni', 'n': ['activities limited a lot$', 'activities limited a little$']}}, SINCE_2011, question=Q_LIMITED),
+    share('long-term-condition', 'One or more long-term health conditions', 'health', 'conditions', 'LongTermCondition', {},
+          notes={2021: 'A condition that has lasted, or is expected to last, at least 12 months.'}),
     share('limiting-long-term-illness', 'Limiting long-term illness', 'health', 'illness', 'LimitingIllness', {
         2001: {'t': 'ks08', 'n': ['^Persons with limiting long-term illness$']}}, notes={2001: 'The question changed in 2011.'}),
     share('unpaid-care', 'Provides unpaid care', 'health', 'care', 'UnpaidCare', {
@@ -303,6 +371,8 @@ TOPICS = [
     share('level-4-plus', 'Level 4+ qualifications', 'education', 'qualification', 'Level4Plus', {
         2021: {'ms': {'t': 'g01', 'n': ['^Level 4 qualifications and above$']}, 'ftb': ('PEOPLE', 'HIGHEST_QUALIFICATION', '5')},
         2011: {'t': 'ks501ni', 'n': ['Level 4 qualifications and above']}}, notes=every_year(QUALIFICATIONS, (2011, 2021)), question=Q_QUALIFICATIONS),
+    share('below-level-2', 'Qualifications below level 2 (aged 25–64)', 'education', 'qualification-25-64', 'BelowLevel2Aged25To64', {},
+          notes={2021: 'No qualifications, or level 1 only: 1–4 GCSEs or equivalent.'}),
     share('no-quals-16-74', 'No qualifications (aged 16–74)', 'education', 'qualification74', 'NoQualificationsAged16To74', {
         2001: {'t': 'ks13', 'n': ['^No qualifications']}}),
     share('level-4-plus-16-74', 'Level 4+ qualifications (aged 16–74)', 'education', 'qualification74', 'Level4PlusAged16To74', {
@@ -323,6 +393,8 @@ TOPICS = [
         2021: {'ms': {'t': 'h06', 'n': ['^Usual residents: A Agriculture, forestry and fishing$']}, 'ftb': ('PEOPLE', 'INDUSTRY_1_DIGIT_AGG19', '1')}}),
     share('farming-16-74', 'Work in agriculture, forestry and fishing (aged 16–74)', 'work', 'industry74', 'FarmingAged16To74', {
         2011: {'t': 'ks605ni', 'n': [': Agriculture, forestry and fishing']}}),
+    share('low-paying', 'Low-paying occupations', 'work', 'occupation', 'LowPaying', {},
+          notes={2021: 'Occupations the Low Pay Commission defines as low-paying.'}),
     *travel('work-from-home', 'Work mainly at or from home', 'WorkFromHome', ['^Work mainly at or from home$'], ['Work mainly at or from home']),
     *travel('drive-to-work', 'Drive to work', 'DriveToWork', ['^Driving a car or van$'], [': Driving a car or van']),
     *travel('public-transport-to-work', 'Bus or train to work', 'BusOrTrain', ['^Bus, minibus or coach', '^Train$'], [': Train', ': Bus, minibus or coach']),
