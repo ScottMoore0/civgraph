@@ -78,7 +78,7 @@ export default definePlugin({
     // hand: the county drivers of the two reading passes, their reports and the hand-check sheets).
     'townland_census_county.py', 'townland_census_pass2_county.py', 'townland_census_report.py',
     'townland_census_pass2_report.py', 'townland_census_handcheck.py'],
-  helpers: ['ni_stats_sources.py', 'ni_stats_topics.py', 'history_lib.py', 'hist_census_lib.py', 'hist_census_paths.py',
+  helpers: ['ni_stats_sources.py', 'ni_stats_topics.py', 'ni_stats_commissioned.py', 'history_lib.py', 'hist_census_lib.py', 'hist_census_paths.py',
     'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
     'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
     'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],

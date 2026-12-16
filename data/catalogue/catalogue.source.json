@@ -737,9 +737,12 @@
        ]
       },
       {
+       "id": "census-statistics-median-age",
        "name": "Age & Sex",
        "rows": [
-        "census-statistics-median-age"
+        "census-statistics-median-age",
+        "census-statistics-median-age-female",
+        "census-statistics-median-age-male"
        ]
       }
      ]
@@ -768,9 +771,14 @@
        ]
       },
       {
+       "id": "census-statistics-lone-parent-households",
        "name": "Household Composition",
        "rows": [
-        "census-statistics-lone-parent-households"
+        "census-statistics-lone-parent-households",
+        "census-statistics-couple-family-households",
+        "census-statistics-lone-parent-family-households",
+        "census-statistics-households-with-children",
+        "census-statistics-multi-family-households"
        ]
       },
       {
@@ -959,9 +967,11 @@
        ]
       },
       {
+       "id": "census-statistics-day-to-day-activities-limited",
        "name": "Disability / Long-Term Illness",
        "rows": [
-        "census-statistics-day-to-day-activities-limited"
+        "census-statistics-day-to-day-activities-limited",
+        "census-statistics-long-term-condition"
        ]
       },
       {
@@ -985,6 +995,7 @@
        "name": "Highest Qualification",
        "rows": [
         "census-statistics-no-qualifications",
+        "census-statistics-below-level-2",
         "census-statistics-roi-primary-education",
         "census-statistics-level-4-qualifications",
         "census-statistics-roi-degree"
@@ -2047,6 +2058,61 @@
       "benefits",
       "poverty"
      ]
+    },
+    {
+     "topic": "median-age-female",
+     "words": [
+      "average age",
+      "women"
+     ]
+    },
+    {
+     "topic": "median-age-male",
+     "words": [
+      "average age",
+      "men"
+     ]
+    },
+    {
+     "topic": "couple-family-households",
+     "words": [
+      "couples",
+      "families"
+     ]
+    },
+    {
+     "topic": "lone-parent-family-households",
+     "words": [
+      "single parents",
+      "one-parent families"
+     ]
+    },
+    {
+     "topic": "households-with-children",
+     "words": [
+      "families",
+      "kids"
+     ]
+    },
+    {
+     "topic": "multi-family-households",
+     "words": [
+      "families sharing a home"
+     ]
+    },
+    {
+     "topic": "long-term-condition",
+     "words": [
+      "chronic illness",
+      "sick"
+     ]
+    },
+    {
+     "topic": "below-level-2",
+     "words": [
+      "education",
+      "no GCSEs"
+     ]
     }
    ],
    "areas": [
@@ -2151,6 +2217,12 @@
      "name": "Electoral area",
      "official": "CSO Local Electoral Areas 2022",
      "size": 2
+    },
+    {
+     "type": "Neighbourhood Renewal Area",
+     "name": "Neighbourhood renewal area",
+     "official": "Neighbourhood Renewal Areas",
+     "size": 3
     },
     {
      "type": "Ward 2014",

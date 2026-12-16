@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '@civgraph/registries/index.mjs';
 import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
-import { FILE_NOTES } from '../../packages/api/src/handlers/_public-prefixes.js';
-import { onRequest } from '../../packages/api/src/handlers/data-index/index.js';
+import { FILE_NOTES } from '@civgraph/api/handlers/_public-prefixes.js';
+import { onRequest } from '@civgraph/api/handlers/data-index/index.js';
 
 const read = (/** @type {string} */ file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
 /** @type {{ files: { code: string, key: string, note: string, corrected: string }[] }} */
