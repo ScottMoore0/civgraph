@@ -199,11 +199,11 @@ test('recordLayout: header, the grid (infobox, then main), then what comes after
 
 test('recordLayout: a leading section for phones has its places, hidden, and the script; none without an infobox', () => {
   const box = html`<aside class="cg-infobox">I</aside>`;
-  const out = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: box, after: html`<section>A</section>`, phoneLead: 'career' }));
-  assert.ok(out.includes('</aside><p class="cg-record__more" hidden><a href="#more-facts">More facts</a></p><div class="cg-record__main" data-phone-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl></dl></aside><p>M</p></div></div><script>'));
+  const out = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: box, after: html`<section>A</section>`, narrowLead: 'career' }));
+  assert.ok(out.includes('</aside><p class="cg-record__more" hidden><a href="#more-facts">More facts</a></p><div class="cg-record__main" data-narrow-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl></dl></aside><p>M</p></div></div><script>'));
   assert.ok(out.endsWith('</script><section>A</section></article>'));
-  const plain = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: '', phoneLead: 'career' }));
-  assert.ok(!/more-facts|data-phone-lead|<script/.test(plain));
+  const plain = s(recordLayout({ header: '', main: html`<p>M</p>`, infobox: '', narrowLead: 'career' }));
+  assert.ok(!/more-facts|data-narrow-lead|<script/.test(plain));
 });
 
 test('breadcrumbJsonLd: positions, absolute URLs, no item for the page itself', () => {

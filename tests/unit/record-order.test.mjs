@@ -1,6 +1,6 @@
 /**
- * On a phone a person's or a party's page gives the photo and the key dates, then the elections,
- * then the other facts (owner, 15 Dec 2026): ORDER_ON_PHONES
+ * Where it has one column (a phone, a tablet) a person's or a party's page gives the photo and the
+ * key dates, then the elections, then the other facts (owner, 15 and 16 Dec 2026): ORDER_WHEN_NARROW
  * (packages/ui/src/templates/components/record.js), run here against a stand-in page. The browser
  * spec (browse-record-pages.spec.cjs) runs it in a real one.
  *
@@ -8,7 +8,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FOLD_WIDTH, ORDER_ON_PHONES } from '@civgraph/ui/templates/components/index.js';
+import { COLUMNS_WIDTH, ORDER_WHEN_NARROW } from '@civgraph/ui/templates/components/index.js';
 
 /** An element of the stand-in page: its children move between parents as the DOM's do. */
 class El {
@@ -43,10 +43,10 @@ class El {
 }
 
 /**
- * The page ORDER_ON_PHONES finds: `rows` are the infobox's labels, `key` those that lead.
- * @param {{ rows: string[], key: string[], sections: string[], lead: string, photo?: boolean, leadHeight?: number, phone?: boolean }} page
+ * The page ORDER_WHEN_NARROW finds: `rows` are the infobox's labels, `key` those that lead.
+ * @param {{ rows: string[], key: string[], sections: string[], lead: string, photo?: boolean, leadHeight?: number, narrow?: boolean }} page
  */
-function run({ rows, key, sections, lead, photo = false, leadHeight = 2000, phone = true }) {
+function run({ rows, key, sections, lead, photo = false, leadHeight = 2000, narrow = true }) {
   const list = new El('dl', rows.map((r) => new El(r, [], { key: key.includes(r) })));
   const media = new El('media');
   const box = Object.assign(new El('box', [...(photo ? [media] : []), list]), {
@@ -60,18 +60,26 @@ function run({ rows, key, sections, lead, photo = false, leadHeight = 2000, phon
   const grid = new El('grid', [box, jump, main]);
   const document = {
     activeElement: null,
-    querySelector: (/** @type {string} */ q) => /** @type {Record<string, El>} */ ({ '.cg-record__main[data-phone-lead]': main, '.cg-record__grid>.cg-infobox': box, '.cg-record__more': jump })[q] || null,
+    querySelector: (/** @type {string} */ q) => /** @type {Record<string, El>} */ ({ '.cg-record__main[data-narrow-lead]': main, '.cg-record__grid>.cg-infobox': box, '.cg-record__more': jump })[q] || null,
     getElementById: (/** @type {string} */ id) => main.children.find((e) => e.id === id) || null,
   };
-  /** @type {() => void} */
-  let change = () => assert.fail('no listener');
-  const screen = { matches: phone, addEventListener: (/** @type {string} */ type, /** @type {() => void} */ f) => { assert.equal(type, 'change'); change = f; } };
-  const window = { innerHeight: 800, matchMedia: (/** @type {string} */ q) => { assert.equal(q, `(max-width: ${FOLD_WIDTH})`); return screen; } };
-  new Function('window', 'document', ORDER_ON_PHONES.replace(/^<script>/, '').replace(/<\/script>$/, ''))(window, document);
+  /** The two media queries it follows: the width, and which way the screen is held. */
+  const mediaQuery = (/** @type {boolean} */ matches) => {
+    const query = { matches, change: () => assert.fail('no listener'), addEventListener: (/** @type {string} */ type, /** @type {() => never} */ f) => { assert.equal(type, 'change'); query.change = f; } };
+    return query;
+  };
+  const queries = /** @type {Record<string, ReturnType<typeof mediaQuery>>} */ ({ [`(min-width: ${COLUMNS_WIDTH}), print`]: mediaQuery(!narrow), '(orientation: portrait)': mediaQuery(true) });
+  const [width, held] = /** @type {[ReturnType<typeof mediaQuery>, ReturnType<typeof mediaQuery>]} */ (Object.values(queries));
+  const window = { innerHeight: 800, matchMedia: (/** @type {string} */ q) => queries[q] || assert.fail(q) };
+  new Function('window', 'document', ORDER_WHEN_NARROW.replace(/^<script>/, '').replace(/<\/script>$/, ''))(window, document);
   /** The page in order: each block that shows, with the facts in it. @returns {string[]} */
   const seen = () => grid.children.flatMap((b) => (b === main ? main.children : [b])).filter((b) => !b.hidden)
     .map((b) => (b === box ? `box: ${[...(photo ? ['photo'] : []), ...(list.hidden ? [] : list.children.map((r) => r.id))].join(', ')}` : b === more ? `facts: ${more.children[0]?.children.map((r) => r.id).join(', ')}` : b.id));
-  return { seen, turn: (/** @type {boolean} */ toPhone) => { screen.matches = toPhone; change(); return seen(); } };
+  return {
+    seen,
+    resize: (/** @type {boolean} */ toNarrow) => { width.matches = !toNarrow; width.change(); return seen(); },
+    turn: (/** @type {number} */ height) => { window.innerHeight = height; held.change(); return seen(); },
+  };
 }
 
 const PERSON = { rows: ['Born', 'Died', 'Gender', 'Contests'], key: ['Born', 'Died'], sections: ['career', 'offices'], lead: 'career', photo: true };
@@ -91,13 +99,21 @@ test('no dates: the photo alone, or no box at all; no link over elections that f
   assert.deepEqual(run({ ...PERSON, rows: ['Born'] }).seen(), ['box: photo, Born', 'career', 'offices']);
 });
 
-test('a wider screen keeps the page as the server wrote it, and gets it back when a phone is turned', () => {
+test('a wider screen keeps the page as the server wrote it, and gets it back when a narrow one widens', () => {
   for (const page of [PERSON, PARTY, { ...PARTY, sections: ['history', 'elections'] }]) {
-    const wide = run({ ...page, phone: false });
+    const wide = run({ ...page, narrow: false });
     const written = [`box: ${[...('photo' in page ? ['photo'] : []), ...page.rows].join(', ')}`, ...page.sections];
     assert.deepEqual(wide.seen(), written);
-    const phone = wide.turn(true);
-    assert.deepEqual(phone, run(page).seen());
-    assert.deepEqual(wide.turn(false), written);
+    assert.deepEqual(wide.turn(375), written);
+    const narrow = wide.resize(true);
+    assert.deepEqual(narrow, run(page).seen());
+    assert.deepEqual(wide.resize(false), written);
   }
+});
+
+test('a phone turned on its side, still narrow: the link shows where the elections are now taller than the screen', () => {
+  const phone = run({ ...PERSON, leadHeight: 600 });
+  assert.ok(!phone.seen().includes('jump'));
+  assert.ok(phone.turn(375).includes('jump'));
+  assert.ok(!phone.turn(800).includes('jump'));
 });

@@ -124,7 +124,7 @@ test('person: header, infobox, sections in the phase-0 order, statements, refere
   for (const label of ['Parties', 'Seats won', 'Offices', 'Years active', 'Contests']) assert.ok(body.includes(`<dt>${label}</dt>`), label);
   // The life dates stay above the elections on a phone, the other facts below them (owner, 15 Dec 2026).
   assert.ok(body.includes('<dt data-key>Born</dt>'));
-  assert.match(body, /<div class="cg-record__main" data-phone-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl><\/dl><\/aside><details class="cg-record-section" id="career" open>/);
+  assert.match(body, /<div class="cg-record__main" data-narrow-lead="career"><aside class="cg-infobox" id="more-facts" aria-label="More facts" hidden><dl><\/dl><\/aside><details class="cg-record-section" id="career" open>/);
   assert.ok(body.includes('<dd>4 stood · 3 elected</dd>'));
   // The seat runs: elected 1983, beaten 1992, elected 1997.
   assert.match(body, /Belfast West <span class="cg-muted">\(House of Commons of the United Kingdom, 1983, 1997\)<\/span>/);
@@ -401,7 +401,7 @@ test('party: header with its names, infobox with the colour, elections and spell
   assert.ok(body.includes('<dt>Candidacies</dt><dd>4,107</dd>') && body.includes('<dt>Elected</dt><dd>2,111</dd>'));
   assert.ok(body.includes('<dt>Colour</dt>'));
   assert.deepEqual(sectionIds(body), ['elections', 'labels']);
-  assert.ok(body.includes('<div class="cg-record__main" data-phone-lead="elections">'), 'on a phone the elections lead');
+  assert.ok(body.includes('<div class="cg-record__main" data-narrow-lead="elections">'), 'on a phone the elections lead');
   assert.ok(body.indexOf('2024 Irish general election') < body.indexOf('2020 Irish general election'), 'newest first');
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2024-11-29">'));
   assert.ok(body.includes('data-label="Kind">On ballot papers</td>'));

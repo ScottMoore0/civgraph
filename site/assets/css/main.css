@@ -1074,7 +1074,7 @@ button.catalogue-flat__toc-toplink {
 
 .catalogue-flat__toc-decade-btn:hover,
 .catalogue-flat__toc-decade-btn:focus-visible {
-  background: var(--color-primary-50, var(--map-bg-9));
+  background: var(--color-primary-50, var(--map-bg-5));
   border-color: var(--color-primary, var(--map-line-1));
   color: var(--color-primary, var(--map-ink-2));
 }
@@ -2855,12 +2855,12 @@ html[data-intro-hidden] .catalogue-sticky-shell {
 }
 
 .class-card__placeholder-toggle:hover {
-  background: var(--color-primary-50, var(--map-bg-9));
+  background: var(--color-primary-50, var(--map-bg-5));
   color: var(--color-primary, var(--map-ink-2));
 }
 
 .class-card__placeholder-toggle[data-showing="true"] {
-  background: var(--color-primary-50, var(--map-bg-9));
+  background: var(--color-primary-50, var(--map-bg-5));
   color: var(--color-primary, var(--map-ink-2));
   border-color: var(--color-primary, var(--map-line-1));
 }
@@ -6524,7 +6524,7 @@ a.visually-hidden:focus-visible {
   --color-gray-100: var(--gray-100);
   --color-gray-200: var(--gray-200);
   --color-gray-300: var(--gray-300);
-  --color-primary-50: var(--map-primary-50-light);
+  --color-primary-50: var(--map-primary-50);
 
   --glass-bg: var(--map-glass-bg);
   --glass-border: 1px solid var(--map-glass-edge);

@@ -3217,23 +3217,31 @@ export class TestMapLibreController {
     } catch {}
   }
 
-  /** @returns {Promise<void>} */
+  /**
+   * Resolves once the map's style has loaded, so sources and layers can be added: at once if it
+   * has, else on its 'style.load' (checked every quarter second too, in case the event was
+   * missed). Not isStyleLoaded() alone, which is false while any tile is on its way, and for which
+   * each map waited up to 3 s; and never on a timer alone: adding a layer to a style still loading
+   * throws and the layer is lost, as in a background tab, where MapLibre parses even an inline
+   * style only once the page is shown.
+   * @returns {Promise<void>}
+   */
   waitForMap() {
-    if (this.map.isStyleLoaded?.() || this.map.loaded()) return Promise.resolve();
-    return new Promise((/** @type {(value?: void) => void} */ resolve) => {
+    const ready = () => Boolean(this.map.style?._loaded) || Boolean(this.map.isStyleLoaded?.());
+    if (ready()) return Promise.resolve();
+    return new Promise((resolve) => {
+      /** @type {ReturnType<typeof setInterval> | 0} */
       let timer = 0;
-      const done = () => {
-        clearTimeout(timer);
-        this.map.off('load', done);
-        this.map.off('styledata', onStyleData);
+      const check = () => {
+        if (!ready()) return;
+        this.map.off('style.load', check);
+        this.map.off('styledata', check);
+        clearInterval(timer);
         resolve();
       };
-      const onStyleData = () => {
-        if (this.map.isStyleLoaded?.() || this.map.loaded()) done();
-      };
-      this.map.once('load', done);
-      this.map.on('styledata', onStyleData);
-      timer = setTimeout(done, 3000);
+      this.map.on('style.load', check);
+      this.map.on('styledata', check);
+      timer = setInterval(check, 250);
     });
   }
 

@@ -44,7 +44,9 @@ test.describe('Elections: statistics-only polling days of 1934, 1955 and 1960', 
     const section = page.locator('[data-council-statistics]');
     await expect(section.locator('[data-council-row]')).toHaveCount(24);
     await expect(section.locator('[data-poll-day-no-election]')).toHaveText('No election this year: Kilkenny, Laoighis, Tipperary S.R., Waterford.');
-    await expect(section.locator('[data-poll-day-unfiled]')).toContainText('Cork county borough, Dublin county borough.');
+    // Dublin is named apart, with its reason, since 10 Dec 2026 (4b1897c074): it had no city election in 1934.
+    await expect(section.locator('[data-poll-day-unfiled]')).toHaveText('Not shown on any polling day, as their day is not proved by two sources: Cork county borough.');
+    await expect(section.locator('[data-poll-day-held]')).toHaveText(/^Dublin county borough is not shown on any polling day: there was no Dublin City election in 1934 \(under the Local Government \(Dublin\) Act 1930 .*27 June 1933.*not been matched to that poll\.$/);
     await expect(section.locator('[data-poll-day-others] a')).toHaveAttribute('href', '/elections/ireland-local-1934-11-08/');
   });
 

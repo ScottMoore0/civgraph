@@ -383,8 +383,8 @@ export function partyBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header,
     infobox: box,
-    // On a phone: the dates it was founded and dissolved, the elections, then the other facts.
-    phoneLead: contested ? 'elections' : null,
+    // In one column: the dates it was founded and dissolved, the elections, then the other facts.
+    narrowLead: contested ? 'elections' : null,
     main: [history, leaderSection, lineage, byBody, series, notable, contested, spellings],
     after: [facts, backlinks({ groups: backlinkGroups(links) }), refList(refs)],
   })}`;
