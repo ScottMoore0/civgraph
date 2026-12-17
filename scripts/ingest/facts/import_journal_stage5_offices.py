@@ -163,8 +163,118 @@ NOT_MAPPED = [
     (r'tuv leader', 'no TUV office is held'),
     (r'entitled to first minister', 'not a tenure of the office'),
 ]
-# medium-confidence facts settled by a check (fact id -> how)
-SETTLED = {}
+# medium-confidence facts settled by a check against a second, independent source (w58-facts, 17 Dec 2026):
+# fact id -> (second source key, what it shows). The second source is cited on the tenure beside the article.
+# A medium fact the second source does not bear out (a different brief, a different date) stays out, listed.
+ACCESSED = '2026-12-17'
+
+
+def _wp(title, part):
+    return {'kind': 'web', 'title': f'{title} (Wikipedia, {part})',
+            'url': 'https://en.wikipedia.org/wiki/' + title.replace(' ', '_'), 'accessed': ACCESSED}
+
+
+def _nia(pid):
+    return {'kind': 'official', 'title': 'Northern Ireland Assembly open data: member roles',
+            'publisher': 'Northern Ireland Assembly',
+            'url': f'https://data.niassembly.gov.uk/members.asmx/GetMemberRolesByPersonId_JSON?personId={pid}',
+            'accessed': ACCESSED}
+
+
+def _oir(house):
+    return {'kind': 'official', 'title': f'Houses of the Oireachtas open data: members of the {house} Dáil and their offices',
+            'publisher': 'Houses of the Oireachtas',
+            'url': f'https://api.oireachtas.ie/v1/members?chamber=dail&house_no={house}&limit=400', 'accessed': ACCESSED}
+
+
+def _ukp(mid):
+    return {'kind': 'official', 'title': 'UK Parliament Members API: government posts', 'publisher': 'UK Parliament',
+            'url': f'https://members-api.parliament.uk/api/Members/{mid}/Biography', 'accessed': ACCESSED}
+
+
+SECOND = {
+    'fg2007': _wp('Front benches of Enda Kenny', '2007 reshuffle, in place until the 2010 reshuffle'),
+    'lab2007': _wp('Front benches of Eamon Gilmore', 'front bench announced in 2007'),
+    'ff2012': _wp('Front benches of Micheál Martin', '2012 reshuffle'),
+    'sf2012': _wp('Front benches of Gerry Adams', 'reshuffle of 13 September 2012, in place until 2016'),
+    's23': _wp('23rd Seanad', 'Leas-Chathaoirleach'),
+    's24': _wp('24th Seanad', 'Leas-Chathaoirleach'),
+}
+_S = {  # fact id suffix -> (second source, what it shows)
+    # FG front bench of 2007 (Kenny), as at 31 Dec 2008 and 31 Dec 2009
+    '07907180902823870#2': ('fg2007', 'Enda Kenny, leader'),
+    '07907180902823870#8': ('fg2007', 'Richard Bruton, Finance'),
+    '07907180902823870#5': ('fg2007', 'Leo Varadkar, Enterprise'),
+    '07907180902823870#14': ('fg2007', 'James Reilly, Health'),
+    '07907180902823870#17': ('fg2007', 'Brian Hayes, Education'),
+    '07907180902823870#20': ('fg2007', 'Jimmy Deenihan, Defence'),
+    '07907180902823870#23': ('fg2007', 'Michael Creed, Agriculture, Fisheries and Food'),
+    '07907180902823870#26': ('fg2007', 'Billy Timmins, Foreign Affairs'),
+    '07907180902823870#29': ('fg2007', 'Simon Coveney, Communications, Energy and Natural Resources'),
+    '07907180902823870#32': ('fg2007', 'Olivia Mitchell, Tourism, Culture and Sport'),
+    '07907180902823870#35': ('fg2007', "Fergus O'Dowd, Transport"),
+    '07907180902823870#38': ('fg2007', 'Phil Hogan, Environment, Heritage and Local Government'),
+    '07907180902823870#42': ('fg2007', 'Michael Ring, Community and Gaeltacht Affairs'),
+    '07907180902823870#45': ('fg2007', 'Olwyn Enright, Social Protection (Social and Family Affairs)'),
+    '07907180902823870#11': ('fg2007', 'Charles Flanagan, Justice'),
+    '07907181003703565#28': ('fg2007', 'Phil Hogan, Environment, Heritage and Local Government'),
+    '07907181003703565#44': ('fg2007', 'Charles Flanagan, Justice'),
+    # Labour front bench of 2007 (Gilmore)
+    '07907180902823870#3': ('lab2007', 'Eamon Gilmore, leader'),
+    '07907180902823870#9': ('lab2007', 'Joan Burton, Finance'),
+    '07907180902823870#6': ('lab2007', 'Willie Penrose, Enterprise, Trade and Employment'),
+    '07907180902823870#12': ('lab2007', 'Pat Rabbitte, Justice'),
+    '07907180902823870#18': ('lab2007', 'Ruairi Quinn, Education and Science'),
+    '07907180902823870#21': ('lab2007', "Brian O'Shea, Defence"),
+    '07907180902823870#24': ('lab2007', 'Seán Sherlock, Agriculture and Food'),
+    '07907180902823870#27': ('lab2007', 'Michael D. Higgins, Foreign Affairs'),
+    '07907180902823870#30': ('lab2007', 'Liz McManus, Communications, Energy and Natural Resources'),
+    '07907180902823870#33': ('lab2007', 'Mary Upton, Arts, Sport and Tourism'),
+    '07907180902823870#36': ('lab2007', 'Tommy Broughan, Transport'),
+    '07907180902823870#39': ('lab2007', 'Joanna Tuffy, Environment and Heritage'),
+    '07907180902823870#43': ('lab2007', 'Jack Wall, Community and Rural Affairs'),
+    '07907180902823870#46': ('lab2007', 'Róisín Shortall, Social and Family Affairs'),
+    '07907181003703565#33': ('lab2007', 'Joan Burton, Finance'),
+    '07907181003703565#36': ('lab2007', "Brian O'Shea, Defence"),
+    '07907181003703565#41': ('lab2007', 'Tommy Broughan, Transport'),
+    '07907181003703565#42': ('lab2007', 'Jack Wall, Community and Rural Affairs'),
+    '07907181003703565#45': ('lab2007', 'Pat Rabbitte, Justice'),
+    # Seanad Leas-Chathaoirligh
+    '07907181003703565#69': ('s23', 'Paddy Burke, Leas-Chathaoirleach of the 23rd Seanad'),
+    '07907184.2013.786567#84': ('s24', "Denis O'Donovan, Leas-Chathaoirleach of the 24th Seanad"),
+    # FF front bench of 2012 (Martin)
+    '07907184.2013.786567#17': ('ff2012', 'Dara Calleary, Enterprise, Jobs and Innovation'),
+    '07907184.2013.786567#24': ('ff2012', 'Seán Ó Fearghaíl, Arts and Culture'),
+    '07907184.2013.786567#31': ('ff2012', 'Barry Cowen, Environment'),
+    '07907184.2013.786567#38': ('ff2012', 'Éamon Ó Cuív, Agriculture'),
+    '07907184.2013.786567#48': ('ff2012', 'Timmy Dooley, Transport, Tourism and Sport'),
+    # SF front bench of 2012 (Adams), as at 31 Dec 2013
+    '07907184.2014.937908#4': ('sf2012', 'Seán Crowe, Foreign Affairs and Trade'),
+    '07907184.2014.937908#7': ('sf2012', 'Pearse Doherty, Finance'),
+    '07907184.2014.937908#10': ('sf2012', 'Mary Lou McDonald, Public Expenditure and Reform'),
+    '07907184.2014.937908#13': ('sf2012', "Jonathan O'Brien, Education and Skills"),
+    '07907184.2014.937908#17': ('sf2012', 'Peadar Tóibín, Enterprise, Jobs and Innovation'),
+    '07907184.2014.937908#20': ('sf2012', 'Aengus Ó Snodaigh, Social Protection'),
+    '07907184.2014.937908#24': ('sf2012', 'Sandra McLellan, Arts, Heritage, Tourism and Sport'),
+    '07907184.2014.937908#31': ('sf2012', 'Brian Stanley, Environment, Community and Local Government'),
+    '07907184.2014.937908#34': ('sf2012', 'Pádraig Mac Lochlainn, Justice, Equality and Defence'),
+    '07907184.2014.937908#41': ('sf2012', 'Caoimhghín Ó Caoláin, Health and Children'),
+    '07907184.2014.937908#45': ('sf2012', 'Caoimhghín Ó Caoláin, Health and Children'),
+    '07907184.2014.937908#48': ('sf2012', 'Dessie Ellis, Transport and Housing'),
+    # Northern Ireland Assembly committee chairs and the Executive
+    '07907184.2012.675169#33': (_nia(193), 'Anna Lo, Chair of the Committee for the Environment, 16 May 2011 to 30 Mar 2016'),
+    '07907184.2012.675169#35': (_nia(268), 'Paul Givan, Chair of the Committee for Justice, 16 May 2011 to 9 Dec 2014'),
+    '07907184.2012.675169#36': (_nia(41), 'Michelle Gildernew, Chair of the Committee for Health, 16 May 2011 to 6 Feb 2012'),
+    '07907184.2015.1059973#183': (_nia(60), 'Alex Maskey, Chair of the committee now named for Communities (Social Development), '
+                                            '16 May 2011 to 30 Mar 2016'),
+    '07907184.2017.1375712#27': (_nia(274), 'William Humphrey, Chair of the Committee for Infrastructure from 25 May 2016'),
+    '07907180701527292#67': (_nia(53), 'Gerry Kelly, junior minister (OFMDFM) from 8 May 2007'),
+    '07907184.2012.675172#59': (_nia(95), 'Peter Robinson, First Minister from 12 May 2011 (the term after the 2011 election)'),
+    # Irish government
+    '0261-3794%2882%2990225-6#3': (_oir(21), 'Charles J. Haughey, Taoiseach from 11 Dec 1979'),
+    '0261-3794%2883%2990061-6#21': (_oir(24), 'Dick Spring, Tánaiste from 14 Dec 1982'),
+}
+SETTLED = {fid: (SECOND[k] if isinstance(k, str) else k, how) for fid, (k, how) in _S.items()}
 # a person the evidence matcher cannot reach (a registered non-candidate): fact person (folded) -> (id, evidence)
 REGISTERED = {
     'paul murphy': ('900062', 'the Paul Murphy Civgraph registers as a Northern Ireland Office minister (Minister of State 1997-99), '
@@ -391,10 +501,15 @@ def main():
         out, seen = [], set()
         for fid in fids:
             c = cites.article(facts[fid])
-            k = (c['title'], c.get('page'))
-            if k not in seen:
-                seen.add(k)
-                out.append(c)
+            extra = []
+            if fid in SETTLED:
+                second, how = SETTLED[fid]
+                extra = [dict(second, fact=fid, note=f'second source checking a medium-confidence fact: {how}')]
+            for c in [c] + extra:
+                k = (c['title'], c.get('page'))
+                if k not in seen:
+                    seen.add(k)
+                    out.append(c)
         return out
 
     rec = Records(a.records, REPO, exclude_tenure_files=(OUT,))
