@@ -87,7 +87,8 @@
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
-    "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers)."
+    "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers).",
+    "w58-persons-polled-2026-12-17": "The number of people who voted at Irish contests of 1806-1829 (the return of 1829, H.C. 1829 (208), xxii, 1) and at the general election of January 1835 (the return of 1836, H.C. 1836 (227), xliii, 469), shown as the total poll, read from the page images. A figure is added only where it fits the votes Civgraph holds: in a one-seat contest at least the votes cast, in a two-seat one between half the votes and all of them. Left out, and listed in the stream report: figures the return prints as a sum of votes, the Limerick tables of 1817 and 1818 that disagree with each other, Cork city 1826 (printed 1,998, its classes 1,989), and contests where the figure does not fit the votes or electorate held. Owner approval of 17 Dec 2026 (stream w58-papers)."
   },
   "records": [
     {
@@ -289388,6 +289389,13 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Morgan_O'Connell",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 5",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1245340-1001",
+          "kind": "official",
+          "accessed": "2026-12-16"
         }
       ],
       "operations": [
@@ -289397,9 +289405,17 @@
           "set": {
             "sourcePersonId": "wikipedia:Morgan John O'Connell"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "989"
         }
       ],
-      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40."
+      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40.",
+      "alsoBatches": [
+        "w58-persons-polled-2026-12-17"
+      ]
     },
     {
       "batch": "person-identity-splits-2026-11-02",
@@ -302679,6 +302695,13 @@
           "publisher": "Wikipedia",
           "url": null,
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 3",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1245340-1001",
+          "kind": "official",
+          "accessed": "2026-12-16"
         }
       ],
       "reason": "Lucius O'Brien (no votes) was not elected in 1835; Clare's two seats went to William Nugent Macnamara and Cornelius O'Brien (686 each). He was returned in 1847. The record marked more candidates elected than there were seats.",
@@ -302690,7 +302713,15 @@
           "set": {
             "Status": "Not elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1372"
         }
+      ],
+      "alsoBatches": [
+        "w58-persons-polled-2026-12-17"
       ]
     },
     {
@@ -459365,6 +459396,937 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1808-08-09/county-clare.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2376"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1828-07-05/county-clare.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "3040"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/county-cork.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2777"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1807-05-04/cork.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "87"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/cork.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1400"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/cork-city.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2037"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "224"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1807-05-04/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "139"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "280"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1815-03-09/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "305"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "393"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/downpatrick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "342"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "835"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1807-05-04/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "851"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "985"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1502"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1823-02-11/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1843"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "166"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/limerick-city.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1356"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/mallow.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 18",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "205"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/queen-s-county.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 20",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "4033"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1822-12-04/county-sligo.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 20",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1723"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1807-05-04/waterford.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 22",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "916"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/county-westmeath.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 22",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "950"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/belfast.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1407"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/armagh-city.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "360"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/county-carlow.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1199"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/carlow.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 2",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "284"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/ennis.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "194"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/bandon.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "190"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/kinsale.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 3",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "155"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/youghal.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "267"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/cork-city.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "3359"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/newry.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 4",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "776"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1480"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/tralee.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "166"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/kildare.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "734"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/kilkenny-city.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 6",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/coleraine.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "185"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/longford.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "983"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/county-louth.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "725"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/monaghan.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1026"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/queen-s-county.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1427"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/roscommon.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1437"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/tyrone.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 8",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1114"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/waterford-city.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "970"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/athlone.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "179"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/county-wexford.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2116"
+        }
+      ]
+    },
+    {
+      "batch": "w58-persons-polled-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/new-ross.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "92"
         }
       ]
     }
