@@ -145,6 +145,8 @@ test('settlement people, households and household size are NISRA\'s exact counts
     assert.deepEqual([first.table, second.table], ['CT0611NI', 'CT0126']);
     assert.deepEqual([first.source.title, second.source.title].map((t) => /commissioned table (CT\d+(?:NI)?) /.exec(t)[1]), ['CT0611NI', 'CT0126']);
     assert.deepEqual(first.breaks, second.breaks);
+    // Ten classes for people and households, so a city does not share a colour with a town of 2,000.
+    if (topic !== 'household-size') assert.deepEqual([first.breaks.length, first.breaks.at(-1)], [9, topic === 'population' ? 50000 : 20000]);
     for (const e of [first, second]) {
       assert.equal(e.estimate, undefined, e.id);
       assert.match(e.csv, /-2026-12-17-settlement[.]csv$/);
