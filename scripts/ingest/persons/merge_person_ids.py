@@ -462,8 +462,7 @@ def main():
                         # The party is the only thing besides the name, so it has to be one.
                         if party in NO_PARTY or party not in parties:
                             continue
-                        # A man can stand twice in one election (Jack Beattie fought Belfast
-                        # Central and Pottinger in 1953), but the source then files him once.
+                        # A man can stand twice in one election, but the source then files him once.
                         # ElectionsIreland filed Michael Kennedy 1 (Longford-Westmeath) and
                         # Michael Kennedy 2 (Tipperary) in June 1927, and Michael Pat Murphy
                         # (Cork South-West) and Michael Murphy 3 (Limerick West) in 1969,

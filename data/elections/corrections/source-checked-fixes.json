@@ -83,7 +83,8 @@
     "w53-all-island-2026-12-13": "Two party labels found while dating party jurisdictions (stream w53-all-island, 13 Dec 2026): Mair\u00e9ad T\u00f3ib\u00edn (Dublin Bay South by-election, 2021) read as Alliance from the printed A., which the official 2020 candidate details give as Aont\u00fa; Gerry Lennon (South Armagh, Stormont 1933) shown as National League where Walker prints Ind N. Owner approval of 13 Dec 2026 (\"Research, fix if proved\"; both proved). Facts and citations only.",
     "w55-stage5-2026-12-15": "Held labels that disagreed with the journal articles of the core-PDFs extraction (stage 5, 12 Dec 2026) and that a second, independent source settles (standing approval of 3 Dec 2026 for changes two independent sources confirm; stream w55-stage5): Dorothy Dunlop, Belfast East 1992, an Independent Unionist, not Ulster Unionist. Facts and citations only.",
     "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only.",
-    "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only."
+    "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
+    "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only."
   },
   "records": [
     {
@@ -452742,6 +452743,225 @@
             "party": "National Democratic Party (1923)",
             "Party_Name": "National Democratic Party (1923)"
           }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1945-07-05/belfast-west.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 20",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The Irish Times, 27 July 1945, p. 1, 'Northern Ireland Election Results'",
+          "publisher": "The Irish Times (Internet Archive)",
+          "url": "https://archive.org/details/per_irish_times_1945-07-27_27459",
+          "kind": "newspaper",
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "West Belfast 1922-1949",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/ewb.htm",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "reason": "John (Jack) Beattie stood as Independent Labour, not Irish Labour: Walker prints Ind Lab (he has a separate code for Irish Labour), ARK prints Ind Lab, and the Irish Times printed Unofficial Labour.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "1533611",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/belfast-n.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin: Royal Irish Academy, 1978), p. 172",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "Evening Express (Cardiff), 20 January 1910, third edition, p. 4, 'Boroughs and Counties'",
+          "publisher": "Welsh Newspapers Online (National Library of Wales)",
+          "url": "https://newspapers.library.wales/view/4213715/4213719/118",
+          "kind": "newspaper",
+          "accessed": "2026-12-16"
+        },
+        {
+          "title": "A. W. Humphrey, A History of Labour Representation (London: Constable, 1912), p. 174 (the Labour Party's candidates, January 1910)",
+          "publisher": "Constable (Internet Archive)",
+          "url": "https://archive.org/details/historyoflabourr00humpuoft",
+          "kind": "book",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "reason": "Robert Gageby stood for the Labour Party, not Irish Labour: Walker prints Lab. and the Evening Express Lab.; Humphrey lists him among the Labour Party's candidates of January 1910. The poll was on 20 January, the day both Walker and the Evening Express give.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Gageby",
+          "set": {
+            "Party_Name": "Labour Party (UK)"
+          }
+        },
+        {
+          "op": "set",
+          "path": "dateNote",
+          "value": {
+            "label": "Polling day",
+            "date": "1910-01-20",
+            "page": 172
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/belfast-s.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin: Royal Irish Academy, 1978), p. 172",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "Evening Express (Cardiff), 20 January 1910, third edition, p. 4, 'Boroughs and Counties'",
+          "publisher": "Welsh Newspapers Online (National Library of Wales)",
+          "url": "https://newspapers.library.wales/view/4213715/4213719/118",
+          "kind": "newspaper",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "category": "date",
+      "operations": [
+        {
+          "op": "set",
+          "path": "dateNote",
+          "value": {
+            "label": "Polling day",
+            "date": "1910-01-20",
+            "page": 172
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/belfast-w.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin: Royal Irish Academy, 1978), p. 172",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "Evening Express (Cardiff), 20 January 1910, third edition, p. 4, 'Boroughs and Counties'",
+          "publisher": "Welsh Newspapers Online (National Library of Wales)",
+          "url": "https://newspapers.library.wales/view/4213715/4213719/118",
+          "kind": "newspaper",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "category": "date",
+      "operations": [
+        {
+          "op": "set",
+          "path": "dateNote",
+          "value": {
+            "label": "Polling day",
+            "date": "1910-01-20",
+            "page": 172
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-pottinger.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 67",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "Northern Ireland House of Commons Election Results: Belfast (the full-results source ARK Northern Ireland Elections links to; Internet Archive copy, 2020)",
+          "publisher": "David Boothroyd",
+          "url": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "reason": "The Irish Labour candidate (1,151) was John Gerard Brady, not Jack Beattie: Walker and Boothroyd agree. Beattie stood in Belfast Central that day.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidateById",
+          "candidateId": "12305370",
+          "set": {
+            "Candidate_Id": "fix-john-gerard-brady-1953",
+            "Firstname": "John Gerard",
+            "Surname": "Brady",
+            "candidateName": "John Gerard Brady"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w57-records-2026-12-16",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1953-10-22/belfast-falls.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 66",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "Northern Ireland House of Commons Election Results: Belfast (the full-results source ARK Northern Ireland Elections links to; Internet Archive copy, 2020)",
+          "publisher": "David Boothroyd",
+          "url": "https://web.archive.org/web/20200129141315/http://www.election.demon.co.uk/stormont/belfast.html",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "reason": "Harry Diamond polled 5,947 and Seamus MacKearney 4,202, as Walker and Boothroyd give (majority 1,745, turnout 56.9% of 20,225). The 7,510 and 2,761 shown before are their votes of 1958, carried into the 1953 row.",
+      "category": "votes",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Harry Diamond",
+          "set": {
+            "Candidate_First_Pref_Votes": "5947.00",
+            "Total_Votes": "5947.00"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Seamus MacKearney",
+          "set": {
+            "Candidate_First_Pref_Votes": "4202.00",
+            "Total_Votes": "4202.00"
+          }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "11510"
         }
       ]
     }
