@@ -427,6 +427,8 @@ async function localIrishCsv(page) {
   const path = require('node:path');
   await page.route(IRISH, (route) => route.fulfill({ path: path.join(__dirname, '..', '..', 'data', 'census', 'derived', IRISH.exec(new URL(route.request().url()).pathname)[1]), contentType: 'text/csv' }));
 }
+/** A statistic whose card has one year only (2024). */
+const ONE_YEAR = 'ni-2024-estimated-aged-65-plus-lgd';
 const slider = (page) => page.evaluate(() => ({
   shown: !document.getElementById('timelineSlider').classList.contains('hidden'),
   max: document.getElementById('timelineRange').max,
@@ -468,8 +470,14 @@ test('a boundary series keeps the slider beside a statistic, and a statistic of 
   await page.goto('/maps/#layers=counties-ireland-1922,roi-1926-irish-speakers-by-county');
   await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
   await expect.poll(() => page.evaluate(() => window.__civgraphTest2.timeline.getItems().every((item) => item.mapId)), { timeout: 30000 }).toBe(true);
-  await page.goto('/maps/#layers=data-2021-population-lgd');
+  // A statistic of one year: people aged 65 and over in 2024, the only year its card has. (Population
+  // by council, here before, has five census years, 1971 to 2021, and its slider: the test passed only
+  // when it looked in the moment between the series going and the statistic's slider coming.)
+  await page.goto(`/maps/#layers=${ONE_YEAR}`);
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual([ONE_YEAR]);
   await expect(strip(page).locator('.test2-statistic-strip__scale')).toBeVisible({ timeout: 90000 });
+  // Long enough for a slider to come (a statistic of several years has its slider within 0.3 s).
+  await page.waitForTimeout(1500);
   await expect.poll(() => slider(page)).toMatchObject({ shown: false });
 });
 
