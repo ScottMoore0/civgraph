@@ -86,7 +86,8 @@
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
-    "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only."
+    "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
+    "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers)."
   },
   "records": [
     {
@@ -458576,6 +458577,794 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 8; the same in Walker, p. 76)"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/cork.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Cork",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/cork",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 1,895 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 7). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1895"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/galway-borough.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Galway Borough",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/galway",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 1,462 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1820, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1462"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/queen-s-county.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 20",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Queen's Co.",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/queens-co",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 5,374 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 20). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "5374"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1822-03-09/drogheda.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Drogheda",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/drogheda",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 664 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1822, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "664"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1823-03-08/county-fermanagh.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Fermanagh",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-fermanagh",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 1,988 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1823, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1988"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/cavan.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 5",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Cavan",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-cavan",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 4,706 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 5). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "4706"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-dublin.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 10",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Dublin",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-dublin",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 2,676 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 10). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2676"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-galway.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Galway",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-galway",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 7,500 shown before as the electorate is the History of Parliament's number of voters in 1826, which it gives as at least 7,500: people who voted, and a lower bound, so it is not shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/kerry.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 13",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Kerry",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-kerry",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 2,437 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 13). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2437"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/mallow.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 18",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Mallow",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/mallow",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 200 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 18). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/westmeath.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 22",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "additionalSources": [
+        {
+          "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Co. Westmeath",
+          "publisher": "History of Parliament Trust",
+          "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-westmeath",
+          "kind": "academic",
+          "accessed": "2026-10-01"
+        }
+      ],
+      "reason": "The 2,507 shown before as the electorate is the number who voted: the return of 1829 prints it as the number who polled (p. 22). It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2507"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1829-06-03/wexford.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Wexford",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/wexford",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 127 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1829, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "127"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/carrickfergus.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Carrickfergus",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/carrickfergus",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 796 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "796"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/dublin-university.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Dublin University",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dublin-university",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 79 shown before as the electorate is the History of Parliament's number of voters in 1830, which counts John Henry North's votes as 16 where Walker, whose figure is shown, prints 13; it is not the electorate (the History of Parliament gives 96 qualified to vote), and it is not shown as the total poll.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/dungarvan.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Dungarvan",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dungarvan",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 420 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "420"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/kilkenny-city.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Kilkenny",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/kilkenny",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 402 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "402"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/londonderry-city.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Londonderry",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/londonderry",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 351 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "351"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-07-29/youghal.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Youghal",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/youghal",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 69 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1830, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "69"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-12-04/youghal.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Youghal",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/youghal",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 69 shown before as the electorate is the number who voted at the general election of August 1830 (History of Parliament); this by-election was not contested, and its number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/athlone.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Athlone",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/athlone",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 36 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "36"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/downpatrick.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Downpatrick",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/downpatrick",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 378 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "378"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/kilkenny-city.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Kilkenny",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/kilkenny",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The electorate's heading was the History of Parliament's 1790-1820 \"number of voters\"; its 1820-1832 volume prints the same 865 as the estimated number qualified to vote, and the heading now says so.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/mallow.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Mallow",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/mallow",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The electorate's heading was the History of Parliament's 1790-1820 \"number of voters\"; its 1820-1832 volume prints the same 524 as the estimated number qualified to vote, and the heading now says so.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/newry.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Newry",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/newry",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The 554 shown before as the electorate is the number who voted: the History of Parliament's 1820-1832 volume gives it as the number of voters in 1831, and the votes add to it. It is now shown as the total poll; the number of electors is not known.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "554"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/portarlington.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Portarlington",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/portarlington",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The electorate's heading was the History of Parliament's 1790-1820 \"number of voters\"; its 1820-1832 volume prints the same 15 as the estimated number qualified to vote, and the heading now says so.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
+        }
+      ]
+    },
+    {
+      "batch": "w58-voters-not-electors-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/youghal.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009): Youghal",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/youghal",
+        "kind": "academic",
+        "accessed": "2026-10-01"
+      },
+      "reason": "The electorate's heading was the History of Parliament's 1790-1820 \"number of voters\"; its 1820-1832 volume prints the same 263 as the estimated number qualified to vote, and the heading now says so.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Estimated number qualified to vote, 1831 (History of Parliament)"
         }
       ]
     }
