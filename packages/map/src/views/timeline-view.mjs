@@ -81,7 +81,7 @@ export function timelineTicksHtml(items, yearOf) {
 }
 
 /** @type {Record<string, string>} */
-const TYPE_LABEL = { merged: 'Merged', divided: 'Divided', created: 'New', abolished: 'Abolished', renamed: 'Renamed', transfer: 'Transfer', reorganised: 'Transfer', appeared: 'Added', disappeared: 'Gone' };
+const TYPE_LABEL = { merged: 'Merged', divided: 'Divided', created: 'New', abolished: 'Abolished', renamed: 'Renamed', naming: 'Naming', transfer: 'Transfer', reorganised: 'Transfer', appeared: 'Added', disappeared: 'Gone' };
 
 /**
  * The changes panel's heading: "Changes, 01 Apr 1955", the date of the later edition, where the
@@ -157,6 +157,7 @@ export function timelineChangesPanelHtml(view) {
   // A rename is outlined, not filled: its land did not change hands. Its swatch shows when one is listed.
   const swatches = [['area', 'changed area'], ['new', 'new line'], ['gone', 'line gone']];
   if (view.changes.some((change) => change.type === 'renamed')) swatches.push(['renamed', 'renamed']);
+  else if (view.changes.some((change) => change.type === 'naming')) swatches.push(['renamed', 'named differently']);
   const key = view.changes.length
     ? `<p class="timeline-changes-panel__key" aria-hidden="true">${swatches.map(([kind, label]) => `<span class="timeline-changes-panel__swatch timeline-changes-panel__swatch--${kind}"></span>${label}`).join(' ')}</p>`
     : '';

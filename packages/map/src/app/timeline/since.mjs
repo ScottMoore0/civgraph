@@ -157,7 +157,7 @@ export function timelineChangeKind(kinds) {
  * @param {ReadonlyArray<{ type?: unknown, ha?: unknown }>} changes
  */
 export function movedHectares(changes) {
-  return changes.reduce((sum, change) => sum + (change.type === 'renamed' ? 0 : Number(change.ha) || 0), 0);
+  return changes.reduce((sum, change) => sum + (change.type === 'renamed' || change.type === 'naming' ? 0 : Number(change.ha) || 0), 0);
 }
 
 /**

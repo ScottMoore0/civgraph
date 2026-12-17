@@ -2947,7 +2947,8 @@ body.test2-election-pane-resizing * {
   letter-spacing: .02em;
 }
 
-.timeline-changes-panel__type--renamed {
+.timeline-changes-panel__type--renamed,
+.timeline-changes-panel__type--naming {
   background: var(--color-surface-elevated);
   color: var(--color-text-muted);
 }

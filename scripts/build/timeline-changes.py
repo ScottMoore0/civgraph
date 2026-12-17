@@ -63,6 +63,7 @@ import re
 import sys
 import time
 import unicodedata
+from urllib.parse import unquote
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -83,6 +84,24 @@ MIN_MEAN_WIDTH_M = 120.0       # 2 * area / perimeter of what survives the openi
 LINE_TOLERANCE_M = 80.0        # a line within this of the other edition's lines is "the same line"
 MIN_LINE_M = 150.0             # shortest added/removed line piece kept
 RENAME_MIN_SHARE = 0.6         # a rename needs the old and new unit to share 60% of each
+NAMING_MIN_SHARE = 0.9         # ... and a name that differs only between two authors' files 90%: the same unit
+# The chains whose editions interleave different authors' files of the same units: the
+# electoral divisions draw Paddy Matthews's files for 1911, 1921 and 1926, Phelim Birch's for
+# the editions around them, and CSO's census file for 2006. Where a unit's name differs only
+# because the edition switches author, the panel names both files (find_renames), not a rename.
+# Not the other chains: there an author switch often comes with a real renaming (Laoighis ->
+# Laois, the 1993 wards), which the same geometry cannot tell apart.
+AUTHOR_NAMING_CHAINS = ('roi-electoral-divisions',)
+# Credited as the data a file is drawn over, not as its author: Phelim Birch's 2019 divisions
+# credit Tailte Éireann first, then him.
+BASE_DATA_PROVIDERS = ('Tailte Éireann', 'OSM', 'OpenStreetMap')
+
+
+def file_author(providers):
+    """A source file's author from its credit list: the first provider that is not base data
+    (BASE_DATA_PROVIDERS), else the first. None without a credit."""
+    names = [p for p in (providers if isinstance(providers, list) else []) if isinstance(p, str) and p]
+    return next((p for p in names if p not in BASE_DATA_PROVIDERS), names[0] if names else None)
 ID_RENAME_MIN_SHARE = 0.25     # ... or the same stable id and 25% of the smaller of the two
 STABLE_ID_AGREEMENT = 0.9      # an id column is stable when 90% of the units that carry on keep it
 REDRAWN_MAX_SHIFT_M = 15.0     # mean boundary shift above which two editions are "redrawn"
@@ -162,6 +181,22 @@ class Catalogue:
             for v in m.get('variants') or []:
                 if isinstance(v, dict) and v.get('id') and v['id'] not in self.maps:
                     self.variants[v['id']] = v
+        # Each source file's author (file_author): two editions drawn from files by different
+        # authors (Paddy Matthews, Phelim Birch, CSO) may name one unit differently, which in
+        # AUTHOR_NAMING_CHAINS is not a rename (find_renames). A file's credit is that of the
+        # layer that names it as its source, else of the map that draws it.
+        self.authors = {}
+        self.file_providers = {}
+        for layer in self.layers:
+            for rel in (layer.get('sourceFile'), (layer.get('generatedFrom') or {}).get('sourceFile')):
+                if isinstance(rel, str) and isinstance(layer.get('provider'), list):
+                    self.file_providers.setdefault(rel.replace('\\', '/'), layer['provider'])
+        for entry in self.maps.values():
+            # A map of one file (eds-munster-2019) credits that file; a map of several
+            # (eds-2019, one part per province) credits the whole, so comes last.
+            rel = local_mirror((entry.get('files') or {}).get('fgb') or entry.get('fgb'))
+            if rel and isinstance(entry.get('provider'), list):
+                self.file_providers.setdefault(unquote(rel).replace('\\', '/'), entry['provider'])
         self.layer_lookup = {}
         for layer in self.layers:
             for key in (layer.get('id'), layer.get('sourceMapId')):
@@ -200,7 +235,13 @@ class Catalogue:
                 continue
             path = SOURCE_ROOT / rel
             if path.suffix.lower() in ('.fgb', '.geojson', '.gpkg') and path.exists():
-                return [(rel.replace('\\', '/'), label)]
+                rel = rel.replace('\\', '/')
+                clone = self.maps.get(entry.get('cloneOf') or '') or self.variants.get(entry.get('cloneOf') or '') or {}
+                author = file_author(self.file_providers.get(rel) or (layer or {}).get('provider')
+                                     or entry.get('provider') or clone.get('provider'))
+                if author:
+                    self.authors.setdefault(rel, author)
+                return [(rel, label)]
         out = []
         for cid in child_ids(entry):
             out.extend(self.sources_for_map(cid, depth + 1))
@@ -270,6 +311,9 @@ class Catalogue:
                     'fromSources': self.sources_for_map(a), 'toSources': self.sources_for_map(b),
                     'changeNote': (self.maps.get(b) or {}).get('changeNote') or None,
                 }
+                if seq['chainId'] in AUTHOR_NAMING_CHAINS:
+                    seen[pid]['sourceAuthors'] = {rel: self.authors[rel] for rel, _ in seen[pid]['fromSources'] + seen[pid]['toSources']
+                                                  if rel in self.authors}
         return list(seen.values())
 
 
@@ -755,7 +799,8 @@ def compare(pair):
         changes.append({'type': kind, 'from': names_a[ia], 'to': names_b[ib], 'ia': int(ia), 'ib': int(ib), 'geom': shape})
 
     pair_area = pieces.groupby(['ia', 'ib'])['area'].sum().to_dict()
-    renames, label_variants, review = find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b)
+    renames, label_variants, review = find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b,
+                                                   pair.get('sourceAuthors') or {})
     write_review(pair['id'], review)
 
     # The redrawing estimate below takes out the land the changes cover piece by piece, as the
@@ -832,17 +877,21 @@ def id_partners(a, b, best_a, best_b, in_a, in_b):
     return id_of_a, id_of_b
 
 
-def find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b):
+def find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b, authors=None):
     """Units present in both editions under a different name. A unit is matched by its stable
     id where the editions share one (id_partners), else by geometry: the main successor and main
     predecessor of each other, sharing RENAME_MIN_SHARE of each. A different label that is only
     the two sources writing one name differently (rename_verdict) is not a rename; those are
-    counted by reason. Returns (renames, {reason: count}, review): `review` lists, for
+    counted by reason. Nor is a different name where the two units come from files by different
+    authors (`authors`, source file -> author; AUTHOR_NAMING_CHAINS only) and are the same unit
+    (NAMING_MIN_SHARE of each): that is listed as 'naming', the two files naming one unit
+    differently (Paddy Matthews's CORRAUN ACHILL is Phelim Birch's CORRAUN). Returns (renames, {reason: count}, review): `review` lists, for
     write_review, every label difference set aside and the main-successor pairs whose names
     differ but which share too little land to be called a rename."""
     names_a, names_b = a['name'].tolist(), b['name'].tolist()
     alts_a, alts_b = a['alts'].tolist(), b['alts'].tolist()
     field_a, field_b = [f.lower() for f in a['field'].tolist()], [f.lower() for f in b['field'].tolist()]
+    src_a, src_b = a['src'].tolist(), b['src'].tolist()
     area_a, area_b = a.geometry.area.values, b.geometry.area.values
     norm_a = frozenset(norm_name(n) for n in names_a)
     norm_b = frozenset(norm_name(n) for n in names_b)
@@ -866,9 +915,14 @@ def find_renames(a, b, best_a, best_b, pair_area, id_of_a, id_of_b):
     for ia, ib in candidates:
         verdict = rename_verdict(names_a[ia], names_b[ib], alts_a[ia], alts_b[ib], norm_a, norm_b, field_a[ia] == field_b[ib])
         if verdict == 'renamed':
-            renames.append({'type': 'renamed', 'from': names_a[ia], 'to': names_b[ib],
+            author_a, author_b = (authors or {}).get(src_a[ia]), (authors or {}).get(src_b[ib])
+            shared = pair_area.get((ia, ib), 0.0)
+            naming = (author_a and author_b and author_a != author_b
+                      and shared >= NAMING_MIN_SHARE * area_a[ia] and shared >= NAMING_MIN_SHARE * area_b[ib])
+            renames.append({'type': 'naming' if naming else 'renamed', 'from': names_a[ia], 'to': names_b[ib],
                             'ia': int(ia), 'ib': int(ib), 'geom': b.geometry.values[ib],
-                            'by': 'id' if id_of_a.get(ia) == ib else 'geometry'})
+                            'by': 'id' if id_of_a.get(ia) == ib else 'geometry',
+                            **({'fromSource': author_a, 'toSource': author_b} if naming else {})})
         elif verdict != 'same':
             variants[verdict] = variants.get(verdict, 0) + 1
             review['variants'].append([verdict, names_a[ia], names_b[ib]])
@@ -1069,7 +1123,7 @@ def changed_lines(a, b, areas, in_a, in_b):
     return {'added': pieces_of(added), 'removed': pieces_of(removed)}
 
 
-TYPE_ORDER = {'merged': 0, 'divided': 0, 'created': 0, 'appeared': 0, 'abolished': 1, 'disappeared': 1, 'reorganised': 2, 'transfer': 3, 'renamed': 4}
+TYPE_ORDER = {'merged': 0, 'divided': 0, 'created': 0, 'appeared': 0, 'abolished': 1, 'disappeared': 1, 'reorganised': 2, 'transfer': 3, 'renamed': 4, 'naming': 5}
 
 
 def name_list(names):
@@ -1094,6 +1148,8 @@ def describe(c, ha):
         return f"{c['from']} abolished, joined to {c['to']}"
     if t == 'renamed':
         return f"{c['from']} renamed {c['to']}"
+    if t == 'naming':
+        return f"Named {c['from']} in the file by {c['fromSource']} and {c['to']} in the file by {c['toSource']}"
     if t == 'appeared':
         return f"{c['to']} first drawn in this edition"
     if t == 'disappeared':
@@ -1108,13 +1164,19 @@ def feature(geom, props):
     return {'type': 'Feature', 'properties': props, 'geometry': json.loads(shapely.to_geojson(geom))}
 
 
-def summary_line(count, renamed, moved_ha):
-    """'3 changes, 16 ha in all.', '2 changes (1 rename), 16 ha in all.', '1 rename.'"""
+def summary_line(count, renamed, moved_ha, named=0):
+    """'3 changes, 16 ha in all.', '2 changes (1 rename), 16 ha in all.', '1 rename.', and with
+    units the two source files name differently: '2 units named differently in the two source
+    files.', '3 changes (1 rename; 2 units named differently in the two source files).'"""
+    spelt = f"{named:,} unit{'s' if named != 1 else ''} named differently in the two source files"
+    if named and named == count:
+        return spelt + '.'
     if renamed and renamed == count:
         return f"{count:,} rename{'s' if count != 1 else ''}."
     text = f"{count:,} change{'s' if count != 1 else ''}"
-    if renamed:
-        text += f" ({renamed:,} rename{'s' if renamed != 1 else ''})"
+    notes = ([f"{renamed:,} rename{'s' if renamed != 1 else ''}"] if renamed else []) + ([spelt] if named else [])
+    if notes:
+        text += f" ({'; '.join(notes)})"
     return text + (f", {fmt_ha(moved_ha)} in all" if moved_ha else '') + '.'
 
 
@@ -1147,13 +1209,14 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
             'id': cid, 'type': c['type'], 'from': c['from'] or None, 'to': c['to'] or None,
             'ha': round(c['ha'], 1), 'bbox': [round(v, 5) for v in g.bounds],
             'point': [round(p.x, 5), round(p.y, 5)], 'text': describe(c, c['ha']),
-            **({'fromNames': c['fromNames'], 'toNames': c['toNames']} if c.get('fromNames') else {})
+            **({'fromNames': c['fromNames'], 'toNames': c['toNames']} if c.get('fromNames') else {}),
+            **({'fromSource': c['fromSource'], 'toSource': c['toSource']} if c['type'] == 'naming' else {})
         })
-        if c['type'] == 'renamed':
+        if c['type'] in ('renamed', 'naming'):
             # The renamed unit itself, outlined lightly: its land did not change hands.
             # Its boundary as lines: an outline is all that is drawn, and rounding a simplified
             # polygon can fail on an invalid one (eds-roi-1970__eds-1971).
-            features.append(feature(round_coords(shapely.boundary(g)), {'role': 'renamed', 'changeId': cid, 'type': 'renamed'}))
+            features.append(feature(round_coords(shapely.boundary(g)), {'role': 'renamed', 'changeId': cid, 'type': c['type']}))
         elif not reorganisation:
             features.append(feature(round_coords(g), {'role': 'area', 'changeId': cid, 'type': c['type']}))
     for role, group in (('added', w_added), ('removed', w_removed)):
@@ -1166,8 +1229,9 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
     count = len(items) + truncated
     if count:
         kind = 'changes'
-        moved = sum(i['ha'] for i in items if i['type'] != 'renamed')
-        text = summary_line(count, len(renames), moved)
+        moved = sum(i['ha'] for i in items if i['type'] not in ('renamed', 'naming'))
+        named = sum(1 for r in renames if r['type'] == 'naming')
+        text = summary_line(count, len(renames) - named, moved, named)
         if reorganisation:
             text += (f' A reorganisation: {changed_m2 / compared_m2:.0%} of the area changed hands, so the new '
                      'and former lines are drawn rather than every area.')
@@ -1189,8 +1253,11 @@ def build_output(pair, changes, renames, lines, mean_shift_m, compared, compared
     summary = {'kind': kind, 'count': count, 'text': text, 'meanShiftM': round(mean_shift_m, 1),
                'redrawn': bool(redrawn), 'reorganisation': bool(reorganisation),
                'compared': {'from': compared[0], 'to': compared[1]}}
-    if renames:
-        summary['renamed'] = len(renames)
+    named = sum(1 for r in renames if r['type'] == 'naming')
+    if len(renames) - named:
+        summary['renamed'] = len(renames) - named
+    if named:
+        summary['named'] = named
     if label_variants:
         # Different labels found not to be renames, by reason (rename_verdict).
         summary['labelVariants'] = dict(sorted(label_variants.items()))
@@ -1352,7 +1419,7 @@ def main():
             'fromSources': sorted({s for s, _ in p['fromSources']}),
             'toSources': sorted({s for s, _ in p['toSources']}),
         }
-        for key in ('renamed', 'labelVariants'):
+        for key in ('renamed', 'named', 'labelVariants'):
             if summary.get(key):
                 entry[key] = summary[key]
         if p.get('changeNote'):
