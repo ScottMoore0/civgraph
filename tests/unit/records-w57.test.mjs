@@ -62,7 +62,8 @@ test('W57R-06 John Kyle is one record, the 1924 Victoria ward candidate is Jack 
   assert.equal(redirect.get('141519'), '102198');
   assert.ok(!persons.has(117283) && !persons.has(141519));
   assert.deepEqual([persons.get(41035)?.firstYear, persons.get(41035)?.lastYear, persons.get(41035)?.candidacies], [2011, 2019, 5]);
-  assert.deepEqual([persons.get(102198)?.firstYear, persons.get(102198)?.lastYear, persons.get(102198)?.candidacies], [1924, 1955, 14]);
+  // 15 since w58-records (17 Dec 2026) gave him the Belfast Central candidacy of 1953, which 99944 held.
+  assert.deepEqual([persons.get(102198)?.firstYear, persons.get(102198)?.lastYear, persons.get(102198)?.candidacies], [1924, 1955, 15]);
 });
 
 test('W57R-07 Jack Beattie MP (died 1960) is not merged with 99944, the UUP candidate of the 1996 Forum election', () => {

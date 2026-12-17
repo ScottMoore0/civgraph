@@ -202,16 +202,16 @@ test('the persons step checks lost redirects against the merge log before and af
 // kept that id, and 146434 vanished with no merge-log row; the persons step said OK and only records:check,
 // a full records build later, caught it. And George Proctor's 140907 was merged into 140906 by the merge
 // pass (SAME-SEAT-SEQUENCE, after a label fill gave both rows one party): name, seat and party alone.
-function retired(t, { before, after, published, confirmed = [], log = [] }) {
+function retired(t, { before, after, published, confirmed = [], log = [], paged = [] }) {
   const python = process.env.CIVGRAPH_PYTHON || 'python';
   const code = [
     'import json, sys',
     "sys.path.insert(0, 'scripts/ingest/persons')",
     'import published_person_ids as m',
     'a = json.loads(sys.argv[1])',
-    "print(json.dumps(m.retired(a['before'], a['after'], a['published'], a['confirmed'], a['log'])))",
+    "print(json.dumps(m.retired(a['before'], a['after'], a['published'], a['confirmed'], a['log'], a['paged'])))",
   ].join('\n');
-  const res = spawnSync(python, ['-c', code, JSON.stringify({ before, after, published, confirmed, log })], { encoding: 'utf8', cwd: REPO });
+  const res = spawnSync(python, ['-c', code, JSON.stringify({ before, after, published, confirmed, log, paged })], { encoding: 'utf8', cwd: REPO });
   if (res.error) {
     t.skip(`no python (${res.error.message})`);
     return null;
@@ -410,9 +410,49 @@ test('the snapshot a failed gate leaves is kept for the next re-stamp, and repla
 
 test('the persons step checks retired published persons and stops on their messages', () => {
   const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
-  assert.match(src, /fails \+= retired\(before, after, ids, _rows\(os\.path\.join\(pers, 'person_id_confirmed_merges\.csv'\)\),\s+_rows\(os\.path\.join\(pers, 'person_id_merges\.csv'\)\)\)/);
+  assert.match(src, /fails \+= retired\(before, after, ids, _rows\(os\.path\.join\(pers, 'person_id_confirmed_merges\.csv'\)\),\s+_rows\(os\.path\.join\(pers, 'person_id_merges\.csv'\)\), person_id_issued\.forum_person_ids\(repo\)\)/);
   const audit = readFileSync(new URL('scripts/ingest/persons/audit_person_ids.py', REPO), 'utf8');
   assert.match(audit, /PUBLISHED PERSON RETIRED WITH NO REDIRECT/);
   assert.match(audit, /PUBLISHED PERSON MERGED WITHOUT A CONFIRMED MERGE/);
   assert.match(audit, /published_person_ids\.gate_passed\(REPO\)/);
+});
+
+// Jack Beattie, 99944 (w58-records, owner approval of 17 Dec 2026): the UUP's Strangford candidate of the 1996
+// Forum election also held the Belfast Central candidacy of 1953, which is Jack Beattie MP's (102198). With that
+// row declared his, the registry holds no 99944, but the Forum row still carries the number and its page stays:
+// an id a Forum list carries is not retired.
+test('Beattie: a published id the registry no longer holds but a Forum list still carries is not retired', (t) => {
+  const before = { entities: [
+    council(99944, 'Jack Beattie', ['5466601'], { firstYear: 1953, lastYear: 1953, bodies: ['parliament-of-northern-ireland'] }),
+    council(102198, 'John Beattie', ['8705090'], { firstYear: 1924, lastYear: 1955, bodies: ['parliament-of-northern-ireland'] }),
+  ] };
+  const after = { entities: [
+    council(102198, 'John Beattie', ['8705090', '5466601'], { firstYear: 1924, lastYear: 1955, candidacies: 15, bodies: ['parliament-of-northern-ireland'] }),
+  ] };
+  const lines = retired(t, { before, after, published: ['99944', '102198'] });
+  if (lines === null) return;
+  assert.equal(lines.length, 1, 'with no Forum row the id is retired');
+  assert.deepEqual(retired(t, { before, after, published: ['99944', '102198'], paged: [99944] }), []);
+  const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
+  assert.match(src, /person_id_issued\.forum_person_ids\(repo\)\)/);
+});
+
+test('forum_person_ids reads the ids the Forum lists carry once the fixes are applied', (t) => {
+  const python = process.env.CIVGRAPH_PYTHON || 'python';
+  const code = [
+    'import json, sys',
+    "sys.path.insert(0, 'scripts/ingest/persons')",
+    'import person_id_issued as m',
+    's = m.forum_person_ids(".")',
+    'print(json.dumps([99944 in s, 87988 in s, 179001 in s, 61773 in s, 112880 in s]))',
+  ].join('\n');
+  const res = spawnSync(python, ['-c', code], { encoding: 'utf8', cwd: REPO });
+  if (res.error) {
+    t.skip(`no python (${res.error.message})`);
+    return;
+  }
+  assert.equal(res.status, 0, res.stderr);
+  // 99944 stays the Strangford candidate's; the fixes give William Clements 179001 in place of 87988 (the Earl of
+  // Leitrim) and John White the UDP's 112880 in place of 61773 (the Donegal TD).
+  assert.deepEqual(JSON.parse(res.stdout), [true, false, true, false, true]);
 });

@@ -249,15 +249,18 @@ def _redirects(confirmed_rows, log_rows):
     return out
 
 
-def retired(before, after, published_ids, confirmed_rows, log_rows):
+def retired(before, after, published_ids, confirmed_rows, log_rows, still_paged=()):
     """One line per published id that was a person before the re-stamp and is no person after it, and does
     not redirect through approved merges: pairs of person_id_confirmed_merges.csv and merge-log rows of
     APPROVED_LOG_CLASSES (see the module docstring).
 
     before, after: the registry documents before and after the re-stamp. published_ids: the ledger's ids.
     confirmed_rows, log_rows: the rows of person_id_confirmed_merges.csv and person_id_merges.csv after it.
+    still_paged: ids that keep a person page outside the registry (the ids the 1996 Forum lists carry,
+    person_id_issued.forum_person_ids): such an id is not retired, its address still answers.
     """
     was, now = _persons(before), _persons(after)
+    paged = {person_id_issued._candidate_id(i) for i in still_paged or ()}
     steps = _redirects(confirmed_rows, log_rows)
     absorbed_after = _absorbed(after)
     holders = None
@@ -275,7 +278,7 @@ def retired(before, after, published_ids, confirmed_rows, log_rows):
     out = []
     for raw in published_ids:
         pid = person_id_issued._candidate_id(raw)
-        if not pid or pid not in was or pid in now:
+        if not pid or pid not in was or pid in now or pid in paged:
             continue
         at, seen, path = pid, set(), []
         while at not in now and at not in seen and at in steps:
@@ -388,7 +391,7 @@ def check_files(repo):
     fails += lost_redirects(before, after, ids, _rows(os.path.join(snap, 'person_id_merges.before.csv')),
                             _rows(os.path.join(pers, 'person_id_merges.csv')), kept_apart.load())
     fails += retired(before, after, ids, _rows(os.path.join(pers, 'person_id_confirmed_merges.csv')),
-                     _rows(os.path.join(pers, 'person_id_merges.csv')))
+                     _rows(os.path.join(pers, 'person_id_merges.csv')), person_id_issued.forum_person_ids(repo))
     fails += unlogged
     persons_after = _persons(after)
     return fails, sum(1 for i in ids if person_id_issued._candidate_id(i) in persons_after), None
