@@ -261,6 +261,9 @@ test.describe('the menus on a phone', () => {
       for (const [width, height] of Object.entries(most)) {
         await page.setViewportSize({ width: Number(width), height: 812 });
         await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${width} wide` }).toBe(Number(width));
+        // What is painted: the strip lays itself out for a new width in its ResizeObserver, which runs
+        // in the next frame before the paint; read before that frame, it still has the last width's layout.
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         await expect.poll(() => keys(page).then(({ cut, stale }) => ({ cut, stale })), { message: `${width} wide` }).toEqual({ cut: [0], stale: 0 });
         const now = await controls(page);
         expect(now, `${width} wide`).toMatchObject({ covered: [], cut: [] });
