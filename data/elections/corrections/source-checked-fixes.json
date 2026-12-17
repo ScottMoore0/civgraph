@@ -88,7 +88,8 @@
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
     "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers).",
-    "w58-persons-polled-2026-12-17": "The number of people who voted at Irish contests of 1806-1829 (the return of 1829, H.C. 1829 (208), xxii, 1) and at the general election of January 1835 (the return of 1836, H.C. 1836 (227), xliii, 469), shown as the total poll, read from the page images. A figure is added only where it fits the votes Civgraph holds: in a one-seat contest at least the votes cast, in a two-seat one between half the votes and all of them. Left out, and listed in the stream report: figures the return prints as a sum of votes, the Limerick tables of 1817 and 1818 that disagree with each other, Cork city 1826 (printed 1,998, its classes 1,989), and contests where the figure does not fit the votes or electorate held. Owner approval of 17 Dec 2026 (stream w58-papers)."
+    "w58-persons-polled-2026-12-17": "The number of people who voted at Irish contests of 1806-1829 (the return of 1829, H.C. 1829 (208), xxii, 1) and at the general election of January 1835 (the return of 1836, H.C. 1836 (227), xliii, 469), shown as the total poll, read from the page images. A figure is added only where it fits the votes Civgraph holds: in a one-seat contest at least the votes cast, in a two-seat one between half the votes and all of them. Left out, and listed in the stream report: figures the return prints as a sum of votes, the Limerick tables of 1817 and 1818 that disagree with each other, Cork city 1826 (printed 1,998, its classes 1,989), and contests where the figure does not fit the votes or electorate held. Owner approval of 17 Dec 2026 (stream w58-papers).",
+    "w58-return-1829-votes-2026-12-17": "Candidates' votes that the return of contested elections since 1805 (H.C. 1829 (208), xxii, 1) prints differently from Civgraph, read from the page images. Civgraph's figures (Walker, the History of Parliament) are kept; the return's are given in a source note with its page, since the return has misprints of its own. Owner approval of 17 Dec 2026 (stream w58-papers)."
   },
   "records": [
     {
@@ -458717,7 +458718,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "5374"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 20) prints other votes: Pole 3,269 (shown: Rt Hon. William Wellesley-Pole, 3,274); Parnell 2,898 (shown: Sir Henry Brooke Parnell, bt, 2,900); Coote 2,428 (shown: Sir Charles Henry Coote, bt, 2,418). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -458816,7 +458821,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "4706"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 5) prints other votes: Maxwell 2,751 (shown: Henry Maxwell, 2,854); Saunderson 2,676 (shown: Alexander Saunderson, 2,673); Southwell 1,944 (shown: Robert Henry Southwell, 1,917); Coote 1,877 (shown: Charles Coote, 1,901). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -458880,7 +458889,20 @@
           "path": "electorateSource",
           "value": ""
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "additionalSources": [
+        {
+          "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 13",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1244488-1001",
+          "kind": "official",
+          "accessed": "2026-12-16"
+        }
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 13) prints other votes: Daly 6,106 (shown: James Daly, 6,206); Lambert 3,901 (shown: James Staunton Lambert, 3,635); Martin 3,450 (shown: Richard Martin, 3,719); Kirwan 78 (shown: John Kirwan, 81). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-voters-not-electors-2026-12-17",
@@ -459435,7 +459457,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "3040"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 5) prints other votes: Fitzgerald 983 (shown: Rt Hon. William Vesey-Fitzgerald, 982). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -459492,7 +459518,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "1400"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 6) prints other votes: Longfield 796 (shown: Col. Mountifort Longfield, 918); Hutchinson 551 (shown: Hon. Christopher Hely-Hutchinson, 639); Colthurst 571 (shown: Sir Nicholas Conway Colthurst, bt, 669). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -459511,7 +459541,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "2037"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 7) prints other votes: Hutchinson 1,242 (shown: Hon. Christopher Hely-Hutchinson, 1,303); Colthurst 1,180 (shown: Sir Nicholas Conway Colthurst, bt, 1,080); Callaghan 752 (shown: Gerrard Callaghan, 759). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -459701,7 +459735,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "1502"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 10) prints other votes: Hamilton 1,146 (shown: Hans Hamilton, 1,095); Talbot 815 (shown: Col. Richard Wogan Talbot, 751); White 757 (shown: Col. Thomas White, 705). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -459796,7 +459834,11 @@
           "path": "Constituency.countInfo.Total_Poll",
           "value": "4033"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w58-return-1829-votes-2026-12-17"
+      ],
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 20) prints other votes: Dunne 1,014 (shown: Lt-Gen. Edward Dunne, 1,022). The figures shown are kept; the return has misprints of its own."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -460329,6 +460371,216 @@
           "value": "92"
         }
       ]
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-fermanagh.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 12",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 12) prints other votes: Henry Brooke 613 (shown: Henry Brooke, 623); R. Brooke 418 (shown: Richard Brooke, 413). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-leitrim.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Clements 795 (shown: Henry John Clements, 759). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Monsell 224 (shown: William Thomas Monsell, 225). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-londonderry.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 17",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 17) prints other votes: Ponsonby 979 (shown: Hon. William Ponsonby, 978); Lyle 601 (shown: Samuel Lyle, 608). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-waterford.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 22",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 22) prints other votes: Lee 297 (shown: Edward Lee, 285). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1817-07-25/limerick-city.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 16) prints other votes: Vereker 516 (shown: Hon. John Prendergast Vereker, 412); Tuthill 169 (shown: John Tuthill, 268). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/county-galway.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 13",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 13) prints other votes: D. B. Daly 2,523 (shown: Rt Hon. Denis Bowes Daly, 2,766); James Daly 4,898 (shown: James Daly, 5,293); Martin 2,782 (shown: Richard Martin, 2,946). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/county-limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Quin 1,721 (shown: Hon. Windham Henry Wyndham-Quin, 1,724). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 16",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 16) prints other votes: Vereker 626 (shown: Hon. John Prendergast Vereker, 601); Rice 293 (shown: Thomas Spring Rice, 306). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1820-03-06/county-limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Fitzgibbon 4,186 (shown: Col. Hon. Richard Hobart Fitzgibbon, 4,195); Standish O'Grady 3,344 (shown: Capt. Standish O'Grady, 3,337); Hunt 2,928 (shown: Sir Audrey de Vere Hunt, 2,921); Walter O'Grady 1,921 (shown: Walter O'Grady, 1,918). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-kilkenny.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 14",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 14) prints other votes: Clarke 772 (shown: Hon. Charles Harward Butler Clarke, 785); Ponsonby 575 (shown: Viscount Duncannon (John William Ponsonby), 568); Pierce Butler 328 (shown: Lt Col. Hon. Pierce Butler, 325). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-limerick.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 15",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 15) prints other votes: Fitzgibbon 4,539 (shown: Col. Hon. Richard Hobart Fitzgibbon, 4,524); Lloyd 3,054 (shown: Thomas Lloyd, 3,058); O'Grady 2,462 (shown: Capt. Standish O'Grady, 2,468). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/county-louth.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 18",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 18) prints other votes: Dawson 860 (shown: Alexander Dawson, 862); Foster 571 (shown: John Leslie Foster, 552); Fortescue 556 (shown: Matthew Fortescue, 547). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/monaghan.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 19",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 19) prints other votes: Shirley 1,851 (shown: Evelyn John Shirley, 1,889); Westenra 1,569 (shown: Hon. Henry Robert Westenra, 1,502); Leslie 1,237 (shown: Charles Powell Leslie, 1,240); Tyler 171 (shown: Walter Taylor, 170). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
+    },
+    {
+      "batch": "w58-return-1829-votes-2026-12-17",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-06-07/tipperary.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 21",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-16"
+      },
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 21) prints other votes: Roe 536 (shown: James Roe, 660). The figures shown are kept; the return has misprints of its own.",
+      "category": "source-check",
+      "operations": []
     }
   ]
 }
