@@ -41,6 +41,14 @@ test('only an area whose id clashes or is missing gets a new id', () => {
   assert.throws(() => areaIds([{ id: 1, name: 'A' }, { id: 1, name: '7' }]), /No area id/);
 });
 
+test('a map with no id at all numbers its areas by row, so two of one name stay two', () => {
+  assert.deepEqual(areaIds([
+    { id: null, name: 'RATHCOONEY', code: 0 },
+    { id: null, name: "St. MARY'S", code: 1 },
+    { id: null, name: 'RATHCOONEY', code: 2 }
+  ]), ['0-rathcooney', '1-st-mary-s', '2-rathcooney']);
+});
+
 test('the county map knows each county by its name, and still answers to the old number', () => {
   const layer = render.layers.find((/** @type {{ id: string }} */ l) => l.id === 'counties-ireland-vector');
   assert.equal(layer.promoteId, 'COUNTY');

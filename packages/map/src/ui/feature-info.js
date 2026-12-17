@@ -294,10 +294,11 @@ export class FeatureInfoMethods {
             } else if (statistic.denominatorText || statistic.denominatorLabel) {
                 rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">Share of</span><span class="feature-info__metric-value" data-census-denominator>${esc(statistic.denominatorText ? `${statistic.denominatorText} ${statistic.denominatorLabel || ''}` : statistic.denominatorLabel)}</span></div>`);
             }
-            for (const item of statistic.other || []) {
-                rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.text)}</span></div>`);
-            }
         }
+        for (const item of statistic.other || []) {
+            rows.push(`<div class="feature-info__metric"><span class="feature-info__metric-label">${esc(item.label)}</span><span class="feature-info__metric-value">${esc(item.text)}</span></div>`);
+        }
+        const why = statistic.missing && statistic.noFigureNote ? `<p class="feature-info__statistic-source" data-census-no-figure>${esc(statistic.noFigureNote)}</p>` : '';
         const sourceText = statistic.sourceTitle ? esc(statistic.sourceTitle) : '';
         const source = statistic.sourceUrl && sourceText
             ? `<a href="${esc(statistic.sourceUrl)}" target="_blank" rel="noopener">${sourceText}</a>`
@@ -310,7 +311,7 @@ export class FeatureInfoMethods {
                 ? `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source}, ${licence}</p>`
                 : `<p class="feature-info__statistic-source" data-i18n-phrase>Source: ${source || licence}</p>`)
             : '';
-        return `<div class="feature-info__metrics feature-info__statistic" data-census-statistic="${esc(statistic.entryId)}">${rows.join('')}</div>${cite}`;
+        return `<div class="feature-info__metrics feature-info__statistic" data-census-statistic="${esc(statistic.entryId)}">${rows.join('')}</div>${why}${cite}`;
     }
 
     /**

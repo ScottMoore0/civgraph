@@ -73,6 +73,11 @@ issues in day-to-day lives), new on the portal on 10 Dec 2026, and INDHLEFEQ and
 confidence intervals; none of the 208 figures held before changed. The files are under
 `data/nisra-portal/cleaned/2026-12-16/` and `data/nisra-portal/revisions/2026-12-16/`.
 
+`nisra-portal-retake-2026-12-17.csv` is a third batch: the claimant count tables CCMLGD, CCMSOA
+and CCMAA, revised on the portal on 15 Dec 2026 and fetched on 16 Dec 2026. Compared with the
+copies of 9 Dec 2026, November 2026 is added and 291 figures changed, all of October 2026. The
+files are under `data/nisra-portal/cleaned/2026-12-17/` and `data/nisra-portal/revisions/2026-12-17/`.
+
 ### Wrong figures in three held copies
 
 The farm census tables as held from 16 Jul 2026 give Area farmed, Crops and Grass

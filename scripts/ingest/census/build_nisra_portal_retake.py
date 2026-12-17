@@ -37,7 +37,15 @@ emit-nisra-portal-table-records.mjs reads. The same guards apply, with the publi
 
   python -P scripts/ingest/census/build_nisra_portal_retake.py --batch 2026-12-16 WMMEQ,WMMLGD,INDHLEFEQ,INDHLEMEQ \\
       COLLECTION9 COLLECTION REFETCH HELD OUT
+
+HELD may be a later batch's cleaned tables: each earlier copy's address is the one in HELD's own manifest.json.
+--taken gives the day the tables were fetched where it is not the date in the new keys, --held-from the date of
+the held copies in words. The claimant count tables (w57-census, fetched on 16 Dec 2026, after that day's batch):
+
+  python -P scripts/ingest/census/build_nisra_portal_retake.py --batch 2026-12-17 CCMLGD,CCMSOA,CCMAA \\
+      --taken 2026-12-16 --held-from "9 Dec 2026" COLLECTION9 COLLECTION REFETCH HELD OUT
 """
+import argparse
 import csv
 import gzip
 import hashlib
@@ -60,7 +68,6 @@ OUT_CATALOGUE = 'data/catalogues'
 PORTAL_LIST = 'data/catalogues/nisra-portal-2026-12-09.csv'
 CHECKS = os.path.join(HERE, 'nisra-portal-checks.json')
 R2 = 'https://data.civgraph.net/'
-EARLIER = 'data/nisra-portal/cleaned/'
 SOURCE = 'https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/{}/CSV/1.0/en'
 LICENCE = 'Open Government Licence v3.0'
 NI = 'N92000002'
@@ -229,10 +236,17 @@ def extent(path, rows, meta):
 
 
 def main():
-    args, only, date = sys.argv[1:], None, DATE
-    if args[0] == '--batch':
-        date, only = args[1], args[2].split(',')
-        args = [None, *args[3:]]
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--batch', nargs=2, metavar=('DATE', 'CODES'))
+    parser.add_argument('--taken')
+    parser.add_argument('--held-from', default='16 Jul 2026')
+    parser.add_argument('paths', nargs='+')
+    options = parser.parse_args()
+    args, only, date = options.paths, None, DATE
+    if options.batch:
+        date, only = options.batch[0], options.batch[1].split(',')
+        args = [None, *args]
+    taken = options.taken or date
     cleaned_at, refetched_at = f'data/nisra-portal/cleaned/{date}/', f'data/nisra-portal/revisions/{date}/'
     manifest, collection9, collection_now, refetch, held, out = args[:6]
     before, now = collection(collection9), collection(collection_now)
@@ -243,7 +257,8 @@ def main():
     with open(CHECKS, encoding='utf-8') as stream:
         figures = [f for f in json.load(stream)['figures'] if f.get('batch', DATE) == date]
     with open(os.path.join(held, 'manifest.json'), encoding='utf-8') as stream:
-        held_titles = {t['code']: t['label'] for t in json.load(stream)['tables']}
+        held_tables = json.load(stream)['tables']
+    held_titles, held_urls = ({t['code']: t[field] for t in held_tables} for field in ('label', 'url'))
 
     cleaned, metas, used = {}, {}, {}
     for r in wanted:
@@ -253,7 +268,7 @@ def main():
             path = os.path.join(refetch, f'{code}.csv')
             if not os.path.exists(path):
                 sys.exit(f'FAIL: {code} was updated on the portal on {now[code]["updated"][:10]}; fetch it again into {refetch}')
-            used[code] = {'path': path, 'taken': date, 'mirror': R2 + refetched_at + f'{code}.csv', 'updated': now[code]['updated']}
+            used[code] = {'path': path, 'taken': taken, 'mirror': R2 + refetched_at + f'{code}.csv', 'updated': now[code]['updated']}
         else:
             used[code] = {'path': copies[code]['local_path'], 'taken': '2026-12-09', 'mirror': R2 + copies[code]['r2_key'], 'updated': before[code]['updated']}
         cleaned[code], metas[code] = clean(used[code]['path'])
@@ -280,7 +295,7 @@ def main():
         with open(os.path.join(out, key), 'wb') as stream:
             stream.write(data)
         keys.append((key, len(data), hashlib.sha256(data).hexdigest(), 'application/gzip'))
-        if use['taken'] == date:
+        if use['taken'] == taken:
             raw_key = refetched_at + f'{code}.csv'
             shutil.copyfile(use['path'], os.path.join(out, raw_key))
             with open(use['path'], 'rb') as stream:
@@ -296,7 +311,7 @@ def main():
         if r['status'] == 'updated':
             found = compare(read_held(os.path.join(held, f'{code}.csv.gz')), rows)
             changed = found['periods_changed']
-            row.update({'earlier_copy': R2 + EARLIER + f'{code}.csv.gz', 'cells_compared': found['cells_compared'],
+            row.update({'earlier_copy': held_urls[code], 'cells_compared': found['cells_compared'],
                         'figures_changed': found['figures_changed'],
                         'rescaled': '; '.join(f"{n} held figures 10^{f} times NISRA's in {p[0]}" + (f' to {p[-1]}' if len(p) > 1 else '')
                                               for f, (n, p) in found['rescaled_blocks'].items()),
@@ -313,7 +328,7 @@ def main():
             row.update(extent(use['path'], rows, metas[code]))
         table_rows.append(row)
 
-    manifest_out = {'about': 'NISRA Data Portal (PxStat) tables revised since the copies of 16 Jul 2026 or new since then, ' + (f'taken on {date} ' if only else 'taken on 9 or 15 Dec 2026 ') +
+    manifest_out = {'about': 'NISRA Data Portal (PxStat) tables revised since the copies of ' + options.held_from + ' or new since then, ' + (f'taken on {taken} ' if only else 'taken on 9 or 15 Dec 2026 ') +
                              'and cleaned to the tidy schema of data/nisra-portal/cleaned/ (Geography, Time, dims, Statistic, Unit, Value).',
                     'schema': 'https://civgraph.net/agent/schema-contract.md', 'source': 'https://data.nisra.gov.uk/', 'licence': LICENCE,
                     'count': len(manifest_tables), 'tables': manifest_tables}
@@ -332,13 +347,14 @@ def main():
     index_path = os.path.join(OUT_CATALOGUE, 'nisra-files-index.json')
     with open(index_path, encoding='utf-8') as stream:
         index = json.load(stream)
-    what = (f"{len(revised)} more portal tables revised since the copies of 16 Jul 2026 and {len(table_rows) - len(revised)} more new ones, " if only
+    added = f' and {len(table_rows) - len(revised)} more new ones' if len(table_rows) > len(revised) else ''
+    what = (f'{len(revised)} more portal tables revised since the copies of {options.held_from}{added}, ' if only
             else 'The 58 portal tables revised since the copies of 16 Jul 2026 and the 200 new ones, ')
     index[f"retaken_{date.replace('-', '_')}"] = {
         'about': what + 'cleaned like the held tables, '
                  'each on R2 under a new key; earlier copies unchanged. Crown copyright, Open Government Licence v3.0.',
         'tables': len(table_rows), 'revised': len(revised), 'new': len(table_rows) - len(revised),
-        f"taken_again_{date.replace('-', '_')}": sum(1 for t in table_rows if t['taken'] == date),
+        f"taken_again_{taken.replace('-', '_')}": sum(1 for t in table_rows if t['taken'] == taken),
         'list': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{date}.csv',
         'large_changes': f'https://civgraph.net/data/catalogues/nisra-portal-retake-{date}-large.csv',
         'manifest': R2 + cleaned_at + 'manifest.json',
@@ -347,7 +363,7 @@ def main():
     with open(index_path, 'w', encoding='utf-8', newline='\n') as stream:
         stream.write(json.dumps(index, indent=1, ensure_ascii=False) + '\n')
     print(f"{len(table_rows)} tables cleaned ({len(revised)} revised, {len(table_rows) - len(revised)} new; "
-          f"{sum(1 for t in table_rows if t['taken'] == date)} taken again on {date}); "
+          f"{sum(1 for t in table_rows if t['taken'] == taken)} taken again on {taken}); "
           f"{sum(int(t['figures_changed'] or 0) for t in revised)} figures changed, {sum(1 for t in revised if t['rescaled'])} tables rescaled, "
           f"{len(large_rows)} large changes; {len(figures)} published figures held; {len(keys)} new R2 keys")
 

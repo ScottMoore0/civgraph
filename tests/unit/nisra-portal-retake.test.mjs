@@ -94,7 +94,7 @@ test('the farm census hectares are held to the figures NISRA publishes', (t) => 
   const checks = JSON.parse(readFileSync(path.join(DIR, 'nisra-portal-checks.json'), 'utf8')).figures;
   const ni2015 = checks.find((/** @type {{ table: string, area: string, period: string }} */ f) => f.table === 'FCLGD' && f.area === 'N92000002' && f.period === '2015');
   assert.equal(ni2015?.value, '997747.9', 'NISRA: Northern Ireland, area farmed in 2015, 997,747.9 hectares');
-  assert.deepEqual([...new Set(checks.map((/** @type {{ table: string }} */ f) => f.table))].sort(), ['FCDEA', 'FCLGD', 'FCWARD', 'INDHLEFEQ', 'INDHLEMEQ', 'WMMEQ', 'WMMLGD']);
+  assert.deepEqual([...new Set(checks.map((/** @type {{ table: string }} */ f) => f.table))].sort(), ['CCMAA', 'CCMLGD', 'CCMSOA', 'FCDEA', 'FCLGD', 'FCWARD', 'INDHLEFEQ', 'INDHLEMEQ', 'WMMEQ', 'WMMLGD']);
   const out = py(t, `
 from build_nisra_portal_retake import check_known
 figures = json.load(open(${JSON.stringify(path.join(DIR, 'nisra-portal-checks.json'))}, encoding='utf-8'))['figures']
@@ -147,4 +147,15 @@ test('the batch of 16 Dec 2026: two new tables, two revised with no held figure 
     ['WMMEQ', 'new', '', '', ''], ['WMMLGD', 'new', '', '', ''],
     ['INDHLEFEQ', 'updated', '104', '0', '2023-25'], ['INDHLEMEQ', 'updated', '104', '0', '2023-25']]);
   for (const r of rows) assert.equal(r.cleaned, `https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-16/${r.code}.csv.gz`);
+});
+
+test('the batch of 17 Dec 2026: the claimant count tables against the copies of 9 Dec 2026, only October 2026 changed', () => {
+  const rows = parseCsv(readFileSync(path.join(ROOT, 'data/catalogues/nisra-portal-retake-2026-12-17.csv'), 'utf8'));
+  assert.deepEqual(rows.map((r) => [r.code, r.taken, r.figures_changed, r.periods_changed, r.periods_added, r.cells_gone]), [
+    ['CCMAA', '2026-12-16', '31', '2026M10', '2026M11', '0'], ['CCMLGD', '2026-12-16', '17', '2026M10', '2026M11', '0'],
+    ['CCMSOA', '2026-12-16', '243', '2026M10', '2026M11', '0']]);
+  for (const r of rows) {
+    assert.equal(r.cleaned, `https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-17/${r.code}.csv.gz`);
+    assert.equal(r.earlier_copy, `https://data.civgraph.net/data/nisra-portal/cleaned/2026-12-15/${r.code}.csv.gz`);
+  }
 });
