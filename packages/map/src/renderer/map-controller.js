@@ -2565,12 +2565,17 @@ export class TestMapLibreController {
         clearHover();
         return;
       }
-      const sourceLoaded = typeof this.map.isSourceLoaded === 'function' ? this.map.isSourceLoaded(sourceId) : this.map.areTilesLoaded();
-      if (this.map.isMoving() || !sourceLoaded) {
+      if (this.map.isMoving()) {
         clearHover();
         return;
       }
-      this.setHover(layer, queryAtPoint(event.point)[0]);
+      // Every layer runs this on every move. A layer with nothing under the pointer (or its tiles
+      // still loading) takes away only its own highlight: on a map made of several layers (one per
+      // province) it used to clear the area another layer had just lit, so only the last layer lit.
+      const sourceLoaded = typeof this.map.isSourceLoaded === 'function' ? this.map.isSourceLoaded(sourceId) : this.map.areTilesLoaded();
+      const feature = sourceLoaded ? queryAtPoint(event.point)[0] : undefined;
+      if (feature) this.setHover(layer, feature);
+      else if (this.hovered?.layerId === layer.id) clearHover();
     };
     const onMouseMove = (/** @type {MapMouseEvent} */ event) => {
       const original = event.originalEvent;
