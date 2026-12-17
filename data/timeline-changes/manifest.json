@@ -5986,18 +5986,21 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1931__eds-roi-1936.json",
    "bytes": 18905,
-   "signature": "54de91791693c865",
+   "signature": "c379ad22119ddecf",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1931-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1936-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
-   "renamed": 5
+   "renamed": 5,
+   "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
    "id": "eds-roi-1936__eds-roi-1941",
@@ -6014,17 +6017,20 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1936__eds-roi-1941.json",
    "bytes": 298,
-   "signature": "342ecaace2ac4429",
+   "signature": "4befedeb3b2e3f20",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1936-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1941-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
-   ]
+   ],
+   "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
    "id": "eds-roi-1941__eds-roi-1942",
@@ -6041,17 +6047,20 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1941__eds-roi-1942.json",
    "bytes": 1058,
-   "signature": "ec86b8b6744fe88c",
+   "signature": "90c1a0c1a43db81f",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1941-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1942-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
-   ]
+   ],
+   "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
    "id": "eds-roi-1942__eds-roi-1943",
@@ -6068,18 +6077,21 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1942__eds-roi-1943.json",
    "bytes": 5856,
-   "signature": "0ffeaf4922d12528",
+   "signature": "a9a4a2af46862811",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1942-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1943-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
-   "renamed": 1
+   "renamed": 1,
+   "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
    "id": "eds-roi-1943__eds-roi-1946",
@@ -6091,15 +6103,16 @@
    "toDate": "1946-07-15",
    "kind": "changes",
    "count": 34,
-   "text": "34 changes (3 renames), 2,037 ha in all. 1,006 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "text": "34 changes (3 renames), 2,037 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1943__eds-roi-1946.json",
-   "bytes": 40833,
-   "signature": "c541ff59549c83e7",
+   "bytes": 40746,
+   "signature": "2d4ee533fee9158d",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1943-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
