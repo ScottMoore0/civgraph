@@ -51,7 +51,7 @@ test('types: the declarations compile and export every core shape', () => {
 test('types: every schema the types are generated from is one a check validates real data against', () => {
   const byRegistry = new Set(Object.values(REGISTRIES).flatMap((r) => [r.schema, ...(r.schemas || [])]));
   // scripts/lib/facts-model.mjs schemaErrors() validates every data/schemas file it names.
-  const facts = new Set(['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours']
+  const facts = new Set(['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength']
     .map((n) => `data/schemas/${n}.schema.json`));
   const unchecked = SCHEMA_SETS.flatMap(([dir]) => readdirSync(path.join(REPO_ROOT, dir))
     .filter((f) => f.endsWith('.schema.json')).map((f) => `${dir}/${f}`))

@@ -97,6 +97,14 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/facts/import_journal_stage5_offices.py', '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}',
         '--records', '{input:recordsDb}', '--report', '{input:journalStage5Report}', '--write'],
     },
+    // The states of the parties the stage-5 articles print (owner's yes of 17 Dec 2026, w58-facts): the
+    // seats each party held in a body on a date, each table taken only after a check against a second
+    // record of the date (the checks are in the importer); the tables left out are in the report.
+    'journal-party-strength': {
+      title: 'Load the checked party-strength tables of the stage-5 journal articles (data/elections/parties/party-strength.json)',
+      argv: ['python', 'scripts/ingest/facts/import_journal_party_strength.py', '--stage5', '{input:journalStage5}',
+        '--catalogue', '{input:irishParliamentCatalogue}', '--report', '{input:journalStage5Report}', '--write'],
+    },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
     'life-references': {

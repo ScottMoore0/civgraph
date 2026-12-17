@@ -1,0 +1,5961 @@
+{
+ "schemaVersion": 1,
+ "description": "The seats each party held in a body on a date, as the yearbooks of Irish Political Studies print them (the stage-5 extraction of the journal articles the owner holds, 12 December 2026; owner's yes of 17 December 2026). Each table is taken only after a check against a second record of the same date, named in check; the tables left out, and why, are in the import report (w58-facts). Facts only, each cited to the article, page and table. Written by scripts/ingest/facts/import_journal_party_strength.py. Schema: data/schemas/party-strength.schema.json.",
+ "snapshots": [
+  {
+   "id": "dail-eireann:2003-09",
+   "body": "dail-eireann",
+   "date": "2003-09",
+   "precision": "month",
+   "total": 166,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fianna Fáil",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 81,
+     "fact": "0790718042000336172#49"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 31,
+     "fact": "0790718042000336172#50"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 21,
+     "fact": "0790718042000336172#51"
+    },
+    {
+     "printedAs": "Progressive Democrats",
+     "kind": "party",
+     "partyId": "progressive-democrats",
+     "seats": 8,
+     "fact": "0790718042000336172#52"
+    },
+    {
+     "printedAs": "Greens",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 6,
+     "fact": "0790718042000336172#53"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "0790718042000336172#54"
+    },
+    {
+     "printedAs": "Socialist Party",
+     "kind": "party",
+     "partyId": "socialist-party",
+     "seats": 1,
+     "fact": "0790718042000336172#55"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 13,
+     "fact": "0790718042000336172#56"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members"
+    ],
+    "how": "The 29th Dáil members data gives the same seats for 1 to 26 September 2003 (Michael Collins left the Fianna Fáil whip on 27 September).",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 29th Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=29&limit=400",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland', Irish Political Studies 20(1) (2005), pp. 25-75",
+     "page": "26",
+     "url": "https://doi.org/10.1080/0790718042000336172",
+     "fact": "0790718042000336172#49",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "dail-eireann:2009-12-31",
+   "body": "dail-eireann",
+   "date": "2009-12-31",
+   "precision": "day",
+   "total": 166,
+   "vacant": 1,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 73,
+     "fact": "07907181003703565#71"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 52,
+     "fact": "07907181003703565#72"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 20,
+     "fact": "07907181003703565#73"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 6,
+     "fact": "07907181003703565#74"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "07907181003703565#75"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 10,
+     "fact": "07907181003703565#76"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members"
+    ],
+    "how": "The 30th Dáil members data gives the same seats on 31 December 2009, with Donegal South-West vacant (the data dates Pat the Cope Gallagher's membership past his election to the European Parliament).",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 30th Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=30&limit=400",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear, 'Republic of Ireland 2009', Irish Political Studies 25(2) (2010), pp. 155-226",
+     "page": "157",
+     "url": "https://doi.org/10.1080/07907181003703565",
+     "fact": "07907181003703565#71",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "dail-eireann:2010-12-31",
+   "body": "dail-eireann",
+   "date": "2010-12-31",
+   "precision": "day",
+   "total": 166,
+   "vacant": 3,
+   "basis": "Fianna Fáil 74 includes the Ceann Comhairle and 3 TDs without the whip.",
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fianna Fáil",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 74,
+     "fact": "07907184.2011.571950#42"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 51,
+     "fact": "07907184.2011.571950#43"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 20,
+     "fact": "07907184.2011.571950#44"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 6,
+     "fact": "07907184.2011.571950#45"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907184.2011.571950#46"
+    },
+    {
+     "printedAs": "Independent PDs",
+     "kind": "independents",
+     "seats": 2,
+     "fact": "07907184.2011.571950#47"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 5,
+     "fact": "07907184.2011.571950#48"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members"
+    ],
+    "how": "The 30th Dáil members data gives Fianna Fáil 71 with the whip; the 3 TDs without it (Devins, Scanlon, Mattie McGrath) make the table's 74. Three seats vacant (Cullen, Lee, McDaid had resigned; the data dates their membership past it). Every other row the same.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 30th Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=30&limit=400",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'Leary, Eimear; Liston, Vanessa, 'Republic of Ireland 2010', Irish Political Studies 26(2) (2011), pp. 137-199",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907184.2011.571950",
+     "fact": "07907184.2011.571950#42",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "dail-eireann:2013-12-31",
+   "body": "dail-eireann",
+   "date": "2013-12-31",
+   "precision": "day",
+   "total": 166,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 70,
+     "fact": "07907184.2014.937908#78"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 34,
+     "fact": "07907184.2014.937908#80"
+    },
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 20,
+     "fact": "07907184.2014.937908#82"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 13,
+     "fact": "07907184.2014.937908#84"
+    },
+    {
+     "printedAs": "United Left",
+     "kind": "party",
+     "seats": 2,
+     "fact": "07907184.2014.937908#86"
+    },
+    {
+     "printedAs": "People Before Profit",
+     "kind": "party",
+     "partyId": "pbp",
+     "seats": 1,
+     "fact": "07907184.2014.937908#88"
+    },
+    {
+     "printedAs": "Socialist Party",
+     "kind": "party",
+     "partyId": "socialist-party",
+     "seats": 1,
+     "fact": "07907184.2014.937908#90"
+    },
+    {
+     "printedAs": "Workers and Unemployed Action Group",
+     "kind": "party",
+     "seats": 1,
+     "fact": "07907184.2014.937908#92"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 24,
+     "fact": "07907184.2014.937908#94"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members"
+    ],
+    "how": "The 31st Dáil members data gives the same seats on 31 December 2013 (its 26 independents are the table's 24 and the United Left's 2, Clare Daly and Joan Collins; Colm Keaveney joined Fianna Fáil on 3 December).",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 31st Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=31&limit=400",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "335",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#78",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "dail-eireann:2017-12-31",
+   "body": "dail-eireann",
+   "date": "2017-12-31",
+   "precision": "day",
+   "total": 158,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 50,
+     "fact": "07907184.2018.1507700#127"
+    },
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 45,
+     "fact": "07907184.2018.1507700#129"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 23,
+     "fact": "07907184.2018.1507700#131"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 19,
+     "fact": "07907184.2018.1507700#133"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 7,
+     "fact": "07907184.2018.1507700#135"
+    },
+    {
+     "printedAs": "Solidarity-People Before Profit",
+     "kind": "party",
+     "partyId": "solidarity-pbp",
+     "seats": 6,
+     "fact": "07907184.2018.1507700#137"
+    },
+    {
+     "printedAs": "Independents 4 Change",
+     "kind": "party",
+     "partyId": "independents-4-change",
+     "seats": 3,
+     "fact": "07907184.2018.1507700#139"
+    },
+    {
+     "printedAs": "Social Democrats",
+     "kind": "party",
+     "partyId": "social-democrats",
+     "seats": 2,
+     "fact": "07907184.2018.1507700#141"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 2,
+     "fact": "07907184.2018.1507700#143"
+    },
+    {
+     "printedAs": "Workers and Unemployed Action",
+     "kind": "party",
+     "seats": 1,
+     "fact": "07907184.2018.1507700#145"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members",
+     "wikipedia"
+    ],
+    "how": "The 32nd Dáil members data gives the same seats on 31 December 2017 by party; its 5 Independents 4 Change are the technical group, of whom 3 were the party (Collins, Daly, Wallace), Wikipedia's 32nd Dáil.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 32nd Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=32&limit=400",
+      "accessed": "2026-12-17"
+     },
+     {
+      "kind": "web",
+      "title": "32nd Dáil (Wikipedia, membership changes)",
+      "url": "https://en.wikipedia.org/wiki/32nd_Dáil",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2017', Irish Political Studies 33(4) (2018), pp. 470-543",
+     "page": "475",
+     "url": "https://doi.org/10.1080/07907184.2018.1507700",
+     "fact": "07907184.2018.1507700#127",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "dail-eireann:2020-12-31",
+   "body": "dail-eireann",
+   "date": "2020-12-31",
+   "precision": "day",
+   "total": 160,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fianna Fáil",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 38,
+     "fact": "07907184.2021.1938360#76"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 37,
+     "fact": "07907184.2021.1938360#77"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 35,
+     "fact": "07907184.2021.1938360#78"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 19,
+     "fact": "07907184.2021.1938360#79"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 12,
+     "fact": "07907184.2021.1938360#80"
+    },
+    {
+     "printedAs": "Social Democrats",
+     "kind": "party",
+     "partyId": "social-democrats",
+     "seats": 6,
+     "fact": "07907184.2021.1938360#81"
+    },
+    {
+     "printedAs": "Labour Party",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 6,
+     "fact": "07907184.2021.1938360#82"
+    },
+    {
+     "printedAs": "Solidarity - People Before Profit",
+     "kind": "party",
+     "partyId": "solidarity-pbp",
+     "seats": 5,
+     "fact": "07907184.2021.1938360#83"
+    },
+    {
+     "printedAs": "Right To Change",
+     "kind": "party",
+     "partyId": "right-to-change",
+     "seats": 1,
+     "fact": "07907184.2021.1938360#84"
+    },
+    {
+     "printedAs": "Aontú",
+     "kind": "party",
+     "partyId": "aontu",
+     "seats": 1,
+     "fact": "07907184.2021.1938360#85"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members"
+    ],
+    "how": "The 33rd Dáil members data gives the same seats on 31 December 2020 (Right to Change is Joan Collins, whom the data files under Independents 4 Change).",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 33rd Dáil and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=dail&house_no=33&limit=400",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Duggan, Alan, 'Republic of Ireland 2020', Irish Political Studies 36(3) (2021), pp. 327-443",
+     "page": "332",
+     "url": "https://doi.org/10.1080/07907184.2021.1938360",
+     "fact": "07907184.2021.1938360#76",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2002-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 18,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "1364298042000232211#26"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "1364298042000232211#27"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "1364298042000232211#28"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "1364298042000232211#29"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2002-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "82",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#26"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2005-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 18,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 1,
+     "fact": "07907180701419284#164"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 9,
+     "fact": "07907180701419284#165"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#166"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907180701419284#167"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2005-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "227",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#164",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2011-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2011-12-31",
+   "precision": "day",
+   "total": 18,
+   "table": "Table 2.2",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2012.675169#61"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907184.2012.675169#62"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907184.2012.675169#63"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "07907184.2012.675169#64"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 1,
+     "fact": "07907184.2012.675169#65"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2011-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Matthews, Neil, 'Northern Ireland 2011', Irish Political Studies 27(2) (2012), pp. 250-325",
+     "page": "253",
+     "url": "https://doi.org/10.1080/07907184.2012.675169",
+     "fact": "07907184.2012.675169#61",
+     "note": "Table 2.2"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2014-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2014-12-31",
+   "precision": "day",
+   "total": 18,
+   "table": "Table 2.2.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2015.1059973#52"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907184.2015.1059973#53"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907184.2015.1059973#54"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#55"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#56"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2014-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2014', Irish Political Studies 30(3) (2015), pp. 392-431",
+     "page": "395",
+     "url": "https://doi.org/10.1080/07907184.2015.1059973",
+     "fact": "07907184.2015.1059973#52",
+     "note": "Table 2.2.1"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2016-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 18,
+   "table": "Table 2.2.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2017.1375712#48"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#49"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907184.2017.1375712#50"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907184.2017.1375712#51"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#52"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#48",
+     "note": "Table 2.2.1"
+    }
+   ]
+  },
+  {
+   "id": "house-of-commons-of-the-united-kingdom:northern-ireland:2019-12-31",
+   "body": "house-of-commons-of-the-united-kingdom",
+   "area": "northern-ireland",
+   "date": "2019-12-31",
+   "precision": "day",
+   "total": 18,
+   "table": "Table 2.2.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2020.1776516#16"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 7,
+     "fact": "07907184.2020.1776516#17"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907184.2020.1776516#18"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "07907184.2020.1776516#19"
+    }
+   ],
+   "check": {
+    "against": [
+     "uk-parliament-members",
+     "civgraph-election-records"
+    ],
+    "how": "The UK Parliament members data for the 18 seats, and Civgraph's general elections and by-elections, give the same seats on 2019-12-31.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "UK Parliament Members API: the members for the 18 Northern Ireland seats and their party history",
+      "publisher": "UK Parliament",
+      "url": "https://members-api.parliament.uk/",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2019', Irish Political Studies 35(2) (2020), pp. 261-307",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2020.1776516",
+     "fact": "07907184.2020.1776516#16",
+     "note": "Table 2.2.1"
+    }
+   ]
+  },
+  {
+   "id": "ireland-european:2013-12-31",
+   "body": "ireland-european",
+   "date": "2013-12-31",
+   "precision": "day",
+   "total": 12,
+   "table": "Table 2.6",
+   "seats": [
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 4,
+     "fact": "07907184.2014.937908#100"
+    },
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 3,
+     "fact": "07907184.2014.937908#101"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 2,
+     "fact": "07907184.2014.937908#102"
+    },
+    {
+     "printedAs": "Socialist Party",
+     "kind": "party",
+     "partyId": "socialist-party",
+     "seats": 1,
+     "fact": "07907184.2014.937908#103"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 2,
+     "fact": "07907184.2014.937908#104"
+    }
+   ],
+   "check": {
+    "against": [
+     "wikipedia"
+    ],
+    "how": "Wikipedia's list of the members for Ireland 2009-2014 and its replacements (Paul Murphy for Joe Higgins, Phil Prendergast for Alan Kelly, Emer Costello for Proinsias De Rossa) give the same seats; Nessa Childers left the Labour group on 5 April 2013.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "List of members of the European Parliament for Ireland, 2009–2014 (Wikipedia, members and changes)",
+      "url": "https://en.wikipedia.org/wiki/List_of_members_of_the_European_Parliament_for_Ireland,_2009–2014",
+      "accessed": "2026-12-17"
+     },
+     {
+      "kind": "web",
+      "title": "Nessa Childers (Wikipedia, party)",
+      "url": "https://en.wikipedia.org/wiki/Nessa_Childers",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "337",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#100",
+     "note": "Table 2.6"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-antrim:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-antrim",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 19,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 6,
+     "fact": "07907180701419284#176"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "07907180701419284#177"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 2,
+     "fact": "07907180701419284#178"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#179"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#180"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 3,
+     "fact": "07907180701419284#181"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#176",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ards:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ards",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 23,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "1364298042000232211#65"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 9,
+     "fact": "1364298042000232211#66"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "1364298042000232211#67"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#68"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 4,
+     "fact": "1364298042000232211#69"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#70"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#65"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ards:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ards",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 23,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 12,
+     "fact": "07907180701419284#182"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "07907180701419284#183"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "07907180701419284#184"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#185"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "07907180701419284#186"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907180701419284#187"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#182",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-armagh:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-armagh",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 22,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "1364298042000232211#71"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 4,
+     "fact": "1364298042000232211#72"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "1364298042000232211#73"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "1364298042000232211#74"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#75"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "1364298042000232211#76"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#71"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ballymena:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ballymena",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 24,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "1364298042000232211#77"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 11,
+     "fact": "1364298042000232211#78"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#79"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#80"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#81"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#82"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#77"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ballymena:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ballymena",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 24,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 14,
+     "fact": "07907180701419284#194"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "07907180701419284#195"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#196"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#197"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#198"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "07907180701419284#199"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#194",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ballymoney:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ballymoney",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 16,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "1364298042000232211#83"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "1364298042000232211#84"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "1364298042000232211#85"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "1364298042000232211#86"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#87"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "1364298042000232211#88"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#83"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-ballymoney:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-ballymoney",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 16,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907180701419284#200"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907180701419284#201"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#202"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#203"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907180701419284#204"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 3,
+     "fact": "07907180701419284#205"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#200",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-banbridge:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-banbridge",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 17,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "1364298042000232211#89"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "1364298042000232211#90"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "1364298042000232211#91"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#92"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "1364298042000232211#93"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#94"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#89"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-banbridge:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-banbridge",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 17,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 7,
+     "fact": "07907180701419284#206"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "07907180701419284#207"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "07907180701419284#208"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#209"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#210"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "07907180701419284#211"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#206",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-belfast:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-belfast",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 51,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 11,
+     "fact": "1364298042000232211#95"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 10,
+     "fact": "1364298042000232211#96"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 9,
+     "fact": "1364298042000232211#97"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 14,
+     "fact": "1364298042000232211#98"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "1364298042000232211#99"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "1364298042000232211#100"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#95"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-belfast:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-belfast",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 51,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 15,
+     "fact": "07907180701419284#212"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "07907180701419284#213"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 4,
+     "fact": "07907180701419284#214"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 3,
+     "fact": "07907180701419284#215"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 8,
+     "fact": "07907180701419284#216"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 14,
+     "fact": "07907180701419284#217"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#212",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-carrickfergus:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-carrickfergus",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 17,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "1364298042000232211#101"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 6,
+     "fact": "1364298042000232211#102"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 0,
+     "fact": "1364298042000232211#103"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#104"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 5,
+     "fact": "1364298042000232211#105"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#106"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#101"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-carrickfergus:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-carrickfergus",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 17,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907180701419284#218"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "07907180701419284#219"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "07907180701419284#220"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "07907180701419284#221"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 0,
+     "fact": "07907180701419284#222"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907180701419284#223"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#218",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-castlereagh:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-castlereagh",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 23,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "1364298042000232211#107"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 10,
+     "fact": "1364298042000232211#108"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "1364298042000232211#109"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#110"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 4,
+     "fact": "1364298042000232211#111"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#112"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#107"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-castlereagh:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-castlereagh",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 23,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 13,
+     "fact": "07907180701419284#224"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "07907180701419284#225"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 4,
+     "fact": "07907180701419284#226"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#227"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907180701419284#228"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907180701419284#229"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#224",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-coleraine:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-coleraine",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 22,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 10,
+     "fact": "1364298042000232211#113"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 7,
+     "fact": "1364298042000232211#114"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#115"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#116"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#117"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#118"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#113"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-coleraine:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-coleraine",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 22,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 9,
+     "fact": "07907180701419284#230"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "07907180701419284#231"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#232"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#233"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#234"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "07907180701419284#235"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#230",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-cookstown:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-cookstown",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 16,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "1364298042000232211#119"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "1364298042000232211#120"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#121"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 6,
+     "fact": "1364298042000232211#122"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#123"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#124"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#119"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-cookstown:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-cookstown",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 16,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "07907180701419284#236"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "07907180701419284#237"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#238"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#239"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 5,
+     "fact": "07907180701419284#240"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907180701419284#241"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#236",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-craigavon:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-craigavon",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 26,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "1364298042000232211#125"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 6,
+     "fact": "1364298042000232211#126"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 7,
+     "fact": "1364298042000232211#127"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "1364298042000232211#128"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#129"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#130"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#125"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-craigavon:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-craigavon",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 26,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 9,
+     "fact": "07907180701419284#242"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "07907180701419284#243"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#244"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#245"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "07907180701419284#246"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 6,
+     "fact": "07907180701419284#247"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#242",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-derry:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-derry",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 30,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "1364298042000232211#131"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 4,
+     "fact": "1364298042000232211#132"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 14,
+     "fact": "1364298042000232211#133"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 10,
+     "fact": "1364298042000232211#134"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#135"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "1364298042000232211#136"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#131"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-derry:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-derry",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 30,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "07907180701419284#248"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 1,
+     "fact": "07907180701419284#249"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#250"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#251"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 14,
+     "fact": "07907180701419284#252"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 10,
+     "fact": "07907180701419284#253"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#248",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-down:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-down",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 23,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "1364298042000232211#137"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "1364298042000232211#138"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 10,
+     "fact": "1364298042000232211#139"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "1364298042000232211#140"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#141"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#142"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#137"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-down:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-down",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 23,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "07907180701419284#254"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "07907180701419284#255"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#256"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#257"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 10,
+     "fact": "07907180701419284#258"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 5,
+     "fact": "07907180701419284#259"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#254",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-dungannon:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-dungannon",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 22,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "1364298042000232211#143"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "1364298042000232211#144"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#145"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 8,
+     "fact": "1364298042000232211#146"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#147"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#148"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#143"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-dungannon:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-dungannon",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 22,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "07907180701419284#260"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "07907180701419284#261"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#262"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#263"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "07907180701419284#264"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 9,
+     "fact": "07907180701419284#265"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#260",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-fermanagh:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-fermanagh",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 23,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "1364298042000232211#149"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "1364298042000232211#150"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#151"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 9,
+     "fact": "1364298042000232211#152"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#153"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#154"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#149"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-fermanagh:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-fermanagh",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 23,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 4,
+     "fact": "07907180701419284#266"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 5,
+     "fact": "07907180701419284#267"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#268"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#269"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 5,
+     "fact": "07907180701419284#270"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 9,
+     "fact": "07907180701419284#271"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#266",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-larne:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-larne",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 15,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "1364298042000232211#155"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "1364298042000232211#156"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "1364298042000232211#157"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#158"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 2,
+     "fact": "1364298042000232211#159"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#160"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#155"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-larne:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-larne",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 15,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "07907180701419284#272"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "07907180701419284#273"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 2,
+     "fact": "07907180701419284#274"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "07907180701419284#275"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907180701419284#276"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907180701419284#277"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#272",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-limavady:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-limavady",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 15,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "1364298042000232211#161"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "1364298042000232211#162"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#163"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "1364298042000232211#164"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#165"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#166"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#161"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-limavady:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-limavady",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 15,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "07907180701419284#278"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907180701419284#279"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#280"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#281"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#282"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 6,
+     "fact": "07907180701419284#283"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#278",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-lisburn:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-lisburn",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 30,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 13,
+     "fact": "1364298042000232211#167"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "1364298042000232211#168"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "1364298042000232211#169"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "1364298042000232211#170"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "1364298042000232211#171"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#172"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#167"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-lisburn:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-lisburn",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 30,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 13,
+     "fact": "07907180701419284#284"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "07907180701419284#285"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "07907180701419284#286"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#287"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#288"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "07907180701419284#289"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#284",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-magherafelt:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-magherafelt",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 16,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "1364298042000232211#173"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "1364298042000232211#174"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "1364298042000232211#175"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 7,
+     "fact": "1364298042000232211#176"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#177"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "1364298042000232211#178"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#173"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-magherafelt:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-magherafelt",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 16,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 4,
+     "fact": "07907180701419284#290"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907180701419284#291"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#292"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907180701419284#293"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907180701419284#294"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 8,
+     "fact": "07907180701419284#295"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#290",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-moyle:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-moyle",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 15,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "1364298042000232211#179"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "1364298042000232211#180"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#181"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "1364298042000232211#182"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#183"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "1364298042000232211#184"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#179"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-moyle:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-moyle",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 15,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "07907180701419284#296"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "07907180701419284#297"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#298"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 3,
+     "fact": "07907180701419284#299"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#300"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "07907180701419284#301"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#296",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-newry-and-mourne:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-newry-and-mourne",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 30,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 4,
+     "fact": "1364298042000232211#185"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 1,
+     "fact": "1364298042000232211#186"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 10,
+     "fact": "1364298042000232211#187"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 13,
+     "fact": "1364298042000232211#188"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#189"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#190"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#185"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-newry-and-mourne:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-newry-and-mourne",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 30,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "07907180701419284#302"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "07907180701419284#303"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#304"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 3,
+     "fact": "07907180701419284#305"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 9,
+     "fact": "07907180701419284#306"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 13,
+     "fact": "07907180701419284#307"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#302",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-newtownabbey:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-newtownabbey",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 25,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 9,
+     "fact": "1364298042000232211#191"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "1364298042000232211#192"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "1364298042000232211#193"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "1364298042000232211#194"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 1,
+     "fact": "1364298042000232211#195"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "1364298042000232211#196"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#191"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-newtownabbey:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-newtownabbey",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 25,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 12,
+     "fact": "07907180701419284#308"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "07907180701419284#309"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 2,
+     "fact": "07907180701419284#310"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 3,
+     "fact": "07907180701419284#311"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "07907180701419284#312"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "07907180701419284#313"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#308",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-north-down:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-north-down",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 25,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "1364298042000232211#197"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 5,
+     "fact": "1364298042000232211#198"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 0,
+     "fact": "1364298042000232211#199"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "1364298042000232211#200"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 5,
+     "fact": "1364298042000232211#201"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 7,
+     "fact": "1364298042000232211#202"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#197"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-north-down:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-north-down",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 25,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907180701419284#314"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "07907180701419284#315"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 6,
+     "fact": "07907180701419284#316"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 3,
+     "fact": "07907180701419284#317"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 0,
+     "fact": "07907180701419284#318"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907180701419284#319"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#314",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-omagh:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-omagh",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 21,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "1364298042000232211#203"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 2,
+     "fact": "1364298042000232211#204"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "1364298042000232211#205"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 8,
+     "fact": "1364298042000232211#206"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#207"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "1364298042000232211#208"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#203"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-omagh:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-omagh",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 21,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "07907180701419284#320"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "07907180701419284#321"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#322"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "07907180701419284#323"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 3,
+     "fact": "07907180701419284#324"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 10,
+     "fact": "07907180701419284#325"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#320",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-strabane:2002-12-31",
+   "body": "local-government",
+   "council": "ni-1973-strabane",
+   "date": "2002-12-31",
+   "precision": "day",
+   "total": 16,
+   "seats": [
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "1364298042000232211#209"
+    },
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "1364298042000232211#210"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "1364298042000232211#211"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 7,
+     "fact": "1364298042000232211#212"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "1364298042000232211#213"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "1364298042000232211#214"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2001 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 18(sup001) (2003), pp. 81-116",
+     "page": "83",
+     "url": "https://doi.org/10.1080/1364298042000232211",
+     "fact": "1364298042000232211#209"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-1973-strabane:2005-12-31",
+   "body": "local-government",
+   "council": "ni-1973-strabane",
+   "date": "2005-12-31",
+   "precision": "day",
+   "total": 16,
+   "table": "Table 2.3",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 3,
+     "fact": "07907180701419284#326"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907180701419284#327"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907180701419284#328"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907180701419284#329"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 2,
+     "fact": "07907180701419284#330"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 8,
+     "fact": "07907180701419284#331"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records"
+    ],
+    "how": "Civgraph's 2005 district council results, with the by-elections it holds to the date, give the same seats (defections between elections are not in those records, and no list of them for the term was found)."
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland', Irish Political Studies 22(2) (2007), pp. 227-264",
+     "page": "228",
+     "url": "https://doi.org/10.1080/07907180701419284",
+     "fact": "07907180701419284#326",
+     "note": "Table 2.3"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-antrim-and-newtownabbey:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-antrim-and-newtownabbey",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 15,
+     "fact": "07907184.2017.1375712#53"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 13,
+     "fact": "07907184.2017.1375712#54"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 3,
+     "fact": "07907184.2017.1375712#55"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#56"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#57"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#58"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#59"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Antrim and Newtownabbey Borough Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Antrim_and_Newtownabbey_Borough_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#53",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-ards-and-north-down:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-ards-and-north-down",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 18,
+     "fact": "07907184.2017.1375712#123"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 9,
+     "fact": "07907184.2017.1375712#124"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#125"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#126"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 7,
+     "fact": "07907184.2017.1375712#127"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#128"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#129"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 North Down and Ards District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_North_Down_and_Ards_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#123",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-ards-and-north-down:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-ards-and-north-down",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 18,
+     "fact": "07907184.2019.1594623#106"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 9,
+     "fact": "07907184.2019.1594623#107"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#108"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "07907184.2019.1594623#109"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 7,
+     "fact": "07907184.2019.1594623#110"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2019.1594623#111"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "07907184.2019.1594623#112"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 North Down and Ards District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_North_Down_and_Ards_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#106",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-armagh-banbridge-and-craigavon:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-armagh-banbridge-and-craigavon",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 41,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 13,
+     "fact": "07907184.2017.1375712#60"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 12,
+     "fact": "07907184.2017.1375712#61"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 8,
+     "fact": "07907184.2017.1375712#62"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "07907184.2017.1375712#63"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#64"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#65"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "07907184.2017.1375712#66"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Armagh, Banbridge and Craigavon District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Armagh,_Banbridge_and_Craigavon_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#60",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-belfast:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-belfast",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 60,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 13,
+     "fact": "07907184.2019.1594623#42"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 6,
+     "fact": "07907184.2019.1594623#43"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 19,
+     "fact": "07907184.2019.1594623#44"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 4,
+     "fact": "07907184.2019.1594623#45"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 8,
+     "fact": "07907184.2019.1594623#46"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#47"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 10,
+     "fact": "07907184.2019.1594623#48"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Belfast City Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Belfast_City_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#42",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-derry-city-and-strabane:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-derry-city-and-strabane",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 7,
+     "fact": "07907184.2019.1594623#58"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 2,
+     "fact": "07907184.2019.1594623#59"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 16,
+     "fact": "07907184.2019.1594623#60"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 8,
+     "fact": "07907184.2019.1594623#61"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#62"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#63"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 7,
+     "fact": "07907184.2019.1594623#64"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Derry City and Strabane District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Derry_City_and_Strabane_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#58",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-fermanagh-and-omagh:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-fermanagh-and-omagh",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 6,
+     "fact": "07907184.2017.1375712#88"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "07907184.2017.1375712#89"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 16,
+     "fact": "07907184.2017.1375712#90"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "07907184.2017.1375712#91"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#92"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#93"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#94"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Fermanagh and Omagh District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Fermanagh_and_Omagh_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#88",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-fermanagh-and-omagh:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-fermanagh-and-omagh",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 6,
+     "fact": "07907184.2019.1594623#66"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 8,
+     "fact": "07907184.2019.1594623#67"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 16,
+     "fact": "07907184.2019.1594623#68"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "07907184.2019.1594623#69"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#70"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#71"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "07907184.2019.1594623#72"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Fermanagh and Omagh District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Fermanagh_and_Omagh_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#66",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-mid-and-east-antrim:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-mid-and-east-antrim",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 16,
+     "fact": "07907184.2017.1375712#102"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 9,
+     "fact": "07907184.2017.1375712#103"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 2,
+     "fact": "07907184.2017.1375712#104"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#105"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 3,
+     "fact": "07907184.2017.1375712#106"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 4,
+     "fact": "07907184.2017.1375712#107"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 5,
+     "fact": "07907184.2017.1375712#108"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Mid and East Antrim District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Mid_and_East_Antrim_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#102",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-mid-ulster:2016-12-31",
+   "body": "local-government",
+   "council": "ni-2014-mid-ulster",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2017.1375712#109"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "07907184.2017.1375712#110"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 18,
+     "fact": "07907184.2017.1375712#111"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 6,
+     "fact": "07907184.2017.1375712#112"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#113"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2017.1375712#114"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#115"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2016-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Mid Ulster District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Mid_Ulster_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "524",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#109",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-mid-ulster:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-mid-ulster",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 40,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 8,
+     "fact": "07907184.2019.1594623#90"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 7,
+     "fact": "07907184.2019.1594623#91"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 18,
+     "fact": "07907184.2019.1594623#92"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 5,
+     "fact": "07907184.2019.1594623#93"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#94"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#95"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 2,
+     "fact": "07907184.2019.1594623#96"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Mid Ulster District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Mid_Ulster_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#90",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "local-government:ni-2014-newry-mourne-and-down:2018-12-31",
+   "body": "local-government",
+   "council": "ni-2014-newry-mourne-and-down",
+   "date": "2018-12-31",
+   "precision": "day",
+   "total": 41,
+   "table": "Table 2.4.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 4,
+     "fact": "07907184.2019.1594623#98"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 3,
+     "fact": "07907184.2019.1594623#99"
+    },
+    {
+     "printedAs": "SF",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 14,
+     "fact": "07907184.2019.1594623#100"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 14,
+     "fact": "07907184.2019.1594623#101"
+    },
+    {
+     "printedAs": "APNI",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 2,
+     "fact": "07907184.2019.1594623#102"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 0,
+     "fact": "07907184.2019.1594623#103"
+    },
+    {
+     "printedAs": "Others",
+     "kind": "others",
+     "seats": 4,
+     "fact": "07907184.2019.1594623#104"
+    }
+   ],
+   "check": {
+    "against": [
+     "civgraph-election-records",
+     "wikipedia"
+    ],
+    "how": "Civgraph's 2014 district council results, with the changes during the term Wikipedia lists for the council, give the same seats on 2018-12-31.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "2014 Newry, Mourne and Down District Council election (Wikipedia, changes during the term)",
+      "url": "https://en.wikipedia.org/wiki/2014_Newry,_Mourne_and_Down_District_Council_election",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2018', Irish Political Studies 34(2) (2019), pp. 261-296",
+     "page": "264",
+     "url": "https://doi.org/10.1080/07907184.2019.1594623",
+     "fact": "07907184.2019.1594623#98",
+     "note": "Table 2.4.1"
+    }
+   ]
+  },
+  {
+   "id": "northern-ireland-assembly:2011-12-31",
+   "body": "northern-ireland-assembly",
+   "date": "2011-12-31",
+   "precision": "day",
+   "total": 108,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 38,
+     "fact": "07907184.2012.675169#53"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 29,
+     "fact": "07907184.2012.675169#54"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 16,
+     "fact": "07907184.2012.675169#55"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 14,
+     "fact": "07907184.2012.675169#56"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 8,
+     "fact": "07907184.2012.675169#57"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-party-ni",
+     "seats": 1,
+     "fact": "07907184.2012.675169#58"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2012.675169#59"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 1,
+     "fact": "07907184.2012.675169#60"
+    }
+   ],
+   "check": {
+    "against": [
+     "ni-assembly-members"
+    ],
+    "how": "The Assembly members data gives the same seats on 31 December 2011.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Northern Ireland Assembly open data: members on 2011-12-31",
+      "publisher": "Northern Ireland Assembly",
+      "url": "https://data.niassembly.gov.uk/members.asmx/GetAllMembersByGivenDate_JSON?specificDate=2011-12-31",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Matthews, Neil, 'Northern Ireland 2011', Irish Political Studies 27(2) (2012), pp. 250-325",
+     "page": "252",
+     "url": "https://doi.org/10.1080/07907184.2012.675169",
+     "fact": "07907184.2012.675169#53",
+     "note": "Table 2.1"
+    }
+   ]
+  },
+  {
+   "id": "northern-ireland-assembly:2014-12-31",
+   "body": "northern-ireland-assembly",
+   "date": "2014-12-31",
+   "precision": "day",
+   "total": 108,
+   "table": "Table 2.1.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 38,
+     "fact": "07907184.2015.1059973#33"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 29,
+     "fact": "07907184.2015.1059973#34"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 14,
+     "fact": "07907184.2015.1059973#35"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 13,
+     "fact": "07907184.2015.1059973#36"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 8,
+     "fact": "07907184.2015.1059973#37"
+    },
+    {
+     "printedAs": "NI21",
+     "kind": "party",
+     "partyId": "ni21",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#38"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-party-ni",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#39"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#40"
+    },
+    {
+     "printedAs": "UKIP",
+     "kind": "party",
+     "partyId": "ukip",
+     "seats": 1,
+     "fact": "07907184.2015.1059973#41"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 2,
+     "fact": "07907184.2015.1059973#42"
+    }
+   ],
+   "check": {
+    "against": [
+     "ni-assembly-members"
+    ],
+    "how": "The Assembly members data gives the same seats on 31 December 2014.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Northern Ireland Assembly open data: members on 2014-12-31",
+      "publisher": "Northern Ireland Assembly",
+      "url": "https://data.niassembly.gov.uk/members.asmx/GetAllMembersByGivenDate_JSON?specificDate=2014-12-31",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2014', Irish Political Studies 30(3) (2015), pp. 392-431",
+     "page": "394",
+     "url": "https://doi.org/10.1080/07907184.2015.1059973",
+     "fact": "07907184.2015.1059973#33",
+     "note": "Table 2.1.1"
+    }
+   ]
+  },
+  {
+   "id": "northern-ireland-assembly:2016-12-31",
+   "body": "northern-ireland-assembly",
+   "date": "2016-12-31",
+   "precision": "day",
+   "total": 108,
+   "table": "Table 2.1.1",
+   "seats": [
+    {
+     "printedAs": "DUP",
+     "kind": "party",
+     "partyId": "dup",
+     "seats": 38,
+     "fact": "07907184.2017.1375712#39"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 28,
+     "fact": "07907184.2017.1375712#40"
+    },
+    {
+     "printedAs": "SDLP",
+     "kind": "party",
+     "partyId": "sdlp",
+     "seats": 12,
+     "fact": "07907184.2017.1375712#41"
+    },
+    {
+     "printedAs": "UUP",
+     "kind": "party",
+     "partyId": "uup",
+     "seats": 16,
+     "fact": "07907184.2017.1375712#42"
+    },
+    {
+     "printedAs": "Alliance",
+     "kind": "party",
+     "partyId": "alliance",
+     "seats": 8,
+     "fact": "07907184.2017.1375712#43"
+    },
+    {
+     "printedAs": "PBP",
+     "kind": "party",
+     "partyId": "pbp",
+     "seats": 2,
+     "fact": "07907184.2017.1375712#44"
+    },
+    {
+     "printedAs": "Green",
+     "kind": "party",
+     "partyId": "green-party-ni",
+     "seats": 2,
+     "fact": "07907184.2017.1375712#45"
+    },
+    {
+     "printedAs": "TUV",
+     "kind": "party",
+     "partyId": "tuv",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#46"
+    },
+    {
+     "printedAs": "Independent",
+     "kind": "independents",
+     "seats": 1,
+     "fact": "07907184.2017.1375712#47"
+    }
+   ],
+   "check": {
+    "against": [
+     "ni-assembly-members"
+    ],
+    "how": "The Assembly members data gives the same seats on 31 December 2016.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Northern Ireland Assembly open data: members on 2016-12-31",
+      "publisher": "Northern Ireland Assembly",
+      "url": "https://data.niassembly.gov.uk/members.asmx/GetAllMembersByGivenDate_JSON?specificDate=2016-12-31",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549",
+     "page": "523",
+     "url": "https://doi.org/10.1080/07907184.2017.1375712",
+     "fact": "07907184.2017.1375712#39",
+     "note": "Table 2.1.1"
+    }
+   ]
+  },
+  {
+   "id": "seanad-eireann:2008-12-31",
+   "body": "seanad-eireann",
+   "date": "2008-12-31",
+   "precision": "day",
+   "total": 60,
+   "table": "Table 2.2",
+   "seats": [
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 28,
+     "fact": "07907180902823870#76"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 14,
+     "fact": "07907180902823870#78"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 6,
+     "fact": "07907180902823870#80"
+    },
+    {
+     "printedAs": "Greens",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 2,
+     "fact": "07907180902823870#82"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 1,
+     "fact": "07907180902823870#84"
+    },
+    {
+     "printedAs": "Progressive Democrats",
+     "kind": "party",
+     "partyId": "progressive-democrats",
+     "seats": 2,
+     "fact": "07907180902823870#86"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 7,
+     "fact": "07907180902823870#88"
+    }
+   ],
+   "check": {
+    "against": [
+     "oireachtas-members",
+     "wikipedia"
+    ],
+    "how": "The 23rd Seanad members data gives the same seats; Wikipedia's 23rd Seanad lists no change of party before 2009.",
+    "citations": [
+     {
+      "kind": "official",
+      "title": "Houses of the Oireachtas open data: members of the 23rd Seanad and their parties",
+      "publisher": "Houses of the Oireachtas",
+      "url": "https://api.oireachtas.ie/v1/members?chamber=seanad&house_no=23&limit=400",
+      "accessed": "2026-12-17"
+     },
+     {
+      "kind": "web",
+      "title": "23rd Seanad (Wikipedia, changes)",
+      "url": "https://en.wikipedia.org/wiki/23rd_Seanad",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2008', Irish Political Studies 24(2) (2009), pp. 137-187",
+     "page": "139",
+     "url": "https://doi.org/10.1080/07907180902823870",
+     "fact": "07907180902823870#76",
+     "note": "Table 2.2"
+    }
+   ]
+  },
+  {
+   "id": "seanad-eireann:2013-12-31",
+   "body": "seanad-eireann",
+   "date": "2013-12-31",
+   "precision": "day",
+   "total": 60,
+   "table": "Table 2.2",
+   "seats": [
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 19,
+     "fact": "07907184.2014.937908#79"
+    },
+    {
+     "printedAs": "Labour",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 11,
+     "fact": "07907184.2014.937908#81"
+    },
+    {
+     "printedAs": "Fianna Fail",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 14,
+     "fact": "07907184.2014.937908#83"
+    },
+    {
+     "printedAs": "Sinn Fein",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 3,
+     "fact": "07907184.2014.937908#85"
+    },
+    {
+     "printedAs": "United Left",
+     "kind": "party",
+     "seats": 0,
+     "fact": "07907184.2014.937908#87"
+    },
+    {
+     "printedAs": "People Before Profit",
+     "kind": "party",
+     "partyId": "pbp",
+     "seats": 0,
+     "fact": "07907184.2014.937908#89"
+    },
+    {
+     "printedAs": "Socialist Party",
+     "kind": "party",
+     "partyId": "socialist-party",
+     "seats": 0,
+     "fact": "07907184.2014.937908#91"
+    },
+    {
+     "printedAs": "Workers and Unemployed Action Group",
+     "kind": "party",
+     "seats": 0,
+     "fact": "07907184.2014.937908#93"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 13,
+     "fact": "07907184.2014.937908#95"
+    }
+   ],
+   "check": {
+    "against": [
+     "wikipedia"
+    ],
+    "how": "Wikipedia's 24th Seanad, from the seats at its first sitting (Fine Gael 19, Fianna Fáil 14, Labour 12, Sinn Féin 3, independents 12) through its changes (Coghlan to Fine Gael, Heffernan without the Labour whip, McAleese resigned, Healy Eames and Bradford without the Fine Gael whip, Naughton appointed) gives the same seats on 31 December 2013.",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "24th Seanad (Wikipedia, composition and changes)",
+      "url": "https://en.wikipedia.org/wiki/24th_Seanad",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Republic of Ireland 2013', Irish Political Studies 29(3) (2014), pp. 333-392",
+     "page": "335",
+     "url": "https://doi.org/10.1080/07907184.2014.937908",
+     "fact": "07907184.2014.937908#79",
+     "note": "Table 2.2"
+    }
+   ]
+  },
+  {
+   "id": "seanad-eireann:2020-12-31",
+   "body": "seanad-eireann",
+   "date": "2020-12-31",
+   "precision": "day",
+   "total": 60,
+   "vacant": 2,
+   "table": "Table 2.1",
+   "seats": [
+    {
+     "printedAs": "Fianna Fáil",
+     "kind": "party",
+     "partyId": "fianna-fail",
+     "seats": 20,
+     "fact": "07907184.2021.1938360#87"
+    },
+    {
+     "printedAs": "Sinn Féin",
+     "kind": "party",
+     "partyId": "sinn-fein",
+     "seats": 4,
+     "fact": "07907184.2021.1938360#88"
+    },
+    {
+     "printedAs": "Fine Gael",
+     "kind": "party",
+     "partyId": "fine-gael",
+     "seats": 15,
+     "fact": "07907184.2021.1938360#89"
+    },
+    {
+     "printedAs": "Independents",
+     "kind": "independents",
+     "seats": 9,
+     "fact": "07907184.2021.1938360#90"
+    },
+    {
+     "printedAs": "Green Party",
+     "kind": "party",
+     "partyId": "green-ie",
+     "seats": 4,
+     "fact": "07907184.2021.1938360#91"
+    },
+    {
+     "printedAs": "Labour Party",
+     "kind": "party",
+     "partyId": "labour-party-ireland",
+     "seats": 5,
+     "fact": "07907184.2021.1938360#92"
+    },
+    {
+     "printedAs": "Human Dignity Alliance",
+     "kind": "party",
+     "seats": 1,
+     "fact": "07907184.2021.1938360#93"
+    }
+   ],
+   "check": {
+    "against": [
+     "wikipedia"
+    ],
+    "how": "Wikipedia's 26th Seanad gives the same seats on 31 December 2020 (Fine Gael less Michael D'Arcy, who resigned; Sinn Féin less Elisha McCallion, who resigned; Rónán Mullen for the Human Dignity Alliance).",
+    "citations": [
+     {
+      "kind": "web",
+      "title": "26th Seanad (Wikipedia, composition and changes)",
+      "url": "https://en.wikipedia.org/wiki/26th_Seanad",
+      "accessed": "2026-12-17"
+     }
+    ]
+   },
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Duggan, Alan, 'Republic of Ireland 2020', Irish Political Studies 36(3) (2021), pp. 327-443",
+     "page": "332",
+     "url": "https://doi.org/10.1080/07907184.2021.1938360",
+     "fact": "07907184.2021.1938360#87",
+     "note": "Table 2.1"
+    }
+   ]
+  }
+ ]
+}

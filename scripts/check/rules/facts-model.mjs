@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validate the facts model (docs/facts-model.md): offices, tenures, party events, affiliations
- * and registered non-candidate persons.
+ * Validate the facts model (docs/facts-model.md): offices, tenures, party events, affiliations,
+ * registered non-candidate persons and party strength.
  *
  *   1. each file against its JSON schema (data/schemas/*.schema.json);
  *   2. the rules a schema cannot state (scripts/lib/facts-model.mjs checkFactsModel): unique ids,
@@ -33,16 +33,20 @@ for (const e of registry.entities) {
 }
 const partyIds = new Set(readJson('data/elections/parties/party_registry.json').entities.map((/** @type {{ id: string }} */ e) => e.id));
 const electionKeys = new Set();
+const bodySlugs = new Set();
 const ELECTIONS = path.join(ROOT, 'data/elections-source/data/elections');
 for (const body of readdirSync(ELECTIONS)) {
   const dir = path.join(ELECTIONS, body);
   if (!existsSync(dir) || body.startsWith('_')) continue;
+  bodySlugs.add(body);
   for (const date of readdirSync(dir)) if (/^\d{4}-\d{2}-\d{2}/.test(date)) electionKeys.add(`${body}__${date}`);
 }
 
+const councilIds = new Set(readJson('data/registries/councils.json').councils.map((/** @type {{ id: string }} */ c) => c.id));
+
 const errors = [
   ...(await schemaErrors(model, ROOT)),
-  ...checkFactsModel(model, { personIds, candidateOfficialIds, partyIds, electionKeys }),
+  ...checkFactsModel(model, { personIds, candidateOfficialIds, partyIds, electionKeys, bodySlugs, councilIds }),
 ];
 
 const registered = new Set(registry.entities.filter((e) => e.keyedBy === 'registered').map((e) => String(e.personId)));
@@ -60,7 +64,8 @@ for (const body of index.bodies || []) {
 }
 
 const counts = `${model.offices.length} offices, ${model.tenures.length} tenures, ${model.events.length} party events, `
-  + `${model.affiliations.length} affiliations, ${model.nonCandidates.length} registered non-candidates`;
+  + `${model.affiliations.length} affiliations, ${model.nonCandidates.length} registered non-candidates, `
+  + `${(model.strength || []).length} party-strength snapshots`;
 if (errors.length) {
   console.error(`FAIL: facts model (${counts}): ${errors.length} problem(s)`);
   for (const e of errors.slice(0, 60)) console.error(`  - ${e}`);

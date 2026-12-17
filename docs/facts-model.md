@@ -20,6 +20,7 @@ Every fact carries a citation in the repository's shape (`data/elections/web-che
 | `data/elections/persons/affiliations.json` | affiliation intervals | `data/schemas/affiliations.schema.json` |
 | `data/elections/persons/non-candidate-persons.json` | people who never stood (NIO ministers, civil servants, party officers) | `data/schemas/non-candidate-persons.schema.json` |
 | `data/elections/persons/honours.json` | peerages, knighthoods, the Privy Council, lieutenancies, public appointments, and seats in appointed or indirectly chosen bodies (the NI Senate, Seanad Éireann, the nominated European Parliament) | `data/schemas/honours.schema.json` |
+| `data/elections/parties/party-strength.json` | the seats each party held in a body (or one council, or the Northern Ireland seats in the Commons) on a date, as a cited table printed them, each table checked against a second record of the date (`check`) | `data/schemas/party-strength.schema.json` |
 | `data/elections-source/data/elections/<party>-leadership/…` | internal contests, as ordinary contest files | the elections format |
 
 Citations share `data/schemas/citation.schema.json`. `npm run check:facts` (`scripts/check/rules/facts-model.mjs`) runs the schemas and the rules a schema cannot state:
@@ -29,6 +30,7 @@ Citations share `data/schemas/citation.schema.json`. `npm run check:facts` (`scr
 - a date's precision is the one it carries, and a start comes before its end;
 - registered people stay in their id block, share no official id with a candidate, and are in `person_registry.json`;
 - a `-leadership`, `-nomination` or `-ballot` body is declared `party-internal`.
+- a party-strength snapshot's id is `body:date` (or `body:council:date`, `body:area:date`), its body and council exist, and its seats with its vacancies add up to its total.
 
 The shared loader and rules are in `scripts/lib/facts-model.mjs`. The tests are in `tests/facts/` (`npm run test:facts`).
 
