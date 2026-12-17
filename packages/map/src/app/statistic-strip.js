@@ -17,8 +17,6 @@ import { statisticYears } from '../views/statistic-choices.mjs';
 // sheet, packages/map/app/statistic-strip.css (loaded with this module, legend.js), whose container
 // queries repeat this width.
 const ONE_LINE = 780;
-// The widest strip, a phone's, whose menus give way where they do not fit beside the name (fitLine).
-const PHONE = 600;
 
 /**
  * Lay a statistic out in as few lines as show its whole key. One line where the strip is wide (two
@@ -41,17 +39,17 @@ function fitKey(item) {
 
 /**
  * Lay a statistic out so that each of its menus is whole and clear of the others. Where one would
- * run under the "More" button, on a phone's narrow strip, the menus go closer together, their arrows
+ * run under the "More" button, on a strip of two lines (narrower than ONE_LINE), the menus go closer together, their arrows
  * under their words ('close'); so and the button beside the colours ('under'); or so and on a line of
  * their own ('own'): the lowest of these in which every menu and every colour is whole. Then its key
  * (fitKey). It depends on the statistic and the room alone, as fitKey does.
- * @param {HTMLElement} item a statistic's line of the strip @param {boolean} phone
+ * @param {HTMLElement} item a statistic's line of the strip @param {boolean} twoLines
  */
-function fitLine(item, phone) {
+function fitLine(item, twoLines) {
   delete item.dataset['menus'];
   const menus = item.querySelector('.stat-choices');
   const more = item.querySelector('.test2-statistic-strip__more');
-  if (phone && menus?.lastElementChild && more) {
+  if (twoLines && menus?.lastElementChild && more) {
     const texts = [...menus.querySelectorAll('.stat-choices__text')];
     const covered = menus.lastElementChild.getBoundingClientRect().right > more.getBoundingClientRect().left
       || texts.some((text) => text.scrollWidth > text.clientWidth);
@@ -164,7 +162,7 @@ export class StatisticStrip {
     const room = `${strip.offsetWidth}${strip.querySelector('.compare-controls') ? ' compared' : ''}`;
     if (!redrawn && room === this.room) return;
     this.room = room;
-    for (const item of /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-census-legend]'))) fitLine(item, strip.offsetWidth <= PHONE);
+    for (const item of /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-census-legend]'))) fitLine(item, strip.offsetWidth < ONE_LINE);
   }
 
   /** Draw, refresh or remove the compare controls. @param {HTMLElement} strip @param {import('../views/compare-controls.mjs').Comparison | null} pair @param {import('../views/map-key.mjs').KeyLayer[]} layers */

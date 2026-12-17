@@ -277,6 +277,51 @@ test.describe('the menus on a phone', () => {
       await expect(page.getByRole('menuitem').first()).toBeVisible();
     });
   }
+  // A strip of two lines wider than a phone (a phone on its side, a tablet; a laptop with the catalogue
+  // open) did the same on about fifty statistics: there too, and only there, the menus give way (owner,
+  // 17 Dec 2026). One that fits keeps the place it had.
+  const wider = async (page, label) => {
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await expect.poll(() => keys(page).then(({ cut, stale }) => ({ cut, stale })), { message: label }).toEqual({ cut: [0], stale: 0 });
+    const now = await controls(page);
+    expect(now, label).toMatchObject({ covered: [], cut: [] });
+    expect(now.least, label).toBeGreaterThanOrEqual(44);
+    expect(now.height, label).toBeLessThanOrEqual(76);
+    return strip(page).locator('[data-census-legend]').getAttribute('data-menus');
+  };
+  test('on a strip of two lines wider than a phone, a covered menu gives way and one that fits stays', async ({ page }) => {
+    test.setTimeout(180000);
+    for (const [id, moves] of [['ireland-2022-born-outside-ireland-uk-county-lgd', true], ['data-2021-religion-catholic-lgd', false]]) {
+      await page.goto('about:blank');
+      await page.goto(`/maps/#layers=${id}`);
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+      for (const width of [601, 640]) {
+        await page.setViewportSize({ width, height: 400 });
+        await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${id} ${width} wide` }).toBe(width);
+        expect(await wider(page, `${id} ${width} wide`)).toBe(moves ? 'close' : null);
+      }
+    }
+  });
+});
+
+test('a laptop with the catalogue open: a covered menu gives way beside the narrower map', async ({ browser }) => {
+  test.setTimeout(180000);
+  const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, storageState: { cookies: [], origins: [{ origin: new URL(test.info().project.use.baseURL).origin, localStorage: [] }] } });
+  const page = await context.newPage();
+  await page.goto('/maps/#layers=ireland-2022-born-outside-ireland-uk-county-lgd');
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  // The catalogue beside the map leaves the strip narrower than one line.
+  expect(await strip(page).evaluate((el) => el.offsetWidth)).toBeLessThan(780);
+  const found = await page.evaluate(() => {
+    const el = document.getElementById('statisticStrip');
+    const menus = [...el.querySelectorAll('.stat-choices__choice')].map((c) => c.getBoundingClientRect());
+    const more = el.querySelector('.test2-statistic-strip__more').getBoundingClientRect();
+    return { overMore: menus.some((r) => r.right > more.left + 0.5 && r.bottom > more.top + 0.5 && r.top < more.bottom - 0.5), height: el.offsetHeight };
+  });
+  expect(found.overMore).toBe(false);
+  expect(found.height).toBeLessThanOrEqual(60);
+  await context.close();
 });
 
 test('the list and the strip by keyboard', async ({ page }) => {
