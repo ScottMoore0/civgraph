@@ -583,6 +583,8 @@ export interface FeatureStatisticView {
   entryId?: string;
   areaName?: string;
   missing?: boolean;
+  /** Why some areas have no figure, shown for an area that has none. */
+  noFigureNote?: string;
   valueLabel?: string;
   valueText?: string;
   numeratorLabel?: string | null;

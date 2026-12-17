@@ -83,6 +83,15 @@ test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures 
   assert.equal(licenceFor({ source: { title: 'NISRA Census 2021' } }), LICENCES.ogl);
 });
 
+test('an area whose figure is blank in the table has no figure, not nought', () => {
+  const entry = byId('data-2021-population-settlement');
+  const withheld = statisticFor(entry, { Geography: 'MAGHERAVEELY', GeographyCode: 'N11000359', Population: '' });
+  assert.deepEqual([withheld.missing, withheld.value, withheld.valueText], [true, null, '']);
+  assert.match(entry.noFigureNote, /NISRA withholds the counts/);
+  const given = statisticFor(entry, { Geography: 'CRAWFORDSBURN', GeographyCode: 'N11000566', Population: '632' });
+  assert.deepEqual([given.missing, given.valueText], [false, '632']);
+});
+
 test('a categorical scale (Pobal) is one named class a value', () => {
   const classes = overlayClasses(byId('pobal-hp-2016-ed'));
   assert.equal(classes.length, 8);
