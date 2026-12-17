@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T22:47:57.900Z",
+  "generatedAt": "2026-12-17T09:40:16.176Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,14 +10,9 @@
   },
   "scopedRun": {
     "ids": [
-      "lgd-1972-vector",
-      "pc-1920-vector",
-      "stormont-1920-v2-vector",
-      "counties-county-boroughs-1915-vector",
-      "admin-areas-1930-04-01-vector",
-      "nuts-3-vector"
+      "eds-munster-1955-vector"
     ],
-    "checked": 6
+    "checked": 1
   },
   "results": [
     {
@@ -3578,16 +3573,17 @@
     },
     {
       "layerId": "eds-leinster-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1911-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1911-vector-2026-12-17.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/6959486",
+      "contentRange": "bytes 0-15/7203226",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:49.371Z"
     },
     {
       "layerId": "eds-leinster-1926-vector",
@@ -3943,16 +3939,17 @@
     },
     {
       "layerId": "eds-munster-1955-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7054833",
+      "contentRange": "bytes 0-15/7485300",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:40:15.871Z"
     },
     {
       "layerId": "eds-munster-1957-vector",
@@ -3969,42 +3966,45 @@
     },
     {
       "layerId": "eds-munster-1965-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7056020",
+      "contentRange": "bytes 0-15/7486468",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:49.908Z"
     },
     {
       "layerId": "eds-munster-1966-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7057792",
+      "contentRange": "bytes 0-15/7487853",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:50.088Z"
     },
     {
       "layerId": "eds-munster-1970-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7064033",
+      "contentRange": "bytes 0-15/7495988",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:50.282Z"
     },
     {
       "layerId": "eds-munster-1971-vector",
@@ -4152,29 +4152,31 @@
     },
     {
       "layerId": "eds-roi-1921-leinster-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-leinster-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-leinster-vector-2026-12-17.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/6965140",
+      "contentRange": "bytes 0-15/7209239",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:50.438Z"
     },
     {
       "layerId": "eds-roi-1921-munster-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/8982308",
+      "contentRange": "bytes 0-15/9255239",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-17T09:39:50.575Z"
     },
     {
       "layerId": "eds-roi-1921-ulster-vector",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T22:47:58.620Z",
+  "generatedAt": "2026-12-17T09:39:56.895Z",
   "cdnBase": "https://data.civgraph.net/data/maps/test",
   "r2Prefix": "data/maps/test",
   "assets": [
@@ -9341,6 +9341,7 @@
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-connacht-1997-vector-test.pmtiles --file render/pmtiles/generated/eds-connacht-1997-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-connacht-2006-vector-test.pmtiles --file render/pmtiles/generated/eds-connacht-2006-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-connacht-2019-vector-test.pmtiles --file render/pmtiles/generated/eds-connacht-2019-vector-test.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1911-vector-2026-12-17.pmtiles --file render/pmtiles/generated/eds-leinster-1911-vector-2026-12-17.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles --file render/pmtiles/generated/eds-leinster-1926-vector-2026-12-09.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1931-vector.pmtiles --file render/pmtiles/generated/eds-leinster-1931-vector.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-leinster-1936-vector.pmtiles --file render/pmtiles/generated/eds-leinster-1936-vector.pmtiles --remote --content-type application/octet-stream",
@@ -9364,6 +9365,8 @@
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles --file render/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-munster-2006-vector-test.pmtiles --file render/pmtiles/generated/eds-munster-2006-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-roi-1921-connacht-vector-2026-12-12.pmtiles --file render/pmtiles/generated/eds-roi-1921-connacht-vector-2026-12-12.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-roi-1921-leinster-vector-2026-12-17.pmtiles --file render/pmtiles/generated/eds-roi-1921-leinster-vector-2026-12-17.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles --file render/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-roi-1921-ulster-vector-test.pmtiles --file render/pmtiles/generated/eds-roi-1921-ulster-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles --file render/pmtiles/generated/eds-ulster-1911-vector-2026-12-08.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/eds-ulster-1921-vector.pmtiles --file render/pmtiles/generated/eds-ulster-1921-vector.pmtiles --remote --content-type application/octet-stream",
