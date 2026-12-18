@@ -221,6 +221,10 @@ export function footer() {
   ].join('\n'));
 }
 
+/**
+ * The Support dialog. Its text is Phelim Birch's Support Us text (Google Doc "Civgraph Descriptions &
+ * Sources", Page descriptions > Support Us), verbatim (owner approval, 18 Dec 2026).
+ */
 export function supportModal() {
   return raw([
     '<div aria-label="Support Civgraph" aria-modal="true" class="support-modal hidden" id="supportModal" role="dialog">',
@@ -260,8 +264,8 @@ export function supportModal() {
     '<div class="support-modal__message">',
     '<p>Support the work of myself and other contributors with a one-off tip, or a subscription of £5 a month, or £45 a year.</p>',
     "<p>I've gone out of pocket to put together Civgraph, through subscriptions to newspaper archives, buying a better computer to enable me to produce maps like the 1984 and 1972 council wards maps in digitised formats, and spending on tools to help me develop the website.</p>",
-    '<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps available, expand the features on the website, and extend the website beyond maps and boundaries, to include data like election results, Hansard and biographies, all in one place.</p>',
-    "<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever. Civgraph's own maps and data are CC BY 4.0; some contributed maps are CC BY-SA 4.0, as each map says.</p>",
+    '<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps and data available and expand the features on the website.</p>',
+    "<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>",
     '</div>',
     '</div>',
     '</div>',

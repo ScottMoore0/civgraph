@@ -77,5 +77,22 @@ for (const size of SIZES) {
       await expect(page.locator('footer .ftr__nav a[href="/pages/contact"]')).toHaveText('Contact');
       await noSidewaysScroll(page);
     });
+    test('Support Us: the dialog shows his text', async ({ page }) => {
+      await page.goto('/pages/api.html');
+      const toggle = page.locator('.mobile-menu-toggle');
+      if (await toggle.isVisible()) await toggle.click();
+      await page.locator('#supportBtn').click();
+      const dialog = page.locator('#supportModal');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('.support-modal__message p')).toHaveText([
+        'Support the work of myself and other contributors with a one-off tip, or a subscription of £5 a month, or £45 a year.',
+        "I've gone out of pocket to put together Civgraph, through subscriptions to newspaper archives, buying a better computer to enable me to produce maps like the 1984 and 1972 council wards maps in digitised formats, and spending on tools to help me develop the website.",
+        'With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps and data available and expand the features on the website.',
+        "All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.",
+      ]);
+      await expect(dialog).toContainText('Tip me via Ko-fi');
+      await expect(dialog).toContainText('Become a subscriber via Substack');
+      await noSidewaysScroll(page);
+    });
   });
 }
