@@ -129,5 +129,6 @@ test('W48-SD-05 the 1831 general election: every county electorate is the return
   const galway = `${dir}/galway-borough.json`;
   assert.ok(!wikipedia.has(galway));
   assert.equal(contestNotes(json(galway)).find((n) => n.label === 'Electorate')?.text, 'Estimated number qualified to vote: about 2,100 in 1831 (History of Parliament)');
-  assert.deepEqual(fixOf(`${dir}/dublin-university.json`), { electorateNote: 'The History of Parliament gives 96 as the full number of electors' });
+  // No electorate; the 80 who voted came later (Stooks Smith, one seat, equal to the votes: w59-papers round 2, owner yes of 18 Dec 2026).
+  assert.deepEqual(fixOf(`${dir}/dublin-university.json`), { electorateNote: 'The History of Parliament gives 96 as the full number of electors', 'Constituency.countInfo.Total_Poll': '80' });
 });
