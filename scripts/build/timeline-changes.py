@@ -221,6 +221,11 @@ class Catalogue:
             return []
         entry = self.maps.get(map_id) or self.variants.get(map_id) or {}
         layer = self.resolve_layer(map_id)
+        # A group map is drawn from all its children. A child layer that names the group as its
+        # parentId is found by resolve_layer, but it is one province of the map, not the whole
+        # of it: read the children (eds-roi-1946 to eds-roi-1955 were compared on Leinster alone).
+        if layer and child_ids(entry) and map_id not in (layer.get('id'), layer.get('sourceMapId')):
+            layer = None
         label = (layer or {}).get('labelProperty') or entry.get('labelProperty')
         if layer and layer.get('geometryType') not in ('polygon', 'multipolygon', None):
             return []
