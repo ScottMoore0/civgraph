@@ -8,7 +8,8 @@ import { ELECTION_SHELF_COLOURS } from '../views/colours.mjs';
 import { esc, plural, shortDate, whereChips } from './util.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
-import { extrasHtml, aboutHtml } from './view-maps.js';
+import { extrasHtml, aboutHtml, sectionNotesHtml } from './view-maps.js';
+import { siteNumber } from '../../../core/src/format.js';
 import { PeopleSearch } from './search.js';
 import bodyShortLabels from '../../../registries/src/browser/body-short-labels.mjs';
 import electionGroups from '../../../registries/src/browser/election-groups.mjs';
@@ -79,13 +80,17 @@ export function resultsHtml(c) {
   const banner = c.person ? personBannerHtml(c) : '';
   // General elections are the default; say how many by-elections that leaves out, and offer them.
   const byHidden = c.efilters.ekind === 'general' && !c.person ? c.byElectionsHidden() : 0;
-  const showBy = byHidden ? ` <button type="button" class="cn-link" data-cn-filter="ekind" data-value="">Show ${plural(byHidden, 'by-election')} too</button>` : '';
+  // Phelim Birch's words and spelling, "bye-elections" (owner approval, 18 Dec 2026).
+  const showBy = byHidden ? ` <button type="button" class="cn-link" data-cn-filter="ekind" data-value="">Click here to show ${siteNumber(byHidden)} bye-elections too</button>` : '';
   if (!list.length) {
     const none = c.query ? `No general elections match “${esc(c.query)}”.` : 'No elections match these filters.';
     return `${extras}${banner}<p class="cn-empty" role="status">${none}${showBy}
       ${c.activeFilterCount('elections') ? ' <button type="button" class="cn-link" data-cn-act="clear-filters">Clear the filters</button>' : ''}${c.otherTabHint()}</p>`;
   }
-  const summary = c.person ? '' : `<p class="cn-summary" role="status">${plural(list.length, c.efilters.ekind === 'general' ? 'general election' : c.efilters.ekind === 'by-election' ? 'by-election' : 'election')}${c.query ? ` match “${esc(c.query)}”` : ''}${c.activeFilterCount('elections') ? ', filtered' : ''}. Open one to draw it on the map with its results.${showBy}</p>`;
+  // The default list (general elections, no search or filter) has Phelim Birch's line, "(no.)
+  // elections (including referendums)", and his notes under it; any other keeps its own count.
+  const plain = c.efilters.ekind === 'general' && !c.query && !c.activeFilterCount('elections');
+  const summary = c.person ? '' : plain ? `<p class="cn-summary" role="status">${siteNumber(list.length)} elections (including referendums)${showBy}</p>${sectionNotesHtml('elections')}` : `<p class="cn-summary" role="status">${plural(list.length, c.efilters.ekind === 'general' ? 'general election' : c.efilters.ekind === 'by-election' ? 'by-election' : 'election')}${c.query ? ` match “${esc(c.query)}”` : ''}${c.activeFilterCount('elections') ? ', filtered' : ''}. Open one to draw it on the map with its results.${showBy}</p>`;
   const shelves = shelvesOf(list);
   const body = shelves.map(({ g, es }) => shelfHtml(c, g, es, shelves.length === 1)).join('');
   // A search that names a body or a year ("Dáil 2020") wants the election: parties and people

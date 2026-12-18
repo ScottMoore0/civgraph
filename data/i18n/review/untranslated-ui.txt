@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 107, code 103, part 0, later 0.
+# Counts: interface 0, data 223, prose 111, code 103, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/maps/index.html	- full catalogue
 prose	pages	site/maps/index.html	- how to find maps, fetch geometry, and compute feature correspondence (tested recipe)
@@ -206,6 +206,7 @@ prose	pages	site/pages/about.html	How far each source, election series and map s
 prose	search	site/apps/proni-search/index.html	Independent PRONI Search is an app created independently by Civgraph, which contains all 1,538,177 records which exist on the official PRONI eCatalogue, while providing an easier user interface, powerful search features, exportable spreadsheets of record data, and easily-shareable records.
 prose	search	site/apps/qub-catalogue/index.html	Independent QUB Library Search is an app made by Civgraph. It holds the records of Queen’s University Belfast Library’s catalogue within Civgraph’s scope (law, parliaments, elections, local government, places and maps, population, political history and reference works), from a snapshot harvested in November 2026: what the catalogue recorded then, not live availability.
 prose	pages	site/pages/about.html	individual contributors, credited by name on the maps they made, among them Phelim Birch, Paddy Matthews and Scott Moore.
+prose	browse	site/browse/portal.js	Information on records held by the Public Record Office of Northern Ireland (PRONI). Alternatively, you can view this collection on our
 prose	pages	site/maps/index.html	Interactive maps of the administrative geography and history of Ireland. The map viewer needs JavaScript (it renders with MapLibre GL / WebGL).
 data	app	packages/map/src/ui/flat-view-render.js	Ireland / Northern Ireland
 data	app	packages/map/src/ui/flat-view-render.js	Ireland Hills and Mountains
@@ -293,6 +294,8 @@ data	app	packages/map/src/ui/flat-view-render.js	OSNI Map Sheet Coverage Grids a
 data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	OSNI Open Data
 data	app	packages/map/src/ui/flat-view-render.js	OSNI Printed Raster Maps
 prose	pages	site/pages/api.html	Our API includes our map catalogue, elections, political parties/labels, registers of interests, parliamentary divisions/votes, our catalogued sources, our semantic graph, a map feature search and the Public Record Office of Northern Ireland eCatalogue.
+prose	browse	site/browse/portal.js	Our collection of election and referendum data. Alternatively, you can visualise this collection on our {x}.
+prose	browse	site/browse/portal.js	Our collection of statistical tables. Alternatively, you can visualise this collection on our {x}.
 prose	pages	site/pages/about.html	Our data is also mirrored to the Internet Archive, so it stays available independently of this site. Civgraph holds a mirror of all data from Open Data NI and the Open Data Portal Ireland. Where a rights position hasn't been established, we record it as unestablished and the material stays unpublished until it's settled.
 prose	pages	site/index.html	Our site features a vast collection of maps, election and demographic data, profiles for people and political parties, apps for finding information and more. Everything is free to view and download.
 data	app	packages/map/src/ui/catalogue-filters.js	Paddy Matthews
@@ -401,6 +404,7 @@ code	app	packages/map/src/election-trend-chart.mjs	the trend crosshair
 code	app	packages/map/src/election/table-controls-methods.js	thead th, tbody td:nth-child(-n+4)
 prose	pages	site/pages/about.html	These are concrete pieces of work that would each make a real difference, and none of them are started. Phelim Birch, who has contributed a large part of the catalogue already, has offered to guide anyone who wants to take one on.
 prose	pages	site/apps/index.html	This is our collection of “apps”, tools that make the job of finding information and civic documents easier.
+prose	browse	site/browse/portal.js	This is our entire collection of data and information. You can search it above or browse by category below.
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure (ROI National Roads)
 code	app	packages/map/app/app.js	timeline apply

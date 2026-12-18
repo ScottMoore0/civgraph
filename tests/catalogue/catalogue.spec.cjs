@@ -18,7 +18,7 @@ const lgd = catalogue.series.find((s) => s.id === LGD);
 const LGD_NEWEST = lgd.members[0].id;
 
 const ofKind = (kind) => catalogue.series.filter((s) => s.kind === kind);
-const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Historic']];
+const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Scanned']];
 const mapsOf = (kind) => ofKind(kind).reduce((n, s) => n + s.members.length + (s.local?.length || 0), 0);
 const pane = (page) => page.locator('#catalogueFlatView [data-cn-root]');
 const row = (page, id) => pane(page).locator(`[data-cn-series="${id}"]`);
@@ -541,14 +541,14 @@ test('C23 the sections are what a map draws, then Elections; Boundaries first', 
   // The five sections; the filter button after them takes a tab's look but is not one (N66).
   const tabs = pane(page).locator('.catalogue-flat__sections .catalogue-flat__section-tab[data-cn-tab]');
   await expect(tabs).toHaveCount(5);
-  await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
   await expect(tabs.first()).toHaveAttribute('aria-current', 'true');
   // Each section counts its maps, not its rows (Phelim Birch, 2026-10-10); Statistics its subjects,
   // the rows it shows (owner, 9 Dec 2026), as each has a map for every place, year and area.
   for (const [id, kind] of SECTION_TABS) await expect(pane(page).locator(`[data-cn-tab="${id}"] .cn-tab__count`)).toHaveText((id === 'statistics' ? ofKind(kind).length : mapsOf(kind)).toLocaleString('en-GB'));
-  // The line under the tabs gives the same map count as the tab, named for its section
-  // (QA 2026-11-11, M3: it said "324 maps" beside "Boundaries 343").
-  await expect(pane(page).locator('.cn-summary--count')).toContainText(`${mapsOf('Boundary').toLocaleString('en-GB')} maps in Boundaries`);
+  // The line under the tabs gives the same map count as the tab (QA 2026-11-11, M3: it said
+  // "324 maps" beside "Boundaries 343"), in Phelim Birch's words since 18 Dec 2026.
+  await expect(pane(page).locator('.cn-summary--count')).toContainText(`series with ${mapsOf('Boundary').toLocaleString('en-GB')} total maps`);
   // Among the boundaries, People & Places is called Census & Statistical Areas.
   await expect(pane(page).locator('#cn-shelf-people-and-places .cn-shelf__name')).toHaveText('Census & Statistical Areas');
   // Government & Administration and Elections & Representation split into Current and Former;
@@ -1454,7 +1454,7 @@ test('N67 the Provider list: beside its button, most credited first, reorderable
 test('N68 the count line says what the filters leave, beside the section\'s own count', async ({ page }) => {
   await open(page);
   const line = pane(page).locator('.cn-summary--count');
-  const total = `${mapsOf('Boundary').toLocaleString('en-GB')} maps in Boundaries.`;
+  const total = `series with ${mapsOf('Boundary').toLocaleString('en-GB')} total maps`;
   await expect(line).toContainText(total);
   await expect(pane(page).locator('.cn-summary__filtered')).toHaveCount(0);
   await openFilters(page);
@@ -1480,13 +1480,13 @@ test('N45 the map\'s timeline: the date above, the catalogue category under it',
   await expect(page.locator('#timelineLabel')).toHaveText(/^\d{4}$|\d{4}$/);
 });
 
-test('N46 the section names are Places and Historic at every width', async ({ page }) => {
+test('N46 the section names are Places and Scanned at every width (Historic until Phelim Birch named it Scanned, 18 Dec 2026)', async ({ page }) => {
   await open(page);
   const tabs = () => pane(page).locator('.cn-tab').evaluateAll((els) => els.filter((el) => el.offsetParent).map((el) => el.querySelector('.cn-tab__label')?.textContent));
-  expect(await tabs()).toEqual(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  expect(await tabs()).toEqual(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
   // A phone shows the same names under the icons: there is no shortened form to switch to.
   await expect(pane(page).locator('.cn-tab__short, .cn-tab__long')).toHaveCount(0);
-  expect(await pane(page).locator('.cn-tab .cn-tab__label').allTextContents()).toEqual(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  expect(await pane(page).locator('.cn-tab .cn-tab__label').allTextContents()).toEqual(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
 });
 
 /* ------------------------------------------------------------------ Phelim Birch's review, 20 Nov 2026 */

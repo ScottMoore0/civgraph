@@ -238,6 +238,12 @@ export const CATALOGUE_CSS = `
 .cn-erow__about[open] > summary { margin-bottom: 6px; }
 .cn-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12px; color: var(--cn-muted); }
 .cn-key__item { display: inline-flex; align-items: center; gap: 6px; }
+/* Phelim Birch's three lines under a section's count (18 Dec 2026). */
+.cn-notes { margin: 2px 0 10px; font-size: 12px; color: var(--cn-muted); }
+.cn-notes p { margin: 0 0 2px; }
+.cn-notes a { color: inherit; text-decoration: underline; }
+.cn-notes__icon { display: inline-flex; vertical-align: -2px; }
+.cn-notes__icon svg { width: 13px; height: 13px; }
 .cn-key .cn-chip__dot--todo { color: var(--cn-amber-ink); }
 .cn-chip--todo:hover { background: var(--cn-amber-bg); border-color: transparent; }
 .cn-chip--todo-toggle { color: var(--cn-amber-ink); border-style: dashed; border-color: color-mix(in srgb, var(--cn-amber-ink) 55%, transparent); background: none; }

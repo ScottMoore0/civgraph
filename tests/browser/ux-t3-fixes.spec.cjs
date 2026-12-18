@@ -26,12 +26,13 @@ test('T3-01 · the map count is formatted and internal codes are gone', async ({
 
   const section = await page.evaluate(() => {
     const summary = document.querySelector('#catalogueFlatView .cn-summary--count')?.textContent || '';
-    const match = summary.match(/([\d,]+) maps? in (.+)\.$/);
+    // Phelim Birch's count line since 18 Dec 2026: "76 series with 343 total maps".
+    const match = summary.match(/series with ([\d,]+) total maps/);
     const tab = document.querySelector('#catalogueFlatView [data-cn-tab][aria-current="true"]');
     return {
       summary,
       shown: match?.[1] || null,
-      label: match?.[2] || null,
+      label: match ? tab?.querySelector('.cn-tab__label')?.textContent?.trim() || null : null,
       tabLabel: tab?.querySelector('.cn-tab__label')?.textContent?.trim() || null,
       tabCount: tab?.querySelector('.cn-tab__count')?.textContent?.trim() || null,
       expected: (() => {
