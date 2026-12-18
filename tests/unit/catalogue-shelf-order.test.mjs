@@ -42,12 +42,16 @@ test('Planning & Property ends with its "Other" row', () => {
   assert.equal(ordered.at(-1)?.id, 'housing-and-regeneration-housing-and-land');
 });
 
-test('on every shelf, Surfaces & Scans included, no row follows an "Other ..." row (Phelim Birch review #18)', () => {
+test('on every shelf, the scanned surfaces\' Earth & Terrain included, no row follows an "Other ..." row (Phelim Birch review #18)', () => {
   const src = JSON.parse(readFileSync('data/catalogue/catalogue.source.json', 'utf8'));
   /** @type {{ id: string, name: string, subject: string }[]} */
   const series = src.series;
   const isOther = (/** @type {{ name: string }} */ s) => /^other(?![a-z])/i.test(s.name.trim());
-  assert.ok(src.shelves.some((/** @type {{ id: string }} */ s) => s.id === 'surfaces-and-scans'));
+  // The Surfaces & Scans shelf is gone (owner, 18 Dec 2026): its rows list under Scanned, and its
+  // three subjects sit on Earth & Terrain, so the loop below still checks them.
+  assert.ok(!src.shelves.some((/** @type {{ id: string }} */ s) => s.id === 'surfaces-and-scans'));
+  const earth = src.shelves.find((/** @type {{ id: string }} */ s) => s.id === 'earth-and-terrain');
+  for (const sub of ['surfaces-elevation-and-terrain', 'surfaces-airborne-geophysics', 'surfaces-water-quality-modelling']) assert.ok(earth.subjects.includes(sub), sub);
   for (const shelf of src.shelves) {
     const rowsOf = shelf.subjects.flatMap((/** @type {string} */ sub) => series.filter((s) => s.subject === sub));
     // A row a test names as "Other" on this shelf, to prove the rule holds where none is yet.
