@@ -936,6 +936,19 @@ parliamentary constituencies ¦ ¦
 @elections.body_story.formed_after Formed after ¦ ¦
 @elections.body_story.no_story The seats and turnout over time are read from the app's data files, which are not available here. ¦ ¦
 
+# Party strength between elections (w59-seats, owner 18 Dec 2026; lib/party-strength.js).
+@elections.party_strength.heading Party strength between elections ¦ ¦
+@elections.party_strength.lead The seats each party held on a date, as a table in the cited source printed them. Each table was checked against a second record of the same date. ¦ ¦
+@elections.party_strength.on_day Party strength on {date} ¦ ¦
+@elections.party_strength.in_month Party strength in {date} ¦ ¦
+@elections.party_strength.area_only The seats in {area} only. ¦ ¦
+@elections.party_strength.party Party ¦ ¦
+@elections.party_strength.seats Seats ¦ ¦
+@elections.party_strength.vacant Vacant ¦ ¦
+@elections.party_strength.total Total ¦ ¦
+@elections.party_strength.source Source ¦ ¦
+@elections.party_strength.page p. {page} ¦ ¦
+
 # Closest results and records (benchmark improvement 10, approved 29 Nov 2026; lib/records.js).
 @elections.records.title Closest results and records ¦ ¦
 @elections.records.lead Records across every election Civgraph holds, worked out from the results on file. Each figure links to its contest, whose page lists all its sources; the first source is named beside it. ¦ ¦

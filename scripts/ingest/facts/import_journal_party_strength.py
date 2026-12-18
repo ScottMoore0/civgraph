@@ -321,7 +321,11 @@ def council_check(council, date):
         return dict(verdict=ADD, table=COUNCIL_TABLES[date], against=['civgraph-election-records'],
                     how=f'Civgraph\'s {year} district council results, with the by-elections it holds to the date, give '
                         f'the same seats (defections between elections are not in those records, and no list of them '
-                        f'for the term was found).')
+                        f'for the term was found).',
+                    # Shown with the table (owner's yes of 18 Dec 2026, w59-seats: keep the 2002 and 2005
+                    # tables, with this note).
+                    note='Checked against Civgraph\'s own election results and by-elections only: no list of '
+                         'defections for this term was found.')
     return dict(verdict=ADD, table=COUNCIL_TABLES[date], against=['civgraph-election-records', 'wikipedia'],
                 how='Civgraph\'s 2014 district council results, with the changes during the term Wikipedia lists for '
                     f'the council, give the same seats on {date}.',
@@ -387,6 +391,8 @@ def main():
                 s['vacant'] = vacant
             if chk.get('basis'):
                 s['basis'] = chk['basis']
+            if chk.get('note'):
+                s['note'] = chk['note']
             if chk.get('table'):
                 s['table'] = chk['table']
             s['seats'] = seats

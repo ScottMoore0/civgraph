@@ -23,6 +23,8 @@ export interface PartyStrengthDocument {
     vacant?: number;
     /** The basis the table itself states (who it counts under a party), in the table's terms. */
     basis?: string;
+    /** A short factual note shown with the table: a limit of its check (facts only). */
+    note?: string;
     /** The table's number in the article, when it prints one. */
     table?: string;
     seats: Array<{

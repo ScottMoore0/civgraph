@@ -23,6 +23,7 @@
           "total": { "type": "integer", "minimum": 1, "description": "The seats in the body (or council, or area) on the date, vacancies included." },
           "vacant": { "type": "integer", "minimum": 0 },
           "basis": { "type": "string", "description": "The basis the table itself states (who it counts under a party), in the table's terms." },
+          "note": { "type": "string", "minLength": 10, "description": "A short factual note shown with the table: a limit of its check (facts only)." },
           "table": { "type": "string", "description": "The table's number in the article, when it prints one." },
           "seats": {
             "type": "array",

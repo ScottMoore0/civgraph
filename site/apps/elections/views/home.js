@@ -9,6 +9,7 @@ import { mountSearch, searchFormHtml } from './search-box.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 import { alsoListedSources, bodyListing, bodySummaries, latestPerBody } from '../lib/body-list.js';
 import { bodyStoryFrame, mountBodyStory } from './body-story.js';
+import { mountPartyStrength, partyStrengthFrame } from './party-strength.js';
 
 /**
  * The group a body belongs to on the home page: the election-bodies registry's electionsHome groups
@@ -33,6 +34,8 @@ export async function render(root, route, ctx) {
     const title = renderBody(root, bodyListing(own.filter((e) => e.bodySlug === slug), others.flat(), keys), slug);
     // Benchmark improvement 5: seats and turnout over time, governments formed (views/body-story.js).
     void mountBodyStory(root, slug, ctx);
+    // The party strength between elections the cited tables print (w59-seats, owner 18 Dec 2026).
+    void mountPartyStrength(root, { body: slug }, ctx);
     return title;
   }
   // Loaded when the view runs, not when the module is read: duck.js reads the page's location at load.
@@ -88,6 +91,7 @@ function renderBody(root, list, slug) {
     <h1>${esc(name)}</h1>
     <p class="el-lead">${siteNumber(list.length)} elections, ${String(list.at(-1)?.date).slice(0, 4)}–${/** @type {(typeof list)[number]} */ (list[0]).date.slice(0, 4)}.</p>
     ${bodyStoryFrame()}
+    ${partyStrengthFrame()}
     ${[...decades].map(([d, es]) => `<section><h2>${esc(d)}</h2><ul class="el-list">${es.map((e) => `<li><a href="${appUrl.election(e.key)}">${esc(e.displayTitle)}</a> <span class="el-muted">${esc(fmtDate(e.date))}${e.bodySlug !== slug ? ` · ${esc(e.body || e.bodySlug)}` : ''}${e.contestStatus === 'uncontested' ? ' · unopposed' : ''}</span></li>`).join('')}</ul></section>`).join('')}`;
   return name;
 }
