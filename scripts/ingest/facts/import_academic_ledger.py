@@ -541,6 +541,7 @@ def build_tenures(taken_rows, rows_by_id, mine):
                 t['citations'] = [c for c in t['citations'] if c.get('fact') not in mine]
             tenure_docs[name] = doc
     held = [t for d in tenure_docs.values() for t in d['tenures']]
+    gov_ids = {t['id'] for t in tenure_docs.get('ireland-governments.json', {'tenures': []})['tenures']}
     taken = {t['id'] for t in held}
     researched = researched_tenures()
     for t in researched:
@@ -585,6 +586,19 @@ def build_tenures(taken_rows, rows_by_id, mine):
             t['citations'] = []
             add_cites(t, seg['facts'])
             clash = [h for h in held_by_key.get((oid, pid), []) if overlaps(h, t) or inside_open(h, t)]
+            gov = [h for h in held_by_key.get((oid, pid), []) if h['id'] in gov_ids and gov04_overlap(h, t)]
+            if gov and not clash:
+                # an Irish government tenure whose day of appointment is unknown (no start) is read by
+                # tests/unit/ie-governments.test.mjs GOV-04 as open back to the start; a row dated within a
+                # year before its in-post-by date is the same term (cited on it), an earlier one is not filed
+                h = gov[0]
+                row_date = t['start'] or t.get('startBy') or t['end'] or ''
+                if h.get('startBy') and row_date and int(h['startBy'][:4]) - int(row_date[:4]) <= 1:
+                    clash = [h]
+                else:
+                    for fid in seg['facts']:
+                        report.append({'fact': fid, 'section': 'office', 'result': 'not taken: before a government tenure whose start is not known', 'target': h['id']})
+                    continue
             if clash:
                 add_cites(clash[0], seg['facts'])
                 for fid in seg['facts']:
@@ -624,6 +638,13 @@ def build_tenures(taken_rows, rows_by_id, mine):
                         'aliases': aliases, 'officialPersonIds': [], 'basis': sorted(basis[pid]),
                         'citations': [{k: v for k, v in first_cite[pid].items()}]})
     return off_doc, tenure_docs, new, added_offices, persons, report
+
+
+def gov04_overlap(g, o):
+    """tests/unit/ie-governments.test.mjs GOV-04: does tenure o overlap government tenure g?"""
+    o_end = o['end'] or o.get('stillInPostOn') or o.get('startBy') or o['start'] or '9999'
+    return ((o['start'] or o.get('startBy') or '0000') < (g['end'] or '9999') and (g['start'] or '0000') <= o_end
+            and (g['start'] or '0000') != o['end'])
 
 
 def fold(text):
