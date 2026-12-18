@@ -61,6 +61,8 @@ const STATIC_PAGES = [
   ['site/pages/status.html', 'https://civgraph.net/pages/status'],
   ['site/pages/api.html', 'https://civgraph.net/pages/api'],
   ['site/pages/contact.html', 'https://civgraph.net/pages/contact'],
+  ['site/pages/report.html', 'https://civgraph.net/pages/report'],
+  ['site/pages/submit.html', 'https://civgraph.net/pages/submit'],
   ['site/pages/census-explorer.html', 'https://civgraph.net/pages/census-explorer'],
   ['site/pages/cite.html', 'https://civgraph.net/pages/cite'],
   ['site/pages/licence.html', 'https://civgraph.net/pages/licence'],

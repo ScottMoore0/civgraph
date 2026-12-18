@@ -187,8 +187,9 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
   ].join('\n'));
 }
 
-// The submission mailto is the site's own public contact link, used by the footer below.
-const SUBMIT_MAP_HREF = 'mailto:scott@civgraph.net?subject=Civgraph%20map%20submission&body=What%20the%20map%20shows%20%28the%20area%2C%20the%20subject%2C%20and%20the%20year%20or%20period%20it%20covers%29%3A%0A%0A%0AWhere%20it%20came%20from%20%28who%20made%20it%2C%20and%20where%20you%20got%20it%29%3A%0A%0A%0AWhat%20form%20it%20is%20in%20%28a%20scan%2C%20a%20PDF%2C%20a%20shapefile%2C%20GeoJSON%2C%20or%20something%20else%29%3A%0A%0A%0AWhether%20it%20can%20be%20republished%2C%20and%20under%20what%20licence%2C%20if%20you%20know%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20contribution%20credited%3A%0A%0A';
+// The footer's Submit a map opens Phelim Birch's Submission form (owner approval, 18 Dec 2026); until then it
+// was a mailto with a written message.
+const SUBMIT_MAP_HREF = '/pages/submit';
 
 export function footer() {
   return raw([

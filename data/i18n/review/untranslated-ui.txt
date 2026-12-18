@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 107, code 103, part 0, later 0.
+# Counts: interface 0, data 223, prose 110, code 103, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -60,6 +60,8 @@ data	catalogue	packages/map/src/catalogue/search.js	Assembly NI Assembly Stormon
 data	pages	scripts/build/build-status.mjs	B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978)
 prose	pages	site/index.html,site/pages/about.html	baronies of Ireland
 data	app	packages/map/src/ui/flat-view-render.js	Belfast Cycle Network
+prose	pages	site/pages/report.html	Below is a form for reporting a mistake. Alternatively, you can directly reach out to the site owner at
+prose	pages	site/pages/submit.html	Below is a form for submitting data or a map to be added to the site. Alternatively, you can directly reach out to the site owner at
 code	app	packages/map/src/election/results-model.mjs	block vote
 data	words	site/apps/lawmakers/words.js	border, brexit
 code	app	packages/map/src/entity-detail-data.mjs	Borough
@@ -79,7 +81,7 @@ prose	pages	site/pages/about.html	catalogue entries and
 data	pages	site/pages/about.html	CC BY 4.0
 data	app	packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
 data	app	packages/map/src/ui/flat-view-render.js	Census Grid (2021) (Northern Ireland)
-data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
+data	chrome,pages,catalogue,app,search	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/catalogue/index.js,packages/map/src/app/url-state.js,site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	Civgraph
 prose	pages	site/pages/about.html	Civgraph is a home for the digitising, scanning and research of volunteer contributors to coexist alongside the original sources, always clearly distinguished from them. Many of our maps are scanned and digitised by our volunteers where no official digitised version existed, mirrored and backed up for the years to come, and made available in full.
 prose	pages	site/index.html,site/pages/about.html	Civgraph is built by a small group of volunteers and the work carries on regardless, but we're always looking for people to join, and you can contribute as much or as little as you want. There's no need to know your way around GIS.
 prose	pages	site/pages/about.html	Civgraph showing the 1984 Northern Ireland ward boundaries, 552 named wards outlined in red, with a date slider reading 1984.
@@ -330,7 +332,7 @@ code	app	packages/map/src/entity-detail-data.mjs	Rural District
 code	catalogue	packages/map/src/catalogue/view-maps.js	s here
 data	app	packages/map/src/ui/flat-view-render.js	Scotland
 data	app	packages/map/src/ui/flat-view-render.js	Scotland Hills and Mountains
-data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
+data	chrome,pages,app	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/pages/contact.html,site/pages/report.html,site/pages/submit.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js	Scott Moore
 data	catalogue	packages/map/src/catalogue/search.js	Seanad Senate senator Oireachtas
 code	app	packages/map/app/app.js	search worker ready
 data	app	packages/map/src/ui/flat-view-render.js	Seas (2023) (These islands)
@@ -431,6 +433,7 @@ data	app	packages/map/src/ui/flat-view-render.js	Water Quality and Hydrology
 prose	pages	site/pages/about.html	We aim to record where every item came from. That's the discipline Civgraph runs on, and automated checks enforce it rather than leaving it to memory.
 prose	pages	site/index.html	We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north, CC BY 4.0 material from Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.
 data	catalogue	packages/map/src/catalogue/search.js	Westminster House of Commons UK parliament MP
+prose	pages	site/pages/submit.html	What attribute should be used for labeling? Please give answers for English, Irish and Ulster-Scots if applicable.
 prose	pages	site/pages/about.html	What is left gets drawn in QGIS against the scan, following streets, fences, field boundaries and rail lines, which is what the original surveyors used too.
 prose	pages	site/pages/api.html	When using, please identify your client via User-Agent. Answers are cached for a few minutes, and data.civgraph.net should be used for whole datasets. All data should be credited to Civgraph and (if applicable) its original source using the specified licence.
 prose	search	site/apps/qub-catalogue/views.js	Where QUB Library’s catalogue placed this record in November 2026: not live availability. QUB Library’s own catalogue says where it is now.

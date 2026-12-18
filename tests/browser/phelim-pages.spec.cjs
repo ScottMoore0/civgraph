@@ -94,5 +94,62 @@ for (const size of SIZES) {
       await expect(dialog).toContainText('Become a subscriber via Substack');
       await noSidewaysScroll(page);
     });
+    test('Report a mistake: his form; the button opens an email written from the answers', async ({ page }) => {
+      await page.goto('/pages/report.html');
+      await expect(page.locator('main h1')).toHaveText('Report a mistake');
+      await expect(page.locator('main .plain__lead')).toHaveText('Below is a form for reporting a mistake. Alternatively, you can directly reach out to the site owner at scott@civgraph.net.');
+      const form = page.locator('form[data-mailto-form]');
+      await expect(form.locator('label')).toHaveText(['Contact (required)', 'Mistake type (required)', 'Details (required)', 'Sources (optional)', 'Corrected file link (optional)']);
+      await expect(form.locator('#report-type option')).toHaveText(['', 'Map', 'Demographic data', 'Election data', 'Other']);
+      await expect(form.locator('.mailto-field__hint')).toHaveText('Describe the mistake, in as much or as little detail as you need');
+      const send = form.getByRole('link', { name: 'Report a correction' });
+      // Nothing filled in: the click opens nothing and the browser points at the first empty field.
+      await send.click();
+      expect(await form.locator('#report-contact').evaluate((el) => el.matches(':invalid'))).toBe(true);
+      expect(page.url()).toContain('/pages/report.html');
+      await form.locator('#report-contact').fill('A reader');
+      await form.locator('#report-type').selectOption('Map');
+      await form.locator('#report-details').fill('The 1984 ward of X is drawn too far north.');
+      const href = await send.getAttribute('href');
+      expect(href).toBe('mailto:scott@civgraph.net?subject=Civgraph%20correction&body='
+        + encodeURIComponent('Contact\nA reader\n\nMistake type\nMap\n\nDetails\nThe 1984 ward of X is drawn too far north.'));
+      // No answer ever goes into the page's own address.
+      expect(page.url()).not.toContain('reader');
+      await noSidewaysScroll(page);
+    });
+
+    test('Submission: his form; the labelling and map(s) fields show only for their types', async ({ page }) => {
+      await page.goto('/pages/submit.html');
+      await expect(page.locator('main h1')).toHaveText('Submission');
+      const form = page.locator('form[data-mailto-form]');
+      const label = form.locator('.mailto-field', { has: page.locator('#submit-label') });
+      const maps = form.locator('.mailto-field', { has: page.locator('#submit-maps') });
+      await expect(label).toBeHidden();
+      await expect(maps).toBeHidden();
+      await form.locator('#submit-type').selectOption('Map');
+      await expect(label).toBeVisible();
+      await expect(label.locator('label')).toHaveText('What attribute should be used for labeling? Please give answers for English, Irish and Ulster-Scots if applicable.');
+      await expect(maps).toBeHidden();
+      await form.locator('#submit-type').selectOption('Election data');
+      await expect(label).toBeHidden();
+      await expect(maps).toBeVisible();
+      await expect(maps.locator('label')).toHaveText('What map(s) should your submission use? (required)');
+      await expect(form.locator('#submit-place option')).toHaveText(['', 'Republic of Ireland', 'Northern Ireland', 'Both']);
+      const answers = { '#submit-contact': 'A reader', '#submit-title': 'Results', '#submit-description': 'Ward results', '#submit-sources': 'A newspaper', '#submit-date': '1973', '#submit-creator': 'A reader', '#submit-section': 'Elections', '#submit-maps': 'Wards 1973' };
+      for (const [sel, value] of Object.entries(answers)) await form.locator(sel).fill(value);
+      await form.locator('#submit-place').selectOption('Northern Ireland');
+      const body = decodeURIComponent(String((await form.getByRole('link', { name: 'Submit a map' }).getAttribute('href')) || '').split('&body=')[1] || '');
+      expect(body).toContain('Submission type\nElection data');
+      expect(body).toContain('What map(s) should your submission use?\nWards 1973');
+      expect(body).not.toContain('labeling');
+      await noSidewaysScroll(page);
+    });
+
+    test('the footer and Contact lead to the two forms', async ({ page }) => {
+      await page.goto('/pages/contact.html');
+      await expect(page.locator('footer .ftr__nav').getByRole('link', { name: 'Submit a map' })).toHaveAttribute('href', '/pages/submit');
+      await expect(page.locator('main').getByRole('link', { name: 'submitting data/a map to the site' })).toHaveAttribute('href', '/pages/submit');
+      await expect(page.locator('main').getByRole('link', { name: 'reporting mistakes' })).toHaveAttribute('href', '/pages/report');
+    });
   });
 }

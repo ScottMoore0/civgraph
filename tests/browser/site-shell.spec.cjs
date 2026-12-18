@@ -24,6 +24,8 @@ const PAGES = [
   { name: 'status', url: '/pages/status.html' },
   { name: 'api', url: '/pages/api.html' },
   { name: 'contact', url: '/pages/contact.html' },
+  { name: 'report', url: '/pages/report.html' },
+  { name: 'submit', url: '/pages/submit.html' },
   { name: 'privacy', url: '/pages/privacy.html' },
   { name: 'licence', url: '/pages/licence.html' },
   { name: 'cite', url: '/pages/cite.html' },

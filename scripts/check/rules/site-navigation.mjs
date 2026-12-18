@@ -53,6 +53,8 @@ const PAGES = [
   'site/pages/status.html',
   'site/pages/api.html',
   'site/pages/contact.html',
+  'site/pages/report.html',
+  'site/pages/submit.html',
   'site/pages/privacy.html',
   'site/pages/licence.html',
   'site/pages/cite.html',

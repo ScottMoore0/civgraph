@@ -97,6 +97,9 @@ const PAGES = new Map([
   ['site/pages/api.html', SITE_PAGE],
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026): linked from the footer.
   ['site/pages/contact.html', SITE_PAGE],
+  // Phelim Birch's two forms (owner approval 18 Dec 2026): their button opens a pre-filled email.
+  ['site/pages/report.html', SITE_PAGE],
+  ['site/pages/submit.html', SITE_PAGE],
   // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy, Licence, How to cite
   // and Downloads. Each is unlinked and noindex until its `live` flag (info-pages.js) is set;
   // Licence and How to cite went live on 24 Nov 2026.
