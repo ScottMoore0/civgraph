@@ -3,7 +3,7 @@
  * shows his words, laid out as he asked, at a desktop width and at 375 px, with nothing wider
  * than the screen.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/phelim-pages.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs phelim-pages.spec.cjs
  */
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 

@@ -4,7 +4,7 @@
  * owner already written from the answers. Nothing is sent to or stored by the site.
  *
  * Pure: no DOM. The page script (site/assets/pages/js/mailto-form.js) reads the fields and calls
- * these; tests/unit/mailto-form.test.mjs holds them.
+ * these; mailto-form.test.mjs holds them.
  */
 
 /**

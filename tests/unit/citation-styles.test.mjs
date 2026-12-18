@@ -14,7 +14,8 @@ test('every style, in the menu\'s order', () => {
 
 test('a map layer in each style', () => {
   const c = byId(citations(wards));
-  // Plain is the line the Cite button copied before; a title naming its year is not given it twice.
+  // Plain is the line the Cite button copied before (the site's date, formatDisplayDate); a title
+  // naming its year is not given it twice.
   assert.equal(c.plain, 'Scott Moore. Wards 1984 [map layer]. Civgraph, https://civgraph.net/maps/#map=wards-1984 (accessed 18 Dec 2026).');
   assert.equal(c.apa, 'Scott Moore. (1984). Wards 1984 [Map layer]. Civgraph. https://civgraph.net/maps/#map=wards-1984');
   assert.equal(c.mla, 'Scott Moore. “Wards 1984.” Civgraph, 1984, https://civgraph.net/maps/#map=wards-1984. Accessed 18 Dec. 2026.');
@@ -35,7 +36,7 @@ test('a map layer in each style', () => {
 
 test('several creators, no year, a record that is not a map', () => {
   const c = byId(citations({ who: 'Phelim Birch, Paddy Matthews', title: 'Electoral Divisions', kind: 'election', url: 'https://civgraph.net/x', accessed: '2026-01-05' }));
-  assert.equal(c.plain, 'Phelim Birch, Paddy Matthews. Electoral Divisions [election]. Civgraph, https://civgraph.net/x (accessed 5 Jan 2026).');
+  assert.equal(c.plain, 'Phelim Birch, Paddy Matthews. Electoral Divisions [election]. Civgraph, https://civgraph.net/x (accessed 05 Jan 2026).');
   assert.match(c.apa, /^Phelim Birch, Paddy Matthews\. \(n\.d\.\)\. Electoral Divisions \[Election\]/);
   assert.equal(c.mla, 'Phelim Birch, Paddy Matthews. “Electoral Divisions.” Civgraph, https://civgraph.net/x. Accessed 5 Jan. 2026.');
   assert.match(c.bibtex, /author = \{\{Phelim Birch\} and \{Paddy Matthews\}\}/);

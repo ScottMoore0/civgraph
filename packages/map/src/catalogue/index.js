@@ -2314,7 +2314,7 @@ export class CatalogueNext {
   citeMenu(btn, fields, done) {
     const list = citations(fields);
     const copy = async (/** @type {string} */ text) => { await this.copyText(text, 'Citation'); done(); };
-    if (!btn) { copy(list[0].text); return; }
+    if (!btn) { if (list[0]) copy(list[0].text); return; }
     openMenu(btn, [{ heading: 'Copy a citation' }, ...list.map((c) => ({ label: c.label, icon: 'quote', onSelect: () => { copy(c.text); } }))], { label: 'Cite' });
   }
 

@@ -8,14 +8,15 @@
  * and RIS. Nothing is invented: a missing year is "n.d." where the style asks for one, and left
  * out where it does not.
  */
+import { MONTH_NAMES, formatDisplayDate } from './date-format.mjs';
 
 /**
  * The fields a citation is made from.
  * @typedef {object} CitationFields
- * @property {string} [who]  whom to credit, as the record credits them ("Phelim Birch, Paddy Matthews"); Civgraph if none
+ * @property {string | undefined} [who]  whom to credit, as the record credits them ("Phelim Birch, Paddy Matthews"); Civgraph if none
  * @property {string} title  the record's title
- * @property {string | number} [year]  the year (or range, "1984–1993") the record is of; none for no date
- * @property {string} [kind]  what it is, in lower case ("map layer", "map series", "election", "person")
+ * @property {string | number | undefined} [year]  the year (or range, "1984–1993") the record is of; none for no date
+ * @property {string | undefined} [kind]  what it is, in lower case ("map layer", "map series", "election", "person")
  * @property {string} url  its address on Civgraph
  * @property {string} accessed  the day it was read, YYYY-MM-DD
  */
@@ -33,11 +34,8 @@ export const CITATION_STYLES = Object.freeze([
   Object.freeze({ id: 'ris', label: 'RIS' }),
 ]);
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** The site's short months, as the Plain line has always given the day read ("18 Dec 2026"). */
-const SHORT_MONTHS = MONTHS.map((m) => m.slice(0, 3));
-/** MLA's abbreviated months (May, June and July are not shortened). */
-const MLA_MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+/** MLA's abbreviated months: May, June and July in full, September as Sept. */
+const MLA_MONTHS = MONTH_NAMES.map((m) => (m.length <= 4 ? m : m === 'September' ? 'Sept.' : `${m.slice(0, 3)}.`));
 
 /** @param {string} iso YYYY-MM-DD */
 function dateParts(iso) {
@@ -47,7 +45,7 @@ function dateParts(iso) {
 }
 
 /** A capital first letter ("map layer" -> "Map layer"). @param {string} s */
-const sentence = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const sentence = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 /** A sentence's closing full stop, not doubled. @param {string} s */
 const stop = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
 /** BibTeX braces kept balanced and its specials escaped. @param {string} s */
@@ -77,11 +75,11 @@ export function citations(f) {
   // A title that already names its year ("Wards 1984") is not given it again in brackets.
   const yearAfterTitle = year && !title.includes(year) ? ` (${year})` : '';
   const text = {
-    plain: `${who}. ${title}${yearAfterTitle} [${kind}]. Civgraph, ${f.url} (accessed ${d} ${SHORT_MONTHS[mo - 1]} ${y}).`,
+    plain: `${who}. ${title}${yearAfterTitle} [${kind}]. Civgraph, ${f.url} (accessed ${formatDisplayDate(iso)}).`,
     apa: `${stop(who)} (${year || 'n.d.'}). ${title} [${sentence(kind)}]. Civgraph. ${f.url}`,
     mla: `${stop(who)} “${stop(title)}” Civgraph, ${year ? `${year}, ` : ''}${f.url}. Accessed ${d} ${MLA_MONTHS[mo - 1]} ${y}.`,
-    chicago: `${stop(who)} “${stop(title)}” Civgraph${year ? `, ${year}` : ''}. Accessed ${MONTHS[mo - 1]} ${d}, ${y}. ${f.url}.`,
-    harvard: `${who} (${year || 'n.d.'}) ${title} [${sentence(kind)}]. Civgraph. Available at: ${f.url} (Accessed: ${d} ${MONTHS[mo - 1]} ${y}).`,
+    chicago: `${stop(who)} “${stop(title)}” Civgraph${year ? `, ${year}` : ''}. Accessed ${MONTH_NAMES[mo - 1]} ${d}, ${y}. ${f.url}.`,
+    harvard: `${who} (${year || 'n.d.'}) ${title} [${sentence(kind)}]. Civgraph. Available at: ${f.url} (Accessed: ${d} ${MONTH_NAMES[mo - 1]} ${y}).`,
     bibtex: [
       `@misc{${citationKey(names[0] || who, year, title)},`,
       `  author = {${names.map((n) => `{${bib(n)}}`).join(' and ')}},`,
