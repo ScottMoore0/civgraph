@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33617,
+  "names": 33618,
   "tokens": 8362,
-  "attestations": 40100,
+  "attestations": 40101,
   "namesSharedBySeveralPersons": 4248,
   "namesWithNoKnownPerson": 28
  },
@@ -208896,6 +208896,28 @@
    ]
   },
   {
+   "id": "n-george-smith-clark",
+   "string": "George Smith Clark",
+   "normalised": "george smith clark",
+   "tokens": [
+    "George",
+    "Smith",
+    "Clark"
+   ],
+   "candidacies": 1,
+   "persons": [
+    179005
+   ],
+   "firstYear": 1907,
+   "lastYear": 1907,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Irish Unionist"
+   ]
+  },
+  {
    "id": "n-george-steedman",
    "string": "George Steedman",
    "normalised": "george steedman",
@@ -417206,7 +417228,7 @@
    "parties": [
     "All Night Party",
     "Independent",
-    "Independent Other",
+    "Labour Representation Group",
     "Newtownabbey Labour"
    ]
   },
@@ -717823,7 +717845,7 @@
     "William",
     "Walker"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     100560,
     123556
@@ -724263,7 +724285,7 @@
    "id": "t-william",
    "token": "William",
    "names": 1365,
-   "candidacies": 3509,
+   "candidacies": 3510,
    "persons": 1631,
    "kind": "word",
    "identifying": false
@@ -724334,9 +724356,9 @@
   {
    "id": "t-george",
    "token": "George",
-   "names": 491,
-   "candidacies": 1205,
-   "persons": 542,
+   "names": 492,
+   "candidacies": 1206,
+   "persons": 543,
    "kind": "word",
    "identifying": false
   },
@@ -724748,9 +724770,9 @@
   {
    "id": "t-smith",
    "token": "Smith",
-   "names": 109,
-   "candidacies": 347,
-   "persons": 131,
+   "names": 110,
+   "candidacies": 348,
+   "persons": 132,
    "kind": "word",
    "identifying": false
   },
@@ -725871,6 +725893,15 @@
    "identifying": false
   },
   {
+   "id": "t-walker",
+   "token": "Walker",
+   "names": 60,
+   "candidacies": 139,
+   "persons": 66,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-hanna",
    "token": "Hanna",
    "names": 53,
@@ -725894,15 +725925,6 @@
    "names": 53,
    "candidacies": 138,
    "persons": 53,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-walker",
-   "token": "Walker",
-   "names": 60,
-   "candidacies": 138,
-   "persons": 66,
    "kind": "word",
    "identifying": false
   },
@@ -730551,6 +730573,15 @@
    "identifying": false
   },
   {
+   "id": "t-clark",
+   "token": "Clark",
+   "names": 22,
+   "candidacies": 41,
+   "persons": 21,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-coogan",
    "token": "Coogan",
    "names": 8,
@@ -730725,15 +730756,6 @@
    "id": "t-ciaran",
    "token": "Ciarán",
    "names": 19,
-   "candidacies": 40,
-   "persons": 20,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-clark",
-   "token": "Clark",
-   "names": 21,
    "candidacies": 40,
    "persons": 20,
    "kind": "word",
@@ -909293,6 +909315,16 @@
    "bodies": [
     "ballymena-borough-council",
     "local-government"
+   ]
+  },
+  {
+   "nameId": "n-george-smith-clark",
+   "personId": 179005,
+   "candidacies": 1,
+   "firstYear": 1907,
+   "lastYear": 1907,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
    ]
   },
   {
@@ -1202867,9 +1202899,9 @@
   {
    "nameId": "n-william-walker",
    "personId": 123556,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1905,
-   "lastYear": 1906,
+   "lastYear": 1907,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ]
