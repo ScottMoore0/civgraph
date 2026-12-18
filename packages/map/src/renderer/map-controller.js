@@ -39,6 +39,7 @@ import { hillshadeSource, tilePyramidsOf } from './layer-kinds/terrain.mjs';
 import { INDEXED_TILES_PROTOCOL, loadIndexedTile, registerTilePyramid, unregisterTilePyramids } from './indexed-tiles.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { outlineFromFragments } from './selection-outline.mjs';
+import { pickHoverHit } from './hover-hit.mjs';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').LngLat} LngLat */
@@ -2573,7 +2574,8 @@ export class TestMapLibreController {
       // still loading) takes away only its own highlight: on a map made of several layers (one per
       // province) it used to clear the area another layer had just lit, so only the last layer lit.
       const sourceLoaded = typeof this.map.isSourceLoaded === 'function' ? this.map.isSourceLoaded(sourceId) : this.map.areTilesLoaded();
-      const feature = sourceLoaded ? queryAtPoint(event.point)[0] : undefined;
+      // The fill says which area the pointer is in; an area's outline alone is no hit (hover-hit.mjs).
+      const feature = sourceLoaded ? pickHoverHit(queryAtPoint(event.point), fillId) : undefined;
       if (feature) this.setHover(layer, feature);
       else if (this.hovered?.layerId === layer.id) clearHover();
     };
