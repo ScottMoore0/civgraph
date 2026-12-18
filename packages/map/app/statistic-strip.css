@@ -6,7 +6,7 @@
  * The strip is a party strip (test2.css .test2-party-strip) laid out by its own width, not the
  * window's: two lines, or one where the map is wide (780px, ONE_LINE in statistic-strip.js) and the
  * whole key fits in it. data-lines (fitKey in statistic-strip.js) is the lines a longer key needs;
- * data-menus (fitLine), the place a phone gives menus that do not fit beside the name.
+ * data-menus (fitLine), the place a strip of two lines gives menus that do not fit beside the name.
  * --statistic-strip-height, its measured height, is left room for by the results pane (test2.css,
  * election-pane.js).
  */
@@ -84,7 +84,7 @@
   .test2-statistic-strip__none i { flex: none; }
   .stat-choices__text { gap: 3px; max-width: 84px; padding-inline: 4px; font-size: 12px; }
 }
-/* A phone's menus that do not fit beside the name (fitLine in statistic-strip.js): closer together,
+/* Menus that do not fit beside the name, on a strip of two lines (fitLine in statistic-strip.js): closer together,
    each arrow under its words, which take more lines before they take another menu's room ... */
 .test2-statistic-strip__item[data-menus] {
   grid-template-columns: minmax(max(44px, var(--name)), 1fr) auto auto;
