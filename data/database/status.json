@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T08:59:20.742Z",
+  "generatedAt": "2026-12-18T02:43:49.421Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -810,10 +810,10 @@
         "unit": "rounds",
         "about": "Councils elected before the 1973 reorganisation: county boroughs, boroughs, urban and rural district councils and county councils. No complete list of their elections exists yet, so each bar counts rounds (one council's election on one date) against the known rounds so far: the rounds filed on the site plus rounds documented as not held.",
         "totals": {
-          "known": 1631,
-          "onSite": 1576,
-          "full": 1469,
-          "verified": 1576
+          "known": 1635,
+          "onSite": 1580,
+          "full": 1471,
+          "verified": 1580
         },
         "segments": [
           {
@@ -1391,6 +1391,20 @@
             "basis": null
           },
           {
+            "label": "Fine Gael leadership",
+            "body": "fine-gael-leadership",
+            "span": [
+              2001,
+              2002
+            ],
+            "known": 2,
+            "onSite": 2,
+            "full": 1,
+            "verified": 2,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
             "label": "Gilford Town Commissioners",
             "body": "gilford-town-commissioners",
             "span": [
@@ -1401,6 +1415,20 @@
             "onSite": 8,
             "full": 8,
             "verified": 8,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
+            "label": "Green Party leadership",
+            "body": "green-ie-leadership",
+            "span": [
+              2007,
+              2007
+            ],
+            "known": 1,
+            "onSite": 1,
+            "full": 0,
+            "verified": 1,
             "notHeld": 0,
             "basis": null
           },
@@ -1485,6 +1513,20 @@
             "onSite": 11,
             "full": 10,
             "verified": 11,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
+            "label": "Labour Party leadership",
+            "body": "irish-labour-leadership",
+            "span": [
+              2002,
+              2002
+            ],
+            "known": 1,
+            "onSite": 1,
+            "full": 1,
+            "verified": 1,
             "notHeld": 0,
             "basis": null
           },
