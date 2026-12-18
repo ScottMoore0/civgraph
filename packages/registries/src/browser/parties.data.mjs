@@ -380,6 +380,22 @@ export default {
    "Independent Alliance"
   ],
   [
+   "R2C",
+   "Right to Change",
+   "Right 2 Change"
+  ],
+  [
+   "100R",
+   "100% Redress",
+   "100% Redress Party"
+  ],
+  [
+   "WXIND",
+   "Wexford Independent Alliance",
+   "Wexford Ind. Alliance",
+   "Wexford Independents"
+  ],
+  [
    "NCP",
    "National Centre Party"
   ],
