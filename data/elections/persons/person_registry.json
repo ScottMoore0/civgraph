@@ -42381,24 +42381,35 @@
     "john barry"
    ],
    "sourceIds": [
+    "3137524868-ards-and-north-down",
+    "67956",
     "T3137524868"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 2005,
-   "lastYear": 2011,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 2003,
+   "lastYear": 2014,
    "bodies": [
-    "local-government"
+    "green-ie-leadership",
+    "local-government",
+    "northern-ireland-assembly"
    ],
    "parties": [
-    "Green / Ecology"
+    "Green",
+    "Green / Ecology",
+    "Green Party"
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
    "provisional": false,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    112849,
+    112884,
+    179005
+   ]
   },
   {
    "id": "p68124",
@@ -361067,36 +361078,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p112849",
-   "personId": 112849,
-   "displayName": "John Barry",
-   "aliases": [
-    "John Barry"
-   ],
-   "matchKeys": [
-    "john barry"
-   ],
-   "sourceIds": [
-    "3137524868-ards-and-north-down"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2014,
-   "lastYear": 2014,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "Green"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p112850",
    "personId": 112850,
    "displayName": "Sean Fleming",
@@ -361350,36 +361331,6 @@
    "mergedFrom": [
     146005
    ]
-  },
-  {
-   "id": "p112884",
-   "personId": 112884,
-   "displayName": "John Barry",
-   "aliases": [
-    "John Barry"
-   ],
-   "matchKeys": [
-    "john barry"
-   ],
-   "sourceIds": [
-    "67956"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2003,
-   "lastYear": 2003,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Green"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p112889",
@@ -1110012,34 +1109963,6 @@
    "provisional": true
   },
   {
-   "id": "p179005",
-   "personId": 179005,
-   "displayName": "John Barry",
-   "aliases": [
-    "John Barry"
-   ],
-   "matchKeys": [
-    "john barry"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2007,
-   "lastYear": 2007,
-   "bodies": [
-    "green-ie-leadership"
-   ],
-   "parties": [
-    "Green Party"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1147929,9 +1147852,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 333,
+  "mergedIds": 335,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 231,
+   "WIKIPEDIA-BIOGRAPHY": 233,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
