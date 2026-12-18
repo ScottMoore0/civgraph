@@ -26,7 +26,7 @@ export default definePlugin({
   inputs: {
     notesDir: { description: "the folder of Phelim's per-year ED notes from a delivery's media" },
     leaSheet: { description: "Phelim's Local Electoral Areas spreadsheet, exported as .xlsx" },
-    descriptionsDocx: { description: "Phelim's Google Doc of descriptions and sources, exported as .docx" },
+    descriptionsDocx: { description: "Phelim's Google Doc of descriptions and sources, exported as .docx (headings his rules cannot place: data/intake/phelim-description-heading-matches.json)" },
     srcDir: { default: 'data/maps/electoral-divisions', description: 'folder holding Leinster1926EDs.fgb and Wards_DEDs_Leinster_1910_April_29_2026-11-23.fgb' },
     cacheDir: { default: 'render/source-cache/vector-intake', description: 'folder holding eds-leinster-1926-area-ids-2026-12-08.fgb' },
     townlands: { default: 'data/maps/townlands/Townlands_Dublin.fgb', description: 'the Dublin townland layer (Tailte Eireann)' },

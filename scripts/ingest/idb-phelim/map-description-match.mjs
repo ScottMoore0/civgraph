@@ -189,6 +189,24 @@ export function matchMapAnywhere(heading, catalogue) {
 }
 
 /**
+ * A map heading resolved by hand (data/intake/phelim-description-heading-matches.json): the map
+ * listed for his row heading and map heading, as written, if that map is in the catalogue. The
+ * hand list is read only where the rules above find no map; each entry says how it was resolved.
+ * @param {string} rowHeading
+ * @param {string} heading
+ * @param {{ row: string, heading: string, id: string, how: string }[]} matches
+ * @param {CatalogueLike} catalogue
+ * @returns {MapMatch & { rowId?: string }}
+ */
+export function matchByHand(rowHeading, heading, matches, catalogue) {
+  const hit = matches.find((m) => squash(m.row) === squash(rowHeading) && squash(m.heading) === squash(heading));
+  if (!hit) return { id: null, how: '', candidates: [], why: 'not in the hand list' };
+  if (!catalogue.maps[hit.id]) return { id: null, how: '', candidates: [hit.id], why: `the hand list names ${hit.id}, which is not in the catalogue` };
+  const row = catalogue.series.find((s) => rowMaps(s).some((m) => m.id === hit.id));
+  return { id: hit.id, how: `by hand: ${hit.how}`, candidates: [hit.id], ...(row ? { rowId: row.id } : {}) };
+}
+
+/**
  * Which catalogue row each of his row headings is (the row rule above). A row two headings claim
  * is given to neither, and both are listed.
  * @param {DocRow[]} rows

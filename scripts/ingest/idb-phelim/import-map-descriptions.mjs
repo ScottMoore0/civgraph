@@ -14,15 +14,22 @@
  * to be rewritten manually"), a whole map's text if any of it is red; the texts under a row whose
  * description another author wrote (the rows credited to Scott Moore), until the owner says whose
  * they are; placeholders ("(To be written by Scott)"); headings that match no map, or more than one,
- * or that two headings share (matcher: map-description-match.mjs). The import replaces what an
- * earlier run wrote (`maps`, rows' `sources`), so a later export of the document re-imports cleanly.
+ * or that two headings share (matcher: map-description-match.mjs). A heading the matcher's rules
+ * cannot place may be resolved by hand, with how, in data/intake/phelim-description-heading-matches.json.
+ * The import replaces what an earlier run wrote (`maps`, rows' `sources`), so a later export of the
+ * document re-imports cleanly.
+ *
+ * A row's own text (rows[id].text) is his text under the row heading, less the lines that only give a
+ * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). A row keeps the text it has where his
+ * document has only a note there ("(Redundant category, no description needed)", "(To be written by
+ * Scott)") or nothing, where any of it is red, and where another author wrote the row's text.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { catalogueRows, docxParagraphs, hasContent, isPlaceholder, plain } from './descriptions-docx.mjs';
-import { closestMap, keepParagraph, keepSources, mapNamedBy, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
+import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, plain } from './descriptions-docx.mjs';
+import { closestMap, keepParagraph, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
 /** @typedef {import('./descriptions-docx.mjs').DocMap} DocMap */
@@ -42,6 +49,7 @@ if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx
 
 const ROOT = process.cwd();
 const DESCRIPTIONS = path.join(ROOT, 'data/catalogue/descriptions.json');
+const HAND = path.join(ROOT, 'data/intake/phelim-description-heading-matches.json');
 
 /**
  * The named files of a .docx (a zip), inflated.
@@ -93,6 +101,8 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
+/** @type {{ matches: { row: string, heading: string, id: string, how: string }[] }} */
+const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 
 const rowMatches = matchRows(rows, catalogue, descriptions);
 const names = rowNameIndex(rowMatches, catalogue);
@@ -137,11 +147,31 @@ const account = {
   rowSourcesLeft: [],
   /** @type {{ row: string, heading: string, id: string, rowId: string, how: string }[]} */
   imported: [],
+  /** @type {{ row: string, rowId: string, before: string[] | null, after: string[] }[]} */
+  rowTexts: [],
+  /** @type {{ row: string, rowId: string, why: string, document: string[] }[]} */
+  rowTextsKept: [],
+  /** @type {{ row: string, rowId: string, text: string }[]} */
+  rowLinkLines: [],
 };
+/** Row texts this run sets, by row id. @type {Record<string, string[]>} */
+const rowTexts = {};
 
 for (const row of rows) {
   const rm = /** @type {import('./map-description-match.mjs').RowMatch} */ (rowMatches.get(row));
   account.rows.push({ row: row.heading, id: rm.id, how: rm.how, ...(rm.why ? { why: rm.why } : {}), candidates: rm.candidates });
+  // The row's own text, less the lines that only give a link.
+  if (rm.id) {
+    const words = row.paragraphs.filter((p) => !isLinkLine(p)).map((p) => plain(p).trim()).filter(Boolean);
+    for (const p of row.paragraphs) if (isLinkLine(p)) account.rowLinkLines.push({ row: row.heading, rowId: rm.id, text: plain(p).trim() });
+    const before = descriptions.rows[rm.id]?.text || null;
+    const kept = (/** @type {string} */ why) => { if (words.length || before) account.rowTextsKept.push({ row: row.heading, rowId: rm.id, why, document: words }); };
+    if (heldRow(rm.id)) kept(`row described by ${descriptions.rows[rm.id]?.by}`);
+    else if (row.red.length) kept(`red (${row.red.join(', ')})`);
+    else if (!words.length) kept('no text under the heading in his document');
+    else if (words.some(isNote)) kept(`his note: ${words.filter(isNote).join(' ')}`);
+    else if (JSON.stringify(words) !== JSON.stringify(before)) { rowTexts[rm.id] = words; account.rowTexts.push({ row: row.heading, rowId: rm.id, before, after: words }); }
+  }
   // The row's own source lists (its text is on the site already, rows).
   if (row.sources.some((g) => g.items.length)) {
     if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
@@ -169,8 +199,12 @@ for (const row of rows) {
     const series = rm.id ? catalogue.series.find((s) => s.id === rm.id) : null;
     // A heading under a row that matched none is matched nowhere (matchRows has tried its maps).
     /** @type {import('./map-description-match.mjs').MapMatch} */
-    const mm = series ? matchMap(dm.heading, series, catalogue.maps) : { id: null, how: '', candidates: [], why: '' };
-    const rowId = series ? series.id : '';
+    let mm = series ? matchMap(dm.heading, series, catalogue.maps) : { id: null, how: '', candidates: [], why: '' };
+    let rowId = series ? series.id : '';
+    if (!mm.id) {
+      const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue);
+      if (byHand.id) { mm = byHand; rowId = byHand.rowId || rowId; }
+    }
     if (heldRow(rm.id)) { account.held.push({ ...where, rowId, by: String(descriptions.rows[rowId]?.by), id: mm.id || null }); continue; }
     if (dm.red.length) { account.red.push({ ...where, colours: dm.red }); continue; }
     if (!mm.id) {
@@ -233,6 +267,10 @@ const summary = {
   rowSources: Object.keys(rowSources).length,
   rowSourcesLeft: account.rowSourcesLeft.length,
   sourcesLinkedToMaps: account.linked.length,
+  mapsByHand: account.imported.filter((x) => x.how.startsWith('by hand')).length,
+  rowTextsChanged: account.rowTexts.filter((x) => x.before).length,
+  rowTextsNew: account.rowTexts.filter((x) => !x.before).length,
+  rowTextsKept: account.rowTextsKept.length,
 };
 console.log(JSON.stringify(summary));
 
@@ -254,8 +292,11 @@ if (WRITE) {
       const r = {};
       for (const [id, d] of Object.entries(descriptions.rows)) {
         const { sources: _old, ...rest } = d;
-        r[id] = rowSources[id] ? { ...rest, sources: rowSources[id] } : rest;
+        const withText = rowTexts[id] ? { ...rest, text: rowTexts[id] } : rest;
+        r[id] = rowSources[id] ? { ...withText, sources: rowSources[id] } : withText;
       }
+      // Rows his document describes that had no text on the site, in the document's order.
+      for (const [id, text] of Object.entries(rowTexts)) if (!descriptions.rows[id]) r[id] = rowSources[id] ? { text, sources: rowSources[id] } : { text };
       next[k] = r;
       next['maps'] = maps;
       continue;

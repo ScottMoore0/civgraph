@@ -255,6 +255,27 @@ export function catalogueRows(paragraphs, { first, stop }) {
 export const hasContent = (body) => body.paragraphs.length > 0 || body.sources.some((g) => g.items.length > 0);
 
 /**
+ * A line that only gives a link, as his rows end: "Wikipedia page: https://...", "Wikipedia pages:"
+ * (the addresses on the lines after it), an address alone, or a line that is all link ("List of
+ * Catholic dioceses in Ireland - Wikipedia"). What is left once the linked words and the addresses
+ * are taken out is nothing, or a short label ending in a colon.
+ * @param {Segment[]} segments
+ */
+export function isLinkLine(segments) {
+  const rest = segments.filter((s) => !s.url).map((s) => s.text).join('').replace(/https?:\/\/\S+/g, '').trim();
+  const linked = segments.some((s) => s.url) || /https?:\/\//.test(plain(segments));
+  if (!rest) return linked;
+  return /^[^:]{1,60}:$/.test(rest) && (linked || /\bpages?:$/i.test(rest));
+}
+
+/**
+ * His note in place of a description: "(Redundant category, no description needed)",
+ * "(To be written by Scott)".
+ * @param {string} text
+ */
+export const isNote = (text) => /^\s*\((?:redundant category|to be written)\b[^)]*\)\s*$/i.test(text);
+
+/**
  * A placeholder rather than a description: "(To be written by Scott)", "(To be written)".
  * @param {Body} body
  */

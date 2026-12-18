@@ -1,0 +1,1763 @@
+{
+ "about": "Phelim Birch's map headings in his descriptions document (the Google Doc \"Civgraph Descriptions & Sources\") that the importer's own rules (map-description-match.mjs) cannot place, each resolved by hand to the one map it certainly names, with how. Read by scripts/ingest/idb-phelim/import-map-descriptions.mjs; a heading listed here is matched to this map only if the map is in the catalogue. Headings not listed stay unmatched and are reported. w59-catalogue, 18 Dec 2026, against the document as last edited 17 Dec 2026.",
+ "matches": [
+  {
+   "row": "1:1,000,000 Northern Ireland",
+   "heading": "2008 Constituencies",
+   "id": "osni-1m-parliamentary",
+   "how": "the row's only constituency map, \"Parliamentary Boundaries\""
+  },
+  {
+   "row": "1:10,560 Ordnance Survey Historic Maps",
+   "heading": "First Edition (1829-1835)",
+   "id": "osni-sixinch-edition-1",
+   "how": "the name \"OSNI Historical Six-Inch Maps — Edition 1 (1829–1835)\""
+  },
+  {
+   "row": "1:10,560 Ordnance Survey Historic Maps",
+   "heading": "Second Edition (1838-1862)",
+   "id": "osni-sixinch-edition-2",
+   "how": "the name \"OSNI Historical Six-Inch Maps — Edition 2 (1838–1862)\" (six inches to the mile is 1:10,560)"
+  },
+  {
+   "row": "3D Scans (LiDAR)",
+   "heading": "A26",
+   "id": "ni-lidar-a26-pointcloud",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "3D Scans (LiDAR)",
+   "heading": "Newry City Centre",
+   "id": "ni-lidar-newry-pointcloud",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "3D Scans (LiDAR)",
+   "heading": "Northern Coast (Mar 2022)",
+   "id": "ni-lidar-march2022-northcoast-pointcloud",
+   "how": "the label \"North Coast, Mar 2022\""
+  },
+  {
+   "row": "3D Scans (LiDAR)",
+   "heading": "Northern Coast (Sep 2022)",
+   "id": "ni-lidar-sept2022-northcoast-pointcloud",
+   "how": "the label \"North Coast, Sep 2022\""
+  },
+  {
+   "row": "3D Terrain",
+   "heading": "River Basins",
+   "id": "ni-lidar-1m-3d",
+   "how": "the label \"Northern Ireland river basins: LiDAR 1 m\"; the other river-basin map is the grey relief, his own next heading"
+  },
+  {
+   "row": "3D Terrain",
+   "heading": "River Basins (Grey Relief)",
+   "id": "ni-lidar-1m-3d-grey",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Ability in Irish",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-irish-knowledge-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Ability in Irish",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-irish-knowledge-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Ability in Irish",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-irish-knowledge-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "2013",
+   "id": "niea-landfill-sites-2013",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "2014",
+   "id": "niea-landfill-sites-2014",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "2015",
+   "id": "niea-landfill-sites-2015",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "2016",
+   "id": "niea-landfill-sites-2016",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "2017",
+   "id": "niea-landfill-sites-2017",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Authorised Landfill Sites",
+   "heading": "Authorised Waste Sites",
+   "id": "niea-waste-sites-2021",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (Data Zones)",
+   "id": "data-2021-household-size-dz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (District Electoral Areas)",
+   "id": "data-2021-household-size-dea",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-household-size-lgd",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-household-size-settlement",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (Super Data Zones)",
+   "id": "data-2021-household-size-sdz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Average Household Size",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-household-size-ward",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Border Crossings",
+   "heading": "Exits & Entrances",
+   "id": "tailte-border-exits-entrances",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Border Crossings",
+   "heading": "Lines",
+   "id": "dfi-border-crossings-2018-lines",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Border Crossings",
+   "heading": "Points",
+   "id": "dfi-border-crossings-2018-points",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Boreholes & Cores",
+   "heading": "Core and Cuttings Register",
+   "id": "gsni-core-cuttings-register",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Bus Routes & Stops",
+   "heading": "Bus Routes (Belfast)",
+   "id": "translink-metro-glider-routes",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Bus Routes & Stops",
+   "heading": "Bus Stops (Northern Ireland)",
+   "id": "translink-bus-stops-2024",
+   "how": "the row's only bus stop map, \"Translink Bus Stops\""
+  },
+  {
+   "row": "Bus Routes & Stops",
+   "heading": "Core Bus Corridors (2022-2028)",
+   "id": "dlr-core-bus-corridors",
+   "how": "his heading is the label \"Core Bus Corridors (DLR)\", with the plan years for the council"
+  },
+  {
+   "row": "Car or Van Availability",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-no-car-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Car or Van Availability",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-no-car-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Car or Van Availability",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-no-car-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Community & Education Facilities",
+   "heading": "Spacefinder App Locations (Dún Laoghaire-Rathdown)",
+   "id": "dlr-spacefinder-app-locations",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "County Development Plans (Dún Laoghaire-Rathdown)",
+   "heading": "Architectural Conservation Areas (2010-2016)",
+   "id": "dlr-development-plans",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Dún Laoghaire-Rathdown)",
+   "heading": "Architectural Conservation Areas (2022-2028)",
+   "id": "dlr-existing-conservation-areas",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Dún Laoghaire-Rathdown)",
+   "heading": "Land-use Zoning (2016-2022)",
+   "id": "dlr-dlr-development-plan-2016-2022-zoning-objectives",
+   "how": "the only zoning map of the 2016-2022 plan (\"Zoning Objectives (2016–2022)\")"
+  },
+  {
+   "row": "County Development Plans (Dún Laoghaire-Rathdown)",
+   "heading": "Land-use Zoning (2022-2028)",
+   "id": "dlr-land-use-zoning",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "Cork City Architectural Conservation Areas (2022-2028)",
+   "id": "oda-map-01042-architectural-conservation-areas",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "Cork City Land-use Zoning (2022-2028)",
+   "id": "oda-map-01068-cork-city-zoning-development-plan-2022-2028",
+   "how": "the label \"Cork City: Zoning (2022–2028)\", the only Cork City zoning map"
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "Dublin City Land-use Zoning (2022-2028)",
+   "id": "dcc-development-plan-dcc-2022-2028",
+   "how": "the label \"Dublin City: Zoning (2022–2028)\", the only Dublin City zoning map"
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "Dublin City Protected Structures (2022-2028)",
+   "id": "dcc-record-protected-structures",
+   "how": "the Protected Structures row's map labelled \"Dublin City (2022–2028)\""
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "South Dublin Land-use Zoning (2022-2028)",
+   "id": "use-zoning-objectives1",
+   "how": "the label \"South Dublin: Zoning (2022–2028)\", the only South Dublin zoning map"
+  },
+  {
+   "row": "County Development Plans (Other)",
+   "heading": "Wicklow Protected Structures (2016-2022)",
+   "id": "co-wicklow-protected-structures",
+   "how": "the Protected Structures row's map labelled \"Wicklow (2016–2022)\""
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Architectural Conservation Areas (2014-2020)",
+   "id": "oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Architectural Conservation Areas (2022-2028)",
+   "id": "oda-map-00377-architectural-conservation-areas-roscommon-cdp-2022-2028",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Core Residential Opportunity Sites (2022-2028)",
+   "id": "oda-map-00792-town-core-residential-opportunity-sites-roscommon-cdp-2022-2028",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Scenic Views (2022-2028)",
+   "id": "oda-map-00735-scenic-views-roscommon-cdp-2022-2028",
+   "how": "his heading is the map's label; the heading appears twice in his document"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Settlements (2022-2028)",
+   "id": "oda-map-00125-settlement-boundaries-roscommon-cdp-2022-2028",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Wind Development Areas (2022-2028)",
+   "id": "oda-map-00383-areas-suitable-for-windfarm-development-roscommon-cdp-2022-2028",
+   "how": "the only wind map of the 2022-2028 plan (\"Areas Suitable for Windfarm Development\")"
+  },
+  {
+   "row": "CSO Electoral Divisions",
+   "heading": "Census 2016, 2011, 2006",
+   "id": "eds-2006",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Cycleways",
+   "heading": "Belfast Bicycle Network (Draft)",
+   "id": "belfast-cycle-network",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Cycleways",
+   "heading": "Bicycle Warning Sign (Fingal)",
+   "id": "oda-map-00415-bicycle-warning-signs-fcc",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Cycleways",
+   "heading": "Cycle Networks (Greater Dublin Area)",
+   "id": "cycle-network-survey",
+   "how": "the label \"GDA Cycle Network Survey\" (GDA: Greater Dublin Area)"
+  },
+  {
+   "row": "Cycleways",
+   "heading": "Cycling Infrastructure (Greater Dublin Area)",
+   "id": "greater-dublin-area-cycle-infrastructure-nta",
+   "how": "the label \"Greater Dublin Area Cycle Infrastructure\""
+  },
+  {
+   "row": "Cycleways",
+   "heading": "Protected Cycling Infrastructure (Dublin Metropolitan Area)",
+   "id": "dcc-dublin-metropolitan-area-existing-protected-cycle-infrastructure-2025",
+   "how": "the name \"Dublin Metropolitan Area Existing Protected Cycle Infrastructure 2025 (DCC)\""
+  },
+  {
+   "row": "Cycling Infrastructure",
+   "heading": "Bicycle Maintenance Stands (Dún Laoghaire-Rathdown)",
+   "id": "dlr-bicycle-maintenance-stands",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Cycling Infrastructure",
+   "heading": "Parking Facilities (Dublin City)",
+   "id": "dcc-dublin-public-cycle-parking-facilities",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Cycling Infrastructure",
+   "heading": "Parking Stands (Dún Laoghaire-Rathdown)",
+   "id": "dlr-bicycle-parking-stands",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Cycling Infrastructure",
+   "heading": "Parking Stands (South Dublin)",
+   "id": "sdcc-bicycle-parking-stands",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Areas of Outstanding Natural Beauty",
+   "id": "designated-aonb",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Areas of Special Scientific Interest",
+   "id": "designated-assi",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Nature Reserves",
+   "id": "designated-nnr",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Ramsar Sites",
+   "id": "designated-ramsar",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Special Areas of Conservation",
+   "id": "designated-sac",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Designated Environmental Areas",
+   "heading": "Special Protection Areas",
+   "id": "designated-spa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Disability and Long-term Health Problems",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-limiting-condition-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Disability and Long-term Health Problems",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-limiting-condition-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Disability and Long-term Health Problems",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-limiting-condition-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Drinking Water Protected Areas",
+   "heading": "Groundwater",
+   "id": "wq-groundwater-dwpa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Drinking Water Protected Areas",
+   "heading": "Surface",
+   "id": "wq-surface-dwpa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Energy Infrastructure",
+   "heading": "Electric Vehicle Charging Points (Dún Laoghaire-Rathdown)",
+   "id": "dlr-public-ev-charging-points",
+   "how": "the label \"Public Ev Charging Points (DLR)\""
+  },
+  {
+   "row": "Energy Infrastructure",
+   "heading": "Power Stations",
+   "id": "tailte-power-plant",
+   "how": "the row has two maps; the other is his EV charging points heading; this one is \"Power Plant\""
+  },
+  {
+   "row": "Enterprise Centres & Markets",
+   "heading": "County Council Markets (Dún Laoghaire-Rathdown)",
+   "id": "dlr-coco-markets",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Environmental Noise",
+   "heading": "Major Rail Sources (Belfast)",
+   "id": "env-noise-major-rail-lden",
+   "how": "the row's only rail noise map"
+  },
+  {
+   "row": "Fire & Garda Stations",
+   "heading": "Fire Stations (Dublin City)",
+   "id": "dcc-fire-stations",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Fire & Garda Stations",
+   "heading": "Fire Stations (Wicklow)",
+   "id": "wicklow-fire-stations",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Geochemistry",
+   "heading": "Regional A Soils (Aqua Regia Digest)",
+   "id": "gsni-tellus-rural-soil-a-aqua-regia",
+   "how": "in the Soil Geochemistry row, the name \"Rural Soil (A Horizon — Aqua Regia Digest)\": the same soil layer and method"
+  },
+  {
+   "row": "Geochemistry",
+   "heading": "Regional A Soils (XRF)",
+   "id": "gsni-tellus-rural-soil-a-xrf",
+   "how": "in the Soil Geochemistry row, the name \"Rural Soil Survey (A Soils, XRF)\": the same soil layer and method"
+  },
+  {
+   "row": "Geochemistry",
+   "heading": "Regional S Soils (Aqua Regia Digest)",
+   "id": "gsni-tellus-rural-soil-s-aqua-regia",
+   "how": "in the Soil Geochemistry row, the name \"Rural Soil (S Horizon — Aqua Regia Digest)\": the same soil layer and method"
+  },
+  {
+   "row": "Geochemistry",
+   "heading": "Regional S Soils (Fire Assay)",
+   "id": "gsni-tellus-rural-soil-s-fire-assay",
+   "how": "in the Soil Geochemistry row, the name \"Rural Soil (S Horizon — Fire Assay for Au and PGE)\": the same soil layer and method"
+  },
+  {
+   "row": "Geochemistry",
+   "heading": "Regional S Soils (Near Total Digest)",
+   "id": "gsni-tellus-rural-soil-s-near-total",
+   "how": "in the Soil Geochemistry row, the name \"Rural Soil (S Horizon — Near-Total Digest)\": the same soil layer and method"
+  },
+  {
+   "row": "Geology",
+   "heading": "Geological Sites",
+   "id": "oda-map-00583-geological-sites-audit-2012-roscommon",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Geology",
+   "heading": "Karst",
+   "id": "gsi-karst-data",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Geology",
+   "heading": "Superficial",
+   "id": "gsni-superficial-geology-polygons-250k",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Acid Grassland",
+   "id": "habitat-acid-grassland",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Bog",
+   "id": "habitat-bog",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Calcareous Grassland",
+   "id": "habitat-calcareous-grassland",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Coastal",
+   "id": "habitat-coastal-grouped",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Coastal Saltmarsh",
+   "id": "habitat-coastal-saltmarsh",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Coastal Sand Dune",
+   "id": "habitat-coastal-sand-dune",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Deciduous Woodland",
+   "id": "habitat-deciduous-woodland",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Fen",
+   "id": "habitat-fen",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Grassland",
+   "id": "habitat-grassland-grouped",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Heath",
+   "id": "habitat-heath",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Lake",
+   "id": "habitat-lake",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Limestone Pavement",
+   "id": "habitat-limestone-pavement",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Lowland Meadow",
+   "id": "habitat-lowland-meadow",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Pond",
+   "id": "habitat-pond",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Reedbed",
+   "id": "habitat-reedbed",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "River",
+   "id": "habitat-river",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Traditional Orchard",
+   "id": "habitat-traditional-orchard",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Wetland",
+   "id": "habitat-wetland-grouped",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Woodland",
+   "id": "habitat-woodland-grouped",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Heritage Sites & Landmarks",
+   "heading": "Burial Grounds (Dún Laoghaire-Rathdown)",
+   "id": "dlr-burial-grounds",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Heritage Sites & Landmarks",
+   "heading": "Giant’s Causeway and Causeway Coast World Heritage Site",
+   "id": "designated-whs",
+   "how": "the row's only World Heritage Site map; its one feature lies at the Giant's Causeway (bounds -6.53, 55.23 to -6.48, 55.25)"
+  },
+  {
+   "row": "Heritage Sites & Landmarks",
+   "heading": "Heritage Sites, Historic Monuments & Government Buildings (Dublin City)",
+   "id": "dcc-heritage-sites-historic-monuments-and-government-buildings",
+   "how": "the map's id, dcc-heritage-sites-historic-monuments-and-government-buildings, is his heading"
+  },
+  {
+   "row": "Heritage Sites & Landmarks",
+   "heading": "Industrial Heritage Survey Sites (Dún Laoghaire-Rathdown)",
+   "id": "dlr-industrial-heritage-survey-sites",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Heritage Sites & Landmarks",
+   "heading": "National Inventory of Architectural Heritage",
+   "id": "niah-buildings",
+   "how": "the label \"NIAH Buildings\" (NIAH: National Inventory of Architectural Heritage)"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (Data Zones)",
+   "id": "data-2021-households-dz",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (District Electoral Areas)",
+   "id": "data-2021-households-dea",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-households-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-households-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (Super Data Zones)",
+   "id": "data-2021-households-sdz",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Household Count",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-households-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "ITL Regions",
+   "heading": "ITL 1 2021-25 (current)",
+   "id": "itl-1-2021-2025",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "ITL Regions",
+   "heading": "ITL 2 2021-25 (current)",
+   "id": "itl-2-2021-2025",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "ITL Regions",
+   "heading": "ITL 3 2021",
+   "id": "itl-3-2021-2025",
+   "how": "the only ITL 3 map, 2021-2025, which his \"ITL 3 2025\" heading also names"
+  },
+  {
+   "row": "ITL Regions",
+   "heading": "ITL 3 2025 (current)",
+   "id": "itl-3-2021-2025",
+   "how": "the only ITL 3 map, 2021-2025, which his \"ITL 3 2021\" heading also names"
+  },
+  {
+   "row": "Land Cover",
+   "heading": "CORINE Land Cover 2018",
+   "id": "corine-land-cover-2018",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Libraries",
+   "heading": "Dublin City",
+   "id": "dcc-dublin-city-libraries",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Libraries",
+   "heading": "Dún Laoghaire-Rathdown",
+   "id": "dlr-libraries",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Libraries",
+   "heading": "Westmeath",
+   "id": "oda-map-00829-westmeath-county-council-libraries",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Livestock",
+   "heading": "Bovine",
+   "id": "ni-livestock-bovine",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Livestock",
+   "heading": "Goat",
+   "id": "ni-livestock-caprine",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Livestock",
+   "heading": "Pig",
+   "id": "ni-livestock-porcine",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Livestock",
+   "heading": "Poultry (non-commercial)",
+   "id": "ni-livestock-poultry",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Livestock",
+   "heading": "Sheep",
+   "id": "ni-livestock-ovine",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Local Authority Offices",
+   "heading": "Dublin City Council",
+   "id": "dcc-local-authority-offices",
+   "how": "the row's only Dublin City map"
+  },
+  {
+   "row": "Local Authority Offices",
+   "heading": "Dún Laoghaire-Rathdown County Council",
+   "id": "dlr-council-offices",
+   "how": "the row's only Dún Laoghaire-Rathdown map"
+  },
+  {
+   "row": "Local Authority Offices",
+   "heading": "Roscommon County Council",
+   "id": "oda-map-00475-county-council-offices-roscommon",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Magnetic Survey",
+   "heading": "Reduced to Pole",
+   "id": "tellus-mag-rtp",
+   "how": "the label \"Reduction-to-Pole (RTP)\""
+  },
+  {
+   "row": "Magnetic Survey",
+   "heading": "Reduced to Pole Tilt Derivative",
+   "id": "tellus-mag-rtp-tilt",
+   "how": "the label \"RTP Tilt Derivative\""
+  },
+  {
+   "row": "Magnetic Survey",
+   "heading": "TMI Magnetic Residual",
+   "id": "tellus-mag-tmi",
+   "how": "the label \"Total Magnetic Intensity (residual)\" (TMI)"
+  },
+  {
+   "row": "Monuments",
+   "heading": "Historic Sites and Monuments (Northern Ireland)",
+   "id": "hed-sites-and-monuments",
+   "how": "the label \"Sites and Monuments Record (NI)\""
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2005 (Output Areas)",
+   "id": "nimdm-2005-oa",
+   "how": "the only 2005 map by output area (its name is \"Economic Deprivation Measure (NIMDM 2005, by Output Area)\")"
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2005 (Super Output Areas)",
+   "id": "nimdm-2005-soa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2010 (Output Areas)",
+   "id": "nimdm-2010-oa",
+   "how": "the name \"... (NIMDM 2010, by Output Area)\""
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2010 (Super Output Areas)",
+   "id": "nimdm-2010-soa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2017 (Small Areas (decile))",
+   "id": "nimdm-2017-mdm-decile-sa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2017 (Small Areas (ranked))",
+   "id": "nimdm-2017-mdm-rank-sa",
+   "how": "the name \"Multiple Deprivation Measure rank (NIMDM 2017, by Small Area)\""
+  },
+  {
+   "row": "Multiple Deprivation Measure",
+   "heading": "2017 (Super Output Areas)",
+   "id": "nimdm-2017-soa",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Museums, Archives, Galleries & Arts",
+   "heading": "Arts Venues (Dún Laoghaire-Rathdown)",
+   "id": "dlr-dlr-arts-venues",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Museums, Archives, Galleries & Arts",
+   "heading": "Galleries, Exhibition Spaces & Open Studios (Dublin City)",
+   "id": "dcc-galleries-exhibition-spaces-open-studios",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Museums, Archives, Galleries & Arts",
+   "heading": "Museums & Archives (Dublin City)",
+   "id": "dcc-museums-and-archives",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Museums, Archives, Galleries & Arts",
+   "heading": "Museums, Collections & Archives",
+   "id": "museums-collections-archives",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "1km Grid Squares",
+   "id": "census-grid-2021",
+   "how": "the only census grid map, \"2021 (1km)\""
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "Census 2001 Output Areas",
+   "id": "oa-2001",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "Census 2011 Small Areas",
+   "id": "sa-2011",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "Census 2011 Super Output Areas",
+   "id": "soa-2011",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "Census 2021 Data Zones",
+   "id": "dz-2021",
+   "how": "his heading is the map's label and name, \"Census 2021\" and \"Data Zone 2021\"; the other map with those words is Super Data Zone 2021, his own next heading"
+  },
+  {
+   "row": "Northern Ireland Census Areas",
+   "heading": "Census 2021 Super Data Zones",
+   "id": "sdz-2021",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 1999 Level 2",
+   "id": "nuts-2-2003-2013",
+   "how": "the label lists 1999 (his 1999 level 2 areas are the 2003-13 areas, cef7252e5f); this map, which his 2003-13 heading also names"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 1999 Level 3",
+   "id": "nuts-3-2003-2013",
+   "how": "the label lists 1999 (his 1999 level 3 areas are the 2003-13 areas, cef7252e5f); this map, which his 2003-13 heading also names"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2003-13 Level 2",
+   "id": "nuts-2-2003-2013",
+   "how": "the map of NUTS level 2 for the years 2003-13 (its label lists those years)"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2003-13 Level 3",
+   "id": "nuts-3-2003-2013",
+   "how": "the map of NUTS level 3 for the years 2003-13 (its label lists those years)"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2016-21 Level 2",
+   "id": "nuts-2-2016-2021",
+   "how": "the map of NUTS level 2 for the years 2016-21 (its label lists those years)"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2016-21 Level 3",
+   "id": "nuts-3-2016-2021",
+   "how": "the map of NUTS level 3 for the years 2016-21 (its label lists those years)"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2024-27 Level 2 (current)",
+   "id": "nuts-2-2016-2021",
+   "how": "his 2024-27 level 2 areas are the 2016-21 areas, so they were not added twice (cef7252e5f); this map, which his 2016-21 heading also names"
+  },
+  {
+   "row": "NUTS Regions",
+   "heading": "NUTS 2024-27 Level 3 (current)",
+   "id": "nuts-3-2016-2021",
+   "how": "his 2024-27 level 3 areas are the 2016-21 areas, so they were not added twice (cef7252e5f); this map, which his 2016-21 heading also names"
+  },
+  {
+   "row": "OSNI Mapping Products",
+   "heading": "Bilingual Map (Northern Ireland)",
+   "id": "osni-eire-thuaidh",
+   "how": "the label \"Éire Thuaidh — Irish-Translated Map\", the only bilingual map"
+  },
+  {
+   "row": "OSNI Mapping Products",
+   "heading": "Street Maps (Northern Ireland)",
+   "id": "osni-streetmaps",
+   "how": "the label \"StreetMaps — Town Sheets\""
+  },
+  {
+   "row": "Parking",
+   "heading": "Accessible Parking Spaces (Dún Laoghaire-Rathdown)",
+   "id": "dlr-accessible-parking-bays",
+   "how": "the row's only accessible parking map for Dún Laoghaire-Rathdown, \"Accessible Parking Bays (DLR)\""
+  },
+  {
+   "row": "Parking",
+   "heading": "Parking Meters (Dún Laoghaire-Rathdown)",
+   "id": "dlr-parking-meters",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Parks & Open Spaces",
+   "heading": "Main Parks (Dún Laoghaire-Rathdown)",
+   "id": "dlr-main-parks",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Parks & Open Spaces",
+   "heading": "Parks (Cork City)",
+   "id": "cork-city-parks",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Playgrounds",
+   "heading": "Playgrounds (Dún Laoghaire-Rathdown)",
+   "id": "dlr-playgrounds",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Playgrounds",
+   "heading": "Playgrounds (Roscommon)",
+   "id": "oda-map-00661-playgrounds-roscommon",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Polling Districts",
+   "heading": "Galway City (2021)",
+   "id": "oda-map-00358-galway-city-polling-districts-opendata",
+   "how": "the row's only Galway City map"
+  },
+  {
+   "row": "Polling Districts",
+   "heading": "Roscommon (2014)",
+   "id": "oda-map-00156-polling-districts-roscommon",
+   "how": "the row's only Roscommon map"
+  },
+  {
+   "row": "Polling Districts",
+   "heading": "Wicklow (2019)",
+   "id": "oda-map-00150-co-wicklow-polling-districts",
+   "how": "the row's only Wicklow map"
+  },
+  {
+   "row": "Population density",
+   "heading": "Density Census 2021 (Data Zones)",
+   "id": "data-2021-population-density-dz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Population density",
+   "heading": "Density Census 2021 (District Electoral Areas)",
+   "id": "data-2021-population-density-dea",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Population density",
+   "heading": "Density Census 2021 (Local Government Districts)",
+   "id": "data-2021-population-density-lgd",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Population density",
+   "heading": "Density Census 2021 (Super Data Zones)",
+   "id": "data-2021-population-density-sdz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2014/15",
+   "id": "dfi-pothole-enquiries-2014",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2015/16",
+   "id": "dfi-pothole-enquiries-2015",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2016/17",
+   "id": "dfi-pothole-enquiries-2016",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2017/18",
+   "id": "dfi-pothole-enquiries-2017",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2018/19",
+   "id": "dfi-pothole-enquiries-2018",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2019/20",
+   "id": "dfi-pothole-enquiries-2019",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2020/21",
+   "id": "dfi-pothole-enquiries-2020",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Potholes",
+   "heading": "2021/22",
+   "id": "dfi-pothole-enquiries-2021",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Public Art",
+   "heading": "Dublin Canvas",
+   "id": "dcc-dublin-canvas-public-art",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Public Art",
+   "heading": "Park Sculptures (Dublin City)",
+   "id": "art-in-the-parks-a-guide-to-sculpture-in-dublin-city-council-parks",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Public Art",
+   "heading": "Public Art (Dún Laoghaire-Rathdown)",
+   "id": "dlr-public-art",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Public Toilets",
+   "heading": "Dublin City",
+   "id": "dcc-public-toilets",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Public Toilets",
+   "heading": "Dún Laoghaire-Rathdown",
+   "id": "dlr-public-toilets",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Railway Lines",
+   "heading": "Rail Network (Northern Ireland)",
+   "id": "railways-network",
+   "how": "the row's only Northern Ireland railway map, \"Railways (Translink)\""
+  },
+  {
+   "row": "Railway Lines",
+   "heading": "Rail Network (Republic of Ireland)",
+   "id": "tailte-rail-network",
+   "how": "the label \"Rail Network (Tailte Éireann)\"; the other Tailte Éireann rail maps are his own headings (Rail Network Segments, Rail Points)"
+  },
+  {
+   "row": "Railway Lines",
+   "heading": "Rail Network Segments",
+   "id": "tailte-hvd-rail-network-segment",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Railway Lines",
+   "heading": "Rail Points",
+   "id": "tailte-hvd-rail-points",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Railway Stations & Infrastructure",
+   "heading": "Bridges",
+   "id": "translink-rail-bridges",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Railway Stations & Infrastructure",
+   "heading": "Culverts",
+   "id": "translink-rail-culverts",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Railway Stations & Infrastructure",
+   "heading": "Halts",
+   "id": "translink-rail-halts",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Railway Stations & Infrastructure",
+   "heading": "Railway Platforms",
+   "id": "translink-rail-platforms",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Basins & Catchments",
+   "heading": "Catchment Boundaries",
+   "id": "opw-fsu-catchments-gauged",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Alkalinity",
+   "id": "wq-rwq-alkalinity",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Ammonia",
+   "id": "wq-rwq-ammonia",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Biochemical Oxygen Demand",
+   "id": "wq-rwq-biochemical-oxygen-demand",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Conductivity",
+   "id": "wq-rwq-conductivity",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Dissolved Copper",
+   "id": "wq-rwq-dissolved-copper",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Dissolved Iron",
+   "id": "wq-rwq-dissolved-iron",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Dissolved Oxygen",
+   "id": "wq-rwq-dissolved-oxygen",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Dissolved Zinc",
+   "id": "wq-rwq-dissolved-zinc",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Nitrate",
+   "id": "wq-rwq-nitrate",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Nitrite",
+   "id": "wq-rwq-nitrite",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "pH (Northern Ireland)",
+   "id": "wq-rwq-ph",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Soluble Phosphorus",
+   "id": "wq-rwq-soluble-phosphorus",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Suspended Solids",
+   "id": "wq-rwq-suspended-solids",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Rivers, Lakes & Waterfalls",
+   "heading": "Water Single Stream Lines",
+   "id": "tailte-hvd-water-single-stream",
+   "how": "the label \"Water Single Stream\""
+  },
+  {
+   "row": "Rivers, Lakes & Waterfalls",
+   "heading": "Watercourse Points",
+   "id": "tailte-watercourse-start-end-points",
+   "how": "the label \"Watercourse Start & End Points\""
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "CCTV Traffic Poles (Dublin City)",
+   "id": "dcc-dublin-city-council-traffic-poles-with-cctv",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Marker Plates",
+   "id": "tii-marker-plates",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Northern Ireland Railways Signal Posts",
+   "id": "translink-rail-signal-posts",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Speed Signs (Dún Laoghaire-Rathdown)",
+   "id": "dlr-speed-signs",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Traffic Counters",
+   "id": "tii-traffic-counter-locations",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Weigh-in-Motion Sensors",
+   "id": "tii-wim-sensor-locations",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Road Signs & Infrastructure",
+   "heading": "Winter Service Plan (Roscommon)",
+   "id": "oda-map-00862-winter-service-plan-routes-roscommon",
+   "how": "the row's only Roscommon map, \"Winter Service Routes (Roscommon)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2011-2013 (Republic of Ireland)",
+   "id": "tii-collision-rates-2011-2013",
+   "how": "the label \"2011–2013 (TII collision rates)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2013 (Northern Ireland)",
+   "id": "psni-collisions-2013",
+   "how": "the label \"2013 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2014 (Northern Ireland)",
+   "id": "psni-collisions-2014",
+   "how": "the label \"2014 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2015 (Northern Ireland)",
+   "id": "psni-collisions-2015",
+   "how": "the label \"2015 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2016 (Northern Ireland)",
+   "id": "psni-collisions-2016",
+   "how": "the label \"2016 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2017 (Northern Ireland)",
+   "id": "psni-collisions-2017",
+   "how": "the label \"2017 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "2018 (Northern Ireland)",
+   "id": "psni-collisions-2018",
+   "how": "the label \"2018 (PSNI collisions)\""
+  },
+  {
+   "row": "Road Traffic Collisions",
+   "heading": "Rates 2014-2016 (Republic of Ireland)",
+   "id": "tii-collision-rates-2014-2016",
+   "how": "the label \"2014–2016 (TII collision rates)\""
+  },
+  {
+   "row": "Roads",
+   "heading": "Bridges (Dún Laoghaire-Rathdown)",
+   "id": "dlr-bridges",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Roads",
+   "heading": "Interchanges",
+   "id": "tailte-road-interchanges",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Roads",
+   "heading": "Intersections",
+   "id": "tailte-road-intersections",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Roads",
+   "heading": "National Road Network",
+   "id": "tii-national-road-network",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Roads",
+   "heading": "Roads and Railways (Northern Ireland)",
+   "id": "transport-lines-road-rail",
+   "how": "his heading is the label \"Roads and Railways (OSNI)\", the provider named for the place"
+  },
+  {
+   "row": "Roads",
+   "heading": "Transport (2022-2028)",
+   "id": "dlr-transport",
+   "how": "the row's only transport map, \"Transport Network (DLR)\" (the DLR plan of 2022-2028)"
+  },
+  {
+   "row": "Sex",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-female-share-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Sex",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-female-share-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Sex",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-female-share-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Skateboard Parks",
+   "heading": "Skateboard Parks (Dublin City)",
+   "id": "dcc-skateboard-parks",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Skateboard Parks",
+   "heading": "Skateboard Parks (Dún Laoghaire-Rathdown)",
+   "id": "dlr-skateboard-parks",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Some ability in Ulster-Scots",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-ulster-scots-knowledge-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Some ability in Ulster-Scots",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-ulster-scots-knowledge-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Some ability in Ulster-Scots",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-ulster-scots-knowledge-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Sports & Leisure Facilities",
+   "heading": "Golf Courses (Dún Laoghaire-Rathdown)",
+   "id": "dlr-golf-courses",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Sports & Leisure Facilities",
+   "heading": "Leisure Centres (Dún Laoghaire-Rathdown)",
+   "id": "dlr-leisure-centres",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Sports & Leisure Facilities",
+   "heading": "Multi Use Games Areas (Dún Laoghaire-Rathdown)",
+   "id": "dlr-muga",
+   "how": "the label \"Muga (DLR)\" (MUGA: multi-use games area)"
+  },
+  {
+   "row": "Sports & Leisure Facilities",
+   "heading": "Tennis Clubs (Dún Laoghaire-Rathdown)",
+   "id": "dlr-tennis-clubs",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Stream Sediments & Water Geochemistry",
+   "heading": "Regional Sediments Boron",
+   "id": "gsni-tellus-stream-sediments-boron",
+   "how": "the label \"Stream Sediments (Boron)\""
+  },
+  {
+   "row": "Stream Sediments & Water Geochemistry",
+   "heading": "Regional Sediments XRF Au and PGE",
+   "id": "gsni-tellus-stream-sediments-au-pge",
+   "how": "the label \"Stream Sediments (Au, PGE)\""
+  },
+  {
+   "row": "Stream Sediments & Water Geochemistry",
+   "heading": "Regional Sediments XRF Set 1",
+   "id": "gsni-tellus-stream-sediments-xrf",
+   "how": "the label \"Stream Sediments (Regional XRF)\""
+  },
+  {
+   "row": "Stream Sediments & Water Geochemistry",
+   "heading": "Regional Sediments XRF Set 2",
+   "id": "gsni-tellus-stream-sediments-xrf-set2",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Street Lighting",
+   "heading": "Dublin City",
+   "id": "dcc-street-lighting-dublin-city",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Street Lighting",
+   "heading": "Dún Laoghaire-Rathdown",
+   "id": "dlr-dlr-public-lighting",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Tellus Regional Airborne Geophysical Survey",
+   "heading": "Potassium",
+   "id": "tellus-rad-k",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Tellus Regional Airborne Geophysical Survey",
+   "heading": "Ternary RGB",
+   "id": "tellus-rad-ternary",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Tellus Regional Airborne Geophysical Survey",
+   "heading": "Thorium",
+   "id": "tellus-rad-th",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Tellus Regional Airborne Geophysical Survey",
+   "heading": "Total",
+   "id": "tellus-rad-total",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Tellus Regional Airborne Geophysical Survey",
+   "heading": "Uranium",
+   "id": "tellus-rad-u",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Terrain (2D)",
+   "heading": "Copernicus Digital Elevation Model",
+   "id": "copernicus-dem-30m-ireland",
+   "how": "in the Elevation Models row, the label \"Copernicus DEM 30m\" (DEM: digital elevation model)"
+  },
+  {
+   "row": "Terrain (2D)",
+   "heading": "River Basin (Stonyford)",
+   "id": "osni-lidar-stonyford-2014",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "Coastal (community-scale, high-end)",
+   "id": "community-scale-coastal-flood-extents-high-end-future-scenario",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "Coastal (community-scale, mid-range)",
+   "id": "community-scale-coastal-flood-extents-mid-range-future-scenario",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "Coastal (current)",
+   "id": "opw-coastal-flood-extents-2021-current",
+   "how": "the only coastal extent map for the current scenario, \"Coastal (national), current\""
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "Groundwater (low probability)",
+   "id": "gsi-groundwater-flooding-low",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "River (current)",
+   "id": "opw-nifm-river-flood-extents-current",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Theoretical Flood Extents (Current Day Scenario)",
+   "heading": "Current Day Scenario",
+   "id": "community-scale-flood-model-nodes-current-scenario",
+   "how": "the row (Theoretical Flood Extents, points) has two maps; the other is Extreme Sea Levels, his own next heading; this one is \"Flood model nodes (community-scale), current\""
+  },
+  {
+   "row": "Theoretical Flood Extents (Current Day Scenario)",
+   "heading": "Extreme Sea Levels",
+   "id": "rivers-coastal-flood-2018",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Tree Preservation Orders (Wicklow)",
+   "heading": "Wicklow Tree Preservation Orders (Bray excluded) (2016-2022)",
+   "id": "wicklow-county-council-tree-preservation-orders",
+   "how": "the row's two maps are County Wicklow and Bray; this is the County Wicklow one"
+  },
+  {
+   "row": "Tree Preservation Orders (Wicklow)",
+   "heading": "Wicklow Tree Preservation Orders (Bray) (2016-2022)",
+   "id": "wicklow-county-council-tree-preservation-orders-bray",
+   "how": "the row's map labelled \"Bray\""
+  },
+  {
+   "row": "Trees",
+   "heading": "Tree Preservation Orders (2022-2028)",
+   "id": "dlr-tree-preservation-orders",
+   "how": "the row's only Tree Preservation Orders map, \"(DLR)\""
+  },
+  {
+   "row": "Trees",
+   "heading": "Trees and Woodlands (2022-2028)",
+   "id": "dlr-trees-and-woodlands",
+   "how": "the label \"Trees and Woodlands (DLR)\""
+  },
+  {
+   "row": "Unpaid Care Provision",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-unpaid-care-lgd",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Unpaid Care Provision",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-unpaid-care-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Unpaid Care Provision",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-unpaid-care-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 1971 (Wards)",
+   "id": "data-population-1971-ward1972",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 1981 Preliminary Report (Wards)",
+   "id": "data-population-1981-ward1972",
+   "how": "the only 1981 map, \"Census 1981, provisional, by 1972 Ward\""
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (Data Zones)",
+   "id": "data-2021-population-dz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (District Electoral Areas)",
+   "id": "data-2021-population-dea",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-population-lgd",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-population-settlement",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (Super Data Zones)",
+   "id": "data-2021-population-sdz",
+   "how": "his heading names a census and an area; of the row's maps for that census by that area, the only one whose name begins with his row heading"
+  },
+  {
+   "row": "Usual Resident Population",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-population-ward",
+   "how": "his heading names a census and an area; the only map of the row for that census by that area"
+  },
+  {
+   "row": "Walking Routes",
+   "heading": "The Metals (Dún Laoghaire-Rathdown)",
+   "id": "dlr-the-metals",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Waste & Recycling",
+   "heading": "Recycle Bring Banks (Roscommon)",
+   "id": "oda-map-00698-recycle-bring-banks-roscommon",
+   "how": "the label \"Bring Banks (Roscommon)\"; the map's id is recycle-bring-banks-roscommon"
+  },
+  {
+   "row": "Water Bodies",
+   "heading": "Groundwater",
+   "id": "wq-groundwater-bodies",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Water Bodies",
+   "heading": "Lake",
+   "id": "wq-lake-water-bodies",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Water Bodies",
+   "heading": "River",
+   "id": "wq-wfd-river-water-bodies",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Water Bodies",
+   "heading": "Transitional",
+   "id": "niea-transitional-water-bodies",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Water Monitoring Points",
+   "heading": "River & Bathing Water Sample Points (Dún Laoghaire-Rathdown)",
+   "id": "dlr-dlr-river-and-bathing-water-sample-points",
+   "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
+  },
+  {
+   "row": "Water Monitoring Points",
+   "heading": "River & Lake Monitoring Points (Northern Ireland)",
+   "id": "river-and-lake-monitoring-points-2024",
+   "how": "the label \"River and Lake Monitoring Points 2024\""
+  },
+  {
+   "row": "Water Monitoring Points",
+   "heading": "Water Framework Directive",
+   "id": "wq-wfd-monitoring-sites",
+   "how": "the row's only WFD map, \"WFD river & lake sites, 2nd cycle\""
+  },
+  {
+   "row": "WiFi",
+   "heading": "Eligible Entities (Dublin City)",
+   "id": "dcc-eligible-entities-for-wifi",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "WiFi",
+   "heading": "WiFi4EU (Dublin City)",
+   "id": "dcc-wifi4eu-access-points",
+   "how": "the name \"Wifi4eu Access Points (DCC)\"; the other Dublin City WiFi map is Eligible Entities, his own heading"
+  },
+  {
+   "row": "WiFi",
+   "heading": "WiFi4EU (Dún Laoghaire-Rathdown)",
+   "id": "dlr-wifi4eu-access-points",
+   "how": "the only map of the row whose label or name carries every word of his heading"
+  }
+ ]
+}
