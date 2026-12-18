@@ -1,0 +1,570 @@
+{
+ "schemaVersion": 1,
+ "description": "Seats in the Irish House of Commons before 1801, and one Chief Secretary for Ireland, from four journal articles the w58-academic ledger read (ranks 28, 29 and 31: Corcoran 1984 on Drogheda, O Neill 1997 on the Fortescues, Sherry 2013 on the Ulster members of 1692-1714), each cited to its page. Written by scripts/ingest/facts/import_academic_pre1801.py (w59-pre1801, owner approval of 18 Dec 2026). A member known only as sitting in a parliament has start null and startBy its year.",
+ "tenures": [
+  {
+   "id": "chief-secretary-ireland:900332:1865",
+   "personId": "900332",
+   "officeId": "chief-secretary-ireland",
+   "start": "1865",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "the Chief Secretary Civgraph holds (900332, Chief Secretary from 16 Dec 1868), whom the article names in both terms",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Ó Néill, Pádraig, 'The Fortescues of County Louth', Journal of the County Louth Archaeological and Historical Society 24(1) (1997), pp. 5-20",
+     "page": "8",
+     "url": "https://doi.org/10.2307/27729806",
+     "fact": "r29-0033@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-belfast:907016:to-1707",
+   "personId": "907016",
+   "officeId": "irish-commons-belfast",
+   "start": null,
+   "startPrecision": null,
+   "end": "1707",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "136",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0026@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-belfast:907017:by-1707",
+   "personId": "907017",
+   "officeId": "irish-commons-belfast",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1707",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "137",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0029@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-charlemont:907008:by-1692",
+   "personId": "907008",
+   "officeId": "irish-commons-charlemont",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "125",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0007@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-coleraine:907010:by-1695",
+   "personId": "907010",
+   "officeId": "irish-commons-coleraine",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0013@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-county-antrim:907005:by-1692",
+   "personId": "907005",
+   "officeId": "irish-commons-county-antrim",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "125",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0004@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-county-antrim:907005:by-1695",
+   "personId": "907005",
+   "officeId": "irish-commons-county-antrim",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0009@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-county-londonderry:907012:to-1697",
+   "personId": "907012",
+   "officeId": "irish-commons-county-londonderry",
+   "start": null,
+   "startPrecision": null,
+   "end": "1697",
+   "endPrecision": "year",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0016@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-county-londonderry:907013:1697",
+   "personId": "907013",
+   "officeId": "irish-commons-county-londonderry",
+   "start": "1697",
+   "startPrecision": "year",
+   "end": "1697-08-21",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": null,
+   "note": "Returned at the by-election of 1697 (90 votes to 72); unseated on petition, 21 August 1697",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0018@w59-pre1801"
+    },
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0017@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-county-londonderry:907014:1697-08-21",
+   "personId": "907014",
+   "officeId": "irish-commons-county-londonderry",
+   "start": "1697-08-21",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "note": "Seated on petition, 21 August 1697, after the by-election of 1697 (72 votes to 90)",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0020@w59-pre1801"
+    },
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0017@w59-pre1801"
+    },
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0019@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-downpatrick:907004:by-1692",
+   "personId": "907004",
+   "officeId": "irish-commons-downpatrick",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "124",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0001@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-drogheda:907001:1797-11",
+   "personId": "907001",
+   "officeId": "irish-commons-drogheda",
+   "start": "1797-11",
+   "startPrecision": "month",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Corcoran, Moira, 'Two Drogheda Voters' Lists: 1798 and 1802', Journal of the County Louth Archaeological and Historical Society 20(4) (1984), pp. 319-333",
+     "page": "319",
+     "url": "https://doi.org/10.2307/27729587",
+     "fact": "r28-0002@w59-pre1801"
+    },
+    {
+     "kind": "academic",
+     "title": "Corcoran, Moira, 'Two Drogheda Voters' Lists: 1798 and 1802', Journal of the County Louth Archaeological and Historical Society 20(4) (1984), pp. 319-333",
+     "page": "319",
+     "url": "https://doi.org/10.2307/27729587",
+     "fact": "r28-0001@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-dungannon:907009:by-1695",
+   "personId": "907009",
+   "officeId": "irish-commons-dungannon",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0014@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-dungannon:907018:by-1707",
+   "personId": "907018",
+   "officeId": "irish-commons-dungannon",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1707",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "137",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0030@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-lifford:907007:by-1692",
+   "personId": "907007",
+   "officeId": "irish-commons-lifford",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "125",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0006@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-lifford:907007:by-1695",
+   "personId": "907007",
+   "officeId": "irish-commons-lifford",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0011@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-lisburn:907006:by-1692",
+   "personId": "907006",
+   "officeId": "irish-commons-lisburn",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "125",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0005@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-lisburn:907006:by-1695",
+   "personId": "907006",
+   "officeId": "irish-commons-lisburn",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0010@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-londonderry-city:907013:by-1704",
+   "personId": "907013",
+   "officeId": "irish-commons-londonderry-city",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1704",
+   "stillInPostOn": "1705",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "135",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0023@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-member:907011:by-1695",
+   "personId": "907011",
+   "officeId": "irish-commons-member",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1695",
+   "note": "In the parliament of 1695, for a County Donegal seat the article does not name",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "128",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0015@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-mullingar:907015:by-1703",
+   "personId": "907015",
+   "officeId": "irish-commons-mullingar",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1703",
+   "note": "In the parliament of 1703",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "129",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0021@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-newry:907009:by-1692",
+   "personId": "907009",
+   "officeId": "irish-commons-newry",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1692",
+   "note": "In the parliament of 1692",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Sherry, John, 'Scottish Presbyterian networks in Ulster and the Irish House of Commons, 1692-1714', Parliaments, Estates and Representation 33(2) (2013), pp. 120-139",
+     "page": "125",
+     "url": "https://doi.org/10.1080/02606755.2013.845346",
+     "fact": "r31-0008@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-trim:907002:1747",
+   "personId": "907002",
+   "officeId": "irish-commons-trim",
+   "start": "1747",
+   "startPrecision": "year",
+   "end": "1757-06-16",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Ó Néill, Pádraig, 'The Fortescues of County Louth', Journal of the County Louth Archaeological and Historical Society 24(1) (1997), pp. 5-20",
+     "page": "7",
+     "url": "https://doi.org/10.2307/27729806",
+     "fact": "r29-0002@w59-pre1801"
+    }
+   ]
+  },
+  {
+   "id": "irish-commons-trim:907003:1768",
+   "personId": "907003",
+   "officeId": "irish-commons-trim",
+   "start": "1768",
+   "startPrecision": "year",
+   "end": "1778",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": "died",
+   "matchedBy": "registered by this step (w59-pre1801): not in the History of Parliament archive (no biography of the name in its 1660-1832 volumes, searched by slug and heading, 18 Dec 2026) and no person Civgraph holds of this name, seat and years",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Ó Néill, Pádraig, 'The Fortescues of County Louth', Journal of the County Louth Archaeological and Historical Society 24(1) (1997), pp. 5-20",
+     "page": "7",
+     "url": "https://doi.org/10.2307/27729806",
+     "fact": "r29-0004@w59-pre1801"
+    }
+   ]
+  }
+ ]
+}

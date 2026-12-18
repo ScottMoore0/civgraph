@@ -41,6 +41,8 @@ export default definePlugin({
     journalPersonFactsReport: { env: 'CIVGRAPH_JOURNAL_PERSON_FACTS_REPORT', description: 'where the verdict on every person fact, the unclear persons and the conflicts are written for review' },
     academicLedger: { env: 'CIVGRAPH_ACADEMIC_LEDGER', description: 'the ledger of the first 34 academic works (w58-academic-ledger.csv: one row per fact, its work, page and status against Civgraph)' },
     academicLedgerReport: { env: 'CIVGRAPH_ACADEMIC_LEDGER_REPORT', description: 'where every ledger row the academic-ledger step reads and what became of it is written' },
+    academicPre1801: { env: 'CIVGRAPH_ACADEMIC_PRE1801', description: 'the pre-1801 rows of the w58-academic ledger, ranks 28-31, as w59-academic prepared them (pre1801-rows.csv)' },
+    academicPre1801Report: { env: 'CIVGRAPH_ACADEMIC_PRE1801_REPORT', description: 'where every pre-1801 row and what became of it is written (pre1801-import-report.csv)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -120,6 +122,13 @@ export default definePlugin({
     'academic-leaders': {
       title: 'Load the party leader terms of the w58-academic ledger (data/offices/tenures/academic-w59-leaders.json, the office fine-gael-president)',
       argv: ['python', 'scripts/ingest/facts/import_academic_leaders.py', '--ledger', '{input:academicLedger}', '--write'],
+    },
+    // The owner's approval of 18 Dec 2026 (w59-pre1801): the pre-1801 rows of the w58-academic ledger (ranks 28-31) and the
+    // Drogheda by-election of 1798. After irish-parliament and journal-offices, which rewrite the tenure files it cites on
+    // (irish-parliament keeps its tagged citations and its poll in any case), and after journal-person-facts (reference-dates).
+    'academic-pre1801': {
+      title: 'Load the pre-1801 rows of the w58-academic ledger (data/offices/tenures/academic-w59-pre1801.json, persons 907001-907018, citations on held Irish Parliament tenures, reference dates, the Drogheda poll of 1798)',
+      argv: ['python', 'scripts/ingest/facts/import_academic_pre1801.py', '--ledger', '{input:academicPre1801}', '--report', '{input:academicPre1801Report}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
