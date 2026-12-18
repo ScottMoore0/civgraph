@@ -58,7 +58,7 @@ const manifest = {
   schemaVersion: 1,
   version,
   // The Licence page (owner decision PG17, 13 Nov 2026), from the next approved upload.
-  licence: `See ${SITE.origin}/pages/licence for the licence of Civgraph's own data and of each source; the records cite theirs.`,
+  licence: `See ${SITE.origin}/pages/about#licence for the licence of Civgraph's own data and of each source; the records cite theirs.`,
   // The same statements the database's dataset table and the archive's LICENCE.txt carry (S15).
   terms: downloadLicence(SITE.origin),
   files: /** @type {{ name: string, bytes: number, sha256: string }[]} */ ([]),

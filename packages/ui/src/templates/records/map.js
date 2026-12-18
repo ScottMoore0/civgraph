@@ -48,7 +48,7 @@ import { publisherLinks, leadingYear } from './page-facts.js';
  */
 
 /** The Licence page, where a map with no licence of its own sends the reader. */
-const MAP_LICENCE_PAGE = '/pages/licence';
+const MAP_LICENCE_PAGE = '/pages/about#licence';
 
 /** A same-site path or an http(s) address, or ''. @param {unknown} value */
 const href = (value) => {

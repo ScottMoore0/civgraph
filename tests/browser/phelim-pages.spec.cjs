@@ -187,5 +187,21 @@ for (const size of SIZES) {
       expect(await page.locator('.browse-group-link:visible').count()).toBe(0);
       await noSidewaysScroll(page);
     });
+    test('About: his text, the logo for a heading, his sections, and the Licence section', async ({ page }) => {
+      await page.goto('/pages/about.html');
+      await expect(page.locator('h1')).toHaveText('About Civgraph');
+      await expect(page.locator('h1 img')).toBeVisible();
+      await expect(page.locator('main h2')).toHaveText(['Custom maps', 'Place names', 'Contributing', 'Credits', 'Licence']);
+      await expect(page.locator('#about p').first()).toContainText('Civgraph is a hub for civic data concerning Ireland');
+      await expect(page.locator('#about .cta-row a')).toHaveText(['View our maps/data', 'Browse our catalogue', 'Use our apps']);
+      await expect(page.locator('#contributing a[href="/pages/submit"]')).toHaveText('here');
+      await expect(page.locator('#contributing a[href="/pages/report"]')).toHaveText('here');
+      await expect(page.locator('#credits li')).toHaveCount(4);
+      await expect(page.locator('#licence #own h3')).toHaveText("Civgraph's own work: CC BY 4.0");
+      await expect(page.locator('a[href="/pages/status"]')).toHaveCount(0);
+      await expect(page.locator('.stat-table, [data-stat]')).toHaveCount(0);
+      await expect(page.locator('footer a[href="/pages/about#licence"]')).toHaveCount(1);
+      await noSidewaysScroll(page);
+    });
   });
 }

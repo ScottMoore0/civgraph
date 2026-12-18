@@ -30,7 +30,7 @@ box.dataset['state'] = state.state();
  * @param {readonly unknown[]} urls the sources' links
  */
 async function licenceFooter(link, urls) {
-  const slice = /** @type {import('../lib/embed.js').LicenceSlice} */ (await embedLicences().catch(() => ({ own: { title: 'CC BY 4.0', url: '/pages/licence' }, licencePage: '/pages/licence', sources: [] })));
+  const slice = /** @type {import('../lib/embed.js').LicenceSlice} */ (await embedLicences().catch(() => ({ own: { title: 'CC BY 4.0', url: '/pages/about#licence' }, licencePage: '/pages/about#licence', sources: [] })));
   const { named, unmatched } = sourceLicences(urls, slice);
   const own = `${esc(WIDGET_TEXT.own)} <a href="${esc(slice.own.url)}" target="_blank" rel="noopener license">${esc(slice.own.title)}</a>.`;
   const list = named.map((s) => `${esc(s.publisher)} (${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)})`).join('; ');

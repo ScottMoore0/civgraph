@@ -27,7 +27,6 @@ const PAGES = [
   { name: 'report', url: '/pages/report.html' },
   { name: 'submit', url: '/pages/submit.html' },
   { name: 'privacy', url: '/pages/privacy.html' },
-  { name: 'licence', url: '/pages/licence.html' },
   { name: 'cite', url: '/pages/cite.html' },
   { name: 'downloads', url: '/pages/downloads.html' },
   { name: 'apps', url: '/apps/' },

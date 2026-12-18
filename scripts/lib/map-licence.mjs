@@ -8,7 +8,7 @@
  * drop all of them, with `attribution` and `sourceCredits`; this reads them into one shape:
  *
  *   licence        { name, url?, page }  the licence by its usual name, its own terms page,
- *                  and the section of Civgraph's Licence page (/pages/licence) for it
+ *                  and the section of Civgraph's Licence page (/pages/about#licence) for it
  *   licenceNote    the catalogue's note on how the licence applies
  *   attribution    the statement the licence asks a reuser to give
  *   sourceCredits  the bodies and people the map's sources come from
@@ -47,8 +47,10 @@ export function catalogueLicenceResolver(maps, file = STANDING_LICENCES) {
 // Which licence a text names is the core package's (also read by the map image export).
 export { licenceRights };
 
-/** The Licence page. */
-export const LICENCE_PAGE = '/pages/licence';
+/** The Licence section of the About page (the Licence page until 18 Dec 2026, owner approval). */
+export const LICENCE_PAGE = '/pages/about#licence';
+/** The page the Licence section is on: a part of it is this with its own anchor. */
+const LICENCE_ON = '/pages/about';
 
 /**
  * The usual name of a licence written in one of its common spellings, keyed by the spelling in
@@ -95,7 +97,7 @@ export function licenceDisplay(raw, url) {
   return {
     name: NAMES.get(fold(text)) || text,
     ...(/^https?:\/\//.test(terms) ? { url: terms } : {}),
-    page: rights ? `${LICENCE_PAGE}#rights-${rights.toLowerCase()}` : `${LICENCE_PAGE}#sources`,
+    page: rights ? `${LICENCE_ON}#rights-${rights.toLowerCase()}` : `${LICENCE_ON}#sources`,
   };
 }
 
@@ -132,7 +134,7 @@ export function mapRights(map, resolve = null) {
   const shown = (part) => {
     const display = /** @type {LicenceShown} */ (licenceDisplay(part.licence, part.licenceUrl));
     // A licence one row of the table gives links that row of the Licence page.
-    if (part.entries.length === 1) display.page = `${LICENCE_PAGE}#standing-${part.entries[0]}`;
+    if (part.entries.length === 1) display.page = `${LICENCE_ON}#standing-${part.entries[0]}`;
     return { ...display, credit: part.providers };
   };
   const parts = found ? found.parts.map(shown) : [];

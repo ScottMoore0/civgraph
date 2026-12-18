@@ -56,7 +56,6 @@ const PAGES = [
   'site/pages/report.html',
   'site/pages/submit.html',
   'site/pages/privacy.html',
-  'site/pages/licence.html',
   'site/pages/cite.html',
   'site/pages/downloads.html',
   'site/pages/accessibility.html',

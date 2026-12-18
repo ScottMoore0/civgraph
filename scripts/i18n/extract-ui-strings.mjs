@@ -48,9 +48,13 @@ export const SURFACES = {
  * join SURFACES.pages.
  */
 export const GENERATED_REGIONS = [
-  { file: 'site/pages/status.html', from: '<!-- status:body -->', to: '<!-- /status:body -->', source: 'scripts/build/build-status.mjs' }
+  { file: 'site/pages/status.html', from: '<!-- status:body -->', to: '<!-- /status:body -->', source: 'scripts/build/build-status.mjs' },
+  // The About page's Licence section (the Licence page until 18 Dec 2026): its standing licences and
+  // per-source list are stamped from the source ledger.
+  { file: 'site/pages/about.html', from: '<!-- licence:standing -->', to: '<!-- /licence:standing -->', source: 'scripts/build/build-licence-page.mjs' },
+  { file: 'site/pages/about.html', from: '<!-- licence:sources -->', to: '<!-- /licence:sources -->', source: 'scripts/build/build-licence-page.mjs' }
 ];
-SURFACES.pages.push(...GENERATED_REGIONS.map((g) => g.source));
+SURFACES.pages.push(...new Set(GENERATED_REGIONS.map((g) => g.source)));
 
 /**
  * `html` without the generated regions of `file` (GENERATED_REGIONS).

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { INFO_PAGES, draftBanner, draftHead, fillLastUpdated, footerLinks, footerMeta, hasLastUpdatedPlaceholder, isLiveInfoPage, licencePageLive, livePages } from '@civgraph/ui/templates/info-pages.js';
+import { INFO_PAGES, draftBanner, draftHead, fillLastUpdated, footerLinks, footerMeta, hasLastUpdatedPlaceholder, isLiveInfoPage, LICENCE_HREF, livePages } from '@civgraph/ui/templates/info-pages.js';
 import { footer } from '@civgraph/ui/templates/shell.js';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { TOP_LEVEL_PAGES } from '../../scripts/build/build-sitemap.mjs';
@@ -16,9 +16,10 @@ const NOINDEX = '<meta name="robots" content="noindex">';
 /** A link to one information page, by its extensionless address (/pages/privacy) or with .html. */
 const linkTo = (/** @type {string} */ p) => new RegExp(`href="${p.replace(/\//g, '\/')}(\.html)?(#[^"]*)?"`);
 
-test('the four pages, each with both draft regions', () => {
+// Licence was the fourth until 18 Dec 2026, when it became a section of About (owner approval).
+test('the three pages, each with both draft regions', () => {
   assert.deepEqual(INFO_PAGES.map((p) => p.file).sort(),
-    ['site/pages/cite.html', 'site/pages/downloads.html', 'site/pages/licence.html', 'site/pages/privacy.html']);
+    ['site/pages/cite.html', 'site/pages/downloads.html', 'site/pages/privacy.html']);
   for (const p of INFO_PAGES) {
     const html = readFileSync(p.file, 'utf8');
     assert.match(html, /<!-- site:draft-head -->[\s\S]*?<!-- \/site:draft-head -->/, `${p.file}: no site:draft-head region`);
@@ -29,9 +30,8 @@ test('the four pages, each with both draft regions', () => {
 });
 
 test('the owner\'s decision of 24 Nov 2026: Licence and How to cite are public, Downloads and Privacy are drafts', () => {
-  assert.deepEqual(livePages().map((p) => p.path).sort(), ['/pages/cite', '/pages/licence']);
-  assert.ok(licencePageLive());
-  assert.ok(isLiveInfoPage('site/pages/licence.html'));
+  assert.deepEqual(livePages().map((p) => p.path).sort(), ['/pages/cite']);
+  assert.ok(isLiveInfoPage('site/pages/cite.html'));
   assert.ok(!isLiveInfoPage('site/pages/privacy.html'));
   assert.ok(!isLiveInfoPage('site/pages/about.html'), 'a page that is not an information page is not one');
 });
@@ -50,8 +50,8 @@ test('the footer links the live pages only, and names the licence once its page 
   ];
   assert.deepEqual(footerLinks(pages), ['<a href="/pages/a">A</a>']);
   assert.deepEqual(footerLinks(pages.map((p) => ({ ...p, live: false }))), []);
-  assert.match(footerMeta(true), /href="\/pages\/licence"/);
-  assert.equal(footerMeta(false), '© Civgraph');
+  assert.equal(footerMeta(), '© Civgraph contributors · <a href="/pages/about#licence">Licence</a>');
+  assert.equal(LICENCE_HREF, '/pages/about#licence');
 });
 
 test('the committed pages, footer and sitemap agree with each page\'s flag', () => {
@@ -64,12 +64,13 @@ test('the committed pages, footer and sitemap agree with each page\'s flag', () 
     assert.equal(TOP_LEVEL_PAGES.includes(p.path), p.live, `${p.path}: sitemap should ${p.live ? '' : 'not '}list it`);
     assert.equal(linkTo(p.path).test(html), p.live, `${p.path}: the footer should ${p.live ? '' : 'not '}link it`);
   }
-  assert.match(html, /© Civgraph contributors · <a href="\/pages\/licence">Licence<\/a>/);
+  assert.match(html, /© Civgraph contributors · <a href="\/pages\/about#licence">Licence<\/a>/);
 });
 
-test('About links the live Licence and How to cite pages', () => {
+test('About links the live How to cite page and holds the Licence section', () => {
   const about = readFileSync('site/pages/about.html', 'utf8');
   for (const p of livePages()) assert.match(about, linkTo(p.path), `About should link ${p.path}`);
+  assert.match(about, /<section id="licence"/);
 });
 
 test('no public page links a draft information page (the live ones included; drafts may link each other)', () => {

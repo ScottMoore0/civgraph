@@ -3,7 +3,7 @@
  * owner-approved 24 Nov 2026), so a copy that leaves the site still says on what terms it may be
  * reused: the records database's `dataset` table holds them (keys `licence` and `attribution`),
  * the graph shard archive holds them as LICENCE.txt, and the downloads manifest repeats them.
- * The wording follows the Licence page (/pages/licence). Pure: no I/O.
+ * The wording follows the Licence page (/pages/about#licence). Pure: no I/O.
  */
 
 /**
@@ -12,7 +12,7 @@
  * @returns {{ licence: string, attribution: string }}
  */
 export function downloadLicence(origin) {
-  const page = `${origin}/pages/licence`;
+  const page = `${origin}/pages/about#licence`;
   return {
     licence: `Civgraph's own compiled data and original text are released under the Creative Commons Attribution 4.0 licence `
       + `(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Material from other bodies keeps its own licence, and a `

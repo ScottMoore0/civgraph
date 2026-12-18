@@ -41,7 +41,7 @@ export function licenceRights(text) {
 }
 
 /** The Licence page, which a reader is sent to when an image's licence cannot be worked out. */
-export const LICENCE_PAGE_URL = 'https://civgraph.net/pages/licence';
+export const LICENCE_PAGE_URL = 'https://civgraph.net/pages/about#licence';
 
 /** The licences an exported image can carry. */
 export const IMAGE_LICENCES = Object.freeze({

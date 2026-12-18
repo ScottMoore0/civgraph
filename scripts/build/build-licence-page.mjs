@@ -3,7 +3,7 @@
  * npm run build:licence-page -- write the per-source licence list on the Licence page from the
  * public source ledger.
  *
- * site/pages/licence.html carries a region
+ * site/pages/about.html carries a region
  *
  *   <!-- licence:sources -->
  *   ...generated...
@@ -31,7 +31,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const LEDGER = path.join(ROOT, 'data', 'database', 'source-ledger.json');
-export const PAGE = path.join(ROOT, 'site', 'pages', 'licence.html');
+// The Licence section of the About page since 18 Dec 2026 (owner approval): /pages/licence redirects there.
+export const PAGE = path.join(ROOT, 'site', 'pages', 'about.html');
 export const REGION = /(<!-- licence:sources -->)[\s\S]*?(<!-- \/licence:sources -->)/;
 /** The standing licences by publisher (data/database/provider-licences.json; owner decision D1, 29 Nov 2026). */
 export const STANDING = path.join(ROOT, 'data', 'database', 'provider-licences.json');
@@ -139,9 +140,10 @@ export function renderSources(ledger) {
   for (const [rights, w] of Object.entries(RIGHTS)) {
     const group = ledger.sources.filter((s) => s.rights === rights)
       .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    // h4: the list sits under "Material from other sources" (h3) in the About page's Licence section.
     if (!group.length) continue;
     const title = w.url ? `<a href="${esc(w.url)}" rel="noopener noreferrer" target="_blank">${esc(w.title)}</a>` : esc(w.title);
-    lines.push(`<h3 id="rights-${esc(rights.toLowerCase())}">${title}</h3>`);
+    lines.push(`<h4 id="rights-${esc(rights.toLowerCase())}">${title}</h4>`);
     lines.push(`<p>${esc(w.may)} Credit: <em>${esc(w.credit.replace('{publisher}', 'the publisher named below'))}</em></p>`);
     lines.push('<ul class="sources-list">');
     for (const s of group) {
@@ -176,7 +178,7 @@ export function renderStanding(table) {
     return `<tr id="standing-${esc(entry.id)}"><th scope="row">${esc(entry.names.join(', '))}</th><td>${licence}</td><td>${esc(entry.appliesTo || '')}</td><td>${cites}${entry.checked ? ` (checked ${esc(entry.checked)})` : ''}</td></tr>`;
   });
   return [
-    '<h3 id="standing-licences">Standing licences by publisher</h3>',
+    '<h4 id="standing-licences">Standing licences by publisher</h4>',
     `<p>A map that records no licence of its own is under its publisher's standing licence below, where the map comes from that publisher's open data; a later edition of a map is under the licence of the map it was made from. A map made by publishers under different licences is under each of them, and its page names each licence with the publisher it covers. A map made from another's map, such as one assembled from Paddy Matthews' district electoral divisions, is under its maker's licence and names its source's licence beside the source. A map with a publisher not listed here, or not from that publisher's open data, names none until it is reviewed. As of ${esc(table.asOf || '')}.</p>`,
     '<div class="table-scroll" tabindex="0" role="region" aria-labelledby="standing-licences"><table>',
     '<thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Applies to</th><th scope="col">The publisher\'s licence statement</th></tr></thead>',
@@ -193,11 +195,11 @@ export function renderStanding(table) {
  *   <!-- licence:standing --> region (left as it is without them)
  */
 export function stamp(page, ledger, standing = null) {
-  if (!REGION.test(page)) throw new Error('site/pages/licence.html has no <!-- licence:sources --> ... <!-- /licence:sources --> region');
+  if (!REGION.test(page)) throw new Error('site/pages/about.html has no <!-- licence:sources --> ... <!-- /licence:sources --> region');
   const eol = page.includes('\r\n') ? '\r\n' : '\n';
   let out = page.replace(REGION, (/** @type {string} */ _, /** @type {string} */ open, /** @type {string} */ close) => `${open}\n${renderSources(ledger)}\n${close}`.replace(/\n/g, eol));
   if (standing) {
-    if (!STANDING_REGION.test(out)) throw new Error('site/pages/licence.html has no <!-- licence:standing --> ... <!-- /licence:standing --> region');
+    if (!STANDING_REGION.test(out)) throw new Error('site/pages/about.html has no <!-- licence:standing --> ... <!-- /licence:standing --> region');
     out = out.replace(STANDING_REGION, (/** @type {string} */ _, /** @type {string} */ open, /** @type {string} */ close) => `${open}\n${renderStanding(standing)}\n${close}`.replace(/\n/g, eol));
   }
   return out;
@@ -205,7 +207,7 @@ export function stamp(page, ledger, standing = null) {
 
 function main() {
   const check = process.argv.includes('--check');
-  if (!existsSync(PAGE)) { console.error('FAIL: site/pages/licence.html does not exist'); process.exit(1); }
+  if (!existsSync(PAGE)) { console.error('FAIL: site/pages/about.html does not exist'); process.exit(1); }
   const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
   const standing = JSON.parse(readFileSync(STANDING, 'utf8'));
   const before = readFileSync(PAGE, 'utf8');
@@ -213,14 +215,14 @@ function main() {
   try { after = stamp(before, ledger, standing); } catch (error) { console.error(`FAIL: ${/** @type {Error} */ (error).message}`); process.exit(1); }
   if (check) {
     if (after !== before) {
-      console.error('FAIL: site/pages/licence.html does not match the source ledger; run npm run build:licence-page');
+      console.error('FAIL: site/pages/about.html does not match the source ledger; run npm run build:licence-page');
       process.exit(1);
     }
     console.log('PASS: the Licence page lists the source ledger as it stands.');
     return;
   }
   if (after !== before) writeFileSync(PAGE, after);
-  console.log(after !== before ? 'Wrote site/pages/licence.html' : 'site/pages/licence.html already current.');
+  console.log(after !== before ? 'Wrote site/pages/about.html' : 'site/pages/about.html already current.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -541,7 +541,7 @@ test('map: preview, credit linked to its publisher page, licence, downloads, con
     sourceFiles: [{ label: 'fgb', url: 'https://data.civgraph.net/data/maps/parliamentary/PC2008.fgb' }],
     downloads: [{ label: 'GeoJSON', url: 'https://admin.opendatani.gov.uk/download/pc2008.geojson' }, { label: 'fgb', url: 'https://data.civgraph.net/data/maps/parliamentary/PC2008.fgb' }],
     references: [{ label: 'OSNI Open Data - Parliamentary Constituencies (2008)', url: 'https://admin.opendatani.gov.uk/dataset/pc-2008' }],
-    licence: { name: 'OGL v3.0', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', page: '/pages/licence#rights-ogl' },
+    licence: { name: 'OGL v3.0', url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', page: '/pages/about#rights-ogl' },
   };
   const mapLinks = links({
     outgoing: [{ targetType: 'publishers', targetSlug: 'osni', relation: 'map' }],
@@ -552,7 +552,7 @@ test('map: preview, credit linked to its publisher page, licence, downloads, con
   const ld = anatomy(body, out.jsonLd, 'Dataset');
   assert.ok(body.includes('<img src="https://data.civgraph.net/assets/thumbnails/pc-2008.webp" alt="Parliamentary Constituencies 2008" loading="lazy" decoding="async">'));
   assert.match(body, /<dt>Credit<\/dt><dd><a href="\/browse\/publishers\/osni">OSNI<\/a><sup class="cg-ref"><a href="#ref-1">\[1\]<\/a><\/sup><\/dd>/);
-  assert.ok(body.includes('<dt>Licence</dt><dd><a href="/pages/licence#rights-ogl">OGL v3.0</a>'));
+  assert.ok(body.includes('<dt>Licence</dt><dd><a href="/pages/about#rights-ogl">OGL v3.0</a>'));
   assert.ok(body.includes('<a class="cg-button cg-button--primary" href="/maps/#layers=pc-2008">Open in the map app</a>'));
   assert.deepEqual(sectionIds(body), ['downloads', 'constituencies']);
   assert.equal((body.match(/data-label="Download">/g) || []).length, 2, 'each file once');
@@ -563,19 +563,19 @@ test('map: preview, credit linked to its publisher page, licence, downloads, con
   assert.equal(ld.license, 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/');
   assert.equal(ld.distribution.length, 2);
   // A map with no licence points at the Licence page.
-  assert.ok(render(mapBody({ title: 'X' })).includes('<dt>Licence</dt><dd><a href="/pages/licence">Not recorded</a></dd>'));
+  assert.ok(render(mapBody({ title: 'X' })).includes('<dt>Licence</dt><dd><a href="/pages/about#licence">Not recorded</a></dd>'));
   // A map under two licences shows each with whom it covers; a credited source keeps its own.
   const multi = mapBody({
     title: 'Townlands',
     licences: [
-      { name: 'Open Government Licence v3.0', page: '/pages/licence#standing-osni', credit: ['OSNI'] },
-      { name: 'CC BY 4.0', page: '/pages/licence#standing-tailte-eireann', credit: ['Tailte Éireann'] },
+      { name: 'Open Government Licence v3.0', page: '/pages/about#standing-osni', credit: ['OSNI'] },
+      { name: 'CC BY 4.0', page: '/pages/about#standing-tailte-eireann', credit: ['Tailte Éireann'] },
     ],
-    sourceLicences: [{ name: 'CC BY 4.0', page: '/pages/licence#standing-paddy-matthews', credit: ['Paddy Matthews'] }],
+    sourceLicences: [{ name: 'CC BY 4.0', page: '/pages/about#standing-paddy-matthews', credit: ['Paddy Matthews'] }],
   });
   const multiHtml = render(multi);
-  assert.ok(multiHtml.includes('<dt>Licence</dt><dd>OSNI: <a href="/pages/licence#standing-osni">Open Government Licence v3.0</a>; Tailte Éireann: <a href="/pages/licence#standing-tailte-eireann">CC BY 4.0</a></dd>'), multiHtml);
-  assert.ok(multiHtml.includes('<dt>Source licence</dt><dd>Paddy Matthews: <a href="/pages/licence#standing-paddy-matthews">CC BY 4.0</a></dd>'));
+  assert.ok(multiHtml.includes('<dt>Licence</dt><dd>OSNI: <a href="/pages/about#standing-osni">Open Government Licence v3.0</a>; Tailte Éireann: <a href="/pages/about#standing-tailte-eireann">CC BY 4.0</a></dd>'), multiHtml);
+  assert.ok(multiHtml.includes('<dt>Source licence</dt><dd>Paddy Matthews: <a href="/pages/about#standing-paddy-matthews">CC BY 4.0</a></dd>'));
   assert.deepEqual(multi.jsonLd.license, ['Open Government Licence v3.0', 'CC BY 4.0']);
   // A description is credited to whoever wrote it; a plain fact about the data has its own row
   // (owner, 29 Nov 2026).
