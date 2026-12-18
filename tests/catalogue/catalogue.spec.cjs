@@ -185,6 +185,28 @@ test('C04 a row\'s link and a map\'s link can be copied', async ({ page, context
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain(`layers=${LGD_NEWEST}`);
 });
 
+test('C04b Cite offers citation styles, a row\'s and a map\'s, and copies the one chosen (owner approval, 18 Dec 2026)', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await open(page);
+  const styles = ['Plain', 'APA', 'MLA', 'Chicago', 'Harvard', 'BibTeX', 'RIS'];
+  // A row of several maps: its Cite menu, then APA copied.
+  await row(page, LGD).locator('.cn-row__end [data-cn-act="row-cite"]').click();
+  const menu = page.locator('.cn-menu');
+  await expect(menu.locator('[role="menuitem"]')).toHaveText(styles);
+  await menu.getByRole('menuitem', { name: 'APA' }).click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(/\[Map series\]\. Civgraph\. .*cat=series\//);
+  // A map's Details page: its Cite menu, then RIS copied.
+  await page.evaluate((id) => window.uiController.showCatalogueDetailView(id, true), LGD_NEWEST);
+  await page.locator('[data-cn-detail-actions] [data-cn-act="cite"]').click();
+  await expect(menu.locator('[role="menuitem"]')).toHaveText(styles);
+  await menu.getByRole('menuitem', { name: 'RIS' }).click();
+  // Windows' clipboard gives the lines back with CRLF.
+  const ris = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+  expect(ris.startsWith('TY  - MAP\n'), ris).toBe(true);
+  expect(ris).toContain(LGD_NEWEST);
+  expect(ris.trimEnd().endsWith('ER  -'), ris).toBe(true);
+});
+
 test('C05 C06 FlatGeobuf, the provider\'s files and the original GeoJSON are offered for download', async ({ page }) => {
   await open(page);
   const found = await page.evaluate(() => {

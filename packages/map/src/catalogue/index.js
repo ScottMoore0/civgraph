@@ -30,8 +30,8 @@ import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
-import { formatDisplayDate } from '../../../core/src/date-format.mjs';
-import { compactRowCreditLine, creditLine, derivedFromLines } from '../../../core/src/credits.mjs';
+import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
+import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
 import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
@@ -47,7 +47,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
+import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -2292,17 +2292,30 @@ export class CatalogueNext {
     this.flash(btn, 'Link copied');
   }
 
-  /** @param {string} id @param {CatalogueRow | undefined} s @param {HTMLElement} [btn] */
-  async cite(id, s, btn) {
+  /**
+   * Cite: a menu of citation styles (owner approval, 18 Dec 2026), each made from the map's own
+   * fields (citation-styles.mjs) and copied when chosen. Plain is the line Cite copied before.
+   * @param {string} id @param {CatalogueRow | undefined} s @param {HTMLElement} [btn]
+   */
+  cite(id, s, btn) {
     const r = this.rec(id);
     const local = s?.local?.find((x) => x.id === id);
     const m = s?.members.find((x) => x.id === id) || local;
     const year = yearOf(r.date);
     const who = creditLine(r.provider || [], r.derivedFrom || []) || 'Civgraph';
     const title = s && (s.members.length > 1 || local) ? `${s.name}, ${m?.label || ''}` : (s?.name || r.name || id);
-    const accessed = formatDisplayDate(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
-    await this.copyText(`${who}. ${title}${year && !String(m?.label || '').includes(String(year)) ? ` (${year})` : ''} [map layer]. Civgraph, ${this.shareUrl(id)} (accessed ${accessed}).`, 'Citation');
-    this.flash(btn, 'Citation copied');
+    this.citeMenu(btn, { who, title, year: year || undefined, kind: 'map layer', url: this.shareUrl(id), accessed: accessedOn(new Date()) }, () => this.flash(btn, 'Citation copied'));
+  }
+
+  /**
+   * The citation styles as a menu under the button; choosing one copies it.
+   * @param {HTMLElement | undefined} btn @param {import('../../../core/src/citation-styles.mjs').CitationFields} fields @param {() => void} done
+   */
+  citeMenu(btn, fields, done) {
+    const list = citations(fields);
+    const copy = async (/** @type {string} */ text) => { await this.copyText(text, 'Citation'); done(); };
+    if (!btn) { copy(list[0].text); return; }
+    openMenu(btn, [{ heading: 'Copy a citation' }, ...list.map((c) => ({ label: c.label, icon: 'quote', onSelect: () => { copy(c.text); } }))], { label: 'Cite' });
   }
 
   /** @param {HTMLElement | undefined} btn @param {string} text */
@@ -2329,14 +2342,14 @@ export class CatalogueNext {
     this.flashTitle(btn, 'Link copied');
   }
 
-  /** A row's citation: whom to credit, the row's name and years, and its address.
+  /** A row's citation: whom to credit, the row's name and years, and its address, in the style chosen
+   * from the Cite menu (Plain is rowCitation's line).
    * @param {string | undefined} sid @param {HTMLElement} [btn] */
-  async citeRow(sid, btn) {
+  citeRow(sid, btn) {
     const s = this.seriesById.get(/** @type {string} */ (sid));
     if (!s) return;
-    const accessed = formatDisplayDate(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
-    await this.copyText(rowCitation(s, this.rowShareUrl(s), accessed), 'Citation');
-    this.flashTitle(btn, 'Citation copied');
+    const years = s.years ? (s.years[0] === s.years[1] ? String(s.years[0]) : `${s.years[0]}–${s.years[1]}`) : '';
+    this.citeMenu(btn, { who: rowCreditLine(s) || 'Civgraph', title: s.name, year: years || undefined, kind: 'map series', url: this.rowShareUrl(s), accessed: accessedOn(new Date()) }, () => this.flashTitle(btn, 'Citation copied'));
   }
 
   /** An icon button says what it did in its tooltip and to screen readers (it has no text to swap).
