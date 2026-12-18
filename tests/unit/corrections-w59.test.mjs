@@ -45,6 +45,12 @@ test('W59C-02 1918 labels: Burn Labour Unionist; the Belfast LRC four Belfast La
   const shankill = fixed(D + 'belfast-shankill.json');
   assert.equal(row(shankill, 'Samuel Kyle').party, 'Belfast Labour');
   assert.equal(row(shankill, 'Michael Carolan').party, 'Sinn Féin');
+  // Walker and the UK Parliament results may share a lineage, so each LRC relabel also cites a
+  // newspaper printing the man Lab. (coordinator follow-up, 18 Dec 2026).
+  for (const file of ['belfast-cromac.json', 'belfast-pottinger.json', 'belfast-shankill.json', 'belfast-victoria.json']) {
+    const r = mine.find((x) => x.sourceFile.endsWith(D + file));
+    assert.ok(r?.additionalSources?.some((/** @type {any} */ s) => s.kind === 'newspaper' && /\(Lab\.\)|printed Lab\./.test(s.title)), `${file} cites a newspaper`);
+  }
   const victoria = fixed(D + 'belfast-victoria.json');
   assert.equal(row(victoria, 'Robert Waugh').party, 'Belfast Labour');
   // Held for a page check (owner, 18 Dec 2026): Carney stays 395 here and 539 in the Westminster record.
