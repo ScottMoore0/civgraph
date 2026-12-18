@@ -1150,7 +1150,7 @@ test('N25 descriptions: an opened row, an election and a map Details page say wh
 });
 
 // The site's service worker answers /_api requests itself, out of reach of page.route: block it here.
-test('N27 an open election gets more of the screen: a narrower catalogue, shorter results that fold away', async ({ page }) => {
+test('N27 an open election gets more of the screen: a narrower catalogue, results that fold away', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   const paneWidth = () => page.evaluate(() => Math.round(document.querySelector('.pane--info').getBoundingClientRect().width));
   const resultsHeight = () => page.evaluate(() => Math.round(document.getElementById('electionResultsPane').getBoundingClientRect().height));
@@ -1160,8 +1160,9 @@ test('N27 an open election gets more of the screen: a narrower catalogue, shorte
   await expect.poll(() => page.evaluate(() => Boolean(window.__civgraphTest2.app.elections?.activeEntry)), { timeout: 30000 }).toBe(true);
   // The catalogue gives the map room while the election is open (28% of 1280 = 358px)...
   await expect.poll(paneWidth).toBe(358);
-  // ...and the results take 30% of the window by default, not 38%.
-  await expect.poll(resultsHeight).toBe(240);
+  // ...and the results open at a readable height: 46% of the window and at least 380px (owner,
+  // 18 Dec 2026, in place of the 30% of N27), which at 1280x800 is the 380px floor.
+  await expect.poll(resultsHeight).toBe(380);
   // The results fold down to their header, and open again.
   const fold = page.locator('#electionPaneCollapse');
   await expect(fold).toHaveAttribute('aria-expanded', 'true');
@@ -1169,7 +1170,7 @@ test('N27 an open election gets more of the screen: a narrower catalogue, shorte
   await expect(fold).toHaveAttribute('aria-expanded', 'false');
   await expect.poll(resultsHeight).toBe(40);
   await fold.click();
-  await expect.poll(resultsHeight).toBe(240);
+  await expect.poll(resultsHeight).toBe(380);
 });
 
 test('N27 the language control: typing the phrase shows it, nothing else does, and an ordinary visit loads none of it', async ({ page }) => {
