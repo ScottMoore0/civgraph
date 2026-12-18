@@ -19,6 +19,8 @@ Output (docs/facts-model.md, "The Parliament of Ireland before 1801"):
   data/elections-source/data/elections/irish-house-of-commons/<date>/<seat>.json and
   data/elections-source/data/elections_index.json     the polls a source dates to the day
   <report dir>/unmapped.csv, links.csv                what was not loaded and why; every person link
+The run merges with what other steps and hands added (write_polls, keep_tagged_citations): poll files of the body
+that are not its own POLLS, with their dates in the index, and citations tagged '@<step>' on its tenures, are kept.
 
 Persons. A man is joined to a person Civgraph holds only on evidence beyond the name: the History
 of Parliament biography Civgraph already links to him (hop-person-links.json) agreeing on name and
@@ -710,6 +712,10 @@ def main():
     offices_doc['institutions'] = [i for i in offices_doc['institutions'] if i['id'] not in ours] + inst
     offices_doc['offices'] = [o for o in offices_doc['offices'] if o['id'] not in ours] + offs
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t.get('startBy') or t['end'] or '', t['id']))
+    lost = keep_tagged_citations(tenures, json.load(open(TENURES_FILE, encoding='utf-8'))['tenures'])
+    if lost and args.write:
+        sys.exit(f'FAIL: {len(lost)} tenure(s) another step cites on would be dropped (first: {lost[0]}); '
+                 'their citations are never overwritten')
     tenures_doc = {'schemaVersion': 1, 'description': TENURES_DESCRIPTION, 'tenures': tenures}
     if next_id > NEXT_BLOCK:
         sys.exit(f'FAIL: the new persons run into the block of the journal-articles import ({NEXT_BLOCK})')
@@ -743,18 +749,65 @@ def main():
     dump(OFFICES_FILE, offices_doc)
     dump(TENURES_FILE, tenures_doc)
     dump(NONCAND_FILE, existing)
-    index = json.load(open(INDEX_FILE, encoding='utf-8'))
-    index['bodies'] = [b for b in index['bodies'] if b['slug'] != BODY]
-    dates = []
+    write_polls(polls, ELECTIONS_DIR, INDEX_FILE)
+    print('written')
+
+
+# ---------------------------------------------------------------- merging with what others added
+# This importer owns its tenures in irish-parliament.json and the polls of POLLS. Other steps and hand edits add to
+# the same body and tenures: a poll file under irish-house-of-commons/ that is not one of POLLS (the Drogheda
+# by-election of 1798, academic-pre1801 step) with its date in the elections index, and citations on its tenures
+# whose fact carries '@<step>' (the academic steps tag theirs so). A run keeps all of them as they stand.
+TAG_MARK = '@'
+
+
+def tagged(c):
+    return TAG_MARK in str(c.get('fact') or '')
+
+
+def keep_tagged_citations(new_tenures, old_tenures):
+    """Carry the tagged citations of the tenure file as it stands onto the tenures of this run, by tenure id, after
+    the run's own citations. Returns the ids of tenures that held one and that this run no longer writes."""
+    by_id = {t['id']: t for t in new_tenures}
+    lost = []
+    for old in old_tenures:
+        extra = [c for c in old.get('citations') or [] if tagged(c)]
+        if not extra:
+            continue
+        host = by_id.get(old['id'])
+        if host is None:
+            lost.append(old['id'])
+            continue
+        host['citations'] = [c for c in host['citations'] if not tagged(c)] + extra
+    return lost
+
+
+def merge_body_dates(existing_dates, own):
+    """The body's dates in the elections index after a run: the polls this importer writes (own: date ->
+    constituencies) and every date and constituency another step or a hand put there, newest first."""
+    merged = {d['date']: list(d['constituencies']) for d in existing_dates}
+    for date, names in own.items():
+        have = merged.setdefault(date, [])
+        have.extend(n for n in names if n not in have)
+    return [{'date': d, 'constituencies': merged[d]} for d in sorted(merged, reverse=True)]
+
+
+def write_polls(polls, elections_dir, index_file):
+    """Write this importer's poll files and its body's entry in the elections index. Only the files of POLLS are
+    written; any other file under the body's folder, and its date in the index, is left as it stands."""
+    own = collections.defaultdict(list)
     for poll, doc in polls:
-        folder = os.path.join(ELECTIONS_DIR, BODY, poll['date'])
+        folder = os.path.join(elections_dir, BODY, poll['date'])
         os.makedirs(folder, exist_ok=True)
         dump(os.path.join(folder, slug(poll['constituency']) + '.json'), doc)
-        dates.append({'date': poll['date'], 'constituencies': [poll['constituency']]})
-    dates.sort(key=lambda d: d['date'], reverse=True)
-    index['bodies'].append({'name': BODY_NAME, 'slug': BODY, 'dates': dates})
-    dump(INDEX_FILE, index, indent=2)
-    print('written')
+        own[poll['date']].append(poll['constituency'])
+    index = json.load(open(index_file, encoding='utf-8'))
+    body = next((b for b in index['bodies'] if b['slug'] == BODY), None)
+    if body is None:
+        body = {'name': BODY_NAME, 'slug': BODY, 'dates': []}
+        index['bodies'].append(body)
+    body['dates'] = merge_body_dates(body['dates'], own)
+    dump(index_file, index, indent=2)
 
 
 def dump(path, doc, indent=1):
