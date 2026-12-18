@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 105, code 103, part 0, later 0.
+# Counts: interface 0, data 223, prose 107, code 103, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -291,6 +291,7 @@ prose	pages	site/pages/about.html	OSNI and Land & Property Services, NISRA, DAER
 data	app	packages/map/src/ui/flat-view-render.js	OSNI Map Sheet Coverage Grids and Benchmarks
 data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	OSNI Open Data
 data	app	packages/map/src/ui/flat-view-render.js	OSNI Printed Raster Maps
+prose	pages	site/pages/api.html	Our API includes our map catalogue, elections, political parties/labels, registers of interests, parliamentary divisions/votes, our catalogued sources, our semantic graph, a map feature search and the Public Record Office of Northern Ireland eCatalogue.
 prose	pages	site/pages/about.html	Our data is also mirrored to the Internet Archive, so it stays available independently of this site. Civgraph holds a mirror of all data from Open Data NI and the Open Data Portal Ireland. Where a rights position hasn't been established, we record it as unestablished and the material stays unpublished until it's settled.
 data	app	packages/map/src/ui/catalogue-filters.js	Paddy Matthews
 data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	Parlconst.org
@@ -431,6 +432,7 @@ prose	pages	site/pages/about.html	We aim to record where every item came from. T
 prose	pages	site/index.html	We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north, CC BY 4.0 material from Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.
 data	catalogue	packages/map/src/catalogue/search.js	Westminster House of Commons UK parliament MP
 prose	pages	site/pages/about.html	What is left gets drawn in QGIS against the scan, following streets, fences, field boundaries and rail lines, which is what the original surveyors used too.
+prose	pages	site/pages/api.html	When using, please identify your client via User-Agent. Answers are cached for a few minutes, and data.civgraph.net should be used for whole datasets. All data should be credited to Civgraph and (if applicable) its original source using the specified licence.
 prose	search	site/apps/qub-catalogue/views.js	Where QUB Library’s catalogue placed this record in November 2026: not live availability. QUB Library’s own catalogue says where it is now.
 prose	words	site/apps/lawmakers/words-view.js	Who is included at Westminster.
 data	browse	site/browse/party.js	Wikipedia
