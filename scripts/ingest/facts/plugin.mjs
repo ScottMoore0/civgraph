@@ -115,6 +115,12 @@ export default definePlugin({
       title: 'Load the Irish judicial terms of the w58-academic ledger (data/offices/tenures/academic-w59-judges.json, one office, persons 906001-906004)',
       argv: ['python', 'scripts/ingest/facts/import_academic_judges.py', '--ledger', '{input:academicLedger}', '--write'],
     },
+    // An owner question of 18 Dec 2026 (w59-academic, droppable): party leader terms of Fianna Fail, Fine Gael and Labour
+    // and two Fine Gael presidents, from the w58-academic ledger (rank 3). After academic-ledger.
+    'academic-leaders': {
+      title: 'Load the party leader terms of the w58-academic ledger (data/offices/tenures/academic-w59-leaders.json, the office fine-gael-president)',
+      argv: ['python', 'scripts/ingest/facts/import_academic_leaders.py', '--ledger', '{input:academicLedger}', '--write'],
+    },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
     'life-references': {
