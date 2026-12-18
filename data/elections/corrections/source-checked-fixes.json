@@ -90,7 +90,9 @@
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
     "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers).",
     "w58-persons-polled-2026-12-17": "The number of people who voted at Irish contests of 1806-1829 (the return of 1829, H.C. 1829 (208), xxii, 1) and at the general election of January 1835 (the return of 1836, H.C. 1836 (227), xliii, 469), shown as the total poll, read from the page images. A figure is added only where it fits the votes Civgraph holds: in a one-seat contest at least the votes cast, in a two-seat one between half the votes and all of them. Left out, and listed in the stream report: figures the return prints as a sum of votes, the Limerick tables of 1817 and 1818 that disagree with each other, Cork city 1826 (printed 1,998, its classes 1,989), and contests where the figure does not fit the votes or electorate held. Owner approval of 17 Dec 2026 (stream w58-papers).",
-    "w58-return-1829-votes-2026-12-17": "Candidates' votes that the return of contested elections since 1805 (H.C. 1829 (208), xxii, 1) prints differently from Civgraph, read from the page images. Civgraph's figures (Walker, the History of Parliament) are kept; the return's are given in a source note with its page, since the return has misprints of its own. Owner approval of 17 Dec 2026 (stream w58-papers)."
+    "w58-return-1829-votes-2026-12-17": "Candidates' votes that the return of contested elections since 1805 (H.C. 1829 (208), xxii, 1) prints differently from Civgraph, read from the page images. Civgraph's figures (Walker, the History of Parliament) are kept; the return's are given in a source note with its page, since the return has misprints of its own. Owner approval of 17 Dec 2026 (stream w58-papers).",
+    "w59-stooks-smith-2026-12-18": "Figures of 1826-1841 where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and a second independent source agree against the figure shown: the electorates of six seats at the general election of 1841 (Walker's Parliamentary Election Results in Ireland 1801-1922 prints the same), and the number of people who voted at Cork city in December 1826, Galway in 1832 and Dungarvan in May 1835 (the returns of 1829 and 1836 print the same). Read by eye from the 1842 edition and Walker's printed pages. Owner brief of 18 Dec 2026 (stream w59-papers); standing approval for facts two independent sources agree on.",
+    "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers)."
   },
   "records": [
     {
@@ -289462,6 +289464,19 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Morgan_O'Connell",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 229",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
         }
       ],
       "operations": [
@@ -289471,9 +289486,23 @@
           "set": {
             "sourcePersonId": "wikipedia:Morgan John O'Connell"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1401"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 229)"
         }
       ],
-      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40."
+      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40.",
+      "alsoBatches": [
+        "w59-stooks-smith-2026-12-18"
+      ],
+      "reason": "The electorate was shown as 1,523 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 229) both print 1,401 electors for this election."
     },
     {
       "batch": "person-identity-splits-2026-11-02",
@@ -459765,12 +459794,12 @@
       },
       "additionalSources": [
         {
-          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 76",
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 60",
           "publisher": "Royal Irish Academy",
           "kind": "academic"
         }
       ],
-      "reason": "The electorate was shown as 694, which is the figure printed for the borough of Sligo on the same page of the return; the county's is 804, which Walker's volume also gives (p. 76).",
+      "reason": "The electorate was shown as 694, which is the figure printed for the borough of Sligo on the same page of the return; the county's is 804, which Walker's volume also gives (p. 60).",
       "category": "electorate",
       "operations": [
         {
@@ -459781,8 +459810,11 @@
         {
           "op": "set",
           "path": "electorateSource",
-          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 8; the same in Walker, p. 76)"
+          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 8; the same in Walker, p. 60)"
         }
+      ],
+      "alsoBatches": [
+        "w59-papers-doubts-2026-12-18"
       ]
     },
     {
@@ -461276,8 +461308,30 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "1480"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2132"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 5; the same in Walker, p. 57)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w59-papers-doubts-2026-12-18"
+      ],
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 57",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 2,478 (Wikipedia's figure, which is Stooks Smith's, p. 224). The return of 1836 (p. 5) and Walker (p. 57) both print 2,132; the return notes that the books held many dead or repeated names."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -461754,6 +461808,264 @@
       "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 21) prints other votes: Roe 536 (shown: James Roe, 660). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
       "operations": []
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/clare.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 69",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 219",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 1,848 (from Wikipedia's election box). Walker (p. 69) and Stooks Smith's Register (p. 219) both print 1,785 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1785"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 69; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 219)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/ennis.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 161 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 227) both print 230 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "230"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 227)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/enniskillen.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 181 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 227) both print 179 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "179"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 227)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/londonderry-city.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 71",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 742 (from Wikipedia's election box). Walker (p. 71) and Stooks Smith's Register (p. 234) both print 906 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "906"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 71; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 234)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/newry.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 71",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 623 (from Wikipedia's election box). Walker (p. 71) and Stooks Smith's Register (p. 237) both print 1,089 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1089"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 71; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 237)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-12-29/cork-city.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 221",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "1,989 people voted: the return of 1829 (p. 7) prints 1,541 freemen and 448 freeholders polled, which add to 1,989 (its printed total of 1,998 is a misprint), and in this one-seat contest Stooks Smith's votes (p. 221: 1,020 and 969) and the votes shown (1,019 and 970) also add to 1,989.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1989"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/galway-borough.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 229",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 5",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1245340-1001",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "1,795 people voted: Stooks Smith (p. 229) prints 2,062 registered and 1,795 voted at this election. The return of 1836 (p. 5) prints the same two figures for Galway under the general election of 1835, which Galway did not poll (Walker, p. 58; Stooks Smith, p. 229), so they belong to 1832. The votes (1,265, 951 and 807, two seats) fit 1,795 voters.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1795"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-05-04/dungarvan.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 61",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "448 people voted: the return of 1836 (p. 9) and Stooks Smith (p. 227) both print 448 voted at the poll where Michael O'Loghlen had 360 votes and John Matthew Galwey 88, which add to 448 in this one-seat contest. Both place the poll at the general election of January 1835; Walker (p. 61) dates it 4 May 1835, as shown here.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "448"
+        }
+      ]
     }
   ]
 }
