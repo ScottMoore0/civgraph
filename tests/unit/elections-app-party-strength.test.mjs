@@ -3,8 +3,6 @@
  * 18 Dec 2026, w59-seats): the browser slice of data/elections/parties/party-strength.json, which
  * snapshots each page shows, each table's rows, title, notes and source, and each party's Browse page.
  * Pure: no network, no records build.
- *
- *   node --test tests/unit/elections-app-party-strength.test.mjs
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

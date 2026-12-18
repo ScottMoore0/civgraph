@@ -1,8 +1,8 @@
 // A party registry id's Browse page slug (party_registry.json id -> data/browse/parties.json slug),
 // and the label folding it matches by. Pure, no imports: the Browse and graph builds use it
 // (scripts/lib/facts-model.mjs re-exports it), and so does the Elections app's party-strength
-// table, served at /pkg/ (w59-seats, 18 Dec 2026). Unit tests: tests/facts/model.test.mjs,
-// tests/unit/elections-app-party-strength.test.mjs.
+// table, served at /pkg/ (w59-seats, 18 Dec 2026). Unit tests: the facts model.test.mjs and
+// elections-app-party-strength.test.mjs.
 
 /**
  * Folded as build-browse-indexes.mjs normalizeName folds the party-names.json keys.
