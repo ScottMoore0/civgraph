@@ -8,7 +8,7 @@
 import { esc, fmtInt } from '../lib/format.js';
 import { partyNames } from '../lib/api.js';
 import { partyChip } from '../lib/party.js';
-import { STRENGTH_TEXT as T, citationPlace, strengthOf, strengthSlugs, strengthTable } from '../lib/party-strength.js';
+import { STRENGTH_TEXT as T, citationPlace, strengthNames, strengthOf, strengthSlugs, strengthTable } from '../lib/party-strength.js';
 import { partyColourForId } from '../../../pkg/core/src/election-domain.mjs';
 
 /** The frame, filled by mountPartyStrength. */
@@ -34,7 +34,7 @@ export function partyStrengthHtml(tables) {
       <tbody>${t.rows.map((r) => `<tr><th scope="row">${party(r)}</th><td class="cg-num">${fmtInt(r.seats)}</td></tr>`).join('')}${t.vacant ? `<tr><th scope="row">${esc(T.vacant)}</th><td class="cg-num">${fmtInt(t.vacant)}</td></tr>` : ''}</tbody>
       <tfoot><tr><th scope="row">${esc(T.total)}</th><td class="cg-num">${fmtInt(t.total)}</td></tr></tfoot>
     </table></div>
-    <figcaption class="el-muted">${[t.area, t.basis, t.note].filter(Boolean).map((line) => `<span class="el-strength__line">${esc(line)}</span>`).join('')}<span class="el-strength__line">${esc(T.source)}: ${t.citations.map((c) => `${c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}${citationPlace(c) ? `, ${esc(citationPlace(c))}` : ''}`).join('; ')}</span></figcaption>
+    <figcaption class="el-muted">${[t.area, t.basis, t.note].filter(Boolean).map((line) => `<span class="el-strength__line">${esc(line)}</span>`).join('')}<span class="el-strength__line">${esc(T.source)}: ${t.citations.map((c) => `${c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}${citationPlace(c) ? `, ${esc(citationPlace(c))}` : ''}`).join('; ')}</span>${t.printed ? `<span class="el-strength__line" data-strength-printed>${esc(t.printed)}</span>` : ''}</figcaption>
   </figure>`;
   return `<section aria-labelledby="el-strength" data-party-strength-section><h2 id="el-strength">${esc(T.heading)}</h2>
     <p class="el-muted">${esc(T.lead)}</p>
@@ -55,5 +55,6 @@ export async function mountPartyStrength(root, page, ctx) {
   const names = await partyNames().catch(() => /** @type {Record<string, string>} */ ({}));
   if (ctx.stale()) return;
   const slugOf = strengthSlugs(strengthParties, names);
-  holder.innerHTML = partyStrengthHtml(mine.map((s) => strengthTable(s, slugOf)));
+  const nameOf = strengthNames(strengthParties);
+  holder.innerHTML = partyStrengthHtml(mine.map((s) => strengthTable(s, slugOf, nameOf)));
 }

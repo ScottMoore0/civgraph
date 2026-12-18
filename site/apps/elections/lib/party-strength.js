@@ -13,10 +13,10 @@ import { partyBrowseUrl } from './place-urls.js';
 /**
  * @typedef {import('../../../pkg/registries/src/browser/party-strength-facts.mjs').PartyStrength} PartyStrength
  * @typedef {import('../../../pkg/registries/src/browser/party-strength-facts.mjs').PartyStrengthParty} PartyStrengthParty
- * @typedef {{ label: string, kind: 'party' | 'independents' | 'others', partyId: string | null, slug: string | null, seats: number, href: string | null }} StrengthRow
+ * @typedef {{ label: string, printedAs: string, kind: 'party' | 'independents' | 'others', partyId: string | null, slug: string | null, seats: number, href: string | null }} StrengthRow
  * @typedef {{
  *   id: string, title: string, area: string | null, rows: StrengthRow[], vacant: number, total: number,
- *   basis: string | null, note: string | null, citations: PartyStrength['citations'],
+ *   basis: string | null, note: string | null, printed: string | null, citations: PartyStrength['citations'],
  * }} StrengthTable
  */
 
@@ -33,6 +33,8 @@ export const STRENGTH_TEXT = Object.freeze({
   total: 'Total',
   source: 'Source',
   page: 'p. {page}',
+  printed: 'The source prints {list}.',
+  printedItem: '“{printed}” for {name}',
 });
 
 /**
@@ -54,20 +56,36 @@ export function strengthOf(snapshots, page) {
 const KIND_ORDER = { party: 0, independents: 1, others: 2 };
 
 /**
- * One snapshot as its table: its title, its rows in order with each party's Browse page (where the
- * party has one), the vacant seats, the total, and the table's stated basis, note and citations.
+ * A party id's name on the site: the party registry's display name (owner, 18 Dec 2026: Civgraph's
+ * own party names, "Fianna Fáil", never a source's spelling), or null for a party the slice lacks.
+ * @param {readonly PartyStrengthParty[]} parties
+ * @returns {(partyId: string | null | undefined) => string | null}
+ */
+export function strengthNames(parties) {
+  const byId = new Map(parties.map((p) => [p.id, p.name]));
+  return (partyId) => (partyId ? byId.get(partyId) || null : null);
+}
+
+/**
+ * One snapshot as its table: its title, its rows in order, each party by its registry name with its
+ * Browse page (where the party has one), the vacant seats, the total, the table's stated basis, note
+ * and citations, and the source's own wording where it differs from the registry's names. A row
+ * the registry has no party for (a grouping, independents, others) keeps the source's wording.
  * @param {PartyStrength} s
  * @param {(partyId: string | null | undefined) => string | null} slugOf  a party id's Browse slug, or null
+ * @param {(partyId: string | null | undefined) => string | null} nameOf  a party id's registry name, or null
  * @returns {StrengthTable}
  */
-export function strengthTable(s, slugOf) {
+export function strengthTable(s, slugOf, nameOf) {
   const rows = s.seats
     .map((r, i) => ({ r, i }))
     .sort((a, b) => KIND_ORDER[a.r.kind] - KIND_ORDER[b.r.kind] || (a.r.kind === 'party' ? b.r.seats - a.r.seats : 0) || a.i - b.i)
     .map(({ r }) => {
       const slug = r.partyId ? slugOf(r.partyId) : null;
-      return { label: r.printedAs, kind: r.kind, partyId: r.partyId || null, slug, seats: r.seats, href: slug ? partyBrowseUrl(slug) : null };
+      const label = (r.kind === 'party' && nameOf(r.partyId)) || r.printedAs;
+      return { label, printedAs: r.printedAs, kind: r.kind, partyId: r.partyId || null, slug, seats: r.seats, href: slug ? partyBrowseUrl(slug) : null };
     });
+  const renamed = rows.filter((r) => r.label !== r.printedAs).map((r) => fill(STRENGTH_TEXT.printedItem, { printed: r.printedAs, name: r.label }));
   return {
     id: s.id,
     title: fill(s.precision === 'day' ? STRENGTH_TEXT.onDay : STRENGTH_TEXT.inMonth, { date: s.precision === 'year' ? s.date.slice(0, 4) : fmtDate(s.date) }),
@@ -77,6 +95,7 @@ export function strengthTable(s, slugOf) {
     total: s.total,
     basis: s.basis || null,
     note: s.note || null,
+    printed: renamed.length ? fill(STRENGTH_TEXT.printed, { list: renamed.join('; ') }) : null,
     citations: s.citations,
   };
 }

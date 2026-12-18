@@ -52,6 +52,11 @@ test.describe('Civgraph Elections: party strength between elections', () => {
       // The table's own stated basis, and its vacant seats.
       await expect(tables.nth(2).locator('figcaption')).toContainText('Fianna Fáil 74 includes the Ceann Comhairle and 3 TDs without the whip.');
       await expect(tables.nth(2).locator('tbody')).toContainText('Vacant');
+      // Civgraph's own party names (owner, 18 Dec 2026): Fianna Fáil with its accent in every table,
+      // never the source's "Fianna Fail", which stays in the note under the table.
+      await expect(first.locator('tbody tr').first().locator('th')).toHaveText('Fianna Fáil');
+      for (const cells of await section.locator('table.el-strength__table').allTextContents()) expect(cells).not.toMatch(/Fianna Fail\b/);
+      await expect(tables.nth(1).locator('[data-strength-printed]')).toContainText('“Fianna Fail” for Fianna Fáil');
       // Labour's page is found by the party's registry name (its page is irish-labour).
       await expect(section.locator('a.el-party-link[href="/browse/parties/irish-labour"]').first()).toBeVisible();
       // Two tables to a row on a phone, more at a desktop width.
@@ -94,8 +99,9 @@ test.describe('Civgraph Elections: party strength between elections', () => {
       const tables = section.locator('figure.el-strength__item');
       await expect(tables.locator('caption')).toHaveText(['Party strength on 31 Dec 2002', 'Party strength on 31 Dec 2005']);
       await expect(tables.nth(1).locator('figcaption')).toContainText('Checked against Civgraph\'s own election results and by-elections only: no list of defections for this term was found.');
-      // Ards 2005 prints Others before the SDLP: the parties come first.
-      await expect(tables.nth(1).locator('tbody th')).toHaveText(['DUP', 'UUP', 'Alliance', 'SDLP', 'Sinn Féin', 'Others']);
+      // Ards 2005 prints Others before the SDLP: the parties come first, by their registry names.
+      await expect(tables.nth(1).locator('tbody th')).toHaveText(['Democratic Unionist Party', 'Ulster Unionist Party', 'Alliance Party of Northern Ireland', 'Social Democratic and Labour Party', 'Sinn Féin', 'Others']);
+      await expect(tables.nth(1).locator('[data-strength-printed]')).toContainText('“DUP” for Democratic Unionist Party');
       await page.goto('/elections/control/?council=ni-2014-belfast');
       const belfast = await strength(page, 'ni-2014-belfast', width);
       await expect(belfast.locator('figure.el-strength__item caption')).toHaveText(['Party strength on 31 Dec 2018']);

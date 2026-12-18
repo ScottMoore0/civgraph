@@ -9,9 +9,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { browserPartyStrength } from '@civgraph/registries/party-strength.mjs';
 import { strengthParties, strengthSnapshots } from '../../site/pkg/registries/src/browser/party-strength-facts.mjs';
-import { STRENGTH_TEXT, citationPlace, strengthOf, strengthSlugs, strengthTable } from '../../site/apps/elections/lib/party-strength.js';
+import { STRENGTH_TEXT, citationPlace, strengthNames, strengthOf, strengthSlugs, strengthTable } from '../../site/apps/elections/lib/party-strength.js';
+import { partyStrengthHtml } from '../../site/apps/elections/views/party-strength.js';
 
 const facts = JSON.parse(readFileSync(new URL('../../data/elections/parties/party-strength.json', import.meta.url), 'utf8'));
+const registry = JSON.parse(readFileSync(new URL('../../data/elections/parties/party_registry.json', import.meta.url), 'utf8'));
+const registryName = new Map(registry.entities.map((/** @type {{ id: string, name: string }} */ e) => [e.id, e.name]));
+const nameOf = strengthNames(strengthParties);
 const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
 const byId = (/** @type {string} */ id) => {
   const s = strengthSnapshots.find((x) => x.id === id);
@@ -71,7 +75,7 @@ test('which snapshots a page shows: the body\'s own on its page, a council\'s on
 
 test('a table: parties by seats, then independents and others; vacancies, total, title, area, basis, source', () => {
   const slugOf = (/** @type {string | null | undefined} */ id) => (id === 'fianna-fail' ? 'fianna-fail' : null);
-  const t2010 = strengthTable(byId('dail-eireann:2010-12-31'), slugOf);
+  const t2010 = strengthTable(byId('dail-eireann:2010-12-31'), slugOf, nameOf);
   assert.equal(t2010.title, 'Party strength on 31 Dec 2010');
   assert.equal(t2010.vacant, 3);
   assert.equal(t2010.total, 166);
@@ -84,13 +88,15 @@ test('a table: parties by seats, then independents and others; vacancies, total,
   const partySeats = t2010.rows.filter((r) => r.kind === 'party').map((r) => r.seats);
   assert.deepEqual(partySeats, [...partySeats].sort((a, b) => b - a));
   // A month's table, and the printed order kept between parties of equal seats.
-  const t2003 = strengthTable(byId('dail-eireann:2003-09'), slugOf);
+  const t2003 = strengthTable(byId('dail-eireann:2003-09'), slugOf, nameOf);
   assert.equal(t2003.title, 'Party strength in Sep 2003');
   assert.equal(t2003.area, null);
   assert.equal(t2003.rows.at(-1)?.label, 'Others');
-  // Ards 2005 prints Others (0) before the SDLP (1): the parties come first.
-  assert.deepEqual(strengthTable(byId('local-government:ni-1973-ards:2005-12-31'), slugOf).rows.map((r) => r.label), ['DUP', 'UUP', 'Alliance', 'SDLP', 'Sinn Féin', 'Others']);
-  const commons = strengthTable(byId('house-of-commons-of-the-united-kingdom:northern-ireland:2019-12-31'), slugOf);
+  // Ards 2005 prints Others (0) before the SDLP (1): the parties come first, by their registry names.
+  const ards = strengthTable(byId('local-government:ni-1973-ards:2005-12-31'), slugOf, nameOf);
+  assert.deepEqual(ards.rows.map((r) => r.label), ['Democratic Unionist Party', 'Ulster Unionist Party', 'Alliance Party of Northern Ireland', 'Social Democratic and Labour Party', 'Sinn Féin', 'Others']);
+  assert.equal(ards.printed, 'The source prints “DUP” for Democratic Unionist Party; “UUP” for Ulster Unionist Party; “Alliance” for Alliance Party of Northern Ireland; “SDLP” for Social Democratic and Labour Party.');
+  const commons = strengthTable(byId('house-of-commons-of-the-united-kingdom:northern-ireland:2019-12-31'), slugOf, nameOf);
   assert.equal(commons.area, 'The seats in Northern Ireland only.');
   assert.equal(citationPlace({ title: 'x', page: '26', note: 'Table 2.1' }), 'p. 26, Table 2.1');
   assert.equal(citationPlace({ title: 'x' }), '');
@@ -108,6 +114,54 @@ test('a party\'s Browse page: by its id where that is a page, else by its regist
   assert.equal(slugOf(null), null);
   // Without the name list (the API not answering) nothing is linked.
   assert.equal(strengthSlugs(strengthParties, {})('fianna-fail'), null);
+});
+
+// The groupings the tables print that the party registry has no entry for: they keep the
+// source's wording (and no link). Adding one to the registry fails this test until it is mapped.
+const UNREGISTERED = ['Human Dignity Alliance', 'United Left', 'Workers and Unemployed Action', 'Workers and Unemployed Action Group'];
+
+test('every party in the 81 tables is named as the party registry names it, never a source\'s spelling (owner, 18 Dec 2026)', () => {
+  const slugOf = () => null;
+  const tables = strengthSnapshots.map((s) => strengthTable(s, slugOf, nameOf));
+  assert.equal(tables.length, 81);
+  const folded = (/** @type {string} */ x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const registryLabels = new Set(registry.entities.flatMap((/** @type {{ name: string, aliases?: unknown[] }} */ e) => [e.name, ...(e.aliases || []).map((a) => (typeof a === 'string' ? a : /** @type {{ string?: string }} */ (a)?.string || ''))]).filter(Boolean).map(folded));
+  const unregistered = new Set();
+  for (const t of tables) {
+    for (const r of t.rows) {
+      if (r.kind !== 'party') continue;
+      if (r.partyId) {
+        assert.ok(registryName.has(r.partyId), `${t.id}: ${r.partyId} is not in the party registry`);
+        assert.equal(r.label, registryName.get(r.partyId), `${t.id}: ${r.printedAs} shows as "${r.label}"`);
+      } else {
+        assert.ok(!registryLabels.has(folded(r.label)), `${t.id}: "${r.label}" is a registry party's name but has no party id`);
+        unregistered.add(r.label);
+      }
+    }
+    // The source's own wording is kept in the note under the table, for each party it spells otherwise.
+    const renamed = t.rows.filter((r) => r.label !== r.printedAs);
+    assert.equal(t.printed !== null, renamed.length > 0, t.id);
+    for (const r of renamed) assert.ok(t.printed?.includes(`“${r.printedAs}” for ${r.label}`), `${t.id}: ${r.printedAs}`);
+  }
+  assert.deepEqual([...unregistered].sort(), UNREGISTERED);
+  // Drawn: each table's cells are those names (and Vacant), and none prints an unaccented
+  // Fianna Fail; the source's wording is only in the note under the table.
+  const html = partyStrengthHtml(tables);
+  const drawn = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
+  assert.equal(drawn.length, 81);
+  const text = (/** @type {string} */ h) => h.replace(/<[^>]*>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  drawn.forEach((table, i) => {
+    const t = /** @type {import('../../site/apps/elections/lib/party-strength.js').StrengthTable} */ (tables[i]);
+    const body = table.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] || '';
+    const cells = [...body.matchAll(/<th scope="row">([\s\S]*?)<\/th>/g)].map((m) => text(m[1] || ''));
+    assert.deepEqual(cells, [...t.rows.map((r) => r.label), ...(t.vacant ? [STRENGTH_TEXT.vacant] : [])], t.id);
+    assert.doesNotMatch(text(table), /Fianna Fail\b/, t.id);
+  });
+  assert.match(html, /Fianna Fáil/);
+  // Six tables (Dáil, Seanad, European Parliament) print Fianna Fail: each shows Fianna Fáil, with the source's spelling in the note.
+  const ff = tables.filter((t) => t.rows.some((r) => r.printedAs === 'Fianna Fail'));
+  assert.equal(ff.length, 6);
+  for (const t of ff) assert.ok(t.rows.some((r) => r.label === 'Fianna Fáil') && t.printed?.includes('“Fianna Fail” for Fianna Fáil'), t.id);
 });
 
 test('every word of the tables is keyed for translation (R10)', () => {
