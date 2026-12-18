@@ -1,0 +1,143 @@
+{
+  "Constituency": {
+    "countInfo": {
+      "Constituency_Name": "Labour Party members",
+      "Constituency_Number": "",
+      "Number_Of_Seats": "1",
+      "Quota": "",
+      "Total_Electorate": "3942",
+      "Total_Poll": "3474",
+      "Valid_Poll": "3472",
+      "Spoiled": "2",
+      "Seat_Type": "Party leader"
+    },
+    "countGroup": [
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "1",
+        "Count_Number": "1",
+        "Firstname": "Pat",
+        "Surname": "Rabbitte",
+        "Candidate_First_Pref_Votes": "1587",
+        "Transfers": "",
+        "Total_Votes": "1587",
+        "Status": "Elected",
+        "Occurred_On_Count": "2",
+        "Party_Name": "Labour Party",
+        "candidateName": "Pat Rabbitte",
+        "ei_candidate_id": 896,
+        "id": 0
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "1",
+        "Count_Number": "2",
+        "Firstname": "Pat",
+        "Surname": "Rabbitte",
+        "Candidate_First_Pref_Votes": "1587",
+        "Transfers": "541",
+        "Total_Votes": "2128",
+        "Status": "Elected",
+        "Occurred_On_Count": "2",
+        "Party_Name": "Labour Party",
+        "candidateName": "Pat Rabbitte",
+        "ei_candidate_id": 896,
+        "id": 1
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "2",
+        "Count_Number": "1",
+        "Firstname": "Brendan",
+        "Surname": "Howlin",
+        "Candidate_First_Pref_Votes": "1005",
+        "Transfers": "",
+        "Total_Votes": "1005",
+        "Status": "",
+        "Occurred_On_Count": "",
+        "Party_Name": "Labour Party",
+        "candidateName": "Brendan Howlin",
+        "ei_candidate_id": 3568,
+        "id": 2
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "2",
+        "Count_Number": "2",
+        "Firstname": "Brendan",
+        "Surname": "Howlin",
+        "Candidate_First_Pref_Votes": "1005",
+        "Transfers": "306",
+        "Total_Votes": "1311",
+        "Status": "",
+        "Occurred_On_Count": "",
+        "Party_Name": "Labour Party",
+        "candidateName": "Brendan Howlin",
+        "ei_candidate_id": 3568,
+        "id": 3
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "3",
+        "Count_Number": "1",
+        "Firstname": "Eamon",
+        "Surname": "Gilmore",
+        "Candidate_First_Pref_Votes": "598",
+        "Transfers": "",
+        "Total_Votes": "598",
+        "Status": "Excluded",
+        "Occurred_On_Count": "2",
+        "Party_Name": "Labour Party",
+        "candidateName": "Eamon Gilmore",
+        "ei_candidate_id": 3531,
+        "id": 4
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "4",
+        "Count_Number": "1",
+        "Firstname": "Roisin",
+        "Surname": "Shortall",
+        "Candidate_First_Pref_Votes": "282",
+        "Transfers": "",
+        "Total_Votes": "282",
+        "Status": "Excluded",
+        "Occurred_On_Count": "2",
+        "Party_Name": "Labour Party",
+        "candidateName": "Roisin Shortall",
+        "ei_candidate_id": 3970,
+        "id": 5
+      },
+      {
+        "Constituency_Number": "",
+        "Candidate_Id": "",
+        "Count_Number": "2",
+        "Firstname": "",
+        "Surname": "",
+        "Candidate_First_Pref_Votes": "",
+        "Transfers": "33",
+        "Total_Votes": "33",
+        "Status": "",
+        "Occurred_On_Count": "",
+        "Party_Name": "",
+        "candidateName": "Non-transferable",
+        "id": 6
+      }
+    ]
+  },
+  "source": {
+    "title": "Michael Gallagher, Michael Marsh and Paul Mitchell (eds), How Ireland Voted 2002 (Basingstoke: Palgrave Macmillan, 2003), doi:10.1057/9780230379046, ch. 6, p. 117",
+    "publisher": "Palgrave Macmillan",
+    "kind": "book",
+    "page": "117",
+    "check": "The party's result as the book prints it: first count Rabbitte 1,587, Howlin 1,005, Gilmore 598, Shortall 282 (3,472, the valid poll: 3,474 cast less 2 spoilt); electorate 3,942. The book prints Rabbitte +542 to 2,128 on the second count; 1,587 + 541 = 2,128 and 541 + 306 + 33 non-transferable = 880, the votes of Gilmore and Shortall, so the transfer is 541, as The Irish Times of 26 October 2002 prints it (1,587, +541, 2,128; Howlin 1,005, +306, 1,311). The book's quota is unclear in its text layer (1,736 or 1,736.5), so none is recorded."
+  },
+  "references": [
+    {
+      "label": "The Irish Times, \"Rabbitte elected leader by convincing margin\" (26 October 2002)",
+      "url": "https://www.irishtimes.com/news/rabbitte-elected-leader-by-convincing-margin-1.1102171",
+      "note": "First count and Rabbitte's and Howlin's transfers and totals; counted the day before (accessed 18 Dec 2026)"
+    }
+  ],
+  "note": "Election of the leader of the Labour Party by a postal ballot of its members, counted 25 October 2002, after Ruairí Quinn stood down. Counted by the single transferable vote: Eamon Gilmore and Roisin Shortall were excluded together after the first count. A party-internal contest: the electorate is the party's members, not the public."
+}
