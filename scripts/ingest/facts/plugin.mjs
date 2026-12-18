@@ -109,6 +109,12 @@ export default definePlugin({
       title: 'Load the facts of the w58-academic ledger (reference-occupations.json, data/offices/tenures/academic-w59.json, offices, non-candidate persons from 905001)',
       argv: ['python', 'scripts/ingest/facts/import_academic_ledger.py', '--ledger', '{input:academicLedger}', '--report', '{input:academicLedgerReport}', '--write'],
     },
+    // An owner question of 18 Dec 2026 (w59-academic, droppable): the Lord Chancellors and Lords Justices of Appeal in
+    // Chancery in Ireland, 1852-77, of the w58-academic ledger (rank 32). After academic-ledger.
+    'academic-judges': {
+      title: 'Load the Irish judicial terms of the w58-academic ledger (data/offices/tenures/academic-w59-judges.json, one office, persons 906001-906004)',
+      argv: ['python', 'scripts/ingest/facts/import_academic_judges.py', '--ledger', '{input:academicLedger}', '--write'],
+    },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
     'life-references': {
