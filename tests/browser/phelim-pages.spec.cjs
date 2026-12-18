@@ -65,5 +65,17 @@ for (const size of SIZES) {
       expect(answer?.status()).toBe(200);
       await expect(page.locator('header.app-header')).toBeVisible();
     });
+    test('Contact: a new page with his text, linked from the footer', async ({ page }) => {
+      await page.goto('/pages/contact.html');
+      await expect(page.locator('main h1')).toHaveText('Contact');
+      const main = page.locator('main');
+      await expect(main).toContainText('Any queries regarding the site or collaboration offers may be sent to site owner Scott Moore at scott@civgraph.net. Alternatively, he is available to contact on Twitter.');
+      await expect(main).toContainText('Site writer and organiser Phelim Birch is available to contact on Bluesky or Twitter, and site designer Alessio Coci is available to contact via his website.');
+      await expect(main.getByRole('link', { name: 'scott@civgraph.net' })).toHaveAttribute('href', 'mailto:scott@civgraph.net');
+      await expect(main.getByRole('link', { name: 'Bluesky' })).toHaveAttribute('href', 'https://bsky.app/profile/phelimbirch.bsky.social');
+      await expect(main.getByRole('link', { name: 'his website' })).toHaveAttribute('href', 'https://acoci.dev/');
+      await expect(page.locator('footer .ftr__nav a[href="/pages/contact"]')).toHaveText('Contact');
+      await noSidewaysScroll(page);
+    });
   });
 }

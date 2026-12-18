@@ -52,6 +52,7 @@ const PAGES = [
   'site/pages/census-explorer.html',
   'site/pages/status.html',
   'site/pages/api.html',
+  'site/pages/contact.html',
   'site/pages/privacy.html',
   'site/pages/licence.html',
   'site/pages/cite.html',

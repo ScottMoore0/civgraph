@@ -204,6 +204,8 @@ export function footer() {
     '<a href="/browse/">Browse</a>',
     '<a href="/pages/about">About</a>',
     '<a href="/pages/api">API</a>',
+    // Contact (Phelim Birch's page, owner approval 18 Dec 2026).
+    '<a href="/pages/contact">Contact</a>',
     // The information pages the owner has made public (each page's `live` flag, info-pages.js).
     ...footerLinks(),
     `<a href="${SUBMIT_MAP_HREF}">Submit a map</a>`,

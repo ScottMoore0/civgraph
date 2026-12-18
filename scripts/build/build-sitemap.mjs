@@ -122,6 +122,8 @@ export const TOP_LEVEL_PAGES = [
   '/pages/census-explorer',
   '/pages/status',
   '/pages/api',
+  // Contact (Phelim Birch's text, owner approval 18 Dec 2026).
+  '/pages/contact',
   // The information pages the owner has made public (Licence and How to cite since 24 Nov 2026).
   ...livePages().map((p) => p.path),
 ];
