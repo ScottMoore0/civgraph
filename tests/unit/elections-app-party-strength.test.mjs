@@ -128,10 +128,7 @@ test('a party\'s Browse page: by its id where that is a page, else by its regist
 
 // The groupings the tables print that the site has no party for: they keep the source's wording
 // (and no link). Giving one a party on the site fails this test until the importer maps it.
-const UNREGISTERED = ['Human Dignity Alliance', 'United Left'];
-// Of those, the ones the site has a party of the same name for, left unmapped until the owner
-// decides (18 Dec 2026): United Left (its Browse page is from the 2014 local elections).
-const HELD = ['United Left'];
+const UNREGISTERED = ['Human Dignity Alliance'];
 // Each party the tables name, by the name the site shows it by (the results, the council control
 // tables, its Browse page): the owner's decision of 18 Dec 2026, Fianna Fáil with its accent.
 const SITE_NAMES = {
@@ -140,6 +137,7 @@ const SITE_NAMES = {
   'labour-party-ireland': 'Irish Labour', 'ni21': 'NI21', 'pbp': 'People Before Profit', 'progressive-democrats': 'Progressive Democrats',
   'right-to-change': 'Right to Change', 'sdlp': 'Social Democratic and Labour Party', 'sinn-fein': 'Sinn Féin', 'social-democrats': 'Social Democrats',
   'socialist-party': 'Socialist Party', 'solidarity-pbp': 'Solidarity–People Before Profit', 'tuv': 'Traditional Unionist Voice', 'ukip': 'UKIP',
+  'united-left': 'United Left',
   'uup': 'Ulster Unionist Party', 'workers-and-unemployed-action-group': 'Workers and Unemployed Action Group',
 };
 
@@ -157,7 +155,7 @@ test('every party in the 81 tables is named as the site names it, never a source
         assert.equal(r.label, SITE_NAMES[/** @type {keyof typeof SITE_NAMES} */ (r.partyId)], `${t.id}: ${r.printedAs} shows as "${r.label}"`);
         assert.equal(r.label, sitePartyName(site, r.partyId, entities.get(r.partyId)), `${t.id}: ${r.partyId}`);
       } else {
-        if (!HELD.includes(r.label)) assert.equal(site.nameOf(site.resolve(r.label).id), null, `${t.id}: "${r.label}" is a party on the site but has no party id`);
+        assert.equal(site.nameOf(site.resolve(r.label).id), null, `${t.id}: "${r.label}" is a party on the site but has no party id`);
         unregistered.add(r.label);
       }
     }
@@ -190,6 +188,11 @@ test('every party in the 81 tables is named as the site names it, never a source
   assert.deepEqual(wuag.map(({ t }) => t.id), ['dail-eireann:2013-12-31', 'dail-eireann:2017-12-31', 'seanad-eireann:2013-12-31']);
   assert.ok(wuag.every(({ r }) => r.label === 'Workers and Unemployed Action Group'));
   assert.match(wuag[1]?.t.printed || '', /“Workers and Unemployed Action” for Workers and Unemployed Action Group/);
+  // The United Left of Joan Collins and Clare Daly (2013-15): the site's party of its 2014 local candidates, linked.
+  const ul = tables.flatMap((t) => t.rows.filter((r) => r.printedAs === 'United Left').map((r) => ({ t, r })));
+  assert.deepEqual(ul.map(({ t }) => t.id), ['dail-eireann:2013-12-31', 'seanad-eireann:2013-12-31']);
+  assert.ok(ul.every(({ r }) => r.partyId === 'united-left' && r.label === 'United Left'));
+  assert.equal(strengthSlugs(strengthParties, { 'united left': 'united-left' })('united-left'), 'united-left');
   assert.equal(strengthSlugs(strengthParties, { 'workers and unemployed action group': 'workers-and-unemployed-action-group' })('workers-and-unemployed-action-group'), 'workers-and-unemployed-action-group');
 });
 

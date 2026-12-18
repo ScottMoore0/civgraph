@@ -211,6 +211,7 @@ export default {
     {
      "printedAs": "United Left",
      "kind": "party",
+     "partyId": "united-left",
      "seats": 2
     },
     {
@@ -4401,6 +4402,7 @@ export default {
     {
      "printedAs": "United Left",
      "kind": "party",
+     "partyId": "united-left",
      "seats": 0
     },
     {
@@ -4678,6 +4680,12 @@ export default {
    "aliases": [
     "UKIP"
    ]
+  },
+  {
+   "id": "united-left",
+   "name": "United Left",
+   "siteName": "United Left",
+   "aliases": []
   },
   {
    "id": "uup",
