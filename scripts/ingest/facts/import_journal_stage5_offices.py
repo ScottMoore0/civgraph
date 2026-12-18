@@ -275,6 +275,22 @@ _S = {  # fact id suffix -> (second source, what it shows)
     '0261-3794%2883%2990061-6#21': (_oir(24), 'Dick Spring, Tánaiste from 14 Dec 1982'),
 }
 SETTLED = {fid: (SECOND[k] if isinstance(k, str) else k, how) for fid, (k, how) in _S.items()}
+# A start the article gives a day late, corrected where the UK Parliament data and a second, independent
+# source agree (the owner's standing approval for dates two independent sources confirm, 3 Dec 2026; his
+# question of 18 Dec 2026, w59-seats): fact id -> (start, the sources cited beside the article, the note).
+START_CORRECTED = {
+    '1364298042000232211#7': ('2002-10-24', [
+        {'kind': 'official', 'title': 'UK Parliament Members API: government posts', 'publisher': 'UK Parliament',
+         'url': 'https://members-api.parliament.uk/api/Members/546/Biography', 'accessed': '2026-12-18',
+         'note': 'Secretary of State for Northern Ireland, 24 Oct 2002 to 6 May 2005'},
+        {'kind': 'web', 'title': 'CAIN: Issues: Politics: Government: Secretaries of State', 'publisher': 'CAIN, Ulster University',
+         'url': 'https://cain.ulster.ac.uk/issues/politics/secretary/tabgov.htm', 'accessed': '2026-12-18',
+         'note': 'Paul Murphy (SoS) (24 Oct 2002 - 5 May 2005)'},
+        {'kind': 'newspaper', 'title': "'Reaction to new NI Secretary is positive', The Irish Times, 25 Oct 2002",
+         'publisher': 'The Irish Times', 'url': 'https://www.irishtimes.com/news/reaction-to-new-ni-secretary-is-positive-1.1101897',
+         'accessed': '2026-12-18', 'note': 'Welsh Secretary until the morning of 24 Oct 2002, in Belfast as Northern Ireland Secretary that night'},
+    ], 'Start 24 Oct 2002, as the UK Parliament data, CAIN and The Irish Times give it; the article gives 26 Oct 2002.'),
+}
 # a person the evidence matcher cannot reach (a registered non-candidate): fact person (folded) -> (id, evidence)
 REGISTERED = {
     'paul murphy': ('900062', 'the Paul Murphy Civgraph registers as a Northern Ireland Office minister (Minister of State 1997-99), '
@@ -633,6 +649,11 @@ def main():
                 t['stillInPostOn'] = seg['still']
             t['matchedBy'] = matched
             t['citations'] = cite(seg['facts'])
+            fixed = next((START_CORRECTED[fid] for fid in seg['facts'] if fid in START_CORRECTED), None)
+            if fixed:
+                t['start'], t['startPrecision'] = fixed[0], precision(fixed[0])
+                t['citations'] += [dict(c) for c in fixed[1]]
+                t['note'] = fixed[2]
             clash = [h for h in held_by_key.get((oid, pid), []) if overlaps(h, t) or inside_open(h, t)]
             if clash:
                 add_cites(clash[0], seg['facts'])
