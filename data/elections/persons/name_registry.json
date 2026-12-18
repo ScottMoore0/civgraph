@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33617,
+  "names": 33618,
   "tokens": 8362,
-  "attestations": 40101,
+  "attestations": 40102,
   "namesSharedBySeveralPersons": 4248,
   "namesWithNoKnownPerson": 28
  },
@@ -155241,14 +155241,15 @@
     "Edward",
     "Hardman"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     126008
    ],
-   "firstYear": 1801,
+   "firstYear": 1798,
    "lastYear": 1802,
    "bodies": [
-    "house-of-commons-of-the-united-kingdom"
+    "house-of-commons-of-the-united-kingdom",
+    "irish-house-of-commons"
    ],
    "parties": [
     "No party recorded"
@@ -543858,6 +543859,27 @@
    ]
   },
   {
+   "id": "n-ralph-smyth",
+   "string": "Ralph Smyth",
+   "normalised": "ralph smyth",
+   "tokens": [
+    "Ralph",
+    "Smyth"
+   ],
+   "candidacies": 1,
+   "persons": [
+    179006
+   ],
+   "firstYear": 1798,
+   "lastYear": 1798,
+   "bodies": [
+    "irish-house-of-commons"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-ralph-stronge",
    "string": "Ralph Stronge",
    "normalised": "ralph stronge",
@@ -724446,7 +724468,7 @@
    "id": "t-edward",
    "token": "Edward",
    "names": 335,
-   "candidacies": 773,
+   "candidacies": 774,
    "persons": 379,
    "kind": "word",
    "identifying": false
@@ -724794,20 +724816,20 @@
    "identifying": false
   },
   {
+   "id": "t-smyth",
+   "token": "Smyth",
+   "names": 110,
+   "candidacies": 338,
+   "persons": 146,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-fitzgerald",
    "token": "Fitzgerald",
    "names": 92,
    "candidacies": 337,
    "persons": 107,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-smyth",
-   "token": "Smyth",
-   "names": 109,
-   "candidacies": 337,
-   "persons": 145,
    "kind": "word",
    "identifying": false
   },
@@ -733965,6 +733987,15 @@
    "identifying": false
   },
   {
+   "id": "t-ralph",
+   "token": "Ralph",
+   "names": 13,
+   "candidacies": 27,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-richie",
    "token": "Richie",
    "names": 7,
@@ -734213,15 +734244,6 @@
    "names": 12,
    "candidacies": 26,
    "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-ralph",
-   "token": "Ralph",
-   "names": 12,
-   "candidacies": 26,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -764016,6 +764038,15 @@
    "identifying": false
   },
   {
+   "id": "t-hardman",
+   "token": "Hardman",
+   "names": 1,
+   "candidacies": 3,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-harford",
    "token": "Harford",
    "names": 2,
@@ -770903,15 +770934,6 @@
   {
    "id": "t-hardinge",
    "token": "Hardinge",
-   "names": 1,
-   "candidacies": 2,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-hardman",
-   "token": "Hardman",
    "names": 1,
    "candidacies": 2,
    "persons": 1,
@@ -880987,11 +881009,12 @@
   {
    "nameId": "n-edward-hardman",
    "personId": 126008,
-   "candidacies": 2,
-   "firstYear": 1801,
+   "candidacies": 3,
+   "firstYear": 1798,
    "lastYear": 1802,
    "bodies": [
-    "house-of-commons-of-the-united-kingdom"
+    "house-of-commons-of-the-united-kingdom",
+    "irish-house-of-commons"
    ]
   },
   {
@@ -1105349,6 +1105372,16 @@
    "lastYear": 1985,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-ralph-smyth",
+   "personId": 179006,
+   "candidacies": 1,
+   "firstYear": 1798,
+   "lastYear": 1798,
+   "bodies": [
+    "irish-house-of-commons"
    ]
   },
   {
