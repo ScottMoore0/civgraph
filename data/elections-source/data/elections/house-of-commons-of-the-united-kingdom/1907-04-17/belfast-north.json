@@ -1,0 +1,79 @@
+{
+  "Constituency": {
+    "countInfo": {
+      "Constituency_Name": "Belfast North",
+      "Constituency_Number": "",
+      "Number_Of_Seats": "1",
+      "Spoiled": "",
+      "Total_Electorate": "12065",
+      "Total_Poll": "",
+      "Valid_Poll": ""
+    },
+    "countGroup": [
+      {
+        "Candidate_First_Pref_Votes": "6,021",
+        "Candidate_Id": "",
+        "Constituency_Number": "",
+        "Count_Number": "1",
+        "Firstname": "George Smith",
+        "Occurred_On_Count": "",
+        "Party_Colour": "#888888",
+        "Party_Name": "Irish Unionist",
+        "Status": "Elected",
+        "Surname": "Clark",
+        "Total_Votes": "6,021",
+        "Transfers": "0.00",
+        "candidateName": "George Smith Clark",
+        "id": 0,
+        "sourcePersonId": "wikipedia:Sir George Clark, 1st Baronet"
+      },
+      {
+        "Candidate_First_Pref_Votes": "4,194",
+        "Candidate_Id": "",
+        "Constituency_Number": "",
+        "Count_Number": "1",
+        "Firstname": "William",
+        "Occurred_On_Count": "",
+        "Party_Colour": "#888888",
+        "Party_Name": "Labour Repr. Cmte.",
+        "Status": "Not elected",
+        "Surname": "Walker",
+        "Total_Votes": "4,194",
+        "Transfers": "0.00",
+        "candidateName": "William Walker",
+        "id": 1,
+        "sourcePersonId": "wikipedia:William Walker (trade unionist)"
+      }
+    ]
+  },
+  "kind": "by-election",
+  "source_url": "https://en.wikipedia.org/wiki/Belfast_North_(UK_Parliament_constituency)",
+  "sources": [
+    {
+      "title": "Parliamentary Election Results in Ireland, 1801-1922",
+      "editor": "Brian M. Walker (ed.)",
+      "publisher": "Royal Irish Academy",
+      "year": 1978,
+      "note": "Printed volume, in copyright and not reproduced. By-elections 1906-10, p. 170: polled 17 Apr. 1907, on the death of Dixon; 12,065 electors; Clark (U) 6021, Walker (Lab.) 4194."
+    },
+    {
+      "title": "Evening Express (Cardiff), 18 April 1907, p. 3, \"Unionist victory at Belfast\"",
+      "publisher": "Welsh Newspapers (National Library of Wales)",
+      "url": "https://newspapers.library.wales/view/4175434/4175437/66/",
+      "note": "Clark (U.) 6,021; Walker (Lab.) 4,194; majority 1,827."
+    },
+    {
+      "title": "The Cambrian, 19 April 1907, p. 5, \"North Belfast\"",
+      "publisher": "Welsh Newspapers (National Library of Wales)",
+      "url": "https://newspapers.library.wales/view/3349547/3349552/64/",
+      "note": "Clark (U.) 6,021; Walker (Lab.) 4,194; majority 1,827."
+    },
+    {
+      "title": "Belfast North (UK Parliament constituency)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Belfast_North_(UK_Parliament_constituency)"
+    }
+  ],
+  "checked": "built from Walker's printed page, p. 170 (read from the page image, 18 Dec 2026); both candidates' votes agree with the Evening Express of 18 April 1907 and The Cambrian of 19 April 1907; not in the copy of Wikipedia's list of by-elections the 1832-1922 import was built from (data/elections/wikipedia-uk-byelection-lists-ireland.json); added on the owner's approval of 18 Dec 2026 (w59-corrections)",
+  "cause": "Death of Sir Daniel Dixon"
+}
