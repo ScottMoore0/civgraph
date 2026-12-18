@@ -318,7 +318,7 @@ function stampInto(/** @type {string} */ html) {
   return { html, changes };
 }
 
-// --partial: the page states only some figures (the Apps page names the PRONI total and nothing
+// --partial: the page states only some figures (until 18 Dec 2026 the Apps page named the PRONI total and nothing
 // else); those it states are still checked and stamped, but the six core figures are not required.
 const PARTIAL = args.includes('--partial');
 const applyTarget = argVal('--apply');

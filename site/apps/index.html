@@ -94,7 +94,7 @@
 
         .apps-list {
             display: grid;
-            gap: var(--space-4);
+            gap: var(--space-3);
         }
 
         .app-card {
@@ -105,7 +105,7 @@
             border: 1px solid var(--color-border);
             border-left: 4px solid var(--color-primary-light);
             border-radius: var(--radius-lg);
-            padding: var(--space-6);
+            padding: var(--space-3) var(--space-4);
             transition: border-color .12s, box-shadow .12s, transform .12s;
         }
 
@@ -117,24 +117,16 @@
 
         .app-card__title {
             font-family: var(--font-display);
-            font-size: var(--text-2xl);
+            font-size: var(--text-xl);
             font-weight: var(--font-bold);
             color: var(--color-primary-light);
-            margin: 0 0 var(--space-2);
+            margin: 0 0 var(--space-1);
         }
 
         .app-card__desc {
             color: var(--color-text);
             line-height: var(--leading-relaxed);
-            margin: 0 0 var(--space-3);
-        }
-
-        .app-card__cta {
-            display: inline-block;
-            font-weight: var(--font-bold);
-            /* The text shade of the accent: --color-accent (#38a169) was 3.24:1 on white at 12 px
-               (axe color-contrast, QA 2026-11-11, L8); this is #276749 light, #6cd39a dark. */
-            color: var(--color-accent-dark);
+            margin: 0;
         }
 
         /* Each app's card mirrors that app's own styling, formatting and colours,
@@ -162,9 +154,6 @@
         .app-card--proni .app-card__desc {
             color: #1b2733;
         }
-        .app-card--proni .app-card__cta {
-            color: #135a9a;
-        }
 
         /* Independent QUB Library Search: the app's own QUB look, read from its --qub-* tokens
            (assets/ui/tokens.css): Source Sans 3 (or its fallbacks), a white panel edged in the
@@ -187,9 +176,6 @@
         }
         .app-card--qub .app-card__desc {
             color: var(--qub-ink-1);
-        }
-        .app-card--qub .app-card__cta {
-            color: var(--qub-ink-3);
         }
     </style>
 </head>
@@ -256,19 +242,17 @@
 
         <header class="page-header">
             <h1 class="page-title">Apps</h1>
-            <p class="page-lead">Independent tools built by Civgraph on public data.</p>
+            <!-- Phelim Birch's text (Google Doc "Civgraph Descriptions & Sources", Page
+                 descriptions > Apps), verbatim (owner approval, 18 Dec 2026). Shorter cards, no
+                 Census Explorer card (its page stays at /pages/census-explorer) and no "Open app"
+                 buttons: each card is the link (his comments). -->
+            <p class="page-lead">This is our collection of “apps”, tools that make the job of finding information and civic documents easier.</p>
         </header>
 
         <div class="apps-list">
             <a class="app-card app-card--proni" href="/proni">
                 <h2 class="app-card__title">Independent PRONI Search</h2>
-                <p class="app-card__desc">
-                    A faster, independent interface to search all <span data-stat="proniRecords">1,538,177</span> records in the Public Record
-                    Office of Northern Ireland (PRONI) eCatalogue - with advanced search, exportable
-                    spreadsheets of record data, and easily shareable record links. Built by Civgraph using
-                    PRONI data; not an official PRONI service.
-                </p>
-                <span class="app-card__cta">Open app →</span>
+                <p class="app-card__desc">A fast way to search the Public Record Office of Northern Ireland’s eCatalogue.</p>
             </a>
 
             <!-- Independent QUB Library Search (/qub, owner 28 Nov 2026): the records of Queen's
@@ -277,56 +261,19 @@
                  product name, and never live availability. -->
             <a class="app-card app-card--qub" href="/qub">
                 <h2 class="app-card__title">Independent QUB Library Search</h2>
-                <p class="app-card__desc">
-                    Search the records of Queen’s University Belfast Library’s catalogue on the civic
-                    history of Ireland (law, parliaments, elections, local government, places and maps,
-                    population, political history and reference works), from a November 2026 snapshot,
-                    with filters by topic, format and year and a link from every record back to QUB’s
-                    own catalogue. Built by Civgraph; independent of QUB and not an official QUB service.
-                </p>
-                <span class="app-card__cta">Open app →</span>
+                <p class="app-card__desc">A fast way to search for items relating to Irish civic history held in Queen’s University Belfast Library.</p>
             </a>
 
-            <!-- Census Explorer moved here from the top-level nav on 2026-08-22. It is a
-                 tool, not a catalogue section: it finds, shows and compares census tables.
-                 Its data are Civgraph's copies of the NISRA and CSO releases on R2 (built by
-                 scripts/ingest/census/build-census-explorer-bundle.mjs); the census boundaries it
-                 links to are map layers. Keep this card's claims to what the page does. -->
-            <a class="app-card" href="/pages/census-explorer">
-                <h2 class="app-card__title">Census Explorer</h2>
-                <p class="app-card__desc">
-                    Find census tables for Northern Ireland (1926 to 2021) and the Republic
-                    of Ireland (1841 to 2022), read and download the figures, chart them across
-                    censuses, and open the boundaries they were counted on in the map.
-                </p>
-                <span class="app-card__cta">Open app →</span>
-            </a>
-
-            <!-- Lawmakers (owner, 28 Nov 2026): a page for each legislature (site/apps/lawmakers/, at /lawmakers/).
-                 Its word counts were the Words in parliament app until 9 Dec 2026 (owner). -->
+            <!-- Lawmakers (owner, 28 Nov 2026): a page for each legislature (site/apps/lawmakers/, at /lawmakers/). -->
             <a class="app-card" href="/lawmakers/">
                 <h2 class="app-card__title">Lawmakers</h2>
-                <p class="app-card__desc">
-                    The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern
-                    Ireland and Westminster: what Civgraph holds for each, their terms, members and
-                    divisions, word counts by year, party and speaker, and a search of the debates
-                    where the text may be published.
-                </p>
-                <span class="app-card__cta">Open app →</span>
+                <p class="app-card__desc">The makeup, speeches and discussions of Irish and British legislatures.</p>
             </a>
 
-            <!-- Civgraph Elections: the records' election results as count sheets, pivot tables,
-                 maps and comparisons (site/apps/elections/). Pivot extracts and DuckDB's
-                 WebAssembly on R2 (data/elections-app/v1/). Keep this card's claims to what the
-                 app does. -->
+            <!-- Civgraph Elections: the records' election results (site/apps/elections/, at /elections/). -->
             <a class="app-card" href="/elections/">
                 <h2 class="app-card__title">Civgraph Elections</h2>
-                <p class="app-card__desc">
-                    Election results for Ireland and Northern Ireland: seats and votes, full STV
-                    count sheets with transfers, pivot tables, results maps, comparisons and a
-                    swingometer, each figure with its source.
-                </p>
-                <span class="app-card__cta">Open app →</span>
+                <p class="app-card__desc">Detailed Irish election results.</p>
             </a>
         </div>
     </main>

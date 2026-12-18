@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 107, code 103, part 0, later 0.
+# Counts: interface 0, data 223, prose 106, code 103, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -34,7 +34,7 @@ code	chrome,search	packages/ui/src/templates/shell.js,packages/api/src/handlers/
 code	pages	site/assets/pages/js/07-fallback-stats.js	0 people
 code	browse	site/browse/party.js	0) ? renderPartyBarChart(series, colour,
 prose	pages	site/pages/about.html	58 organisations
-prose	pages	site/apps/index.html	A faster, independent interface to search all
+prose	pages	site/apps/index.html	A fast way to search for items relating to Irish civic history held in Queen’s University Belfast Library.
 prose	words	site/apps/lawmakers/words-view.js	A gap means no sittings, or no members in scope, that year. A dotted stretch means fewer than 100,000 words were spoken that year in the chambers shown, so one speech can swing the rate. Older reports were scanned, so expect some misread words before the 1990s.
 prose	words	site/apps/lawmakers/words-view.js	A rate is uses per million words spoken in the same chamber, year, party and language. When lines combine chambers or parties, the uses and the words are each added up first, so the rate is never an average of rates. Smoothing does the same over a window of years.
 data	app	packages/map/src/ui/catalogue-filters.js	ABC Council
@@ -171,7 +171,6 @@ prose	pages	site/pages/about.html	Every catalogued entity, with its count, at
 prose	pages	site/pages/census-explorer.html	Every table in NISRA's 2001 and 2011 bulk releases and the 2021 ready-made tables, with the titles NISRA gave them. Tables marked
 code	app	packages/map/src/app/export-context-state.mjs	export context outline load
 code	app	packages/map/src/app/performance.js	Fallbacks
-prose	pages	site/apps/index.html	Find census tables for Northern Ireland (1926 to 2021) and the Republic of Ireland (1841 to 2022), read and download the figures, chart them across censuses, and open the boundaries they were counted on in the map.
 prose	pages	site/pages/census-explorer.html	Find census tables for Northern Ireland (1926 to 2021) and the Republic of Ireland (1841 to 2022), see the figures here, download them, follow them across censuses, and open the boundaries they were counted on in the map.
 prose	pages	site/pages/census-explorer.html	finds every cube with a religion breakdown.
 data	app	packages/map/src/ui/flat-view-render.js	Fingal - Open Data
@@ -389,7 +388,6 @@ prose	pages	site/pages/about.html	The boundaries and geography are the backbone.
 prose	pages	site/pages/about.html	The Civgraph data directory, listing maps, elections, features, parties, persons, register interests and sources with a count beside each.
 prose	pages	site/index.html	The Civgraph data directory, showing counts for maps, elections, features, parties, persons, register interests and sources.
 prose	pages	site/pages/census-explorer.html	The CSO publishes the census as statistical tables ("cubes") on PxStat. These are the census cubes only: each one is listed under the census years it holds, and search reads the questions each cube is broken down by, so
-prose	pages	site/apps/index.html	The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern Ireland and Westminster: what Civgraph holds for each, their terms, members and divisions, word counts by year, party and speaker, and a search of the debates where the text may be published.
 prose	pages	site/pages/about.html	The finished layer is compared back to the scanned map sheet by sheet. This is the slow part, and the part that decides whether the result is trustworthy.
 prose	pages	site/maps/index.html	the full catalogue and geometries are static and machine-readable - you do not need this UI.
 prose	pages	site/pages/about.html	the Local Government Boundaries Commissioner for Northern Ireland, the Boundary Commission for Northern Ireland, the Electoral Office for Northern Ireland and the Electoral Commission.
@@ -402,6 +400,7 @@ code	app	packages/map/src/election-trend-chart.mjs	the trend chart
 code	app	packages/map/src/election-trend-chart.mjs	the trend crosshair
 code	app	packages/map/src/election/table-controls-methods.js	thead th, tbody td:nth-child(-n+4)
 prose	pages	site/pages/about.html	These are concrete pieces of work that would each make a real difference, and none of them are started. Phelim Birch, who has contributed a large part of the catalogue already, has offered to guide anyone who wants to take one on.
+prose	pages	site/apps/index.html	This is our collection of “apps”, tools that make the job of finding information and civic documents easier.
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure (ROI National Roads)
 code	app	packages/map/app/app.js	timeline apply

@@ -38,5 +38,32 @@ for (const size of SIZES) {
       else expect(text?.y).toBeGreaterThan(name?.y || 0);
       await noSidewaysScroll(page);
     });
+
+    test('Apps: his text, four short cards, no Census Explorer card, no Open app buttons', async ({ page }) => {
+      await page.goto('/apps/');
+      await expect(page.locator('.page-lead')).toHaveText('This is our collection of “apps”, tools that make the job of finding information and civic documents easier.');
+      const cards = page.locator('.apps-list > a.app-card');
+      await expect(cards.locator('h2')).toHaveText(['Independent PRONI Search', 'Independent QUB Library Search', 'Lawmakers', 'Civgraph Elections']);
+      expect(await cards.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['/proni', '/qub', '/lawmakers/', '/elections/']);
+      await expect(cards.locator('.app-card__desc')).toHaveText([
+        'A fast way to search the Public Record Office of Northern Ireland’s eCatalogue.',
+        'A fast way to search for items relating to Irish civic history held in Queen’s University Belfast Library.',
+        'The makeup, speeches and discussions of Irish and British legislatures.',
+        'Detailed Irish election results.',
+      ]);
+      await expect(page.locator('main')).not.toContainText('Open app');
+      await expect(page.locator('main a[href="/pages/census-explorer"]')).toHaveCount(0);
+      // Short cards: none is taller than a few lines of text.
+      for (const box of await cards.evaluateAll((els) => els.map((a) => a.getBoundingClientRect().height))) {
+        expect(box).toBeLessThan(size.width > 640 ? 140 : 200);
+      }
+      await noSidewaysScroll(page);
+    });
+
+    test('Census Explorer keeps its own address', async ({ page }) => {
+      const answer = await page.goto('/pages/census-explorer.html');
+      expect(answer?.status()).toBe(200);
+      await expect(page.locator('header.app-header')).toBeVisible();
+    });
   });
 }
