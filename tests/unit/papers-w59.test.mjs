@@ -72,5 +72,39 @@ test('W59P-04 every w59 record names a file that exists and a batch that is desc
     seen.add(r.sourceFile);
     for (const b of [r.batch, ...(r.alsoBatches || [])]) assert.ok(doc.batches[b], b);
   }
-  assert.equal(seen.size, 11);
+  // Round 1: 11 files. Round 2 (owner's answers of 18 Dec 2026): Dublin University 1830, Monaghan 1826 and 46 polls.
+  assert.equal(seen.size, 11 + 2 + 46);
+});
+
+test('W59P-05 Dublin University 1830: North 16 and 79 voted (Stooks Smith and the History of Parliament; owner yes)', () => {
+  const [r] = fix('1830-07-29/dublin-university');
+  assert.ok(r.alsoBatches?.includes('w59-papers-owner-2026-12-18'));
+  const north = r.operations.filter((op) => op.op === 'candidate' && /** @type {{ name?: string }} */ (op).name === 'John Henry North');
+  assert.equal(north.length, 1);
+  assert.equal(/** @type {{ set: Record<string, string> }} */ (/** @type {unknown} */ (north[0])).set['Total_Votes'], '16');
+  assert.equal(set(r, POLL), '79');
+  assert.equal(33 + 30 + 16, 79);
+  assert.ok(titles(r).some((t) => / p\. 225$/.test(t) && SS.test(t)) && titles(r).some((t) => WALKER.test(t)));
+  // Walker's 13 stays on record in the note.
+  assert.match(String(r.reason), /Walker prints 13\./);
+  assert.doesNotMatch(String(r.reason), /not shown as the total poll/);
+});
+
+test('W59P-06 Monaghan 1826: Walter Tyler (Stooks Smith and the return of 1829; owner yes)', () => {
+  const [r] = fix('1826-06-07/monaghan');
+  const op = r.operations.find((o) => o.op === 'candidate');
+  assert.deepEqual(/** @type {{ name?: string, set?: Record<string, string> }} */ (op), { op: 'candidate', name: 'Walter Taylor', set: { Surname: 'Tyler', candidateName: 'Walter Tyler' } });
+  assert.match(String(/** @type {{ sourceNote?: string }} */ (r).sourceNote), /Tyler 171 \(shown: Walter Tyler, 170\)/);
+  assert.ok(titles(r).some((t) => / p\. 237$/.test(t) && SS.test(t)) && titles(r).some((t) => /H\.C\. 1829 \(208\)/.test(t)));
+});
+
+test('W59P-07 46 one-seat polls from Stooks Smith equal the votes shown', () => {
+  const records = inBatch('w59-stooks-smith-voted-2026-12-18');
+  assert.equal(records.length, 46);
+  for (const r of records) {
+    const contest = r.sourceFile.slice(DIR.length, -'.json'.length);
+    assert.equal(Number(json(r.sourceFile).Constituency.countInfo.Number_Of_Seats) || 1, 1, contest);
+    assert.equal(Number(set(r, POLL)), votes(contest).reduce((a, b) => a + b, 0), contest);
+    assert.ok(titles(r).some((t) => SS.test(t)), contest);
+  }
 });
