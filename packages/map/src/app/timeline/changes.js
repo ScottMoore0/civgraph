@@ -336,6 +336,9 @@ export class TimelineChangeMethods {
         return `${from} abolished, joined to ${to}`;
       case 'renamed':
         return `${from} renamed ${to}`;
+      // Two editions drawn from files by different authors that name one unit differently.
+      case 'naming':
+        return `Named ${from} in the file by ${change.fromSource} and ${to} in the file by ${change.toSource}`;
       // Drawn in one edition only (a gap in the other's source layer).
       case 'appeared':
         return `${to} first drawn in this edition`;

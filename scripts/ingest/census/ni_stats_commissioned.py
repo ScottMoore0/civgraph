@@ -22,7 +22,8 @@ from ni_stats_sources import CODE, FETCHED, OUTSIDE_SETTLEMENTS, cached, words
 # Everything outside the Neighbourhood Renewal Areas or the settlements: with it, a table adds up to the country.
 ELSEWHERE = 'ELSEWHERE IN NI'
 NO_FIGURE_DZ = 'Outlined: fewer than 200 usual residents in 2011, so NISRA gives no figure.'
-NO_FIGURE_SETTLEMENT = 'Outlined: fewer than 50 usual residents and fewer than 20 households in 2021, so NISRA gives no figure.'
+# NISRA's note says it gives settlements of 50 residents "or" 20 households; every settlement it gives has both.
+NO_FIGURE_SETTLEMENT = 'Outlined: fewer than 50 usual residents or fewer than 20 households in 2021, so NISRA withholds the counts.'
 
 STATISTICS = 'system/files/statistics/'
 
@@ -156,11 +157,12 @@ MAPS = {
 LOW_PAYING = ['^Female: Low-paying occupations$', '^Male: Low-paying occupations$']
 MAPS.update({('low-paying', 2021, area): {'t': 'CT0129', 's': area.upper(), 'n': LOW_PAYING} for area in ('lgd', 'dea', 'sdz', 'dz', 'ni')})
 
-# Counts used only for the change between two censuses: the maps of each census keep the figures they were published with.
-CHANGES = {(topic, year, 'settlement'): {'t': table, 'n': [column], 'where': '^All households$'}
-           for topic, column in (('population', '^All persons$'), ('households', '^All households$'), ('household-size', '^Average household size$'))
-           for year, table in ((2011, 'CT0611NI'), (2021, 'CT0126'))}
+# The exact settlement counts (owner, 16 Dec 2026), in place of the approximated ones of the Key and Main Statistics.
+MAPS.update({(topic, year, 'settlement'): {'t': table, 'n': [column], 'where': '^All households$'}
+             for topic, column in (('population', '^All persons$'), ('households', '^All households$'), ('household-size', '^Average household size$'))
+             for year, table in ((2011, 'CT0611NI'), (2021, 'CT0126'))})
 NOTES = {
+    **{(topic, year, 'settlement'): 'NISRA’s exact counts for the settlements.' for topic in ('population', 'households', 'household-size') for year in (2011, 2021)},
     ('minority-ethnic', 2011, 'dz'): 'NISRA matched the 2011 answers to the groups of 2021; the match may not be exact.',
 }
 
@@ -235,16 +237,16 @@ def counts(spec):
     return numerator, frame[total] if total else frame[list(frame.columns[1:])].sum(axis=1, skipna=False)
 
 
-def commissioned_map(topic, year, area, maps=None):
+def commissioned_map(topic, year, area):
     """What build_ni_stats.figures() gives for a map of MAPS (its outside row apart), or None."""
-    spec = (MAPS if maps is None else maps).get((topic['slug'], year, area))
+    spec = MAPS.get((topic['slug'], year, area))
     if spec is None:
         return None
     numerator, denominator = counts(spec)
     outside = None
-    if ELSEWHERE in numerator.index and 'median' not in spec:
+    if ELSEWHERE in numerator.index and 'median' not in spec and area != 'settlement':
         outside = {'n': numerator[ELSEWHERE], 'd': denominator[ELSEWHERE]}
-    inside = [code for code in numerator.index if code != ELSEWHERE]
+    inside = settlements_drawn().index if area == 'settlement' else [code for code in numerator.index if code != ELSEWHERE]
     return {'n': numerator[inside], 'd': denominator[inside] if topic['unit'] == 'percent' else None, 'table': spec['t'], 'kind': 'commissioned',
             'outside': outside}
 
@@ -253,6 +255,11 @@ def commissioned_names(table, where=None):
     """Its areas' names; `where`, a column's name, keeps only those with a count in it."""
     frame = commissioned_table(table, table)
     return frame['Name'][(frame.index != ELSEWHERE) & (frame[where].notna() if where else True)]
+
+
+def settlements_drawn():
+    """The 527 settlements on the boundary map: those with 2011 counts. Another 25 have 2021 counts only."""
+    return commissioned_names('CT0611NI', 'All persons')
 
 
 @functools.lru_cache(maxsize=None)

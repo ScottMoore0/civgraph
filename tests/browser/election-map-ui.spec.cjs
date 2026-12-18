@@ -422,6 +422,11 @@ test.describe('the transfers animation fits its pane', () => {
       await boot(page, CARLOW_KILKENNY);
       await ready(page);
       await expect(page.locator('#electionAnimationContainer')).toBeHidden();
+      // The count plays by itself, each stage drawn afresh about every 2.6 s; a reader stops it to
+      // read it, as the test does: measured while it played, a row could be replaced under the scroll.
+      await expect(page.locator('.stv-transfers')).toHaveAttribute('data-playback', 'playing');
+      await page.locator('.stv-transfers [data-act="play"]').click();
+      await expect(page.locator('.stv-transfers')).toHaveAttribute('data-playback', 'paused');
       const s = await state(page);
       // Thirteen or more candidates, and the non-transferable pile.
       expect(s.rows).toBeGreaterThanOrEqual(14);

@@ -2002,6 +2002,7 @@ export class Test2MapLibreMainAdapter {
     return {
       ...(row ? statisticFor(overlay.entry, row) : { entryId: overlay.entry.id, valueLabel: overlay.entry.name, valueText: '', missing: true }),
       entryName: overlay.entry.name,
+      noFigureNote: overlay.entry.noFigureNote || '',
       sourceTitle: source.title || '',
       sourceUrl: source.url || '',
       licence: overlay.licence

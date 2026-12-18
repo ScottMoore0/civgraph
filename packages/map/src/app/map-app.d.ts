@@ -54,6 +54,9 @@ export interface TimelineChange {
   /** A merger's or division's units, each name on its own ('merged', 'divided'). */
   fromNames?: string[];
   toNames?: string[];
+  /** The authors of the two files that name one unit differently ('naming'). */
+  fromSource?: string;
+  toSource?: string;
   [key: string]: unknown;
 }
 

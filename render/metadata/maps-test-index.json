@@ -40693,12 +40693,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_leinster_1911",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1911-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-leinster-1911-vector-2026-12-17.pmtiles",
       "tiles": "/render/tiles/generated/eds-leinster-1911/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-leinster-1911/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-leinster-1911-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-leinster-1911-vector-2026-12-17.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-leinster-1911/metadata.json",
       "style": {
@@ -40725,10 +40725,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1911.fgb",
-      "sourceDatasetLayer": "eds-leinster-1911",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-leinster-1911-area-ids-2026-12-17.fgb",
+      "sourceDatasetLayer": "eds-leinster-1911-area-ids-2026-12-17",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-leinster-1911-vector-2026-12-17.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -43786,12 +43788,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1955",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1955/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1955/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1955-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1955/metadata.json",
       "style": {
@@ -43819,10 +43821,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1955.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1955",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1955-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1955-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -44013,12 +44016,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1965",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1965/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1965/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1965-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1965/metadata.json",
       "style": {
@@ -44046,10 +44049,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1965.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1965",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1965-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1965-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -44126,12 +44130,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1966",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1966/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1966/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1966-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1966/metadata.json",
       "style": {
@@ -44159,10 +44163,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1966.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1966",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1966-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1966-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -44239,12 +44244,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1970",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1970/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1970/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1970-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1970/metadata.json",
       "style": {
@@ -44272,10 +44277,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1970.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1970",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1970-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1970-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -45590,12 +45596,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_roi_1921_leinster",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-leinster-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-leinster-vector-2026-12-17.pmtiles",
       "tiles": "/render/tiles/generated/eds-roi-1921-leinster/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-roi-1921-leinster/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-roi-1921-leinster-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-roi-1921-leinster-vector-2026-12-17.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-roi-1921-leinster/metadata.json",
       "style": {
@@ -45622,10 +45628,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-leinster.fgb",
-      "sourceDatasetLayer": "eds-roi-1921-leinster",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-leinster-area-ids-2026-12-17.fgb",
+      "sourceDatasetLayer": "eds-roi-1921-leinster-area-ids-2026-12-17",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-roi-1921-leinster-vector-2026-12-17.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -45720,12 +45728,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_roi_1921_munster",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-roi-1921-munster/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-roi-1921-munster/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-roi-1921-munster-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-roi-1921-munster/metadata.json",
       "style": {
@@ -45752,10 +45760,12 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "OBJECTID",
-      "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-munster.fgb",
-      "sourceDatasetLayer": "eds-roi-1921-munster",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "spatialIdProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/eds-roi-1921-munster-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-roi-1921-munster-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-roi-1921-munster-vector-2026-12-16.labels.geojson",
       "numericProperties": [
         "OBJECTID",
         "AREA_SQ_KM",
@@ -51174,12 +51184,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1955",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1955/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1955/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1955-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1955/metadata.json",
       "style": {
@@ -51207,10 +51217,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1955.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1955",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1955-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1955-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -52192,12 +52203,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1965",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1965/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1965/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1965-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1965/metadata.json",
       "style": {
@@ -52225,10 +52236,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1965.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1965",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1965-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1965-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -52705,12 +52717,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1966",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1966/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1966/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1966-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1966/metadata.json",
       "style": {
@@ -52738,10 +52750,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1966.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1966",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1966-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1966-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",
@@ -53218,12 +53231,12 @@
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "eds_munster_1970",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles",
       "tiles": "/render/tiles/generated/eds-munster-1970/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/eds-munster-1970/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/eds-munster-1970-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/eds-munster-1970/metadata.json",
       "style": {
@@ -53251,10 +53264,11 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "promoteId": "civ_fid",
-      "idProperty": "civ_fid",
-      "sourceFile": "render/source-cache/vector-intake/Wards_DEDs_Munster_1970.fgb",
-      "sourceDatasetLayer": "Wards_DEDs_Munster_1970",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "sourceFile": "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-16.fgb",
+      "sourceDatasetLayer": "eds-munster-1970-area-ids-2026-12-16",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/eds-munster-1970-vector-2026-12-16.labels.geojson",
       "numericProperties": [],
       "categoricalProperties": [
         "ENGLISH",

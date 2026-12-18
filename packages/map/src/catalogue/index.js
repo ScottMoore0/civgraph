@@ -2176,6 +2176,18 @@ export class CatalogueNext {
     const out = [];
     if (!full) return out;
     if (resolveMapDownloadUrl(full)) out.push({ label: 'FlatGeobuf (.fgb)', icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(id) });
+    // A map made of several layers with no file of its own (the electoral divisions: one layer per
+    // province) offers each layer's own file, named by its part. It offered only a picture of the
+    // view (Phelim Birch, 17 Dec 2026: "the ED download issue").
+    else {
+      const variants = /** @type {Array<string | { id?: string, label?: string }>} */ ((/** @type {{ variants?: unknown[] }} */ (full)).variants || []);
+      for (const cid of compositeChildIds(full)) {
+        if (!resolveMapDownloadUrl(this.full(cid))) continue;
+        const v = variants.find((x) => typeof x === 'object' && x?.id === cid);
+        const part = (typeof v === 'object' && v?.label) || this.labelOf(cid);
+        out.push({ label: `${part}: FlatGeobuf (.fgb)`, icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(cid) });
+      }
+    }
     if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
     // The statistics CSVs are on the data bucket (data/census/ is not in the Pages build).

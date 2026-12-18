@@ -533,6 +533,8 @@ export function statisticFor(entry, row) {
     valueLabel: entry.valueLabel || columnLabel(valueColumn),
     value: Number.isFinite(value) ? value : null,
     valueText: Number.isFinite(value) ? formatNumber(value, { percent }) : formatCell(valueColumn, row[valueColumn]),
+    // A blank cell: the area is in the table and its figure is withheld or not given.
+    missing: String(row[valueColumn] ?? '').trim() === '',
     numeratorLabel: numeratorColumn ? columnLabel(numeratorColumn) : null,
     numeratorText: Number.isFinite(numeratorValue) ? formatNumber(numeratorValue) : null,
     denominatorLabel: denominator?.label || null,

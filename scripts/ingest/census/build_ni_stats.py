@@ -3,7 +3,8 @@
   python -P scripts/ingest/census/build_ni_stats.py            (from the repository root)
       data/census/derived/ni-<census>-<file>-<area>.csv        counts, totals and percentages (not in git; served from R2)
       data/census/derived/ni-<period>-change-<area>.csv        changes between censuses
-      (the maps added on 15 Dec 2026 are in files of their own, -2026-12-16- before the area)
+      (the maps added on 15 Dec 2026 are in files of their own, -2026-12-16- before the area, and the exact
+      settlement counts in -2026-12-17-; the approximated counts stay in the files they were published in)
       data/database/data-entries/ni.json                       one entry a map
       scripts/ingest/census/ni-stats-checks.json               each CSV's rows, hash, sums and NISRA's own totals
   python -P scripts/ingest/census/build_ni_stats.py --values FILE
@@ -27,8 +28,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ni_stats_sources import (COMMISSIONED_TABLES, LATER_TABLES, commissioned, flexible_table, key_statistics,  # noqa: E402
                               later_table, later_title, main_statistics, table_title, variable_title)
-from ni_stats_commissioned import (CHANGES, NOTES, NO_FIGURE_DZ, NO_FIGURE_SETTLEMENT, TABLES, commissioned_map,  # noqa: E402
-                                   commissioned_names, commissioned_title)
+from ni_stats_commissioned import (NOTES, NO_FIGURE_DZ, NO_FIGURE_SETTLEMENT, TABLES, commissioned_map, commissioned_names,  # noqa: E402
+                                   commissioned_title, settlements_drawn)
 from ni_stats_topics import AWAITING_PLACE, TOPICS  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,6 +79,7 @@ EXACT_KINDS = ('exact', 'ct', 'commissioned')
 # A CSV on R2 is never overwritten, so the maps added later go in files with the date of their batch.
 BATCH = '2026-12-16'
 BATCH_FILES = ('deprivation',)
+EXACT_SETTLEMENTS = '2026-12-17'
 ESTIMATES = {
     (2001, 'lgd'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
     (2001, 'dea'): 'Estimate: NISRA’s 2001 figures fitted to the 2014 boundaries.',
@@ -203,9 +205,11 @@ def exact_wards_2021():
 
 def figures(topic, year, area):
     """{'n', 'd', 'table', 'kind'} for a topic in a census at an area type ('ni' too), or None if NISRA has none."""
-    added = commissioned_map(topic, year, area)
-    if added:
-        return added
+    return commissioned_map(topic, year, area) or published_figures(topic, year, area)
+
+
+def published_figures(topic, year, area):
+    """The same from everything but the commissioned tables of ni_stats_commissioned.py."""
     source = topic['sources'].get(year)
     if source is None or area == 'nra':
         return None
@@ -249,9 +253,9 @@ def base_column(topic, found):
     return 'Population' if found['kind'] == 'exact' and topic['base'] else topic['base']
 
 
-def batch(topic, *found):
+def batch(topic, *found, date=BATCH):
     """'-2026-12-16' where a map belongs in the files of that batch, else ''."""
-    return f'-{BATCH}' if topic['file'] in BATCH_FILES or any(f['kind'] == 'commissioned' for f in found) else ''
+    return f'-{date}' if topic['file'] in BATCH_FILES or any(f['kind'] == 'commissioned' for f in found) else ''
 
 
 def start(year, area, names=None):
@@ -360,8 +364,10 @@ def entry(topic, when, area, csv, value, columns, values, found_source, table, l
         out['breaks'] = limits
     if notes:
         out['legendNote'] = ' '.join(notes)
-    if area == 'settlement':
+    if area == 'settlement' and not table.startswith('CT'):
         out['noFigureNote'] = f'Settlements with no figure in the {when} tables are outlined, not shaded.'
+    elif area == 'settlement' and values.isna().any():
+        out['noFigureNote'] = NO_FIGURE_SETTLEMENT
     if change:
         out['valueLabel'] = CHANGE_UNITS.get(topic['unit'], 'Change') if topic['unit'] != 'ratio' else 'People per household'
     elif when == 2021 and topic['question']:
@@ -386,20 +392,11 @@ def change_label(topic):
     return f"Change{',' if ': ' in text else ':'} {text}"
 
 
-def settlements_2011():
-    """The 527 settlements with 2011 figures: those the boundary map draws. Another 25 have 2021 figures only."""
-    return commissioned_names('CT0611NI', 'All persons')
-
-
 def change_figures(topic, period, area):
     """(value, columns to write, value column) for a change map, or None."""
     before, after = (int(year) for year in period.split('–'))
-    if area == 'settlement':  # exact counts in both censuses; the maps of each census have approximated ones
-        a, b = (commissioned_map(topic, year, area, CHANGES) for year in (before, after))
-        if a and b:
-            a['n'], b['n'] = (found['n'].reindex(settlements_2011().index) for found in (a, b))
-    else:
-        a, b = figures(topic, before, area), figures(topic, after, area)
+    # Settlements: only where both censuses have exact counts.
+    a, b = ((commissioned_map if area == 'settlement' else figures)(topic, year, area) for year in (before, after))
     if a is None or b is None:
         return None
     if (period, area, topic['slug']) == ('2011–2021', 'ward', 'population'):
@@ -416,6 +413,17 @@ def change_figures(topic, period, area):
         value = (b['n'] - a['n']).round(2)
         columns = {f'{column}_{before}': a['n'].round(2), f'{column}_{after}': b['n'].round(2), f'{column}_change': value}
     return value, columns, list(columns)[-1], (a, b)
+
+
+def keep(frames, sums, topic, year, area):
+    """The approximated counts that exact ones replace on the map: still in the file they were published in, which
+    is never overwritten on R2 and has the other maps' columns."""
+    found, column = published_figures(topic, year, area), topic['column']
+    csv = f"ni-{year}-{topic['file']}-{area}"
+    counted = topic['unit'] == 'count'
+    put(frames.setdefault(csv, start(year, area)), column, whole(found['n']) if counted else found['n'].round(2))
+    if counted:
+        sums.setdefault(csv, {})[column] = [int(found['n'].sum()), national(topic, year, 'n')]
 
 
 def build(limits):
@@ -451,8 +459,10 @@ def build(limits):
                 if found is None:
                     continue
                 file, column = topic['file'], topic['column']
-                csv = f"ni-{year}-{file}{batch(topic, found)}-{area}"
-                frame = frames.setdefault(csv, start(year, area))
+                if area == 'settlement' and found['kind'] == 'commissioned':
+                    keep(frames, sums, topic, year, area)
+                csv = f"ni-{year}-{file}{batch(topic, found, date=EXACT_SETTLEMENTS if area == 'settlement' else BATCH)}-{area}"
+                frame = frames.setdefault(csv, start(year, area, settlements_drawn() if area == 'settlement' and found['kind'] == 'commissioned' else None))
                 total = sums.setdefault(csv, {})
                 if topic['unit'] == 'percent':
                     base = base_column(topic, found)
@@ -495,7 +505,7 @@ def build(limits):
                     continue
                 values, columns, value, pair = found
                 csv = f"ni-{period.replace('–', '-')}-change{batch(topic, *pair)}-{area}"
-                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area, settlements_2011() if area == 'settlement' else None))
+                frame = frames.setdefault(csv, start(before if area == 'ward1993' else 2021, area, settlements_drawn() if area == 'settlement' else None))
                 for name, series in columns.items():
                     put(frame, name, series)
                 shared = pool(topic, area, values, True)
@@ -505,17 +515,15 @@ def build(limits):
                 notes = ['Percentage points.'] if topic['unit'] == 'percent' else []
                 notes += [topic['notes'][year] for year in (before,) if topic['notes'].get(year)]
                 notes += [NOTES[(topic['slug'], before, area)]] if (topic['slug'], before, area) in NOTES else []
-                notes += ends if area != 'settlement' else ['NISRA’s exact counts for the settlements.']
+                notes += ends
                 tables = ' and '.join(dict.fromkeys(f['table'] for f in pair))
                 title = f"NISRA Census {period[:4]}, {pair[0]['table']}, and Census {period[-4:]}, {pair[1]['table']}"
                 source = {'title': title, 'url': source_of(topic, int(period[-4:]), pair[1])['url'], 'licence': LICENCE}
                 entries.append(entry(topic, period, area, f'{DERIVED}/{csv}.csv', value, ['Geography', *columns], values, source, tables, shared, estimate, notes))
-                if topic['unit'] == 'count' and values.isna().any():
+                if topic['unit'] == 'count' and area != 'settlement' and values.isna().any():
                     entries[-1]['noFigureNote'] = f'No rate of change where the {before} count is 0.'
                 if pair[0]['kind'] == 'commissioned' and area == 'dz' and values.isna().any():
                     entries[-1]['noFigureNote'] = NO_FIGURE_DZ
-                if area == 'settlement':
-                    entries[-1].update(noFigureNote=NO_FIGURE_SETTLEMENT)
             for csv, frame in frames.items():
                 path, facts = write(frame, csv)
                 checks[path] = {**facts, 'sums': {}}

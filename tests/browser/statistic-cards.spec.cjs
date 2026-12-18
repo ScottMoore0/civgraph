@@ -261,6 +261,9 @@ test.describe('the menus on a phone', () => {
       for (const [width, height] of Object.entries(most)) {
         await page.setViewportSize({ width: Number(width), height: 812 });
         await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${width} wide` }).toBe(Number(width));
+        // What is painted: the strip lays itself out for a new width in its ResizeObserver, which runs
+        // in the next frame before the paint; read before that frame, it still has the last width's layout.
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         await expect.poll(() => keys(page).then(({ cut, stale }) => ({ cut, stale })), { message: `${width} wide` }).toEqual({ cut: [0], stale: 0 });
         const now = await controls(page);
         expect(now, `${width} wide`).toMatchObject({ covered: [], cut: [] });
@@ -274,6 +277,51 @@ test.describe('the menus on a phone', () => {
       await expect(page.getByRole('menuitem').first()).toBeVisible();
     });
   }
+  // A strip of two lines wider than a phone (a phone on its side, a tablet; a laptop with the catalogue
+  // open) did the same on about fifty statistics: there too, and only there, the menus give way (owner,
+  // 17 Dec 2026). One that fits keeps the place it had.
+  const wider = async (page, label) => {
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await expect.poll(() => keys(page).then(({ cut, stale }) => ({ cut, stale })), { message: label }).toEqual({ cut: [0], stale: 0 });
+    const now = await controls(page);
+    expect(now, label).toMatchObject({ covered: [], cut: [] });
+    expect(now.least, label).toBeGreaterThanOrEqual(44);
+    expect(now.height, label).toBeLessThanOrEqual(76);
+    return strip(page).locator('[data-census-legend]').getAttribute('data-menus');
+  };
+  test('on a strip of two lines wider than a phone, a covered menu gives way and one that fits stays', async ({ page }) => {
+    test.setTimeout(180000);
+    for (const [id, moves] of [['ireland-2022-born-outside-ireland-uk-county-lgd', true], ['data-2021-religion-catholic-lgd', false]]) {
+      await page.goto('about:blank');
+      await page.goto(`/maps/#layers=${id}`);
+      await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+      for (const width of [601, 640]) {
+        await page.setViewportSize({ width, height: 400 });
+        await expect.poll(() => strip(page).evaluate((el) => el.offsetWidth), { message: `${id} ${width} wide` }).toBe(width);
+        expect(await wider(page, `${id} ${width} wide`)).toBe(moves ? 'close' : null);
+      }
+    }
+  });
+});
+
+test('a laptop with the catalogue open: a covered menu gives way beside the narrower map', async ({ browser }) => {
+  test.setTimeout(180000);
+  const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, storageState: { cookies: [], origins: [{ origin: new URL(test.info().project.use.baseURL).origin, localStorage: [] }] } });
+  const page = await context.newPage();
+  await page.goto('/maps/#layers=ireland-2022-born-outside-ireland-uk-county-lgd');
+  await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  // The catalogue beside the map leaves the strip narrower than one line.
+  expect(await strip(page).evaluate((el) => el.offsetWidth)).toBeLessThan(780);
+  const found = await page.evaluate(() => {
+    const el = document.getElementById('statisticStrip');
+    const menus = [...el.querySelectorAll('.stat-choices__choice')].map((c) => c.getBoundingClientRect());
+    const more = el.querySelector('.test2-statistic-strip__more').getBoundingClientRect();
+    return { overMore: menus.some((r) => r.right > more.left + 0.5 && r.bottom > more.top + 0.5 && r.top < more.bottom - 0.5), height: el.offsetHeight };
+  });
+  expect(found.overMore).toBe(false);
+  expect(found.height).toBeLessThanOrEqual(60);
+  await context.close();
 });
 
 test('the list and the strip by keyboard', async ({ page }) => {
@@ -424,6 +472,8 @@ async function localIrishCsv(page) {
   const path = require('node:path');
   await page.route(IRISH, (route) => route.fulfill({ path: path.join(__dirname, '..', '..', 'data', 'census', 'derived', IRISH.exec(new URL(route.request().url()).pathname)[1]), contentType: 'text/csv' }));
 }
+/** A statistic whose card has one year only (2024). */
+const ONE_YEAR = 'ni-2024-estimated-aged-65-plus-lgd';
 const slider = (page) => page.evaluate(() => ({
   shown: !document.getElementById('timelineSlider').classList.contains('hidden'),
   max: document.getElementById('timelineRange').max,
@@ -465,8 +515,14 @@ test('a boundary series keeps the slider beside a statistic, and a statistic of 
   await page.goto('/maps/#layers=counties-ireland-1922,roi-1926-irish-speakers-by-county');
   await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 90000 });
   await expect.poll(() => page.evaluate(() => window.__civgraphTest2.timeline.getItems().every((item) => item.mapId)), { timeout: 30000 }).toBe(true);
-  await page.goto('/maps/#layers=data-2021-population-lgd');
+  // A statistic of one year: people aged 65 and over in 2024, the only year its card has. (Population
+  // by council, here before, has five census years, 1971 to 2021, and its slider: the test passed only
+  // when it looked in the moment between the series going and the statistic's slider coming.)
+  await page.goto(`/maps/#layers=${ONE_YEAR}`);
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual([ONE_YEAR]);
   await expect(strip(page).locator('.test2-statistic-strip__scale')).toBeVisible({ timeout: 90000 });
+  // Long enough for a slider to come (a statistic of several years has its slider within 0.3 s).
+  await page.waitForTimeout(1500);
   await expect.poll(() => slider(page)).toMatchObject({ shown: false });
 });
 
