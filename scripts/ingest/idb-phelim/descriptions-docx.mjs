@@ -276,6 +276,12 @@ export function isLinkLine(segments) {
 export const isNote = (text) => /^\s*\((?:redundant category|to be written)\b[^)]*\)\s*$/i.test(text);
 
 /**
+ * His note that a row needs no description: "(Redundant category, no description needed)".
+ * @param {string} text
+ */
+export const isRedundantNote = (text) => /^\s*\(redundant category\b[^)]*\)\s*$/i.test(text);
+
+/**
  * A placeholder rather than a description: "(To be written by Scott)", "(To be written)".
  * @param {Body} body
  */

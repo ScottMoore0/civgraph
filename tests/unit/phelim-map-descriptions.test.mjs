@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
+import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
 import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
 import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
@@ -202,4 +202,25 @@ test('the hand list: each heading once, each map in the catalogue, each with how
     const row = built.series.find((/** @type {any} */ s) => [...s.members, ...(s.local || []), ...(s.todo || [])].some((x) => x.id === m.id));
     if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author, `${key}: row ${row.id} is not another author's`);
   }
+});
+
+test('while the hand list waits for Phelim\'s confirmation (apply not true), none of its headings has a map text', () => {
+  const hand = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8'));
+  const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  const squash = (/** @type {string} */ t) => t.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+  assert.equal(typeof hand.apply, 'boolean', 'the list says whether it is applied');
+  if (hand.apply === true) return;
+  assert.match(hand.status, /awaiting/i, 'the list says it is awaiting confirmation');
+  const listed = new Set(hand.matches.map((/** @type {{ row: string, heading: string }} */ m) => `${squash(m.row)}|${squash(m.heading)}`));
+  for (const [id, d] of Object.entries(desc.maps || {})) {
+    const key = `${squash(/** @type {any} */ (d).row)}|${squash(/** @type {any} */ (d).heading)}`;
+    assert.ok(!listed.has(key), `${id}: its text comes from a heading matched by hand (${key})`);
+  }
+});
+
+test('his note that a row needs no description is told from his other notes', () => {
+  assert.ok(isRedundantNote('(Redundant category, no description needed)'));
+  assert.ok(isRedundantNote(' (Redundant category) '));
+  assert.ok(!isRedundantNote('(To be written by Scott)'));
+  assert.ok(!isRedundantNote('A redundant category of maps (see below).'));
 });

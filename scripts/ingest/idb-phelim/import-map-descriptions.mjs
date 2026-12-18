@@ -16,19 +16,24 @@
  * they are; placeholders ("(To be written by Scott)"); headings that match no map, or more than one,
  * or that two headings share (matcher: map-description-match.mjs). A heading the matcher's rules
  * cannot place may be resolved by hand, with how, in data/intake/phelim-description-heading-matches.json.
+ * That list is used only while its `apply` is true: until then (owner, 18 Dec 2026: the hand matches
+ * wait for Phelim's confirmation by email) the headings it resolves are left out and listed as
+ * awaiting confirmation. To switch them on, set `apply` to true and run the import again.
  * The import replaces what an earlier run wrote (`maps`, rows' `sources`), so a later export of the
  * document re-imports cleanly.
  *
  * A row's own text (rows[id].text) is his text under the row heading, less the lines that only give a
- * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). A row keeps the text it has where his
- * document has only a note there ("(Redundant category, no description needed)", "(To be written by
- * Scott)") or nothing, where any of it is red, and where another author wrote the row's text.
+ * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). Where his document says the row needs
+ * none ("(Redundant category, no description needed)") or has nothing under the row heading, the row's
+ * text is removed (owner, 18 Dec 2026: his decision about his own text). A row keeps the text it has
+ * where his document has "(To be written by Scott)", where any of it is red, and where another author
+ * wrote the row's text.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, plain } from './descriptions-docx.mjs';
+import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRedundantNote, plain } from './descriptions-docx.mjs';
 import { closestMap, keepParagraph, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
@@ -101,8 +106,10 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ matches: { row: string, heading: string, id: string, how: string }[] }} */
+/** @type {{ apply?: boolean, matches: { row: string, heading: string, id: string, how: string }[] }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
+/** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
+const handApplied = hand.apply === true;
 
 const rowMatches = matchRows(rows, catalogue, descriptions);
 const names = rowNameIndex(rowMatches, catalogue);
@@ -153,9 +160,15 @@ const account = {
   rowTextsKept: [],
   /** @type {{ row: string, rowId: string, text: string }[]} */
   rowLinkLines: [],
+  /** @type {{ row: string, rowId: string, why: string, removed: string[] }[]} */
+  rowTextsRemoved: [],
+  /** Headings the hand list resolves, left out while it is not applied. @type {{ row: string, heading: string, id: string, rowId: string, how: string }[]} */
+  awaitingConfirmation: [],
 };
 /** Row texts this run sets, by row id. @type {Record<string, string[]>} */
 const rowTexts = {};
+/** Rows whose text this run removes. @type {Set<string>} */
+const rowTextsRemoved = new Set();
 
 for (const row of rows) {
   const rm = /** @type {import('./map-description-match.mjs').RowMatch} */ (rowMatches.get(row));
@@ -167,9 +180,11 @@ for (const row of rows) {
     const before = descriptions.rows[rm.id]?.text || null;
     const rowId = rm.id;
     const kept = (/** @type {string} */ why) => { if (words.length || before) account.rowTextsKept.push({ row: row.heading, rowId, why, document: words }); };
+    const removed = (/** @type {string} */ why) => { if (!before) return kept(why); rowTextsRemoved.add(rowId); account.rowTextsRemoved.push({ row: row.heading, rowId, why, removed: before }); };
     if (heldRow(rm.id)) kept(`row described by ${descriptions.rows[rm.id]?.by}`);
     else if (row.red.length) kept(`red (${row.red.join(', ')})`);
-    else if (!words.length) kept('no text under the heading in his document');
+    else if (!words.length) removed('no text under the heading in his document');
+    else if (words.every(isRedundantNote)) removed(`his note: ${words.join(' ')}`);
     else if (words.some(isNote)) kept(`his note: ${words.filter(isNote).join(' ')}`);
     else if (JSON.stringify(words) !== JSON.stringify(before)) { rowTexts[rm.id] = words; account.rowTexts.push({ row: row.heading, rowId: rm.id, before, after: words }); }
   }
@@ -202,12 +217,16 @@ for (const row of rows) {
     /** @type {import('./map-description-match.mjs').MapMatch} */
     let mm = series ? matchMap(dm.heading, series, catalogue.maps) : { id: null, how: '', candidates: [], why: '' };
     let rowId = series ? series.id : '';
+    /** A match by hand while the hand list is not applied. @type {{ id: string, rowId: string, how: string } | null} */
+    let awaiting = null;
     if (!mm.id) {
       const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue);
-      if (byHand.id) { mm = byHand; rowId = byHand.rowId || rowId; }
+      if (byHand.id && handApplied) { mm = byHand; rowId = byHand.rowId || rowId; }
+      else if (byHand.id) awaiting = { id: byHand.id, rowId: byHand.rowId || rowId, how: byHand.how };
     }
     if (heldRow(rm.id)) { account.held.push({ ...where, rowId, by: String(descriptions.rows[rowId]?.by), id: mm.id || null }); continue; }
     if (dm.red.length) { account.red.push({ ...where, colours: dm.red }); continue; }
+    if (awaiting) { account.awaitingConfirmation.push({ ...where, ...awaiting }); continue; }
     if (!mm.id) {
       const pool = series ? rowMaps(series).map((m) => `${m.id} (${m.label})`) : [];
       const near = series ? closestMap(dm.heading, series, catalogue.maps) : null;
@@ -272,6 +291,9 @@ const summary = {
   rowTextsChanged: account.rowTexts.filter((x) => x.before).length,
   rowTextsNew: account.rowTexts.filter((x) => !x.before).length,
   rowTextsKept: account.rowTextsKept.length,
+  rowTextsRemoved: account.rowTextsRemoved.length,
+  handListApplied: handApplied,
+  awaitingConfirmation: account.awaitingConfirmation.length,
 };
 console.log(JSON.stringify(summary));
 
@@ -293,6 +315,13 @@ if (WRITE) {
       const r = {};
       for (const [id, d] of Object.entries(descriptions.rows)) {
         const { sources: _old, ...rest } = d;
+        if (rowTextsRemoved.has(id)) {
+          // The row's text goes, and its link list with it; a row with nothing left is dropped.
+          const { text: _text, links: _links, ...left } = /** @type {Record<string, unknown>} */ (rest);
+          const keep = rowSources[id] ? { ...left, sources: rowSources[id] } : left;
+          if (Object.keys(keep).length) r[id] = keep;
+          continue;
+        }
         const withText = rowTexts[id] ? { ...rest, text: rowTexts[id] } : rest;
         r[id] = rowSources[id] ? { ...withText, sources: rowSources[id] } : withText;
       }

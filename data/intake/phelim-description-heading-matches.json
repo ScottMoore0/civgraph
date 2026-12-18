@@ -1,5 +1,7 @@
 {
  "about": "Phelim Birch's map headings in his descriptions document (the Google Doc \"Civgraph Descriptions & Sources\") that the importer's own rules (map-description-match.mjs) cannot place, each resolved by hand to the one map it certainly names, with how. Read by scripts/ingest/idb-phelim/import-map-descriptions.mjs; a heading listed here is matched to this map only if the map is in the catalogue. Headings not listed stay unmatched and are reported. w59-catalogue, 18 Dec 2026, against the document as last edited 17 Dec 2026.",
+ "status": "AWAITING PHELIM BIRCH'S CONFIRMATION (owner, 18 Dec 2026): these matches were made by hand, so their texts stay off the site until Phelim confirms them by email. While apply is false the importer leaves every heading listed here out and lists it as awaiting confirmation. To switch them on once he confirms: set apply to true, run the map-descriptions import again (intake run idb-phelim --step map-descriptions, or import-map-descriptions.mjs --docx <export> --write) and rebuild the catalogue.",
+ "apply": false,
  "matches": [
   {
    "row": "1:1,000,000 Northern Ireland",
