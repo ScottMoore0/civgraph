@@ -14,6 +14,7 @@ export default definePlugin({
     { id: 'irish-parliament-articles', title: 'Journal articles on the Parliament of Ireland, the Chief Secretaries and the Irish peerage (Irish Historical Studies, Parliamentary History, English Historical Review, County Louth Archaeological Journal and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, seats, offices, dates and poll figures only, each cited to its page and DOI; no text is copied (owner approval 3 Dec 2026).' },
     { id: 'journal-articles-offices', title: 'Journal articles on Irish offices and parties (the Irish political data yearbooks of Irish Political Studies, 1988-2020; Irish Historical Studies and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, offices, parties and dates only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 4 Dec 2026; the stage-5 articles on the go the owner gave on 12 Dec 2026).' },
     { id: 'journal-articles-persons', title: 'Journal articles on Irish elections, parliaments and offices (Irish Historical Studies, Parliamentary History, Irish Political Studies, the County Louth Archaeological Journal, Clogher Record and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; dates of birth and death, short occupations and office names, peerages and Privy Council swearings of persons Civgraph holds, each cited to its author, title, journal, volume, issue, year, page and DOI; no text is copied (the owner gave the go on 12 Dec 2026, re-using the journal extraction approved 3-5 Dec 2026).' },
+    { id: 'academic-works-w58', title: 'Academic works on Irish elections, parties and offices read by stream w58-academic (How Ireland Voted 2002, 2007, 2011 and 2016; the Irish political data yearbooks of Irish Political Studies; journal articles)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, occupations as the work prints them, offices, dates and figures only, each cited to its work and page; no text is copied (owner decisions of 18 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -38,6 +39,8 @@ export default definePlugin({
     journalPartiesReport: { env: 'CIVGRAPH_JOURNAL_PARTIES_REPORT', description: 'where every party fact and what became of it, and the conflicts for the owner, are written' },
     irishParliamentLinks: { env: 'CIVGRAPH_IRISH_PARLIAMENT_LINKS', description: 'the person links of the Irish Parliament import (links.csv in its report)' },
     journalPersonFactsReport: { env: 'CIVGRAPH_JOURNAL_PERSON_FACTS_REPORT', description: 'where the verdict on every person fact, the unclear persons and the conflicts are written for review' },
+    academicLedger: { env: 'CIVGRAPH_ACADEMIC_LEDGER', description: 'the ledger of the first 34 academic works (w58-academic-ledger.csv: one row per fact, its work, page and status against Civgraph)' },
+    academicLedgerReport: { env: 'CIVGRAPH_ACADEMIC_LEDGER_REPORT', description: 'where every ledger row the academic-ledger step reads and what became of it is written' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -96,6 +99,13 @@ export default definePlugin({
       title: 'Load the office tenures of the stage-5 journal articles (data/offices/tenures/journal-stage5.json, offices, citations on held tenures)',
       argv: ['python', 'scripts/ingest/facts/import_journal_stage5_offices.py', '--stage5', '{input:journalStage5}', '--catalogue', '{input:irishParliamentCatalogue}',
         '--records', '{input:recordsDb}', '--report', '{input:journalStage5Report}', '--write'],
+    },
+    // The facts of the first 34 academic works (the w58-academic ledger; the owner's decisions of 18 Dec 2026,
+    // w59-academic): the first occupations of TDs from How Ireland Voted 2002-2016. After journal-person-facts,
+    // which writes the same occupations file and keeps rows it did not write.
+    'academic-ledger': {
+      title: 'Load the facts of the w58-academic ledger (reference-occupations.json)',
+      argv: ['python', 'scripts/ingest/facts/import_academic_ledger.py', '--ledger', '{input:academicLedger}', '--report', '{input:academicLedgerReport}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
