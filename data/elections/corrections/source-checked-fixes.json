@@ -85,7 +85,7 @@
     "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only.",
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
-    "w59-corrections-2026-12-18": "Votes, party labels and electorates that two agreeing independent sources confirm (stream w59-corrections; the owner's decision of 18 Dec 2026 extending the standing two-source rule of 3 Dec 2026 to vote figures, party labels and electorates): the 1918 general election in Ireland, held twice (the Dail record from ElectionsIreland.org and the Westminster record), checked against the newspapers of 30 December 1918 to 4 January 1919 (Thomas H. Burn Labour Unionist; Mid Armagh, South Roscommon, East Donegal and East Down votes; the Belfast Labour Representation Committee's four candidates, James Bennett Independent Labour and Michael Carolan Sinn Fein, held as Irish Labour and Independent), Niall Cusack Independent Labour in Belfast South 1997, and the Belfast council electorates of St George's and Shankill, 15 January 1927. Winifred Carney's 1918 vote is held for a page check. Facts and citations only.",
+    "w59-corrections-2026-12-18": "Votes, party labels and electorates that two agreeing independent sources confirm (stream w59-corrections; the owner's decision of 18 Dec 2026 extending the standing two-source rule of 3 Dec 2026 to vote figures, party labels and electorates): the 1918 general election in Ireland, held twice (the Dail record from ElectionsIreland.org and the Westminster record), checked against the newspapers of 30 December 1918 to 4 January 1919 (Thomas H. Burn Labour Unionist; Mid Armagh, South Roscommon, East Donegal and East Down votes; the Belfast Labour Representation Committee's four candidates, James Bennett Independent Labour and Michael Carolan Sinn Fein, held as Irish Labour and Independent), Niall Cusack Independent Labour in Belfast South 1997, and the Belfast council electorates of St George's and Shankill, 15 January 1927. Winifred Carney's 1918 vote is held for a page check. Round 2 (owner approval of 18 Dec 2026): Mark Langhammer's European election label of 1989, the Labour Representation Group (ARK; Elliott & Flackes). Facts and citations only.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -453734,6 +453734,38 @@
           "op": "set",
           "path": "electorateSource",
           "value": "Irish News, 17 January 1927, p. 5; C. J. V. Loughlin, Labour and the Politics of Disloyalty in Belfast, 1921-39 (2018), Table 3.5, p. 81"
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/european-parliament/1989-06-15/northern-ireland.json",
+      "source": {
+        "title": "The 1989 European Election (Labour Representation Group (Mark Langhammer), 3,540)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/fe89.htm",
+        "kind": "results-compilation",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), 1989 European Parliament election, p. 570 (Langhammer, M.F. (LRG) 3,540), and the list of abbreviations (LRG, Labour Representation Group)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Mark Langhammer stood as the Labour Representation Group, not as an unlabelled independent: ARK and Elliott & Flackes (LRG) give the label (owner approval of 18 Dec 2026).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Mark Langhammer",
+          "set": {
+            "Party_Name": "Labour Representation Group",
+            "Party_Colour": "#d9534f"
+          }
         }
       ]
     },
