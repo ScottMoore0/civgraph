@@ -101,10 +101,12 @@ export default definePlugin({
         '--records', '{input:recordsDb}', '--report', '{input:journalStage5Report}', '--write'],
     },
     // The facts of the first 34 academic works (the w58-academic ledger; the owner's decisions of 18 Dec 2026,
-    // w59-academic): the first occupations of TDs from How Ireland Voted 2002-2016. After journal-person-facts,
-    // which writes the same occupations file and keeps rows it did not write.
+    // w59-academic): the first occupations of TDs from How Ireland Voted 2002-2016, and the yearbooks' office
+    // holders (snapshots: in post by, still in post on) with the offices and registered persons they need, and the
+    // tenures two independent sources settle. After journal-person-facts (the same occupations file) and
+    // journal-stage5-offices (it cites on that step's tenures and takes over two of them).
     'academic-ledger': {
-      title: 'Load the facts of the w58-academic ledger (reference-occupations.json)',
+      title: 'Load the facts of the w58-academic ledger (reference-occupations.json, data/offices/tenures/academic-w59.json, offices, non-candidate persons from 905001)',
       argv: ['python', 'scripts/ingest/facts/import_academic_ledger.py', '--ledger', '{input:academicLedger}', '--report', '{input:academicLedgerReport}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,

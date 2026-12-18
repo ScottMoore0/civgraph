@@ -36,3 +36,37 @@ test('a phrase printed over two lines is held whole', () => {
   assert.equal(byFact.get('r01-0039a'), 'Chief executive of Federation of Transport Operators');
   assert.equal(byFact.get('r08-0118a'), 'Pensions consultant and senior account executive');
 });
+
+const tenures = JSON.parse(readFileSync('data/offices/tenures/academic-w59.json', 'utf8')).tenures;
+const stage5 = JSON.parse(readFileSync('data/offices/tenures/journal-stage5.json', 'utf8')).tenures;
+const nonCandidates = JSON.parse(readFileSync('data/elections/persons/non-candidate-persons.json', 'utf8')).persons;
+const factsOf = (t) => t.citations.map((c) => c.fact || '');
+
+test('yearbook tenures: snapshots give in post by, never a start; no stale list or image-check row is used', () => {
+  assert.ok(tenures.length > 400);
+  const used = new Set(tenures.flatMap(factsOf));
+  assert.ok(!used.has('r04-0083'));
+  assert.ok(![...used].some((f) => /^r15-/.test(f) && tenures.some((t) => t.officeId.startsWith('parades-commission') && factsOf(t).includes(f))));
+  for (const t of tenures) {
+    assert.ok(t.citations.length > 0, t.id);
+    assert.ok(!(t.start && t.startBy), t.id);
+  }
+});
+
+test('tenures settled by research cite two independent records beside the work', () => {
+  const settled = tenures.filter((t) => factsOf(t).some((f) => f.startsWith('w59-academic:')));
+  assert.equal(settled.length, 6);
+  for (const t of settled) assert.ok(t.citations.filter((c) => c.kind !== 'academic').length >= 2, t.id);
+  const foster = settled.find((t) => t.personId === '57642' && t.officeId === 'ni-executive-minister-enterprise-trade-and-investment');
+  assert.deepEqual([foster.start, foster.end], ['2008-06-09', '2011-05-16']);
+  const mallon = settled.find((t) => t.personId === '54816');
+  assert.deepEqual([mallon.start, mallon.end], ['1999-11-29', '2001-07-01']);
+  assert.ok(!stage5.some((t) => t.id === 'ni-deputy-first-minister:54816:by-2001'), 'the stage-5 tenure is taken over');
+});
+
+test('persons registered by this step are in its block and each holds a tenure', () => {
+  const mine = nonCandidates.filter((p) => +p.personId >= 905001 && +p.personId <= 905999);
+  assert.equal(mine.length, 71);
+  const holders = new Set(tenures.map((t) => t.personId));
+  for (const p of mine) assert.ok(holders.has(p.personId), p.displayName);
+});
