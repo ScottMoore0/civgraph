@@ -230,12 +230,15 @@ export function formatSpan(start, end, { startBy = null, stillInPostOn = null } 
  *   personIds   Set of person ids in data/elections/persons/person_registry.json
  *   candidateOfficialIds  Map official id -> candidate person id (registered people must not share one)
  *   partyIds    Set of party_registry.json ids
+ *   siteParties Set of the ids of the parties the site has of its own (the party resolver's, which
+ *               include the parties of the results that party_registry.json lacks); a party-strength
+ *               row may name one of these (the Workers and Unemployed Action Group, 18 Dec 2026)
  *   electionKeys  Set of "<body>__<date>" keys under data/elections-source
  *   bodySlugs   Set of elections bodies (the directories of data/elections-source/data/elections)
  *   councilIds  Set of data/registries/councils.json ids
  * Returns a list of error strings; empty means valid.
  * @param {FactsModel} model
- * @param {{ personIds?: Set<string>, candidateOfficialIds?: Map<string, string>, partyIds?: Set<string>, electionKeys?: Set<string>, bodySlugs?: Set<string>, councilIds?: Set<string> }} [refs]
+ * @param {{ personIds?: Set<string>, candidateOfficialIds?: Map<string, string>, partyIds?: Set<string>, siteParties?: Set<string>, electionKeys?: Set<string>, bodySlugs?: Set<string>, councilIds?: Set<string> }} [refs]
  * @returns {string[]}
  */
 export function checkFactsModel(model, refs = {}) {
@@ -351,7 +354,7 @@ export function checkFactsModel(model, refs = {}) {
     if (s.council && s.area) err(`${what}: both a council and an area`);
     if (precisionOf(s.date) !== s.precision) err(`${what}: date ${s.date} recorded as ${s.precision}`);
     for (const row of s.seats || []) {
-      if (row.partyId && !knownParty(row.partyId)) err(`${what}: unknown party ${row.partyId}`);
+      if (row.partyId && !knownParty(row.partyId) && !refs.siteParties?.has(row.partyId)) err(`${what}: unknown party ${row.partyId}`);
       if (row.partyId && row.kind !== 'party') err(`${what}: ${row.printedAs} is ${row.kind} but names a party`);
     }
     const held = (s.seats || []).reduce((n, row) => n + row.seats, 0) + (s.vacant || 0);

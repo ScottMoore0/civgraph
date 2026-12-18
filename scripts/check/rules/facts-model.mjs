@@ -18,6 +18,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { checkFactsModel, loadFactsModel, schemaErrors } from '../../lib/facts-model.mjs';
 import { PARTY_INTERNAL_SLUG } from '../../lib/election-names.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 
 const ROOT = process.cwd();
 const readJson = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -32,6 +34,10 @@ for (const e of registry.entities) {
   for (const o of e.officialPersonIds || []) candidateOfficialIds.set(o, String(e.personId));
 }
 const partyIds = new Set(readJson('data/elections/parties/party_registry.json').entities.map((/** @type {{ id: string }} */ e) => e.id));
+// The parties the site has of its own: each party-ids.json id the party resolver names (not folded into another).
+const siteResolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties', { root: ROOT }))));
+const siteParties = new Set(/** @type {{ party_ids: Array<{ party_id: string }> }} */ (readJson('data/elections-source/data/party-ids.json')).party_ids
+  .map((p) => p.party_id.replace(/^party:/, '')).filter((id) => siteResolver.nameOf(id) !== null));
 const electionKeys = new Set();
 const bodySlugs = new Set();
 const ELECTIONS = path.join(ROOT, 'data/elections-source/data/elections');
@@ -46,7 +52,7 @@ const councilIds = new Set(readJson('data/registries/councils.json').councils.ma
 
 const errors = [
   ...(await schemaErrors(model, ROOT)),
-  ...checkFactsModel(model, { personIds, candidateOfficialIds, partyIds, electionKeys, bodySlugs, councilIds }),
+  ...checkFactsModel(model, { personIds, candidateOfficialIds, partyIds, siteParties, electionKeys, bodySlugs, councilIds }),
 ];
 
 const registered = new Set(registry.entities.filter((e) => e.keyedBy === 'registered').map((e) => String(e.personId)));

@@ -12,7 +12,7 @@ import slice from './party-strength.mjs';
  *   id: string, body: string, council?: string, area?: string, areaName?: string, date: string, precision: 'year' | 'month' | 'day',
  *   total: number, vacant?: number, basis?: string, note?: string, seats: PartyStrengthRow[], citations: PartyStrengthCitation[],
  * }} PartyStrength
- * @typedef {{ id: string, name: string, shortName?: string, aliases: string[] }} PartyStrengthParty
+ * @typedef {{ id: string, name: string, siteName: string, shortName?: string, aliases: string[] }} PartyStrengthParty  name: the registry's; siteName: the name the site shows it by
  */
 
 /** The checked states of the parties, each with its body (or council, or area), date, rows and citations. @type {PartyStrength[]} */

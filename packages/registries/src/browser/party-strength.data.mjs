@@ -228,6 +228,7 @@ export default {
     {
      "printedAs": "Workers and Unemployed Action Group",
      "kind": "party",
+     "partyId": "workers-and-unemployed-action-group",
      "seats": 1
     },
     {
@@ -308,6 +309,7 @@ export default {
     {
      "printedAs": "Workers and Unemployed Action",
      "kind": "party",
+     "partyId": "workers-and-unemployed-action-group",
      "seats": 1
     }
    ],
@@ -4416,6 +4418,7 @@ export default {
     {
      "printedAs": "Workers and Unemployed Action Group",
      "kind": "party",
+     "partyId": "workers-and-unemployed-action-group",
      "seats": 0
     },
     {
@@ -4496,6 +4499,7 @@ export default {
   {
    "id": "alliance",
    "name": "Alliance Party of Northern Ireland",
+   "siteName": "Alliance Party of Northern Ireland",
    "shortName": "Alliance",
    "aliases": [
     "Alliance"
@@ -4504,6 +4508,7 @@ export default {
   {
    "id": "aontu",
    "name": "Aontú",
+   "siteName": "Aontú",
    "shortName": "Aontú",
    "aliases": [
     "Aontú"
@@ -4512,6 +4517,7 @@ export default {
   {
    "id": "dup",
    "name": "Democratic Unionist Party",
+   "siteName": "Democratic Unionist Party",
    "shortName": "DUP",
    "aliases": [
     "DUP"
@@ -4520,6 +4526,7 @@ export default {
   {
    "id": "fianna-fail",
    "name": "Fianna Fáil",
+   "siteName": "Fianna Fáil",
    "shortName": "Fianna Fáil",
    "aliases": [
     "Fianna Fáil"
@@ -4528,6 +4535,7 @@ export default {
   {
    "id": "fine-gael",
    "name": "Fine Gael",
+   "siteName": "Fine Gael",
    "shortName": "Fine Gael",
    "aliases": [
     "Fine Gael"
@@ -4536,6 +4544,7 @@ export default {
   {
    "id": "green-ie",
    "name": "Green Party / Comhaontas Glas",
+   "siteName": "Green",
    "shortName": "Green (IE)",
    "aliases": [
     "Green"
@@ -4544,6 +4553,7 @@ export default {
   {
    "id": "green-party-ni",
    "name": "Green Party (Northern Ireland)",
+   "siteName": "Green",
    "shortName": "Green (NI)",
    "aliases": [
     "Green",
@@ -4553,6 +4563,7 @@ export default {
   {
    "id": "independents-4-change",
    "name": "Independents 4 Change",
+   "siteName": "Independents 4 Change",
    "shortName": "Independents 4 Change",
    "aliases": [
     "Independents 4 Change"
@@ -4561,6 +4572,7 @@ export default {
   {
    "id": "labour-party-ireland",
    "name": "Labour Party (Ireland)",
+   "siteName": "Irish Labour",
    "shortName": "Labour Party (Ireland)",
    "aliases": [
     "Labour Party (Ireland)"
@@ -4569,6 +4581,7 @@ export default {
   {
    "id": "ni21",
    "name": "NI21",
+   "siteName": "NI21",
    "shortName": "NI21",
    "aliases": [
     "NI21"
@@ -4577,6 +4590,7 @@ export default {
   {
    "id": "pbp",
    "name": "People Before Profit",
+   "siteName": "People Before Profit",
    "shortName": "PBP",
    "aliases": [
     "PBP"
@@ -4585,6 +4599,7 @@ export default {
   {
    "id": "progressive-democrats",
    "name": "Progressive Democrats",
+   "siteName": "Progressive Democrats",
    "shortName": "Progressive Democrats",
    "aliases": [
     "Progressive Democrats"
@@ -4593,6 +4608,7 @@ export default {
   {
    "id": "right-to-change",
    "name": "Right to Change",
+   "siteName": "Right to Change",
    "shortName": "Right to Change",
    "aliases": [
     "Right to Change"
@@ -4601,6 +4617,7 @@ export default {
   {
    "id": "sdlp",
    "name": "Social Democratic and Labour Party",
+   "siteName": "Social Democratic and Labour Party",
    "shortName": "SDLP",
    "aliases": [
     "SDLP"
@@ -4609,6 +4626,7 @@ export default {
   {
    "id": "sinn-fein",
    "name": "Sinn Féin",
+   "siteName": "Sinn Féin",
    "shortName": "Sinn Féin",
    "aliases": [
     "Sinn Féin",
@@ -4619,6 +4637,7 @@ export default {
   {
    "id": "social-democrats",
    "name": "Social Democrats",
+   "siteName": "Social Democrats",
    "shortName": "Social Democrats",
    "aliases": [
     "Social Democrats"
@@ -4627,6 +4646,7 @@ export default {
   {
    "id": "socialist-party",
    "name": "Socialist Party",
+   "siteName": "Socialist Party",
    "shortName": "Socialist Party",
    "aliases": [
     "Socialist Party"
@@ -4635,6 +4655,7 @@ export default {
   {
    "id": "solidarity-pbp",
    "name": "Solidarity–People Before Profit",
+   "siteName": "Solidarity–People Before Profit",
    "shortName": "Solidarity-PBP",
    "aliases": [
     "Solidarity-PBP"
@@ -4643,6 +4664,7 @@ export default {
   {
    "id": "tuv",
    "name": "Traditional Unionist Voice",
+   "siteName": "Traditional Unionist Voice",
    "shortName": "TUV",
    "aliases": [
     "TUV"
@@ -4651,6 +4673,7 @@ export default {
   {
    "id": "ukip",
    "name": "UKIP",
+   "siteName": "UKIP",
    "shortName": "UKIP",
    "aliases": [
     "UKIP"
@@ -4659,10 +4682,17 @@ export default {
   {
    "id": "uup",
    "name": "Ulster Unionist Party",
+   "siteName": "Ulster Unionist Party",
    "shortName": "UUP",
    "aliases": [
     "UUP"
    ]
+  },
+  {
+   "id": "workers-and-unemployed-action-group",
+   "name": "Workers and Unemployed Action Group",
+   "siteName": "Workers and Unemployed Action Group",
+   "aliases": []
   }
  ]
 };

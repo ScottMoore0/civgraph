@@ -56,13 +56,14 @@ export function strengthOf(snapshots, page) {
 const KIND_ORDER = { party: 0, independents: 1, others: 2 };
 
 /**
- * A party id's name on the site: the party registry's display name (owner, 18 Dec 2026: Civgraph's
- * own party names, "Fianna Fáil", never a source's spelling), or null for a party the slice lacks.
+ * A party id's name on the site (owner, 18 Dec 2026: Civgraph's own party names, "Fianna Fáil", never
+ * a source's spelling): the party resolver's, as the results and the council control tables show it
+ * (packages/registries/src/party-strength.mjs, sitePartyName), or null for a party the slice lacks.
  * @param {readonly PartyStrengthParty[]} parties
  * @returns {(partyId: string | null | undefined) => string | null}
  */
 export function strengthNames(parties) {
-  const byId = new Map(parties.map((p) => [p.id, p.name]));
+  const byId = new Map(parties.map((p) => [p.id, p.siteName]));
   return (partyId) => (partyId ? byId.get(partyId) || null : null);
 }
 

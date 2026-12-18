@@ -57,6 +57,9 @@ test.describe('Civgraph Elections: party strength between elections', () => {
       await expect(first.locator('tbody tr').first().locator('th')).toHaveText('Fianna Fáil');
       for (const cells of await section.locator('table.el-strength__table').allTextContents()) expect(cells).not.toMatch(/Fianna Fail\b/);
       await expect(tables.nth(1).locator('[data-strength-printed]')).toContainText('“Fianna Fail” for Fianna Fáil');
+      // The 2017 table prints "Workers and Unemployed Action": the site's party, linked to its page.
+      await expect(tables.nth(4).locator('a.el-party-link[href="/browse/parties/workers-and-unemployed-action-group"]')).toHaveText('Workers and Unemployed Action Group');
+      await expect(tables.nth(4).locator('[data-strength-printed]')).toContainText('“Workers and Unemployed Action” for Workers and Unemployed Action Group');
       // Labour's page is found by the party's registry name (its page is irish-labour).
       await expect(section.locator('a.el-party-link[href="/browse/parties/irish-labour"]').first()).toBeVisible();
       // Two tables to a row on a phone, more at a desktop width.

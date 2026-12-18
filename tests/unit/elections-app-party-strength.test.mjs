@@ -7,14 +7,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { browserPartyStrength } from '@civgraph/registries/party-strength.mjs';
+import { browserPartyStrength, sitePartyName } from '@civgraph/registries/party-strength.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { strengthParties, strengthSnapshots } from '../../site/pkg/registries/src/browser/party-strength-facts.mjs';
 import { STRENGTH_TEXT, citationPlace, strengthNames, strengthOf, strengthSlugs, strengthTable } from '../../site/apps/elections/lib/party-strength.js';
 import { partyStrengthHtml } from '../../site/apps/elections/views/party-strength.js';
 
 const facts = JSON.parse(readFileSync(new URL('../../data/elections/parties/party-strength.json', import.meta.url), 'utf8'));
 const registry = JSON.parse(readFileSync(new URL('../../data/elections/parties/party_registry.json', import.meta.url), 'utf8'));
-const registryName = new Map(registry.entities.map((/** @type {{ id: string, name: string }} */ e) => [e.id, e.name]));
+// The site's party resolver: the one name every place a party is counted shows it by.
+const site = createPartyResolver(loadRegistry('parties'));
 const nameOf = strengthNames(strengthParties);
 const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
 const byId = (/** @type {string} */ id) => {
@@ -41,12 +44,19 @@ test('the slice: every snapshot of the facts file, without the working, and the 
       seats: [{ printedAs: 'UUP', kind: 'party', partyId: 'uup', seats: 2, fact: 'x#1' }], check: { against: ['wikipedia'], how: 'the same seats on the date' },
       citations: [{ kind: 'academic', title: 'An article', page: '3', url: 'https://doi.org/10.1/x', note: 'Table 1' }] }] },
     [{ id: 'uup', name: 'Ulster Unionist Party', shortName: 'UUP', aliases: ['UUP', { string: 'Shopkeeper, Ulster Unionist', corrupted: true }, { string: 'Official Unionist' }] }, { id: 'dup', name: 'DUP' }],
-    [{ body: 'northern-ireland', name: 'Northern Ireland' }, { name: 'Ireland' }]);
+    [{ body: 'northern-ireland', name: 'Northern Ireland' }, { name: 'Ireland' }],
+    { resolve: (label) => ({ id: label === 'Official Unionist' ? 'uup' : label }), nameOf: (id) => (id === 'uup' ? 'Ulster Unionists' : null) });
   assert.deepEqual(view, {
     snapshots: [{ id: 'b:northern-ireland:2002-12-31', body: 'b', area: 'northern-ireland', areaName: 'Northern Ireland', date: '2002-12-31', precision: 'day', total: 2,
       seats: [{ printedAs: 'UUP', kind: 'party', partyId: 'uup', seats: 2 }], citations: [{ title: 'An article', page: '3', url: 'https://doi.org/10.1/x', note: 'Table 1' }] }],
-    parties: [{ id: 'uup', name: 'Ulster Unionist Party', shortName: 'UUP', aliases: ['UUP', 'Official Unionist'] }],
+    parties: [{ id: 'uup', name: 'Ulster Unionist Party', siteName: 'Ulster Unionists', shortName: 'UUP', aliases: ['UUP', 'Official Unionist'] }],
   });
+  // The site's name: the party's own, else by its registry names and aliases (labour-party-ireland is
+  // Irish Labour on the site), else none; a party only the results have (WUAG) by its id.
+  assert.equal(sitePartyName(site, 'fianna-fail', undefined), 'Fianna Fáil');
+  assert.equal(sitePartyName(site, 'labour-party-ireland', registry.entities.find((/** @type {{ id: string }} */ e) => e.id === 'labour-party-ireland')), 'Irish Labour');
+  assert.equal(sitePartyName(site, 'workers-and-unemployed-action-group', undefined), 'Workers and Unemployed Action Group');
+  assert.equal(sitePartyName(site, 'no-such-party', { id: 'no-such-party', name: 'No Such Party' }), null);
 });
 
 test('which snapshots a page shows: the body\'s own on its page, a council\'s on its control page (owner\'s decisions 2-4)', () => {
@@ -116,25 +126,38 @@ test('a party\'s Browse page: by its id where that is a page, else by its regist
   assert.equal(strengthSlugs(strengthParties, {})('fianna-fail'), null);
 });
 
-// The groupings the tables print that the party registry has no entry for: they keep the
-// source's wording (and no link). Adding one to the registry fails this test until it is mapped.
-const UNREGISTERED = ['Human Dignity Alliance', 'United Left', 'Workers and Unemployed Action', 'Workers and Unemployed Action Group'];
+// The groupings the tables print that the site has no party for: they keep the source's wording
+// (and no link). Giving one a party on the site fails this test until the importer maps it.
+const UNREGISTERED = ['Human Dignity Alliance', 'United Left'];
+// Of those, the ones the site has a party of the same name for, left unmapped until the owner
+// decides (18 Dec 2026): United Left (its Browse page is from the 2014 local elections).
+const HELD = ['United Left'];
+// Each party the tables name, by the name the site shows it by (the results, the council control
+// tables, its Browse page): the owner's decision of 18 Dec 2026, Fianna Fáil with its accent.
+const SITE_NAMES = {
+  'alliance': 'Alliance Party of Northern Ireland', 'aontu': 'Aontú', 'dup': 'Democratic Unionist Party', 'fianna-fail': 'Fianna Fáil',
+  'fine-gael': 'Fine Gael', 'green-ie': 'Green', 'green-party-ni': 'Green', 'independents-4-change': 'Independents 4 Change',
+  'labour-party-ireland': 'Irish Labour', 'ni21': 'NI21', 'pbp': 'People Before Profit', 'progressive-democrats': 'Progressive Democrats',
+  'right-to-change': 'Right to Change', 'sdlp': 'Social Democratic and Labour Party', 'sinn-fein': 'Sinn Féin', 'social-democrats': 'Social Democrats',
+  'socialist-party': 'Socialist Party', 'solidarity-pbp': 'Solidarity–People Before Profit', 'tuv': 'Traditional Unionist Voice', 'ukip': 'UKIP',
+  'uup': 'Ulster Unionist Party', 'workers-and-unemployed-action-group': 'Workers and Unemployed Action Group',
+};
 
-test('every party in the 81 tables is named as the party registry names it, never a source\'s spelling (owner, 18 Dec 2026)', () => {
+test('every party in the 81 tables is named as the site names it, never a source\'s spelling (owner, 18 Dec 2026)', () => {
   const slugOf = () => null;
   const tables = strengthSnapshots.map((s) => strengthTable(s, slugOf, nameOf));
   assert.equal(tables.length, 81);
-  const folded = (/** @type {string} */ x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const registryLabels = new Set(registry.entities.flatMap((/** @type {{ name: string, aliases?: unknown[] }} */ e) => [e.name, ...(e.aliases || []).map((a) => (typeof a === 'string' ? a : /** @type {{ string?: string }} */ (a)?.string || ''))]).filter(Boolean).map(folded));
+  const entities = new Map(registry.entities.map((/** @type {{ id: string }} */ e) => [e.id, e]));
+  assert.deepEqual(strengthParties.map((p) => p.id), Object.keys(SITE_NAMES));
   const unregistered = new Set();
   for (const t of tables) {
     for (const r of t.rows) {
       if (r.kind !== 'party') continue;
       if (r.partyId) {
-        assert.ok(registryName.has(r.partyId), `${t.id}: ${r.partyId} is not in the party registry`);
-        assert.equal(r.label, registryName.get(r.partyId), `${t.id}: ${r.printedAs} shows as "${r.label}"`);
+        assert.equal(r.label, SITE_NAMES[/** @type {keyof typeof SITE_NAMES} */ (r.partyId)], `${t.id}: ${r.printedAs} shows as "${r.label}"`);
+        assert.equal(r.label, sitePartyName(site, r.partyId, entities.get(r.partyId)), `${t.id}: ${r.partyId}`);
       } else {
-        assert.ok(!registryLabels.has(folded(r.label)), `${t.id}: "${r.label}" is a registry party's name but has no party id`);
+        if (!HELD.includes(r.label)) assert.equal(site.nameOf(site.resolve(r.label).id), null, `${t.id}: "${r.label}" is a party on the site but has no party id`);
         unregistered.add(r.label);
       }
     }
@@ -162,6 +185,12 @@ test('every party in the 81 tables is named as the party registry names it, neve
   const ff = tables.filter((t) => t.rows.some((r) => r.printedAs === 'Fianna Fail'));
   assert.equal(ff.length, 6);
   for (const t of ff) assert.ok(t.rows.some((r) => r.label === 'Fianna Fáil') && t.printed?.includes('“Fianna Fail” for Fianna Fáil'), t.id);
+  // The Workers and Unemployed Action Group, printed in full in 2013 and without "Group" in 2017: the site's party, linked.
+  const wuag = tables.flatMap((t) => t.rows.filter((r) => r.partyId === 'workers-and-unemployed-action-group').map((r) => ({ t, r })));
+  assert.deepEqual(wuag.map(({ t }) => t.id), ['dail-eireann:2013-12-31', 'dail-eireann:2017-12-31', 'seanad-eireann:2013-12-31']);
+  assert.ok(wuag.every(({ r }) => r.label === 'Workers and Unemployed Action Group'));
+  assert.match(wuag[1]?.t.printed || '', /“Workers and Unemployed Action” for Workers and Unemployed Action Group/);
+  assert.equal(strengthSlugs(strengthParties, { 'workers and unemployed action group': 'workers-and-unemployed-action-group' })('workers-and-unemployed-action-group'), 'workers-and-unemployed-action-group');
 });
 
 test('every word of the tables is keyed for translation (R10)', () => {

@@ -74,6 +74,7 @@ import { browserJurisdictions } from '../jurisdictions.mjs';
 import { browserProviders } from '../providers.mjs';
 import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
 import { browserPartyStrength } from '../party-strength.mjs';
+import { createPartyResolver } from '../party-resolver.mjs';
 
 /** @typedef {import('../statuses.mjs').StatusMachineFields} StatusMachineFields */
 
@@ -191,7 +192,8 @@ export function browserSlices(root = REPO_ROOT) {
     'party-strength.json': browserPartyStrength(
       JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party-strength.json'), 'utf8')),
       /** @type {{ entities?: import('../party-strength.mjs').RegistryParty[] }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party_registry.json'), 'utf8'))).entities || [],
-      loadRegistry('jurisdictions', { root }).jurisdictions)
+      loadRegistry('jurisdictions', { root }).jurisdictions,
+      createPartyResolver(/** @type {import('../party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties))))
   };
 }
 

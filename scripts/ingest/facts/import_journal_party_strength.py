@@ -95,7 +95,9 @@ PARTIES = {
     'social democrats': 'social-democrats', 'right to change': 'right-to-change', 'aontu': 'aontu',
     'dup': 'dup', 'uup': 'uup', 'sdlp': 'sdlp', 'alliance': 'alliance', 'apni': 'alliance', 'tuv': 'tuv',
     'pup': 'pup', 'ukup': 'ukup', 'ni21': 'ni21', 'ukip': 'ukip',
-    'workers and unemployed action group': None, 'wuag': None, 'workers and unemployed action': None,
+    # The registry's party (its Browse page; label-folds.json folds the shorter printing into it).
+    'workers and unemployed action group': 'workers-and-unemployed-action-group', 'wuag': 'workers-and-unemployed-action-group',
+    'workers and unemployed action': 'workers-and-unemployed-action-group',
     'united left': None, 'human dignity alliance': None,
     'renua ireland': 'renua', 'stop the water tax - socialist party': 'socialist-party',
     'anti austerity alliance': 'anti-austerity-alliance', 'people before profit alliance': 'pbp',
