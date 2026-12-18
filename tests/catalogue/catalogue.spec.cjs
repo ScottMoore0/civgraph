@@ -142,7 +142,8 @@ test('C03b a 3D map tilts the view where the reader is, its Zoom button tilts it
   const camera = () => page.evaluate(() => { const { map } = window.__civgraphTest2.app.mapController; const c = map.getCenter(); return { lng: c.lng, zoom: map.getZoom(), pitch: map.getPitch(), moving: map.isMoving() }; });
   const pitch = async () => { const c = await camera(); return c.moving ? -1 : Math.round(c.pitch); };
   const jump = (zoom) => page.evaluate((z) => window.__civgraphTest2.app.mapController.map.jumpTo({ center: [-5.9275, 54.609], zoom: z, pitch: 0, bearing: 0 }), zoom);
-  await open(page, 'cat=places');
+  // 3D Scans (LiDAR) lists under Scanned (the section id historic) since Surfaces & Scans moved there (18 Dec 2026).
+  await open(page, 'cat=historic');
   const r = row(page, 'lidar-point-clouds');
   const more = r.locator('[data-cn-more]');
   if (await more.count()) await more.click();
