@@ -11,7 +11,7 @@ import { MODE_LABELS } from './palette.mjs';
 import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
 import { numericColour as sharedNumericColour } from '../views/election-renderer.mjs';
 import { siteNumber } from '../../../core/src/format.js';
-import { partyStripGroup } from '../views/party-strip-view.mjs';
+import { partyStripGroup, stripChipColour } from '../views/party-strip-view.mjs';
 import { buildPartySummary, NO_LABEL } from '../../../core/src/election-domain.mjs';
 import { normalizeName } from './result-match.mjs';
 import { escapeHtml } from './pane-format.mjs';
@@ -138,9 +138,35 @@ export class LegendMethods {
     if (!this.activeEntry || !this.activeBundle) return null;
     // An election coloured by candidate (a presidential election's areas) has no seats to count.
     const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
-    // A party's chip takes the colour its areas are drawn in, where the legend counted it.
+    // A party's chip is drawn as the map draws the party (owner, 18 Dec 2026: the NI 2023 strip
+    // showed every party but two in grey): in its areas' colour where the legend counted it,
+    // else in its seat dots' colour (an elected candidate's colour, seat-circle-methods.js). The
+    // legend and the dots know a party by its label ("DUP"), the seat summary by its name in the
+    // records ("Democratic Unionist Party") with its labels: stripChipColour tries each.
     const drawn = new Map((legend?.items || []).map((item) => [normalizeName(item.party || ''), item.colour]));
-    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party, drawn.get(normalizeName(party))) });
+    /** @type {Map<string, string>} */
+    const dots = new Map();
+    for (const result of this.currentResults()) {
+      for (const candidate of result.candidates || []) {
+        if (!candidate.elected || !candidate.party) continue;
+        const colour = this.mainPanePartyColour(candidate.party, candidate.colour);
+        for (const name of [candidate.party, candidate.partyName]) {
+          const key = normalizeName(name || '');
+          if (key && !dots.has(key)) dots.set(key, colour);
+        }
+      }
+    }
+    return partyStripGroup({
+      seatRows,
+      legend,
+      label,
+      describe: (party, row) => this.partyStripDescribe(party, stripChipColour(
+        [(name) => drawn.get(normalizeName(name)), (name) => dots.get(normalizeName(name))],
+        party,
+        row,
+        (name, explicit) => this.mainPanePartyColour(name, explicit)
+      ))
+    });
   }
 
   /**

@@ -72,19 +72,35 @@ export function groupElectionSources(sources) {
 }
 
 /**
+ * How many entries sourceListHtml lists for these citations (an election's pages of one work are one).
+ * @param {readonly PaneCitation[] | null | undefined} citations
+ * @param {{ scope?: 'contest' | 'election' }} [options]
+ */
+export function sourceListCount(citations, { scope = 'contest' } = {}) {
+  const named = (citations || []).filter((c) => c && (c.title || c.publisher || c.url || c.host));
+  return (scope === 'election' ? groupElectionSources(named) : named).length;
+}
+
+/**
  * Every source, or nothing when there are none. A contest's are its citations; an election's
  * are the distinct sources its contests cite.
  * @param {readonly PaneCitation[] | null | undefined} citations
- * @param {{ scope?: 'contest' | 'election' }} [options]
+ * `open`: the list itself under its heading, for a disclosure that is already closed (the pane's
+ * sources line, contest-aside.mjs), not one more closed line inside it.
+ * @param {{ scope?: 'contest' | 'election', open?: boolean }} [options]
  * @returns {string}
  */
-export function sourceListHtml(citations, { scope = 'contest' } = {}) {
+export function sourceListHtml(citations, { scope = 'contest', open = false } = {}) {
   const named = (citations || []).filter((c) => c && (c.title || c.publisher || c.url || c.host));
   const list = scope === 'election' ? groupElectionSources(named) : named;
   if (!list.length) return '';
   const heading = scope === 'election'
     ? `Sources for this election (${list.length})`
     : `All sources (${list.length})`;
+  if (open) {
+    return `<div class="test2-election-sources test2-election-sources--open"><p class="test2-election-sources__heading">${escapeHtml(heading)}</p>`
+      + `<ol class="test2-election-sources__list">${list.map(sourceItemHtml).join('')}</ol></div>`;
+  }
   // Closed, one line under the figures, as the map display's controls are: the results table
   // fills the pane and scrolls, and an open list below it took its height.
   return `<details class="test2-election-sources"><summary class="test2-election-sources__heading">${escapeHtml(heading)}</summary>`

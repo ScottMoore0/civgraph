@@ -7,12 +7,14 @@
  */
 import { normalizeName, resultKeys } from './result-match.mjs';
 import { fetchCitations } from './transport.mjs';
-import { sourceListHtml } from './source-list.mjs';
+import { sourceListCount, sourceListHtml } from './source-list.mjs';
+import { contestAsideSummary, contestSourceCount } from './contest-aside.mjs';
 import { LOCAL_MODE, normalizePanelView as modelNormalizePanelView, OVERLAY_MODE, PANE_SIZE, paneSizeAfter, selectedResultKey, storedPaneSize } from './panel-model.mjs';
 import { withMethods } from './manager-this.mjs';
 import { escapeHtml, formatElectionDate, formatFixedPercent, formatNumber, formatPercent, shortElectionBody } from './pane-format.mjs';
 import { MODE_HINTS, MODE_LABELS } from './palette.mjs';
 import { numberOrZero } from './results-model.mjs';
+import { setHidden } from '../state-helpers.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').ElectionEntry} ElectionEntry */
@@ -46,7 +48,17 @@ export class PaneMethods {
     }
     fetchCitations(key, seq).then((list) => {
       if (!slot.isConnected || this.activeBundle?.key !== key) return;
-      slot.innerHTML = sourceListHtml(/** @type {import('./source-list.mjs').PaneCitation[] | null} */ (list), { scope: selectedResult ? 'contest' : 'election' });
+      const citations = /** @type {import('./source-list.mjs').PaneCitation[] | null} */ (list);
+      const scope = selectedResult ? 'contest' : 'election';
+      // Inside a contest's closed sources line (contest-aside.mjs) the list is open, and the line counts it.
+      const aside = /** @type {HTMLDetailsElement | null} */ (slot.closest('[data-election-aside]'));
+      slot.innerHTML = sourceListHtml(citations, { scope, open: Boolean(aside) });
+      if (!aside) return;
+      const count = contestSourceCount(sourceListCount(citations, { scope }), aside.dataset['sourceNote'] === '1');
+      const noteLabels = (aside.dataset['noteLabels'] || '').split('|').filter(Boolean);
+      const summary = aside.querySelector('[data-election-aside-summary]');
+      if (summary) summary.textContent = contestAsideSummary({ sources: count, noteLabels });
+      setHidden(aside, !count && !noteLabels.length);
     });
   }
 
