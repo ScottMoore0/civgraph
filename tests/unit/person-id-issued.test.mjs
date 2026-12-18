@@ -433,3 +433,29 @@ test('the registry build refuses 43948 and 52824 to the 1920 namesakes, on the c
   assert.match(src, /if hit and k not in by_evidence and hit\[0\] not in seen_pid:\n\s+why = refuse_curated\(hit\[0\], v\)/,
     'the curated name hit asks the guard');
 });
+
+// A Forum list candidate shown to be another man than the person whose number he carried is given a new
+// number above the mark (w58-records, 17 Dec 2026). Those numbers are in the Forum source files and in
+// source-checked-fixes.json, not the registry, so the build counts them too.
+test('the high-water mark counts the person ids of Forum list candidates, in the sources and the fixes', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'person-id-forum-'));
+  try {
+    const forum = join(dir, 'forum.json');
+    writeFileSync(forum, JSON.stringify({ Constituency: { forum: { rows: [{ list_candidates: [{ person_id: 99944 }, { person_id: 900002 }, {}] }] } } }));
+    const fixes = join(dir, 'fixes.json');
+    writeFileSync(fixes, JSON.stringify({ records: [{ operations: [
+      { op: 'set', path: 'Constituency.forum.rows.0.list_candidates.1.person_id', value: 179004 },
+      { op: 'set', path: 'Constituency.countInfo.Total_Poll', value: '999999' },
+    ] }] }));
+    const code = [
+      'import json, runpy',
+      "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+      `print(json.dumps([m['forum_high_water']([${JSON.stringify(forum)}, ${JSON.stringify(join(dir, 'missing.json'))}]), m['forum_high_water']([${JSON.stringify(forum)}], ${JSON.stringify(fixes)}), m['forum_high_water']()]))`,
+    ].join('\n');
+    assert.deepEqual(runPython(t, code), [99944, 179004, 0]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  assert.match(src, /issued = max\(issued, person_id_issued\.forum_high_water\(/);
+});

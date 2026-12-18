@@ -34,6 +34,7 @@ apart, takes its drop id back, and the merge pass merges it again, as at the bui
 import csv
 import itertools
 import os
+import re
 
 # Candidate ids are below the registered non-candidate block (build_person_registry_v2.py).
 NONCANDIDATE_FIRST = 900001
@@ -77,6 +78,79 @@ def issued_high_water(registry_doc, merge_logs=()):
                     if n:
                         hi = max(hi, n)
     return hi
+
+
+def forum_high_water(forum_files=(), fixes_path=None):
+    """The highest candidate person id a Forum list candidate carries (0 when there is none).
+
+    The 1996 Forum lists carry person ids of their own in the source files (list_candidates[].person_id),
+    and source-checked-fixes.json may set one (an op whose path ends in ".person_id"). Those ids are
+    not in the registry, so the registry and the merge logs alone do not count them. A Forum candidate
+    shown to be another man than the person whose number he carried is given a new number above the
+    mark (w58-records, 17 Dec 2026); counting these ids keeps the next re-stamp from issuing it again.
+
+    forum_files: paths of Forum source JSON files; fixes_path: source-checked-fixes.json. Missing
+    files are skipped.
+    """
+    import json
+    hi = 0
+    for path in forum_files or ():
+        if not path or not os.path.exists(path):
+            continue
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        for row in ((doc.get('Constituency') or {}).get('forum') or {}).get('rows') or []:
+            for c in row.get('list_candidates') or []:
+                n = _candidate_id(c.get('person_id'))
+                if n:
+                    hi = max(hi, n)
+    if fixes_path and os.path.exists(fixes_path):
+        with open(fixes_path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        for rec in doc.get('records') or []:
+            for op in rec.get('operations') or []:
+                if str(op.get('path') or '').endswith('.person_id'):
+                    n = _candidate_id(op.get('value'))
+                    if n:
+                        hi = max(hi, n)
+    return hi
+
+
+FORUM_PERSON_PATH = re.compile(r'^Constituency\.forum\.rows\.(\d+)\.list_candidates\.(\d+)\.person_id$')
+
+
+def forum_person_ids(repo):
+    """The person ids the 1996 Forum lists carry once source-checked-fixes.json is applied: a set of ints.
+
+    A Forum list candidate has a person page under the id his row carries, whether or not the registry
+    holds that id (most Forum-only candidates are in no registry group). So a published id a re-stamp
+    takes off the registry still answers while a Forum row carries it: Jack Beattie, 99944, the UUP's
+    Strangford candidate of 1996, once also held the Belfast Central candidacy of 1953, which belongs
+    to Jack Beattie MP (w58-records, owner approval of 17 Dec 2026)."""
+    import glob
+    import json
+    base = os.path.join(repo, 'data', 'elections-source', 'data', 'elections',
+                        'northern-ireland-forum-for-political-dialogue')
+    fixes = {}
+    fixes_path = os.path.join(repo, 'data', 'elections', 'corrections', 'source-checked-fixes.json')
+    if os.path.exists(fixes_path):
+        with open(fixes_path, encoding='utf-8') as fh:
+            for rec in json.load(fh).get('records') or []:
+                for op in rec.get('operations') or []:
+                    m = FORUM_PERSON_PATH.match(str(op.get('path') or ''))
+                    if op.get('op') == 'set' and m:
+                        fixes[(rec.get('sourceFile'), int(m.group(1)), int(m.group(2)))] = op.get('value')
+    out = set()
+    for path in sorted(glob.glob(os.path.join(base, '*', '*.json'))):
+        rel = os.path.relpath(path, repo).replace(os.sep, '/')
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        for r, row in enumerate(((doc.get('Constituency') or {}).get('forum') or {}).get('rows') or []):
+            for c, cand in enumerate(row.get('list_candidates') or []):
+                n = _candidate_id(fixes.get((rel, r, c), cand.get('person_id')))
+                if n:
+                    out.add(n)
+    return out
 
 
 def last_drops(registry_doc, merge_log):

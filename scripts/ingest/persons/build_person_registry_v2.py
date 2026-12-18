@@ -1076,6 +1076,11 @@ def main():
     # put a different person at an address that used to mean someone else.
     issued = person_id_issued.issued_high_water(old_reg, [
         os.path.join(OUT, 'person_id_merges.csv'), os.path.join(OUT, 'person_id_confirmed_merges.csv')])
+    # Forum list candidates carry person ids the registry does not hold (person_id_issued.forum_high_water).
+    issued = max(issued, person_id_issued.forum_high_water(
+        sorted(glob.glob(os.path.join(REPO, 'data', 'elections-source', 'data', 'elections',
+                                      'northern-ireland-forum-for-political-dialogue', '*', '*.json'))),
+        os.path.join(REPO, 'data', 'elections', 'corrections', 'source-checked-fixes.json')))
     next_id = max(next_id, prev_max + 1, issued + 1)
     # A group merged away at the last build takes its drop id back rather than a new one, so a
     # re-stamp with no input change changes nothing (person_id_issued.reclaim_drop).

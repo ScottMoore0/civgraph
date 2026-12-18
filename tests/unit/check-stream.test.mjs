@@ -8,10 +8,11 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { classifyChanges } from '../../scripts/build/rebuild-changed.mjs';
 import { planStreamCheck } from '../../scripts/check/stream.mjs';
-import { candidacyChanges, personIdChanges, touchedElectionKeys } from '../../scripts/check/stream-persons.mjs';
+import { candidacyChanges, forumPersonIds, personIdChanges, touchedElectionKeys } from '../../scripts/check/stream-persons.mjs';
 import { parseStatus, restoreTree, snapshotFile, snapshotTree, treeStatus } from '../../scripts/check/stream-tree.mjs';
 
 const planFor = (/** @type {string[]} */ ...paths) => planStreamCheck(classifyChanges(paths.map((p) => ({ path: p, tracked: true }))));
@@ -60,6 +61,15 @@ test('CS-03 published person ids: a merge redirects, a lost redirect or vanished
   assert.equal(c.minted, 1);
   const gone = personIdChanges(published, { persons: new Set(['100', '101', '102']), merges: published.merges });
   assert.deepEqual(gone.vanished, ['103']);
+  // An id a 1996 Forum row still carries keeps its page outside the registry: not vanished (w58-records, 99944).
+  const paged = personIdChanges(published, { persons: new Set(['100', '101', '102']), merges: published.merges, paged: new Set(['103']) });
+  assert.deepEqual(paged.vanished, []);
+});
+
+test('CS-03b forumPersonIds reads the ids the Forum rows carry once the fixes are applied', () => {
+  const ids = forumPersonIds(fileURLToPath(new URL('../..', import.meta.url)));
+  // 99944 stays the Strangford candidate's; the fixes put 179001 in place of 87988 (William Clements).
+  assert.deepEqual(['99944', '87988', '179001'].map((id) => ids.has(id)), [true, false, true]);
 });
 
 test('CS-04 candidacies compare on election key and candidate name, repeated names as lists', () => {
