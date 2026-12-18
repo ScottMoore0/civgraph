@@ -203,5 +203,15 @@ for (const size of SIZES) {
       await expect(page.locator('footer a[href="/pages/about#licence"]')).toHaveCount(1);
       await noSidewaysScroll(page);
     });
+    test('Status: its address works, hidden from search engines, linked from no menu or footer', async ({ page }) => {
+      const res = await page.goto('/pages/status.html');
+      expect(res.status()).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expect(page.locator('header a[href^="/pages/status"], footer a[href^="/pages/status"]')).toHaveCount(0);
+      for (const url of ['/', '/pages/about.html']) {
+        await page.goto(url);
+        await expect(page.locator('a[href^="/pages/status"]')).toHaveCount(0);
+      }
+    });
   });
 }

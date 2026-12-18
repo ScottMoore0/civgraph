@@ -120,7 +120,8 @@ export const TOP_LEVEL_PAGES = [
   '/qub',
   '/pages/about',
   '/pages/census-explorer',
-  '/pages/status',
+  // Not /pages/status: off the menus and out of search engines since 18 Dec 2026 (owner approval);
+  // its address still works, with a noindex line.
   '/pages/api',
   // Contact (Phelim Birch's text, owner approval 18 Dec 2026).
   '/pages/contact',
