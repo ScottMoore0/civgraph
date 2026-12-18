@@ -633,7 +633,7 @@ export class CatalogueNext {
 
   tabsHtml() {
     const counts = this.tabCounts();
-    // Every width shows the section's one name ("Places", "Historic"; never a shortened form): a
+    // Every width shows the section's one name ("Places", "Scanned"; never a shortened form): a
     // phone puts it under the icon (styles.js).
     /** @param {string} id @param {string} ic @param {string} label @param {number} n */
     const tab = (id, ic, label, n) => `<button type="button" class="catalogue-flat__section-tab cn-tab" data-cn-tab="${id}" aria-current="${String(this.openSection === id)}">${icon(ic, 'catalogue-flat__section-icon')}<span class="cn-tab__label">${label}</span><span class="cn-tab__count">${siteNumber(n)}</span></button>`;

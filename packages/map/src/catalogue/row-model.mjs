@@ -219,7 +219,7 @@ export function rowMapCount(s) {
 
 /**
  * Where a row sits in the catalogue, by the headings /maps shows above it: its section's tab
- * ("Boundaries", "Places", "Historic"), its shelf (a section listed flat shows no shelves), its
+ * ("Boundaries", "Places", "Scanned"), its shelf (a section listed flat shows no shelves), its
  * subject when the shelf heads its rows by subject and the subject is not named as the row is, and
  * the row's own name when the row holds more than one map ("Boundaries › Historic Geographies ›
  * Townlands": Phelim Birch, 20 Nov 2026). A row of one map is named by the map's own name

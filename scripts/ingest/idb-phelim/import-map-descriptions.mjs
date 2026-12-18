@@ -165,7 +165,8 @@ for (const row of rows) {
     const words = row.paragraphs.filter((p) => !isLinkLine(p)).map((p) => plain(p).trim()).filter(Boolean);
     for (const p of row.paragraphs) if (isLinkLine(p)) account.rowLinkLines.push({ row: row.heading, rowId: rm.id, text: plain(p).trim() });
     const before = descriptions.rows[rm.id]?.text || null;
-    const kept = (/** @type {string} */ why) => { if (words.length || before) account.rowTextsKept.push({ row: row.heading, rowId: rm.id, why, document: words }); };
+    const rowId = rm.id;
+    const kept = (/** @type {string} */ why) => { if (words.length || before) account.rowTextsKept.push({ row: row.heading, rowId, why, document: words }); };
     if (heldRow(rm.id)) kept(`row described by ${descriptions.rows[rm.id]?.by}`);
     else if (row.red.length) kept(`red (${row.red.join(', ')})`);
     else if (!words.length) kept('no text under the heading in his document');
