@@ -151,5 +151,24 @@ for (const size of SIZES) {
       await expect(page.locator('main').getByRole('link', { name: 'submitting data/a map to the site' })).toHaveAttribute('href', '/pages/submit');
       await expect(page.locator('main').getByRole('link', { name: 'reporting mistakes' })).toHaveAttribute('href', '/pages/report');
     });
+    test('Home: his text, three buttons, four figures, the byline', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('.hero h1')).toHaveText('Joining up the data on Ireland’s history, geography, politics and demographics.');
+      await expect(page.locator('.hero .lede')).toHaveText('Our site features a vast collection of maps, election and demographic data, profiles for people and political parties, apps for finding information and more. Everything is free to view and download.');
+      await expect(page.locator('.shot-hero figcaption')).toHaveText('A map of Northern Ireland’s 1984 electoral wards, one of over 100 maps our team has custom-made for this site. From here, you can view more information on the wards and how their boundaries were drawn, see changes made from earlier/later boundaries or overlay any other map from our collection.');
+      await expect(page.locator('.stats .stat__l')).toHaveText(['maps', 'statistical tables', 'elections & referendums', 'election candidates']);
+      expect(await page.locator('.stats .stat__n').evaluateAll((els) => els.map((el) => el.getAttribute('data-stat')))).toEqual(['publicMaps', 'statistics', 'elections', 'people']);
+      const main = page.locator('main');
+      await expect(main.locator('h2')).toHaveText(['Why Civgraph exists']);
+      await expect(main).toContainText('Site founder and owner Scott Moore has been posting maps and graphics to Twitter for years');
+      await expect(main).toContainText('Civgraph exists as a solution to these issues, and is firmly a cross-border project.');
+      await expect(main.getByRole('link', { name: 'Our about page' })).toHaveAttribute('href', '/pages/about');
+      await expect(main.locator('.byline')).toHaveText('(Written by Phelim Birch, based on a May 2025 blog post by Scott Moore)');
+      await expect(main.locator('.byline a')).toHaveAttribute('href', 'https://scottmoore.xyz/p/ive-made-100-historic-ni-maps-available');
+      await main.locator('.byline').scrollIntoViewIfNeeded();
+      await expect(main.locator('.byline')).toBeVisible();
+      for (const gone of ['Start anywhere', 'Where it comes from', 'Contribute', 'Spotted something wrong?']) await expect(main.getByRole('heading', { name: gone })).toHaveCount(0);
+      await noSidewaysScroll(page);
+    });
   });
 }

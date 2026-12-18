@@ -73,6 +73,7 @@
  *   node scripts/build/build-site-stats.mjs --apply <html>  # stamp the numbers into a page
  *   node scripts/build/build-site-stats.mjs --check <html>  # fail if a page has drifted
  *   ... --check <html> --partial                            # a page stating only some figures
+ *   ... --check <html> --require publicMaps,statistics      # a page stating exactly these figures
  */
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -289,8 +290,11 @@ function stampInto(/** @type {string} */ html) {
     const byAttribute = new RegExp(`(<[^>]*\\bdata-stat="${key}"[^>]*>)([\\d,]+)(<)`, 'g');
     html = html.replace(byAttribute, (/** @type {string} */ _m, /** @type {string} */ open, /** @type {string} */ old, /** @type {string} */ close) => {
       satisfied.add(key);
-      if (old !== fmt(value)) changes.push(`${LABELS[key]}: ${old} -> ${fmt(value)}`);
-      return `${open}${fmt(value)}${close}`;
+      // An element that also counts up to its figure (data-count, the Home page's stats row) gets
+      // the same number there, so the animation ends on the stamped figure.
+      const countOld = /\bdata-count="(\d+)"/.exec(open)?.[1];
+      if (old !== fmt(value) || (countOld !== undefined && countOld !== String(value))) changes.push(`${LABELS[key]}: ${old} -> ${fmt(value)}`);
+      return `${open.replace(/\bdata-count="\d+"/, `data-count="${value}"`)}${fmt(value)}${close}`;
     });
 
     const byLabel = new RegExp(
@@ -309,6 +313,10 @@ function stampInto(/** @type {string} */ html) {
   if (!satisfied.size) {
     changes.push('MISSING: the page carries none of these figures in a form this can check. '
       + 'Add data-stat="<key>" to the element holding each one.');
+  } else if (REQUIRED) {
+    for (const key of REQUIRED) {
+      if (!satisfied.has(key)) changes.push(`MISSING: no "${LABELS[key] || key}" figure found in the page`);
+    }
   } else if (!PARTIAL) {
     for (const key of Object.keys(stats)) {
       if (!CORE_KEYS.has(key)) continue;
@@ -321,6 +329,14 @@ function stampInto(/** @type {string} */ html) {
 // --partial: the page states only some figures (until 18 Dec 2026 the Apps page named the PRONI total and nothing
 // else); those it states are still checked and stamped, but the six core figures are not required.
 const PARTIAL = args.includes('--partial');
+// --require k1,k2: the page states exactly these figures, each of which must be there (the Home page,
+// since 18 Dec 2026: Phelim Birch's four, maps, statistical tables, elections & referendums and
+// election candidates, are publicMaps, statistics, elections and people). Stricter than --partial.
+const REQUIRED = argVal('--require')?.split(',').map((k) => k.trim()).filter(Boolean) || null;
+if (REQUIRED) {
+  const unknown = REQUIRED.filter((k) => !(k in LABELS));
+  if (unknown.length) fail(`--require: no such figure: ${unknown.join(', ')}`);
+}
 const applyTarget = argVal('--apply');
 const checkTarget = argVal('--check');
 

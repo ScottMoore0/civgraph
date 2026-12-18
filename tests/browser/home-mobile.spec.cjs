@@ -1,12 +1,14 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
-// The homepage on a phone (QA 2026-11-11, M1 and M2): the two primary actions above the fold of a
+// The homepage on a phone (QA 2026-11-11, M1 and M2): the primary actions above the fold of a
 // 375x812 screen, the lede and the figures readable from the first paint (never faded in from 0 or
-// counted up from 0), and the Apps card naming the three apps that are live.
+// counted up from 0), and the hero's buttons leading to the maps, Browse and the apps (since
+// 18 Dec 2026 Phelim Birch's text has three buttons and no "Start anywhere" cards; the Apps page
+// names the apps).
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-test('both primary actions are above the fold on a 375x812 phone', async ({ page }) => {
+test('the primary actions are above the fold on a 375x812 phone', async ({ page }) => {
   await page.goto('/');
   const box = await page.locator('.hero .cta-row').boundingBox();
   expect(box).toBeTruthy();
@@ -29,11 +31,9 @@ test('the lede and the figures are shown from the first paint, not animated in f
   for (const [shown, final] of state.figures) expect(shown).toBe(final);
 });
 
-test('the Apps card names the three live apps', async ({ page }) => {
+test('the hero has his three buttons: the maps, Browse and the apps', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('.card', { has: page.locator('h3', { hasText: 'Apps' }) });
-  await expect(card).not.toContainText('intended');
-  for (const href of ['/proni', '/pages/census-explorer', '/lawmakers/']) {
-    await expect(card.locator(`a[href="${href}"]`)).toHaveCount(1);
-  }
+  const links = page.locator('.hero .cta-row a');
+  await expect(links).toHaveText(['View our maps/data', 'Browse our catalogue', 'Use our apps']);
+  expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['/maps/', '/browse/', '/apps/']);
 });
