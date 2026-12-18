@@ -18,7 +18,7 @@ function sources(t, setup) {
     "for rel in s['held']: (root / rel).parent.mkdir(parents=True, exist_ok=True); (root / rel).write_bytes(b'')",
     "m['Catalogue'].sources_for_map.__globals__['SOURCE_ROOT'] = root",
     "c = m['Catalogue'].__new__(m['Catalogue'])",
-    "c.maps = {x['id']: x for x in s['maps']}; c.variants = {}; c.layers = s['layers']; c.layer_lookup = {}",
+    "c.maps = {x['id']: x for x in s['maps']}; c.variants = {}; c.layers = s['layers']; c.layer_lookup = {}; c.file_providers = {}",
     "for l in c.layers:",
     "    for k in (l.get('id'), l.get('sourceMapId')):",
     "        if k and k not in c.layer_lookup: c.layer_lookup[k] = l",
