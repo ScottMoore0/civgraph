@@ -3,6 +3,7 @@ import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/electio
 import { canonicalElectionTitle } from '../../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { abbreviationIndex, partyInfoFrom } from '@civgraph/registries/parties.mjs';
 import { PARTY_RELATED_LIMIT, BALLOT_LABEL_MAX_OCCURRENCES } from './context.mjs';
 import { cleanText, normalizeArray, formatYearRange, compactJoin, compactObject, slugify, normalizeName, mainElectionLayerId, interactiveLayerUrl } from './records.mjs';
 import { readJson } from './json-io.mjs';
@@ -32,23 +33,33 @@ export function buildParties(partyIds, electionDetails) {
   // The one party resolver (packages/registries/src/party-resolver.mjs), which the election
   // manifest stamps every candidacy's partyId with: its folds and its names, so a party page
   // counts exactly the candidacies that carry its id.
-  const resolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+  const parties = loadRegistry('parties');
+  const resolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties)));
   const folds = resolver.folds;
+  // The short name the results tables and the Maps tab show for a party (the registry's
+  // abbreviations): a registry short name that is that abbreviation is the record's short name,
+  // so Browse says R2C where the Maps tab does (owner, 18 Dec 2026).
+  const abbreviations = abbreviationIndex(/** @type {Parameters<typeof abbreviationIndex>[0]} */ (/** @type {unknown} */ (parties)));
+  const tableShortName = (/** @type {RegistryParty | undefined} */ entry) => {
+    const short = cleanText(entry?.shortName || '');
+    return short && partyInfoFrom(abbreviations, entry?.name)?.abbreviation === short ? short : '';
+  };
   for (const party of partyIds.party_ids || []) {
     const id = partyIdOf(party);
     // A misspelling of a party is merged into it below, not listed as a party of its own.
     if (folds.has(id)) continue;
     const entry = registry.get(id.replace(/^party:/, ''));
     const fullName = cleanText(entry?.name || '');
-    const shortName = cleanText(party.canonical_name || id);
+    const canonicalName = cleanText(party.canonical_name || id);
+    const shortName = tableShortName(entry) || canonicalName;
     const detail = {
       id,
       slug: id.replace(/^party:/, ''),
       type: 'party',
-      title: fullName || shortName,
+      title: fullName || canonicalName,
       // The initials stay with the record as its short name, shown under the title.
       shortName: fullName && fullName !== shortName ? shortName : null,
-      canonicalName: shortName,
+      canonicalName,
       observedNames: normalizeArray(party.observed_names),
       knownAliases: [...new Set([...normalizeArray(party.known_aliases), ...registryAliases(entry),
         ...(fullName ? [fullName] : []), ...(entry?.shortName ? [entry.shortName] : [])])],

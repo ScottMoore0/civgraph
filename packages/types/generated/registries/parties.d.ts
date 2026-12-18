@@ -229,6 +229,8 @@ export type Palette = {
   colour: string;
   /** Drawn in this colour even where the result file has one of its own (resolvePartyColour). */
   registryWins?: true;
+  /** An `electionsById` row only: the party's candidacies whose files carry no colour (or a placeholder grey) are given this colour when their party id is stamped (scripts/build/election-manifest/corrections.mjs stampCandidateParties), for a party whose name it shares with another party and so cannot be keyed by name. */
+  candidates?: true;
   note?: string;
 }[];
 

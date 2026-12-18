@@ -570,6 +570,34 @@ export default {
    "#f90606"
   ],
   [
+   "irish freedom party",
+   "#006633"
+  ],
+  [
+   "right to change",
+   "#ea3f3c"
+  ],
+  [
+   "right 2 change",
+   "#ea3f3c"
+  ],
+  [
+   "wexford ind alliance",
+   "#b39b6b"
+  ],
+  [
+   "wexford independent alliance",
+   "#b39b6b"
+  ],
+  [
+   "wexford independents",
+   "#b39b6b"
+  ],
+  [
+   "kerry independent alliance",
+   "#b07a8c"
+  ],
+  [
    "no label",
    "#d4d4d4"
   ]
@@ -841,6 +869,10 @@ export default {
    "#2e7d6b"
   ],
   [
+   "irish-freedom-party",
+   "#006633"
+  ],
+  [
    "irish-labour",
    "#cc0000"
   ],
@@ -889,6 +921,10 @@ export default {
    "#ff8c00"
   ],
   [
+   "kerry-independent-alliance",
+   "#b07a8c"
+  ],
+  [
    "labour-87",
    "#5cce0c"
   ],
@@ -935,6 +971,10 @@ export default {
   [
    "national-democratic-party",
    "#3cb371"
+  ],
+  [
+   "national-party",
+   "#264a3c"
   ],
   [
    "nationalist-labour",
@@ -1023,6 +1063,14 @@ export default {
   [
    "republican-labour",
    "#85de59"
+  ],
+  [
+   "right-2-change",
+   "#ea3f3c"
+  ],
+  [
+   "right-to-change",
+   "#ea3f3c"
   ],
   [
    "russellite-unionist",
@@ -1167,6 +1215,18 @@ export default {
   [
    "vanguard-unionist-progressive-party",
    "#ff8c00"
+  ],
+  [
+   "wexford-ind-alliance",
+   "#b39b6b"
+  ],
+  [
+   "wexford-independent-alliance",
+   "#b39b6b"
+  ],
+  [
+   "wexford-independents",
+   "#b39b6b"
   ],
   [
    "workers-candidate",

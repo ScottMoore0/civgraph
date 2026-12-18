@@ -375,6 +375,13 @@ const partyLabelInterpreter = createPartyLabelInterpreter(labelInterpretationRul
 // The one party resolver (Elections review of 28 Nov 2026, phase 0.1): every candidacy carries the
 // party it is counted under, however its label was printed.
 const PARTY_RESOLVER = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+// The colours some parties' candidacies take by party id (the palettes' `electionsById` rows marked
+// `candidates`): a party that shares its name with another (the National Party of 2016 and that of
+// 1995) cannot be coloured by name, so a candidacy with no colour of its own takes its party's here.
+const CANDIDATE_COLOURS_BY_ID = new Map(
+  /** @type {{ palettes: { electionsById: Array<{ party: string, colour: string, candidates?: true }> } }} */ (/** @type {unknown} */ (loadRegistry('parties')))
+    .palettes.electionsById.filter((row) => row.candidates).map((row) => [row.party, row.colour.toLowerCase()])
+);
 
 /**
  * Each candidate's partyId and partyName (party-resolver.mjs) and nameParts, in place; `party`
@@ -396,6 +403,8 @@ export function stampCandidateParties(results, entry) {
       const party = PARTY_RESOLVER.resolve(candidate['party'], context);
       candidate['partyId'] = party.id;
       candidate['partyName'] = party.name;
+      const idColour = CANDIDATE_COLOURS_BY_ID.get(party.id);
+      if (idColour && ElectionDomain.isPlaceholderPartyColour(candidate['colour'])) candidate['colour'] = idColour;
       // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
       if (printedNames) {
         if (!candidate['nameParts'] && candidate['name'] && candidate['name'] !== 'Non-transferable') {
