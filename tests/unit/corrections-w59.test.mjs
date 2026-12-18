@@ -31,7 +31,7 @@ test('W59C-01 the batch is described, has one record per contest, and every reco
   assert.ok(fixes.batches[BATCH]);
   const files = fixes.records.map((/** @type {any} */ r) => r.sourceFile);
   assert.equal(new Set(files).size, files.length, 'one record per sourceFile');
-  assert.equal(mine.length, 13);
+  assert.equal(mine.length, 14); // 13 of 18 Dec + Langhammer 1989 (round 2)
   for (const r of mine) assert.ok(r.source && r.additionalSources?.length, `${r.sourceFile} cites a second source`);
 });
 
@@ -109,4 +109,45 @@ test('W59C-06 rough birth dates: O\'Rourke c. 1967, Connick c. 1963-64, Ferris 1
     assert.ok(people[id].preferOver?.born, `${id} is shown in place of Wikidata's date`);
     assert.ok(people[id].checkedAgainst?.born?.length, `${id} names the sources checked`);
   }
+});
+
+// Round 2 (owner approval of 18 Dec 2026, later).
+test('W59C-07 Langhammer, European election 1989: Labour Representation Group, a registry party with a colour', () => {
+  const raw = fixed('european-parliament/1989-06-15/northern-ireland.json');
+  const langhammer = rows(raw).filter((/** @type {any} */ r) => r.candidateName === 'Mark Langhammer');
+  assert.equal(langhammer.length, 2, 'both count rows');
+  for (const r of langhammer) assert.equal(r.Party_Name, 'Labour Representation Group');
+  assert.equal(num(langhammer.find((/** @type {any} */ r) => r.Count_Number === '1').Candidate_First_Pref_Votes), 3540);
+  const entity = json('data/elections/parties/party_registry.json').entities.find((/** @type {any} */ e) => e.id === 'labour-representation-group');
+  assert.ok(entity?.aliases.includes('Labour Representation Group'));
+  assert.match(entity.source, /ark\.ac\.uk\/elections\/fe89/);
+  assert.match(entity.source, /Elliott & Flackes/);
+  const palette = json('data/registries/parties/palettes.json').elections.find((/** @type {any} */ p) => p.party === 'labour representation group');
+  assert.equal(palette?.colour, langhammer[0].Party_Colour);
+});
+
+test('W59C-08 Belfast North by-election, 17 April 1907: Clark 6,021, Walker 4,194, 12,065 electors, cited to Walker p. 170 and two papers', () => {
+  const file = 'house-of-commons-of-the-united-kingdom/1907-04-17/belfast-north.json';
+  const raw = fixed(file);
+  assert.equal(raw.kind, 'by-election');
+  assert.equal(num(raw.Constituency.countInfo.Total_Electorate), 12065);
+  const clark = row(raw, 'George Smith Clark');
+  const walker = row(raw, 'William Walker');
+  assert.equal(num(clark.Total_Votes), 6021);
+  assert.equal(clark.Status, 'Elected');
+  assert.equal(num(walker.Total_Votes), 4194);
+  assert.equal(num(clark.Total_Votes) - num(walker.Total_Votes), 1827, 'the majority the papers print');
+  // The same William Walker as the 1905 by-election and 1906, so the stamper joins him to his record.
+  const w1905 = row(fixed('house-of-commons-of-the-united-kingdom/1905-09-14/belfast-north.json'), 'William Walker');
+  assert.equal(walker.sourcePersonId, w1905.sourcePersonId);
+  assert.equal(walker.Party_Name, w1905.Party_Name);
+  assert.match(raw.sources[0].note, /p\. 170/);
+  assert.equal(raw.sources.filter((/** @type {any} */ s) => /newspapers\.library\.wales/.test(s.url || '')).length, 2);
+  const index = json('data/elections-source/data/elections_index.json');
+  const body = index.bodies.find((/** @type {any} */ b) => b.slug === 'house-of-commons-of-the-united-kingdom');
+  const entry = body.dates.find((/** @type {any} */ d) => d.date === '1907-04-17');
+  assert.deepEqual(entry?.constituencies, ['Belfast North'], 'listed in the elections index');
+  const web = json('data/elections/web-checked-sources.json');
+  assert.ok(web.batches.some((/** @type {any} */ b) => b.id === BATCH));
+  assert.ok(web.records.some((/** @type {any} */ r) => r.batch === BATCH && r.file === file && r.checked === true));
 });
