@@ -18,7 +18,9 @@ const lgd = catalogue.series.find((s) => s.id === LGD);
 const LGD_NEWEST = lgd.members[0].id;
 
 const ofKind = (kind) => catalogue.series.filter((s) => s.kind === kind);
-const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Historic']];
+/** The rows of Surfaces & Scans, merged into the Scanned section (owner, 18 Dec 2026). */
+const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'geophysics-and-geochemical-survey-tellus-magnetic', 'geophysics-and-geochemical-survey-tellus-electromagnetic', 'water-quality-pollution-risk'];
+const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Scanned']];
 const mapsOf = (kind) => ofKind(kind).reduce((n, s) => n + s.members.length + (s.local?.length || 0), 0);
 const pane = (page) => page.locator('#catalogueFlatView [data-cn-root]');
 const row = (page, id) => pane(page).locator(`[data-cn-series="${id}"]`);
@@ -541,7 +543,7 @@ test('C23 the sections are what a map draws, then Elections; Boundaries first', 
   // The five sections; the filter button after them takes a tab's look but is not one (N66).
   const tabs = pane(page).locator('.catalogue-flat__sections .catalogue-flat__section-tab[data-cn-tab]');
   await expect(tabs).toHaveCount(5);
-  await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
   await expect(tabs.first()).toHaveAttribute('aria-current', 'true');
   // Each section counts its maps, not its rows (Phelim Birch, 2026-10-10); Statistics its subjects,
   // the rows it shows (owner, 9 Dec 2026), as each has a map for every place, year and area.
@@ -678,10 +680,15 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   // Boundaries gathers its environment rows on one shelf; the key explains the chip dots.
   await expect(pane(page).locator('.cn-shelf__name', { hasText: /^Environment$/ })).toHaveCount(1);
   await expect(pane(page).locator('.cn-key')).toContainText('Incomplete');
-  // Historic lists its rows straight.
+  // Scanned (the section id historic) lists its rows straight.
   await pane(page).locator('[data-cn-tab="historic"]').click();
   await expect(pane(page).locator('.cn-shelf__head, .cn-subject__head')).toHaveCount(0);
   await expect(pane(page).locator('.cn-row').first()).toBeVisible();
+  // Surfaces & Scans is merged into it (Phelim Birch, 15 Nov 2026; owner, 18 Dec 2026): its rows are here, not under Places.
+  for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(1);
+  await pane(page).locator('[data-cn-tab="places"]').click();
+  for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(0);
+  await pane(page).locator('[data-cn-tab="historic"]').click();
   // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
@@ -1480,13 +1487,46 @@ test('N45 the map\'s timeline: the date above, the catalogue category under it',
   await expect(page.locator('#timelineLabel')).toHaveText(/^\d{4}$|\d{4}$/);
 });
 
-test('N46 the section names are Places and Historic at every width', async ({ page }) => {
+test('N46 the section names are Places and Scanned at every width', async ({ page }) => {
   await open(page);
   const tabs = () => pane(page).locator('.cn-tab').evaluateAll((els) => els.filter((el) => el.offsetParent).map((el) => el.querySelector('.cn-tab__label')?.textContent));
-  expect(await tabs()).toEqual(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  // "Historic" is called Scanned (Phelim Birch; owner, 18 Dec 2026).
+  expect(await tabs()).toEqual(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
   // A phone shows the same names under the icons: there is no shortened form to switch to.
   await expect(pane(page).locator('.cn-tab__short, .cn-tab__long')).toHaveCount(0);
-  expect(await pane(page).locator('.cn-tab .cn-tab__label').allTextContents()).toEqual(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
+  expect(await pane(page).locator('.cn-tab .cn-tab__label').allTextContents()).toEqual(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
+});
+
+test('W59a the old address of the section, #cat=historic, opens Scanned; a Surfaces & Scans row\'s address opens it there', async ({ page }) => {
+  await open(page, 'cat=historic');
+  await expect(pane(page).locator('[data-cn-tab="historic"]')).toHaveAttribute('aria-current', 'true');
+  await expect(pane(page).locator('[data-cn-tab="historic"] .cn-tab__label')).toHaveText('Scanned');
+  await page.evaluate(() => { location.hash = 'cat=series/lidar-point-clouds'; });
+  await expect(pane(page).locator('[data-cn-tab="historic"]')).toHaveAttribute('aria-current', 'true');
+  await expect(row(page, 'lidar-point-clouds')).toBeVisible();
+});
+
+test('W59b at 375px: the tab reads Scanned and the Statistics icons are still 22px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  // A phone opens on the map: the catalogue is a button away.
+  await page.goto('/maps/#cat=statistics');
+  await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
+  await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+  await expect(pane(page).locator('[data-cn-tab="historic"] .cn-tab__label')).toHaveText('Scanned');
+  const sizes = await pane(page).locator('.cn-shelf__icon svg, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  expect(sizes.length).toBe(STATISTIC_THEMES.length + 2);
+  for (const b of sizes) expect(b).toEqual([22, 22]);
+});
+
+test('W59 the Statistics headings and their two categories carry Alessio Coci\'s icons at 22px, in the heading\'s colour', async ({ page }) => {
+  await open(page, 'cat=statistics');
+  const heads = pane(page).locator('.cn-shelf__icon svg');
+  await expect(heads).toHaveCount(STATISTIC_THEMES.length);
+  const looks = await heads.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), box: el.getAttribute('viewBox'), stroke: el.getAttribute('stroke') }; }));
+  for (const l of looks) expect(l).toEqual({ w: 22, h: 22, box: '0 0 24 24', stroke: 'currentColor' });
+  const cats = pane(page).locator('.cn-category .cn-category__icon svg');
+  await expect(cats).toHaveCount(2);
+  for (const b of await cats.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }))) expect(b).toEqual([22, 22]);
 });
 
 /* ------------------------------------------------------------------ Phelim Birch's review, 20 Nov 2026 */
