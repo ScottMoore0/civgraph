@@ -15,7 +15,8 @@ import { SECTIONS } from '@civgraph/map/catalogue/index.js';
 const registry = loadRegistry('catalogue-kinds');
 
 test('catalogue kinds: the sections, filters and check read the literals they replaced', () => {
-  assert.deepEqual(SECTIONS, [['boundaries', 'Boundary', 'Boundaries', 'land-divisions'], ['places', 'Places', 'Places', 'route'], ['statistics', 'Statistics', 'Statistics', 'chart-column'], ['historic', 'Historic', 'Historic', 'historic-maps']]);
+  // The historic section's label is Scanned since 18 Dec 2026 (Phelim Birch's text, owner approval); its id and kind stay.
+  assert.deepEqual(SECTIONS, [['boundaries', 'Boundary', 'Boundaries', 'land-divisions'], ['places', 'Places', 'Places', 'route'], ['statistics', 'Statistics', 'Statistics', 'chart-column'], ['historic', 'Historic', 'Scanned', 'historic-maps']]);
   assert.deepEqual(KINDS, [['Boundary', 'Boundaries'], ['Places', 'Places'], ['Statistics', 'Statistics']]);
   const ids = catalogueKindIds(registry);
   assert.deepEqual(ids, ['Boundary', 'Places', 'Statistics', 'Historic']);

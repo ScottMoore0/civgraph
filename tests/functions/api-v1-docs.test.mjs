@@ -67,7 +67,8 @@ test('every v1 route is an alias of the /_api path of the same name', () => {
 
 test('the API page is linked from the footer, About and the agent guide', () => {
   assert.ok(String(footer()).includes('<a href="/pages/api">API</a>'));
-  assert.ok(read('site/pages/about.html').includes('<a href="/pages/api">Civgraph API</a>'));
+  // About links it in Phelim Birch's words ("our API") since 18 Dec 2026.
+  assert.ok(read('site/pages/about.html').includes('<a href="/pages/api">our API</a>'));
   assert.ok(read('site/agent/guide.md').includes('https://civgraph.net/pages/api'));
   assert.ok(read('site/sitemaps/pages.xml').includes('<loc>https://civgraph.net/pages/api</loc>'));
 });

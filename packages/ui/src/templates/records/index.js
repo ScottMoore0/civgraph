@@ -179,7 +179,8 @@ const CITE_KIND = {
 /**
  * The Cite section's fields from the record's own: a map credits its providers and is dated by
  * its year, an election by its date; any other record is Civgraph's, undated.
- * @param {string} type @param {any} record @param {string} title @param {string} canonical @param {string} accessed
+ * @param {string} type @param {{ date?: string | number, provider?: string | string[] } | null | undefined} record
+ * @param {string} title @param {string} canonical @param {string} accessed
  * @returns {import('@civgraph/core/citation-styles.mjs').CitationFields | null}
  */
 export function citeFields(type, record, title, canonical, accessed) {

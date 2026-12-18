@@ -2,10 +2,10 @@
 // each built from the record's own fields, nothing written for it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CITATION_STYLES, accessedOn, citationKey, citations, creditNames } from '../../packages/core/src/citation-styles.mjs';
+import { CITATION_STYLES, accessedOn, citationKey, citations, creditNames } from '@civgraph/core/citation-styles.mjs';
 
 const wards = { who: 'Scott Moore', title: 'Wards 1984', year: 1984, kind: 'map layer', url: 'https://civgraph.net/maps/#map=wards-1984', accessed: '2026-12-18' };
-const byId = (/** @type {import('../../packages/core/src/citation-styles.mjs').Citation[]} */ list) => Object.fromEntries(list.map((c) => [c.id, c.text]));
+const byId = (/** @type {import('@civgraph/core/citation-styles.mjs').Citation[]} */ list) => Object.fromEntries(list.map((c) => [c.id, c.text]));
 
 test('every style, in the menu\'s order', () => {
   assert.deepEqual(citations(wards).map((c) => c.label), ['Plain', 'APA', 'MLA', 'Chicago', 'Harvard', 'BibTeX', 'RIS']);
