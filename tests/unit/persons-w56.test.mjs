@@ -43,5 +43,7 @@ test('W56R-03 Ruthven born 1772, with the History of Parliament reading beside i
 test('W56R-04 John Ruxton sat for Ardee in 1661, cited to three sources', () => {
   const seats = tenuresOf('900789');
   assert.deepEqual(seats.map((t) => [t.officeId, t.start]), [['irish-commons-ardee', '1661']]);
-  assert.equal(seats[0]?.citations.length, 3);
+  // the three of w56, and the Ruxtons of Ardee article (p. 387) w59-pre1801 cited on the seat as agreeing
+  assert.equal(seats[0]?.citations.filter((c) => !String(c.fact || '').endsWith('@w59-pre1801')).length, 3);
+  assert.deepEqual(seats[0]?.citations.filter((c) => String(c.fact || '').endsWith('@w59-pre1801')).map((c) => [c.fact, c.page]), [['r30-0003@w59-pre1801', '387']]);
 });
