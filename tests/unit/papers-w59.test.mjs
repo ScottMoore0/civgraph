@@ -96,6 +96,13 @@ test('W59P-06 Monaghan 1826: Walter Tyler (Stooks Smith and the return of 1829; 
   assert.deepEqual(/** @type {{ name?: string, set?: Record<string, string> }} */ (op), { op: 'candidate', name: 'Walter Taylor', set: { Surname: 'Tyler', candidateName: 'Walter Tyler' } });
   assert.match(String(/** @type {{ sourceNote?: string }} */ (r).sourceNote), /Tyler 171 \(shown: Walter Tyler, 170\)/);
   assert.ok(titles(r).some((t) => / p\. 237$/.test(t) && SS.test(t)) && titles(r).some((t) => /H\.C\. 1829 \(208\)/.test(t)));
+  // He keeps person 125919 (label-blanked-identity-keys.csv), so his old address walter-taylor-125919 answers through
+  // the id at its end (browse-page.js) and the published name keys stay his (address ledger).
+  const keys = readFileSync(new URL('../../data/elections/persons/label-blanked-identity-keys.csv', import.meta.url), 'utf8');
+  assert.match(keys, /^house-of-commons-of-the-united-kingdom__1826-06-07,Monaghan,Walter Tyler,Walter Taylor\|,125919,w59-papers$/m);
+  const ledger = json('data/elections/persons/published-person-addresses.json').aliases;
+  for (const key of ['walter-taylor', 'name-walter-taylor', 'walter-tyler']) assert.equal(ledger[key], '125919', key);
+  assert.ok('walter-taylor-125919' in json('data/elections/published-graph-ids.json').ids.person);
 });
 
 test('W59P-07 46 one-seat polls from Stooks Smith equal the votes shown', () => {
