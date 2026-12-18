@@ -24,10 +24,13 @@ export function setPortalHero() {
     description: 'Maps, elections, boundary features, parties, people, offices, register entries, books, tables and source records. Search them all from the box, or open a section below.'
   };
   // No grid of totals here: the directory below gives every section's count (Browse review A2).
+  // /browse/ itself has Phelim Birch's line and no visible heading (his text and comments, owner
+  // approval 18 Dec 2026); the heading stays for screen readers and the page outline.
+  const phelim = !SECTION_LAYER;
   els.hero.innerHTML = `
-    <h1 class="browse-title">${escapeHtml(copy.title)}</h1>
+    <h1 class="browse-title${phelim ? ' visually-hidden' : ''}">${escapeHtml(copy.title)}</h1>
     ${listKicker()}
-    <p class="browse-description browse-description--line">${escapeHtml(copy.description)}</p>
+    <p class="browse-description browse-description--line${phelim ? ' browse-description--phelim' : ''}">${escapeHtml(phelim ? PHELIM_LEAD : copy.description)}</p>
     ${renderSectionSwitch()}
   `;
 }
@@ -50,10 +53,47 @@ function renderSectionSwitch() {
 
 /** The index page's directory: each section once, with its count and the links that filter it. */
 export function renderPortalLanding() {
-  els.results.innerHTML = `
+  els.results.innerHTML = SECTION_LAYER ? `
     <div class="browse-portal">
       ${portalSections().map(renderPortalSection).join('')}
     </div>
+  ` : `
+    <div class="browse-portal browse-portal--phelim">
+      ${PHELIM_SECTIONS.map(renderPhelimSection).join('')}
+    </div>
+  `;
+}
+
+// /browse/ in Phelim Birch's words, verbatim (Google Doc "Civgraph Descriptions & Sources", Page
+// descriptions > Browse; owner approval, 18 Dec 2026): his line, then each section with its count
+// and his description, and no list of categories under it (his comment). Features is not among
+// his sections; /records/ and /catalogue/ keep their own directories (portalSections below).
+const PHELIM_LEAD = 'This is our entire collection of data and information. You can search it above or browse by category below.';
+/** The Maps page, as his descriptions link it. */
+const MAPS_PAGE = '<a href="/maps/">Maps</a> page';
+/** @type {{ id: string, title: string, href: string, count: boolean, html: string }[]} */
+const PHELIM_SECTIONS = [
+  { id: 'maps', title: 'Maps', href: '#/maps', count: true, html: `Our collection of maps. Alternatively, you can view this collection on our ${MAPS_PAGE}.` },
+  // No list of statistical tables yet: his section opens the sources' Tables filter, without a count.
+  { id: 'tables', title: 'Statistical Tables', href: '#/sources?f.category=Tables', count: false, html: `Our collection of statistical tables. Alternatively, you can visualise this collection on our ${MAPS_PAGE}.` },
+  { id: 'elections', title: 'Elections', href: '#/elections', count: true, html: `Our collection of election and referendum data. Alternatively, you can visualise this collection on our ${MAPS_PAGE}.` },
+  { id: 'parties', title: 'Political parties', href: '#/parties', count: true, html: 'Our profiles of Ireland’s political parties and labels.' },
+  { id: 'persons', title: 'Persons', href: '#/persons', count: true, html: 'Our profiles of election candidates and government officials.' },
+  { id: 'offices', title: 'Offices', href: '#/offices', count: true, html: 'Our profiles of Irish offices (e.g. Taoiseach, First Minister of Northern Ireland).' },
+  { id: 'register-interests', title: 'Register of Interests', href: '#/register-interests', count: true, html: '' },
+  { id: 'sources', title: 'Books and Documents', href: '#/sources', count: true, html: 'Our collection of civic books and documents.' },
+  { id: 'proni', title: 'PRONI Records', href: '#/proni', count: false, html: 'Information on records held by the Public Record Office of Northern Ireland (PRONI). Alternatively, you can view this collection on our <a href="/proni">Independent PRONI Search app</a>.' }
+];
+
+/** @param {typeof PHELIM_SECTIONS[number]} section */
+function renderPhelimSection(section) {
+  const counts = state.manifest?.counts || {};
+  const count = section.count ? state.listTotals?.[section.id] ?? counts[section.id] ?? 0 : null;
+  return `
+    <section id="portal-${escapeAttr(section.id)}" class="browse-portal-section">
+      <h2><a href="${escapeAttr(section.href)}" data-browse-link><span>${escapeHtml(section.title)}</span>${count === null ? '' : ` <span class="browse-count">${formatNumber(count)}</span>`}</a></h2>
+      ${section.html ? `<p>${section.html}</p>` : ''}
+    </section>
   `;
 }
 

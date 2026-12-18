@@ -170,5 +170,22 @@ for (const size of SIZES) {
       for (const gone of ['Start anywhere', 'Where it comes from', 'Contribute', 'Spotted something wrong?']) await expect(main.getByRole('heading', { name: gone })).toHaveCount(0);
       await noSidewaysScroll(page);
     });
+    test('Browse: his line, his sections with their descriptions, no category lists', async ({ page }) => {
+      await page.goto('/browse/');
+      await expect(page.locator('.browse-portal-section').first()).toBeVisible({ timeout: 20000 });
+      await expect(page.locator('.browse-hero .browse-description')).toHaveText('This is our entire collection of data and information. You can search it above or browse by category below.');
+      await expect(page.locator('.browse-hero .browse-description')).toBeVisible();
+      await expect(page.locator('h1.browse-title')).toHaveClass(/visually-hidden/);
+      await expect(page.locator('.browse-portal-section h2 > a > span:first-child')).toHaveText(['Maps', 'Statistical Tables', 'Elections', 'Political parties', 'Persons', 'Offices', 'Register of Interests', 'Books and Documents', 'PRONI Records']);
+      await expect(page.locator('.browse-portal-links')).toHaveCount(0);
+      await expect(page.locator('#portal-features')).toHaveCount(0);
+      await expect(page.locator('#portal-maps > p')).toBeVisible();
+      await expect(page.locator('#portal-maps > p')).toHaveText('Our collection of maps. Alternatively, you can view this collection on our Maps page.');
+      await expect(page.locator('#portal-proni a[href="/proni"]')).toHaveText('Independent PRONI Search app');
+      // Each section once: the side list of sections stays hidden on this page.
+      await expect(page.locator('#portal-elections')).toHaveCount(1);
+      expect(await page.locator('.browse-group-link:visible').count()).toBe(0);
+      await noSidewaysScroll(page);
+    });
   });
 }
