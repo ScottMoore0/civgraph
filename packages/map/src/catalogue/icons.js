@@ -3,7 +3,7 @@
  * them (packages/map/src/ui-controller.js, lucideIcon) -- 24px grid, 2px round strokes, currentColor. The four
  * section icons are the same paths as the current pane's section bar.
  */
-import { CUSTOM_ICONS } from './custom-icons.js';
+import { CUSTOM_ICONS, CUSTOM_ICONS_24 } from './custom-icons.js';
 import { SHELF_COLOURS } from '../views/colours.mjs';
 import { ZOOM_ICON_PATHS, strokeIconSvg } from '../views/icons.mjs';
 
@@ -75,6 +75,8 @@ const PATHS = {
 export function icon(name, cls = 'cn-icon') {
   // Alessio Coci's hand-drawn icons (custom-icons.js) are drawn on a 512px grid and filled.
   if (CUSTOM_ICONS[name]) return `<svg aria-hidden="true" class="${cls}" fill="currentColor" viewBox="0 0 512 512">${CUSTOM_ICONS[name]}</svg>`;
+  // His Statistics icons are drawn on the 24px grid with 1.4px strokes.
+  if (CUSTOM_ICONS_24[name]) return `<svg aria-hidden="true" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${CUSTOM_ICONS_24[name]}</svg>`;
   return strokeIconSvg(PATHS[name] || /** @type {string} */ (PATHS['map']), cls);
 }
 
@@ -116,8 +118,39 @@ export const FLAT_SECTIONS = new Set(['historic']);
 
 /** A heading of the Statistics section, as a shelf: its id, icon and colour. @param {string} theme */
 export const themeShelfId = (theme) => `statistics-${theme}`;
+
+/**
+ * Each heading (theme) of the Statistics section: Alessio Coci's icon for it (17 Dec 2026, CUSTOM_ICONS_24).
+ * A heading not listed here keeps the chart icon.
+ * @type {Record<string, string>} icon name by theme id
+ */
+export const STATISTICS_THEME_ICONS = {
+  'census-population': 'stat-population',
+  'census-housing': 'stat-housing',
+  'census-birthplace-identity': 'stat-birthplace-identity',
+  'census-language': 'stat-language',
+  'census-health': 'stat-health',
+  'census-education': 'stat-education',
+  'census-work': 'stat-work',
+  'other-mid-year-estimates': 'stat-mid-year-estimates',
+  'other-births-deaths': 'stat-births-deaths',
+  'other-life-expectancy': 'stat-life-expectancy',
+  'other-housing': 'stat-house-prices',
+  'other-health': 'stat-health-services',
+  'other-education': 'stat-schools',
+  'other-recorded-crimes': 'stat-recorded-crimes',
+  'other-benefits': 'stat-benefits',
+  'other-multiple-deprivation-measure': 'stat-deprivation',
+  'other-road-traffic-collisions': 'stat-road-collisions',
+};
+
+/** Each category of the Statistics section (Census, Other): its icon. @type {Record<string, string>} */
+export const STATISTICS_CATEGORY_ICONS = { census: 'stat-section-census', other: 'stat-section-other' };
+
 /** @param {string} id @returns {[string, string] | undefined} */
-export const shelfLook = (id) => (id.startsWith('statistics-') ? ['chart-column', SHELF_COLOURS['people-and-places']] : SHELF_LOOK[id]);
+export const shelfLook = (id) => (id.startsWith('statistics-')
+  ? [STATISTICS_THEME_ICONS[id.slice('statistics-'.length)] || 'chart-column', SHELF_COLOURS['people-and-places']]
+  : SHELF_LOOK[id]);
 
 /** Book category id -> icon, as in the current pane. */
 /** @type {Record<string, string>} */

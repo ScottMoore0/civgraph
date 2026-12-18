@@ -136,7 +136,10 @@ export const CATALOGUE_CSS = `
 .cn-shelf__blurb { margin: 6px 6px 2px; color: var(--cn-muted); font-size: 13px; }
 .cn-subject { scroll-margin-top: calc(var(--cn-sticky) + 62px + var(--cn-filters-h, 0px)); }
 /* A category of the Statistics section (Census, Other), above its series. */
-.cn-category { margin: 16px 6px 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
+.cn-category { display: flex; align-items: center; gap: 8px; margin: 16px 6px 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
+/* Its icon at the shelves' icon size, 22px (Alessio Coci, 17 Dec 2026). */
+.cn-category__icon { display: inline-flex; }
+.cn-category__icon .cn-icon { width: 22px; height: 22px; }
 .cn-category:first-of-type { margin-top: 6px; }
 .cn-subject__head { display: flex; align-items: baseline; gap: 8px; margin: 12px 6px 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
 .cn-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--cn-line); border-radius: 10px; overflow: hidden; background: var(--cn-surface); }
