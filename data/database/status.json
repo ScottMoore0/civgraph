@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T08:59:20.742Z",
+  "generatedAt": "2026-12-18T13:36:34.120Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -5173,8 +5173,8 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 46,
-          "complete": 46,
+          "known": 68,
+          "complete": 68,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -5191,6 +5191,21 @@
             ],
             "known": 13,
             "complete": 13,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "lidar-point-clouds",
+            "name": "3D Scans (LiDAR)",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              2012,
+              2022
+            ],
+            "known": 5,
+            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -5226,6 +5241,18 @@
             "versions": 0
           },
           {
+            "id": "geophysics-and-geochemical-survey-tellus-radiometric",
+            "name": "Radiometric Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
             "name": "Soil Geochemistry",
             "scope": "Northern Ireland",
@@ -5245,6 +5272,21 @@
             "years": null,
             "known": 5,
             "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "ireland-3d-terrain",
+            "name": "3D Terrain",
+            "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              2014,
+              2026
+            ],
+            "known": 4,
+            "complete": 4,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -5280,6 +5322,18 @@
             "versions": 0
           },
           {
+            "id": "geophysics-and-geochemical-survey-tellus-magnetic",
+            "name": "Magnetic Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "geology-and-soils-minerals-and-mining",
             "name": "Minerals & Mining",
             "scope": "Northern Ireland",
@@ -5290,6 +5344,33 @@
             ],
             "known": 3,
             "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-electromagnetic",
+            "name": "Electromagnetic Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "aerial-imagery-and-elevation-elevation-models",
+            "name": "Elevation Models",
+            "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              2014,
+              2026
+            ],
+            "known": 2,
+            "complete": 2,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -5317,106 +5398,12 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
-          }
-        ]
-      },
-      {
-        "id": "surfaces-and-scans",
-        "name": "Surfaces & Scans",
-        "totals": {
-          "known": 22,
-          "complete": 22,
-          "partial": 0,
-          "notDrawn": 0,
-          "versions": 0
-        },
-        "series": [
-          {
-            "id": "lidar-point-clouds",
-            "name": "3D Scans (LiDAR)",
-            "scope": "Northern Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": [
-              2012,
-              2022
-            ],
-            "known": 5,
-            "complete": 5,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-radiometric",
-            "name": "Radiometric Survey",
-            "scope": "Northern Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": null,
-            "known": 5,
-            "complete": 5,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "ireland-3d-terrain",
-            "name": "3D Terrain",
-            "scope": "Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": [
-              2014,
-              2026
-            ],
-            "known": 4,
-            "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-magnetic",
-            "name": "Magnetic Survey",
-            "scope": "Northern Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": null,
-            "known": 3,
-            "complete": 3,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-electromagnetic",
-            "name": "Electromagnetic Survey",
-            "scope": "Northern Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": null,
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "aerial-imagery-and-elevation-elevation-models",
-            "name": "Elevation Models",
-            "scope": "Ireland",
-            "shelf": "surfaces-and-scans",
-            "years": [
-              2014,
-              2026
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
           },
           {
             "id": "water-quality-pollution-risk",
             "name": "Water Pollution Risk",
             "scope": "Northern Ireland",
-            "shelf": "surfaces-and-scans",
+            "shelf": "earth-and-terrain",
             "years": null,
             "known": 1,
             "complete": 1,
