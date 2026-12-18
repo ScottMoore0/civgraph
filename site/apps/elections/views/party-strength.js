@@ -22,8 +22,9 @@ export function partyStrengthFrame() {
  */
 export function partyStrengthHtml(tables) {
   if (!tables.length) return '';
+  // The colour by the party's id, else by its Browse page's (the palette keys some parties so: irish-labour, green).
   const party = (/** @type {import('../lib/party-strength.js').StrengthRow} */ r) => {
-    const chip = partyChip(r.label, partyColourForId(r.partyId));
+    const chip = partyChip(r.label, partyColourForId(r.partyId) || partyColourForId(r.slug));
     return r.href ? `<a class="el-party-link" href="${esc(r.href)}">${chip}</a>` : chip;
   };
   const table = (/** @type {import('../lib/party-strength.js').StrengthTable} */ t) => `<figure class="el-strength__item" data-strength="${esc(t.id)}">

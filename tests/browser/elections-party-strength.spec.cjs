@@ -22,6 +22,8 @@ async function strength(page, name, width) {
   expect(overflow).toBeLessThanOrEqual(0);
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
+    // The sticky header would be drawn over a picture taller than the window.
+    await page.addStyleTag({ content: '.app-header { position: static !important; }' });
     await section.screenshot({ path: path.join(SHOTS, `${name}-${width}.png`) });
   }
   return section;
@@ -57,9 +59,15 @@ test.describe('Civgraph Elections: party strength between elections', () => {
       const b = await tables.nth(1).boundingBox();
       expect(a && b && Math.abs(a.y - b.y) < 2).toBe(true);
       if (width <= 400) expect(a && a.width < width / 2).toBe(true);
+      // No table is wider than its box: every seats column is in view, at both widths.
+      const clipped = await tables.evaluateAll((els) => els.filter((el) => {
+        const wrap = /** @type {HTMLElement} */ (el.querySelector('.cg-table-wrap'));
+        return wrap.scrollWidth > wrap.clientWidth;
+      }).length);
+      expect(clipped).toBe(0);
     });
 
-    test(`the Assembly's page and the Commons' Northern Ireland seats (${label})`, async ({ page }) => {
+    test(`the Assembly's, the Commons' Northern Ireland seats, the Seanad's and the European Parliament's (${label})`, async ({ page }) => {
       test.skip(!RECORDS, 'needs the records build');
       await page.setViewportSize({ width, height });
       await page.goto('/elections/body/northern-ireland-assembly/');
@@ -70,6 +78,11 @@ test.describe('Civgraph Elections: party strength between elections', () => {
       const commons = await strength(page, 'house-of-commons-of-the-united-kingdom', width);
       await expect(commons.locator('figure.el-strength__item')).toHaveCount(6);
       await expect(commons.locator('figure.el-strength__item figcaption').first()).toContainText('The seats in Northern Ireland only.');
+      // The Seanad's three, and the European Parliament's one (its Irish seats).
+      await page.goto('/elections/body/seanad-eireann/');
+      await expect((await strength(page, 'seanad-eireann', width)).locator('figure.el-strength__item')).toHaveCount(3);
+      await page.goto('/elections/body/ireland-european/');
+      await expect((await strength(page, 'ireland-european', width)).locator('figure.el-strength__item caption')).toHaveText(['Party strength on 31 Dec 2013']);
     });
 
     test(`a council's control page: its tables, and the note on the 2002 and 2005 checks (${label})`, async ({ page }) => {

@@ -13,7 +13,7 @@ import { partyBrowseUrl } from './place-urls.js';
 /**
  * @typedef {import('../../../pkg/registries/src/browser/party-strength-facts.mjs').PartyStrength} PartyStrength
  * @typedef {import('../../../pkg/registries/src/browser/party-strength-facts.mjs').PartyStrengthParty} PartyStrengthParty
- * @typedef {{ label: string, kind: 'party' | 'independents' | 'others', partyId: string | null, seats: number, href: string | null }} StrengthRow
+ * @typedef {{ label: string, kind: 'party' | 'independents' | 'others', partyId: string | null, slug: string | null, seats: number, href: string | null }} StrengthRow
  * @typedef {{
  *   id: string, title: string, area: string | null, rows: StrengthRow[], vacant: number, total: number,
  *   basis: string | null, note: string | null, citations: PartyStrength['citations'],
@@ -66,7 +66,7 @@ export function strengthTable(s, slugOf) {
     .sort((a, b) => KIND_ORDER[a.r.kind] - KIND_ORDER[b.r.kind] || (a.r.kind === 'party' ? b.r.seats - a.r.seats : 0) || a.i - b.i)
     .map(({ r }) => {
       const slug = r.partyId ? slugOf(r.partyId) : null;
-      return { label: r.printedAs, kind: r.kind, partyId: r.partyId || null, seats: r.seats, href: slug ? partyBrowseUrl(slug) : null };
+      return { label: r.printedAs, kind: r.kind, partyId: r.partyId || null, slug, seats: r.seats, href: slug ? partyBrowseUrl(slug) : null };
     });
   return {
     id: s.id,
