@@ -1,5 +1,5 @@
 // Stage: election details -> Browse party records and the list facets.
-import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
+import { partyColour, partyColourForId, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 import { canonicalElectionTitle } from '../../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
@@ -69,7 +69,7 @@ export function buildParties(partyIds, electionDetails) {
       totals: { stood: 0, seats: 0, votes: 0 },
       firstYear: null,
       lastYear: null,
-      colour: cleanText(party.colour || party.color || partyColour(party.canonical_name || id)),
+      colour: cleanText(partyColourForId(id.replace(/^party:/, '')) || partyColour(party.canonical_name || id)),
       browseUrl: `/browse/parties/${encodeURIComponent(id.replace(/^party:/, ''))}`
     };
     byId.set(id, detail);
@@ -89,7 +89,7 @@ export function buildParties(partyIds, electionDetails) {
       byId.set(fold.target, {
         id: fold.target, slug: fold.target.replace(/^party:/, ''), type: 'party', title: name, canonicalName: name,
         observedNames: [name], knownAliases: [], occurrenceCount: 0, fileCount: 0, relatedElections: [],
-        totals: { stood: 0, seats: 0, votes: 0 }, firstYear: null, lastYear: null, colour: cleanText(partyColour(name)),
+        totals: { stood: 0, seats: 0, votes: 0 }, firstYear: null, lastYear: null, colour: cleanText(partyColourForId(fold.target.replace(/^party:/, '')) || partyColour(name)),
         browseUrl: `/browse/parties/${encodeURIComponent(fold.target.replace(/^party:/, ''))}`
       });
     }
@@ -128,7 +128,7 @@ export function buildParties(partyIds, electionDetails) {
           totals: { stood: 0, seats: 0, votes: 0 },
           firstYear: null,
           lastYear: null,
-          colour: cleanText(row.colour || row.color || partyColour(partyName)),
+          colour: cleanText(partyColourForId(resolved.id) || row.colour || row.color || partyColour(partyName)),
           browseUrl: `/browse/parties/${encodeURIComponent(id.replace(/^party:/, ''))}`
         });
       }

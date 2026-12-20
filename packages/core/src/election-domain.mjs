@@ -178,21 +178,31 @@ export const isPartyListCandidacy = (candidate) => /** @type {{ candidacyKind?: 
  * @typedef {{ party: string, partyId?: string, labels?: string[], seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
  */
 
-// The election palette: the parties registry's (data/registries/parties/palettes.json `elections`,
-// through registries/browser/party-palettes.json), keyed by normalised party name; where a name is
-// listed twice the later row wins, as in the table this was. The notes on each colour are there.
-const DEFAULT_PARTY_COLOURS = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.elections));
+// The election palette: the parties registry's (data/registries/parties/palettes.json, through
+// registries/browser/party-palettes.json), keyed by normalised party name: every name the registry
+// gives a party that has a colour, each from the party's one row there (by party id).
+const DEFAULT_PARTY_COLOURS = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.elections).map(([name, colour]) => /** @type {[string, string]} */ ([normalizeName(name), colour])));
 
-// The parties whose registry colour wins over the file's (the palette's registryWins rows): the
-// pre-1922 parties, whose result files' Party_Colour fields are not reliable (the first import
-// coloured rows by a party code and later relabelled the parties without recolouring them; the
-// Wikipedia backfill wrote a neutral #888888), and three later ones whose files disagree with
-// each other or carry none (no label, Unity, the Ulster Popular Unionist Party).
-const REGISTRY_COLOUR_KEYS = new Set(partyPalettes.electionsRegistryWins);
+// The names that do not settle a colour alone, so the colour a candidacy carries stands: a label
+// two parties share ("National Party"), a party with a colour for each jurisdiction (the Greens),
+// and Yes and No. The build stamped the candidacy's colour by its party id and its election.
+const FILE_COLOUR_KEYS = new Set(partyPalettes.electionsFileWins.map((name) => normalizeName(name)));
 
-// The election palette by party id (the parties registry's `electionsById`, joined with the rows
-// above resolved to their ids: packages/registries/src/party-resolver.mjs electionColoursById).
+// The labels that only their brackets tell from another party's ("Communist Party of Ireland
+// (Marxist-Leninist)"), which normalizeName drops: keyed as printed.
+const BRACKETED_PARTY_COLOURS = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.electionsBracketed).map(([name, colour]) => /** @type {[string, string]} */ ([name.toLowerCase(), colour])));
+
+/**
+ * A bracketed label's own colour, where its brackets change it.
+ * @param {unknown} party
+ * @returns {string | undefined}
+ */
+const bracketedPartyColour = (party) => (typeof party === 'string' && party.includes('(') ? BRACKETED_PARTY_COLOURS.get(party.trim().toLowerCase()) : undefined);
+
+// The same colours by party id (party-resolver.mjs electionColoursById), and the ids that have
+// another colour for some bodies or dates.
 const PARTY_COLOURS_BY_ID = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.electionsById));
+const PARTY_IDS_VARYING = new Set(partyPalettes.electionsByIdVaries);
 
 /** The colour of a party with none of its own, or of no party (the build's fallback slate). */
 export const NEUTRAL_PARTY_COLOUR = partyPalettes.neutral;
@@ -242,26 +252,30 @@ export function isPlaceholderPartyColour(colour) {
 }
 
 /**
- * True for the parties whose file colours are overridden (see REGISTRY_COLOUR_KEYS).
+ * True when the registry settles a party's colour by its name, whatever a file says.
  * @param {unknown} party
  * @returns {boolean}
  */
 export function isRegistryColourParty(party) {
-  return REGISTRY_COLOUR_KEYS.has(normalizeName(party));
+  const key = normalizeName(party);
+  return DEFAULT_PARTY_COLOURS.has(key) && !FILE_COLOUR_KEYS.has(key);
 }
 
 /**
- * The colour a party is drawn in. The registry wins for REGISTRY_COLOUR_KEYS and over a
- * placeholder grey; otherwise the result file's own colour is kept.
+ * The colour a party is drawn in: the registry's, whatever the result file says (owner, 20 Dec
+ * 2026: one authority). The candidacy's own colour stands for a party the registry has no colour
+ * for, and for a name that does not settle it (FILE_COLOUR_KEYS), unless it is a placeholder grey.
  * @param {unknown} party
- * @param {unknown} [sourceColour] the result file's colour (Party_Colour)
+ * @param {unknown} [sourceColour] the result file's colour (Party_Colour), or the one the build stamped
  * @param {string} [fallback]
  * @returns {string}
  */
 export function resolvePartyColour(party, sourceColour = '', fallback = NEUTRAL_PARTY_COLOUR) {
+  const bracketed = bracketedPartyColour(party);
+  if (bracketed) return bracketed;
   const key = normalizeName(party);
   const registry = DEFAULT_PARTY_COLOURS.get(key);
-  if (registry && REGISTRY_COLOUR_KEYS.has(key)) return registry;
+  if (registry && !FILE_COLOUR_KEYS.has(key)) return registry;
   const source = String(sourceColour || '').trim();
   if (source && !(registry && isNeutralGrey(source))) return source;
   return registry || source || fallback;
@@ -380,7 +394,7 @@ export function normalizeParty(value) {
  * @returns {string}
  */
 export function partyColour(value, fallback = NEUTRAL_PARTY_COLOUR) {
-  return DEFAULT_PARTY_COLOURS.get(normalizeName(value)) || fallback;
+  return bracketedPartyColour(value) || DEFAULT_PARTY_COLOURS.get(normalizeName(value)) || fallback;
 }
 
 /**
@@ -398,7 +412,8 @@ export function partyColourForId(partyId) {
  * as printed (the palettes); failing those, the colour its candidates' result files give most
  * often, a placeholder grey aside; else the neutral colour. Keyed by id first because the records
  * name a party as the registry does ("Democratic Unionist Party"), which the name-keyed palette
- * ("dup") does not hold (Elections benchmark of 29 Nov 2026, fix 1).
+ * ("dup") does not hold (Elections benchmark of 29 Nov 2026, fix 1). A party with a colour for each
+ * jurisdiction or period takes the one the build stamped on its candidates.
  * @param {{ partyId?: unknown, party?: unknown, labels?: unknown[] }} row
  * @param {Map<string, number>} [candidateColours] colour -> candidates drawn in it
  * @returns {string}
@@ -408,7 +423,8 @@ export function summaryPartyColour(row, candidateColours) {
   const fromFiles = [...(candidateColours || new Map())]
     .filter(([colour]) => /^#[0-9a-f]{6}$/i.test(colour) && !isNeutralGrey(colour))
     .sort((a, b) => b[1] - a[1])[0]?.[0];
-  return partyColourForId(row.partyId) || byName || (fromFiles ? fromFiles.toLowerCase() : '') || NEUTRAL_PARTY_COLOUR;
+  const stamped = fromFiles ? fromFiles.toLowerCase() : '';
+  return (PARTY_IDS_VARYING.has(String(row.partyId ?? '')) && stamped) || partyColourForId(row.partyId) || byName || stamped || NEUTRAL_PARTY_COLOUR;
 }
 
 // What a candidate's Status means (RG-01), in the order tried: the statuses registry's

@@ -122,7 +122,7 @@ test('W59C-07 Langhammer, European election 1989: Labour Representation Group, a
   assert.ok(entity?.aliases.includes('Labour Representation Group'));
   assert.match(entity.source, /ark\.ac\.uk\/elections\/fe89/);
   assert.match(entity.source, /Elliott & Flackes/);
-  const palette = json('data/registries/parties/palettes.json').elections.find((/** @type {any} */ p) => p.party === 'labour representation group');
+  const palette = json('data/registries/parties/palettes.json').electionsById.find((/** @type {any} */ p) => p.party === 'labour-representation-group');
   assert.equal(palette?.colour, langhammer[0].Party_Colour);
 });
 

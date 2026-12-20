@@ -132,9 +132,9 @@ export function knownPartyColour(party, roi = false) {
 }
 
 /**
- * The colour the election pane shows for a party: a file's explicit colour unless it is a
- * placeholder grey hiding a known colour, then the route palette, the shared registry and the
- * local palette. `roi` is usesMainRoiPartyPalette() for the active election.
+ * The colour the election pane shows for a party: the registry's by its name, else the colour the
+ * candidacy carries unless it is a placeholder grey hiding a known colour, then the route palette,
+ * the shared registry and the local palette. `roi` is usesMainRoiPartyPalette() for the active election.
  * @param {unknown} party
  * @param {unknown} [explicit]  the file's own colour
  * @param {boolean} [roi]
@@ -142,9 +142,9 @@ export function knownPartyColour(party, roi = false) {
 export function mainPanePartyColour(party, explicit = '', roi = false) {
   const explicitColour = String(explicit || '').trim();
   const normalizedParty = normalizeName(party);
-  // The pre-1922 parties always take the shared registry's colour: their files' colours
-  // were assigned by an old party code and are wrong (packages/core/src/election-domain.mjs). A file's
-  // placeholder grey never hides a colour the party has.
+  // The registry's colour for the party, whatever the file says (one authority, owner 20 Dec 2026);
+  // the candidacy's own for a party it has none for, or a name that does not settle it
+  // (packages/core/src/election-domain.mjs). A file's placeholder grey never hides a colour the party has.
   if (normalizedParty && isRegistryColourParty(party)) return electionPartyColour(party);
   if (explicitColour && !(isPlaceholderPartyColour(explicitColour) && knownPartyColour(party, roi))) return explicitColour;
   if (!normalizedParty) return explicitColour || MAP_COLOURS.partyGrey;

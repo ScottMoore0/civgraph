@@ -8,7 +8,7 @@ import { restoreStageFractions } from '../../lib/stage-fractions.mjs';
 import { subPanelIndex } from '../../lib/candidate-sub-panels.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
-import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { createPartyColours, createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { nameWithoutTitles, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { printedGeneration } from '@civgraph/core/name-suffixes.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
@@ -375,13 +375,9 @@ const partyLabelInterpreter = createPartyLabelInterpreter(labelInterpretationRul
 // The one party resolver (Elections review of 28 Nov 2026, phase 0.1): every candidacy carries the
 // party it is counted under, however its label was printed.
 const PARTY_RESOLVER = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
-// The colours some parties' candidacies take by party id (the palettes' `electionsById` rows marked
-// `candidates`): a party that shares its name with another (the National Party of 2016 and that of
-// 1995) cannot be coloured by name, so a candidacy with no colour of its own takes its party's here.
-const CANDIDATE_COLOURS_BY_ID = new Map(
-  /** @type {{ palettes: { electionsById: Array<{ party: string, colour: string, candidates?: true }> } }} */ (/** @type {unknown} */ (loadRegistry('parties')))
-    .palettes.electionsById.filter((row) => row.candidates).map((row) => [row.party, row.colour.toLowerCase()])
-);
+// Each party's one colour, by its id and the election (the palettes' `electionsById`, with the
+// owner's rule of 20 Dec 2026 in that file's description).
+const PARTY_COLOUR_OF = createPartyColours(/** @type {Parameters<typeof createPartyColours>[0]} */ (/** @type {unknown} */ (loadRegistry('parties'))));
 
 /**
  * Each candidate's partyId and partyName (party-resolver.mjs) and nameParts, in place; `party`
@@ -403,8 +399,8 @@ export function stampCandidateParties(results, entry) {
       const party = PARTY_RESOLVER.resolve(candidate['party'], context);
       candidate['partyId'] = party.id;
       candidate['partyName'] = party.name;
-      const idColour = CANDIDATE_COLOURS_BY_ID.get(party.id);
-      if (idColour && ElectionDomain.isPlaceholderPartyColour(candidate['colour'])) candidate['colour'] = idColour;
+      // The registry's colour for the party, whatever its result file says.
+      candidate['colour'] = PARTY_COLOUR_OF(party.id, context) || candidate['colour'];
       // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
       if (printedNames) {
         if (!candidate['nameParts'] && candidate['name'] && candidate['name'] !== 'Non-transferable') {
@@ -434,7 +430,19 @@ export function stampCandidateParties(results, entry) {
         if (!candidate['nameAsPrinted']) candidate['nameAsPrinted'] = candidate['name'];
       }
     }
+    stampResultColours(result);
   }
+}
+
+/**
+ * A contest's own colours (its winner's and its leader's) from its stamped candidates of that party:
+ * they were looked up by the party's name, which does not say which election it is.
+ * @param {{ candidates?: Array<Record<string, unknown>>, colour?: unknown, leadingColour?: unknown, winnerParty?: unknown, leadingParty?: unknown }} result
+ */
+function stampResultColours(result) {
+  const of = (/** @type {unknown} */ party) => (party ? (result.candidates || []).find((candidate) => candidate['party'] === party)?.['colour'] : undefined);
+  if (result.colour) result.colour = of(result.winnerParty || result.leadingParty) || result.colour;
+  if (result.leadingColour) result.leadingColour = of(result.leadingParty) || result.leadingColour;
 }
 
 /**

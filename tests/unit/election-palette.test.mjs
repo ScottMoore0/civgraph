@@ -24,7 +24,7 @@ import { numericColour as rendererNumericColour } from '@civgraph/map/views/elec
 test('tables and labels', () => {
   assert.equal(MODE_LABELS.leadingParty, 'Leading party');
   assert.equal(PARTY_COLOURS.get('sdlp'), '#2aa82c');
-  assert.equal(ROI_MAIN_PARTY_COLOURS.get('fianna fail'), '#66BB66');
+  assert.equal(ROI_MAIN_PARTY_COLOURS.get('fianna fail'), '#66bb66');
 });
 
 test('partyColour reads the local palette by normalised name, grey otherwise', () => {
@@ -60,9 +60,11 @@ test('usesMainRoiPartyPalette is judged from the bundle and entry', () => {
 });
 
 test('mainPanePartyColour: explicit colour, placeholder grey, route palette', () => {
-  assert.equal(mainPanePartyColour('Fianna Fáil', '', true), '#66BB66');
+  assert.equal(mainPanePartyColour('Fianna Fáil', '', true), '#66bb66');
   assert.equal(mainPanePartyColour('Fianna Fáil', '', false), '#66bb66');
-  assert.equal(mainPanePartyColour('Fianna Fáil', '#123456', true), '#123456');
+  // The registry's colour wins over the file's; the file's stands for a party with none.
+  assert.equal(mainPanePartyColour('Fianna Fáil', '#123456', true), '#66bb66');
+  assert.equal(mainPanePartyColour('Nobody in particular', '#123456', true), '#123456');
   // A placeholder grey never hides a colour the party has.
   assert.equal(mainPanePartyColour('SDLP', '#6b7280'), '#2aa82c');
   // ...but stays for a party with no colour.
@@ -74,7 +76,7 @@ test('mainPanePartyColour: explicit colour, placeholder grey, route palette', ()
 });
 
 test('knownPartyColour', () => {
-  assert.equal(knownPartyColour('Independent', true), '#DCDCDC');
+  assert.equal(knownPartyColour('Independent', true), '#dcdcdc');
   assert.equal(knownPartyColour('', true), '');
   assert.equal(knownPartyColour('Nobody in particular'), '');
 });
@@ -84,15 +86,15 @@ test('partyColourForResult prefers an elected candidate of the party when asked'
     leadingName: 'B',
     winnerName: 'B',
     candidates: [
-      { name: 'A', party: 'Fianna Fáil', colour: '#111111', elected: true },
-      { name: 'B', party: 'Fianna Fáil', colour: '#222222', elected: false },
+      { name: 'A', party: 'Town Party', colour: '#111111', elected: true },
+      { name: 'B', party: 'Town Party', colour: '#222222', elected: false },
       { name: 'C', party: 'Fine Gael', colour: '#333333' }
     ]
   };
-  assert.equal(partyColourForResult(result, 'Fianna Fáil', '', { preferElected: true }), '#111111');
-  assert.equal(partyColourForResult(result, 'Fianna Fáil'), '#222222');
-  assert.equal(partyColourForResult(result, 'Labour', '', { roi: true }), '#CC0000');
-  assert.equal(partyColourForResult({}, 'Labour', '#444444'), '#444444');
+  assert.equal(partyColourForResult(result, 'Town Party', '', { preferElected: true }), '#111111');
+  assert.equal(partyColourForResult(result, 'Town Party'), '#222222');
+  assert.equal(partyColourForResult(result, 'Labour', '', { roi: true }), '#cc0000');
+  assert.equal(partyColourForResult({}, 'Town Party', '#444444'), '#444444');
 });
 
 test('colourForMode by mode', () => {
@@ -106,7 +108,7 @@ test('colourForMode by mode', () => {
     seatsWon: 6,
     quota: 1_000
   };
-  assert.equal(colourForMode('winner', result, true), '#6699FF');
+  assert.equal(colourForMode('winner', result, true), '#6699ff');
   assert.equal(colourForMode('leadingParty', result, false), '#6699ff');
   assert.equal(colourForMode('turnout', result), '#92400e');
   assert.equal(colourForMode('voteShare', result), '#fef3c7');

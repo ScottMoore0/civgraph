@@ -327,6 +327,8 @@ export function createPartyResolver(registry) {
   return {
     resolve,
     isNoParty,
+    /** @param {unknown} label  does the party it names depend on the election (a narrowed alias)? */
+    isContextual: (label) => scoped.has(partyNameKey(clean(label))),
     aliasToId,
     folds,
     /** @param {string} id  a party id: its name, or null for one the registry does not name */
@@ -337,19 +339,98 @@ export function createPartyResolver(registry) {
 }
 
 /**
- * The election palette keyed by party id: each `elections` row (keyed by a folded name) resolved
- * to the party it names, a later row winning as in that palette, then the `electionsById` rows
- * (keyed by id), which win. The records give a party the name the registry gives it ("Democratic
- * Unionist Party"), which the name-keyed palette ("dup") does not hold, so a summary row is
- * coloured by its id (Elections benchmark of 29 Nov 2026, fix 1).
- * @param {PartyResolverRegistry & { palettes: { elections: Array<{ party: string, colour: string }>, electionsById: Array<{ party: string, colour: string }> } }} registry
- * @returns {Array<[string, string]>} [party id, colour], sorted by id
+ * @typedef {{ bodies?: string[], from?: string, until?: string, colour: string, note?: string }} PartyColourWhen  another colour of the same id, for some bodies or a half-open date window
+ * @typedef {{ party: string, colour: string, note?: string, when?: PartyColourWhen[] }} PartyColourRow  a party's colour by its id: the one authority
+ * @typedef {{ party: string, id?: string, body?: string, colour?: string, fileWins?: true, note?: string }} PartyNameRow  a name a reader looks a party up by: the party's id, or a colour of its own
+ * @typedef {{ elections: PartyNameRow[], electionsById: PartyColourRow[], mapLocal: PartyNameRow[], mapRoi: PartyNameRow[], mapFill?: PartyNameRow[], viewer: PartyNameRow[] }} PartyPalettes
+ */
+
+/**
+ * The colour of a party by its id, from the palettes' `electionsById` (the one authority: the
+ * owner's rule of 20 Dec 2026 is in that file's description). The context picks a row's `when`:
+ * the Greens of the two jurisdictions are one id and two colours; without one, the row's own.
+ * @param {{ palettes: Pick<PartyPalettes, 'electionsById'> }} registry
+ * @returns {(partyId: unknown, context?: PartyContext) => string} '' for a party with no colour
+ */
+export function createPartyColours(registry) {
+  const byId = new Map(registry.palettes.electionsById.map((row) => [row.party, row]));
+  return (partyId, context) => {
+    const row = byId.get(String(partyId ?? ''));
+    if (!row) return '';
+    const date = String(context?.date || '');
+    const when = context && (row.when || []).find((rule) => (!rule.bodies || rule.bodies.includes(String(context.body || '')) || rule.bodies.includes(String(context.bodyGroup || '')))
+      && (!rule.from || date >= rule.from) && (!rule.until || (date !== '' && date < rule.until)));
+    return (when || row).colour.toLowerCase();
+  };
+}
+
+/**
+ * A name-keyed palette as [name, colour]: each row in the colour of the party it names.
+ * @param {{ palettes: PartyPalettes }} registry
+ * @param {'elections' | 'mapLocal' | 'mapRoi' | 'mapFill' | 'viewer'} palette
+ * @returns {Array<[string, string]>}
+ */
+export function paletteColours(registry, palette) {
+  const colourOf = createPartyColours(registry);
+  return (registry.palettes[palette] || []).map(({ party, id, body, colour }) => [party, colour || colourOf(id, body ? { body } : undefined)]);
+}
+
+/**
+ * The colours by party id, for a reader with no election to hand: [party id, colour], sorted by id.
+ * @param {{ palettes: Pick<PartyPalettes, 'electionsById'> }} registry
+ * @returns {Array<[string, string]>}
  */
 export function electionColoursById(registry) {
-  const { resolve } = createPartyResolver(registry);
-  /** @type {Map<string, string>} */
-  const byId = new Map();
-  for (const { party, colour } of registry.palettes.elections) byId.set(resolve(party).id, colour.toLowerCase());
-  for (const { party, colour } of registry.palettes.electionsById) byId.set(party, colour.toLowerCase());
-  return [...byId].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return registry.palettes.electionsById.map(({ party, colour }) => /** @type {[string, string]} */ ([party, colour.toLowerCase()]))
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+/**
+ * A name as a reader without brackets folds it (election-domain.mjs normalizeName drops them).
+ * @param {string} name
+ */
+const unbracketedKey = (name) => partyNameKey(name.replace(/\([^)]*\)/g, ' '));
+
+/**
+ * The election palette by name, for a reader that has only a label: the names the registry gives
+ * each coloured party (its own, its short name, its spellings), then the palette's `elections`
+ * rows. `fileWins` are the names that do not settle the colour alone: a label two parties share
+ * ("National Party"), a party with a `when`, and the rows marked so (Yes and No). For those the
+ * colour the build stamped on the candidacy stands. `bracketed` are the labels that only their
+ * brackets tell from another party's ("Communist Party of Ireland (Marxist-Leninist)"), as printed:
+ * a reader that folds brackets away looks there first.
+ * @param {PartyResolverRegistry & { palettes: PartyPalettes }} registry
+ * @returns {{ colours: Array<[string, string]>, fileWins: string[], bracketed: Array<[string, string]> }}
+ */
+export function electionNameColours(registry) {
+  const { resolve, isContextual, nameOf } = createPartyResolver(registry);
+  const colourOf = createPartyColours(registry);
+  const varies = new Set(registry.palettes.electionsById.filter((row) => row.when).map((row) => row.party));
+  const entities = new Map(registry.entities.entities.map((entity) => [entity.id, entity]));
+  /** @type {Map<string, { name: string, colour: string, fileWins: boolean }>} the name as a reader folds it -> its colour */
+  const out = new Map();
+  /** @type {Set<string>} */
+  const labels = new Set();
+  for (const { party: id } of registry.palettes.electionsById) {
+    const entity = entities.get(id);
+    for (const value of [nameOf(id), entity?.name, entity?.shortName, ...(entity?.aliases || []).filter((alias) => typeof alias === 'string')]) {
+      const name = clean(value);
+      if (name && resolve(name).id === id) labels.add(name);
+    }
+  }
+  for (const record of registry.labelIds.party_ids || []) if (clean(record.canonical_name)) labels.add(clean(record.canonical_name));
+  const coloured = [...labels].map((name) => ({ name, id: resolve(name).id })).filter(({ id }) => colourOf(id));
+  // The names without brackets first: theirs is the colour the folded name has.
+  for (const { name, id } of coloured.toSorted((a, b) => Number(a.name.includes('(')) - Number(b.name.includes('(')))) {
+    const key = unbracketedKey(name);
+    if (key && !out.has(key)) out.set(key, { name, colour: colourOf(id), fileWins: varies.has(id) || isContextual(name) });
+  }
+  for (const { party, id, body, colour, fileWins } of registry.palettes.elections) {
+    out.set(unbracketedKey(party), { name: party, colour: colour || colourOf(id, body ? { body } : undefined), fileWins: Boolean(fileWins) || varies.has(String(id)) || isContextual(party) });
+  }
+  return {
+    colours: [...out.values()].map((row) => [row.name, row.colour]),
+    fileWins: [...out.values()].filter((row) => row.fileWins).map((row) => row.name),
+    bracketed: coloured.filter(({ name, id }) => name.includes('(') && out.get(unbracketedKey(name))?.colour !== colourOf(id)).map(({ name, id }) => [name, colourOf(id)])
+  };
 }

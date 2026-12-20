@@ -193,12 +193,12 @@ export interface PartiesRegistry {
       candidates?: string[];
     }[];
   };
-  /** The party colour palettes the code draws with (data/registries/parties/palettes.json): each an ordered list keyed by the party name as its reader folds it. */
+  /** The party colour palettes the code draws with (data/registries/parties/palettes.json): `electionsById` the colour of each party, the others the names their readers look a party up by. */
   palettes: {
     description: string;
     elections: Palette;
-    /** Keyed by party id (packages/registries/src/party-resolver.mjs), not by name: the colour of a party no `elections` row names. The browser slice joins it with the `elections` rows resolved to their ids; a row here wins. */
-    electionsById: Palette;
+    /** Each party's colour by party id (packages/registries/src/party-resolver.mjs): the one authority, which the name-keyed palettes refer to. */
+    electionsById: PartyColours;
     mapLocal: Palette;
     mapRoi: Palette;
     /** A party's colour where it fills an area on a map at partial opacity (election-domain.mjs mapFillColour), for a party whose own colour reads as the base map there; keyed by the party name as normalizeName folds it. */
@@ -226,12 +226,30 @@ export interface PartiesRegistry {
 export type Palette = {
   /** The party name as the reader folds it. */
   party: string;
-  colour: string;
-  /** Drawn in this colour even where the result file has one of its own (resolvePartyColour). */
-  registryWins?: true;
-  /** An `electionsById` row only: the party's candidacies whose files carry no colour (or a placeholder grey) are given this colour when their party id is stamped (scripts/build/election-manifest/corrections.mjs stampCandidateParties), for a party whose name it shares with another party and so cannot be keyed by name. */
-  candidates?: true;
+  /** The party it names: the row takes its colour from `electionsById`. */
+  id?: Id;
+  /** With `id`, the body whose colour is meant, where the party's row has a `when` for it. */
+  body?: Id;
+  /** Only for a name that is no party in `electionsById`. */
+  colour?: Colour;
+  /** An `elections` row only: the colour the result file or the map's own palette gives stands (Yes and No). */
+  fileWins?: true;
   note?: string;
+}[];
+
+export type PartyColours = {
+  party: Id;
+  colour: Colour;
+  /** Where the colour comes from: the Wikipedia page, its revision and the date read, or why another colour is used. */
+  note: string;
+  /** Another colour of the same id, for some bodies (a body slug or group) or a half-open date window; the first that fits is used. */
+  when?: {
+    bodies?: Id[];
+    from?: Date;
+    until?: Date;
+    colour: Colour;
+    note: string;
+  }[];
 }[];
 
 export type Path = string;
@@ -297,6 +315,4 @@ export interface Entity {
   observed?: {
     [key: string]: unknown;
   };
-  colour?: Colour;
-  colourSource?: string;
 }

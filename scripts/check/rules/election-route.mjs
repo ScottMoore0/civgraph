@@ -126,13 +126,13 @@ const uiControllerSource = dotted(readUiControllerSource());
 const mapControllerSource = dotted(readFileSync('packages/map/src/renderer/map-controller.js', 'utf8'));
 // The map's Republic of Ireland party palette is registry data since 12 Nov 2026 (rf8-registries,
 // data/registries/parties/palettes.json mapRoi), read by packages/map/src/election/palette.mjs.
-/** @type {{ party?: string, colour?: string }[]} */
-const roiPalette = JSON.parse(readFileSync('data/registries/parties/palettes.json', 'utf8')).mapRoi || [];
+/** @type {Array<[string, string]>} the palette as the map reads it, [name, colour] */
+const roiPalette = JSON.parse(readFileSync('packages/registries/src/browser/party-palettes.json', 'utf8')).mapRoi || [];
 /**
  * @param {string} party
  * @param {string} colour
  */
-const roiPaletteHas = (party, colour) => roiPalette.some((row) => row.party === party && row.colour === colour);
+const roiPaletteHas = (party, colour) => roiPalette.some(([name, value]) => name === party && value.toLowerCase() === colour.toLowerCase());
 const labelsSource = dotted(readFileSync('packages/map/src/renderer/labels.js', 'utf8'));
 const featureRepairsSource = dotted(readFileSync('packages/map/src/renderer/feature-property-repairs.js', 'utf8'));
 const test2Css = readFileSync('packages/map/app/test2.css', 'utf8');

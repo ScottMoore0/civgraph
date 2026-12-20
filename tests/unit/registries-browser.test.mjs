@@ -90,18 +90,19 @@ test('registries/browser: the catalogue shelves and labels the registries give (
   assert.equal(BODY_SHORT['dail-eireann'], 'Dáil');
 });
 
-test('registries/browser: the party palettes are the tables the code held (12 Nov 2026, rf8-registries)', async () => {
+test('registries/browser: the party palettes come from the registry, by name', async () => {
   const { PARTY_COLOURS, ROI_MAIN_PARTY_COLOURS } = await import('@civgraph/map/election/palette.mjs');
   const { isRegistryColourParty, partyColour, resolvePartyColour } = await import('@civgraph/core/election-domain.mjs');
   assert.equal(PARTY_COLOURS.size, 31);
   assert.equal(ROI_MAIN_PARTY_COLOURS.size, 25);
   assert.equal(PARTY_COLOURS.get("people's democracy"), '#ff0000');
-  assert.equal(ROI_MAIN_PARTY_COLOURS.get('fianna fail'), '#66BB66');
-  // A name listed twice takes its later colour; the pre-1922 parties' colours win over a file's.
+  assert.equal(ROI_MAIN_PARTY_COLOURS.get('fianna fail'), '#66bb66');
+  // A name listed twice takes its later colour; the registry's colours win over a file's.
   assert.equal(partyColour('Conservative'), '#0087dc');
   assert.equal(resolvePartyColour('Irish Parliamentary Party', '#123456'), '#99ff66');
-  assert.equal(resolvePartyColour('Fianna Fáil', '#123456'), '#123456');
+  assert.equal(resolvePartyColour('Fianna Fáil', '#123456'), '#66bb66');
   assert.equal(resolvePartyColour('Fianna Fáil', '#888888'), '#66bb66');
-  for (const party of ['no label', 'unity', 'ulster popular unionist party', 'parnellite', 'liberal']) assert.ok(isRegistryColourParty(party), party);
-  assert.ok(!isRegistryColourParty('fianna fail'));
+  for (const party of ['no label', 'unity', 'ulster popular unionist party', 'parnellite', 'liberal', 'fianna fail']) assert.ok(isRegistryColourParty(party), party);
+  // A name two parties share does not settle the colour.
+  for (const party of ['national party', 'green party', 'yes']) assert.ok(!isRegistryColourParty(party), party);
 });

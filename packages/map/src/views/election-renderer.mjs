@@ -310,7 +310,7 @@ export class SharedElectionRenderer {
           <tbody>${candidates.map((candidate) => `
             <tr class="${candidate['elected'] ? 'test2-election-table__elected' : ''}">
               <td><button type="button" class="test2-election-link election-entity-link" data-election-entity="candidate" data-election-entity-key="${escapeHtml(candidate['id'] || `${candidate['name']}|${candidate['party']}`)}">${escapeHtml(candidate['name'] || candidate['candidate'] || '')}</button></td>
-              <td class="election-party-cell" style="--party-colour:${escapeHtml(partyColour(candidate['party']) || candidate['colour'] || MAP_COLOURS.partyGrey)}"><button type="button" class="test2-election-link election-entity-link" data-election-entity="party" data-election-entity-key="${escapeHtml(normalizeName(candidate['party']))}">${partyLabelHtml(candidate['party'] || '', escapeHtml)}</button></td>
+              <td class="election-party-cell" style="--party-colour:${escapeHtml(candidate['colour'] || partyColour(candidate['party']) || MAP_COLOURS.partyGrey)}"><button type="button" class="test2-election-link election-entity-link" data-election-entity="party" data-election-entity-key="${escapeHtml(normalizeName(candidate['party']))}">${partyLabelHtml(candidate['party'] || '', escapeHtml)}</button></td>
               <td>${formatNumber(candidate['firstPrefs'] ?? candidate['votes'] ?? '')}</td><td>${candidate.deltas ? formatSigned(candidate.deltas['firstPrefs']) : ''}</td><td>${formatNumber(candidate['finalVotes'] ?? candidate['firstPrefs'] ?? candidate['votes'] ?? '')}</td><td>${candidate['elected'] ? 'Elected' : escapeHtml(candidate['status'] || '')}</td>
             </tr>`).join('')}</tbody>
         </table>
