@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { currentLabel, fullNames, rowYears } from '../../scripts/build/catalogue/row-years.mjs';
-import { mapTitle, rowCitation, shownCount, yearSpan } from '@civgraph/map/catalogue/row-model.mjs';
+import { mapTitle, rowCitation, shownCount, rowSpan } from '@civgraph/map/catalogue/row-model.mjs';
 import { mapDate } from '@civgraph/map/catalogue/util.js';
 
 test('a row has a span only when every one of its maps is dated', () => {
@@ -22,10 +22,10 @@ test('maps still to be added are not in the span, unless the row has no map yet'
 
 test('a map still in force ends the span at the present and is marked current', () => {
   assert.deepEqual(rowYears({ maps: [1977, 1915], current: true }), { years: [1915, 1977], present: true });
-  assert.equal(yearSpan([1915, 1977], true), '1915–present');
-  assert.equal(yearSpan([1915, 1977]), '1915–1977');
-  assert.equal(yearSpan([1977, 1977]), '1977');
-  assert.equal(yearSpan(undefined), '');
+  assert.equal(rowSpan([1915, 1977], true), '1915–present');
+  assert.equal(rowSpan([1915, 1977]), '1915–1977');
+  assert.equal(rowSpan([1977, 1977]), '1977');
+  assert.equal(rowSpan(undefined), '');
   assert.equal(currentLabel('1977', true), '1977 (current)');
   assert.equal(currentLabel('2023 (current)', true), '2023 (current)');
   assert.equal(currentLabel('1957', false), '1957');

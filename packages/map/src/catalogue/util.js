@@ -2,7 +2,7 @@
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import providerRegistry from '../../../registries/src/browser/providers.mjs';
 import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
-import { providerIndex, yearSpan } from './row-model.mjs';
+import { providerIndex, rowSpan } from './row-model.mjs';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -81,8 +81,8 @@ export const yearOf = (d) => {
   return m ? Number(m[1]) : null;
 };
 
-/** A span of years (row-model.mjs yearSpan). */
-export const span = yearSpan;
+/** A span of years (row-model.mjs rowSpan). */
+export const span = rowSpan;
 
 /**
  * Text colour that reads on a fill of the given colour.

@@ -42,6 +42,8 @@ import { labelFieldsFromCatalogue } from '../lib/catalogue-label-fields.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
+/** The fill the render records of plain boundary maps carry; the app draws none unless the catalogue asks for one. */
+const OUTLINE_FILL = 0.18;
 const CHECK = process.argv.includes('--check');
 
 const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
@@ -59,6 +61,7 @@ let stylePropsAdded = 0;
 let textLayers = 0;
 let textFieldsAdded = 0;
 let labelLayers = 0;
+let dateLayers = 0;
 
 for (const layer of render.layers || []) {
   const mapId = layer.sourceMapId || String(layer.id || '').replace(/-vector$/, '');
@@ -119,6 +122,17 @@ for (const layer of render.layers || []) {
     }
   }
 
+  // THE DATE is catalogue-owned and REPLACED: the day, month or year of the map's source
+  // (Phelim Birch's comments of 2026). A layer does not keep a date the catalogue has corrected.
+  for (const field of ['date', 'dateEffective', 'dateEnd']) {
+    const value = map[field] ?? null;
+    if ((layer[field] ?? null) === value || (field === 'date' && value === null)) continue;
+    dateLayers += 1;
+    if (CHECK) continue;
+    if (value === null && field === 'dateEnd') delete layer[field];
+    else layer[field] = value;
+  }
+
   // APPROXIMATE STRETCHES (boundary audit, 7 Nov 2026) are catalogue-owned and REPLACED, like the
   // name: the renderer draws the edition's approximate lines dotted from this field, and a stale copy
   // would keep dots on lines a later audit confirmed. Removed from the render record when the
@@ -141,6 +155,18 @@ for (const layer of render.layers || []) {
     if (!CHECK) Object.assign(layer, labelFields);
   }
 
+  // ONE STYLE FOR BOUNDARY MAPS (Phelim Birch, 27 Nov 2026): a polygon map the catalogue gives no fill
+  // is the catalogue's outline, so its line and colour replace what the conversion wrote, and a fill
+  // the conversion gave it goes to the same default as the rest.
+  if (layer.geometryType === 'polygon' && map.style && map.style['fillOpacity'] === undefined && layer.style) {
+    const outline = Object.entries(map.style).filter(([key, value]) => JSON.stringify(layer.style[key]) !== JSON.stringify(value));
+    if (outline.length) {
+      styleLayers += 1;
+      stylePropsAdded += outline.length;
+      if (!CHECK) layer.style = { ...layer.style, ...map.style, fillColor: map.style['color'] ?? layer.style.fillColor, fillOpacity: OUTLINE_FILL };
+    }
+  }
+
   if (map.style && typeof map.style === 'object') {
     const target = layer.style && typeof layer.style === 'object' ? layer.style : null;
     const missingProps = Object.keys(map.style).filter((k) => !target || !(k in target));
@@ -156,12 +182,13 @@ for (const layer of render.layers || []) {
 }
 
 if (CHECK) {
-  if (keywordLayers || styleLayers || providerLayers || textLayers || labelLayers) {
+  if (keywordLayers || styleLayers || providerLayers || textLayers || labelLayers || dateLayers) {
     console.error('FAIL: the render record is missing catalogue display fields.');
     console.error(`  - ${keywordLayers} layer(s) missing ${keywordsAdded} keyword(s)`);
     console.error(`  - ${styleLayers} layer(s) missing ${stylePropsAdded} style propert(ies)`);
     console.error(`  - ${providerLayers} layer(s) missing ${providersAdded} provider credit(s)`);
     console.error(`  - ${textLayers} layer(s) with a stale name or description`);
+    console.error(`  - ${dateLayers} date field(s) the catalogue has changed`);
     console.error(`  - ${labelLayers} layer(s) whose labels do not use the catalogue's label property`);
     console.error('');
     console.error('  Keywords are search terms: a layer tagged in the catalogue and not in the');
@@ -178,4 +205,4 @@ console.log(`Synced ${keywordsAdded} keyword(s) into ${keywordLayers} layer(s), 
   + `${stylePropsAdded} style propert(ies) into ${styleLayers} layer(s), `
   + `${providersAdded} provider credit(s) into ${providerLayers} layer(s), `
   + `${textFieldsAdded} name/description field(s) into ${textLayers} layer(s), `
-  + `and the label property of ${labelLayers} layer(s).`);
+  + `${dateLayers} date field(s), and the label property of ${labelLayers} layer(s).`);

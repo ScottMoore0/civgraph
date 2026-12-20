@@ -293,7 +293,7 @@ function assertCatalogueMetadata() {
 
   assert(findMap('tailte-built-up-1m')?.labelProperty === 'F_CODE', 'Tailte Built-Up Areas polygon map must label with F_CODE');
   assert(findMap('tailte-built-up-points-250k')?.labelProperty === 'NAMN1', 'Tailte Built-Up Areas point map must label with NAMN1');
-  assert(findMap('cso-urban-areas-2022')?.date === 2022, 'CSO Urban Areas 2022 must have date metadata so catalogue display derives 2022');
+  assert(findMap('cso-urban-areas-2022')?.date === '2022-04-03', 'CSO Urban Areas 2022 must be dated by its census day, 3 April 2022');
   const roiDailClass = mapsDb.classes?.find((item) => item.id === 'roi-dail');
   const dail1959Browse = browseMapsIndex.items?.find((item) => item.id === 'dail-1959');
   const dail1959Layer = testMetadata.layers?.find((item) => item.sourceMapId === 'dail-1959');
@@ -331,7 +331,7 @@ function assertCatalogueMetadata() {
     const renderLayer = (testMetadata.layers || []).find((item) => item.id === `${id}-vector`);
     assert(findMap(id)?.labelProperty === field && renderLayer?.labelProperty === field, `${id} must label GLPR features by ${field} in the catalogue and the render record`);
   }
-  assert(findMap('roi-national-planning-applications')?.labelProperty === 'Development Address', 'ROI National Planning Applications must label features by Development Address');
+  assert(findMap('roi-national-planning-applications')?.labelProperty === 'ApplicationNumber', 'ROI National Planning Applications must label features by application number (Phelim Birch, 1 Dec 2026)');
 }
 
 /** @param {unknown} status */

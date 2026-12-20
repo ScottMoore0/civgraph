@@ -32,14 +32,15 @@ function linkedItem(item, links) {
  */
 export function withLinks(descriptions, refs, links) {
   return Object.fromEntries(Object.entries(descriptions).map(([id, described]) => {
-    const { refs: _old, ...rest } = described;
-    const words = JSON.stringify(rest.text || []);
+    const { refs: _old, ...rest } = /** @type {Described} */ (described);
+    const words = JSON.stringify(rest['text'] || []);
     const named = (refs[id] || []).filter((r) => words.includes(JSON.stringify(r.text).slice(1, -1)));
+    const sources = /** @type {Described} */ (described).sources;
     /** @type {Described} */
     const out = {};
     for (const [field, value] of Object.entries(rest)) {
-      out[field] = field === 'sources' && rest.sources
-        ? rest.sources.map((g) => ({ ...g, items: g.items.map((item) => linkedItem(item, links)) })) : value;
+      out[field] = field === 'sources' && sources
+        ? sources.map((g) => ({ ...g, items: g.items.map((item) => linkedItem(item, links)) })) : value;
       if (field === 'text' && named.length) out['refs'] = named;
     }
     return [id, /** @type {T} */ (out)];

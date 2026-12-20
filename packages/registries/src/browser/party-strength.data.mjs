@@ -4611,7 +4611,7 @@ export default {
    "id": "right-to-change",
    "name": "Right to Change",
    "siteName": "Right to Change",
-   "shortName": "Right to Change",
+   "shortName": "R2C",
    "aliases": [
     "Right to Change"
    ]

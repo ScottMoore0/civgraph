@@ -13,6 +13,7 @@
  */
 
 import { rowCreditLine } from '../../../core/src/credits.mjs';
+import { yearSpan } from '../../../core/src/format.js';
 
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRowMember} CatalogueRowMember */
@@ -120,7 +121,7 @@ export function comparable(s, rec) {
  * @param {number[] | null | undefined} years @param {boolean} [present]
  * @returns {string}
  */
-export const yearSpan = (years, present = false) => (!years ? '' : present ? `${years[0]}–present` : years[0] === years[1] ? String(years[0]) : `${years[0]}–${years[1]}`);
+export const rowSpan = (years, present = false) => (!years ? '' : present ? `${years[0]}–present` : yearSpan(years[0] ?? 0, years[1] ?? 0));
 
 /**
  * A map's feature count where it is worth giving: not for a map of one feature (Phelim Birch, 3 Dec
@@ -140,7 +141,7 @@ export const shownCount = (n, r) => (!r?.noCount && typeof n === 'number' && Num
  */
 export function rowCitation(s, url, accessed) {
   const who = rowCreditLine(s) || 'Civgraph';
-  const years = yearSpan(s.years, s.present);
+  const years = rowSpan(s.years, s.present);
   return `${who}. ${s.name}${years && !s.name.includes(years) ? ` (${years})` : ''} [map series]. Civgraph, ${url} (accessed ${accessed}).`;
 }
 
