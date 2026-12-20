@@ -155,6 +155,8 @@ export interface CatalogueRowElection extends CatalogueElection {
   mapless?: boolean;
   thumb?: string;
   about?: CatalogueAbout;
+  /** It has a results text in `electionTexts`, read when the row's About is opened. */
+  described?: boolean;
 }
 
 /** Where a link to a hidden map or a map to be added opens (built into mapLinks). */
@@ -172,6 +174,8 @@ export interface CatalogueDoc extends Catalogue {
   series: CatalogueRow[];
   maps: Record<string, CatalogueMapRec>;
   elections: CatalogueRowElection[];
+  /** The elections' results texts by key; not in the first load (?view=pane-core), read by ?view=contests. */
+  electionTexts?: Record<string, CatalogueAbout>;
   redirects?: Record<string, string>;
   mapLinks?: Record<string, CatalogueMapLink>;
   /** Hidden maps whose link opens a map on another subject; their Details page is their own (row-model.mjs detailHolders). */

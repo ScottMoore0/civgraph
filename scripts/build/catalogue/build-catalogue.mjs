@@ -113,7 +113,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * @typedef {{
  *   key: string, title: string, body?: string | undefined, bodySlug: string, date?: string | undefined, kind: string, seats: number,
  *   subtitle?: string, scope?: string, thumb?: string | undefined, thumbBorrowed?: boolean, contestType?: string, layerId?: string,
- *   sourceMapId?: string, bodyGroup?: string | null, mapless?: boolean, about?: unknown,
+ *   sourceMapId?: string, bodyGroup?: string | null, mapless?: boolean, about?: unknown, described?: boolean,
  *   members?: import('@civgraph/map/election-groups.mjs').CatalogueGroupMember[], bodySlugs?: string[], scopes?: string[], shortLabel?: string
  * }} ElectionOut
  */
@@ -171,6 +171,20 @@ const describedBy = (about) => {
 // An election's description, or the results text written from the records where it has none, and its
 // Context section (scripts/lib/election-about.mjs, as Browse).
 const electionAbout = readElectionAbouts(ROOT);
+/**
+ * What an election's row says of it. A person's description is in the row. A results text (a long
+ * list of them) goes to electionTexts instead, which /maps/ reads when one is opened
+ * (packages/core/src/catalogue-pane.mjs), and the row is marked `described`.
+ * @type {Record<string, import('../../lib/election-about.mjs').ElectionAbout>}
+ */
+const electionTexts = {};
+/** @param {ElectionOut} rec */
+function describeElection(rec) {
+  const about = electionAbout(rec.key);
+  if (!about) return;
+  if (about.text && !about.credit) rec.about = about;
+  else { rec.described = true; electionTexts[rec.key] = about; }
+}
 // Maps kept out of the pane on purpose, each with its reason; their parts may be placed instead.
 const hiddenIds = new Set((source.hidden || []).map((h) => h.id));
 /** @type {{ records: Map<string, MapRecord>, parts: Map<string, PartLink[]> }} */
@@ -650,8 +664,7 @@ const niLocalGroupRecords = [...niLocalGroups].map(([year, rounds]) => {
   const thumb = isIrelandLocalYear(year) && thumbs.has('administrative-counties-1899') ? 'administrative-counties-1899' : niLocalThumb;
   if (thumb) rec.thumb = thumb;
   // The owner's description of the round, under its key (ni-local__1949), or its results text.
-  const about = electionAbout(group.key);
-  if (about) rec.about = about;
+  describeElection(rec);
   return rec;
 });
 const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map((e) => {
@@ -671,8 +684,7 @@ const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map(
   if (e.bodyGroup) rec.bodyGroup = e.bodyGroup;
   if (e.placeholder || e.loadable === false) rec.mapless = true;
   if (e.displaySubtitle) rec.subtitle = e.displaySubtitle;
-  const about = electionAbout(e.key);
-  if (about) rec.about = about;
+  describeElection(rec);
   // Where it was held: Westminster elections before 1922 were all-Ireland ones.
   // The 1918 general election, filed as the first Dail's, was an all-island Westminster election.
   // A body data/registries/election-bodies.json describes says where its elections were held
@@ -910,6 +922,7 @@ const catalogue = {
   elections: electionsOut,
   electionBodies: bodies,
   contestIndex,
+  electionTexts,
   redirects,
   mapLinks,
   ownDetails: ownDetails.filter((id) => mapLinks[id]?.map).sort(),

@@ -1616,7 +1616,7 @@ export interface CataloguePaneAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/catalogue (view=pane-core): The catalogue pane without its contest index (the first load of /maps/) */
+/** GET /api/v1/catalogue (view=pane-core): The catalogue pane without its contest index and election texts (the first load of /maps/) */
 export interface CataloguePaneCoreAnswer {
   schemaVersion: number;
   shelves: unknown[];
@@ -1628,11 +1628,16 @@ export interface CataloguePaneCoreAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/catalogue (view=contests): The contest index of the catalogue pane: each constituency name and the elections it was contested in */
+/** GET /api/v1/catalogue (view=contests): What the catalogue pane reads after its first load: the contest index (each constituency name and the elections it was contested in) and the results texts of elections, by key */
 export interface CatalogueContestsAnswer {
   schemaVersion: number;
   contestIndex: {
     [key: string]: string[];
+  };
+  electionTexts?: {
+    [key: string]: {
+      [key: string]: unknown;
+    };
   };
   [key: string]: unknown;
 }

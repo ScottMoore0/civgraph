@@ -1166,10 +1166,17 @@ test('N25 descriptions: an opened row, an election and a map Details page say wh
   const ge = pane(page).locator('[data-cn-election="dail-eireann__2024-11-29"] .cn-erow__about');
   await ge.locator('summary').click();
   await expect(ge).toContainText('Election for the 34th Dáil');
+  // A results text the program wrote is read when it is opened, and credited to the records.
+  const texts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/election-results-texts.json'), 'utf8'));
+  const ni = pane(page).locator('[data-cn-election="northern-ireland-assembly__2022-05-05"] .cn-erow__about').first();
+  await expect(ni).not.toContainText('Generated from');
+  await ni.locator('summary').click();
+  await expect(ni).toContainText(texts.elections['northern-ireland-assembly__2022-05-05']);
+  await expect(ni.locator('.cn-about__by')).toHaveText("Generated from Civgraph's records");
   // Counted by election: a row listed on two shelves is one election. A grouped entry is one row
   // for its members: its own description, else its members'.
   const memberOf = new Map(GROUPED.flatMap((g) => g.members.map((m) => [m.election, g.id])));
-  const described = new Set(Object.keys(desc.elections).map((key) => memberOf.get(key) || key));
+  const described = new Set([...Object.keys(desc.elections), ...Object.keys(texts.elections)].map((key) => memberOf.get(key) || key));
   for (const g of GROUPED) if (g.about) described.add(g.id);
   await expect.poll(() => pane(page).locator('.cn-erow:has(.cn-erow__about)').evaluateAll((rows) => new Set(rows.map((r) => r.getAttribute('data-cn-election'))).size)).toBe(described.size);
   // The plebiscites' entry carries Phelim Birch's description.

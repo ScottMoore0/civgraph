@@ -62,8 +62,8 @@ def _pane_split_file(view):
             doc = json.load(f)
     except OSError:
         return None
-    index = doc.pop('contestIndex', {})
-    halves = {'pane-core': doc, 'contests': {'schemaVersion': doc.get('schemaVersion', 1), 'contestIndex': index}}
+    index, texts = doc.pop('contestIndex', {}), doc.pop('electionTexts', {})
+    halves = {'pane-core': doc, 'contests': {'schemaVersion': doc.get('schemaVersion', 1), 'contestIndex': index, 'electionTexts': texts}}
     os.makedirs(out_dir, exist_ok=True)
     for name, part in halves.items():
         with open(os.path.join(out_dir, PANE_SPLIT[name]), 'w', encoding='utf-8', newline='\n') as f:

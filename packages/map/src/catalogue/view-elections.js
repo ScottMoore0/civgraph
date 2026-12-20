@@ -176,6 +176,17 @@ function aboutLabel(e) {
   return 'About this election';
 }
 
+/**
+ * What the election is, folded under its title. A results text is not in the first load: until it is
+ * read (CatalogueNext.openElectionText) the fold says that it is loading.
+ * @param {CatalogueNext} c @param {CatalogueRowElection} e
+ */
+function aboutDetailsHtml(c, e) {
+  const about = e.about || c.data.electionTexts?.[e.key];
+  if (!about && !e.described) return '';
+  return `<details class="cn-erow__about"${about ? '' : ` data-cn-election-text="${esc(e.key)}"`}><summary>${esc(aboutLabel(e))}</summary>${about ? aboutHtml(about) : '<p>Loading...</p>'}</details>`;
+}
+
 /** @param {CatalogueNext} c @param {CatalogueRowElection} e */
 export function rowHtml(c, e) {
   const note = c.electionHits?.get(e.key);
@@ -202,6 +213,6 @@ export function rowHtml(c, e) {
       ${resultsLink}
       <button type="button" class="cn-add" data-cn-election-toggle="${esc(e.key)}" aria-pressed="false" aria-label="${esc(e.title)}: open on the map">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Open</span><span class="cn-when-on">On map</span></button>
     </span>
-    ${e.about ? `<details class="cn-erow__about"><summary>${esc(aboutLabel(e))}</summary>${aboutHtml(e.about)}</details>` : ''}
+    ${aboutDetailsHtml(c, e)}
   </li>`;
 }

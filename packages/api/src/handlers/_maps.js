@@ -227,7 +227,8 @@ export async function storedDocumentText(source, name) {
 export const CATALOGUE_VIEWS = {
   pane: 'catalogue/catalogue.json',
   // The pane split for /maps/'s first load (packages/core/src/catalogue-pane.mjs): the core
-  // without contestIndex, and the contest index that search asks for when it needs it.
+  // without contestIndex and electionTexts, and the two of them, asked for when search or an opened
+  // election needs them.
   'pane-core': PANE_CORE_DOCUMENT,
   contests: PANE_CONTESTS_DOCUMENT,
   places: 'catalogue/places.json',

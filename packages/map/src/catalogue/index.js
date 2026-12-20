@@ -420,6 +420,8 @@ export class CatalogueNext {
     this.root.addEventListener('keydown', (e) => this.onKeyDown(e));
     this.root.addEventListener('input', (e) => this.onInput(e));
     this.root.addEventListener('change', (e) => this.onYearTyped(e));
+    // (toggle does not bubble)
+    this.root.addEventListener('toggle', (e) => this.openElectionText(/** @type {HTMLDetailsElement} */ (e.target)), true);
     // Thumbnail hover previews and the reused search and book buttons are handled by the
     // current pane's delegates on the container.
     this.ui.bindFlatViewDelegates?.(container);
@@ -1204,8 +1206,9 @@ export class CatalogueNext {
   }
 
   /**
-   * The contest index (?view=contests), which the first load leaves out: asked for on the first
-   * search. A failed answer is asked for again by the next search.
+   * The contest index and the elections' results texts (?view=contests), which the first load leaves
+   * out: asked for on the first search, or when a text is opened. A failed answer is asked for again
+   * by the next.
    * @returns {Promise<void> | undefined}
    */
   ensureContests() {
@@ -1214,10 +1217,27 @@ export class CatalogueNext {
     this.contestsPromise = fetch(CATALOGUE_CONTESTS_URL).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`contests: ${r.status}`))))
       .then((/** @type {import('../../../types/index.js').ApiV1.CatalogueContestsAnswer} */ doc) => {
         this.search.setContests(doc.contestIndex);
+        this.data.electionTexts = /** @type {Record<string, import('./catalogue-types').CatalogueAbout>} */ (doc.electionTexts || {});
         this.contestsReady = true;
       })
       .catch(() => { this.contestsPromise = undefined; });
     return this.contestsPromise;
+  }
+
+  /**
+   * An opened election whose results text was not in the first load: read the texts, then show it.
+   * @param {HTMLDetailsElement} details
+   */
+  async openElectionText(details) {
+    const key = details.dataset?.['cnElectionText'];
+    if (!key || !details.open) return;
+    await this.ensureContests();
+    const about = this.data.electionTexts?.[key];
+    const body = details.querySelector('summary + *');
+    if (!body || !details.dataset['cnElectionText']) return;
+    if (!about) { body.textContent = 'This could not be loaded. Close it and open it again to retry.'; return; }
+    delete details.dataset['cnElectionText'];
+    body.outerHTML = MapsView.aboutHtml(about);
   }
 
   /** Places (named features, with their own buttons) and people, parties and sources, from the
