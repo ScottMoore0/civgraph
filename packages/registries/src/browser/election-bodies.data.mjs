@@ -39,5 +39,9 @@ export default {
   "typeLabel": "Irish Commons",
   "shortLabel": "Irish Commons",
   "searchTerms": "Irish House of Commons Parliament of Ireland eighteenth century poll before the Union 1801 College Green"
+ },
+ "irish-labour-leadership": {
+  "name": "Labour Party leadership",
+  "jurisdiction": "ireland"
  }
 };
