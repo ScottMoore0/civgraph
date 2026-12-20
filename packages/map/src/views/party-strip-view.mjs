@@ -44,7 +44,7 @@ import { MODE_HINTS } from './mode-hints.mjs';
  * @property {string} [coloured] what the areas are coloured by, in words
  * @property {string | null} electionMapId the map an SVG of this view can be downloaded of
  */
-/** A party's seats from a seats-and-votes summary (buildPartySummary, the NI council party summary). @typedef {{ party: string, seats: number, colour?: string }} SeatRow */
+/** A party's seats from a seats-and-votes summary (buildPartySummary, the NI council party summary): its name, its labels in the results when it has an id, and its candidates' colour. @typedef {{ party: string, seats: number, colour?: string, labels?: string[] }} SeatRow */
 
 /** The label of each count, singular and plural. @type {Record<PartyStripCount, [string, string, string]>} */
 const COUNT_WORDS = {
@@ -78,9 +78,9 @@ export function legendCount(legend) {
  * @param {{
  *   seatRows?: SeatRow[] | null,
  *   legend?: LegendModel | null,
- *   describe: (party: string) => { abbreviation: string, name: string, colour: string },
+ *   describe: (party: string, row?: SeatRow) => { abbreviation: string, name: string, colour: string },
  *   label?: string | null
- * }} parts  `describe` gives a party's short label, full name and map colour
+ * }} parts  `describe` gives a party's short label, full name and map colour (given its seat row, when it has one)
  * @returns {PartyStripGroup | null}
  */
 export function partyStripGroup({ seatRows, legend, describe, label = null }) {
@@ -94,7 +94,7 @@ export function partyStripGroup({ seatRows, legend, describe, label = null }) {
         known.count += Number(row.seats);
         continue;
       }
-      const party = describe(row.party);
+      const party = describe(row.party, row);
       byParty.set(row.party, { party: row.party, abbreviation: party.abbreviation || row.party, name: party.name || row.party, colour: party.colour, count: Number(row.seats) });
     }
     return { label, count: 'seats', items: [...byParty.values()].sort(byCount) };
@@ -103,6 +103,29 @@ export function partyStripGroup({ seatRows, legend, describe, label = null }) {
     return { label, count: legendCount(legend), items: legend.items.map((item) => ({ ...item, party: item.party || item.name })).sort(byCount) };
   }
   return null;
+}
+
+/**
+ * A seat row's chip colour, as the map draws the party: the colour its areas are filled in, else
+ * the colour of its seat dots (its candidates' colour), each found by the party's name or any of
+ * its labels in the results (the legend and the dots know a party by its label, "DUP"; the seat
+ * summary names it, "Democratic Unionist Party"); else what `fallback` makes of the party and the
+ * summary's colour.
+ * @param {ReadonlyArray<(name: string) => string | undefined>} lookups the area colours, then the dot colours
+ * @param {string} party
+ * @param {SeatRow | undefined} row
+ * @param {(name: string, explicit: string) => string} fallback
+ * @returns {string}
+ */
+export function stripChipColour(lookups, party, row, fallback) {
+  const names = [party, ...(row?.labels || [])].filter(Boolean);
+  for (const lookup of lookups) {
+    for (const name of names) {
+      const colour = lookup(name);
+      if (colour) return colour;
+    }
+  }
+  return fallback(party, String(row?.colour || ''));
 }
 
 /** @param {PartyChip} a @param {PartyChip} b */
@@ -145,11 +168,26 @@ const noteSwatch = ({ kind, colours }) => (kind === 'note' ? '' : `<i class="tes
 /** What the areas are coloured by and the swatches that are not a party, over the map. @param {PartyStripModel} model */
 export const electionNotesHtml = ({ notes = [], coloured }) => `${coloured ? `<h2 class="test2-statistic-key__name">${esc(coloured)}</h2>` : ''}<ul class="test2-map-legend__list">${notes.map((note) => `<li>${noteSwatch(note) || '<i></i>'}<span class="test2-map-legend__name">${esc(note.text)}</span>${note.count === undefined ? '' : `<span class="test2-map-legend__count">${esc(siteNumber(note.count))}</span>`}</li>`).join('')}</ul>`;
 
+/** The words of the buttons at the chips' two ends (owner, 18 Dec 2026; keyed in data/i18n/strings/app.txt). */
+export const SCROLL_WORDS = { back: 'Scroll the parties left', forward: 'Scroll the parties right' };
+
+/**
+ * A button at one end of the chips that scrolls them (app/strip-scroll.js wires it, shows it when
+ * the chips overflow and disables it at an end). Hidden until then.
+ * @param {'back' | 'forward'} way
+ */
+function scrollButton(way) {
+  const path = way === 'back' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6';
+  return `<button type="button" class="test2-party-strip__scroll test2-party-strip__scroll--${way}" data-strip-scroll="${way}" aria-label="${esc(SCROLL_WORDS[way])}" title="${esc(SCROLL_WORDS[way])}" aria-controls="electionPartyStripList" hidden>`
+    + `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`;
+}
+
 /**
  * The strip's markup: the colour scale, a labelled list of chips per group with the keys that are
  * not a party, the seat-dot note and the SVG download.
- * The list scrolls sideways when it is wider than the map (a phone); it is focusable so the keys
- * scroll it, and each chip says its party and count in words, not only by colour and position.
+ * The list scrolls sideways when it is wider than the map: by the buttons at its two ends, by
+ * dragging it, by a finger, and by the keys (it is focusable). Each chip says its party and count
+ * in words, not only by colour and position.
  * @param {PartyStripModel | null} model
  * @returns {string}
  */
@@ -188,6 +226,8 @@ export function partyStripHtml(model) {
   return `${scale}<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
     + (model.seatDots ? '<span class="test2-party-strip__dots" aria-hidden="true"><i></i><i></i><i></i></span>' : '')
     + `<span${hint ? ` title="${esc(hint)}"` : ''}>${esc(heading)}</span>${hint ? `<span class="visually-hidden">. ${esc(hint)}</span>` : ''}${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
-    + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}</ul>`
+    + scrollButton('back')
+    + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading" id="electionPartyStripList"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}</ul>`
+    + scrollButton('forward')
     + key + download;
 }

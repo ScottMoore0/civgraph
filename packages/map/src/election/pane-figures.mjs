@@ -8,6 +8,7 @@
  * Unknown is `null` here; the pane prints it as a dash with a "not recorded" title.
  */
 import { topOfSeats } from '../../../core/src/seat-ties.mjs';
+import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
 
 /**
  * A finite, positive number, else null: a total of 0 from sums over missing fields is unknown.
@@ -149,7 +150,9 @@ export function candidateNameDisplay(candidate) {
 
 /**
  * The party a candidate is shown under, and the label as printed when that differs from it
- * (owner, O3: the merged party, with the ballot's label beside it where it differs).
+ * (owner, O3: the merged party, with the ballot's label beside it where it differs). A table shows
+ * the party by its abbreviation, so a printed label that is the abbreviation or the full name of
+ * the party shown says nothing more and is not given ("DUP (DUP)", owner 18 Dec 2026).
  * @param {{ partyName?: unknown, party?: unknown, partyAsPrinted?: unknown }} candidate
  * @returns {{ name: string, asPrinted: string | null }}
  */
@@ -157,6 +160,20 @@ export function candidatePartyDisplay(candidate) {
   const label = String(candidate?.party ?? '').trim();
   const name = String(candidate?.partyName ?? '').trim() || label;
   const printed = String(candidate?.partyAsPrinted ?? '').trim() || label;
-  const fold = (/** @type {string} */ s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  return { name, asPrinted: printed && fold(printed) !== fold(name) ? printed : null };
+  return { name, asPrinted: printed && printedLabelAddsSomething(printed, name) ? printed : null };
+}
+
+/**
+ * Whether a party label as printed says something the party shown does not: it is not the
+ * party's name, the abbreviation a table shows for it or its full name (accents, case and
+ * punctuation aside).
+ * @param {unknown} printed
+ * @param {unknown} shown the party the row is shown under
+ * @returns {boolean}
+ */
+export function printedLabelAddsSomething(printed, shown) {
+  const fold = (/** @type {unknown} */ s) => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+  const text = fold(printed);
+  if (!text) return false;
+  return ![shown, partyAbbreviation(shown), partyFullName(shown)].some((same) => fold(same) === text);
 }

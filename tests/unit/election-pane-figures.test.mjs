@@ -11,6 +11,7 @@ import {
   candidateNameDisplay,
   candidatePartyDisplay,
   candidatePartyKey,
+  printedLabelAddsSomething,
   knownChange,
   knownTotal,
   partyControlChange,
@@ -77,6 +78,18 @@ test('a canonical party groups its ballot labels and shows the label as printed 
   assert.deepEqual(candidatePartyDisplay({ partyId: 'sinn-fein', partyName: 'Sinn Féin', party: 'Sinn Fein' }), { name: 'Sinn Féin', asPrinted: null });
   assert.deepEqual(candidatePartyDisplay({ partyName: 'Workers\' Party', party: 'Republican Clubs', partyAsPrinted: 'Rep. Clubs' }), { name: 'Workers\' Party', asPrinted: 'Rep. Clubs' });
   assert.deepEqual(candidatePartyDisplay({ party: 'Fine Gael' }), { name: 'Fine Gael', asPrinted: null });
+});
+
+test('the printed label is in brackets only when it adds something: not "DUP (DUP)" (owner, 18 Dec 2026)', () => {
+  // The table shows the party by its abbreviation: a printed label that is that abbreviation, or the full name, is not repeated.
+  assert.deepEqual(candidatePartyDisplay({ partyId: 'dup', partyName: 'Democratic Unionist Party', party: 'DUP' }), { name: 'Democratic Unionist Party', asPrinted: null });
+  assert.deepEqual(candidatePartyDisplay({ partyId: 'uup', partyName: 'Ulster Unionist Party', party: 'UUP' }), { name: 'Ulster Unionist Party', asPrinted: null });
+  assert.equal(printedLabelAddsSomething('dup', 'DUP'), false);
+  assert.equal(printedLabelAddsSomething('Democratic Unionist Party', 'DUP'), false);
+  assert.equal(printedLabelAddsSomething('', 'DUP'), false);
+  // A label that says more is kept: another spelling, or a party under its earlier name.
+  assert.deepEqual(candidatePartyDisplay({ partyId: 'alliance', partyName: 'Alliance Party', party: 'Alliance' }), { name: 'Alliance Party', asPrinted: 'Alliance' });
+  assert.equal(printedLabelAddsSomething('Rep. Clubs', 'Workers\' Party'), true);
 });
 
 test('every source is listed: titles linked as the pages link them, checks and counts said', () => {

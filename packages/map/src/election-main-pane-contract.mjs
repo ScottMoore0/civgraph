@@ -4,6 +4,7 @@ import {
 } from '../../core/src/election-domain.mjs';
 import { escapeHtml } from '../../core/src/html.js';
 import { citationLinkOrder } from '../../core/src/link-health.mjs';
+import { BESIDE_VIEWS, contestAsideHtml, contestNoteLabels, paneLayoutHtml } from './election/contest-aside.mjs';
 
 /** @typedef {import('../../core/src/election-view-model.mjs').ElectionResult} ElectionResult */
 /** @typedef {import('../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -167,10 +168,28 @@ export class MainElectionPaneContract {
     // Every source (review C4): the manager fills a slot from view=citations, a contest's
     // citations (in the note's own line) or the election's distinct sources (beside the map
     // display controls). Neither takes a line of its own from the results table.
+    // Since 18 Dec 2026 (owner) a contest's notes, its source note and every source are one closed
+    // line (contest-aside.mjs), beside the table on a wide pane, under it on a narrow one.
     const content = selectedResult
-      ? `${this.renderConstituencyResults(selectedResult, view)}${this.renderSourceNote(selectedResult, '<span data-election-sources="contest"></span>') || '<div data-election-sources="contest"></div>'}`
+      ? this.renderContestLayout(selectedResult, view)
       : this.renderOverallResults(view);
     return `<div data-election-renderer="${escapeHtml(this.rendererId)}">${content}</div>`;
+  }
+
+  /**
+   * A contest's table with its notes and sources closed beside or under it (contest-aside.mjs).
+   * @param {ElectionResult} result
+   * @param {string} [view]
+   */
+  renderContestLayout(result, view = 'party') {
+    const notes = view === 'trends' ? [] : contestNotesOf(result);
+    const aside = contestAsideHtml({
+      notesHtml: contestNotesListHtml(notes),
+      sourceNoteHtml: this.renderSourceNote(result),
+      noteLabels: contestNoteLabels(notes),
+      slotHtml: '<div data-election-sources="contest"></div>'
+    });
+    return paneLayoutHtml({ main: this.renderConstituencyResultsBody(result, view), aside, beside: BESIDE_VIEWS.includes(view) });
   }
 
   /**
@@ -254,11 +273,12 @@ export class MainElectionPaneContract {
         ${this.renderPaneFoot()}
       `;
     }
-    return `
-      ${this.host.renderDataCoverageNotice()}
-      ${view === 'candidate' ? this.host.renderCandidateSummaryTable(candidateRows) : view === 'local-party' ? this.host.renderLocalPartySummaryTable(results) : this.host.renderMainParityPartyTable(rowsWithDeltas, results)}
-      ${this.renderPaneFoot()}
-    `;
+    // The map display controls and the election's sources beside the table on a wide pane (owner, 18 Dec 2026).
+    return paneLayoutHtml({
+      main: `${this.host.renderDataCoverageNotice()}${view === 'candidate' ? this.host.renderCandidateSummaryTable(candidateRows) : view === 'local-party' ? this.host.renderLocalPartySummaryTable(results) : this.host.renderMainParityPartyTable(rowsWithDeltas, results)}`,
+      aside: this.renderPaneFoot(),
+      beside: BESIDE_VIEWS.includes(view)
+    });
   }
 
   /**
@@ -323,9 +343,29 @@ export class MainElectionPaneContract {
 // right of election...), set by the manifest from the contest file. Closed to a one-line
 // bar by default: a long correction note open under the table took the pane's height and
 // squeezed the results table to a single row.
+/**
+ * A contest's notes, as the manifest gives them.
+ * @param {ElectionResult} [result]
+ * @returns {Array<{ label?: string, text?: string }>}
+ */
+function contestNotesOf(result = {}) {
+  return Array.isArray(result['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (result['contestNotes']) : [];
+}
+
+/**
+ * The notes as a list, inside the pane's closed sources line (contest-aside.mjs).
+ * @param {Array<{ label?: string, text?: string }>} notes
+ */
+function contestNotesListHtml(notes) {
+  if (!notes.length) return '';
+  return `<dl class="election-contest-notes__list">${notes
+    .map((note) => `<div><dt>${escapeHtml(note.label || 'Note')}</dt><dd>${escapeHtml(note.text)}</dd></div>`)
+    .join('')}</dl>`;
+}
+
 /** @param {ElectionResult} [result] */
 function renderContestNotes(result = {}) {
-  const notes = Array.isArray(result['contestNotes']) ? /** @type {Array<{ label?: string, text?: string }>} */ (result['contestNotes']) : [];
+  const notes = contestNotesOf(result);
   if (!notes.length) return '';
   const labels = [...new Set(notes.map((note) => note.label).filter(Boolean))].join(', ') || 'Note';
   return `<details class="election-contest-notes">

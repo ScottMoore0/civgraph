@@ -55,8 +55,11 @@ body.app-shell .app-main {
   --map-min-height: 220px;
   --timeline-row-height: 58px;
   /* 30% of the window by default (38% until 2026-10-18): at 1280x800 the results took the map
-     from 736px tall to 374px, and elections looked small. The reader can drag it taller. */
-  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - var(--statistic-strip-height, 0px) - 6px)));
+     from 736px tall to 374px, and elections looked small. The reader can drag it taller.
+     Since 18 Dec 2026 (owner) 46% and at least 380px, as far as the map's minimum allows: at 30%
+     a contest's party table needed a drag to read (packages/map/src/election/pane-height.mjs,
+     which the resizer's default and double-click use too). */
+  --test2-election-pane-height: min(max(380px, 46vh), max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - var(--statistic-strip-height, 0px) - 6px)));
 }
 
 .pane--map {
@@ -1530,6 +1533,83 @@ body.test2-election-pane-resizing * {
 .test2-election-sources__list {
   margin: 4px 0 0;
   padding-left: 18px;
+}
+
+/* The pane's table and its secondary content (packages/map/src/election/contest-aside.mjs; owner,
+   18 Dec 2026): a contest's notes and sources closed into one line, and on a wide pane that line
+   (or an election's map display controls and sources) beside the table, which then takes the
+   rest of the width. The pane's own width decides, not the window's: the map column varies. */
+#electionPaneContent {
+  container: election-pane / inline-size;
+}
+
+.election-contest-layout__main,
+.election-contest-layout__aside {
+  min-width: 0;
+}
+
+.election-contest-aside {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.election-contest-aside__summary {
+  width: max-content;
+  max-width: 100%;
+  padding: 2px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.election-contest-aside__body > * {
+  margin: 6px 0 0;
+}
+
+.election-contest-aside .election-contest-notes__list {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+@container election-pane (min-width: 720px) {
+  .election-contest-layout--beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 32%);
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  /* Its column, from the top of the results down, kept in view while the table scrolls. */
+  .election-contest-layout--beside > .election-contest-layout__aside {
+    position: sticky;
+    top: 0;
+  }
+
+  .election-contest-layout--beside .election-contest-aside,
+  .election-contest-layout--beside .test2-election-pane-foot .test2-election-sources {
+    margin-top: 4px;
+  }
+
+  .election-contest-layout--beside .test2-election-pane-foot {
+    flex-direction: column;
+  }
+
+  /* The table takes its column: the party column grows, the figures keep their widths. */
+  .election-contest-layout--beside :is(.election-party-wrapper, .test2-fptp-results-layout) {
+    width: 100%;
+  }
+
+  /* main.css sizes every results table to its values (width: min-content !important); beside
+     its sources the table takes its column up to a readable measure, and the party column
+     takes the room, so the figures stay together at the right. */
+  .election-contest-layout--beside .election-party-table:not(.election-results-table--fixed) {
+    width: min(100%, 52rem) !important;
+  }
+
+  .election-contest-layout--beside .election-party-table:not(.election-results-table--fixed) thead th[data-sort-key="party"] {
+    width: 100%;
+  }
 }
 
 /* A party row's ballot labels, where they differ from the party's name (owner, O3). */
@@ -4307,8 +4387,52 @@ body.test2-party-strip-open {
   overflow-x: auto;
   overflow-y: hidden;
   list-style: none;
-  scrollbar-width: thin;
+  /* No scroll bar: the buttons at its ends, a drag, a finger or the keys scroll it (owner, 18 Dec 2026). */
+  scrollbar-width: none;
   overscroll-behavior-x: contain;
+}
+
+.test2-party-strip__list::-webkit-scrollbar {
+  display: none;
+}
+
+.test2-party-strip--overflow .test2-party-strip__list {
+  cursor: grab;
+}
+
+.test2-party-strip__list--dragging,
+.test2-party-strip--overflow .test2-party-strip__list--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.test2-party-strip__scroll {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.test2-party-strip__scroll[hidden] {
+  display: none;
+}
+
+.test2-party-strip__scroll:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.test2-party-strip__scroll:not(:disabled):hover,
+.test2-party-strip__scroll:focus-visible {
+  border-color: var(--focus-ring);
 }
 
 .test2-party-strip__list:focus-visible {

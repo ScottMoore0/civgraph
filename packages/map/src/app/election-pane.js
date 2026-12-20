@@ -10,6 +10,7 @@ import { parseLayerOrder } from './layer-order.mjs';
 import uiController from '../ui-controller.js';
 import { unionFlatBbox } from '../renderer/utils.js';
 import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
+import { openingPaneHeight } from '../election/pane-height.mjs';
 
 /**
  * The pane's own state, set on first use, and the warm-up latch: a flag field Test2App's
@@ -100,7 +101,9 @@ export class ElectionPaneMethods {
     this._electionPaneResizeReady = true;
     const storageKey = 'civgraph:test2:electionPaneHeight';
     const minPaneHeight = 120;
-    const defaultPaneHeight = () => Math.round(Math.min(window.innerHeight * 0.30, Math.max(minPaneHeight, window.innerHeight * 0.26)));
+    // A readable height (owner, 18 Dec 2026): a typical contest's party table without a drag
+    // (election/pane-height.mjs openingPaneHeight; the stylesheet's --test2-election-pane-height is the same).
+    const defaultPaneHeight = () => openingPaneHeight({ viewportHeight: window.innerHeight, minHeight: minPaneHeight, maxHeight: maxPaneHeight() });
     /** @param {unknown} value @param {number} fallback */
     const parseCssPx = (value, fallback) => {
       const number = Number.parseFloat(String(value || '').trim());
@@ -247,7 +250,8 @@ export class ElectionPaneMethods {
         if (phone && !moved) {
           if (folded) {
             this.elections?.setPaneCollapsed?.(false, { refit: false });
-            setPaneHeight(defaultPaneHeight(), { invalidate: false, persist: true });
+            // A tap opens it to the default: not a height the reader chose, so not remembered.
+            setPaneHeight(defaultPaneHeight(), { invalidate: false, persist: false });
             if (this.elections?.activeEntry?.sourceMapId) this.refitAfterElectionPane(this.elections.electionFitLayerIds());
           }
           return;

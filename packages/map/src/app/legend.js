@@ -10,6 +10,7 @@ import layerTypes from '../../../registries/src/browser/layer-types.mjs';
 import uiController from '../ui-controller.js';
 import { electionNotesHtml, partyStripHtml } from '../views/party-strip-view.mjs';
 import { stripPopUp } from './strip-popup.js';
+import { bindStripScroll } from './strip-scroll.js';
 import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 
 // Layers with no vector features to colour, so no swatch: rasters, images, terrain and point
@@ -17,7 +18,7 @@ import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ...layerTypes.behaviour.threeD]);
 import { MAP_COLOURS } from '../views/colours.mjs';
 
-/** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip }} LegendApp */
+/** @typedef {import('./map-app').MapApp & LegendMethods & { statisticStrip?: import('./statistic-strip.js').StatisticStrip, partyStripScroll?: AbortController | null }} LegendApp */
 /** @typedef {import('../views/statistic-strip.mjs').CensusLegend} CensusLegend */
 /** @typedef {import('../views/map-key.mjs').ApproximateKey} ApproximateLegend */
 
@@ -79,6 +80,8 @@ export class LegendMethods {
     let strip = document.getElementById('electionPartyStrip');
     const hadStrip = Boolean(strip);
     if (!html) {
+      this.partyStripScroll?.abort();
+      this.partyStripScroll = null;
       strip?.remove();
       document.body.classList.remove('test2-party-strip-open');
       if (hadStrip) this.mapController?.invalidateSize?.();
@@ -101,6 +104,10 @@ export class LegendMethods {
       strip.dataset['html'] = html;
       const list = strip.querySelector('.test2-party-strip__list');
       if (list) list.scrollLeft = scroll;
+      // The scroll buttons and the drag (strip-scroll.js), released with the markup they were bound to.
+      this.partyStripScroll?.abort();
+      this.partyStripScroll = new AbortController();
+      bindStripScroll(strip, this.partyStripScroll.signal);
       const key = /** @type {HTMLElement | null} */ (strip.querySelector('[data-election-notes]'));
       key?.addEventListener('click', () => { if (model) stripPopUp('electionPartyStrip', electionNotesHtml(model), 'Map key', key); });
       this.bindMapImageExport(strip);

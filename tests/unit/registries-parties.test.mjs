@@ -31,7 +31,7 @@ test('parties: data/registries/parties.json names every party file, and party-na
   const code = readFileSync(new URL('../../packages/core/src/party-names.mjs', import.meta.url), 'utf8');
   assert.match(code, /const PARTIES = parties\.abbreviations;/);
   assert.match(code, /const NOT_PARTIES = parties\.notParties;/);
-  assert.equal(file.abbreviations.length, 134);
+  assert.equal(file.abbreviations.length, 137); // R2C, 100R, WXIND added 18 Dec 2026 (owner)
 });
 
 test('parties: the abbreviation view answers every spelling as partyInfo does', () => {

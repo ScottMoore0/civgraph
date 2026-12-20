@@ -531,3 +531,153 @@ test.describe('same-named areas of one map (owner, 29 Nov 2026)', () => {
     expect(state.hoverWestmeath).toBe('Athlone (Westmeath)');
   });
 });
+
+test.describe('the owner\'s requests of 18 Dec 2026 (w59-elections-ui)', () => {
+  const NI_2023_ROWALLANE = '#electionBody=Local+Government+Districts&electionDate=2023-05-18&electionMode=winner&electionView=party&electionLocalMode=dea&electionSelected=rowallane';
+  const IE_2024 = '#electionBody=Local+Authorities+of+Ireland&electionDate=2024-06-07&electionMode=winner&electionView=party&electionLocalMode=dea';
+  const paneFacts = (page) => page.evaluate(() => {
+    const content = document.getElementById('electionPaneContent').getBoundingClientRect();
+    const table = document.querySelector('#electionPaneContent table');
+    const rows = [...table.querySelectorAll('tbody tr.election-party-row')];
+    const aside = document.querySelector('#electionPaneContent .election-contest-layout__aside');
+    return {
+      pane: Math.round(document.getElementById('electionResultsPane').getBoundingClientRect().height),
+      partyRows: rows.length,
+      partyRowsInView: rows.filter((row) => row.getBoundingClientRect().bottom <= content.bottom + 1).length,
+      table: table.getBoundingClientRect().toJSON(),
+      aside: aside?.getBoundingClientRect().toJSON() || null,
+      content: content.toJSON()
+    };
+  });
+
+  test('desktop: the pane opens tall enough for a contest\'s parties; its sources sit closed beside the table, which takes the width', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    await boot(page, NI_2023_ROWALLANE);
+    await expect(page.locator('#electionPaneContent [data-election-aside]')).toBeVisible();
+    const facts = await paneFacts(page);
+    expect(facts.pane).toBeGreaterThanOrEqual(440);
+    expect(facts.partyRowsInView).toBe(facts.partyRows);
+    // Beside, not below: the sources' column starts level with the table, to its right.
+    expect(facts.aside.left).toBeGreaterThan(facts.table.right);
+    expect(Math.abs(facts.aside.top - facts.table.top)).toBeLessThan(40);
+    expect((facts.aside.right - facts.table.left) / facts.content.width).toBeGreaterThan(0.9);
+    // One short closed line that names its sources and opens to every one, with the correction notes inside.
+    const aside = page.locator('#electionPaneContent [data-election-aside]');
+    await expect(aside).not.toHaveAttribute('open', '');
+    const summary = aside.locator('summary');
+    await expect(summary).toHaveText(/^Sources( \(\d+\))?( · Notes: .+)?$/);
+    expect((await summary.boundingBox()).height).toBeLessThan(30);
+    await summary.click();
+    await expect(aside).toHaveAttribute('open', '');
+    await expect(aside.locator('.test2-election-source-note, .test2-election-sources__list').first()).toBeVisible();
+    // DUP is shown as "DUP", not "DUP (DUP)"; a label that says more keeps its bracket.
+    const dup = page.locator('#electionPaneContent tr[data-party="Democratic Unionist Party"] td').nth(2);
+    await expect(dup).toHaveText(/^\s*DUP\s*$/);
+  });
+
+  test('the party strip and the map draw each party in one colour: no grey chip for a party the map colours (NI 2023)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, NI_2023_ROWALLANE);
+    const check = await page.evaluate(() => {
+      const em = window.__civgraphTest2.app.elections;
+      const fold = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const hex = (c) => '#' + String(c).match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+      // The map's colours for each party: its areas' (the legend counts them) and its seat dots'.
+      const drawn = new Map();
+      const add = (name, colour) => { if (name && colour) drawn.set(fold(name), [...(drawn.get(fold(name)) || []), String(colour).toLowerCase()]); };
+      for (const item of em.legendModel().items) add(item.party, item.colour);
+      for (const result of em.currentResults()) for (const c of result.candidates || []) if (c.elected) { const colour = em.mainPanePartyColour(c.party, c.colour); add(c.party, colour); add(c.partyName, colour); }
+      const chips = [...document.querySelectorAll('#electionPartyStrip [data-party]')].map((chip) => ({ party: chip.dataset.party, colour: hex(getComputedStyle(chip.querySelector('.test2-party-strip__swatch')).backgroundColor) }));
+      const table = [...document.querySelectorAll('#electionPaneContent tr.election-party-row')].map((row) => ({ party: row.dataset.party, colour: hex(getComputedStyle(row.children[1]).backgroundColor) }));
+      return { chips, table, off: chips.filter((chip) => !(drawn.get(fold(chip.party)) || []).includes(chip.colour)) };
+    });
+    expect(check.chips.length).toBeGreaterThan(5);
+    expect(check.off).toEqual([]);
+    const chipOf = new Map(check.chips.map((chip) => [chip.party, chip.colour]));
+    // The contest's table: the same colour as the chip (Sinn Féin's area fill aside, owner 13 Dec 2026).
+    for (const row of check.table.filter((r) => r.party !== 'Sinn Féin' && chipOf.has(r.party))) expect(chipOf.get(row.party), row.party).toBe(row.colour);
+    expect(chipOf.get('Democratic Unionist Party')).not.toBe('#6b7280');
+  });
+
+  test('desktop: the strip scrolls by its end buttons and by dragging, with no scroll bar; the buttons say where there is more', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, IE_2024);
+    const strip = page.locator('#electionPartyStrip');
+    const list = strip.locator('.test2-party-strip__list');
+    const back = strip.locator('[data-strip-scroll="back"]');
+    const forward = strip.locator('[data-strip-scroll="forward"]');
+    await expect(forward).toBeVisible();
+    await expect(back).toBeDisabled();
+    await expect(forward).toBeEnabled();
+    await expect(forward).toHaveAttribute('aria-label', 'Scroll the parties right');
+    expect(await list.evaluate((el) => getComputedStyle(el).scrollbarWidth)).toBe('none');
+    expect(await list.evaluate((el) => el.offsetHeight - el.clientHeight)).toBe(0);
+    // The button, by keyboard.
+    await forward.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+    await expect(back).toBeEnabled();
+    await back.click();
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBe(0);
+    // A drag with the mouse moves the row with the pointer, and is not a click on a chip.
+    const box = await list.boundingBox();
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width - 20, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 120, y, { steps: 6 });
+    await page.mouse.move(box.x + box.width - 220, y, { steps: 6 });
+    await page.mouse.up();
+    const dragged = await list.evaluate((el) => el.scrollLeft);
+    expect(dragged).toBeGreaterThan(150);
+    expect(dragged).toBeLessThan(260);
+    // At the far end the forward button is disabled.
+    await list.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
+    await expect(forward).toBeDisabled();
+    // A redraw of the strip (another mode) binds afresh: one listener set, the buttons still work.
+    const app = await page.evaluate(() => { const em = window.__civgraphTest2.app.elections; em.activeMode = 'leadingParty'; em.applyActiveStyle(); return true; });
+    expect(app).toBe(true);
+    await expect(strip.locator('[data-strip-scroll="forward"]')).toBeVisible();
+  });
+
+  test('phone: the pane opens readable, the sources line sits under the table, the strip\'s buttons and a swipe both scroll it', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page, NI_2023_ROWALLANE);
+    const facts = await paneFacts(page);
+    expect(facts.pane).toBeGreaterThanOrEqual(360);
+    expect(facts.partyRowsInView).toBe(facts.partyRows);
+    // Under the table at this width, and closed.
+    expect(facts.aside.top).toBeGreaterThanOrEqual(facts.table.bottom - 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const list = page.locator('#electionPartyStrip .test2-party-strip__list');
+    const forward = page.locator('#electionPartyStrip [data-strip-scroll="forward"]');
+    await expect(forward).toBeVisible();
+    await forward.click();
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    // The list still scrolls natively (a finger): it is an overflow-x scroller.
+    expect(await list.evaluate((el) => getComputedStyle(el).overflowX)).toBe('auto');
+  });
+
+  test('a height the reader sets is remembered; the default is readable', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, NI_2023_ROWALLANE);
+    expect((await paneFacts(page)).pane).toBeGreaterThanOrEqual(370);
+    const resizer = page.locator('[data-election-pane-resize]');
+    await resizer.focus();
+    for (let i = 0; i < 5; i += 1) await page.keyboard.press('ArrowDown');
+    const set = (await paneFacts(page)).pane;
+    expect(set).toBeLessThan(330);
+    await page.reload();
+    await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
+    await page.evaluate(() => window.__civgraphTest2.restorePromise);
+    await page.waitForFunction(() => document.querySelector('#electionPaneContent table'), null, { timeout: 60000 });
+    expect(Math.abs((await paneFacts(page)).pane - set)).toBeLessThanOrEqual(2);
+  });
+
+  test('short labels from the parties registry: R2C, 100R, WXIND', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    await boot(page, IE_2024);
+    const labels = await page.locator('#electionPartyStrip .test2-party-strip__label').allTextContents();
+    expect(labels).toEqual(expect.arrayContaining(['R2C', 'WXIND']));
+    expect(labels.some((label) => /Right to Ch|Wexford Ind/.test(label))).toBe(false);
+  });
+});
