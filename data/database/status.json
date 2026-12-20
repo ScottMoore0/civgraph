@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T16:56:01.863Z",
+  "generatedAt": "2026-12-20T17:58:43.519Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -3949,8 +3949,8 @@
         "id": "planning-and-property",
         "name": "Planning & Property",
         "totals": {
-          "known": 90,
-          "complete": 90,
+          "known": 91,
+          "complete": 91,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -4040,8 +4040,8 @@
               2020,
               2023
             ],
-            "known": 5,
-            "complete": 5,
+            "known": 6,
+            "complete": 6,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4093,7 +4093,10 @@
             "name": "Planning Applications",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
-            "years": null,
+            "years": [
+              2026,
+              2026
+            ],
             "known": 3,
             "complete": 3,
             "partial": 0,
@@ -4189,7 +4192,10 @@
             "name": "Land-use Zoning",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
-            "years": null,
+            "years": [
+              2026,
+              2026
+            ],
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -4801,7 +4807,10 @@
             "name": "Community & Education Facilities",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": null,
+            "years": [
+              2021,
+              2026
+            ],
             "known": 7,
             "complete": 7,
             "partial": 0,
@@ -4813,7 +4822,10 @@
             "name": "Waste & Recycling",
             "scope": "Ireland",
             "shelf": "local-services-and-amenities",
-            "years": null,
+            "years": [
+              2021,
+              2026
+            ],
             "known": 5,
             "complete": 5,
             "partial": 0,
@@ -5045,7 +5057,10 @@
             "name": "Theoretical Flood Extents (Current Day Scenario)",
             "scope": "Ireland",
             "shelf": "water",
-            "years": null,
+            "years": [
+              2026,
+              2026
+            ],
             "known": 1,
             "complete": 1,
             "partial": 0,
