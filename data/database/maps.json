@@ -288,10 +288,20 @@
         },
         {
           "classIds": [
-            "ni-admin-areas",
-            "ni-admin-counties"
+            "ni-admin-areas"
           ],
           "to": "1971-12-31"
+        }
+      ]
+    },
+    {
+      "id": "ni-elbs",
+      "name": "Education and Library Boards",
+      "segments": [
+        {
+          "classIds": [
+            "ni-elbs"
+          ]
         }
       ]
     },
@@ -422,6 +432,17 @@
       ]
     },
     {
+      "id": "cso-electoral-divisions",
+      "name": "CSO Electoral Divisions",
+      "segments": [
+        {
+          "classIds": [
+            "cso-electoral-divisions"
+          ]
+        }
+      ]
+    },
+    {
       "id": "roi-local-authorities",
       "name": "Local Authorities (Republic of Ireland)",
       "segments": [
@@ -470,7 +491,7 @@
     },
     {
       "id": "osni-ortho-coverage",
-      "name": "OSNI Orthophoto Coverage",
+      "name": "Coastline from OSNI Orthophotos",
       "scope": "Northern Ireland",
       "category": "osni-reference",
       "segments": [
@@ -547,6 +568,16 @@
         "lgd-1993",
         "lgd-1984",
         "lgd-1972"
+      ]
+    },
+    {
+      "id": "ni-elbs",
+      "name": "Education and Library Boards",
+      "scope": "Northern Ireland",
+      "category": "local-government",
+      "maps": [
+        "elb-1993",
+        "elb-1984"
       ]
     },
     {
@@ -927,7 +958,6 @@
       "scope": "Ireland",
       "category": "counties",
       "maps": [
-        "provinces",
         "provinces-1955",
         "provinces-1899"
       ]
@@ -1003,8 +1033,7 @@
       "category": "census",
       "maps": [
         "sdz-2021",
-        "soa-2011",
-        "wards-2001"
+        "soa-2011"
       ],
       "useFullNames": true
     },
@@ -1038,9 +1067,7 @@
       "scope": "Ireland",
       "category": "wards",
       "maps": [
-        "eds-2022",
         "eds-2019",
-        "eds-2006",
         "eds-1997",
         "eds-1994",
         "eds-1986",
@@ -1075,6 +1102,16 @@
         "eds-1914",
         "eds-1912",
         "eds-1911"
+      ]
+    },
+    {
+      "id": "cso-electoral-divisions",
+      "name": "CSO Electoral Divisions",
+      "scope": "Republic of Ireland",
+      "category": "wards",
+      "maps": [
+        "eds-2022",
+        "eds-2006"
       ]
     },
     {
@@ -1221,8 +1258,7 @@
         "county-ed-1922-11-11",
         "county-ed-1922-11-09",
         "county-ed-1922-11-06",
-        "county-ed-1922-10-31",
-        "county-ed-1921-05-03"
+        "county-ed-1922-10-31"
       ]
     },
     {
