@@ -491,7 +491,8 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
   const r = c.rec(m.id);
   const col = rowColour(s);
   const versions = countVersions ? s.members.filter((x) => x.of === m.id).length : 0;
-  const tip = [[c.mapSummary(m.id), r.status === 'incomplete' ? 'incomplete' : ''].filter(Boolean).join(' · '), r.note].filter(Boolean).join('\n');
+  // A map's note is on its Details page, not in the hover text (Phelim Birch, 27 Nov 2026).
+  const tip = [c.mapSummary(m.id), r.status === 'incomplete' ? 'incomplete' : ''].filter(Boolean).join(' · ');
   if (r.status === 'placeholder') {
     return `<span class="cn-chip cn-chip--todo" title="${esc(tip)}: to be added, not yet on the map"><span class="cn-chip__dot" aria-hidden="true"></span><span class="cn-chip__label">${esc(label)}</span></span>`;
   }
@@ -631,7 +632,8 @@ function pickerHtml(c, s, sel) {
 function factsHtml(_c, _sel, r) {
   // Each fact the record has, as [label, text].
   const rows = /** @type {Array<[string, string]>} */ ([
-    r.date && ['Date', r.dateNote ? `${mapDate(r)} (${r.dateNote})` : mapDate(r)],
+    // Days, months and years only, "as at" where the date is a snapshot's (Phelim Birch, 1 Dec 2026).
+    r.date && ['Date', mapDate(r)],
     r.licence && ['Licence', r.licence],
     r.status && r.status !== 'ready' && ['Status', r.status === 'placeholder' ? 'To be added: listed, not yet drawn' : 'Incomplete'],
     r.note && ['Note', r.note],

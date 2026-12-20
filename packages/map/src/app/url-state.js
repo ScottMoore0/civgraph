@@ -425,12 +425,13 @@ export class UrlStateMethods {
         // A feature opened on its own (a feature link, a search result): "BELFAST WEST –
         // Parliamentary Constituencies 2023", not only the layer's name (QA 2026-11-11, H2).
         const feature = /** @type {{ mapId: string, featureName: unknown }} */ (this.getPrimaryPartialFeatureURLState());
-        const layerName = this.metadataService?.getLayer?.(feature.mapId)?.name || dataService.getMapById?.(feature.mapId)?.name || '';
+        const layerName = this.mapLabel(feature.mapId) || '';
         subject = layerName ? `${feature.featureName} – ${layerName}` : feature.featureName;
       } else {
         const loaded = this.getLoadedLayerIds?.() || [];
         if (loaded.length === 1) {
-          subject = this.metadataService?.getLayer?.(/** @type {string} */ (loaded[0]))?.name || null;
+          // The catalogue's name, as the layer list and Details page give it (Phelim Birch, 27 Nov 2026).
+          subject = this.mapLabel(/** @type {string} */ (loaded[0])) || null;
         } else if (loaded.length > 1) {
           subject = `${loaded.length} layers`;
         } else if (this.searchQuery) {

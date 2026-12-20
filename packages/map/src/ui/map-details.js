@@ -275,11 +275,6 @@ export class MapDetailsMethods {
                     <span class="catalogue-detail__meta-label">Label Property</span>
                     <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${labelProperty}</span>
                 </div>` : ''}
-                ${map.priorityProperty ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Priority Property</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(map.priorityProperty)}</span>
-                </div>` : ''}
             </div>
 
             ${referencesHtml ? `

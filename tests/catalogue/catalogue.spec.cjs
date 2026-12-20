@@ -414,7 +414,7 @@ test('C15 by-elections are one filter away', async ({ page }) => {
   await pane(page).locator('[data-cn-filter="ekind"][data-value="by-election"]').click();
   const expected = catalogue.elections.filter((e) => e.kind === 'by-election').length;
   await expect(pane(page).locator('.cn-erow')).toHaveCount(expected);
-  await expect(pane(page).locator('.cn-erow').first()).toContainText(/Bye?-election/);
+  await expect(pane(page).locator('.cn-erow').first()).toContainText(/bye?-election/i);
 });
 
 test('C16 books keep their covers, View, Markdown and Archive.org, readable in both themes', async ({ page }) => {

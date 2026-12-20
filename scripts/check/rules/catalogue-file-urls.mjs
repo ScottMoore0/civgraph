@@ -28,9 +28,11 @@ let checked = 0;
 
 // A map's parts (`variants`) carry files of their own, read the same way. Four of theirs were
 // relative until 20 Dec 2026, and had no download for it.
-const holders = (doc.maps || []).flatMap((map) => [map, ...(map.variants || [])
-  .filter((v) => v && typeof v === 'object')
-  .map((v) => ({ id: `${map.id} > ${v.id}`, files: v.files && { fgb: v.files.fgb, geojson: v.files.geojson } }))]);
+/** @typedef {{ id: string, files?: Record<string, unknown> | null | undefined }} Holder */
+/** @param {Holder} map @param {Holder} part @returns {Holder} */
+const partOf = (map, part) => ({ id: `${map.id} > ${part.id}`, files: part.files && { fgb: part.files['fgb'], geojson: part.files['geojson'] } });
+const holders = (doc.maps || []).flatMap((/** @type {Holder & { variants?: (Holder | null)[] }} */ map) =>
+  [map, ...(map.variants || []).flatMap((part) => (part && typeof part === 'object' ? [partOf(map, part)] : []))]);
 
 for (const map of holders) {
   const files = map.files;

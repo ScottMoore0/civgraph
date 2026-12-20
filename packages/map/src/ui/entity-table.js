@@ -396,7 +396,7 @@ export class EntityTableMethods {
                 if (group) groupCounts.set(group, (groupCounts.get(group) || 0) + 1);
             }
         }
-        const known = [...BODY_GROUP_ORDER, 'General elections', 'By-elections'];
+        const known = [...BODY_GROUP_ORDER, 'General elections', 'Bye-elections'];
         /** @param {string} group */
         const order = (group) => {
             const at = known.indexOf(group);

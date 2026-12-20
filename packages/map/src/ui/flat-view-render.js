@@ -1644,8 +1644,8 @@ export class FlatViewRenderMethods {
                        </button>`
                     : '';
                 const elByElectionToggle = byElectionEntries.length > 0
-                    ? `<button type="button" class="class-card__placeholder-toggle flat-election-by-toggle" data-election-card-id="${esc(def.id)}" data-showing="${showByElections ? 'true' : 'false'}" title="${showByElections ? 'Hide by-elections' : 'Show by-elections'}">
-                           <span class="class-card__placeholder-toggle-label">${showByElections ? `Hide ${byElectionEntries.length} by-elections` : `Show ${byElectionEntries.length} more`}</span>
+                    ? `<button type="button" class="class-card__placeholder-toggle flat-election-by-toggle" data-election-card-id="${esc(def.id)}" data-showing="${showByElections ? 'true' : 'false'}" title="${showByElections ? 'Hide bye-elections' : 'Show bye-elections'}">
+                           <span class="class-card__placeholder-toggle-label">${showByElections ? `Hide ${byElectionEntries.length} bye-elections` : `Show ${byElectionEntries.length} more`}</span>
                        </button>`
                     : '';
 

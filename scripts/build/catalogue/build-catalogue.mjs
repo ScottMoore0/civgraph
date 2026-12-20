@@ -475,6 +475,11 @@ for (const s of source.series) {
   const mapYears = recs.filter((r) => !s.variantOf?.[r.id]).map((r) => yearOfDate(r.date));
   // The last year of a map of a span of years is in the row's span too. filter(Boolean) dropped the nulls.
   const moreYears = /** @type {number[]} */ (recs.map((r) => yearOfDate(r.dateEnd)).filter(Boolean));
+  // A map of a span of years is in every year of it, so the year filter finds it in any of them.
+  for (const r of recs) {
+    const from = yearOfDate(r.date), to = yearOfDate(r.dateEnd);
+    if (from && to && to > from) /** @type {MapOut} */ (out.maps[r.id]).years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  }
   // A map drawn for more than one year (Fingal's polling stations, 2011 and 2016) is in each.
   for (const [id, more] of Object.entries(s.moreYears || {})) {
     // filter(Boolean) dropped the nulls

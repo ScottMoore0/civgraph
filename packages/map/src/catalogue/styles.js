@@ -202,6 +202,8 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo { cursor: default; border-style: dashed; color: var(--cn-amber-ink); background: var(--cn-amber-bg); border-color: transparent; }
 .cn-chip--todo .cn-chip__dot, .cn-chip__dot--todo { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .cn-chip--part .cn-chip__dot, .cn-chip__dot--part { background: linear-gradient(90deg, var(--c, #7a8699) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--c, #7a8699); }
+/* An incomplete map stands out as one to be added does, but stays a button (Phelim Birch, 27 Nov 2026). */
+.cn-chip--part:not([aria-pressed="true"]) { color: var(--cn-amber-ink); background: var(--cn-amber-bg); border-style: dashed; border-color: var(--cn-amber-ink); }
 .cn-edit { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--cn-line); border-radius: 14px; padding: 0; background: var(--cn-surface); color: var(--cn-text); box-shadow: 0 18px 48px rgba(0,0,0,.25); }
 .cn-edit::backdrop { background: rgba(10, 20, 30, .45); }
 .cn-edit__form { display: grid; gap: 10px; padding: 18px 20px; font-family: var(--font-sans, system-ui, sans-serif); font-size: 14px; }
