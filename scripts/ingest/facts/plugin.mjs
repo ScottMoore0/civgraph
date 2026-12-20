@@ -40,9 +40,11 @@ export default definePlugin({
     irishParliamentLinks: { env: 'CIVGRAPH_IRISH_PARLIAMENT_LINKS', description: 'the person links of the Irish Parliament import (links.csv in its report)' },
     journalPersonFactsReport: { env: 'CIVGRAPH_JOURNAL_PERSON_FACTS_REPORT', description: 'where the verdict on every person fact, the unclear persons and the conflicts are written for review' },
     academicLedger: { env: 'CIVGRAPH_ACADEMIC_LEDGER', description: 'the ledger of the first 34 academic works (w58-academic-ledger.csv: one row per fact, its work, page and status against Civgraph)' },
+    academicPageChecks: { env: 'CIVGRAPH_ACADEMIC_PAGE_CHECKS', description: 'the ledger rows read again on the page images (checked-rows.csv of w59-page-images: fact_id, verdict)' },
     academicLedgerReport: { env: 'CIVGRAPH_ACADEMIC_LEDGER_REPORT', description: 'where every ledger row the academic-ledger step reads and what became of it is written' },
     academicPre1801: { env: 'CIVGRAPH_ACADEMIC_PRE1801', description: 'the pre-1801 rows of the w58-academic ledger, ranks 28-31, as w59-academic prepared them (pre1801-rows.csv)' },
     academicPre1801Report: { env: 'CIVGRAPH_ACADEMIC_PRE1801_REPORT', description: 'where every pre-1801 row and what became of it is written (pre1801-import-report.csv)' },
+    academicProtectorate: { env: 'CIVGRAPH_ACADEMIC_PROTECTORATE', description: 'the Irish members of the Protectorate Parliaments as w60-data prepared them (protectorate-import.csv: rank 19 of the w58-academic ledger with the 12 seats the page images put right)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -117,7 +119,7 @@ export default definePlugin({
     // journal-stage5-offices (it cites on that step's tenures and takes over two of them).
     'academic-ledger': {
       title: 'Load the facts of the w58-academic ledger (reference-occupations.json, data/offices/tenures/academic-w59.json, offices, non-candidate persons from 905001)',
-      argv: ['python', 'scripts/ingest/facts/import_academic_ledger.py', '--ledger', '{input:academicLedger}', '--report', '{input:academicLedgerReport}', '--write'],
+      argv: ['python', 'scripts/ingest/facts/import_academic_ledger.py', '--ledger', '{input:academicLedger}', '--page-checks', '{input:academicPageChecks}', '--report', '{input:academicLedgerReport}', '--write'],
     },
     // An owner question of 18 Dec 2026 (w59-academic, droppable): the Lord Chancellors and Lords Justices of Appeal in
     // Chancery in Ireland, 1852-77, of the w58-academic ledger (rank 32). After academic-ledger.
@@ -137,6 +139,12 @@ export default definePlugin({
     'academic-pre1801': {
       title: 'Load the pre-1801 rows of the w58-academic ledger (data/offices/tenures/academic-w59-pre1801.json, persons 907001-907018, citations on held Irish Parliament tenures, reference dates, the Drogheda poll of 1798)',
       argv: ['python', 'scripts/ingest/facts/import_academic_pre1801.py', '--ledger', '{input:academicPre1801}', '--report', '{input:academicPre1801Report}', '--write'],
+    },
+    // The owner's approvals of 18 and 20 Dec 2026 (w60-data): the Irish members of the Protectorate Parliaments, 1654-59.
+    // After irish-parliament, journal-offices and academic-ledger, which rewrite the offices and the registered persons.
+    'academic-protectorate': {
+      title: 'Load the Irish members of the Protectorate Parliaments (data/offices/tenures/academic-w60-protectorate.json, 20 offices, persons 908001-908054)',
+      argv: ['python', 'scripts/ingest/facts/import_academic_protectorate.py', '--rows', '{input:academicProtectorate}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
