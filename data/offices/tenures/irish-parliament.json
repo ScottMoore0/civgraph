@@ -2529,8 +2529,8 @@
    "matchedBy": "new person: one source"
   },
   {
-   "id": "chief-secretary-ireland:900332:1868-12-16",
-   "personId": "900332",
+   "id": "chief-secretary-ireland:123823:1868-12-16",
+   "personId": "123823",
    "officeId": "chief-secretary-ireland",
    "start": "1868-12-16",
    "startPrecision": "day",
@@ -2555,7 +2555,7 @@
     }
    ],
    "note": "Viceroy: John, Earl Spencer",
-   "matchedBy": "new person: one source"
+   "matchedBy": "joined to 123823, the same man (w60-land, 20 Dec 2026; owner yes to w59-pre1801 question 2; was 900332)"
   },
   {
    "id": "chief-secretary-ireland:901272:1871-01-12",
@@ -17293,6 +17293,34 @@
    "matchedBy": "new person: one source"
   },
   {
+   "id": "irish-commons-drogheda:126008:1797",
+   "personId": "126008",
+   "officeId": "irish-commons-drogheda",
+   "start": "1797",
+   "startPrecision": "year",
+   "end": "1800",
+   "endPrecision": "year",
+   "began": "elected",
+   "ended": null,
+   "citations": [
+    {
+     "kind": "web",
+     "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: HARDMAN, Edward (1741-1814), of Drogheda, co. Louth. | History of Parliament Online",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/hardman-edward-1741-1814"
+    },
+    {
+     "kind": "academic",
+     "title": "Corcoran, Moira, 'Two Drogheda Voters' Lists: 1798 and 1802', Journal of the County Louth Archaeological and Historical Society 20(4) (1984), pp. 319-333",
+     "page": "319",
+     "url": "https://doi.org/10.2307/27729587",
+     "fact": "r28-0003@w59-pre1801"
+    }
+   ],
+   "note": "Returned in November 1797; unseated on petition and elected again on 16 March 1798",
+   "matchedBy": "History of Parliament biography https://www.historyofparliamentonline.org/volume/1790-1820/member/hardman-edward-1741-1814 (linked to this person in data/elections/hop/hop-person-links.json, by wikidata)"
+  },
+  {
    "id": "irish-commons-dublin-city:900688:by-1560",
    "personId": "900688",
    "officeId": "irish-commons-dublin-city",
@@ -28760,33 +28788,6 @@
     }
    ],
    "matchedBy": "History of Parliament biography https://www.historyofparliamentonline.org/volume/1790-1820/member/alcock-william-congreve-1771-1813 (linked to this person in data/elections/hop/hop-person-links.json, by wikidata)"
-  },
-  {
-   "id": "irish-commons-member:126008:1797",
-   "personId": "126008",
-   "officeId": "irish-commons-member",
-   "start": "1797",
-   "startPrecision": "year",
-   "end": "1800",
-   "endPrecision": "year",
-   "began": "elected",
-   "ended": null,
-   "citations": [
-    {
-     "kind": "web",
-     "title": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: HARDMAN, Edward (1741-1814), of Drogheda, co. Louth. | History of Parliament Online",
-     "publisher": "History of Parliament Trust",
-     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/hardman-edward-1741-1814"
-    },
-    {
-     "kind": "academic",
-     "title": "Corcoran, Moira, 'Two Drogheda Voters' Lists: 1798 and 1802', Journal of the County Louth Archaeological and Historical Society 20(4) (1984), pp. 319-333",
-     "page": "319",
-     "url": "https://doi.org/10.2307/27729587",
-     "fact": "r28-0003@w59-pre1801"
-    }
-   ],
-   "matchedBy": "History of Parliament biography https://www.historyofparliamentonline.org/volume/1790-1820/member/hardman-edward-1741-1814 (linked to this person in data/elections/hop/hop-person-links.json, by wikidata)"
   },
   {
    "id": "irish-commons-member:126019:1797",

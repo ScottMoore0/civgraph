@@ -73,3 +73,26 @@ test('reference dates of 12 held persons cite their article and page; none overr
   }
   assert.equal(ref.people['900669'].born, undefined, "James Fortescue's birth is left out: the article and the registration differ");
 });
+
+test("the owner's answers of 20 Dec 2026: Hardman sat for Drogheda, the Chief Secretary is the member for Louth", () => {
+  const hardman = held.filter((t) => t.personId === '126008').map((t) => [t.id, t.start, t.end]);
+  assert.deepEqual(hardman, [['irish-commons-drogheda:126008:1797', '1797', '1800']]);
+  assert.ok(![...held, ...own].some((t) => t.personId === '900332'));
+  assert.ok(!persons.some((p) => p.personId === '900332'));
+  const chief = [...held, ...own].filter((t) => t.personId === '123823' && t.officeId === 'chief-secretary-ireland').map((t) => t.start);
+  assert.deepEqual(chief.sort(), ['1865', '1868-12-16']);
+  assert.match(readFileSync('data/elections/persons/person_id_confirmed_merges.csv', 'utf8'), /^123823,900332,/m);
+});
+
+test('the articles are cited on the 14 Westminster contests their 11 post-Union rows name, once each', () => {
+  const doc = json('data/elections/web-checked-sources.json');
+  const mine = doc.records.filter((r) => r.batch === 'academic-pre1801-2026-12-20');
+  assert.equal(mine.length, 14);
+  assert.equal(new Set(mine.map((r) => r.file)).size, 14);
+  assert.equal(doc.batches.filter((b) => b.id === 'academic-pre1801-2026-12-20').length, 1);
+  for (const r of mine) {
+    assert.ok(DOIS.some((d) => r.url === `https://doi.org/${d}`), r.file);
+    assert.ok(r.checked && r.disagreements.length === 0, r.file);
+  }
+  assert.deepEqual(mine[0].compared, ['candidate votes', 'who was elected', 'number voted']);
+});
