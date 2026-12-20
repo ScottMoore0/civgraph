@@ -48,10 +48,8 @@ export class ActiveLayerMethods {
             // The legend's name for the layer (its catalogue row and edition, "Counties, 1922"), so
             // the panel and the legend agree (Phelim Birch's notes, 19 Nov 2026).
             const layerTitle = this._catalogueNext?.mapLabel?.(map.id) || dataService.getMapDisplayTitle?.(/** @type {CatalogueMap} */ (map)) || map.name;
-            // "1929 NI Parliament / 1929": the year under a title that already starts with it
-            // cost every row a second line.
-            const year = map.date ? this.getYear(map.date) : '';
-            const date = year && !String(layerTitle).includes(String(year)) ? year : '';
+            // No year under the title: the catalogue's name carries the date, and the record's own
+            // could contradict it ("2012" under Local Government Districts, 2015: Phelim Birch, 27 Nov 2026).
             const featureRows = partial?.featureItems?.length
                 ? (partial.featureItems || []).map((item) => `
                     <div class="active-layer-item__feature" data-map-id="${map.id}" data-feature-index="${item.index}">
@@ -100,7 +98,7 @@ export class ActiveLayerMethods {
                 <div class="active-layer-item ${isVisible ? '' : 'active-layer-item--hidden'}${partial?.isPartial ? ' active-layer-item--partial' : ''}" data-map-id="${map.id}" style="--layer-colour: ${color}" tabindex="0" title="Drag to reorder, or press the up or down arrow key" aria-label="${this.escapeHtml(layerTitle)}. Drag, or press the up or down arrow key, to reorder.">
                     <div class="active-layer-item__info">
                         <span class="active-layer-item__name">${this.escapeHtml(layerTitle)}</span>${isVisible ? '' : '<span class="active-layer-item__hidden-badge">Hidden</span>'}
-                        ${authors || date || partial?.featureItems?.length ? `<span class="active-layer-item__meta">${authors}${authors && date ? ' · ' : ''}${date ? `<em>${date}</em>` : ''}${partial?.featureItems?.length ? `<span class="active-layer-item__partial-badge">${partial.featureNames?.length || partial.featureItems.length || 1} feature${(partial.featureNames?.length || partial.featureItems.length || 1) > 1 ? 's' : ''}</span>` : ''}</span>` : ''}
+                        ${authors || partial?.featureItems?.length ? `<span class="active-layer-item__meta">${authors}${partial?.featureItems?.length ? `<span class="active-layer-item__partial-badge">${partial.featureNames?.length || partial.featureItems.length || 1} feature${(partial.featureNames?.length || partial.featureItems.length || 1) > 1 ? 's' : ''}</span>` : ''}</span>` : ''}
                         ${partial?.featureItems?.length ? `<div class="active-layer-item__feature-list">${featureRows}</div>` : ''}
                     </div>
                     <div class="active-layer-item__actions">

@@ -40,6 +40,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
+import { currentLabel, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
@@ -62,13 +63,20 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
  *   id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, kind?: string, members: string[],
- *   toBeAdded?: string[], local?: string[], undated?: boolean, variantOf?: Record<string, string>,
+ *   toBeAdded?: string[], local?: string[], undated?: boolean | string[], variantOf?: Record<string, string>,
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
  *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string,
  *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[],
- *   formerly?: Record<string, number>
+ *   formerly?: Record<string, number>,
+ *   current?: string[], range?: import('./row-years.mjs').CuratedRange, noCount?: boolean, ownNames?: boolean, rowNames?: Record<string, string>,
+ *   noOrders?: string[]
  * }} SourceSeries
+ *   current: the maps still in force ("2019 (current)", and a span ending "present"); range: the
+ *   span the curator gives; noCount: no feature counts; ownNames: its maps go by their own names
+ *   ("Garda Regions", not "Garda Areas, Garda Regions"); rowNames: the name some maps go by in
+ *   place of the row's ("District Electoral Divisions/Wards, 1994"); undated: true when no map of the
+ *   row has a date, or the maps that have none; noOrders: the maps whose boundary orders are not listed
  */
 /**
  * @typedef {{
@@ -85,15 +93,15 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   bounds?: number[], features?: number, geometry?: string, description?: string, note?: string,
  *   orders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[], ordersSource?: unknown, licence?: string,
  *   download?: boolean, kind?: string, keywords?: string[], color?: string, parts?: Labelled[], years?: number[],
- *   counties?: Labelled[], unit?: string
+ *   counties?: Labelled[], unit?: string, noCount?: boolean, dateEffective?: string, dateEnd?: string
  * }} MapOut
  */
-/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number }} Member */
+/** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string }} Member */
 /**
  * A series as catalogue.json carries it.
  * @typedef {{
  *   id: string, slug: string, name: string, subject: string, shelf: string | undefined, scope: string, scopes?: string[], arrangement: string,
- *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[],
+ *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
  *   description?: string, about?: unknown, pick?: string, measures?: string[], formerly?: Record<string, number>
@@ -130,6 +138,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
 
 const ROOT = process.cwd();
 const ELECTION_BODIES = loadRegistry('election-bodies');
+const CATALOGUE_KINDS = loadRegistry('catalogue-kinds');
 const rel = (/** @type {string} */ p) => path.resolve(ROOT, p);
 const read = (/** @type {string} */ p) => JSON.parse(readFileSync(rel(p), 'utf8'));
 const CHECK = process.argv.includes('--check');
@@ -191,6 +200,9 @@ const spatial = read('data/database/spatial-index.json');
 const electionsHidden = new Set(source.electionsHidden || []);
 /** @type {ManifestElection[]} */
 const elections = (read(ELECTION_MANIFEST).elections || []).filter((/** @type {ManifestElection} */ e) => e.bodyType !== 'party-internal' && !electionsHidden.has(e.key));
+
+// Maps whose boundary orders the curator keeps off their facts (catalogue.source.json `noOrders`).
+const ORDERS_OFF = new Set(source.series.flatMap((s) => s.noOrders || []));
 
 // ------------------------------------------------------------------ per map
 /** @type {Map<string, (typeof layerIndex)[number]>} */
@@ -338,6 +350,10 @@ function addMap(id) {
   // A live dataset is dated by its snapshot (maps.json dateKind "as-at"), which the catalogue
   // shows as "as at <date>", with what the snapshot is (dateNote) beside it.
   if (m.dateKind === 'as-at' && rec.date) rec.dateAsAt = true;
+  // A map in force from 1 January itself (util.js mapDate reads any other 1 January as the year alone).
+  if (/-01-01$/.test(rec.date) && m.dateEffective === rec.date && m.date === rec.date) rec.dateEffective = rec.date;
+  // A map of a span of years, such as a plan's or a survey's (maps.json `dateEnd`): "2022–2028".
+  if (rec.date && m['dateEnd']) rec.dateEnd = String(m['dateEnd']);
   if (m.dateKind === 'as-at' && m.dateNote) rec.dateNote = String(m.dateNote).slice(0, 300);
   const p = providers(m);
   if (p.length) rec.provider = p;
@@ -364,7 +380,7 @@ function addMap(id) {
   if (typeof m.dataNote === 'string' && m.dataNote.trim()) rec.note = rec.note ? `${rec.note} ${m.dataNote.trim()}` : m.dataNote.trim();
   // The orders a boundary edition follows, with the dates each took effect for each purpose
   // (registration, valuation, elections...), since an order rarely took effect on one day.
-  if (m.boundaryOrders?.length) {
+  if (m.boundaryOrders?.length && !ORDERS_OFF.has(id)) {
     rec.orders = m.boundaryOrders.slice(0, 8).map((o) => ({ divisions: o.divisions, made: o.made, purposes: o.purposes }));
     if (m.boundaryOrdersSource) rec.ordersSource = m.boundaryOrdersSource;
   }
@@ -450,17 +466,20 @@ for (const s of source.series) {
   const recs = s.members.map((id) => ({ id, ...addMap(id) }));
   // A series of geographies treated as constant (townlands, like civil parishes) carries no
   // dates: its maps are not editions, and the year filter always shows them.
-  if (s.undated) for (const r of recs) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
+  const isUndated = (/** @type {string} */ id) => (Array.isArray(s.undated) ? s.undated.includes(id) : Boolean(s.undated));
+  for (const r of recs) if (isUndated(r.id)) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
   if (s.arrangement === 'editions') recs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   // A series spans the years of its editions, not of their versions (the NI part of the 1885
   // Westminster map is no edition of its own).
   // filter(Boolean) dropped the nulls
-  const years = /** @type {number[]} */ (recs.filter((r) => !s.variantOf?.[r.id]).map((r) => yearOfDate(r.date)).filter(Boolean));
+  const mapYears = recs.filter((r) => !s.variantOf?.[r.id]).map((r) => yearOfDate(r.date));
+  // The last year of a map of a span of years is in the row's span too. filter(Boolean) dropped the nulls.
+  const moreYears = /** @type {number[]} */ (recs.map((r) => yearOfDate(r.dateEnd)).filter(Boolean));
   // A map drawn for more than one year (Fingal's polling stations, 2011 and 2016) is in each.
   for (const [id, more] of Object.entries(s.moreYears || {})) {
     // filter(Boolean) dropped the nulls
     /** @type {MapOut} */ (out.maps[id]).years = /** @type {number[]} */ ([...new Set([yearOfDate(/** @type {MapOut} */ (out.maps[id]).date), ...more].filter(Boolean))].sort());
-    years.push(...more);
+    moreYears.push(...more);
   }
   // Unique across the catalogue: names no longer carry their scope ("Administrative Counties" is
   // a series for NI, the Republic and the island before partition), so a clash takes the scope.
@@ -532,6 +551,11 @@ for (const s of source.series) {
   for (const m of members) if (s.versionLabels?.[m.id]) m.version = /** @type {string} */ (s.versionLabels[m.id]);
   // A label the curator gives (catalogue.source.json `labels`) wins over a derived one.
   for (const m of members) if (s.labels?.[m.id]) m.label = /** @type {string} */ (s.labels[m.id]);
+  // A map still in force is marked so; a map that goes by another name than the row's carries it.
+  for (const m of members) {
+    m.label = currentLabel(m.label, Boolean(s.current?.includes(m.id)));
+    if (s.rowNames?.[m.id]) m.rowName = /** @type {string} */ (s.rowNames[m.id]);
+  }
   // Where a statistic sits among its card's choices (statistics.mjs).
   for (const m of members) {
     const at = s.at?.[m.id];
@@ -574,18 +598,17 @@ for (const s of source.series) {
   // One council's copy of a national map (`local`): kept off the row until a reader asks for
   // the local maps, labelled by the council the curator names.
   const localRecs = (s.local || []).map((id) => ({ id, ...addMap(id) }));
-  if (s.undated) for (const r of localRecs) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
+  for (const r of localRecs) if (isUndated(r.id)) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
   if (localRecs.length) {
     localRecs.sort((a, b) => String(s.labels?.[a.id] || a.name).localeCompare(String(s.labels?.[b.id] || b.name)));
     entry.local = localRecs.map((r) => ({ id: r.id, label: formatDatesInText(s.labels?.[r.id] || editionLabel({ ...s, arrangement: 'set' }, r, localRecs)), ...(s.localOf?.[r.id] ? { of: s.localOf[r.id] } : {}) }));
     for (const m of entry.local) if (!/** @type {MapOut} */ (out.maps[m.id]).unit) /** @type {MapOut} */ (out.maps[m.id]).unit = unitFor({ ...s, unitFromLabel: false }, m.id, m.label);
   }
-  // filter(Boolean) dropped the nulls
-  const todoYears = /** @type {number[]} */ (todoRecs.map((r) => yearOfDate(r.date)).filter(Boolean));
-  // The span takes in the maps still to be added: Northern Ireland's constituencies run from
-  // the 1920 Parliament to the 2023 Assembly, though only two are drawn yet.
-  const allYears = [...years, ...todoYears];
-  if (allYears.length) entry.years = [Math.min(...allYears), Math.max(...allYears)];
+  // The row's span, and whether it runs to the present (row-years.mjs).
+  Object.assign(entry, rowYears({ maps: s.undated === true ? [] : mapYears, more: moreYears, todo: todoRecs.map((r) => yearOfDate(r.date)), range: s.range, current: Boolean(s.current?.length) }));
+  if (s.ownNames) entry.ownNames = true;
+  // No count where the row's features are not things to count (Phelim Birch, 30 Nov and 2 Dec 2026).
+  if (s.noCount) for (const m of [...members, ...(entry.local || [])]) /** @type {MapOut} */ (out.maps[m.id]).noCount = true;
   const t = recs.find((r) => r.thumb)?.thumb || todoRecs.find((r) => r.thumb)?.thumb;
   if (t) entry.thumb = t;
   const c = members.map((x) => out.maps[x.id]?.color).find(Boolean) || todoRecs.map((r) => r.color).find(Boolean);
@@ -613,6 +636,14 @@ for (const s of source.series) {
     if (rowSources) aboutDoc.rows[s.id] = rowSources;
   }
   seriesOut.push(entry);
+}
+/** The tab a kind's rows are under (data/registries/catalogue-kinds.json). @param {string} kind */
+const sectionLabelOfKind = (kind) => CATALOGUE_KINDS.kinds.find((/** @type {{ id: string }} */ k) => k.id === kind)?.sectionLabel || kind;
+// Rows that share a name are told apart wherever one of their maps is named (Phelim Birch, 27 Nov 2026).
+const fullNameOf = fullNames(seriesOut.filter((s) => s.members.length).map((s) => ({ id: s.id, name: s.name, scope: s.scope, section: sectionLabelOfKind(s.kind), until: s.present ? undefined : s.years?.[1] })));
+for (const s of seriesOut) {
+  const full = fullNameOf.get(s.id);
+  if (full) s.fullName = full;
 }
 for (const sub of source.subjects) for (const id of sub.toBeAdded || []) addMap(id);
 

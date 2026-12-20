@@ -99,8 +99,7 @@ export function rowCount(s, rec) {
   if (s.arrangement !== 'editions' || editions.length < 2) return null;
   const from = countEdition(s, rec);
   const r = from ? rec(from.id) : undefined;
-  const n = r?.features;
-  const features = Number.isFinite(n) && /** @type {number} */ (n) > 0 ? /** @type {number} */ (n) : null;
+  const features = shownCount(r?.features, r);
   return { features, unit: features ? (r?.unit || s.unit || '') : '', editions: editions.length, from: features && from ? from.id : null };
 }
 
@@ -116,6 +115,22 @@ export function comparable(s, rec) {
 }
 
 /**
+ * A span of years as the catalogue writes it: "1977", "1915–1977", or "1915–present" for a row with
+ * a map still in force (Phelim Birch, 20 Nov 2026).
+ * @param {number[] | null | undefined} years @param {boolean} [present]
+ * @returns {string}
+ */
+export const yearSpan = (years, present = false) => (!years ? '' : present ? `${years[0]}–present` : years[0] === years[1] ? String(years[0]) : `${years[0]}–${years[1]}`);
+
+/**
+ * A map's feature count where it is worth giving: not for a map of one feature (Phelim Birch, 3 Dec
+ * 2026), nor where the row says its features are not things to count. Null when there is none to show.
+ * @param {number | null | undefined} n @param {{ noCount?: boolean | undefined } | null | undefined} r  the map's record
+ * @returns {number | null}
+ */
+export const shownCount = (n, r) => (!r?.noCount && typeof n === 'number' && Number.isFinite(n) && n > 1 ? n : null);
+
+/**
  * A row's citation, as Cite copies it: whom to credit (packages/core/src/credits.mjs), the row's
  * name and years, what it is, and where.
  * @param {CatalogueRow} s
@@ -125,7 +140,7 @@ export function comparable(s, rec) {
  */
 export function rowCitation(s, url, accessed) {
   const who = rowCreditLine(s) || 'Civgraph';
-  const years = s.years ? (s.years[0] === s.years[1] ? String(s.years[0]) : `${s.years[0]}–${s.years[1]}`) : '';
+  const years = yearSpan(s.years, s.present);
   return `${who}. ${s.name}${years && !s.name.includes(years) ? ` (${years})` : ''} [map series]. Civgraph, ${url} (accessed ${accessed}).`;
 }
 
@@ -200,9 +215,12 @@ export const passesProviders = (ids, chosen) => !chosen?.length || chosen.some((
 export function mapTitle(s, id) {
   if (!s) return '';
   const member = [...(s.members || []), ...(s.local || [])].find((m) => m.id === id);
+  // A row that shares its name with another goes by its full one; some maps go by another name than
+  // their row's ("District Electoral Divisions/Wards, 1994"), or by their own alone ("Garda Regions").
+  const name = member?.rowName || s.fullName || s.name;
   // A measure of a statistic leads its label: "Religion: Catholic, NI 2021, by council".
-  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return `${s.name}${'measure' in member ? ': ' : ', '}${member.label}`;
-  return s.name;
+  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return s.ownNames ? member.label : `${name}${'measure' in member ? ': ' : ', '}${member.label}`;
+  return name;
 }
 
 /**

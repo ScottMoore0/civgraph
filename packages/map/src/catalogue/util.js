@@ -2,7 +2,7 @@
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import providerRegistry from '../../../registries/src/browser/providers.mjs';
 import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
-import { providerIndex } from './row-model.mjs';
+import { providerIndex, yearSpan } from './row-model.mjs';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -58,13 +58,15 @@ export const shortDate = (d) => formatDisplayDate(d);
 /**
  * A map's date. One stored as 1 January when only the year is known ("1977-01-01" for the
  * 1977 DEDs) reads as the year; a map named "1 Jan 1919", or in force from that day, keeps
- * its day (UX review 2026-10-31, L4). A snapshot of a live dataset reads "as at <date>".
- * @param {{ date?: string | null, dateAsAt?: unknown, dateEffective?: string | null, id?: string, name?: string, title?: string, kind?: string, years?: number[] } | null | undefined} r
+ * its day (UX review 2026-10-31, L4). A snapshot of a live dataset reads "as at <date>". A map of
+ * a span of years (a plan, a survey) reads "2022–2028" (Phelim Birch, 1-12 Dec 2026).
+ * @param {{ date?: string | null, dateAsAt?: unknown, dateEffective?: string | null, dateEnd?: string | null, id?: string, name?: string, title?: string, kind?: string, years?: number[] } | null | undefined} r
  */
 export const mapDate = (r) => {
   // A statistic over a period, such as a change between two censuses: "2016–2022".
   if (r?.kind === 'statistic' && r.years && r.years.length > 1) return span(r.years);
   const raw = String(r?.date ?? '').trim();
+  if (r?.dateEnd && raw) return `${formatDisplayDate(raw)}–${formatDisplayDate(r.dateEnd)}`;
   // A live dataset (planning applications) is dated by the snapshot Civgraph holds: "as at 20 Apr
   // 2026" (owner, 11 Nov 2026; maps.json dateKind "as-at").
   if (r?.dateAsAt && raw) return `as at ${formatDisplayDate(raw)}`;
@@ -79,8 +81,8 @@ export const yearOf = (d) => {
   return m ? Number(m[1]) : null;
 };
 
-/** @param {number[] | null | undefined} years */
-export const span = (years) => (!years ? '' : years[0] === years[1] ? String(years[0]) : `${years[0]}–${years[1]}`);
+/** A span of years (row-model.mjs yearSpan). */
+export const span = yearSpan;
 
 /**
  * Text colour that reads on a fill of the given colour.

@@ -45,7 +45,8 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   id: string, name: string, subject?: string, scope?: string, kind?: string, arrangement: string, members: string[],
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
- *   versionLabels?: Record<string, string>, notes?: Record<string, string>
+ *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present']
  * }} SourceSeries
  */
 /** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
@@ -316,6 +317,12 @@ for (const s of source.series) {
   for (const main of new Set(Object.values(s.variantOf || {}))) {
     if (!s.versionLabels?.[main]) fail(`series ${s.id}: ${main} has other versions but no versionLabels entry saying how it differs from them`);
   }
+  // What the curator says of single maps (row-years.mjs, build-catalogue.mjs) names the row's own.
+  const own = new Set([...s.members, ...(s.local || []), ...(s.toBeAdded || [])]);
+  for (const [field, ids] of Object.entries({ current: s.current, undated: Array.isArray(s.undated) ? s.undated : [], noOrders: s.noOrders, rowNames: Object.keys(s.rowNames || {}) })) {
+    for (const id of ids || []) if (!own.has(id)) fail(`series ${s.id} lists ${id} in ${field}, which is not one of its maps`);
+  }
+  if (s.range && !(Number.isInteger(s.range[0]) && (s.range[1] === 'present' || (Number.isInteger(s.range[1]) && s.range[1] >= s.range[0])))) fail(`series ${s.id}: range must be a first year and a last year, or "present"`);
   for (const id of Object.keys(s.notes || {})) {
     if (!s.members.includes(id) && !(s.local || []).includes(id)) fail(`series ${s.id} has a note on ${id}, which is not one of its maps`);
   }

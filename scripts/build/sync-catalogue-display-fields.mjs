@@ -38,6 +38,7 @@
  *   node scripts/build/sync-catalogue-display-fields.mjs --check
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { labelFieldsFromCatalogue } from '../lib/catalogue-label-fields.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const RENDER = 'render/metadata/maps-test.json';
@@ -57,6 +58,7 @@ let providersAdded = 0;
 let stylePropsAdded = 0;
 let textLayers = 0;
 let textFieldsAdded = 0;
+let labelLayers = 0;
 
 for (const layer of render.layers || []) {
   const mapId = layer.sourceMapId || String(layer.id || '').replace(/-vector$/, '');
@@ -131,6 +133,14 @@ for (const layer of render.layers || []) {
     }
   }
 
+  // WHAT THE LABELS ARE READ FROM is catalogue-owned and REPLACED (scripts/lib/catalogue-label-fields.mjs):
+  // a map's Details page names the catalogue's label property, so the labels must use the same one.
+  const labelFields = labelFieldsFromCatalogue(map, layer);
+  if (labelFields) {
+    labelLayers += 1;
+    if (!CHECK) Object.assign(layer, labelFields);
+  }
+
   if (map.style && typeof map.style === 'object') {
     const target = layer.style && typeof layer.style === 'object' ? layer.style : null;
     const missingProps = Object.keys(map.style).filter((k) => !target || !(k in target));
@@ -146,12 +156,13 @@ for (const layer of render.layers || []) {
 }
 
 if (CHECK) {
-  if (keywordLayers || styleLayers || providerLayers || textLayers) {
+  if (keywordLayers || styleLayers || providerLayers || textLayers || labelLayers) {
     console.error('FAIL: the render record is missing catalogue display fields.');
     console.error(`  - ${keywordLayers} layer(s) missing ${keywordsAdded} keyword(s)`);
     console.error(`  - ${styleLayers} layer(s) missing ${stylePropsAdded} style propert(ies)`);
     console.error(`  - ${providerLayers} layer(s) missing ${providersAdded} provider credit(s)`);
     console.error(`  - ${textLayers} layer(s) with a stale name or description`);
+    console.error(`  - ${labelLayers} layer(s) whose labels do not use the catalogue's label property`);
     console.error('');
     console.error('  Keywords are search terms: a layer tagged in the catalogue and not in the');
     console.error('  render record cannot be found by that term in the app.');
@@ -166,4 +177,5 @@ writeFileSync(RENDER, `${JSON.stringify(render, null, 2)}\n`);
 console.log(`Synced ${keywordsAdded} keyword(s) into ${keywordLayers} layer(s), `
   + `${stylePropsAdded} style propert(ies) into ${styleLayers} layer(s), `
   + `${providersAdded} provider credit(s) into ${providerLayers} layer(s), `
-  + `and ${textFieldsAdded} name/description field(s) into ${textLayers} layer(s).`);
+  + `${textFieldsAdded} name/description field(s) into ${textLayers} layer(s), `
+  + `and the label property of ${labelLayers} layer(s).`);

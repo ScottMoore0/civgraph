@@ -72,6 +72,12 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
   derivedFrom?: string[];
   features?: number;
   unit?: string;
+  /** Its features are not things to count: no count is shown. */
+  noCount?: boolean;
+  /** Set when the map is in force from 1 January itself (util.js mapDate). */
+  dateEffective?: string;
+  /** The last year of a map of a span of years (a plan, a survey). */
+  dateEnd?: string;
   status?: string;
   years?: number[];
   parts?: CataloguePart[];
@@ -86,6 +92,8 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
 
 /** An edition, version or council map of a row. */
 export interface CatalogueRowMember extends CatalogueMember {
+  /** The name the map goes by in place of its row's ("District Electoral Divisions/Wards"). */
+  rowName?: string;
   version?: string;
   /** A statistic's place, year and area among its card's choices. */
   at?: import('../views/statistic-choices.mjs').StatisticAt;
@@ -96,6 +104,12 @@ export interface CatalogueRowMember extends CatalogueMember {
 /** A row of the catalogue: a series of maps, its editions as chips. */
 export interface CatalogueRow extends CatalogueSeries {
   kind: string;
+  /** Its span runs to the present: it has a map still in force. */
+  present?: boolean;
+  /** Its name with the place or section that sets it apart from a row of the same name. */
+  fullName?: string;
+  /** Its maps go by their own names, without the row's. */
+  ownNames?: boolean;
   /** The countries of a statistic counted in more than one, for the Country filter. */
   scopes?: string[];
   /** A statistic's card in the quick picks: its name there. */

@@ -29,7 +29,7 @@ import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_CATEGORY_ICONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
-import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
+import { esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
 import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
@@ -47,7 +47,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds } from './row-model.mjs';
+import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -808,6 +808,9 @@ export class CatalogueNext {
     const r = this.rec(id);
     if (r.years?.length) return r.years.some((y) => this.inYears('maps', y));
     const y = yearOf(r.date);
+    // A map of a span of years is in a chosen range that any of its years is in.
+    const last = yearOf(r.dateEnd);
+    if (y && last) { const { lo, hi, narrowed } = this.yearRange('maps'); return !narrowed || (y <= Number(hi) && last >= Number(lo)); }
     if (Number.isFinite(y)) return this.inYears('maps', y);
     return !this.yearRange('maps').narrowed || Boolean(this.filters.undated);
   }
@@ -825,9 +828,8 @@ export class CatalogueNext {
     const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
     const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : creditLine(raw.map(shown), derived);
     let count = '';
-    const n = r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null);
-    // Number.isFinite has passed the count used.
-    if (Number.isFinite(n) && /** @type {number} */ (n) > 0) count = `${siteNumber(/** @type {number} */ (n))} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, /** @type {number} */ (n)) : 'features'), /** @type {number} */ (n))}`;
+    const n = shownCount(r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null), r);
+    if (n) count = `${siteNumber(n)} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, n) : 'features'), n)}`;
     const constituencies = /^constituencies-/.test(this.seriesOfMap?.get(id) || '');
     return [date && r.date && !constituencies ? mapDate(r) : '', providers, count].filter(Boolean).join(' · ');
   }
@@ -2348,7 +2350,7 @@ export class CatalogueNext {
   citeRow(sid, btn) {
     const s = this.seriesById.get(/** @type {string} */ (sid));
     if (!s) return;
-    const years = s.years ? (s.years[0] === s.years[1] ? String(s.years[0]) : `${s.years[0]}–${s.years[1]}`) : '';
+    const years = span(s.years, s.present);
     this.citeMenu(btn, { who: rowCreditLine(s) || 'Civgraph', title: s.name, year: years || undefined, kind: 'map series', url: this.rowShareUrl(s), accessed: accessedOn(new Date()) }, () => this.flashTitle(btn, 'Citation copied'));
   }
 
@@ -2394,7 +2396,7 @@ export class CatalogueNext {
    * keeps the map's own record. Phelim Birch's review, owner-approved 20 Nov 2026: the Details page
    * had the old layer list's names.
    * @param {string} id
-   * @returns {{ title: string, trail: string[], colour: string, partLabel: (partId: string) => string } | null}
+   * @returns {{ title: string, date: string, trail: string[], colour: string, partLabel: (partId: string) => string } | null}
    */
   detailNames(id) {
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(id)));
@@ -2404,6 +2406,8 @@ export class CatalogueNext {
     const r = this.rec(id);
     return {
       title: mapTitle(s, id),
+      // The date the row shows for it, so a date derived from its name or its row is on the page too.
+      date: r.date ? mapDate(r) : '',
       trail: catalogueTrail({
         section: /** @type {string} */ (SECTIONS.find(([sid]) => sid === section)?.[2] || ''),
         flatSection: FLAT_SECTIONS.has(section),
