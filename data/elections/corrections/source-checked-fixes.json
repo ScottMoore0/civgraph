@@ -86,6 +86,7 @@
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
     "w59-corrections-2026-12-18": "Votes, party labels and electorates that two agreeing independent sources confirm (stream w59-corrections; the owner's decision of 18 Dec 2026 extending the standing two-source rule of 3 Dec 2026 to vote figures, party labels and electorates): the 1918 general election in Ireland, held twice (the Dail record from ElectionsIreland.org and the Westminster record), checked against the newspapers of 30 December 1918 to 4 January 1919 (Thomas H. Burn Labour Unionist; Mid Armagh, South Roscommon, East Donegal and East Down votes; the Belfast Labour Representation Committee's four candidates, James Bennett Independent Labour and Michael Carolan Sinn Fein, held as Irish Labour and Independent), Niall Cusack Independent Labour in Belfast South 1997, and the Belfast council electorates of St George's and Shankill, 15 January 1927. Winifred Carney's 1918 vote is held for a page check. Round 2 (owner approval of 18 Dec 2026): Mark Langhammer's European election label of 1989, the Labour Representation Group (ARK; Elliott & Flackes). Facts and citations only.",
+    "w60-data-2026-12-20": "Party labels, figures and names two sources confirm (stream w60-data; owner decisions B8 and B10 of 20 Dec 2026). Northern Ireland councils: 22 United Ulster Unionist Party candidacies of 1977 and 1981 the import had filed as UUP, ten other labels of 1973-2001, and Court's total poll of 2001, each read on the Electoral Office's declaration sheet, with ARK's page and, for the UUUP, the party name the import took from Wikipedia. The Dail record of the 1918 election: Denis Kilbride's vote, the labels of William Alexander and Sir Walter Nugent, and the names McCalmont and Hazleton (w59-loose-ends).",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -136154,6 +136155,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1213177558",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1977, Carrickfergus: Area C (PDF p. 124: Gladys Ritchie printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Carrickfergus (Gladys Ritchie UUUP, 237)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcarrick.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
       "operations": [
@@ -136942,10 +136957,21 @@
           "set": {
             "Candidate_Id": "T2128211355-carrickfergus"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gladys Ritchie",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Ernest Burton, United Loyalist, 193); every count rebuilt from ARK's result spreadsheet (7 stages, quota 537). The first preferences now add up to the valid poll of 3,221, and Wikipedia shows the same candidates, first preferences and winners.",
-      "internalNote": "John Moore: candidate id T2128211355 was shared with candidates of the same name in other councils (kept by Castlereagh); given T2128211355-carrickfergus."
+      "reason": "1 candidate the import had left out restored (Ernest Burton, United Loyalist, 193); every count rebuilt from ARK's result spreadsheet (7 stages, quota 537). The first preferences now add up to the valid poll of 3,221, and Wikipedia shows the same candidates, first preferences and winners. Gladys Ritchie (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "internalNote": "John Moore: candidate id T2128211355 was shared with candidates of the same name in other councils (kept by Castlereagh); given T2128211355-carrickfergus.",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -136962,6 +136988,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1167941560",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1977, Castlereagh: Area B (PDF p. 138: John Scott printed \"United Un. UUUC\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Castlereagh (John Scott UUUP, 408)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcastlereagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
       "operations": [
@@ -140169,10 +140209,21 @@
           "set": {
             "Candidate_Id": "T1415172569-castlereagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Scott",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Michael Brooks, Loyalist, 171); every count rebuilt from ARK's result spreadsheet (13 stages, quota 864). The first preferences now add up to the valid poll of 7,770, and Wikipedia shows the same candidates, first preferences and winners.",
-      "internalNote": "John Scott here is not the John Scott of Ards, 1973-85: the imported data gave every John Scott one candidate id, joining candidates from different councils into one person. Given the id T3551993284-castlereagh, shared only with the same council's John Scott. Robert Allen: candidate id T1415172569 was shared with candidates of the same name in other councils (kept by Lisburn); given T1415172569-castlereagh."
+      "reason": "1 candidate the import had left out restored (Michael Brooks, Loyalist, 171); every count rebuilt from ARK's result spreadsheet (13 stages, quota 864). The first preferences now add up to the valid poll of 7,770, and Wikipedia shows the same candidates, first preferences and winners. John Scott (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "internalNote": "John Scott here is not the John Scott of Ards, 1973-85: the imported data gave every John Scott one candidate id, joining candidates from different councils into one person. Given the id T3551993284-castlereagh, shared only with the same council's John Scott. Robert Allen: candidate id T1415172569 was shared with candidates of the same name in other councils (kept by Lisburn); given T1415172569-castlereagh.",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -140189,6 +140240,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1233442585",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1977, Larne: Area C (PDF p. 32: Thomas McKeever printed \"UUUC\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Larne (Thomas McKeever UUUP/UUUC, 146)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lglarne.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
       "operations": [
@@ -141834,9 +141899,20 @@
               "id": 90
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas McKeever",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUC"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (James Wisely, Dominion Party, 178); every count rebuilt from ARK's result spreadsheet (11 stages, quota 663). The first preferences now add up to the valid poll of 5,301, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (James Wisely, Dominion Party, 178); every count rebuilt from ARK's result spreadsheet (11 stages, quota 663). The first preferences now add up to the valid poll of 5,301, and Wikipedia shows the same candidates, first preferences and winners. Thomas McKeever (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: ARK prints UUUP/UUUC and the Electoral Office's declaration sheet the alliance alone, \"UUUC\". The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -150798,6 +150874,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1164907406",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1989, Carrickfergus: Carrick Castle (PDF p. 100: Margaret Cross printed \"DUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1985 - 1989: Carrickfergus (Margaret Cross DUP, 190)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcarrick.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
       "operations": [
@@ -151615,9 +151705,20 @@
               "id": 44
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Margaret Cross",
+          "set": {
+            "Party_Name": "DUP",
+            "Party_As_Printed": "DUP"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (David Hilditch, Protestant Unionist, 302); every count rebuilt from ARK's result spreadsheet (6 stages, quota 522). The first preferences now add up to the valid poll of 3,127, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (David Hilditch, Protestant Unionist, 302); every count rebuilt from ARK's result spreadsheet (6 stages, quota 522). The first preferences now add up to the valid poll of 3,127, and Wikipedia shows the same candidates, first preferences and winners. Margaret Cross (17 May 1989) stood for the Democratic Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"DUP\" and ARK DUP. The sheet is the primary record; ARK may have worked from it.",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -183069,9 +183170,38 @@
           "set": {
             "Candidate_Id": "T1093526062-banbridge"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John Porter",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
         }
       ],
-      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-banbridge."
+      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-banbridge.",
+      "source": {
+        "title": "Local Government Election Results 1977, Banbridge: Area A (PDF p. 93: John Porter printed \"United Un. UUUC\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Banbridge (John Porter UUUP/UUUC, 219)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbanbridge.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "John Porter (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183083,9 +183213,38 @@
           "set": {
             "Candidate_Id": "T2417380738-banbridge"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "John McKinstry",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
         }
       ],
-      "internalNote": "Patrick McAvoy: candidate id T2417380738 was shared with candidates of the same name in other councils (kept by Ballymena); given T2417380738-banbridge."
+      "internalNote": "Patrick McAvoy: candidate id T2417380738 was shared with candidates of the same name in other councils (kept by Ballymena); given T2417380738-banbridge.",
+      "source": {
+        "title": "Local Government Election Results 1977, Banbridge: Area B (PDF p. 95: John McKinstry printed \"United Un. UUUC\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Banbridge (John McKinstry UUUP/UUUC, 246)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbanbridge.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "John McKinstry (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183176,9 +183335,38 @@
           "set": {
             "Candidate_Id": "T745585131-castlereagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Valerie Walsh",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
         }
       ],
-      "internalNote": "Norman Kyle: candidate id T745585131 was shared with candidates of the same name in other councils (kept by Dungannon); given T745585131-castlereagh."
+      "internalNote": "Norman Kyle: candidate id T745585131 was shared with candidates of the same name in other councils (kept by Dungannon); given T745585131-castlereagh.",
+      "source": {
+        "title": "Local Government Election Results 1977, Castlereagh: Area C (PDF p. 140: Valerie Walsh printed \"United Un. UUUC\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Castlereagh (Valerie Walsh UUUP, 114)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcastlereagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Valerie Walsh (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183337,20 +183525,44 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "6836"
+        },
+        {
+          "op": "candidate",
+          "name": "Andrew Gaskin",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Ul. Un."
+          }
         }
       ],
       "internalNote": "William Brown: candidate id T2031631529 was shared with candidates of the same name in other councils (kept by Dungannon); given T2031631529-down.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w60-data-2026-12-20"
       ],
-      "reason": "Down Area A (18 May 1977): 6,836 votes were polled (6,615 valid and 221 invalid), as the Electoral Office's declaration sheet gives them, not 6,936.",
+      "reason": "Down Area A (18 May 1977): 6,836 votes were polled (6,615 valid and 221 invalid), as the Electoral Office's declaration sheet gives them, not 6,936. Andrew Gaskin (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Ul. Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "source": {
         "title": "Local Government Election Results 1977, Down: Area A (PDF p. 97)",
         "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
         "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
         "accessed": "2026-11-12"
       },
-      "additionalSources": []
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977, Down: Area A (PDF p. 97: Andrew Gaskin printed \"United Ul. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Down (Andrew Gaskin UUUP, 569)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgdown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ]
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183678,9 +183890,67 @@
           "set": {
             "Candidate_Id": "T29893361-armagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Francis Little",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un."
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Frederick Hamilton",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un."
+          }
         }
       ],
-      "internalNote": "John Alexander: candidate id T2628905376 was shared with candidates of the same name in other councils (kept by Larne); given T2628905376-armagh. Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh."
+      "internalNote": "John Alexander: candidate id T2628905376 was shared with candidates of the same name in other councils (kept by Larne); given T2628905376-armagh. Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh.",
+      "source": {
+        "title": "Local Government Election Results 1981, Armagh: Area B (PDF p. 77: Francis Little printed \"United Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Armagh (Francis Little UUUP, 732)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgarmagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The 1981 Local Government Elections in Northern Ireland (council totals after Elliott and Flackes: the United Ulster Unionist Party holds 5 seats)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/flg81.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1981, Armagh: Area B (PDF p. 77: Frederick Hamilton printed \"United Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Armagh (Frederick Hamilton UUUP, 59)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgarmagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Francis Little (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. Frederick Hamilton (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183748,9 +184018,38 @@
           "set": {
             "Candidate_Id": "T1381371938-ballymoney"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Olive Craig",
+          "set": {
+            "Party_Name": "UUP",
+            "Party_As_Printed": "O.Un."
+          }
         }
       ],
-      "internalNote": "James Patterson: candidate id T1381371938 was shared with candidates of the same name in other councils (kept by Derry); given T1381371938-ballymoney."
+      "internalNote": "James Patterson: candidate id T1381371938 was shared with candidates of the same name in other councils (kept by Derry); given T1381371938-ballymoney.",
+      "source": {
+        "title": "Local Government Election Results 1981, Ballymoney: Area A (PDF p. 22: Olive Craig printed \"O.Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Ballymoney (Olive Craig UUP, 146)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgballymoney.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Olive Craig (20 May 1981) stood for the Ulster Unionist Party, not the Democratic Unionist Party: the Electoral Office's declaration sheet prints \"O.Un.\" and ARK UUP. The sheet is the primary record; ARK may have worked from it."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -185189,9 +185488,45 @@
           "set": {
             "Candidate_Id": "T3502243737-cookstown"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Parke",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
         }
       ],
-      "internalNote": "Peter Kelly: candidate id T3502243737 was shared with candidates of the same name in other councils (kept by Omagh); given T3502243737-cookstown."
+      "internalNote": "Peter Kelly: candidate id T3502243737 was shared with candidates of the same name in other councils (kept by Omagh); given T3502243737-cookstown.",
+      "source": {
+        "title": "Local Government Election Results 1981, Cookstown: Area A (PDF p. 45: Samuel Parke printed \"UUUP\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Cookstown (Samuel Parke UUUP, 470)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcookstown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The 1981 Local Government Elections in Northern Ireland (council totals after Elliott and Flackes: the United Ulster Unionist Party holds 5 seats)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/flg81.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Samuel Parke (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -191149,9 +191484,35 @@
           "set": {
             "Candidate_Id": "T3045008941-belfast"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "10085"
         }
       ],
-      "internalNote": "David Kerr: candidate id T1170366519 was shared with candidates of the same name in other councils (kept by Newtownabbey); given T1170366519-belfast. William Smith: candidate id T3045008941 was shared with candidates of the same name in other councils (kept by Craigavon); given T3045008941-belfast."
+      "internalNote": "David Kerr: candidate id T1170366519 was shared with candidates of the same name in other councils (kept by Newtownabbey); given T1170366519-belfast. William Smith: candidate id T3045008941 was shared with candidates of the same name in other councils (kept by Craigavon); given T3045008941-belfast.",
+      "source": {
+        "title": "Local Government Election Results 2001, Belfast: Court (PDF p. 134: electorate 15,674; polled 10,085; invalid 333; valid 9,752)",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111844id_/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "figures",
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1993 - 2011: Belfast (the same poll)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Court (7 June 2001): 10,085 votes were polled (9,752 valid and 333 invalid), as the Electoral Office's declaration sheet gives them; the import repeated the valid poll as the total poll."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -211466,6 +211827,20 @@
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1973, Cookstown: Area A (PDF p. 59: Laurence Loughran printed \"Non Party\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Cookstown (Laurence Loughran Non Party, 551)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcookstown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
       "operations": [
@@ -212479,11 +212854,20 @@
           "set": {
             "Total_Votes": "232.48"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Laurence Loughran",
+          "set": {
+            "Party_Name": "Independent",
+            "Party_As_Printed": "Non Party"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Samuel Parke, Loyalist Coalition, 1,137, elected); J. Gourley was not elected; every count rebuilt from ARK's result spreadsheet, checked against the official result sheet (7 stages, quota 815). Every stage now adds up to the valid poll of 4,887, and the winners are those the published result names. Cookstown Area A (30 May 1973): J. Gourley received 15 votes from T. P. Sharpe's exclusion at stage 4 (563.69), not 15.10, and Sharpe had 232.48 after stage 2 (230 + 2.48), not 232.43, as the Electoral Office's declaration sheet gives them.",
+      "reason": "1 candidate the import had left out restored (Samuel Parke, Loyalist Coalition, 1,137, elected); J. Gourley was not elected; every count rebuilt from ARK's result spreadsheet, checked against the official result sheet (7 stages, quota 815). Every stage now adds up to the valid poll of 4,887, and the winners are those the published result names. Cookstown Area A (30 May 1973): J. Gourley received 15 votes from T. P. Sharpe's exclusion at stage 4 (563.69), not 15.10, and Sharpe had 232.48 after stage 2 (230 + 2.48), not 232.43, as the Electoral Office's declaration sheet gives them. Laurence Loughran (30 May 1973) stood as an independent, not the Nationalist Party: the Electoral Office's declaration sheet prints \"Non Party\" and ARK Non Party. The sheet is the primary record; ARK may have worked from it.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w60-data-2026-12-20"
       ]
     },
     {
@@ -228585,13 +228969,40 @@
         "url": "https://www.ark.ac.uk/elections/85-89lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it. Enid Stringer (15 May 1985) stood for the Ulster Unionist Party, not the Democratic Unionist Party: the Electoral Office's declaration sheet prints \"Ulster Unionist\" and ARK OUP. The sheet is the primary record; ARK may have worked from it.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Ballyholme and Groomsport"
+        },
+        {
+          "op": "candidate",
+          "name": "Enid Stringer",
+          "set": {
+            "Party_Name": "UUP",
+            "Party_As_Printed": "Ulster Unionist"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985, North Down: Ballyholme and Groomsport (PDF p. 121: Enid Stringer printed \"Ulster Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1985 - 1989: North Down (Enid Stringer OUP, 213)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgnorthdown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -286238,7 +286649,7 @@
         "url": "https://www.ark.ac.uk/elections/flg81.htm",
         "accessed": "2026-11-02"
       },
-      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Lisburn Area E (20 May 1981): 6,831 votes were polled (6,368 valid and 463 invalid; the sheet's 55.8% of 12,242 electors), as the Electoral Office's declaration sheet gives them, not 6,531.",
+      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Lisburn Area E (20 May 1981): 6,831 votes were polled (6,368 valid and 463 invalid; the sheet's 55.8% of 12,242 electors), as the Electoral Office's declaration sheet gives them, not 6,531. James Davis (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "party-labels",
       "operations": [
         {
@@ -286253,10 +286664,19 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "6831"
+        },
+        {
+          "op": "candidate",
+          "name": "James Davis",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
         }
       ],
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w60-data-2026-12-20"
       ],
       "additionalSources": [
         {
@@ -286264,6 +286684,27 @@
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1981, Lisburn: Area E (PDF p. 107: James Davis printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Lisburn (James Davis UUUP, 105)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lglisburn.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The 1981 Local Government Elections in Northern Ireland (council totals after Elliott and Flackes: the United Ulster Unionist Party holds 5 seats)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/flg81.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -291276,9 +291717,23 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/flg77.htm",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Local Government Election Results 1977, Lisburn: Area D (PDF p. 106: Andrew Oliver printed \"Van Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Lisburn (Andrew Oliver VUP, 66)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lglisburn.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
-      "reason": "James Davis was United Ulster Unionist Party candidate, not UUP: ARK labels the candidate UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (2 in Lisburn), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book.",
+      "reason": "James Davis was United Ulster Unionist Party candidate, not UUP: ARK labels the candidate UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (2 in Lisburn), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book. Andrew Oliver (18 May 1977) stood for the Vanguard Unionist Progressive Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"Van Un.\" and ARK VUP. The sheet is the primary record; ARK may have worked from it.",
       "category": "party-labels",
       "operations": [
         {
@@ -291288,7 +291743,18 @@
             "Party_Name": "UUUP",
             "Party_As_Printed": "UUUP/UUUC"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Andrew Oliver",
+          "set": {
+            "Party_Name": "Vanguard Unionist Progressive Party",
+            "Party_As_Printed": "Van Un."
+          }
         }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
       ]
     },
     {
@@ -335251,13 +335717,40 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-12"
       },
-      "reason": "Lisburn Area D (20 May 1981): there were 188 invalid votes, as the Electoral Office's declaration sheet gives them (8,639 polled, 8,451 valid), not 158.",
+      "reason": "Lisburn Area D (20 May 1981): there were 188 invalid votes, as the Electoral Office's declaration sheet gives them (8,639 polled, 8,451 valid), not 158. John Curry (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Spoiled",
           "value": "188"
+        },
+        {
+          "op": "candidate",
+          "name": "John Curry",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Lisburn: Area D (PDF p. 105: John Curry printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Lisburn (John Curry UUUP, 153)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lglisburn.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -335289,13 +335782,40 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-12"
       },
-      "reason": "Armagh Area A (20 May 1981): 4,293 votes were polled (4,118 valid and 175 invalid; the sheet's 73.6% of 5,833 electors), not 4,196; the handwritten poll on the Electoral Office's declaration sheet was misread.",
+      "reason": "Armagh Area A (20 May 1981): 4,293 votes were polled (4,118 valid and 175 invalid; the sheet's 73.6% of 5,833 electors), not 4,196; the handwritten poll on the Electoral Office's declaration sheet was misread. Robert Cummings (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "4293"
+        },
+        {
+          "op": "candidate",
+          "name": "Robert Cummings",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un."
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Armagh: Area A (PDF p. 76: Robert Cummings printed \"United Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Armagh (Robert Cummings UUUP, 74)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgarmagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -335308,13 +335828,40 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-12"
       },
-      "reason": "Magherafelt Area C (20 May 1981): the quota was 1,119 (6,708 valid votes, 5 seats), as the Electoral Office's declaration sheet gives it, not 119.",
+      "reason": "Magherafelt Area C (20 May 1981): the quota was 1,119 (6,708 valid votes, 5 seats), as the Electoral Office's declaration sheet gives it, not 119. Ernest Caldwell (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "1119"
+        },
+        {
+          "op": "candidate",
+          "name": "Ernest Caldwell",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Magherafelt: Area C (PDF p. 43: Ernest Caldwell printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Magherafelt (Ernest Caldwell UUUP, 309)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgmagherafelt.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -335327,13 +335874,40 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-12"
       },
-      "reason": "Ballymena Area C (20 May 1981): the quota was 929 (5,570 valid votes, 5 seats), not 829: the handwritten figure on the Electoral Office's declaration sheet was misread, and the sheet's own election stages fit only 929 (Edwin Maternaghan, at 839 after stage 2, was not elected until stage 3 with 953.80; John McAuley, at 846 after stage 2, at stage 4).",
+      "reason": "Ballymena Area C (20 May 1981): the quota was 929 (5,570 valid votes, 5 seats), not 829: the handwritten figure on the Electoral Office's declaration sheet was misread, and the sheet's own election stages fit only 929 (Edwin Maternaghan, at 839 after stage 2, was not elected until stage 3 with 953.80; John McAuley, at 846 after stage 2, at stage 4). Ernest Johnston (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "929"
+        },
+        {
+          "op": "candidate",
+          "name": "Ernest Johnston",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Ballymena: Area C (PDF p. 37: Ernest Johnston printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Ballymena (Ernest Johnston UUUP, 108)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgballymena.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -342694,13 +343268,47 @@
         "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
         "accessed": "2026-11-13"
       },
-      "reason": "Magherafelt Area B (20 May 1981): the quota is given as 968, the Droop quota of 5,807 valid votes for 5 seats. The handwritten quota on the Electoral Office's declaration sheet reads 963; no surplus was transferred, so the count does not show which figure was used.",
+      "reason": "Magherafelt Area B (20 May 1981): the quota is given as 968, the Droop quota of 5,807 valid votes for 5 seats. The handwritten quota on the Electoral Office's declaration sheet reads 963; no surplus was transferred, so the count does not show which figure was used. Robert Overend (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
       "category": "quota",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "968"
+        },
+        {
+          "op": "candidate",
+          "name": "Robert Overend",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Magherafelt: Area B (PDF p. 42: Robert Overend printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Magherafelt (Robert Overend UUUP, 1,070)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgmagherafelt.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The 1981 Local Government Elections in Northern Ireland (council totals after Elliott and Flackes: the United Ulster Unionist Party holds 5 seats)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/flg81.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -361054,8 +361662,23 @@
         "kind": "official",
         "accessed": "2026-12-04"
       },
-      "additionalSources": [],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 120; owner approval, 4 Dec 2026): S. Montgomery's stage 4 transfer is +21.94 (285.65), not +19.94 (283.65), and his stage 5 transfer +42.00, not +44.00 (327.65 either way); W. Baxter's stage 4 transfer is +3.00, to 316.39 (313.39 + 3.00, the total the sheet carries through stages 5-7), not +3.20 (316.59).",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1973, Moyle: Area B (PDF p. 120: R. W. Taggart printed \"Non-Party\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Moyle (R. W. Taggart Non Party, 97)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgmoyle.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 120; owner approval, 4 Dec 2026): S. Montgomery's stage 4 transfer is +21.94 (285.65), not +19.94 (283.65), and his stage 5 transfer +42.00, not +44.00 (327.65 either way); W. Baxter's stage 4 transfer is +3.00, to 316.39 (313.39 + 3.00, the total the sheet carries through stages 5-7), not +3.20 (316.59). R. W. Taggart (30 May 1973) stood as an independent, not the Democratic Unionist Party: the Electoral Office's declaration sheet prints \"Non-Party\" and ARK Non Party. The sheet is the primary record; ARK may have worked from it.",
       "category": "stages",
       "operations": [
         {
@@ -361084,7 +361707,18 @@
             "Transfers": "3.00",
             "Total_Votes": "316.39"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "R. W. Taggart",
+          "set": {
+            "Party_Name": "Independent",
+            "Party_As_Printed": "Non-Party"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
       ]
     },
     {
@@ -361408,8 +362042,23 @@
         "kind": "official",
         "accessed": "2026-12-04"
       },
-      "additionalSources": [],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 88; owner approval, 4 Dec 2026): Joanne Johnston's stage 2 transfer is +8.40 (225.40), not +38.40 (255.40), and 225.40 are transferred on her exclusion at stage 3.",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 2001, Lisburn: Downshire (PDF p. 88: Joanne Johnston printed \"Conservative\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401111844id_/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1993 - 2011: Lisburn (Joanne Johnston Cons, 217)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lglisburn.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 88; owner approval, 4 Dec 2026): Joanne Johnston's stage 2 transfer is +8.40 (225.40), not +38.40 (255.40), and 225.40 are transferred on her exclusion at stage 3. Joanne Johnston (7 June 2001) stood for the Conservatives, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"Conservative\" and ARK Cons. The sheet is the primary record; ARK may have worked from it.",
       "category": "stages",
       "operations": [
         {
@@ -361429,7 +362078,18 @@
             "Transfers": "-225.40",
             "Total_Votes": "0.00"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Joanne Johnston",
+          "set": {
+            "Party_Name": "Conservative",
+            "Party_As_Printed": "Conservative"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
       ]
     },
     {
@@ -453287,9 +453947,23 @@
           "url": null,
           "kind": "academic",
           "accessed": "2026-12-18"
+        },
+        {
+          "title": "Belfast News-Letter, 30 December 1918, p. 8 (St Anne's: Alexander I.U.)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992) (Belfast St Anne's: Alexander Ind U)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
         }
       ],
-      "reason": "Thomas H. Burn stood as a Labour Unionist (Ulster Unionist Labour Association), not as a Unionist: the Belfast News-Letter prints him U.Lab., and Walker and the UK Parliament results give Labour Unionist; Coakley counts his 9,155 among the association's 30,304 votes.",
+      "reason": "Thomas H. Burn stood as a Labour Unionist (Ulster Unionist Labour Association), not as a Unionist: the Belfast News-Letter prints him U.Lab., and Walker and the UK Parliament results give Labour Unionist; Coakley counts his 9,155 among the association's 30,304 votes. William Alexander stood as an Independent Unionist: the Belfast News-Letter prints him I.U. and Walker Ind U. Other papers and Dod's print only Ind.",
       "category": "party-labels",
       "operations": [
         {
@@ -453298,7 +453972,17 @@
           "set": {
             "party": "Labour Unionist"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Alexander",
+          "set": {
+            "party": "Independent Unionist"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w60-data-2026-12-20"
       ]
     },
     {
@@ -453844,6 +454528,433 @@
           "set": {
             "Party_Name": "Labour Representation Group",
             "Party_Colour": "#d9534f"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/craigavon-area-d.json",
+      "source": {
+        "title": "Local Government Election Results 1981, Craigavon: Area D (PDF p. 75: Philip Black printed \"UUUP\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Craigavon (Philip Black UUUP, 790)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The 1981 Local Government Elections in Northern Ireland (council totals after Elliott and Flackes: the United Ulster Unionist Party holds 5 seats)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/flg81.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1981, Craigavon: Area D (PDF p. 75: Thomas Megarrell printed \"UUUP\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Elections 1973 - 1981: Craigavon (Thomas Megarrell UUUP, 486)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Philip Black (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. Thomas Megarrell (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Philip Black",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Megarrell",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/dungannon-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1981, Dungannon: Area C (PDF p. 68: James McNeill printed \"U.U.U.P.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Dungannon (James McNeill UUUP, 205)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgdungannon.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "James McNeill (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"U.U.U.P.\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James McNeill",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "U.U.U.P."
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/lisburn-area-c-corrected.json",
+      "source": {
+        "title": "Local Government Election Results 1981, Lisburn: Area C (PDF p. 103: George Morrison printed \"UUUP\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Lisburn (George Morrison UUUP, 401)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lglisburn.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "George Morrison (20 May 1981) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"UUUP\" and ARK UUUP. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "George Morrison",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "UUUP"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/ards-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1977, Ards: Area C (PDF p. 134: William Dempster printed \"United Un. UUUC\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Ards (William Dempster UUUP/UUUC, 170)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgards.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "William Dempster (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Dempster",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/dungannon-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1977, Dungannon: Area A (PDF p. 66: Ian McCormick printed \"United Un. UUUC\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Dungannon (Ian McCormick UUUP/UUUC, 401)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgdungannon.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Ian McCormick (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Ian McCormick",
+          "set": {
+            "Party_Name": "UUUP",
+            "Party_As_Printed": "United Un. UUUC"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/ballymena-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1973, Ballymena: Area C (PDF p. 19: Elizabeth Roulton printed \"V.U.P.P.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1973 - 1981: Ballymena (Elizabeth Roulton VUP, 107)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgballymena.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Elizabeth Roulton (30 May 1973) stood for the Vanguard Unionist Progressive Party, not the Progressive Unionist Party: the Electoral Office's declaration sheet prints \"V.U.P.P.\" and ARK VUP. The import had read \"Vanguard Progressive Unionist Party\" in Wikipedia's tables and filed it as PUP, a party not yet founded.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Elizabeth Roulton",
+          "set": {
+            "Party_Name": "Vanguard Unionist Progressive Party",
+            "Party_As_Printed": "V.U.P.P."
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/erne-west.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Fermanagh: Erne West (PDF p. 63: Stephen Huggett printed \"Sinn Fein\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1993 - 2011: Fermanagh (Stephen Huggett SF, 250)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgfermanagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Stephen Huggett (19 May 1993) stood for Sinn Féin, not the SDLP: the Electoral Office's declaration sheet prints \"Sinn Fein\" and ARK SF. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Stephen Huggett",
+          "set": {
+            "Party_Name": "Sinn Féin",
+            "Party_As_Printed": "Sinn Fein"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/2001-06-07/balmoral.json",
+      "source": {
+        "title": "Local Government Election Results 2001, Belfast: Balmoral (PDF p. 131: Thomas Morrow printed \"PUP\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401111844id_/http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections 1993 - 2011: Belfast (Thomas Morrow PUP, 421)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Thomas Morrow (7 June 2001) stood for the Progressive Unionist Party, not the Democratic Unionist Party: the Electoral Office's declaration sheet prints \"PUP\" and ARK PUP. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Morrow",
+          "set": {
+            "Party_Name": "PUP",
+            "Party_As_Printed": "PUP"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kildare-south.json",
+      "source": {
+        "title": "Ulster Herald, 4 January 1919, p. 4 (Kildare South: Kilbride 1,545; Sinn Féin majority 5,559)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "The Kerryman, 4 January 1919, p. 2 (Kilbride 1,545)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Leinster Express, 28 December 1918, p. 5 (Kilbride 1,545)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 189 (Kildare South)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Denis Kilbride had 1,545 votes, not 1,515: three newspapers and Walker give it, and the printed majority of 5,559 needs it (7,104 - 1,545).",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Denis Kilbride",
+          "set": {
+            "first_pref": 1545,
+            "final_count": 1545,
+            "counts": [
+              1545
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/westmeath.json",
+      "source": {
+        "title": "Ulster Herald, 4 January 1919, p. 4 (Westmeath: Nugent (Ind. N.), 603)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992) (Westmeath: Nugent Ind N)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Sir Walter Nugent stood as an Independent Nationalist, not for the Irish Parliamentary Party: the Ulster Herald and Walker give it. Dod's prints N.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sir Walter Nugent",
+          "set": {
+            "party": "Independent Nationalist"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/antrim-east.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992) (Antrim East: McCalmont)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Dod's Parliamentary Companion 1919 (McCalmont)",
+          "publisher": "Whittaker & Co.",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The member's name is McCalmont, not McCalmount: Walker and Dod's Parliamentary Companion give it.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Br-Gen Robert McCalmount",
+          "set": {
+            "name": "Br-Gen Robert McCalmont"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-data-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/louth.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992) (Louth: Hazleton)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Dod's Parliamentary Companion 1919 (Hazleton)",
+          "publisher": "Whittaker & Co.",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The candidate's name is Hazleton, not Hazelton: Walker and Dod's Parliamentary Companion give it.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Richard Hazelton",
+          "set": {
+            "name": "Richard Hazleton"
           }
         }
       ]
