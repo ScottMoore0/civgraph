@@ -31,6 +31,7 @@ export * as ElectionTypesRegistryTypes from './generated/registries/election-typ
 export * as ColoursRegistryTypes from './generated/registries/colours.js';
 export * as LanguagesRegistryTypes from './generated/registries/languages.js';
 export * as CatalogueKindsRegistryTypes from './generated/registries/catalogue-kinds.js';
+export * as CensusDatesRegistryTypes from './generated/registries/census-dates.js';
 export * as JurisdictionsRegistryTypes from './generated/registries/jurisdictions.js';
 export * as SourceKindsRegistryTypes from './generated/registries/source-kinds.js';
 export * as ProvidersRegistryTypes from './generated/registries/providers.js';
@@ -49,6 +50,7 @@ export type { ElectionTypesRegistry } from './generated/registries/election-type
 export type { ColoursRegistry } from './generated/registries/colours.js';
 export type { LanguagesRegistry } from './generated/registries/languages.js';
 export type { CatalogueKindsRegistry } from './generated/registries/catalogue-kinds.js';
+export type { CensusDatesRegistry } from './generated/registries/census-dates.js';
 export type { JurisdictionsRegistry } from './generated/registries/jurisdictions.js';
 export type { SourceKindsRegistry } from './generated/registries/source-kinds.js';
 export type { ProvidersRegistry } from './generated/registries/providers.js';

@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/registries/census-dates.schema.json",
+  "title": "Census-dates registry (data/registries/census-dates.json)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "description",
+    "censuses",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "censuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "jurisdiction",
+          "date",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "jurisdiction": {
+            "enum": [
+              "ni",
+              "roi"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Census day."
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The key of its source."
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,8 @@
  *   data/database/maps.json          the maps database (most maps; hidden ones are parts of others)
  *   render/metadata/maps-test.json   layers defined only for the map renderer (3D terrain, LiDAR,
  *                                    point clouds), and their children (variantOf)
- *   data/database/data-entries.json  census statistics drawn on a boundary map
+ *   data/database/data-entries.json  census statistics drawn on a boundary map, each dated by its
+ *                                    census day (data/registries/census-dates.json)
  *
  * Shared by migrate-, build- and check-catalogue.mjs so they agree on what must be placed.
  * A record's `partOf` names the map it is a part of (a county's sheet, a river basin's tile);
@@ -12,6 +13,8 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { censusDateOf } from '@civgraph/registries/census-dates.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 
 /**
  * A catalogue record: a maps.json entry, a renderer layer or a data entry, with where it came from.
@@ -25,6 +28,7 @@ const read = (/** @type {string} */ root, /** @type {string} */ p) => JSON.parse
 export function loadRecords(root = process.cwd()) {
   const maps = read(root, 'data/database/maps.json').maps;
   const layers = read(root, 'render/metadata/maps-test.json').layers || [];
+  const censusDates = loadRegistry('census-dates', { root });
   const dataEntries = Object.values(read(root, 'data/database/data-entries.json').dataEntries || {});
 
   /** @type {Map<string, CatalogueRecord>} */
@@ -35,7 +39,7 @@ export function loadRecords(root = process.cwd()) {
     if (records.has(id)) continue;
     records.set(id, { ...l, id, origin: 'layer', partOf: l.variantOf || undefined });
   }
-  for (const e of dataEntries) if (!records.has(e.id)) records.set(e.id, { ...e, date: String(e.year || e.period), origin: 'data' });
+  for (const e of dataEntries) if (!records.has(e.id)) records.set(e.id, { ...e, date: censusDateOf(censusDates, e) || String(e.year || e.period), origin: 'data' });
 
   // Parts named by their parent (maps.json `variants`) are parts whatever their own record says.
   for (const m of maps) {
