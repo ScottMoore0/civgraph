@@ -713,12 +713,6 @@
       "name": "District Electoral Areas",
       "maps": [
         {
-          "id": "county-ed-1921-05-03-vector",
-          "mapId": "county-ed-1921-05-03",
-          "date": "1921-05-03",
-          "name": "County Electoral Divisions 3 May 1921"
-        },
-        {
           "id": "county-ed-1922-10-31-alias",
           "mapId": "county-ed-1922-10-31",
           "date": "1922-10-31",
@@ -1063,7 +1057,7 @@
         {
           "id": "deas-1993-vector",
           "mapId": "deas-1993",
-          "date": "1993",
+          "date": "1993-05-19",
           "name": "District Electoral Areas 1993"
         },
         {
@@ -1083,12 +1077,6 @@
           "mapId": "admin-areas-1921-05-03",
           "date": "1921-05-03",
           "name": "3 May 1921"
-        },
-        {
-          "id": "counties-county-boroughs-1915-vector",
-          "mapId": "counties-county-boroughs-1915",
-          "date": "1921-05-03",
-          "name": "Counties and County Boroughs 1915"
         },
         {
           "id": "admin-areas-1922-10-31-alias",
@@ -1459,6 +1447,24 @@
       ]
     },
     {
+      "id": "ni-elbs",
+      "name": "Education and Library Boards",
+      "maps": [
+        {
+          "id": "elb-1984-vector",
+          "mapId": "elb-1984",
+          "date": "1984",
+          "name": "Education and Library Boards 1984"
+        },
+        {
+          "id": "elb-1993-vector",
+          "mapId": "elb-1993",
+          "date": "1993-05-19",
+          "name": "Education and Library Boards 1993"
+        }
+      ]
+    },
+    {
       "id": "counties",
       "name": "Counties",
       "maps": [
@@ -1515,12 +1521,6 @@
           "mapId": "provinces-1955",
           "date": "1955-04-01",
           "name": "Provinces of Ireland 1955"
-        },
-        {
-          "id": "provinces-alias",
-          "mapId": "provinces",
-          "date": "2019",
-          "name": "Provinces of Ireland 2019"
         }
       ]
     },
@@ -1531,37 +1531,37 @@
         {
           "id": "pc-1920-vector",
           "mapId": "pc-1920",
-          "date": "1920",
+          "date": "1921-05-03",
           "name": "Parliamentary Constituencies 1920"
         },
         {
           "id": "pc-1948-vector",
           "mapId": "pc-1948",
-          "date": "1948",
+          "date": "1948-07-30",
           "name": "Parliamentary Constituencies 1948"
         },
         {
           "id": "pc-1970-vector",
           "mapId": "pc-1970",
-          "date": "1970",
+          "date": "1970-11-25",
           "name": "Parliamentary Constituencies 1970"
         },
         {
           "id": "pc-1982-vector",
           "mapId": "pc-1982",
-          "date": "1982",
+          "date": "1983-01-05",
           "name": "Parliamentary Constituencies 1982"
         },
         {
           "id": "pc-1995-vector",
           "mapId": "pc-1995",
-          "date": "1995",
+          "date": "1995-12-03",
           "name": "Parliamentary Constituencies 1995"
         },
         {
           "id": "pc-2008-vector",
           "mapId": "pc-2008",
-          "date": "2008",
+          "date": "2008-06-25",
           "name": "Parliamentary Constituencies 2008"
         },
         {
@@ -1579,91 +1579,91 @@
         {
           "id": "dail-1947-vector",
           "mapId": "dail-1947",
-          "date": "1947",
+          "date": "1947-11-27",
           "name": "1947"
         },
         {
           "id": "dail-1959-vector",
           "mapId": "dail-1959",
-          "date": "1959",
+          "date": "1959-11-26",
           "name": "1959"
         },
         {
           "id": "dail-1961-vector",
           "mapId": "dail-1961",
-          "date": "1961",
+          "date": "1961-06-14",
           "name": "1961"
         },
         {
           "id": "dail-1969-vector",
           "mapId": "dail-1969",
-          "date": "1969",
+          "date": "1969-03-26",
           "name": "1969"
         },
         {
           "id": "dail-1974-vector",
           "mapId": "dail-1974",
-          "date": "1974",
+          "date": "1974-05-07",
           "name": "1974"
         },
         {
           "id": "dail-1980-vector",
           "mapId": "dail-1980",
-          "date": "1980",
+          "date": "1980-07-01",
           "name": "1980"
         },
         {
           "id": "dail-1983-vector",
           "mapId": "dail-1983",
-          "date": "1983",
+          "date": "1983-12-14",
           "name": "1983"
         },
         {
           "id": "dail-1990-vector",
           "mapId": "dail-1990",
-          "date": "1990",
+          "date": "1990-12-26",
           "name": "1990"
         },
         {
           "id": "dail-1995-vector",
           "mapId": "dail-1995",
-          "date": "1995",
+          "date": "1995-07-20",
           "name": "1995"
         },
         {
           "id": "dail-1998-vector",
           "mapId": "dail-1998",
-          "date": "1998",
+          "date": "1998-06-16",
           "name": "1998"
         },
         {
           "id": "dail-2005-vector",
           "mapId": "dail-2005",
-          "date": "2005",
+          "date": "2005-07-09",
           "name": "2005"
         },
         {
           "id": "dail-2009-vector",
           "mapId": "dail-2009",
-          "date": "2009",
+          "date": "2009-02-24",
           "name": "2009"
         },
         {
           "id": "dail-2013-vector",
           "mapId": "dail-2013",
-          "date": "2013",
+          "date": "2013-03-20",
           "name": "2013"
         },
         {
           "id": "dail-2017-vector",
           "mapId": "dail-2017",
-          "date": "2017",
+          "date": "2017-12-23",
           "name": "2017"
         },
         {
           "id": "dail-2023-vector",
           "mapId": "dail-2023",
-          "date": "2023",
+          "date": "2023-12-19",
           "name": "2023"
         }
       ]
@@ -1693,43 +1693,43 @@
         {
           "id": "assembly-areas-1970-alias",
           "mapId": "assembly-areas-1970",
-          "date": "1973",
+          "date": "1973-05-03",
           "name": "1973 Assembly"
         },
         {
           "id": "constitutional-convention-1975-alias",
           "mapId": "constitutional-convention-1975",
-          "date": "1975",
+          "date": "1974-07-17",
           "name": "1975 Constitutional Convention"
         },
         {
           "id": "assembly-areas-1982-alias",
           "mapId": "assembly-areas-1982",
-          "date": "1982",
+          "date": "1982-10-20",
           "name": "1982 Assembly"
         },
         {
           "id": "forum-1995-alias",
           "mapId": "forum-1995",
-          "date": "1996",
+          "date": "1996-04-29",
           "name": "1996 Forum"
         },
         {
           "id": "assembly-areas-1995-alias",
           "mapId": "assembly-areas-1995",
-          "date": "1998",
+          "date": "1998-06-25",
           "name": "1998"
         },
         {
           "id": "assembly-areas-2008-alias",
           "mapId": "assembly-areas-2008",
-          "date": "2008",
+          "date": "2008-06-25",
           "name": "2008"
         },
         {
           "id": "assembly-areas-2023-alias",
           "mapId": "assembly-areas-2023",
-          "date": "2023",
+          "date": "2023-11-29",
           "name": "2023"
         }
       ]
@@ -1741,19 +1741,19 @@
         {
           "id": "oa-2001-vector",
           "mapId": "oa-2001",
-          "date": "2001",
+          "date": "2001-04-29",
           "name": "Output Area 2001"
         },
         {
           "id": "sa-2011-vector",
           "mapId": "sa-2011",
-          "date": "2011",
+          "date": "2011-03-27",
           "name": "Small Area 2011"
         },
         {
           "id": "dz-2021-vector",
           "mapId": "dz-2021",
-          "date": "2021",
+          "date": "2021-03-21",
           "name": "Data Zone 2021"
         }
       ]
@@ -1763,21 +1763,15 @@
       "name": "Super Census Areas",
       "maps": [
         {
-          "id": "wards-2001-alias",
-          "mapId": "wards-2001",
-          "date": "2001",
-          "name": "2001 Wards"
-        },
-        {
           "id": "soa-2011-vector",
           "mapId": "soa-2011",
-          "date": "2011",
+          "date": "2011-03-27",
           "name": "Super Output Area 2011"
         },
         {
           "id": "sdz-2021-vector",
           "mapId": "sdz-2021",
-          "date": "2021",
+          "date": "2021-03-21",
           "name": "Super Data Zone 2021"
         }
       ]
@@ -1813,7 +1807,7 @@
         {
           "id": "roi-settlements-2011-vector",
           "mapId": "roi-settlements-2011",
-          "date": "2011",
+          "date": "2011-04-10",
           "name": "Settlements 2011"
         },
         {
@@ -1837,37 +1831,37 @@
         {
           "id": "mep-1979-vector",
           "mapId": "mep-1979",
-          "date": "1979",
+          "date": "1978-05-05",
           "name": "European Parliament Constituencies 1979"
         },
         {
           "id": "mep-2004-vector",
           "mapId": "mep-2004",
-          "date": "2004",
+          "date": "2004-02-27",
           "name": "European Parliament Constituencies 2004"
         },
         {
           "id": "mep-2009-vector",
           "mapId": "mep-2009",
-          "date": "2009",
+          "date": "2009-02-24",
           "name": "European Parliament Constituencies 2009"
         },
         {
           "id": "mep-2014-vector",
           "mapId": "mep-2014",
-          "date": "2014",
+          "date": "2014-02-05",
           "name": "European Parliament Constituencies 2014"
         },
         {
           "id": "mep-2019-vector",
           "mapId": "mep-2019",
-          "date": "2019",
+          "date": "2019-03-12",
           "name": "European Parliament Constituencies 2019"
         },
         {
           "id": "mep-2024-vector",
           "mapId": "mep-2024",
-          "date": "2024",
+          "date": "2023-12-19",
           "name": "European Parliament Constituencies 2024"
         }
       ]
@@ -2047,13 +2041,13 @@
         {
           "id": "roi-small-areas-2011-vector",
           "mapId": "roi-small-areas-2011",
-          "date": "2011",
+          "date": "2011-04-10",
           "name": "Small Areas 2011"
         },
         {
           "id": "roi-small-areas-2022-vector",
           "mapId": "roi-small-areas-2022",
-          "date": "2022",
+          "date": "2022-04-03",
           "name": "Small Areas 2022"
         }
       ]
@@ -2102,85 +2096,85 @@
     },
     {
       "id": "osni-ortho-coverage",
-      "name": "OSNI Orthophoto Coverage",
+      "name": "Coastline from OSNI Orthophotos",
       "maps": [
         {
           "id": "osni-ortho-coverage-2003-vector",
           "mapId": "osni-ortho-coverage-2003",
           "date": "2003",
-          "name": "OSNI Orthophoto Coverage 2003"
+          "name": "Coastline from OSNI Orthophotos 2003"
         },
         {
           "id": "osni-ortho-coverage-2004-vector",
           "mapId": "osni-ortho-coverage-2004",
           "date": "2004",
-          "name": "OSNI Orthophoto Coverage 2004"
+          "name": "Coastline from OSNI Orthophotos 2004"
         },
         {
           "id": "osni-ortho-coverage-2005-vector",
           "mapId": "osni-ortho-coverage-2005",
           "date": "2005",
-          "name": "OSNI Orthophoto Coverage 2005"
+          "name": "Coastline from OSNI Orthophotos 2005"
         },
         {
           "id": "osni-ortho-coverage-2006-vector",
           "mapId": "osni-ortho-coverage-2006",
           "date": "2006",
-          "name": "OSNI Orthophoto Coverage 2006"
+          "name": "Coastline from OSNI Orthophotos 2006"
         },
         {
           "id": "osni-ortho-coverage-2007-vector",
           "mapId": "osni-ortho-coverage-2007",
           "date": "2007",
-          "name": "OSNI Orthophoto Coverage 2007"
+          "name": "Coastline from OSNI Orthophotos 2007"
         },
         {
           "id": "osni-ortho-coverage-2008-vector",
           "mapId": "osni-ortho-coverage-2008",
           "date": "2008",
-          "name": "OSNI Orthophoto Coverage 2008"
+          "name": "Coastline from OSNI Orthophotos 2008"
         },
         {
           "id": "osni-ortho-coverage-2009-vector",
           "mapId": "osni-ortho-coverage-2009",
           "date": "2009",
-          "name": "OSNI Orthophoto Coverage 2009"
+          "name": "Coastline from OSNI Orthophotos 2009"
         },
         {
           "id": "osni-ortho-coverage-2012-vector",
           "mapId": "osni-ortho-coverage-2012",
           "date": "2012",
-          "name": "OSNI Orthophoto Coverage 2012"
+          "name": "Coastline from OSNI Orthophotos 2012"
         },
         {
           "id": "osni-ortho-coverage-2014-vector",
           "mapId": "osni-ortho-coverage-2014",
           "date": "2014",
-          "name": "OSNI Orthophoto Coverage 2014"
+          "name": "Coastline from OSNI Orthophotos 2014"
         },
         {
           "id": "osni-ortho-coverage-2016-vector",
           "mapId": "osni-ortho-coverage-2016",
           "date": "2016",
-          "name": "OSNI Orthophoto Coverage 2016"
+          "name": "Coastline from OSNI Orthophotos 2016"
         },
         {
           "id": "osni-ortho-coverage-2017-vector",
           "mapId": "osni-ortho-coverage-2017",
           "date": "2017",
-          "name": "OSNI Orthophoto Coverage 2017"
+          "name": "Coastline from OSNI Orthophotos 2017"
         },
         {
           "id": "osni-ortho-coverage-2019-vector",
           "mapId": "osni-ortho-coverage-2019",
           "date": "2019",
-          "name": "OSNI Orthophoto Coverage 2019"
+          "name": "Coastline from OSNI Orthophotos 2019"
         },
         {
           "id": "osni-ortho-coverage-2020-vector",
           "mapId": "osni-ortho-coverage-2020",
           "date": "2020",
-          "name": "OSNI Orthophoto Coverage 2020"
+          "name": "Coastline from OSNI Orthophotos 2020"
         }
       ]
     }
@@ -7778,7 +7772,7 @@
         "weight": 2,
         "radius": 4
       },
-      "labelProperty": "COUNTY",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -8128,7 +8122,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Ref_No",
+      "labelProperty": "ROUTE",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -9971,7 +9965,7 @@
         "weight": 2,
         "radius": 4
       },
-      "labelProperty": "LEA",
+      "labelProperty": "Station_Na",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -10077,7 +10071,7 @@
         "weight": 2,
         "radius": 4
       },
-      "labelProperty": "Townland",
+      "labelProperty": "Building_Address",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -10191,7 +10185,7 @@
         "fillOpacity": 0.18,
         "weight": 3
       },
-      "labelProperty": "Name",
+      "labelProperty": "PROVINCE",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -10879,7 +10873,7 @@
         "fillOpacity": 0.45,
         "weight": 1
       },
-      "labelProperty": "Code_18",
+      "labelProperty": "ID",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -12221,7 +12215,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Road_Name",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -14482,7 +14476,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "type_stands",
+      "labelProperty": "location_stand",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -14722,7 +14716,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "No.",
+      "labelProperty": "Street Name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -14947,7 +14941,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Bin_ID",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15051,7 +15045,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15154,7 +15148,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Zone",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15252,7 +15246,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": null,
+      "labelProperty": "Artwork title:",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15471,7 +15465,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Equipment",
+      "labelProperty": "Location N",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15576,7 +15570,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": "description",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -15687,7 +15681,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -16140,7 +16134,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "DlCnstt",
+      "labelProperty": "Pllng_D",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -16469,7 +16463,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "StationID",
+      "labelProperty": "StaionName",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -17382,7 +17376,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -18104,7 +18098,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": "Name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -18318,7 +18312,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "RPS_ID",
+      "labelProperty": "DESCRIPTION",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -18987,7 +18981,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Site Number",
+      "labelProperty": "Site Name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -20983,7 +20977,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Details",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21083,7 +21077,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Details",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21143,7 +21137,7 @@
     {
       "id": "dfi-pedestrian-crossings-vector",
       "sourceMapId": "dfi-pedestrian-crossings",
-      "name": "NI Pedestrian Crossings",
+      "name": "Pedestrian Crossings (Northern Ireland)",
       "category": "Transport",
       "group": "Built Environment",
       "provider": [
@@ -21185,7 +21179,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ITEM_TYPE_NAME",
+      "labelProperty": "SECTION_NAME",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21288,7 +21282,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21397,7 +21391,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21506,7 +21500,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21615,7 +21609,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21724,7 +21718,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21833,7 +21827,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -21942,7 +21936,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -22051,7 +22045,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ENQUIRY_TYPE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -22160,7 +22154,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22271,7 +22265,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22382,7 +22376,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22493,7 +22487,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22604,7 +22598,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22715,7 +22709,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22826,7 +22820,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -22937,7 +22931,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -23048,7 +23042,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -23160,7 +23154,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -23271,7 +23265,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -23382,7 +23376,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -23493,7 +23487,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -24173,7 +24167,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "covered",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -24281,7 +24275,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "covered",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -24511,7 +24505,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Ref_No_",
+      "labelProperty": "Bridge_Nam",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25165,7 +25159,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "CouncilID",
+      "labelProperty": "Address",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25282,7 +25276,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "TITLE",
+      "labelProperty": "DerelictSi",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25399,7 +25393,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "OBJECTIVE",
+      "labelProperty": "DESCRIPTIO",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25611,7 +25605,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25720,7 +25714,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "DESC",
+      "labelProperty": "DESC_RESOL",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25833,7 +25827,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Shape",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -25949,7 +25943,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "LAName",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -26767,7 +26761,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Description",
+      "labelProperty": "Location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -26986,7 +26980,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ZoningObje",
+      "labelProperty": "ObjectiveD",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -27340,11 +27334,8 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "LE_ID",
-      "labelPropertyFallbacks": [
-        "GAEILGE",
-        "COUNTY"
-      ],
+      "labelProperty": "ENGLISH",
+      "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
       "labelStyle": {
@@ -27787,7 +27778,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Identifier",
+      "labelProperty": "Location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -28005,7 +27996,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "HYPERLINK",
+      "labelProperty": "Location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -28109,7 +28100,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "RPS_NUMBER",
+      "labelProperty": "STRUCTURE_NAME",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -28231,7 +28222,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Name",
+      "labelProperty": "Title",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -28346,7 +28337,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "ServiceProvider",
+      "labelProperty": "Location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -28795,7 +28786,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Name",
+      "labelProperty": "Title",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -29234,7 +29225,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "MAP_NUMBER",
+      "labelProperty": "OBJECTIVE_1",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -29677,7 +29668,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Label",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -29782,11 +29773,8 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "TD_ID",
-      "labelPropertyFallbacks": [
-        "GAEILGE",
-        "COUNTY"
-      ],
+      "labelProperty": "ENGLISH",
+      "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
       "labelStyle": {
@@ -30226,7 +30214,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "OBJECTIVE",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -56436,7 +56424,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": "description",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -57460,7 +57448,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "shareduse",
+      "labelProperty": "classifica",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -57591,9 +57579,7 @@
         "weight": 2
       },
       "labelProperty": null,
-      "labelPropertyFallbacks": [
-        "COUNTY"
-      ],
+      "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
       "labelStyle": {
@@ -57896,10 +57882,8 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
-      "labelPropertyFallbacks": [
-        "COUNTY"
-      ],
+      "labelProperty": "KARST_TYPE",
+      "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
       "labelStyle": {
@@ -58580,7 +58564,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "mineral_type",
+      "labelProperty": "RESOURCE",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -58978,7 +58962,7 @@
         "weight": 1,
         "radius": 4
       },
-      "labelProperty": "Sample",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -59144,7 +59128,7 @@
         "weight": 1,
         "radius": 4
       },
-      "labelProperty": "Sample",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -60374,7 +60358,7 @@
       ],
       "minzoom": 0,
       "maxzoom": 12,
-      "sourceLayer": "habitat_bog",
+      "sourceLayer": "habitat_bog\r",
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/habitat-bog-vector-test.pmtiles",
       "tiles": "/render/tiles/generated/habitat-bog/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/habitat-bog/{z}/{x}/{y}.pbf",
@@ -61038,7 +61022,7 @@
       ],
       "minzoom": 0,
       "maxzoom": 12,
-      "sourceLayer": "habitat_fen",
+      "sourceLayer": "habitat_fen\r",
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/habitat-fen-vector-test.pmtiles",
       "tiles": "/render/tiles/generated/habitat-fen/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/habitat-fen/{z}/{x}/{y}.pbf",
@@ -61227,7 +61211,7 @@
       ],
       "minzoom": 0,
       "maxzoom": 12,
-      "sourceLayer": "habitat_heath",
+      "sourceLayer": "habitat_heath\r",
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/habitat-heath-vector-test.pmtiles",
       "tiles": "/render/tiles/generated/habitat-heath/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/habitat-heath/{z}/{x}/{y}.pbf",
@@ -61989,7 +61973,7 @@
       ],
       "minzoom": 8,
       "maxzoom": 12,
-      "sourceLayer": "habitat_river",
+      "sourceLayer": "habitat_river\r",
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/habitat-river-vector-test.pmtiles",
       "tiles": "/render/tiles/generated/habitat-river/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/habitat-river/{z}/{x}/{y}.pbf",
@@ -62368,7 +62352,7 @@
       ],
       "minzoom": 8,
       "maxzoom": 12,
-      "sourceLayer": "habitat_woodland_grouped",
+      "sourceLayer": "habitat_woodland_grouped\r",
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/habitat-woodland-grouped-vector-test.pmtiles",
       "tiles": "/render/tiles/generated/habitat-woodland-grouped/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/habitat-woodland-grouped/{z}/{x}/{y}.pbf",
@@ -62477,7 +62461,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "site_name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -62599,7 +62583,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "IHR",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -62698,7 +62682,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "HB_ref",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -69309,7 +69293,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "dhr_number",
+      "labelProperty": "site_name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -69541,7 +69525,7 @@
         "fillOpacity": 0.5,
         "weight": 1
       },
-      "labelProperty": "Site_ID",
+      "labelProperty": "Descriptio",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -69666,7 +69650,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "CO",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -76638,7 +76622,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "HB_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -76749,7 +76733,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Herd Map Ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -76856,7 +76840,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Herd Map Ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -76963,7 +76947,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Herd Map Ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77070,7 +77054,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Herd Map Ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77177,7 +77161,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Map Ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77287,7 +77271,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Licence Number",
+      "labelProperty": "Licence Holder",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77390,7 +77374,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Lease Number",
+      "labelProperty": "Lease Holder",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77494,7 +77478,7 @@
         "fillOpacity": 0.55,
         "weight": 1
       },
-      "labelProperty": "Hab_Type",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77606,7 +77590,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "COUNTY",
+      "labelProperty": "EDITED_TYP",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -77716,7 +77700,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Name",
+      "labelProperty": "ENG_NAME_VALUE",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -78152,7 +78136,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "AuthRef1_31Dec2013",
+      "labelProperty": "tonnesforlandfill_2013",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -78265,7 +78249,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "AuthRef1_31Dec2014",
+      "labelProperty": "tonnesforlandfill_2014",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -78378,7 +78362,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "AuthRef1_31Dec2015",
+      "labelProperty": "tonnesforlandfill_2015",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -78491,7 +78475,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "AuthRef1_31Dec2016",
+      "labelProperty": "tonnesforlandfill_2016",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -78604,7 +78588,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "AuthRef1_31Dec2017",
+      "labelProperty": "tonnesforlandfill_2017",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -79052,7 +79036,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "RefID",
+      "labelProperty": "SiteName",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -80039,7 +80023,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Description",
+      "labelProperty": "ApplicationNumber",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -80298,7 +80282,7 @@
         "fillOpacity": 0.7,
         "weight": 1
       },
-      "labelProperty": "Constituency",
+      "labelProperty": "POLLING_STATION",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -80379,7 +80363,7 @@
         "fillOpacity": 0.7,
         "weight": 1
       },
-      "labelProperty": "CONSTITUENCY",
+      "labelProperty": "POLLING_STATION",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -81042,7 +81026,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Polling_Station_Name",
+      "labelProperty": "Polling_District",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -81124,7 +81108,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "constituency",
+      "labelProperty": "TextString",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -81373,7 +81357,7 @@
         "fillOpacity": 0.7,
         "weight": 1
       },
-      "labelProperty": "Tier",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -81710,7 +81694,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "applicantname",
+      "labelProperty": "REF",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82039,7 +82023,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Enum_Area",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82359,7 +82343,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Suitability",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82679,7 +82663,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82764,7 +82748,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82847,7 +82831,7 @@
         "fillOpacity": 0.7,
         "weight": 1
       },
-      "labelProperty": "name",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -82930,7 +82914,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83015,7 +82999,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83178,7 +83162,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83263,7 +83247,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83512,7 +83496,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83597,7 +83581,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Zoning",
+      "labelProperty": "Settlement",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83676,7 +83660,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -83928,7 +83912,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -84185,7 +84169,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Hedgerows",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -84264,7 +84248,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -84349,7 +84333,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Settlement",
+      "labelProperty": "Zoning",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -84841,7 +84825,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -84926,7 +84910,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -85011,7 +84995,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -85836,7 +85820,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -86002,7 +85986,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -86087,7 +86071,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "PLAN_NAME",
+      "labelProperty": "ZONE_ORIG",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -86819,7 +86803,7 @@
         "fillOpacity": 0.7,
         "weight": 1
       },
-      "labelProperty": "Site_Name",
+      "labelProperty": "Address",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -87058,7 +87042,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Treelines",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -87137,7 +87121,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Description",
+      "labelProperty": "Water_District",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -87305,7 +87289,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Corridors",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -87709,7 +87693,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Sub_Area",
+      "labelProperty": "ACA_location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -87797,7 +87781,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "ZoneDescription",
+      "labelProperty": "ZoneOrig_1",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -88155,7 +88139,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "Stn_No",
+      "labelProperty": "WATERBODY",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -89710,7 +89694,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "WARD93_ID",
+      "labelProperty": "WARDS",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -90095,7 +90079,7 @@
     {
       "id": "osni-ortho-coverage-2003-vector",
       "sourceMapId": "osni-ortho-coverage-2003",
-      "name": "OSNI Orthophoto Coverage 2003",
+      "name": "Coastline from OSNI Orthophotos 2003",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90198,14 +90182,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2003-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2004-vector",
       "sourceMapId": "osni-ortho-coverage-2004",
-      "name": "OSNI Orthophoto Coverage 2004",
+      "name": "Coastline from OSNI Orthophotos 2004",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90308,14 +90294,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2004-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2005-vector",
       "sourceMapId": "osni-ortho-coverage-2005",
-      "name": "OSNI Orthophoto Coverage 2005",
+      "name": "Coastline from OSNI Orthophotos 2005",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90418,14 +90406,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2005-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2006-vector",
       "sourceMapId": "osni-ortho-coverage-2006",
-      "name": "OSNI Orthophoto Coverage 2006",
+      "name": "Coastline from OSNI Orthophotos 2006",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90528,14 +90518,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2006-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2007-vector",
       "sourceMapId": "osni-ortho-coverage-2007",
-      "name": "OSNI Orthophoto Coverage 2007",
+      "name": "Coastline from OSNI Orthophotos 2007",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90638,14 +90630,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2007-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2008-vector",
       "sourceMapId": "osni-ortho-coverage-2008",
-      "name": "OSNI Orthophoto Coverage 2008",
+      "name": "Coastline from OSNI Orthophotos 2008",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90748,14 +90742,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2008-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2009-vector",
       "sourceMapId": "osni-ortho-coverage-2009",
-      "name": "OSNI Orthophoto Coverage 2009",
+      "name": "Coastline from OSNI Orthophotos 2009",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90858,14 +90854,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2009-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2012-vector",
       "sourceMapId": "osni-ortho-coverage-2012",
-      "name": "OSNI Orthophoto Coverage 2012",
+      "name": "Coastline from OSNI Orthophotos 2012",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -90968,14 +90966,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2012-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2014-vector",
       "sourceMapId": "osni-ortho-coverage-2014",
-      "name": "OSNI Orthophoto Coverage 2014",
+      "name": "Coastline from OSNI Orthophotos 2014",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -91078,14 +91078,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2014-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2016-vector",
       "sourceMapId": "osni-ortho-coverage-2016",
-      "name": "OSNI Orthophoto Coverage 2016",
+      "name": "Coastline from OSNI Orthophotos 2016",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -91188,14 +91190,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2016-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2017-vector",
       "sourceMapId": "osni-ortho-coverage-2017",
-      "name": "OSNI Orthophoto Coverage 2017",
+      "name": "Coastline from OSNI Orthophotos 2017",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -91298,14 +91302,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2017-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2019-vector",
       "sourceMapId": "osni-ortho-coverage-2019",
-      "name": "OSNI Orthophoto Coverage 2019",
+      "name": "Coastline from OSNI Orthophotos 2019",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -91408,14 +91414,16 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2019-vector.json"
     },
     {
       "id": "osni-ortho-coverage-2020-vector",
       "sourceMapId": "osni-ortho-coverage-2020",
-      "name": "OSNI Orthophoto Coverage 2020",
+      "name": "Coastline from OSNI Orthophotos 2020",
       "category": "OSNI Reference Layers",
       "group": "Built Environment",
       "provider": [
@@ -91518,7 +91526,9 @@
         "OSNI Reference Layers",
         "Built Environment",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "coastline",
+        "shoreline"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/osni-ortho-coverage-2020-vector.json"
     },
@@ -93747,7 +93757,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -93875,7 +93885,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -94003,7 +94013,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -94131,7 +94141,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -94259,7 +94269,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -94387,7 +94397,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "a_ref",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -95086,7 +95096,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -95299,7 +95309,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "CROSSING_TYPE_NAME",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -95399,7 +95409,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "DIVISION",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -100027,7 +100037,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "PlanningAuthority",
+      "labelProperty": "ApplicationNumber",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -100522,7 +100532,7 @@
         "fillOpacity": 0.18,
         "weight": 1
       },
-      "labelProperty": "ED_ENGLISH",
+      "labelProperty": "SA_PUB2022",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -101035,7 +101045,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "FID_1",
+      "labelProperty": "location",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -103733,7 +103743,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "GPA_NAME",
+      "labelProperty": "GPA_NAME_E",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -104290,7 +104300,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "COUNTY_NAM",
+      "labelProperty": "SP_ID",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -104392,7 +104402,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "GUID",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -107440,7 +107450,7 @@
         "fillOpacity": 0.08,
         "weight": 1
       },
-      "labelProperty": "NAMN1",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -108545,7 +108555,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Site_ID",
+      "labelProperty": "Threshold",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -108661,7 +108671,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Site_ID",
+      "labelProperty": "Threshold",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -108876,7 +108886,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -108993,7 +109003,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "id",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -109110,7 +109120,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Name",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -109224,7 +109234,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Name",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -110072,7 +110082,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Shape",
+      "labelProperty": "Local_Name",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -110184,7 +110194,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Structure_No",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -110511,7 +110521,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": "Shape",
+      "labelProperty": null,
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -111501,7 +111511,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": null,
+      "labelProperty": "ObjectiveID",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -116351,7 +116361,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "namespace",
+      "labelProperty": "F2018_statu",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -117417,7 +117427,7 @@
         "weight": 2,
         "radius": 4
       },
-      "labelProperty": null,
+      "labelProperty": "BUILDING_N",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -117690,7 +117700,7 @@
         "fillOpacity": 0.6,
         "weight": 0.2
       },
-      "labelProperty": null,
+      "labelProperty": "riskscore2",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 10,
       "labelMaxZoom": null,
@@ -117922,7 +117932,7 @@
         "fillOpacity": 0.4,
         "weight": 1
       },
-      "labelProperty": null,
+      "labelProperty": "namespace",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -118036,7 +118046,7 @@
         "fillOpacity": 0.5,
         "weight": 1
       },
-      "labelProperty": null,
+      "labelProperty": "namespace",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -119863,7 +119873,7 @@
         "fillOpacity": 0.35,
         "weight": 1
       },
-      "labelProperty": null,
+      "labelProperty": "Stat_2015",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -119983,7 +119993,7 @@
         "weight": 1,
         "radius": 4
       },
-      "labelProperty": null,
+      "labelProperty": "monitori_1",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -120100,7 +120110,7 @@
         "fillOpacity": 0.18,
         "weight": 1.5
       },
-      "labelProperty": null,
+      "labelProperty": "namespace",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,

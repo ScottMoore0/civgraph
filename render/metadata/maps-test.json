@@ -713,12 +713,6 @@
       "name": "District Electoral Areas",
       "maps": [
         {
-          "id": "county-ed-1921-05-03-vector",
-          "mapId": "county-ed-1921-05-03",
-          "date": "1921-05-03",
-          "name": "County Electoral Divisions 3 May 1921"
-        },
-        {
           "id": "county-ed-1922-10-31-alias",
           "mapId": "county-ed-1922-10-31",
           "date": "1922-10-31",
@@ -1063,7 +1057,7 @@
         {
           "id": "deas-1993-vector",
           "mapId": "deas-1993",
-          "date": "1993",
+          "date": "1993-05-19",
           "name": "District Electoral Areas 1993"
         },
         {
@@ -1083,12 +1077,6 @@
           "mapId": "admin-areas-1921-05-03",
           "date": "1921-05-03",
           "name": "3 May 1921"
-        },
-        {
-          "id": "counties-county-boroughs-1915-vector",
-          "mapId": "counties-county-boroughs-1915",
-          "date": "1921-05-03",
-          "name": "Counties and County Boroughs 1915"
         },
         {
           "id": "admin-areas-1922-10-31-alias",
@@ -1459,6 +1447,24 @@
       ]
     },
     {
+      "id": "ni-elbs",
+      "name": "Education and Library Boards",
+      "maps": [
+        {
+          "id": "elb-1984-vector",
+          "mapId": "elb-1984",
+          "date": "1984",
+          "name": "Education and Library Boards 1984"
+        },
+        {
+          "id": "elb-1993-vector",
+          "mapId": "elb-1993",
+          "date": "1993-05-19",
+          "name": "Education and Library Boards 1993"
+        }
+      ]
+    },
+    {
       "id": "counties",
       "name": "Counties",
       "maps": [
@@ -1515,12 +1521,6 @@
           "mapId": "provinces-1955",
           "date": "1955-04-01",
           "name": "Provinces of Ireland 1955"
-        },
-        {
-          "id": "provinces-alias",
-          "mapId": "provinces",
-          "date": "2019",
-          "name": "Provinces of Ireland 2019"
         }
       ]
     },
@@ -1531,37 +1531,37 @@
         {
           "id": "pc-1920-vector",
           "mapId": "pc-1920",
-          "date": "1920",
+          "date": "1921-05-03",
           "name": "Parliamentary Constituencies 1920"
         },
         {
           "id": "pc-1948-vector",
           "mapId": "pc-1948",
-          "date": "1948",
+          "date": "1948-07-30",
           "name": "Parliamentary Constituencies 1948"
         },
         {
           "id": "pc-1970-vector",
           "mapId": "pc-1970",
-          "date": "1970",
+          "date": "1970-11-25",
           "name": "Parliamentary Constituencies 1970"
         },
         {
           "id": "pc-1982-vector",
           "mapId": "pc-1982",
-          "date": "1982",
+          "date": "1983-01-05",
           "name": "Parliamentary Constituencies 1982"
         },
         {
           "id": "pc-1995-vector",
           "mapId": "pc-1995",
-          "date": "1995",
+          "date": "1995-12-03",
           "name": "Parliamentary Constituencies 1995"
         },
         {
           "id": "pc-2008-vector",
           "mapId": "pc-2008",
-          "date": "2008",
+          "date": "2008-06-25",
           "name": "Parliamentary Constituencies 2008"
         },
         {
@@ -1579,91 +1579,91 @@
         {
           "id": "dail-1947-vector",
           "mapId": "dail-1947",
-          "date": "1947",
+          "date": "1947-11-27",
           "name": "1947"
         },
         {
           "id": "dail-1959-vector",
           "mapId": "dail-1959",
-          "date": "1959",
+          "date": "1959-11-26",
           "name": "1959"
         },
         {
           "id": "dail-1961-vector",
           "mapId": "dail-1961",
-          "date": "1961",
+          "date": "1961-06-14",
           "name": "1961"
         },
         {
           "id": "dail-1969-vector",
           "mapId": "dail-1969",
-          "date": "1969",
+          "date": "1969-03-26",
           "name": "1969"
         },
         {
           "id": "dail-1974-vector",
           "mapId": "dail-1974",
-          "date": "1974",
+          "date": "1974-05-07",
           "name": "1974"
         },
         {
           "id": "dail-1980-vector",
           "mapId": "dail-1980",
-          "date": "1980",
+          "date": "1980-07-01",
           "name": "1980"
         },
         {
           "id": "dail-1983-vector",
           "mapId": "dail-1983",
-          "date": "1983",
+          "date": "1983-12-14",
           "name": "1983"
         },
         {
           "id": "dail-1990-vector",
           "mapId": "dail-1990",
-          "date": "1990",
+          "date": "1990-12-26",
           "name": "1990"
         },
         {
           "id": "dail-1995-vector",
           "mapId": "dail-1995",
-          "date": "1995",
+          "date": "1995-07-20",
           "name": "1995"
         },
         {
           "id": "dail-1998-vector",
           "mapId": "dail-1998",
-          "date": "1998",
+          "date": "1998-06-16",
           "name": "1998"
         },
         {
           "id": "dail-2005-vector",
           "mapId": "dail-2005",
-          "date": "2005",
+          "date": "2005-07-09",
           "name": "2005"
         },
         {
           "id": "dail-2009-vector",
           "mapId": "dail-2009",
-          "date": "2009",
+          "date": "2009-02-24",
           "name": "2009"
         },
         {
           "id": "dail-2013-vector",
           "mapId": "dail-2013",
-          "date": "2013",
+          "date": "2013-03-20",
           "name": "2013"
         },
         {
           "id": "dail-2017-vector",
           "mapId": "dail-2017",
-          "date": "2017",
+          "date": "2017-12-23",
           "name": "2017"
         },
         {
           "id": "dail-2023-vector",
           "mapId": "dail-2023",
-          "date": "2023",
+          "date": "2023-12-19",
           "name": "2023"
         }
       ]
@@ -1693,43 +1693,43 @@
         {
           "id": "assembly-areas-1970-alias",
           "mapId": "assembly-areas-1970",
-          "date": "1973",
+          "date": "1973-05-03",
           "name": "1973 Assembly"
         },
         {
           "id": "constitutional-convention-1975-alias",
           "mapId": "constitutional-convention-1975",
-          "date": "1975",
+          "date": "1974-07-17",
           "name": "1975 Constitutional Convention"
         },
         {
           "id": "assembly-areas-1982-alias",
           "mapId": "assembly-areas-1982",
-          "date": "1982",
+          "date": "1982-10-20",
           "name": "1982 Assembly"
         },
         {
           "id": "forum-1995-alias",
           "mapId": "forum-1995",
-          "date": "1996",
+          "date": "1996-04-29",
           "name": "1996 Forum"
         },
         {
           "id": "assembly-areas-1995-alias",
           "mapId": "assembly-areas-1995",
-          "date": "1998",
+          "date": "1998-06-25",
           "name": "1998"
         },
         {
           "id": "assembly-areas-2008-alias",
           "mapId": "assembly-areas-2008",
-          "date": "2008",
+          "date": "2008-06-25",
           "name": "2008"
         },
         {
           "id": "assembly-areas-2023-alias",
           "mapId": "assembly-areas-2023",
-          "date": "2023",
+          "date": "2023-11-29",
           "name": "2023"
         }
       ]
@@ -1741,19 +1741,19 @@
         {
           "id": "oa-2001-vector",
           "mapId": "oa-2001",
-          "date": "2001",
+          "date": "2001-04-29",
           "name": "Output Area 2001"
         },
         {
           "id": "sa-2011-vector",
           "mapId": "sa-2011",
-          "date": "2011",
+          "date": "2011-03-27",
           "name": "Small Area 2011"
         },
         {
           "id": "dz-2021-vector",
           "mapId": "dz-2021",
-          "date": "2021",
+          "date": "2021-03-21",
           "name": "Data Zone 2021"
         }
       ]
@@ -1763,21 +1763,15 @@
       "name": "Super Census Areas",
       "maps": [
         {
-          "id": "wards-2001-alias",
-          "mapId": "wards-2001",
-          "date": "2001",
-          "name": "2001 Wards"
-        },
-        {
           "id": "soa-2011-vector",
           "mapId": "soa-2011",
-          "date": "2011",
+          "date": "2011-03-27",
           "name": "Super Output Area 2011"
         },
         {
           "id": "sdz-2021-vector",
           "mapId": "sdz-2021",
-          "date": "2021",
+          "date": "2021-03-21",
           "name": "Super Data Zone 2021"
         }
       ]
@@ -1813,7 +1807,7 @@
         {
           "id": "roi-settlements-2011-vector",
           "mapId": "roi-settlements-2011",
-          "date": "2011",
+          "date": "2011-04-10",
           "name": "Settlements 2011"
         },
         {
@@ -1837,37 +1831,37 @@
         {
           "id": "mep-1979-vector",
           "mapId": "mep-1979",
-          "date": "1979",
+          "date": "1978-05-05",
           "name": "European Parliament Constituencies 1979"
         },
         {
           "id": "mep-2004-vector",
           "mapId": "mep-2004",
-          "date": "2004",
+          "date": "2004-02-27",
           "name": "European Parliament Constituencies 2004"
         },
         {
           "id": "mep-2009-vector",
           "mapId": "mep-2009",
-          "date": "2009",
+          "date": "2009-02-24",
           "name": "European Parliament Constituencies 2009"
         },
         {
           "id": "mep-2014-vector",
           "mapId": "mep-2014",
-          "date": "2014",
+          "date": "2014-02-05",
           "name": "European Parliament Constituencies 2014"
         },
         {
           "id": "mep-2019-vector",
           "mapId": "mep-2019",
-          "date": "2019",
+          "date": "2019-03-12",
           "name": "European Parliament Constituencies 2019"
         },
         {
           "id": "mep-2024-vector",
           "mapId": "mep-2024",
-          "date": "2024",
+          "date": "2023-12-19",
           "name": "European Parliament Constituencies 2024"
         }
       ]
@@ -2047,13 +2041,13 @@
         {
           "id": "roi-small-areas-2011-vector",
           "mapId": "roi-small-areas-2011",
-          "date": "2011",
+          "date": "2011-04-10",
           "name": "Small Areas 2011"
         },
         {
           "id": "roi-small-areas-2022-vector",
           "mapId": "roi-small-areas-2022",
-          "date": "2022",
+          "date": "2022-04-03",
           "name": "Small Areas 2022"
         }
       ]
@@ -2102,85 +2096,85 @@
     },
     {
       "id": "osni-ortho-coverage",
-      "name": "OSNI Orthophoto Coverage",
+      "name": "Coastline from OSNI Orthophotos",
       "maps": [
         {
           "id": "osni-ortho-coverage-2003-vector",
           "mapId": "osni-ortho-coverage-2003",
           "date": "2003",
-          "name": "OSNI Orthophoto Coverage 2003"
+          "name": "Coastline from OSNI Orthophotos 2003"
         },
         {
           "id": "osni-ortho-coverage-2004-vector",
           "mapId": "osni-ortho-coverage-2004",
           "date": "2004",
-          "name": "OSNI Orthophoto Coverage 2004"
+          "name": "Coastline from OSNI Orthophotos 2004"
         },
         {
           "id": "osni-ortho-coverage-2005-vector",
           "mapId": "osni-ortho-coverage-2005",
           "date": "2005",
-          "name": "OSNI Orthophoto Coverage 2005"
+          "name": "Coastline from OSNI Orthophotos 2005"
         },
         {
           "id": "osni-ortho-coverage-2006-vector",
           "mapId": "osni-ortho-coverage-2006",
           "date": "2006",
-          "name": "OSNI Orthophoto Coverage 2006"
+          "name": "Coastline from OSNI Orthophotos 2006"
         },
         {
           "id": "osni-ortho-coverage-2007-vector",
           "mapId": "osni-ortho-coverage-2007",
           "date": "2007",
-          "name": "OSNI Orthophoto Coverage 2007"
+          "name": "Coastline from OSNI Orthophotos 2007"
         },
         {
           "id": "osni-ortho-coverage-2008-vector",
           "mapId": "osni-ortho-coverage-2008",
           "date": "2008",
-          "name": "OSNI Orthophoto Coverage 2008"
+          "name": "Coastline from OSNI Orthophotos 2008"
         },
         {
           "id": "osni-ortho-coverage-2009-vector",
           "mapId": "osni-ortho-coverage-2009",
           "date": "2009",
-          "name": "OSNI Orthophoto Coverage 2009"
+          "name": "Coastline from OSNI Orthophotos 2009"
         },
         {
           "id": "osni-ortho-coverage-2012-vector",
           "mapId": "osni-ortho-coverage-2012",
           "date": "2012",
-          "name": "OSNI Orthophoto Coverage 2012"
+          "name": "Coastline from OSNI Orthophotos 2012"
         },
         {
           "id": "osni-ortho-coverage-2014-vector",
           "mapId": "osni-ortho-coverage-2014",
           "date": "2014",
-          "name": "OSNI Orthophoto Coverage 2014"
+          "name": "Coastline from OSNI Orthophotos 2014"
         },
         {
           "id": "osni-ortho-coverage-2016-vector",
           "mapId": "osni-ortho-coverage-2016",
           "date": "2016",
-          "name": "OSNI Orthophoto Coverage 2016"
+          "name": "Coastline from OSNI Orthophotos 2016"
         },
         {
           "id": "osni-ortho-coverage-2017-vector",
           "mapId": "osni-ortho-coverage-2017",
           "date": "2017",
-          "name": "OSNI Orthophoto Coverage 2017"
+          "name": "Coastline from OSNI Orthophotos 2017"
         },
         {
           "id": "osni-ortho-coverage-2019-vector",
           "mapId": "osni-ortho-coverage-2019",
           "date": "2019",
-          "name": "OSNI Orthophoto Coverage 2019"
+          "name": "Coastline from OSNI Orthophotos 2019"
         },
         {
           "id": "osni-ortho-coverage-2020-vector",
           "mapId": "osni-ortho-coverage-2020",
           "date": "2020",
-          "name": "OSNI Orthophoto Coverage 2020"
+          "name": "Coastline from OSNI Orthophotos 2020"
         }
       ]
     }

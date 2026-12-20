@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33617,
+  "names": 33619,
   "tokens": 8362,
-  "attestations": 40098,
+  "attestations": 40100,
   "namesSharedBySeveralPersons": 4248,
   "namesWithNoKnownPerson": 28
  },
@@ -155241,14 +155241,15 @@
     "Edward",
     "Hardman"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     126008
    ],
-   "firstYear": 1801,
+   "firstYear": 1798,
    "lastYear": 1802,
    "bodies": [
-    "house-of-commons-of-the-united-kingdom"
+    "house-of-commons-of-the-united-kingdom",
+    "irish-house-of-commons"
    ],
    "parties": [
     "No party recorded"
@@ -208903,6 +208904,28 @@
    "parties": [
     "Independent",
     "UUP"
+   ]
+  },
+  {
+   "id": "n-george-smith-clark",
+   "string": "George Smith Clark",
+   "normalised": "george smith clark",
+   "tokens": [
+    "George",
+    "Smith",
+    "Clark"
+   ],
+   "candidacies": 1,
+   "persons": [
+    179007
+   ],
+   "firstYear": 1907,
+   "lastYear": 1907,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Irish Unionist"
    ]
   },
   {
@@ -277486,6 +277509,7 @@
    ],
    "parties": [
     "Fianna Fáil",
+    "Independent Labour",
     "Irish Labour"
    ],
    "sharedByPersons": 3
@@ -284165,7 +284189,7 @@
     "newtownards-borough-council"
    ],
    "parties": [
-    "Irish Labour",
+    "Belfast Labour",
     "NI Labour",
     "No party recorded"
    ],
@@ -417220,7 +417244,7 @@
    "parties": [
     "All Night Party",
     "Independent",
-    "Independent Other",
+    "Labour Representation Group",
     "Newtownabbey Labour"
    ]
   },
@@ -437960,7 +437984,6 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
-    "Independent",
     "Sinn Féin"
    ],
    "sharedByPersons": 2
@@ -467250,6 +467273,7 @@
    ],
    "parties": [
     "Independent",
+    "Independent Labour",
     "Independent Other",
     "Labour Party of Northern Ireland"
    ]
@@ -543855,6 +543879,27 @@
    ]
   },
   {
+   "id": "n-ralph-smyth",
+   "string": "Ralph Smyth",
+   "normalised": "ralph smyth",
+   "tokens": [
+    "Ralph",
+    "Smyth"
+   ],
+   "candidacies": 1,
+   "persons": [
+    179006
+   ],
+   "firstYear": 1798,
+   "lastYear": 1798,
+   "bodies": [
+    "irish-house-of-commons"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-ralph-stronge",
    "string": "Ralph Stronge",
    "normalised": "ralph stronge",
@@ -568208,7 +568253,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Belfast Labour"
    ]
   },
   {
@@ -587170,7 +587215,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour",
+    "Belfast Labour",
     "Local Labour",
     "NI Labour"
    ],
@@ -588937,7 +588982,7 @@
     "newcastle-urban-district-council"
    ],
    "parties": [
-    "Irish Labour",
+    "Belfast Labour",
     "UUP"
    ],
    "sharedByPersons": 3
@@ -636320,7 +636365,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Unionist"
+    "Labour Unionist"
    ]
   },
   {
@@ -717848,7 +717893,7 @@
     "William",
     "Walker"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     100560,
     123556
@@ -724290,7 +724335,7 @@
    "id": "t-william",
    "token": "William",
    "names": 1365,
-   "candidacies": 3511,
+   "candidacies": 3512,
    "persons": 1631,
    "kind": "word",
    "identifying": false
@@ -724361,9 +724406,9 @@
   {
    "id": "t-george",
    "token": "George",
-   "names": 491,
-   "candidacies": 1205,
-   "persons": 542,
+   "names": 492,
+   "candidacies": 1206,
+   "persons": 543,
    "kind": "word",
    "identifying": false
   },
@@ -724443,7 +724488,7 @@
    "id": "t-edward",
    "token": "Edward",
    "names": 335,
-   "candidacies": 773,
+   "candidacies": 774,
    "persons": 379,
    "kind": "word",
    "identifying": false
@@ -724775,9 +724820,9 @@
   {
    "id": "t-smith",
    "token": "Smith",
-   "names": 109,
-   "candidacies": 347,
-   "persons": 131,
+   "names": 110,
+   "candidacies": 348,
+   "persons": 132,
    "kind": "word",
    "identifying": false
   },
@@ -724791,20 +724836,20 @@
    "identifying": false
   },
   {
+   "id": "t-smyth",
+   "token": "Smyth",
+   "names": 110,
+   "candidacies": 338,
+   "persons": 146,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-fitzgerald",
    "token": "Fitzgerald",
    "names": 92,
    "candidacies": 337,
    "persons": 107,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-smyth",
-   "token": "Smyth",
-   "names": 109,
-   "candidacies": 337,
-   "persons": 145,
    "kind": "word",
    "identifying": false
   },
@@ -725889,20 +725934,29 @@
    "identifying": false
   },
   {
-   "id": "t-taylor",
-   "token": "Taylor",
-   "names": 53,
-   "candidacies": 140,
-   "persons": 53,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-jones",
    "token": "Jones",
    "names": 52,
    "candidacies": 139,
    "persons": 62,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-taylor",
+   "token": "Taylor",
+   "names": 52,
+   "candidacies": 139,
+   "persons": 52,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-walker",
+   "token": "Walker",
+   "names": 60,
+   "candidacies": 139,
+   "persons": 66,
    "kind": "word",
    "identifying": false
   },
@@ -725925,15 +725979,6 @@
    "identifying": false
   },
   {
-   "id": "t-walker",
-   "token": "Walker",
-   "names": 60,
-   "candidacies": 138,
-   "persons": 66,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-lyons",
    "token": "Lyons",
    "names": 30,
@@ -725948,15 +725993,6 @@
    "names": 63,
    "candidacies": 137,
    "persons": 64,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-taylor",
-   "token": "Taylor",
-   "names": 52,
-   "candidacies": 137,
-   "persons": 52,
    "kind": "word",
    "identifying": false
   },
@@ -730596,6 +730632,15 @@
    "identifying": false
   },
   {
+   "id": "t-clark",
+   "token": "Clark",
+   "names": 22,
+   "candidacies": 41,
+   "persons": 21,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-coogan",
    "token": "Coogan",
    "names": 8,
@@ -730770,15 +730815,6 @@
    "id": "t-ciaran",
    "token": "Ciarán",
    "names": 19,
-   "candidacies": 40,
-   "persons": 20,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-clark",
-   "token": "Clark",
-   "names": 21,
    "candidacies": 40,
    "persons": 20,
    "kind": "word",
@@ -733971,6 +734007,15 @@
    "identifying": false
   },
   {
+   "id": "t-ralph",
+   "token": "Ralph",
+   "names": 13,
+   "candidacies": 27,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-richie",
    "token": "Richie",
    "names": 7,
@@ -734219,15 +734264,6 @@
    "names": 12,
    "candidacies": 26,
    "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-ralph",
-   "token": "Ralph",
-   "names": 12,
-   "candidacies": 26,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -764022,6 +764058,15 @@
    "identifying": false
   },
   {
+   "id": "t-hardman",
+   "token": "Hardman",
+   "names": 1,
+   "candidacies": 3,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-harford",
    "token": "Harford",
    "names": 2,
@@ -770909,15 +770954,6 @@
   {
    "id": "t-hardinge",
    "token": "Hardinge",
-   "names": 1,
-   "candidacies": 2,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-hardman",
-   "token": "Hardman",
    "names": 1,
    "candidacies": 2,
    "persons": 1,
@@ -880993,11 +881029,12 @@
   {
    "nameId": "n-edward-hardman",
    "personId": 126008,
-   "candidacies": 2,
-   "firstYear": 1801,
+   "candidacies": 3,
+   "firstYear": 1798,
    "lastYear": 1802,
    "bodies": [
-    "house-of-commons-of-the-united-kingdom"
+    "house-of-commons-of-the-united-kingdom",
+    "irish-house-of-commons"
    ]
   },
   {
@@ -909335,6 +909372,16 @@
    "bodies": [
     "ballymena-borough-council",
     "local-government"
+   ]
+  },
+  {
+   "nameId": "n-george-smith-clark",
+   "personId": 179007,
+   "candidacies": 1,
+   "firstYear": 1907,
+   "lastYear": 1907,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
    ]
   },
   {
@@ -1105330,6 +1105377,16 @@
    ]
   },
   {
+   "nameId": "n-ralph-smyth",
+   "personId": 179006,
+   "candidacies": 1,
+   "firstYear": 1798,
+   "lastYear": 1798,
+   "bodies": [
+    "irish-house-of-commons"
+   ]
+  },
+  {
    "nameId": "n-ralph-stronge",
    "personId": 101502,
    "candidacies": 3,
@@ -1202901,9 +1202958,9 @@
   {
    "nameId": "n-william-walker",
    "personId": 123556,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1905,
-   "lastYear": 1906,
+   "lastYear": 1907,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ]
