@@ -66,7 +66,8 @@ print(json.dumps([v[0], v[1]]))`);
 });
 
 test('the committed tenures: an end and a still-in-post date never together, every one cited, registered persons in their block', () => {
-  const files = ['data/offices/tenures/journal-articles.json', 'data/offices/tenures/irish-parliament-offices.json', 'data/offices/tenures/journal-stage5.json', 'data/offices/tenures/academic-w59.json', 'data/offices/tenures/academic-w59-judges.json', 'data/offices/tenures/academic-w59-leaders.json'];
+  const files = ['data/offices/tenures/journal-articles.json', 'data/offices/tenures/irish-parliament-offices.json', 'data/offices/tenures/journal-stage5.json', 'data/offices/tenures/academic-w59.json', 'data/offices/tenures/academic-w59-judges.json', 'data/offices/tenures/academic-w59-leaders.json',
+    'data/offices/tenures/academic-w59-pre1801.json'];
   const tenures = files.flatMap((f) => readJson(f).tenures);
   assert.ok(tenures.length > 400, 'tenures load');
   for (const t of tenures) {

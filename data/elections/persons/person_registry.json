@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 179005,
+ "idHighWater": 179006,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -570504,12 +570504,13 @@
     "wikipedia:Edward Hardman (MP)"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1801,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1798,
    "lastYear": 1802,
    "bodies": [
-    "house-of-commons-of-the-united-kingdom"
+    "house-of-commons-of-the-united-kingdom",
+    "irish-house-of-commons"
    ],
    "parties": [],
    "keyedBy": "src",
@@ -1109995,6 +1109996,33 @@
    "provisional": true
   },
   {
+   "id": "p179006",
+   "personId": 179006,
+   "displayName": "Ralph Smyth",
+   "aliases": [
+    "Ralph Smyth"
+   ],
+   "matchKeys": [
+    "ralph smyth"
+   ],
+   "sourceIds": [
+    "Ralph Smyth|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1798,
+   "lastYear": 1798,
+   "bodies": [
+    "irish-house-of-commons"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1147868,6 +1147896,420 @@
    ],
    "matchKeys": [
     "jonathan christian"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907001",
+   "personId": 907001,
+   "displayName": "John Ball",
+   "aliases": [
+    "John Ball"
+   ],
+   "matchKeys": [
+    "john ball"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907002",
+   "personId": 907002,
+   "displayName": "Chichester Fortescue",
+   "aliases": [
+    "Chichester Fortescue"
+   ],
+   "matchKeys": [
+    "chichester fortescue"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907003",
+   "personId": 907003,
+   "displayName": "Thomas Fortescue",
+   "aliases": [
+    "Thomas Fortescue"
+   ],
+   "matchKeys": [
+    "thomas fortescue"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907004",
+   "personId": 907004,
+   "displayName": "James Hamilton",
+   "aliases": [
+    "James Hamilton"
+   ],
+   "matchKeys": [
+    "james hamilton"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907005",
+   "personId": 907005,
+   "displayName": "Arthur Upton",
+   "aliases": [
+    "Arthur Upton"
+   ],
+   "matchKeys": [
+    "arthur upton"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907006",
+   "personId": 907006,
+   "displayName": "Randolph Brice",
+   "aliases": [
+    "Randolph Brice"
+   ],
+   "matchKeys": [
+    "randolph brice"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907007",
+   "personId": 907007,
+   "displayName": "Hugh Hamill",
+   "aliases": [
+    "Hugh Hamill"
+   ],
+   "matchKeys": [
+    "hugh hamill"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907008",
+   "personId": 907008,
+   "displayName": "William Stewart",
+   "aliases": [
+    "William Stewart"
+   ],
+   "matchKeys": [
+    "william stewart"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907009",
+   "personId": 907009,
+   "displayName": "Thomas Knox",
+   "aliases": [
+    "Thomas Knox"
+   ],
+   "matchKeys": [
+    "thomas knox"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907010",
+   "personId": 907010,
+   "displayName": "Arthur Langford",
+   "aliases": [
+    "Arthur Langford"
+   ],
+   "matchKeys": [
+    "arthur langford"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907011",
+   "personId": 907011,
+   "displayName": "Henry Folliott",
+   "aliases": [
+    "Henry Folliott"
+   ],
+   "matchKeys": [
+    "henry folliott"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907012",
+   "personId": 907012,
+   "displayName": "George Phillips",
+   "aliases": [
+    "George Phillips"
+   ],
+   "matchKeys": [
+    "george phillips"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907013",
+   "personId": 907013,
+   "displayName": "James Lenox",
+   "aliases": [
+    "James Lenox"
+   ],
+   "matchKeys": [
+    "james lenox"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907014",
+   "personId": 907014,
+   "displayName": "William Jackson",
+   "aliases": [
+    "William Jackson"
+   ],
+   "matchKeys": [
+    "william jackson"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907015",
+   "personId": 907015,
+   "displayName": "Patrick Dun",
+   "aliases": [
+    "Patrick Dun"
+   ],
+   "matchKeys": [
+    "patrick dun"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907016",
+   "personId": 907016,
+   "displayName": "William Cairnes",
+   "aliases": [
+    "William Cairnes"
+   ],
+   "matchKeys": [
+    "william cairnes"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907017",
+   "personId": 907017,
+   "displayName": "William Craford",
+   "aliases": [
+    "William Craford"
+   ],
+   "matchKeys": [
+    "william craford"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p907018",
+   "personId": 907018,
+   "displayName": "Edward Brice",
+   "aliases": [
+    "Edward Brice"
+   ],
+   "matchKeys": [
+    "edward brice"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
