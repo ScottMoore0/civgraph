@@ -74,7 +74,7 @@ const CONTEST_KINDS = { 'first-contested': 'first-contest', 'last-contested': 'l
 /**
  * A party of party_registry.json.
  * @typedef {{ id: string, type?: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[], source?: string, founded?: string,
- *   foundedPrecision?: string, dissolved?: string, dissolvedPrecision?: string, matchingWindowOnly?: boolean, status?: string, nameHistory?: { name: string }[],
+ *   foundedPrecision?: string, foundedNote?: string, dissolved?: string, dissolvedPrecision?: string, matchingWindowOnly?: boolean, status?: string, nameHistory?: { name: string }[],
  *   splitFrom?: string | string[], predecessor?: string | string[], successor?: string | string[] }} RegistryEntity
  */
 /** A related party of a lineage event, or the party it resolves to. @typedef {{ party?: string, slug?: string, title?: string, relation?: string }} RelatedParty */
