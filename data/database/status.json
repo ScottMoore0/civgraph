@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T13:36:34.120Z",
+  "generatedAt": "2026-12-20T14:51:00.979Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -396,10 +396,10 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 3409,
-          "onSite": 3409,
-          "full": 3408,
-          "verified": 2574
+          "known": 3410,
+          "onSite": 3410,
+          "full": 3409,
+          "verified": 2619
         },
         "segments": [
           {
@@ -415,7 +415,7 @@
             "known": 1116,
             "onSite": 1116,
             "full": 1116,
-            "verified": 285,
+            "verified": 329,
             "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 982; the site holds 1,116, drawing on further lists, so the larger figure is the total."
           },
           {
@@ -428,11 +428,11 @@
           },
           {
             "label": "Ireland, 1885–1922: by-elections",
-            "known": 187,
-            "onSite": 187,
-            "full": 187,
-            "verified": 184,
-            "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 125; the site holds 187, drawing on further lists, so the larger figure is the total."
+            "known": 188,
+            "onSite": 188,
+            "full": 188,
+            "verified": 185,
+            "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 125; the site holds 188, drawing on further lists, so the larger figure is the total."
           },
           {
             "label": "Northern Ireland, 1922–1970",
@@ -461,7 +461,7 @@
           "known": 1482,
           "onSite": 1482,
           "full": 1482,
-          "verified": 1413
+          "verified": 1417
         },
         "segments": [
           {
@@ -469,7 +469,7 @@
             "known": 131,
             "onSite": 131,
             "full": 131,
-            "verified": 82,
+            "verified": 86,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -810,10 +810,10 @@
         "unit": "rounds",
         "about": "Councils elected before the 1973 reorganisation: county boroughs, boroughs, urban and rural district councils and county councils. No complete list of their elections exists yet, so each bar counts rounds (one council's election on one date) against the known rounds so far: the rounds filed on the site plus rounds documented as not held.",
         "totals": {
-          "known": 1631,
-          "onSite": 1576,
-          "full": 1469,
-          "verified": 1576
+          "known": 1636,
+          "onSite": 1581,
+          "full": 1472,
+          "verified": 1581
         },
         "segments": [
           {
@@ -1391,6 +1391,20 @@
             "basis": null
           },
           {
+            "label": "Fine Gael leadership",
+            "body": "fine-gael-leadership",
+            "span": [
+              2001,
+              2002
+            ],
+            "known": 2,
+            "onSite": 2,
+            "full": 1,
+            "verified": 2,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
             "label": "Gilford Town Commissioners",
             "body": "gilford-town-commissioners",
             "span": [
@@ -1401,6 +1415,20 @@
             "onSite": 8,
             "full": 8,
             "verified": 8,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
+            "label": "Green Party leadership",
+            "body": "green-ie-leadership",
+            "span": [
+              2007,
+              2007
+            ],
+            "known": 1,
+            "onSite": 1,
+            "full": 0,
+            "verified": 1,
             "notHeld": 0,
             "basis": null
           },
@@ -1437,12 +1465,12 @@
             "body": "irish-house-of-commons",
             "span": [
               1749,
-              1767
+              1798
             ],
-            "known": 4,
-            "onSite": 4,
-            "full": 4,
-            "verified": 4,
+            "known": 5,
+            "onSite": 5,
+            "full": 5,
+            "verified": 5,
             "notHeld": 0,
             "basis": null
           },
@@ -1485,6 +1513,20 @@
             "onSite": 11,
             "full": 10,
             "verified": 11,
+            "notHeld": 0,
+            "basis": null
+          },
+          {
+            "label": "Labour Party leadership",
+            "body": "irish-labour-leadership",
+            "span": [
+              2002,
+              2002
+            ],
+            "known": 1,
+            "onSite": 1,
+            "full": 1,
+            "verified": 1,
             "notHeld": 0,
             "basis": null
           },
