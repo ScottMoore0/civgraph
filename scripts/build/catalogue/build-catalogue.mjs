@@ -158,7 +158,7 @@ const ALT = {
 };
 // What a row or an election is, in a few sentences with their links (Phelim Birch's
 // descriptions document): shown when it is opened, on a map's Details page and on Browse.
-/** @type {{ rows?: Record<string, unknown>, maps?: Record<string, { text?: unknown, sources?: unknown }>, elections?: Record<string, unknown>, author?: unknown }} */
+/** @type {{ rows?: Record<string, unknown>, maps?: Record<string, { text?: unknown, refs?: unknown, sources?: unknown }>, elections?: Record<string, unknown>, author?: unknown }} */
 const descriptions = read('data/catalogue/descriptions.json');
 /** Who wrote the descriptions (descriptions.json `author`), '' when it names nobody. */
 const descriptionAuthor = typeof descriptions.author === 'string' ? descriptions.author.trim() : '';

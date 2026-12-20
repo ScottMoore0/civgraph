@@ -342,7 +342,7 @@ if (WRITE) {
       }
       // Rows his document describes that had no text on the site, in the document's order.
       for (const [id, text] of Object.entries(rowTexts)) if (!descriptions.rows[id]) r[id] = rowSources[id] ? { text, sources: rowSources[id] } : { text };
-      next[k] = withLinks(r, links.rows, links);
+      next[k] = withLinks(/** @type {Record<string, import('./source-links.mjs').Described>} */ (r), links.rows, links);
       next['maps'] = withLinks(withCredits(ROWS_ONLY ? descriptions.maps || {} : maps, credits), links.maps, links);
       continue;
     }
