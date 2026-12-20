@@ -3,7 +3,7 @@
  * 20 December 2026): the program against the approved prototype's texts, its rules one by one, and
  * the words it fills (data/registries/election-text.json).
  *
- * tests/fixtures/election-text/ is frozen on purpose: the figures the prototype read on 20 December
+ * The election-text fixtures are frozen on purpose: the figures the prototype read on 20 December
  * 2026, the words as approved that day, and the prototype's texts. A later change to a result or
  * to a sentence changes the site's texts, not these.
  */
@@ -23,7 +23,7 @@ import { loadRegistry, registryErrors, REPO_ROOT } from '@civgraph/registries/in
 /** @typedef {import('@civgraph/core/election-text/facts.mjs').ElectionFacts} ElectionFacts */
 /** @typedef {import('@civgraph/types').ElectionTextRegistry} Words */
 
-const fixture = (/** @type {string} */ name) => JSON.parse(readFileSync(path.join(REPO_ROOT, 'tests/fixtures/election-text', name), 'utf8'));
+const fixture = (/** @type {string} */ name) => JSON.parse(readFileSync(new URL(`../fixtures/election-text/${name}`, import.meta.url), 'utf8'));
 /** @type {Words} */
 const WORDS = fixture('words.json');
 /** @type {Record<string, string>} */
