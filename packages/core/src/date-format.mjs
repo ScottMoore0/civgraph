@@ -9,6 +9,8 @@
  */
 export const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LONG_MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+/** The months' full names ("January"), for the citation styles that spell them out (citation-styles.mjs). */
+export const MONTH_NAMES = Object.freeze(LONG_MONTHS.map((m) => m.charAt(0).toUpperCase() + m.slice(1)));
 
 /**
  * The month's index (0-11) of a long or short English month name ("April", "Apr.", "Sept"); -1 for anything else.

@@ -55,7 +55,7 @@ async function inspectSvg(page, svg) {
       // The image's licence follows the maps shown (licence-rights.mjs imageLicence): a map with no
       // recorded licence leaves it unclaimed, with the Licence page named instead.
       bySa: root.querySelector('metadata')?.innerHTML.includes('creativecommons.org/licenses/by-sa/4.0') || false,
-      licencePage: root.querySelector('metadata')?.innerHTML.includes('civgraph.net/pages/licence') || false,
+      licencePage: root.querySelector('metadata')?.innerHTML.includes('civgraph.net/pages/about#licence') || false,
       groupFill: painted(features),
       featureCount: features.querySelectorAll('path').length,
       allHaveTitles: [...features.querySelectorAll('path')].every((p) => p.querySelector('title')?.textContent),

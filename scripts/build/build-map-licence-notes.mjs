@@ -54,7 +54,7 @@ export function licenceNote(map, title, resolve = null) {
   if (rights.licence) lines.push(`Licence: ${named(rights.licence)}`);
   // A map under more than one licence: each part with whom it covers (owner, 29 Nov 2026).
   else if (rights.licences.length) for (const l of rights.licences) lines.push(`Licence (${l.credit.join(', ')}): ${named(l)}`);
-  else lines.push(`Licence: not recorded for this map; see ${SITE.origin}/pages/licence`);
+  else lines.push(`Licence: not recorded for this map; see ${SITE.origin}/pages/about#licence`);
   if (rights.licenceNote) lines.push(`Licence note: ${rights.licenceNote}`);
   if (rights.attribution) lines.push(`Attribution: ${rights.attribution}`);
   if (rights.sourceCredits.length) lines.push(`Sources: ${rights.sourceCredits.join('; ')}`);
@@ -64,7 +64,7 @@ export function licenceNote(map, title, resolve = null) {
     lines.push('', 'References:');
     for (const r of refs) lines.push(`- ${[text(r.label), text(r.url)].filter(Boolean).join(': ')}`);
   }
-  lines.push('', `How to credit Civgraph and each source: ${SITE.origin}/pages/licence`, '');
+  lines.push('', `How to credit Civgraph and each source: ${SITE.origin}/pages/about#licence`, '');
   return lines.join('\n');
 }
 

@@ -120,8 +120,14 @@ export const TOP_LEVEL_PAGES = [
   '/qub',
   '/pages/about',
   '/pages/census-explorer',
-  '/pages/status',
+  // Not /pages/status: off the menus and out of search engines since 18 Dec 2026 (owner approval);
+  // its address still works, with a noindex line.
   '/pages/api',
+  // Contact (Phelim Birch's text, owner approval 18 Dec 2026).
+  '/pages/contact',
+  // Phelim Birch's two forms (owner approval 18 Dec 2026).
+  '/pages/report',
+  '/pages/submit',
   // The information pages the owner has made public (Licence and How to cite since 24 Nov 2026).
   ...livePages().map((p) => p.path),
 ];

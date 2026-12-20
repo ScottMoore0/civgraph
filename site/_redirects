@@ -356,6 +356,12 @@
 /status   /pages/status  301
 /status/  /pages/status  301
 
+# The Licence page became the Licence section of About on 18 Dec 2026 (owner approval); its old
+# address lands there (an old link with an anchor lands at the top of the section).
+/pages/licence       /pages/about#licence  301
+/pages/licence/      /pages/about#licence  301
+/pages/licence.html  /pages/about#licence  301
+
 # The Leaflet 1.9.4 files of the retired Leaflet map (archived in fb5d246cad, August 2026) left the
 # tree on 7 Nov 2026: no page has loaded them since the MapLibre map took over. Their addresses answer
 # with the same release on unpkg, the same bytes (the stylesheet bar its line endings), so a page or

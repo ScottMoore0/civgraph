@@ -2008,6 +2008,13 @@ a:hover {
     display: none;
   }
 
+  /* /browse/ in Phelim Birch's words (18 Dec 2026): his line and descriptions are the page, so a
+     phone shows them too. */
+  .browse-hero > .browse-description--phelim,
+  .browse-portal--phelim .browse-portal-section > p {
+    display: block;
+  }
+
   .browse-portal-links > div {
     display: block;
     line-height: 2;

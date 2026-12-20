@@ -1,0 +1,118 @@
+/*
+ * Plain text pages laid out like Browse's directory (Phelim Birch's page texts, owner 18 Dec 2026):
+ * no hero, a short lead, then rows with the row's name on the left and its text on the right, a
+ * rule between rows. On a phone the name sits above its text. The API, Contact and the two
+ * forms use it. Layout only: every value is a token (packages/ui/assets/tokens.css).
+ */
+.plain {
+  max-width: 72rem;
+  margin: 0 auto;
+  min-height: 60vh;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+.plain__lead {
+  max-width: 60rem;
+}
+
+.plain__lead p,
+.plain-row p {
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-relaxed);
+}
+
+.plain__lead p:last-child,
+.plain-row p:last-child {
+  margin-bottom: 0;
+}
+
+.plain a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.plain a.cg-button {
+  text-decoration: none;
+}
+
+.plain-rows {
+  margin-top: var(--space-6);
+}
+
+.plain-row {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.plain-row > h2 {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.plain-row > div {
+  max-width: 60rem;
+}
+
+@media (max-width: 40rem) {
+  .plain {
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .plain-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The two contact forms (Report a mistake, Submission): one field a row, its label above it. */
+.mailto-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-top: var(--space-6);
+}
+
+.mailto-field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.mailto-field[hidden] {
+  display: none;
+}
+
+.mailto-field label {
+  font-weight: var(--font-bold);
+}
+
+.mailto-field__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.mailto-field input,
+.mailto-field select,
+.mailto-field textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.mailto-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.mailto-form__send {
+  justify-self: start;
+}

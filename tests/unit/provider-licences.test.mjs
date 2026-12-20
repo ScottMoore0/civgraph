@@ -144,7 +144,7 @@ test('on the catalogue: a resolved licence links its row of the table; own licen
       // One licence, or each part of a map under several (each naming whom it covers).
       const shown = rights.licence ? [rights.licence] : rights.licences;
       assert.ok(shown.length && (rights.licence || rights.licences.length > 1), map.id);
-      for (const l of [...shown, ...rights.sourceLicences]) assert.match(l.page, /^\/pages\/licence#(standing-[a-z0-9-]+|rights-[a-z0-9.-]+)$/);
+      for (const l of [...shown, ...rights.sourceLicences]) assert.match(l.page, /^\/pages\/about#(standing-[a-z0-9-]+|rights-[a-z0-9.-]+)$/);
       for (const l of [...rights.licences, ...rights.sourceLicences]) assert.ok(l.credit.length, map.id);
     }
   }

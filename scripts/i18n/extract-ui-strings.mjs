@@ -31,7 +31,7 @@ import { browseSourceFiles } from '../lib/browse-source.mjs';
 
 export const SURFACES = {
   chrome: ['packages/ui/src/templates/shell.js', 'site/partials/browse-shell.html', 'site/assets/site/site-chrome.js'],
-  pages: ['site/index.html', 'site/pages/about.html', 'site/pages/census-explorer.html', 'site/pages/status.html', 'site/pages/api.html', 'site/apps/index.html', 'site/maps/index.html', 'site/404.html', 'site/offline.html', 'site/assets/pages/js/06-fallback-shell.js', 'site/assets/pages/js/07-fallback-stats.js'],
+  pages: ['site/index.html', 'site/pages/about.html', 'site/pages/census-explorer.html', 'site/pages/status.html', 'site/pages/api.html', 'site/pages/contact.html', 'site/pages/report.html', 'site/pages/submit.html', 'site/apps/index.html', 'site/maps/index.html', 'site/404.html', 'site/offline.html', 'site/assets/pages/js/06-fallback-shell.js', 'site/assets/pages/js/07-fallback-stats.js'],
   catalogue: ['packages/map/src/catalogue/index.js', 'packages/map/src/catalogue/view-maps.js', 'packages/map/src/catalogue/view-elections.js', 'packages/map/src/catalogue/view-books.js', 'packages/map/src/catalogue/search.js', 'packages/map/src/catalogue/menu.js', 'packages/map/src/catalogue/split.js', 'packages/map/src/catalogue/slider.js', 'packages/map/src/catalogue/edit.js', 'packages/map/src/catalogue/geocoder.js', 'packages/map/src/catalogue/util.js'],
   app: [...mapAppSourceFiles(), 'packages/map/app/boot.js', ...electionManagerSourceFiles(), 'packages/map/app/maplibre-main-adapter.js', ...uiControllerSourceFiles(), 'packages/map/src/entity-detail-data.mjs', 'packages/map/src/views/election-renderer.mjs', 'packages/core/src/election-view-model.mjs', 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/election-trend-chart.mjs', 'packages/map/src/feature-loader.js'],
   browse: browseSourceFiles(),
@@ -48,9 +48,13 @@ export const SURFACES = {
  * join SURFACES.pages.
  */
 export const GENERATED_REGIONS = [
-  { file: 'site/pages/status.html', from: '<!-- status:body -->', to: '<!-- /status:body -->', source: 'scripts/build/build-status.mjs' }
+  { file: 'site/pages/status.html', from: '<!-- status:body -->', to: '<!-- /status:body -->', source: 'scripts/build/build-status.mjs' },
+  // The About page's Licence section (the Licence page until 18 Dec 2026): its standing licences and
+  // per-source list are stamped from the source ledger.
+  { file: 'site/pages/about.html', from: '<!-- licence:standing -->', to: '<!-- /licence:standing -->', source: 'scripts/build/build-licence-page.mjs' },
+  { file: 'site/pages/about.html', from: '<!-- licence:sources -->', to: '<!-- /licence:sources -->', source: 'scripts/build/build-licence-page.mjs' }
 ];
-SURFACES.pages.push(...GENERATED_REGIONS.map((g) => g.source));
+SURFACES.pages.push(...new Set(GENERATED_REGIONS.map((g) => g.source)));
 
 /**
  * `html` without the generated regions of `file` (GENERATED_REGIONS).

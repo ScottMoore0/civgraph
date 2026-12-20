@@ -168,7 +168,12 @@ function countLine(c, shown) {
     return filtered ? `${series} match “${esc(c.query)}” with these filters.` : `${series} match “${esc(c.query)}”.`;
   }
   const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
-  const base = `${c.section === 'statistics' ? plural(all.series, 'subject') : plural(all.series, 'series', 'series')}, ${plural(all.maps, c.section === 'statistics' ? 'statistic' : 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
+  // Phelim Birch's line for the map sections ("(no.) series with (no.) total maps"; owner approval,
+  // 18 Dec 2026). Statistics keeps its own: his ("series ... topics ... tables") counts three things
+  // the catalogue does not yet tell apart.
+  const base = c.section === 'statistics'
+    ? `${plural(all.series, 'subject')}, ${plural(all.maps, 'statistic')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`
+    : `${siteNumber(all.series)} series with ${siteNumber(all.maps)} total maps`;
   if (!filtered) return base;
   const f = c.filters;
   const { from, to } = c.yearRange('maps');
@@ -176,7 +181,7 @@ function countLine(c, shown) {
   const providers = c.providerChoices().filter((p) => p.chosen).map((p) => p.short);
   // The maps in the chosen years only (a row with one edition in them shows all its editions).
   const left = from !== null || to !== null ? shelfTotals(c.visibleShelves(), (id) => c.editionInYears(id)) : shown;
-  return `${base} <span class="cn-summary__filtered" data-cn-filtered>${esc(filteredLine(left, { scope, providers, from, to }))}</span>`;
+  return `${base}${c.section === 'statistics' ? ' ' : '<br>'}<span class="cn-summary__filtered" data-cn-filtered>${esc(filteredLine(left, { scope, providers, from, to }))}</span>`;
 }
 
 /** @param {CatalogueNext} c */
@@ -203,6 +208,7 @@ export function resultsHtml(c) {
   return `${toElections}<div data-cn-extras>${c.query ? extrasHtml(c) : ''}</div>
     ${c.section === 'statistics' ? picksHtml(c) : ''}
     ${head}
+    ${c.query ? '' : sectionNotesHtml(c.section)}
     ${empty}
     ${shelves.map((x) => categoryHtml(c, shelves, x.sh) + shelfHtml(c, x, shelves.length === 1)).join('')}`;
 }
@@ -225,6 +231,24 @@ export function categoryStarting(c, shelves, sh) {
 function categoryHtml(c, shelves, sh) {
   const category = categoryStarting(c, shelves, sh);
   return category ? `<h3 class="cn-category" id="${esc(categoryAnchor(category.id))}">${esc(category.name)}</h3>` : '';
+}
+
+/**
+ * Phelim Birch's three lines under each section's count, verbatim (Google Doc, Page descriptions >
+ * Maps; owner approval, 18 Dec 2026): where the sources and licences are, and his two "Click here"
+ * links, to the Submission and Report a mistake pages. The words differ by section as his do.
+ * @param {string} section
+ */
+export function sectionNotesHtml(section) {
+  const what = section === 'statistics' ? 'a table' : section === 'elections' ? 'election data' : 'a map';
+  const noNeed = section === 'historic' ? ''
+    : section === 'boundaries' || section === 'places' ? ' (you do not need to submit a corrected map)'
+      : ' (you do not need to submit corrected data)';
+  return `<div class="cn-notes">
+    <p>Sources and licences for all of our maps can be found at their details pages <span class="cn-notes__icon" role="img" aria-label="Details">${icon('info')}</span></p>
+    <p>Want to submit ${what}? <a href="/pages/submit">Click here</a></p>
+    <p>Spotted a mistake? <a href="/pages/report">Click here</a> to report it${noNeed}</p>
+  </div>`;
 }
 
 /** What the chip dots mean, beside the section's count (owner, 28 Nov 2026). */

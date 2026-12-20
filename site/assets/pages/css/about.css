@@ -99,3 +99,7 @@ main > .wrap > section > h2 { margin-top: 2.6rem; }
   margin-bottom: .2rem;
 }
 .project-list span { color: var(--color-gray-600); font-size: .93rem; }
+
+/* The logo in place of the About heading (Phelim Birch's comment, 18 Dec 2026). */
+.about-logo { margin: 0; line-height: 0; }
+.about-logo img { width: min(260px, 70vw); height: auto; }

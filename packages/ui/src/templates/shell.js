@@ -187,8 +187,9 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
   ].join('\n'));
 }
 
-// The submission mailto is the site's own public contact link, used by the footer below.
-const SUBMIT_MAP_HREF = 'mailto:scott@civgraph.net?subject=Civgraph%20map%20submission&body=What%20the%20map%20shows%20%28the%20area%2C%20the%20subject%2C%20and%20the%20year%20or%20period%20it%20covers%29%3A%0A%0A%0AWhere%20it%20came%20from%20%28who%20made%20it%2C%20and%20where%20you%20got%20it%29%3A%0A%0A%0AWhat%20form%20it%20is%20in%20%28a%20scan%2C%20a%20PDF%2C%20a%20shapefile%2C%20GeoJSON%2C%20or%20something%20else%29%3A%0A%0A%0AWhether%20it%20can%20be%20republished%2C%20and%20under%20what%20licence%2C%20if%20you%20know%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20contribution%20credited%3A%0A%0A';
+// The footer's Submit a map opens Phelim Birch's Submission form (owner approval, 18 Dec 2026); until then it
+// was a mailto with a written message.
+const SUBMIT_MAP_HREF = '/pages/submit';
 
 export function footer() {
   return raw([
@@ -204,6 +205,8 @@ export function footer() {
     '<a href="/browse/">Browse</a>',
     '<a href="/pages/about">About</a>',
     '<a href="/pages/api">API</a>',
+    // Contact (Phelim Birch's page, owner approval 18 Dec 2026).
+    '<a href="/pages/contact">Contact</a>',
     // The information pages the owner has made public (each page's `live` flag, info-pages.js).
     ...footerLinks(),
     `<a href="${SUBMIT_MAP_HREF}">Submit a map</a>`,
@@ -219,6 +222,10 @@ export function footer() {
   ].join('\n'));
 }
 
+/**
+ * The Support dialog. Its text is Phelim Birch's Support Us text (Google Doc "Civgraph Descriptions &
+ * Sources", Page descriptions > Support Us), verbatim (owner approval, 18 Dec 2026).
+ */
 export function supportModal() {
   return raw([
     '<div aria-label="Support Civgraph" aria-modal="true" class="support-modal hidden" id="supportModal" role="dialog">',
@@ -258,8 +265,8 @@ export function supportModal() {
     '<div class="support-modal__message">',
     '<p>Support the work of myself and other contributors with a one-off tip, or a subscription of £5 a month, or £45 a year.</p>',
     "<p>I've gone out of pocket to put together Civgraph, through subscriptions to newspaper archives, buying a better computer to enable me to produce maps like the 1984 and 1972 council wards maps in digitised formats, and spending on tools to help me develop the website.</p>",
-    '<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps available, expand the features on the website, and extend the website beyond maps and boundaries, to include data like election results, Hansard and biographies, all in one place.</p>',
-    "<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever. Civgraph's own maps and data are CC BY 4.0; some contributed maps are CC BY-SA 4.0, as each map says.</p>",
+    '<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps and data available and expand the features on the website.</p>',
+    "<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>",
     '</div>',
     '</div>',
     '</div>',

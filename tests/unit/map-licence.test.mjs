@@ -25,14 +25,14 @@ test('each spelling of a licence in the catalogue finds its section of the Licen
 });
 
 test('a licence is shown by its usual name, with its terms and its Licence page section', () => {
-  assert.deepEqual(licenceDisplay('CC-BY-4.0'), { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/licence#rights-cc-by-4.0' });
-  assert.deepEqual(licenceDisplay('OGL v3.0'), { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/licence#rights-ogl-3.0' });
+  assert.deepEqual(licenceDisplay('CC-BY-4.0'), { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/about#rights-cc-by-4.0' });
+  assert.deepEqual(licenceDisplay('OGL v3.0'), { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/about#rights-ogl-3.0' });
   assert.deepEqual(licenceDisplay('CC-BY-SA-4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'),
-    { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', page: '/pages/licence#rights-cc-by-sa' });
+    { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', page: '/pages/about#rights-cc-by-sa' });
   // A sentence keeps its words; a licence the page has no section for points at the sources list.
   assert.deepEqual(licenceDisplay('Derived model; source DoBIH data CC BY 4.0'),
-    { name: 'Derived model; source DoBIH data CC BY 4.0', url: CC_BY_URL, page: '/pages/licence#rights-cc-by-4.0' });
-  assert.deepEqual(licenceDisplay('Some other terms'), { name: 'Some other terms', page: '/pages/licence#sources' });
+    { name: 'Derived model; source DoBIH data CC BY 4.0', url: CC_BY_URL, page: '/pages/about#rights-cc-by-4.0' });
+  assert.deepEqual(licenceDisplay('Some other terms'), { name: 'Some other terms', page: '/pages/about#sources' });
   assert.equal(licenceDisplay(''), null);
   assert.equal(licenceDisplay(undefined), null);
   // The map's own link to the terms wins, and only a web address is kept.
@@ -41,13 +41,13 @@ test('a licence is shown by its usual name, with its terms and its Licence page 
 });
 
 test('every Licence page section a map can point at exists on the page', () => {
-  const page = readFileSync('site/pages/licence.html', 'utf8');
+  const page = readFileSync('site/pages/about.html', 'utf8');
   for (const rights of ['CC-BY-4.0', 'CC-BY-SA', 'OGL-3.0', 'OPL-3.0', 'CC0', 'ODbL']) {
     assert.ok(rights in RIGHTS, `${rights} is a ledger rights value`);
     assert.match(page, new RegExp(`id="rights-${rights.toLowerCase().replace(/\./g, '\\.')}"`), `${rights}: no section on the Licence page`);
   }
   assert.match(page, /<section id="sources">/);
-  assert.equal(LICENCE_PAGE, '/pages/licence');
+  assert.equal(LICENCE_PAGE, '/pages/about#licence');
 });
 
 test('mapRights reads both spellings of each key, and the attribution and source credits', () => {
@@ -55,13 +55,13 @@ test('mapRights reads both spellings of each key, and the attribution and source
     licence: 'CC-BY-4.0', licenceUrl: CC_BY_URL, licenceNote: ' Built for  Civgraph. ',
     attribution: 'Contains Tailte Éireann data.', sourceCredits: ['Tailte Éireann', 'OSNI', 'Tailte Éireann', ''],
   }), {
-    licence: { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/licence#rights-cc-by-4.0' }, licences: [], sourceLicences: [], licenceBasis: 'own',
+    licence: { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/about#rights-cc-by-4.0' }, licences: [], sourceLicences: [], licenceBasis: 'own',
     licenceNote: 'Built for Civgraph.',
     attribution: 'Contains Tailte Éireann data.',
     sourceCredits: ['Tailte Éireann', 'OSNI'],
   });
   assert.deepEqual(mapRights({ license: 'Open Government Licence v3.0', licenseUrl: OGL_URL, licenseNote: 'n' }).licence,
-    { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/licence#rights-ogl-3.0' });
+    { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/about#rights-ogl-3.0' });
   assert.equal(mapRights({ license: 'x', licenseNote: 'n' }).licenceNote, 'n');
   assert.deepEqual(mapRights({ sourceCredits: 'One body' }).sourceCredits, ['One body']);
   assert.deepEqual(mapRights({}), { licence: null, licences: [], sourceLicences: [], licenceBasis: null, licenceNote: null, attribution: null, sourceCredits: [] });
@@ -76,7 +76,7 @@ test('every licence in the catalogue is shown, and the common ones link a Licenc
     withLicence += 1;
     const { licence } = mapRights(map);
     assert.ok(licence?.name, `${map.id}: licence ${raw} not shown`);
-    assert.match(licence.page, /^\/pages\/licence#(rights-[a-z0-9.-]+|sources)$/, `${map.id}: ${licence.page}`);
+    assert.match(licence.page, /^\/pages\/about#(rights-[a-z0-9.-]+|sources)$/, `${map.id}: ${licence.page}`);
     // A non-commercial or no-derivatives licence has no section of its own (the Licence page lists none).
     if (/^(CC[- ]BY(?![- ](NC|ND))|OGL|Open Government|CC0)/i.test(raw)) assert.match(licence.page, /#rights-/, `${map.id}: ${raw} should link its section`);
   }
@@ -86,14 +86,14 @@ test('every licence in the catalogue is shown, and the common ones link a Licenc
 test('the Browse block: credit, licence linked to the Licence page and its terms, attribution, sources', () => {
   const rows = mapLicenceRows({
     provider: ['OSNI', 'Scott Moore'],
-    licence: { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/licence#rights-ogl-3.0' },
+    licence: { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/about#rights-ogl-3.0' },
     licenceNote: 'Note <b>',
     attribution: 'Contains public sector information licensed under the Open Government Licence v3.0.',
     sourceCredits: ['OSNI six-inch maps', 'PRONI'],
   });
   assert.deepEqual(rows.map(([label]) => label), ['Credit', 'Licence', 'Licence note', 'Attribution', 'Sources']);
   assert.equal(rows[0]?.[1], 'OSNI, Scott Moore');
-  assert.equal(rows[1]?.[1], `<a href="/pages/licence#rights-ogl-3.0">Open Government Licence v3.0</a> (<a href="${OGL_URL}" target="_blank" rel="noopener noreferrer">licence terms</a>)`);
+  assert.equal(rows[1]?.[1], `<a href="/pages/about#rights-ogl-3.0">Open Government Licence v3.0</a> (<a href="${OGL_URL}" target="_blank" rel="noopener noreferrer">licence terms</a>)`);
   assert.equal(rows[2]?.[1], 'Note &lt;b&gt;');
   assert.equal(rows[4]?.[1], 'OSNI six-inch maps; PRONI');
 });
@@ -102,21 +102,21 @@ test('the Browse block: a map under two licences shows each with whom it covers;
   const rows = mapLicenceRows({
     provider: ['OSNI', 'Tailte Éireann'],
     licences: [
-      { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/licence#standing-osni', credit: ['OSNI'] },
-      { name: 'CC BY 4.0', page: '/pages/licence#standing-tailte-eireann', credit: ['Tailte Éireann'] },
+      { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/about#standing-osni', credit: ['OSNI'] },
+      { name: 'CC BY 4.0', page: '/pages/about#standing-tailte-eireann', credit: ['Tailte Éireann'] },
     ],
     sourceCredits: ["Derived from Paddy Matthews' maps"],
-    sourceLicences: [{ name: 'CC BY 4.0', page: '/pages/licence#standing-paddy-matthews', credit: ['Paddy Matthews'] }],
+    sourceLicences: [{ name: 'CC BY 4.0', page: '/pages/about#standing-paddy-matthews', credit: ['Paddy Matthews'] }],
   });
   assert.deepEqual(rows.map(([label]) => label), ['Credit', 'Licence', 'Sources', 'Source licence']);
-  assert.equal(rows[1]?.[1], `OSNI: <a href="/pages/licence#standing-osni">Open Government Licence v3.0</a> (<a href="${OGL_URL}" target="_blank" rel="noopener noreferrer">licence terms</a>); Tailte Éireann: <a href="/pages/licence#standing-tailte-eireann">CC BY 4.0</a>`);
-  assert.equal(rows[3]?.[1], 'Paddy Matthews: <a href="/pages/licence#standing-paddy-matthews">CC BY 4.0</a>');
+  assert.equal(rows[1]?.[1], `OSNI: <a href="/pages/about#standing-osni">Open Government Licence v3.0</a> (<a href="${OGL_URL}" target="_blank" rel="noopener noreferrer">licence terms</a>); Tailte Éireann: <a href="/pages/about#standing-tailte-eireann">CC BY 4.0</a>`);
+  assert.equal(rows[3]?.[1], 'Paddy Matthews: <a href="/pages/about#standing-paddy-matthews">CC BY 4.0</a>');
 });
 
 test('the Browse block: a map with no licence points at the Licence page; nothing unsafe is linked', () => {
-  assert.deepEqual(mapLicenceRows({}), [['Licence', '<a href="/pages/licence">Not recorded for this map: see the Licence page</a>']]);
+  assert.deepEqual(mapLicenceRows({}), [['Licence', '<a href="/pages/about#licence">Not recorded for this map: see the Licence page</a>']]);
   const [, html] = /** @type {[string, string]} */ (mapLicenceRows({ licence: { name: 'X', url: 'javascript:alert(1)', page: '//evil.example/' } })[0]);
-  assert.equal(html, '<a href="/pages/licence">X</a>');
+  assert.equal(html, '<a href="/pages/about#licence">X</a>');
   const block = renderMapLicenceBlock({ provider: 'Phelim Birch' });
   assert.match(block, /<h2 id="browse-map-licence-title">Licence and sources<\/h2>/);
   assert.match(block, /<dt>Credit<\/dt><dd>Phelim Birch<\/dd>/);

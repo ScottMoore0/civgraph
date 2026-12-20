@@ -36,7 +36,7 @@
 <script defer src="/assets/site/site-chrome.js?v=a3093408325d"></script>
 <!-- /site:head -->
 <link rel="stylesheet" href="/assets/pages/css/shared.css">
-<link rel="stylesheet" href="/assets/pages/css/about.css?v=47fd44933677">
+<link rel="stylesheet" href="/assets/pages/css/plain.css">
 </head>
 <body>
 <!-- site:header active="about" -->
@@ -90,31 +90,22 @@
 </nav>
 </header>
 <!-- /site:header -->
-<section class="hero hero--interior">
-<div class="wrap wrap--wide hero__grid hero__grid--single"><div class="hero__copy"><h1>Civgraph API</h1><p class="lede">The records behind Civgraph's pages, as JSON, free and without a key.</p></div></div>
+<main id="main-content" class="plain">
+<!-- Phelim Birch's text (Google Doc "Civgraph Descriptions & Sources", Page descriptions > API),
+     verbatim (owner, 18 Dec 2026). Laid out like Browse, with no visible heading (his comment);
+     the h1 is for screen readers and search engines only. -->
+<h1 class="visually-hidden">Civgraph API</h1>
+<div class="plain__lead">
+<p>Our API includes our map catalogue, elections, political parties/labels, registers of interests, parliamentary divisions/votes, our catalogued sources, our semantic graph, a map feature search and the Public Record Office of Northern Ireland eCatalogue.</p>
+<p>The API is currently in version 1, and will remain so unless a breaking change happens.</p>
+<p>The index can be found <a href="/api/v1/">here</a>, and the OpenAPI description can be found <a href="/api/v1/openapi.json">here</a>.</p>
+</div>
+<div class="plain-rows">
+<section class="plain-row" aria-labelledby="fair-use">
+<h2 id="fair-use">Fair use</h2>
+<div><p>When using, please identify your client via User-Agent. Answers are cached for a few minutes, and data.civgraph.net should be used for whole datasets. All data should be credited to Civgraph and (if applicable) its original source using the specified licence.</p></div>
 </section>
-<main id="main-content">
-<div class="wrap wrap--wide"><section>
-<h2>Version 1</h2>
-<p>The records behind Civgraph's pages are available as JSON at <code>https://civgraph.net/api/v1/</code>, free and without a key.</p>
-<ul>
-<li><a href="/api/v1/">The index</a> lists every route and its parameters.</li>
-<li><a href="/api/v1/openapi.json">The OpenAPI description</a> gives each answer's exact shape.</li>
-</ul>
-</section><section>
-<h2>What is there</h2>
-<p>Elections with their contests, candidates and counts; people and their candidacies; parties, with members and ballot-label history; catalogued sources; registers of members' interests; parliamentary divisions and votes; the semantic graph; the map catalogue and layers; map-feature search; and the PRONI eCatalogue.</p>
-</section><section>
-<h2>Stability</h2>
-<p>Version 1 only grows. Fields and routes are added, never removed or redefined; a breaking change would come as version 2, with version 1 still answering.</p>
-<p>The older addresses under <code>/_api/</code> give the same answers as their version 1 routes.</p>
-</section><section>
-<h2>Fair use</h2>
-<p>Answers are cached for a few minutes. For whole datasets use the downloads on data.civgraph.net. Please identify your client in its User-Agent.</p>
-</section><section>
-<h2>Licence</h2>
-<p>As for the site's data. Each record carries its sources; credit Civgraph and the original sources.</p>
-</section></div>
+</div>
 </main>
 <!-- site:footer -->
 <footer class="ftr">
@@ -129,15 +120,15 @@
 <a href="/browse/">Browse</a>
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
+<a href="/pages/contact">Contact</a>
 <a href="/pages/cite">How to cite</a>
-<a href="/pages/licence">Licence</a>
-<a href="mailto:scott@civgraph.net?subject=Civgraph%20map%20submission&body=What%20the%20map%20shows%20%28the%20area%2C%20the%20subject%2C%20and%20the%20year%20or%20period%20it%20covers%29%3A%0A%0A%0AWhere%20it%20came%20from%20%28who%20made%20it%2C%20and%20where%20you%20got%20it%29%3A%0A%0A%0AWhat%20form%20it%20is%20in%20%28a%20scan%2C%20a%20PDF%2C%20a%20shapefile%2C%20GeoJSON%2C%20or%20something%20else%29%3A%0A%0A%0AWhether%20it%20can%20be%20republished%2C%20and%20under%20what%20licence%2C%20if%20you%20know%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20contribution%20credited%3A%0A%0A">Submit a map</a>
+<a href="/pages/submit">Submit a map</a>
 </nav>
 </div>
 <div class="ftr__rule"></div>
 <div class="ftr__bottom">
 <p class="ftr__tagline">Joining up the data on Ireland’s history, geography, politics and demographics.</p>
-<div class="ftr__meta">© Civgraph contributors · <a href="/pages/licence">Licence</a></div>
+<div class="ftr__meta">© Civgraph contributors · <a href="/pages/about#licence">Licence</a></div>
 </div>
 </div>
 </footer>
@@ -180,8 +171,8 @@
 <div class="support-modal__message">
 <p>Support the work of myself and other contributors with a one-off tip, or a subscription of £5 a month, or £45 a year.</p>
 <p>I've gone out of pocket to put together Civgraph, through subscriptions to newspaper archives, buying a better computer to enable me to produce maps like the 1984 and 1972 council wards maps in digitised formats, and spending on tools to help me develop the website.</p>
-<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps available, expand the features on the website, and extend the website beyond maps and boundaries, to include data like election results, Hansard and biographies, all in one place.</p>
-<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever. Civgraph's own maps and data are CC BY 4.0; some contributed maps are CC BY-SA 4.0, as each map says.</p>
+<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps and data available and expand the features on the website.</p>
+<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>
 </div>
 </div>
 </div>

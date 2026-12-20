@@ -20,6 +20,7 @@ import { RUNTIME_VARS, SITE, runtimeVar } from '@civgraph/config';
 import { raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../shell.js';
 import { FOLD_ON_PHONES, breadcrumbJsonLd } from '../components/index.js';
+import { CITE_COPY, citeSection } from '../components/cite.js';
 import { bodyBody } from './body.js';
 import { constituencyBody } from './constituency.js';
 import { electionBody } from './election.js';
@@ -128,7 +129,7 @@ export function ssrMode(env, type, url) {
 
 /**
  * The whole page as a string: the breadcrumbs, the body's previous/next links when it gives them,
- * the body and the script that folds its long sections on a phone; its JSON-LD is the body's own followed by the breadcrumbs' BreadcrumbList.
+ * the body, its Cite section (citeFields) and the script that folds its long sections on a phone; its JSON-LD is the body's own followed by the breadcrumbs' BreadcrumbList.
  * @param {object} p
  * @param {string} p.type        a server-rendered page type (SSR_RECORD_TYPES)
  * @param {object} p.record      the record JSON of that type
@@ -137,12 +138,15 @@ export function ssrMode(env, type, url) {
  * @param {string} p.canonical
  * @param {boolean} [p.preview]
  * @param {RecordLinks | null} [p.links]  what links to the record and what it links to (loadRecordLinks)
+ * @param {string} [p.accessed]  the day the page is rendered (YYYY-MM-DD), for the Cite section's "accessed"
  */
-export function renderRecordPage({ type, record, meta, pageTitle, canonical, preview = false, links = null }) {
+export function renderRecordPage({ type, record, meta, pageTitle, canonical, preview = false, links = null, accessed = new Date().toISOString().slice(0, 10) }) {
   const config = SSR_RECORD_TYPES[type];
   if (!config) throw new Error(`no server-rendered template for ${type}`);
   // Each type's body takes that type's record; the caller passes the record of `type`.
   const { body, jsonLd, prevNext } = /** @type {(record: object, options: BodyOptions) => BodyResult} */ (config.body)(record, { canonical, links });
+  const fields = citeFields(type, record, meta.title, canonical, accessed);
+  const cite = fields ? citeSection(fields) : '';
   const items = [
     { href: '/browse/', label: 'Browse' },
     { href: config.listHref, label: config.crumb },
@@ -158,6 +162,31 @@ export function renderRecordPage({ type, record, meta, pageTitle, canonical, pre
     robots: preview ? 'noindex' : undefined,
     jsonLd: [jsonLd, breadcrumbJsonLd(items, SITE.origin)],
     // On a phone the long sections start folded (FOLD_ON_PHONES, after the content it folds).
-    body: [sectionNav({ items }), prevNext || '', body, raw(FOLD_ON_PHONES)],
+    body: [sectionNav({ items }), prevNext || '', body, cite ? [cite, raw(CITE_COPY)] : '', raw(FOLD_ON_PHONES)],
   }));
+}
+
+/**
+ * What a record is called in a citation, by type: the types a citation makes sense for (a
+ * publisher's page is a directory of others' work, so it has none).
+ * @type {Record<string, string>}
+ */
+const CITE_KIND = {
+  maps: 'map layer', elections: 'election', persons: 'person', parties: 'party', offices: 'office',
+  constituencies: 'constituency', bodies: 'body', places: 'place', sources: 'source', 'register-interests': 'register entry',
+};
+
+/**
+ * The Cite section's fields from the record's own: a map credits its providers and is dated by
+ * its year, an election by its date; any other record is Civgraph's, undated.
+ * @param {string} type @param {{ date?: string | number, provider?: string | string[] } | null | undefined} record
+ * @param {string} title @param {string} canonical @param {string} accessed
+ * @returns {import('@civgraph/core/citation-styles.mjs').CitationFields | null}
+ */
+export function citeFields(type, record, title, canonical, accessed) {
+  const kind = CITE_KIND[type];
+  if (!kind || !title || !canonical) return null;
+  const year = /^(\d{4})/.exec(String(record?.date ?? ''))?.[1];
+  const providers = type === 'maps' ? [record?.provider].flat().filter(Boolean).join(', ') : '';
+  return { who: providers || 'Civgraph', title, year: type === 'maps' || type === 'elections' ? year : undefined, kind, url: canonical, accessed };
 }

@@ -100,15 +100,22 @@
 <section class="hero">
 <div class="wrap wrap--wide hero__grid">
 <div class="hero__copy">
+<!-- Phelim Birch's text (Google Doc "Civgraph Descriptions & Sources", Page descriptions > Home),
+     verbatim (owner approval, 18 Dec 2026), down to the byline at the end of the page. -->
 <h1>Joining up the data on Ireland’s history, geography, politics and demographics.</h1>
-<p class="lede">Boundaries, elections, people and documents, from the 1830s to the present, drawn from public records, archives and original digitisation, and free to use with attribution under the licences each source sets.</p>
+<p class="lede">Our site features a vast collection of maps, election and demographic data, profiles for people and political parties, apps for finding information and more. Everything is free to view and download.</p>
 <div class="cta-row">
 <a class="btn btn--primary" href="/maps/"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="map" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path>
-<path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>Open the maps</a>
+<path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>View our maps/data</a>
 <a class="btn btn--ghost" href="/browse/"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="search" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <circle cx="11" cy="11" r="8"></circle>
-<path d="m21 21-4.3-4.3"></path></svg>Browse the catalogue</a>
+<path d="m21 21-4.3-4.3"></path></svg>Browse our catalogue</a>
+<a class="btn btn--ghost" href="/apps/"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="layout-grid" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" rx="1" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>Use our apps</a>
 </div>
 </div>
 <!-- The island as a graph, in the logo's language: nodes and links, and the
@@ -284,120 +291,43 @@
 <div class="wrap wrap--wide">
 <figure class="shot-hero">
 <img alt="Civgraph showing the 1984 Northern Ireland ward boundaries: 552 named wards outlined in red across the province, with a date slider reading 1984, and a search panel listing related layers for 1972, 1993, 2012 and 2023." class="shot" height="1000" loading="eager" src="/assets/pages/img/6ad38ace1463.jpg" width="1600"/>
-<figcaption>The 1984 council wards - 552 boundaries, hand-digitised in QGIS for Civgraph because no digital version existed. The date slider sets the map to 1984, and the panel lists the same geography at 1972, 1993, 2012 and 2023. <span class="attrib">Basemap © OpenStreetMap contributors, ODbL.</span></figcaption>
+<figcaption>A map of Northern Ireland’s 1984 electoral wards, one of over 100 maps our team has custom-made for this site. From here, you can view more information on the wards and how their boundaries were drawn, see changes made from earlier/later boundaries or overlay any other map from our collection.</figcaption>
 </figure>
+<!-- The four figures his text names, each stamped and checked by scripts/build/build-site-stats.mjs
+     (data-stat): maps = public maps, statistical tables = statistics, elections & referendums =
+     elections (referendums included), election candidates = people. -->
 <div class="stats">
 <div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="map" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path>
 <path d="M15 5.764v15"></path>
 <path d="M9 3.236v15"></path>
-</svg><div class="stat__n" data-count="724">724</div><div class="stat__l">public maps</div><div class="stat__l">and <span data-stat="statistics">1,779</span> statistics</div></div>
+</svg><div class="stat__n" data-stat="publicMaps" data-count="724">724</div><div class="stat__l">maps</div></div>
+<div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="table" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v18"></path>
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<path d="M3 9h18"></path>
+<path d="M3 15h18"></path>
+</svg><div class="stat__n" data-stat="statistics" data-count="1779">1,779</div><div class="stat__l">statistical tables</div></div>
 <div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="vote" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="m9 12 2 2 4-4"></path>
 <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path>
 <path d="M22 19H2"></path>
-</svg><div class="stat__n" data-count="22808">22,808</div><div class="stat__l">election contests</div></div>
-<div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="user-round-check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M2 21a8 8 0 0 1 13.292-6"></path>
-<circle cx="10" cy="8" r="5"></circle>
-<path d="m16 19 2 2 4-4"></path>
-</svg><div class="stat__n" data-count="87173">87,173</div><div class="stat__l">candidacies</div></div>
+</svg><div class="stat__n" data-stat="elections" data-count="1469">1,469</div><div class="stat__l">elections &amp; referendums</div></div>
 <div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="users-round" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="M18 21a8 8 0 0 0-16 0"></path>
 <circle cx="10" cy="8" r="5"></circle>
 <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path>
-</svg><div class="stat__n" data-count="38569">38,569</div><div class="stat__l">people</div></div>
-<div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="scan-text" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
-<path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
-<path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
-<path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
-<path d="M7 8h8"></path>
-<path d="M7 12h10"></path>
-<path d="M7 16h6"></path>
-</svg><div class="stat__n" data-count="67">67</div><div class="stat__l">scanned books</div></div>
-<div class="stat"><svg aria-hidden="true" class="stat__icon" data-icon="lucide" data-icon-name="archive" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<rect height="5" rx="1" width="20" x="2" y="3"></rect>
-<path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path>
-<path d="M10 12h4"></path>
-</svg><div class="stat__n" data-count="40950">40,950</div><div class="stat__l">catalogued sources</div></div>
+</svg><div class="stat__n" data-stat="people" data-count="38569">38,569</div><div class="stat__l">election candidates</div></div>
 </div>
-<section>
-<h2>Start anywhere</h2>
-<div class="cards">
-<div class="card">
-<img alt="The 1984 ward boundaries drawn on the Civgraph map." class="card__shot" height="1000" loading="lazy" src="/assets/pages/img/8568bdbacee1.jpg" width="1600"/>
-<h3><svg aria-hidden="true" class="card__icon" data-icon="lucide" data-icon-name="map" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path>
-<path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>Maps</h3>
-<p>Every boundary layer on one interactive map: wards, districts, constituencies, townlands, baronies, civil parishes - with election results and census data painted onto the boundaries that actually existed at the time.</p>
-<a href="/maps/">Open the maps →</a>
-</div>
-<div class="card">
-<img alt="The Civgraph data directory, showing counts for maps, elections, features,
-                    parties, persons, register interests and sources." class="card__shot" height="687" loading="lazy" src="/assets/pages/img/ccfb1b501bbd.jpg" width="1100"/>
-<h3><svg aria-hidden="true" class="card__icon" data-icon="lucide" data-icon-name="search" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<circle cx="11" cy="11" r="8"></circle>
-<path d="m21 21-4.3-4.3"></path></svg>Browse</h3>
-<p>The catalogue as lists rather than geography: maps, sources, people, parties, and elections, each with a full record of where it came from.</p>
-<a href="/browse/">Browse everything →</a>
-</div>
-<div class="card">
-<img alt="The Civgraph apps page." class="card__shot" height="687" loading="lazy" src="/assets/pages/img/987ad21f2b24.jpg" width="1100"/>
-<h3><svg aria-hidden="true" class="card__icon" data-icon="lucide" data-icon-name="layout-grid" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<rect height="7" rx="1" width="7" x="3" y="3"></rect>
-<rect height="7" rx="1" width="7" x="14" y="3"></rect>
-<rect height="7" rx="1" width="7" x="14" y="14"></rect>
-<rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>Apps</h3>
-<p>Four focused tools built on the same data:
-<a href="/elections/">Civgraph Elections</a>, election results with full count sheets, pivot tables, maps and comparisons;
-<a href="/proni">Independent PRONI Search</a>,
-a faster way into all <span data-stat="proniRecords">1,538,177</span> records in the eCatalogue, with exportable spreadsheets and shareable record links; the <a href="/pages/census-explorer">Census Explorer</a>, for census tables from both jurisdictions, charted across censuses and linked to the boundaries they were counted on; and <a href="/lawmakers/">Lawmakers</a>, each legislature’s members and divisions, and how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.</p>
-<a href="/apps/">See the apps →</a>
-</div>
-</div>
-</section>
 <section>
 <h2>Why Civgraph exists</h2>
-<p>The 1993 and 2012 Northern Ireland ward maps were digitised and publicly available. The 1984 and 1971 ones were not, and neither were most boundary maps between 1920 and 1971. We asked the Ordnance Survey of Northern Ireland and they gave us scanned maps of local government boundaries going back to 1973. However, these weren’t digitised, meaning they couldn’t be viewed easily on an interactive map.</p>
-<p>So the boundaries were drawn in QGIS, by combining townlands and copying across identical wards from later time periods, and manually digitised along streets, fences, field edges and rail lines, checked against the scanned maps. That’s where Civgraph started.</p>
-<p>The point was comparison. Census boundaries move, wards and constituencies are redrawn every ten to fifteen years, and almost nothing can be compared like-for-like across decades without first knowing exactly which boundaries were in force when. Civgraph has since grown to take in data on elections, candidates, parliamentary records and more. Civgraph holds a mirror of all data from Open Data NI and the Open Data Portal Ireland. The same tools and methods have since been applied south of the border, and Civgraph now holds Republic of Ireland electoral divisions from 1911 to the present, making it a cross-border project rather than a Northern Irish one.</p>
-<div class="cta-row"><a class="btn btn--onlight" href="/pages/about"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="book-open" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 7v14"></path>
-<path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3z"></path>
-<path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3z"></path></svg>Learn more about the project</a></div></section>
-<section>
-<div class="shot-pair why-exists-images">
-<figure class="scroll-reveal" data-reveal-index="0">
-<img alt="The baronies of Ireland drawn across the whole island, from Inishowen in the
-                    north to Bantry in the south-west, each barony outlined and named." class="shot" height="687" loading="lazy" src="/assets/pages/img/8f4ef4626378.jpg" width="1100"/>
-<figcaption>The <strong>baronies of Ireland</strong> - a complete island-wide historic geography, named from Inishowen to Bantry.</figcaption>
-</figure>
-<figure class="scroll-reveal" data-reveal-index="1">
-<img alt="Civgraph on a phone." class="shot" height="1125" loading="lazy" src="/assets/pages/img/0233296f9fd8.jpg" width="520"/>
-<figcaption>Civgraph is accessible online across all devices.</figcaption>
-</figure>
-</div>
-</section>
-<section>
-<h2>Where it comes from</h2>
-<p>We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north, CC BY 4.0 material from Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.</p>
-</section>
-<section>
-<h2>Contribute</h2>
-<p>Civgraph is built by a small group of volunteers and the work carries on regardless, but we're always looking for people to join, and you can contribute as much or as little as you want. There's no need to know your way around GIS.</p><p>You can contribute by:</p><ul class="contribute-list"><li>Scanning historic maps, books and records, be they openly-licenced or under expired copyright</li><li>Digitising historic maps using tools such as QGIS, so they can be made available on the site</li><li>Finding and reporting bugs on the site, and any errors, mistakes or inaccuracies you find on the site, including in the data and maps</li><li>Finding and cleaning openly-available data you find online</li><li>Helping us with programming and developing the website and the project</li><li>Supporting us with the financial costs of running and building the project</li></ul><p>Four specific pieces of work need someone to take them on - historic Local Electoral Areas, town and urban districts, nineteenth-century Electoral Divisions, and Dáil election data - each with an experienced contributor to guide you. They are listed on the <a href="/pages/about">About page</a>.</p>
-<p>Map submissions go through an approved-contributor list, so the submission form only opens once an email address has been given access. If you would like to submit a map, email <a href="mailto:scott@civgraph.net">scott@civgraph.net</a> and we'll set you up.</p><div class="correction-box"><h3>Spotted something wrong?</h3><p>You do not need to be able to use GIS software, and you do not need a corrected map. If you know a boundary, a date, a name or a result is wrong, tell us what it should be and where you know it from, and we'll check it and credit you if you'd like.</p><div class="cta-row"><a class="btn btn--onlight" href="mailto:scott@civgraph.net?subject=Civgraph%20correction&amp;body=Which%20record%20is%20wrong%20%28a%20map%2C%20election%2C%20person%20or%20source%20-%20a%20link%20or%20its%20name%20is%20ideal%29%3A%0A%0A%0AWhat%20is%20wrong%3A%0A%0A%0AWhat%20it%20should%20be%3A%0A%0A%0AWhere%20you%20know%20this%20from%20%28a%20document%2C%20a%20published%20map%2C%20a%20report%20-%20anything%20we%20can%20check%29%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20correction%20credited%3A%0A%0A"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="file-pen-line" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"></path>
-<path d="M14.487 7.858A1 1 0 0 1 14 7V2"></path>
-<path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"></path>
-<path d="M8 18h1"></path>
-</svg>Report a correction</a></div></div><p>To learn more, contact <a href="mailto:scott@civgraph.net">scott@civgraph.net</a>.</p>
-<div class="cta-row">
-<a class="btn btn--onlight" href="mailto:scott@civgraph.net?subject=Civgraph%20map%20submission&body=What%20the%20map%20shows%20%28the%20area%2C%20the%20subject%2C%20and%20the%20year%20or%20period%20it%20covers%29%3A%0A%0A%0AWhere%20it%20came%20from%20%28who%20made%20it%2C%20and%20where%20you%20got%20it%29%3A%0A%0A%0AWhat%20form%20it%20is%20in%20%28a%20scan%2C%20a%20PDF%2C%20a%20shapefile%2C%20GeoJSON%2C%20or%20something%20else%29%3A%0A%0A%0AWhether%20it%20can%20be%20republished%2C%20and%20under%20what%20licence%2C%20if%20you%20know%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20contribution%20credited%3A%0A%0A"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="upload" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M12 3v12"></path>
-<path d="m17 8-5-5-5 5"></path>
-<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Submit a map</a>
-</div>
+<p>Site founder and owner Scott Moore has been posting maps and graphics to Twitter for years, such as <a href="https://x.com/ScottMoore0/status/1662450098998001665" rel="noopener">this “largest party on Irish councils by vote share” map</a> following the 2023 Northern Ireland local elections. While working on more intricate election maps in the winter of 2024, he was unable to find any digitised boundary maps of Northern Ireland’s wards prior to 1992. Using scans of physical boundary maps, government documents, the 1992 ward map, digitised townland boundaries and digitised constituency maps from the excellent resource that is <a href="http://parlconst.org" rel="noopener">parlconst.org</a>, Scott was able to put together his own digitised map of the 1984 wards. After that came its corresponding District Electoral Area and Local Government District maps, equivalents for 1972 and, most importantly, a website to collect and easily view these maps. Civgraph would not be named until a year later in 2026, but it was here that the project was born.</p>
+<p>Scott’s custom maps were soon joined by the vast collections of <a href="https://www.opendatani.gov.uk/" rel="noopener">OpenDataNI</a> and <a href="https://data.gov.ie/" rel="noopener">data.gov.ie</a>, maps derived from various other sources and new custom maps created by site contributors Paddy Matthews and Phelim Birch. The project’s scope expanded to include civic documents, demographic and election data and various other relevant resources, forming a “civic graph” of sorts through the links between them. Much of our collection is already freely available online on various portals and archives, but can be difficult to find, view and make use of. Bringing this data and information together is even more difficult, and this problem is only exacerbated by Ireland’s division into two polities. Civgraph exists as a solution to these issues, and is firmly a cross-border project.</p>
+<p>We are constantly adding more data and features, and have the long-term goal of giving users the tools to build their own analyses across our vast collection of data and information. If you’d like to help out or just want to know more about the project, click the button below.</p>
+<div class="cta-row"><a class="btn btn--onlight" href="/pages/about"><svg aria-hidden="true" class="icon" data-icon="lucide" data-icon-name="info" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>Our about page</a></div>
+<p class="byline">(Written by Phelim Birch, based on <a href="https://scottmoore.xyz/p/ive-made-100-historic-ni-maps-available" rel="noopener">a May 2025 blog post by Scott Moore</a>)</p>
 </section>
 </div>
 </main>
@@ -414,15 +344,15 @@ a faster way into all <span data-stat="proniRecords">1,538,177</span> records in
 <a href="/browse/">Browse</a>
 <a href="/pages/about">About</a>
 <a href="/pages/api">API</a>
+<a href="/pages/contact">Contact</a>
 <a href="/pages/cite">How to cite</a>
-<a href="/pages/licence">Licence</a>
-<a href="mailto:scott@civgraph.net?subject=Civgraph%20map%20submission&body=What%20the%20map%20shows%20%28the%20area%2C%20the%20subject%2C%20and%20the%20year%20or%20period%20it%20covers%29%3A%0A%0A%0AWhere%20it%20came%20from%20%28who%20made%20it%2C%20and%20where%20you%20got%20it%29%3A%0A%0A%0AWhat%20form%20it%20is%20in%20%28a%20scan%2C%20a%20PDF%2C%20a%20shapefile%2C%20GeoJSON%2C%20or%20something%20else%29%3A%0A%0A%0AWhether%20it%20can%20be%20republished%2C%20and%20under%20what%20licence%2C%20if%20you%20know%3A%0A%0A%0AYour%20name%2C%20if%20you%20would%20like%20the%20contribution%20credited%3A%0A%0A">Submit a map</a>
+<a href="/pages/submit">Submit a map</a>
 </nav>
 </div>
 <div class="ftr__rule"></div>
 <div class="ftr__bottom">
 <p class="ftr__tagline">Joining up the data on Ireland’s history, geography, politics and demographics.</p>
-<div class="ftr__meta">© Civgraph contributors · <a href="/pages/licence">Licence</a></div>
+<div class="ftr__meta">© Civgraph contributors · <a href="/pages/about#licence">Licence</a></div>
 </div>
 </div>
 </footer>
@@ -465,8 +395,8 @@ a faster way into all <span data-stat="proniRecords">1,538,177</span> records in
 <div class="support-modal__message">
 <p>Support the work of myself and other contributors with a one-off tip, or a subscription of £5 a month, or £45 a year.</p>
 <p>I've gone out of pocket to put together Civgraph, through subscriptions to newspaper archives, buying a better computer to enable me to produce maps like the 1984 and 1972 council wards maps in digitised formats, and spending on tools to help me develop the website.</p>
-<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps available, expand the features on the website, and extend the website beyond maps and boundaries, to include data like election results, Hansard and biographies, all in one place.</p>
-<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever. Civgraph's own maps and data are CC BY 4.0; some contributed maps are CC BY-SA 4.0, as each map says.</p>
+<p>With your support, I can cover the costs I incur month to month, work with volunteers to make a greater range of maps and data available and expand the features on the website.</p>
+<p>All support is appreciated, but if you can't help, don't worry - the content of the site will be free forever.</p>
 </div>
 </div>
 </div>

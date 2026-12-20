@@ -5,7 +5,7 @@
  * embedded result can say which licence each of its sources is under. One entry for each ledger
  * source that names the hosts its links are on (`match.hosts`), with the licence's title and link
  * from the Licence page's own wording (scripts/build/build-licence-page.mjs RIGHTS), never a second
- * copy of it. Civgraph's own compilation is CC BY 4.0 (site/pages/licence.html).
+ * copy of it. Civgraph's own compilation is CC BY 4.0 (the Licence section of site/pages/about.html).
  *
  *   node scripts/build/elections-app/embed-licences.mjs           write the slice
  *   node scripts/build/elections-app/embed-licences.mjs --check   fail if it is out of date
@@ -38,7 +38,7 @@ export function licenceSlice(ledger) {
     schemaVersion: 1,
     about: 'The licence of each source the Elections widget may cite, by the hosts its links are on: a slice of data/database/source-ledger.json written by scripts/build/elections-app/embed-licences.mjs.',
     own: { title: own.title, url: own.url },
-    licencePage: '/pages/licence',
+    licencePage: '/pages/about#licence',
     sources,
   }, null, 1)}\n`;
 }

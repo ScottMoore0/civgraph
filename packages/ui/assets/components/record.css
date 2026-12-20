@@ -233,3 +233,22 @@
     min-height: 2.5rem;
   }
 }
+
+/* A record page's Cite section (templates/components/cite.js; 18 Dec 2026): each style's text
+   and a Copy button. */
+.cg-cite-wrap {
+  max-width: 72rem;
+  margin: var(--space-4) auto 0;
+  padding: 0 var(--space-4);
+}
+.cg-cite__style { margin: 0 0 var(--space-3); }
+.cg-cite__style h3 { margin: 0 0 0.25rem; font-size: var(--text-sm); }
+.cg-cite__text {
+  margin: 0 0 0.35rem;
+  padding: 0.5rem 0.65rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  background: var(--surface-sunken);
+  border-radius: 6px;
+}

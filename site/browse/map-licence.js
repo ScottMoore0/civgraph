@@ -13,7 +13,7 @@
 import { escapeHtml } from '../pkg/core/src/html.js';
 
 /** The Licence page, where a map with no licence of its own sends the reader. */
-export const LICENCE_PAGE = '/pages/licence';
+export const LICENCE_PAGE = '/pages/about#licence';
 
 /**
  * @typedef {{ name?: unknown, url?: unknown, page?: unknown }} LicenceFact
