@@ -2,7 +2,7 @@ Civgraph Elections: the go-public change set (prepared 11 Nov 2026; refreshed 29
 re-cut 6 Dec 2026 by w46-elections-ready against the tree after wave 44's untracking, and proved: applied,
 built, check:fast and test:browser:elections green, then reverted; NOT APPLIED).
 Re-cut 20 Dec 2026 by w60-land so that it still reverses: the home page's "Start anywhere" cards, whose Apps text it
-changed, are gone (w59-pages), and the Apps page's Elections card has new words.
+changed, are gone (w59-pages; its test reads so), and the Apps page's Elections card has new words.
 
 Apply only with the owner's approval in chat. From the repository root:
 
@@ -262,17 +262,21 @@ index 109759df9a..eaf7d6cddd 100644
 +    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/');
 +    await expect(page.locator('.el-preview')).toHaveCount(0);
      await expect(page.locator('h1')).toHaveText('Civgraph Elections');
-@@ -80,6 +81,7 @@ test.describe('Civgraph Elections', () => {
+@@ -80,6 +81,9 @@ test.describe('Civgraph Elections', () => {
  
 -  test('the app is not linked from the site: /apps/ and the home page do not mention it', async ({ page }) => {
-+  test('the app is linked from /apps/ and the home page, at /elections/ (never its file address)', async ({ page }) => {
-     for (const url of ['/apps/', '/']) {
-       await page.goto(url);
+-    for (const url of ['/apps/', '/']) {
+-      await page.goto(url);
 -      await expect(page.locator('a[href^="/elections"], a[href^="/apps/elections"]')).toHaveCount(0);
-+      await expect(page.locator('a[href="/elections/"]')).not.toHaveCount(0); // on / it is in the Apps panel, not on screen
++  // The home page's Apps panel, which linked it too, went with Phelim Birch's text (owner approval, 18 Dec 2026):
++  // Home links the apps page, and the apps page the app.
++  test('the app is linked from /apps/, which the home page links, at /elections/ (never its file address)', async ({ page }) => {
++    for (const [url, link] of [['/apps/', '/elections/'], ['/', '/apps/']]) {
++      await page.goto(url);
++      await expect(page.locator(`a[href="${link}"]`)).not.toHaveCount(0);
 +      await expect(page.locator('a[href^="/apps/elections"]')).toHaveCount(0);
      }
-@@ -90,2 +92,3 @@ test.describe('Civgraph Elections', () => {
+@@ -90,2 +94,3 @@ test.describe('Civgraph Elections', () => {
      await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
 +    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/northern-ireland-assembly-2022-05-05/');
      await expect(page.locator('h1')).toHaveText('2022 Northern Ireland Assembly election');
