@@ -6,7 +6,7 @@
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
 import { cardHtml, isCard, picksHtml } from './statistics.js';
-import { icon, SHELF_ICON_IN, FLAT_SECTIONS, shelfLook } from './icons.js';
+import { icon, SHELF_ICON_IN, FLAT_SECTIONS, STATISTICS_CATEGORY_ICONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast, whereChips } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
@@ -227,10 +227,12 @@ export function categoryStarting(c, shelves, sh) {
   return at > 0 && shelves[at - 1]?.sh.category?.id === sh.category.id ? undefined : sh.category;
 }
 
-/** A category's heading, above its first series. @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh */
+/** A category's heading, above its first series, with its icon (Alessio Coci, 17 Dec 2026). @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh */
 function categoryHtml(c, shelves, sh) {
   const category = categoryStarting(c, shelves, sh);
-  return category ? `<h3 class="cn-category" id="${esc(categoryAnchor(category.id))}">${esc(category.name)}</h3>` : '';
+  if (!category) return '';
+  const ic = STATISTICS_CATEGORY_ICONS[category.id];
+  return `<h3 class="cn-category" id="${esc(categoryAnchor(category.id))}">${ic ? `<span class="cn-category__icon">${icon(ic)}</span>` : ''}<span>${esc(category.name)}</span></h3>`;
 }
 
 /**

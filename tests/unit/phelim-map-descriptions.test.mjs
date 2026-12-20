@@ -7,8 +7,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalogueRows, docxParagraphs, hasContent, isPlaceholder, isRed, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
-import { dateOnly, headingNames, keepSources, mapNamedBy, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
+import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
 import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
 const rels = '<Relationships><Relationship Id="rId9" Type="hyperlink" Target="https://example.org/a?x=1&amp;y=2" TargetMode="External"/></Relationships>';
@@ -158,4 +158,69 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
     for (const m of [...s.members, ...(s.local || []), ...(s.todo || [])]) assert.ok(!desc.maps[m.id], `${m.id} (row ${s.id}) waits for its credit`);
     assert.ok(!desc.rows[s.id].sources, `row ${s.id}'s sources wait for its credit`);
   }
+});
+
+test('a row\'s own text leaves out the lines that only give a link, and his notes are not texts', () => {
+  const u = (/** @type {string} */ url) => ({ text: url, url });
+  assert.ok(isLinkLine([{ text: 'Wikipedia page: ' }, u('https://en.wikipedia.org/wiki/Townland')]));
+  assert.ok(isLinkLine([{ text: 'garda.ie page: ' }, u('https://www.garda.ie/en/')]), 'a label with a dot in it');
+  assert.ok(isLinkLine([{ text: 'Wikipedia pages:' }]), 'the label alone, the addresses on the lines after it');
+  assert.ok(isLinkLine([{ text: 'https://townlands.ie/' }]), 'an address alone');
+  assert.ok(isLinkLine([u('List of Catholic dioceses in Ireland - Wikipedia')]), 'a line that is all link');
+  assert.ok(!isLinkLine([{ text: 'For an online index, see the ' }, u('Townlands.ie'), { text: ' project.' }]), 'a sentence with a link in it is text');
+  assert.ok(!isLinkLine([{ text: 'In 2021 this was covered under various individual questions:' }]), 'a sentence ending in a colon is text');
+  assert.ok(!isLinkLine([{ text: 'Question 5: “Are you a student?”' }]));
+  assert.ok(isNote('(Redundant category, no description needed)'));
+  assert.ok(isNote(' (To be written by Scott) '));
+  assert.ok(!isNote('Townlands are the smallest divisions (of land).'));
+});
+
+test('a heading resolved by hand: only as listed, row and heading as written, and only to a map of the catalogue', () => {
+  const matches = [
+    { row: 'Harbours', heading: 'Piers (Dún Laoghaire-Rathdown)', id: 'piers', how: 'the label "Piers – DLR"' },
+    { row: 'Harbours', heading: 'Gone', id: 'no-such-map', how: 'x' },
+  ];
+  const hit = matchByHand('Harbours', ' Piers (Dún Laoghaire-Rathdown)', matches, /** @type {any} */ (catalogue));
+  assert.equal(hit.id, 'piers');
+  assert.equal(hit.rowId, 'harbours', 'the row the map is in');
+  assert.match(hit.how, /^by hand: /);
+  assert.equal(matchByHand('Other row', 'Piers (Dún Laoghaire-Rathdown)', matches, /** @type {any} */ (catalogue)).id, null, 'another row\'s heading is not taken');
+  assert.equal(matchByHand('Harbours', 'Gone', matches, /** @type {any} */ (catalogue)).id, null, 'a map no longer in the catalogue is not taken');
+});
+
+test('the hand list: each heading once, each map in the catalogue, each with how; no map taken by a heading of a row described by another author', () => {
+  const hand = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8'));
+  const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  const keys = new Set();
+  for (const m of hand.matches) {
+    const key = `${m.row}|${m.heading}`;
+    assert.ok(!keys.has(key), `${key} listed once`);
+    keys.add(key);
+    assert.ok(built.maps[m.id], `${key}: ${m.id} is a map of the catalogue`);
+    assert.ok(String(m.how || '').trim().length > 10, `${key} says how`);
+    const row = built.series.find((/** @type {any} */ s) => [...s.members, ...(s.local || []), ...(s.todo || [])].some((x) => x.id === m.id));
+    if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author, `${key}: row ${row.id} is not another author's`);
+  }
+});
+
+test('while the hand list waits for Phelim\'s confirmation (apply not true), none of its headings has a map text', () => {
+  const hand = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8'));
+  const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  const squash = (/** @type {string} */ t) => t.normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+  assert.equal(typeof hand.apply, 'boolean', 'the list says whether it is applied');
+  if (hand.apply === true) return;
+  assert.match(hand.status, /awaiting/i, 'the list says it is awaiting confirmation');
+  const listed = new Set(hand.matches.map((/** @type {{ row: string, heading: string }} */ m) => `${squash(m.row)}|${squash(m.heading)}`));
+  for (const [id, d] of Object.entries(desc.maps || {})) {
+    const key = `${squash(/** @type {any} */ (d).row)}|${squash(/** @type {any} */ (d).heading)}`;
+    assert.ok(!listed.has(key), `${id}: its text comes from a heading matched by hand (${key})`);
+  }
+});
+
+test('his note that a row needs no description is told from his other notes', () => {
+  assert.ok(isRedundantNote('(Redundant category, no description needed)'));
+  assert.ok(isRedundantNote(' (Redundant category) '));
+  assert.ok(!isRedundantNote('(To be written by Scott)'));
+  assert.ok(!isRedundantNote('A redundant category of maps (see below).'));
 });

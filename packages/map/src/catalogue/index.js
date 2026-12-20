@@ -27,7 +27,7 @@ import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
 import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
-import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, themeShelfId, shelfLook } from './icons.js';
+import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_CATEGORY_ICONS, themeShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
@@ -633,7 +633,7 @@ export class CatalogueNext {
 
   tabsHtml() {
     const counts = this.tabCounts();
-    // Every width shows the section's one name ("Places", "Historic"; never a shortened form): a
+    // Every width shows the section's one name ("Places", "Scanned"; never a shortened form): a
     // phone puts it under the icon (styles.js).
     /** @param {string} id @param {string} ic @param {string} label @param {number} n */
     const tab = (id, ic, label, n) => `<button type="button" class="catalogue-flat__section-tab cn-tab" data-cn-tab="${id}" aria-current="${String(this.openSection === id)}">${icon(ic, 'catalogue-flat__section-icon')}<span class="cn-tab__label">${label}</span><span class="cn-tab__count">${siteNumber(n)}</span></button>`;
@@ -1935,7 +1935,7 @@ export class CatalogueNext {
       const ic = SHELF_ICON_IN[this.section]?.[sh.id] || look;
       // The statistics' categories (Census, Other), each above its series.
       const category = MapsView.categoryStarting(this, shelves, sh);
-      if (category) out.push({ id: MapsView.categoryAnchor(category.id), label: category.name, count: shelves.filter((x) => x.sh.category?.id === category.id).reduce((n, x) => n + x.count, 0), level: 1 });
+      if (category) out.push({ id: MapsView.categoryAnchor(category.id), label: category.name, count: shelves.filter((x) => x.sh.category?.id === category.id).reduce((n, x) => n + x.count, 0), level: 1, ...(STATISTICS_CATEGORY_ICONS[category.id] ? { icon: STATISTICS_CATEGORY_ICONS[category.id] } : {}) });
       out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: sh.category && !this.query ? 2 : 1, icon: ic, colour: col });
       if (!sh.flat && subjects.length > 1 && !FLAT_SECTIONS.has(this.section)) for (const { sub, series } of subjects) out.push({ id: `cn-subject-${sub.id}`, label: sub.name, count: series.length, level: 2 });
     }

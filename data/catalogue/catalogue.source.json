@@ -155,15 +155,7 @@
     "geology-and-soils",
     "geophysics-and-geochemical-survey",
     "hills-and-mountains",
-    "aerial-imagery-and-elevation"
-   ],
-   "flat": true
-  },
-  {
-   "id": "surfaces-and-scans",
-   "name": "Surfaces & Scans",
-   "blurb": "Continuous surfaces drawn as images (elevation, airborne geophysics, modelled water pollution) and 3D LiDAR scans.",
-   "subjects": [
+    "aerial-imagery-and-elevation",
     "surfaces-elevation-and-terrain",
     "surfaces-airborne-geophysics",
     "surfaces-water-quality-modelling"
@@ -636,7 +628,8 @@
     "ireland-3d-terrain",
     "lidar-point-clouds"
    ],
-   "toBeAdded": []
+   "toBeAdded": [],
+   "seriesKind": "Historic"
   },
   {
    "id": "surfaces-airborne-geophysics",
@@ -647,7 +640,8 @@
     "geophysics-and-geochemical-survey-tellus-magnetic",
     "geophysics-and-geochemical-survey-tellus-electromagnetic"
    ],
-   "toBeAdded": []
+   "toBeAdded": [],
+   "seriesKind": "Historic"
   },
   {
    "id": "surfaces-water-quality-modelling",
@@ -656,7 +650,8 @@
    "series": [
     "water-quality-pollution-risk"
    ],
-   "toBeAdded": []
+   "toBeAdded": [],
+   "seriesKind": "Historic"
   },
   {
    "id": "regional-divides",
@@ -4683,7 +4678,7 @@
     "copernicus-dem-30m-ireland": "Copernicus DEM 30m",
     "osni-lidar-stonyford-2014": "River Basin LiDAR — Stonyford"
    },
-   "kind": "Places",
+   "kind": "Historic",
    "unitFromLabel": true
   },
   {
@@ -4821,7 +4816,7 @@
    "labels": {
     "wq-network-contribution": "SciMAP pollution scores (DAERA)"
    },
-   "kind": "Places",
+   "kind": "Historic",
    "unitFromLabel": true
   },
   {
