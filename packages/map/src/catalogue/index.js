@@ -1233,7 +1233,7 @@ export class CatalogueNext {
     if (!key || !details.open) return;
     await this.ensureContests();
     const about = this.data.electionTexts?.[key];
-    const body = details.querySelector('summary + *');
+    const body = details.lastElementChild;
     if (!body || !details.dataset['cnElectionText']) return;
     if (!about) { body.textContent = 'This could not be loaded. Close it and open it again to retry.'; return; }
     delete details.dataset['cnElectionText'];
