@@ -849,7 +849,8 @@
       "name": "Irish Labour",
       "shortName": "Irish Labour",
       "aliases": [
-        "Irish Labour"
+        "Irish Labour",
+        "Irish Labour Party"
       ],
       "status": "unknown",
       "source": null,
@@ -925,7 +926,8 @@
       "name": "NI Labour",
       "shortName": "NI Labour",
       "aliases": [
-        "NI Labour"
+        "NI Labour",
+        "Northern Ireland Labour Party"
       ],
       "status": "unknown",
       "source": null,
@@ -1086,29 +1088,6 @@
         ],
         "bodies": {
           "dail-eireann": 89
-        }
-      }
-    },
-    {
-      "id": "northern-ireland-labour-party",
-      "type": "party",
-      "name": "Northern Ireland Labour Party",
-      "shortName": "Northern Ireland Labour Party",
-      "aliases": [
-        "Northern Ireland Labour Party"
-      ],
-      "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
-      "observed": {
-        "candidacies": 89,
-        "years": [
-          1973,
-          1985
-        ],
-        "bodies": {
-          "local-government": 89
         }
       }
     },
@@ -1940,12 +1919,15 @@
       "name": "Labour Party of Northern Ireland",
       "shortName": "Labour Party of Northern Ireland",
       "aliases": [
-        "Labour Party of Northern Ireland"
+        {
+          "string": "Labour Party of Northern Ireland",
+          "from": "1987-04-01"
+        }
       ],
       "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
+      "source": "Electoral Commission register, PP434 (30 March 2005 to 21 December 2016); ARK Northern Ireland Elections, 1998 and 2007",
+      "confidence": "high",
+      "provisional": false,
       "observed": {
         "candidacies": 17,
         "years": [
@@ -1957,7 +1939,31 @@
           "local-government": 6,
           "european-parliament": 1
         }
-      }
+      },
+      "notes": "Malachi Curran's party: candidates at the Assembly elections of 1998 and 2007. Not the party of 1985 of the same name (labour-party-of-northern-ireland-1985), which went into Labour '87. Niall Cusack's candidacy of 1998 is read into it from the shared label and Elliott and Flackes's total; no source names him a member."
+    },
+    {
+      "id": "labour-party-of-northern-ireland-1985",
+      "type": "party",
+      "name": "Labour Party of Northern Ireland (1985)",
+      "shortName": "LPNI (1985)",
+      "aliases": [
+        {
+          "string": "Labour Party of Northern Ireland",
+          "from": "1985-01-21",
+          "until": "1987-04-01"
+        },
+        "Labour Party of Northern Ireland (1985)"
+      ],
+      "founded": "1985-01-21",
+      "foundedPrecision": "day",
+      "dissolved": "1987-03",
+      "dissolvedPrecision": "month",
+      "status": "dissolved",
+      "source": "Belfast Telegraph, 21 January 1985, p. 25; Elliott and Flackes 1999, p. 310",
+      "confidence": "high",
+      "provisional": false,
+      "notes": "Paddy Devlin and Billy Blease's party, launched on 21 January 1985; four council candidates that May (Balmoral, Coleraine Town, Newtownards, Oldpark). It merged into Labour '87 in March 1987. Malachi Curran's party of 1998 took the same name and is a record of its own."
     },
     {
       "id": "vote-for-yourself-rainbow-dream-ticket-make-politicians-history",
@@ -2251,12 +2257,13 @@
       "name": "Republican Labour",
       "shortName": "Republican Labour",
       "aliases": [
-        "Republican Labour"
+        "Republican Labour",
+        "Republican Labour Party"
       ],
       "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
+      "source": "Belfast News-Letter, 27 February 1956, p. 8; The Irish News and Belfast News-Letter, 19 February 1958; Irish Independent, 23 September 1963, p. 5; Irish Weekly, 28 September 1963, p. 3",
+      "confidence": "high",
+      "provisional": false,
       "observed": {
         "candidacies": 12,
         "years": [
@@ -2268,7 +2275,10 @@
           "house-of-commons-of-the-united-kingdom": 1,
           "northern-ireland-assembly": 1
         }
-      }
+      },
+      "founded": null,
+      "foundedNote": "No founding date is settled: Elliott and Flackes 1999 (p. 421) give 1960 and Wikidata 1964, but the party is named in print by 27 February 1956 (Belfast News-Letter, p. 8).",
+      "notes": "The label was in use by October 1953 (Irish Weekly, 17 October 1953, p. 5) and the party is named in print by 27 February 1956. It selected Harry Diamond in February 1958 and again in May 1962 (Irish Independent, p. 12, and The Irish News, p. 3, 9 May 1962). In September 1963 it merged with Gerry Fitt's Dock Irish Labour Party, the merged party keeping the name."
     },
     {
       "id": "republican-labour-party",
@@ -3439,29 +3449,6 @@
         ],
         "bodies": {
           "ireland-european": 3
-        }
-      }
-    },
-    {
-      "id": "irish-labour-party",
-      "type": "party",
-      "name": "Irish Labour Party",
-      "shortName": "Irish Labour Party",
-      "aliases": [
-        "Irish Labour Party"
-      ],
-      "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
-      "observed": {
-        "candidacies": 3,
-        "years": [
-          1973,
-          1973
-        ],
-        "bodies": {
-          "local-government": 3
         }
       }
     },
@@ -5772,8 +5759,8 @@
       "founded": null,
       "dissolved": null,
       "status": "historical",
-      "notes": "Labour candidates in Northern Ireland whose sources name no party: town Labour lists before the Northern Ireland Labour Party was formed in March 1924 (Lurgan 1899-1920, Portadown, Lisburn and Tandragee 1920, Strabane 1920-23, Ballymena, Dromore and Warrenpoint 1923); the Belfast Labour men of January 1923, when the Labour Party nominated no one officially (Belfast News-Letter, 6 January 1923); and Lurgan's 'local Labour group' of 1949 (Belfast News-Letter and Irish News, 17 June 1949). Not the Irish Labour Party, which a bare 'Labour' means in the Dail.",
-      "source": "NI council election reports 1899-1967; label interpretation data/elections/party-label-interpretations.json (batch 4b, 2026-11-06)",
+      "notes": "Labour candidates in Northern Ireland whose sources name no party: town Labour lists before the Northern Ireland Labour Party was formed in March 1924 (Lurgan 1899-1920, Portadown, Lisburn and Tandragee 1920, Strabane 1920-23, Ballymena, Dromore and Warrenpoint 1923); the Belfast Labour men of January 1923, when the Labour Party nominated no one officially (Belfast News-Letter, 6 January 1923); and Lurgan's 'local Labour group' of 1949 (Belfast News-Letter and Irish News, 17 June 1949). From 1973 the same: candidates the official result sheets and ARK print only as Labour (Malachi Curran, Down 1981; Belfast, Derry and Magherafelt, 1993 to 1997). Not the Irish Labour Party, which a bare 'Labour' means in the Dail.",
+      "source": "NI council election reports 1899-1967; label interpretation data/elections/party-label-interpretations.json (batch 4b, 2026-11-06); Electoral Office for Northern Ireland, Local Government Election Results 1981, 1993 and 1997 (w60-labour, 2026-12-20)",
       "confidence": "medium",
       "provisional": false
     },
@@ -6394,6 +6381,36 @@
       "source": "A. W. Humphrey, A History of Labour Representation (1912), p. 174 (the party's candidates of January 1910); B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (1978), p. 172; label added on owner approval, 16 Dec 2026 (w57-records)",
       "confidence": "high",
       "provisional": false
+    },
+    {
+      "id": "antrim-labour-leag",
+      "type": "party",
+      "name": "Antrim Labour League",
+      "shortName": "Antrim Labour League",
+      "aliases": [
+        "Antrim Labour League",
+        "Antrim Labour Leag."
+      ],
+      "status": "historical",
+      "source": "Electoral Office for Northern Ireland, Local Government Election Results 1981, Antrim; ARK Northern Ireland Elections",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "One candidate, John Gibbons, at the Antrim council election of 20 May 1981. The id is the sheet's abbreviation (\"Antrim Labour Leag.\"), kept as the page address."
+    },
+    {
+      "id": "fer-lab-league",
+      "type": "party",
+      "name": "Fermanagh Labour League",
+      "shortName": "Fermanagh Labour League",
+      "aliases": [
+        "Fermanagh Labour League",
+        "Fer. Lab. League"
+      ],
+      "status": "historical",
+      "source": "Electoral Office for Northern Ireland, Local Government Election Results 1981, Fermanagh; ARK Northern Ireland Elections",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "One candidate, Thomas Campbell, at the Fermanagh council election of 20 May 1981. The id is the sheet's abbreviation (\"Fer. Lab. League\"), kept as the page address."
     }
   ]
 }

@@ -218,6 +218,9 @@ Independent Unionist Group). A registry entity with `matchingWindowOnly: true` h
 and dissolved dates that only bound its candidacies (a contest year): they are kept for
 matching and never shown as a founding or dissolution.
 
+An entity with `founded: null`, a `source` and a `foundedNote` has no settled founding date (Republican Labour,
+20 Dec 2026): its page shows none, not even Wikidata's.
+
 A party page gives the dates and status of the entry it is named for by id, or of the one party it
 holds (`registryEntryOfPage`): `/browse/parties/ni-unionist-party` is `niup`.
 

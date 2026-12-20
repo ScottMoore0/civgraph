@@ -425,7 +425,8 @@ function main() {
     const founded = fromRegistry.founded?.fact || (() => {
       // the find kept an event with a date
       if (lineageFounding) return { date: /** @type {string} */ (lineageFounding.date), precision: lineageFounding.precision, kind: 'founded', name: lineageFounding.name, source: 'lineage', related: lineageFounding.related, citations: lineageFounding.citations };
-      if (wd?.inception) return { date: wd.inception.date, precision: wd.inception.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label), ...(wd.inception.refs || []).filter((r) => r.url).map((r) => ({ title: 'Reference given on Wikidata', url: r.url }))] };
+      // A sourced entry whose founding is null with a note says no date is settled: Wikidata's is not shown.
+      if (wd?.inception && !(entry?.source && entry.founded === null && entry.foundedNote)) return { date: wd.inception.date, precision: wd.inception.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label), ...(wd.inception.refs || []).filter((r) => r.url).map((r) => ({ title: 'Reference given on Wikidata', url: r.url }))] };
       return null;
     })();
     /** @type {DateFact | null} */
