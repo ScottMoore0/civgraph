@@ -562,6 +562,10 @@ export default {
    "#e08a1e"
   ],
   [
+   "labour representation group",
+   "#d9534f"
+  ],
+  [
    "solidarity–people before profit",
    "#8e2420"
   ],
@@ -931,6 +935,10 @@ export default {
   [
    "labour-coalition",
    "#eb0eb0"
+  ],
+  [
+   "labour-representation-group",
+   "#d9534f"
   ],
   [
    "labour-unionist",

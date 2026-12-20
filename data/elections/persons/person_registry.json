@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 179004,
+ "idHighWater": 179005,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -1394,7 +1394,7 @@
    "parties": [
     "All Night Party",
     "Independent",
-    "Independent Other",
+    "Labour Representation Group",
     "Newtownabbey Labour"
    ],
    "keyedBy": "id",
@@ -19740,6 +19740,7 @@
    ],
    "parties": [
     "Independent",
+    "Independent Labour",
     "Independent Other",
     "Labour Party of Northern Ireland"
    ],
@@ -297006,7 +297007,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Belfast Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:915)",
@@ -326484,7 +326485,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Belfast Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:936)",
@@ -327547,7 +327548,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Belfast Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:933)",
@@ -327577,7 +327578,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Belfast Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:926)",
@@ -333057,7 +333058,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Unionist"
+    "Labour Unionist"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:929)",
@@ -368910,7 +368911,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Irish Labour"
+    "Independent Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:927)",
@@ -368998,7 +368999,7 @@
     "dail-eireann"
    ],
    "parties": [
-    "Independent"
+    "Sinn Féin"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:934)",
@@ -529136,10 +529137,10 @@
     "wikipedia:William Walker (trade unionist)"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1905,
-   "lastYear": 1906,
+   "lastYear": 1907,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
@@ -1109980,6 +1109981,37 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p179005",
+   "personId": 179005,
+   "displayName": "George Smith Clark",
+   "aliases": [
+    "George Smith Clark"
+   ],
+   "matchKeys": [
+    "george smith clark"
+   ],
+   "sourceIds": [
+    "George Smith Clark|Irish Unionist"
+   ],
+   "sourcePersonIds": [
+    "wikipedia:Sir George Clark, 1st Baronet"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1907,
+   "lastYear": 1907,
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom"
+   ],
+   "parties": [
+    "Irish Unionist"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (wikipedia:Sir George Clark, 1st Baronet)",
    "provisional": true
   },
   {

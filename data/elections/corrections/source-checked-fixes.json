@@ -85,6 +85,7 @@
     "w55-persons-2026-12-15": "Held labels and figures that the stage-5 journal articles questioned (w53 research, items A4, A6 and A7), settled on 15 Dec 2026 against the official results: Breand\u00e1n Mac Gearailt, Mid-Kerry 1985, stood without a party (Department of the Environment, Local Elections 1985, p. 76); the electorate of the European Parliament South constituency in 2009 was 802,696 (Department of the Environment, European Parliament Election Results 2009). Facts and citations only.",
     "w55-parties-2026-12-15": "Party labels proved by research on the party facts of 12 Dec 2026 (stream w55-parties, 15 Dec 2026): the four candidates of the National Democratic Party at the D\u00e1il election of 27 August 1923, held as Independents. Gallagher prints each with the party; Coakley gives the party four candidates and no seat in 1923. A party of its own, not the Northern National Democratic Party of 1965-70. Facts and citations only.",
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
+    "w59-corrections-2026-12-18": "Votes, party labels and electorates that two agreeing independent sources confirm (stream w59-corrections; the owner's decision of 18 Dec 2026 extending the standing two-source rule of 3 Dec 2026 to vote figures, party labels and electorates): the 1918 general election in Ireland, held twice (the Dail record from ElectionsIreland.org and the Westminster record), checked against the newspapers of 30 December 1918 to 4 January 1919 (Thomas H. Burn Labour Unionist; Mid Armagh, South Roscommon, East Donegal and East Down votes; the Belfast Labour Representation Committee's four candidates, James Bennett Independent Labour and Michael Carolan Sinn Fein, held as Irish Labour and Independent), Niall Cusack Independent Labour in Belfast South 1997, and the Belfast council electorates of St George's and Shankill, 15 January 1927. Winifred Carney's 1918 vote is held for a page check. Round 2 (owner approval of 18 Dec 2026): Mark Langhammer's European election label of 1989, the Labour Representation Group (ARK; Elliott & Flackes). Facts and citations only.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -453245,6 +453246,605 @@
           "op": "set",
           "path": "Constituency.countInfo.Valid_Poll",
           "value": "11510"
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-st-annes.json",
+      "source": {
+        "title": "Belfast News-Letter, 30 December 1918, p. 8 (St Anne's result: \"T. H. Burn (U.Lab.) 9,155\"; \"Official Unionist-Labour majority\" 7,403)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 4-5 (general election 1918, Belfast)",
+          "publisher": "Royal Irish Academy",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "UK general election results 1832-2019: 1918 General Election, Belfast St Anne's",
+          "publisher": "UK Parliament (Open Parliament Licence)",
+          "url": "https://api.parliament.uk/uk-general-elections/elections/10037",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "King's County Chronicle, 2 January 1919, p. 3 (Burn a Belfast trade unionist, secretary of the Belfast branch of the Lithographic Printing Society)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "John Coakley, 'The Impact of the 1918 Reform Act in Ireland', Parliamentary History 37(1) (2018), Appendix, pp. 131-132",
+          "publisher": "Wiley",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Thomas H. Burn stood as a Labour Unionist (Ulster Unionist Labour Association), not as a Unionist: the Belfast News-Letter prints him U.Lab., and Walker and the UK Parliament results give Labour Unionist; Coakley counts his 9,155 among the association's 30,304 votes.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Burn",
+          "set": {
+            "party": "Labour Unionist"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/armagh-mid.json",
+      "source": {
+        "title": "Belfast News-Letter, 30 December 1918, p. 8 (Mid Armagh: Lonsdale 8,431, O'Brien 5,689, majority 2,742)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Donegal News, 4 January 1919, p. 4 (O'Brien 5,689)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Irish News, 30 December 1918, p. 3; Derry Journal, 30 December 1918, p. 8; Irish Independent, 30 December 1918, p. 5 (majority 2,742, which with Lonsdale's 8,431 gives 5,689)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Liam O'Brien polled 5,689, not 5,688: the Belfast News-Letter and the Donegal News print 5,689, and three more papers print the majority of 2,742 over Lonsdale's 8,431. The Kerryman and Kerry Weekly Reporter of 4 January 1919 print 5,688, the figure Debrett's 1922 and the works that follow it carry (Coakley 2018).",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Liam O'Brien",
+          "set": {
+            "first_pref": 5689,
+            "final_count": 5689,
+            "counts": [
+              5689
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/armagh-mid.json",
+      "source": {
+        "title": "Belfast News-Letter, 30 December 1918, p. 8 (Mid Armagh: Lonsdale 8,431, O'Brien 5,689, majority 2,742)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Donegal News, 4 January 1919, p. 4 (O'Brien 5,689)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Irish News, 30 December 1918, p. 3; Derry Journal, 30 December 1918, p. 8; Irish Independent, 30 December 1918, p. 5 (majority 2,742, which with Lonsdale's 8,431 gives 5,689)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Liam O'Brien polled 5,689, not 5,688: the Belfast News-Letter and the Donegal News print 5,689, and three more papers print the majority of 2,742 over Lonsdale's 8,431. The Kerryman and Kerry Weekly Reporter of 4 January 1919 print 5,688, the figure Debrett's 1922 and the works that follow it carry (Coakley 2018).",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Liam O'Brien",
+          "set": {
+            "Candidate_First_Pref_Votes": "5,689",
+            "Total_Votes": "5,689"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/roscommon-south.json",
+      "source": {
+        "title": "Roscommon Herald, 4 January 1919, p. 2 (the returning officer's declaration: Hayden 4,233)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Freeman's Journal, 30 December 1918, p. 5 (Boland 10,685, Hayden 4,233, majority 6,452)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Irish Independent, 30 December 1918, p. 5; Derry Journal, 30 December 1918, p. 8; Sligo Champion, 4 January 1919, p. 4; Donegal News, 4 January 1919, p. 4 (Hayden 4,233)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "John P. Hayden polled 4,233, not 4,232: the Roscommon Herald prints the returning officer's figure and Freeman's Journal the same with a majority of 6,452; Civgraph's Westminster copy of the contest also has 4,233. The Nationalist and Munster Advertiser of 28 December 1918 and 1 January 1919 prints 4,232.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Hayden",
+          "set": {
+            "first_pref": 4233,
+            "final_count": 4233,
+            "counts": [
+              4233
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/donegal-e.json",
+      "source": {
+        "title": "Freeman's Journal, 30 December 1918, p. 5 (East Donegal: Kelly 7,596, Moore 4,797, O'Flaherty 40)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Derry Journal, 30 December 1918, p. 8 (O'Flaherty 40; majority 2,799)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Donegal News, 4 January 1919, p. 4; Anglo-Celt, 4 January 1919, p. 3; Kerryman, 4 January 1919, p. 2 (O'Flaherty 40)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "John Coakley, 'The Impact of the 1918 Reform Act in Ireland', Parliamentary History 37(1) (2018), Appendix, pp. 131-132",
+          "publisher": "Wiley",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Samuel O'Flaherty, who had withdrawn, polled 40, not 46: Freeman's Journal, the Derry Journal and three more papers print 40, as Civgraph's D\u00e1il copy of the contest has. 46 is Debrett's 1922 figure, which Coakley (2018) notes differs from every other source.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel O'Flaherty",
+          "set": {
+            "Candidate_First_Pref_Votes": "40",
+            "Total_Votes": "40"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-e.json",
+      "source": {
+        "title": "Freeman's Journal, 30 December 1918, p. 5 (East Down: Reid 6,007, Johnston 4,312)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "King's County Chronicle, 2 January 1919, p. 3 (results table: Johnston 4,312)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "John Coakley, 'The Impact of the 1918 Reform Act in Ireland', Parliamentary History 37(1) (2018), Appendix, pp. 131-132",
+          "publisher": "Wiley",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Michael J. Johnston polled 4,312, not 4,362: Freeman's Journal and the King's County Chronicle print 4,312, as Civgraph's D\u00e1il copy of the contest has. 4,362 is Debrett's 1922 figure, which Coakley (2018) notes differs from every other source.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael J. Johnston",
+          "set": {
+            "Candidate_First_Pref_Votes": "4,312",
+            "Total_Votes": "4,312"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-cromac.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 4-5 (general election 1918, Belfast)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "UK general election results 1832-2019: 1918 General Election, Belfast Cromac",
+          "publisher": "UK Parliament (Open Parliament Licence)",
+          "url": "https://api.parliament.uk/uk-general-elections/elections/10031",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Belfast News-Letter, 30 December 1918, p. 8 (Cromac: \"James Freeland (Lab.) 2,508\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Northern Standard, 4 January 1919, p. 3 (Belfast Cromac: \"J. Freeland (Lab.)\" 2,508)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "James Freeland stood for the Belfast Labour Representation Committee, not Irish Labour, which put up no candidate in 1918: Walker prints LRC and the UK Parliament results Belfast Labour Representation Committee; the Belfast News-Letter and the Northern Standard print him Lab., none Irish Labour.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Freeland",
+          "set": {
+            "party": "Belfast Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-pottinger.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 4-5 (general election 1918, Belfast)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "UK general election results 1832-2019: 1918 General Election, Belfast Pottinger",
+          "publisher": "UK Parliament (Open Parliament Licence)",
+          "url": "https://api.parliament.uk/uk-general-elections/elections/10035",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Freeman's Journal, 30 December 1918, p. 5 (Pottinger: \"J. H. Bennett (Ind. Lab.)\" 659)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Kerryman, 4 January 1919, p. 2; Irish Examiner, 30 December 1918, p. 6 (Porter and Bennett printed Lab., not Irish Labour)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Samuel Porter stood for the Belfast Labour Representation Committee and James Bennett as an Independent Labour candidate, not for Irish Labour, which put up no candidate in 1918: Walker prints LRC and Ind Lab, the UK Parliament results Belfast Labour Representation Committee and Independent Labour, and Freeman's Journal prints Bennett Ind. Lab.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel Porter",
+          "set": {
+            "party": "Belfast Labour"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "James Bennett",
+          "set": {
+            "party": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-shankill.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 4-5 (general election 1918, Belfast)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "UK general election results 1832-2019: 1918 General Election, Belfast Shankill",
+          "publisher": "UK Parliament (Open Parliament Licence)",
+          "url": "https://api.parliament.uk/uk-general-elections/elections/10036",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Irish Independent, 30 December 1918, p. 5 (Shankill: \"M. Carolan (S.F.)\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "The Nationalist and Munster Times, 1 January 1919, p. 4 (Belfast, Shankill: M. Carolan, Sinn Fein)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Kerryman, 4 January 1919, p. 2 (Shankill: \"Kyle (Lab.)\" 3,674)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Killarney Echo and South Kerry Chronicle, 4 January 1919, p. 4 (Shankill: \"Samuel Kyle (Lab.)\" 3,674)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Samuel Kyle stood for the Belfast Labour Representation Committee, not Irish Labour, which put up no candidate in 1918, and Michael Carolan for Sinn F\u00e9in, not as an Independent: Walker prints LRC and SF, the UK Parliament results Belfast Labour Representation Committee and Sinn F\u00e9in; the Kerryman and the Killarney Echo print Kyle Lab. (the Tullamore King's County Independent of 4 January 1919, p. 2, reads Ind. Lab. in its OCR; no paper prints Irish Labour), and the Irish Independent and the Nationalist and Munster Times print Carolan Sinn F\u00e9in.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel Kyle",
+          "set": {
+            "party": "Belfast Labour"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Carolan",
+          "set": {
+            "party": "Sinn F\u00e9in"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-victoria.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 4-5 (general election 1918, Belfast)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "UK general election results 1832-2019: 1918 General Election, Belfast Victoria",
+          "publisher": "UK Parliament (Open Parliament Licence)",
+          "url": "https://api.parliament.uk/uk-general-elections/elections/10038",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Belfast News-Letter, 30 December 1918, p. 8 (Victoria: \"Waugh (Lab.) 3,469\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Robert Waugh stood for the Belfast Labour Representation Committee, not Irish Labour, which put up no candidate in 1918: Walker prints LRC and the UK Parliament results Belfast Labour Representation Committee. Winifred Carney's vote is unchanged (395, as the newspapers print; held for a page check, owner 18 Dec 2026).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Waugh",
+          "set": {
+            "party": "Belfast Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1997-05-01/belfast-south.json",
+      "source": {
+        "title": "Westminster general election 1997, Northern Ireland results (South Belfast: Independent Labour 292)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/fw97.htm",
+        "kind": "results-compilation",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Westminster election results 1997, South Belfast (Cusack, Ind. Lab.)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "CAIN, Westminster General Election (NI) 1 May 1997 (Niall Cusack, Independent Labour, 292)",
+          "publisher": "CAIN (Ulster University)",
+          "url": "https://cain.ulster.ac.uk/issues/politics/election/rw1997.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Niall Cusack stood as Independent Labour, not as an unlabelled independent: ARK and Elliott & Flackes give Independent Labour (Ind. Lab.).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Niall Cusack",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1927-01-15/st-georges.json",
+      "source": {
+        "title": "Irish News, 17 January 1927, p. 5 (St George's: Malcolm 2,401, Browne 2,395, \"Total electorate, 6,883; valid votes 4,796\")",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Christopher J. V. Loughlin, Labour and the Politics of Disloyalty in Belfast, 1921-39 (Palgrave Macmillan, 2018), Table 3.5, p. 81 (St George's 1927: 6,883)",
+          "publisher": "Palgrave Macmillan",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was 6,883, not 6,833: the Irish News and Loughlin (2018) give 6,883. Civgraph's source, the Belfast News-Letter of the same day (p. 8), reads 6,833 in the archive's OCR text; its page image was not seen (owner approval of 6,883, 18 Dec 2026).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "6883"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Irish News, 17 January 1927, p. 5; C. J. V. Loughlin, Labour and the Politics of Disloyalty in Belfast, 1921-39 (2018), Table 3.5, p. 81"
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1927-01-15/shankill.json",
+      "source": {
+        "title": "Irish News, 17 January 1927, p. 5 (Shankill: Adgey 4,968, Freeland 2,943, majority 2,025, \"Total electorate, 14,205; valid votes, 7,911\")",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Christopher J. V. Loughlin, Labour and the Politics of Disloyalty in Belfast, 1921-39 (Palgrave Macmillan, 2018), Table 3.5, p. 81 (Shankill 1927: 14,205)",
+          "publisher": "Palgrave Macmillan",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate, not held before, was 14,205: the Irish News and Loughlin (2018) give it; the Irish News's valid votes, 7,911, are the figure already held.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "14205"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Irish News, 17 January 1927, p. 5; C. J. V. Loughlin, Labour and the Politics of Disloyalty in Belfast, 1921-39 (2018), Table 3.5, p. 81"
+        }
+      ]
+    },
+    {
+      "batch": "w59-corrections-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/european-parliament/1989-06-15/northern-ireland.json",
+      "source": {
+        "title": "The 1989 European Election (Labour Representation Group (Mark Langhammer), 3,540)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/fe89.htm",
+        "kind": "results-compilation",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), 1989 European Parliament election, p. 570 (Langhammer, M.F. (LRG) 3,540), and the list of abbreviations (LRG, Labour Representation Group)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "Mark Langhammer stood as the Labour Representation Group, not as an unlabelled independent: ARK and Elliott & Flackes (LRG) give the label (owner approval of 18 Dec 2026).",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Mark Langhammer",
+          "set": {
+            "Party_Name": "Labour Representation Group",
+            "Party_Colour": "#d9534f"
+          }
         }
       ]
     },
