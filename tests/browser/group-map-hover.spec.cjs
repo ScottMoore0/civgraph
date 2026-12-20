@@ -31,11 +31,19 @@ test('each province of a group map lights the area under the pointer, away from 
 
   for (const [province, center] of Object.entries(SPOTS)) {
     const layerId = `eds-roi-1946-${province}-alias`;
-    await page.evaluate((c) => window.__civgraphTest2.mapController.renderer.map.jumpTo({ center: c, zoom: 12 }), center);
-    await page.waitForFunction(() => {
+    // The map's next idle after the jump, with this layer's areas drawn: areTilesLoaded alone can
+    // be true before the new view's tiles are asked for (w59-hover, 18 Dec 2026: 1 run in 10 found
+    // no spot that way).
+    await page.evaluate((c) => new Promise((resolve) => {
       const map = window.__civgraphTest2.mapController.renderer.map;
-      return map.areTilesLoaded() && !map.isMoving();
-    }, null, { timeout: 60000 });
+      map.once('idle', resolve);
+      map.jumpTo({ center: c, zoom: 12 });
+      map.triggerRepaint();
+    }), center);
+    await page.waitForFunction((id) => {
+      const map = window.__civgraphTest2.mapController.renderer.map;
+      return map.areTilesLoaded() && !map.isMoving() && map.queryRenderedFeatures({ layers: [`${id}-fill`] }).length > 0;
+    }, layerId, { timeout: 60000 });
     await page.waitForTimeout(800);
     // A point on the map canvas itself (no label over it) inside exactly one area of this layer.
     const spot = await page.evaluate((id) => {
