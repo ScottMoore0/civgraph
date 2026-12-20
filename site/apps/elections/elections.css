@@ -340,3 +340,21 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .cg-chart svg.el-columns, .cg-chart svg.el-line { min-width: 30rem; }
 }
 .el-records th .el-muted, .el-governments th .el-muted { font-weight: var(--weight-normal); }
+/* Party strength between elections (views/party-strength.js, w59-seats, owner 18 Dec 2026): one small
+   dated table a snapshot, side by side; two to a row on a phone, the party names wrapping. */
+.el-strength { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-4); align-items: start; }
+.el-strength__item { margin: 0; min-width: 0; }
+.el-strength__item .cg-table-wrap { margin: 0 0 var(--space-1); }
+.el-strength__table th[scope="row"] { font-weight: var(--weight-normal); }
+.el-strength__table tfoot th, .el-strength__table tfoot td { font-weight: var(--weight-semibold); border-top: 1px solid var(--table-header-rule); border-bottom: 0; }
+.el-strength__line { display: block; }
+/* A long party name wraps; the seats column never does, so it is never cut off. */
+.el-strength__table .cg-party { white-space: normal; }
+.el-strength__table .cg-num { width: 1%; white-space: nowrap; }
+@media (max-width: 36rem) {
+  .el-strength { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .el-strength__table { font-size: var(--text-xs); }
+  .el-strength__table caption, .el-strength__table th, .el-strength__table td { padding: var(--space-1); }
+  .el-strength__table .cg-party { gap: var(--space-1); }
+  .el-strength__item figcaption { font-size: var(--text-xs); overflow-wrap: anywhere; }
+}

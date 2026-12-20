@@ -80,7 +80,8 @@ test('offices: dated jurisdictions: a tenure must fall within a period of its of
   const spokes = registry.offices.offices.filter((o) => o.id.startsWith('sinn-fein-spokesperson-'));
   assert.equal(spokes.length, 35);
   assert.ok(spokes.every((o) => o.institution === 'party-sinn-fein' && o.jurisdiction === 'ireland'));
-  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 46);
+  // 46, and 12 from the 2013 front bench a second source settled (w58-facts)
+  assert.equal(spokes.reduce((n, o) => n + tenuresOfOffice(registry, o.id).length, 0), 58);
   assert.ok(spokes.some((o) => tenuresOfOffice(registry, o.id).some((t) => t.startBy === '2012-12-31')));
   // a 2013 Dáil spokesperson tenure passes the checker
   const in2013 = clone();

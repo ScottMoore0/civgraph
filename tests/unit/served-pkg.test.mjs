@@ -43,6 +43,7 @@ const SERVED = [
   'pkg/core/src/link-health.mjs',
   'pkg/core/src/live-count-machines.mjs',
   'pkg/core/src/live-count.mjs',
+  'pkg/core/src/party-browse-slugs.mjs', // a party registry id's Browse page, for the Elections app's party-strength tables (w59-seats, owner 18 Dec 2026)
   'pkg/core/src/party-events.mjs',
   'pkg/core/src/party-names.mjs', // party abbreviations with the full name, for the Elections app and the place lookup (w53-display-fixes, owner 13 Dec 2026)
   'pkg/core/src/place-lookup.mjs', // the place lookup's matching and page, shared with the server (owner O-B, 29 Nov 2026)
@@ -85,6 +86,9 @@ const SERVED = [
   'pkg/registries/src/browser/parties.mjs',
   'pkg/registries/src/browser/party-palettes.data.mjs',
   'pkg/registries/src/browser/party-palettes.mjs',
+  'pkg/registries/src/browser/party-strength-facts.mjs', // the checked states of the parties on the Elections app's body and council pages (w59-seats, owner 18 Dec 2026)
+  'pkg/registries/src/browser/party-strength.data.mjs',
+  'pkg/registries/src/browser/party-strength.mjs',
   'pkg/registries/src/browser/source-kind-labels.mjs',
   'pkg/registries/src/browser/source-kinds.data.mjs',
   'pkg/registries/src/browser/source-kinds.mjs',

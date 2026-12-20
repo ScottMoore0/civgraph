@@ -12,6 +12,8 @@
  *   data/elections/persons/honours.json                peerages, knighthoods, the Privy Council,
  *                                                      lieutenancies, and seats in appointed or
  *                                                      indirectly chosen bodies (memberships)
+ *   data/elections/parties/party-strength.json         the seats each party held in a body on a date
+ *                                                      (a printed state of the parties, checked)
  *
  * Internal contests (leadership elections, nomination contests) are not here: they are
  * ordinary elections under data/elections-source with a `party-internal` body.
@@ -28,6 +30,7 @@ import path from 'node:path';
  * @typedef {import('@civgraph/types').AffiliationsDocument} AffiliationsDocument
  * @typedef {import('@civgraph/types').NonCandidatePersonsDocument} NonCandidatePersonsDocument
  * @typedef {import('@civgraph/types').HonoursDocument} HonoursDocument
+ * @typedef {import('@civgraph/types').PartyStrengthDocument} PartyStrengthDocument
  * @typedef {import('@civgraph/types').Institution} Institution
  * @typedef {import('@civgraph/types').Office} Office
  * @typedef {import('@civgraph/types').Tenure} Tenure
@@ -35,6 +38,7 @@ import path from 'node:path';
  * @typedef {AffiliationsDocument['affiliations'][number]} Affiliation
  * @typedef {NonCandidatePersonsDocument['persons'][number]} NonCandidatePerson
  * @typedef {HonoursDocument['honours'][number]} Honour
+ * @typedef {PartyStrengthDocument['snapshots'][number]} PartyStrength
  *
  * @typedef {object} FactsModel
  * @property {Partial<OfficesDocument>} officesDoc
@@ -43,6 +47,7 @@ import path from 'node:path';
  * @property {Partial<AffiliationsDocument>} affiliationsDoc
  * @property {Partial<NonCandidatePersonsDocument>} nonCandidatesDoc
  * @property {Partial<HonoursDocument>} [honoursDoc]
+ * @property {Partial<PartyStrengthDocument>} [strengthDoc]
  * @property {Institution[]} institutions
  * @property {Office[]} offices
  * @property {Tenure[]} tenures
@@ -50,6 +55,7 @@ import path from 'node:path';
  * @property {Affiliation[]} affiliations
  * @property {NonCandidatePerson[]} nonCandidates
  * @property {Honour[]} [honours]
+ * @property {PartyStrength[]} [strength]
  */
 
 export const FACT_PATHS = {
@@ -59,6 +65,7 @@ export const FACT_PATHS = {
   affiliations: 'data/elections/persons/affiliations.json',
   nonCandidates: 'data/elections/persons/non-candidate-persons.json',
   honours: 'data/elections/persons/honours.json',
+  partyStrength: 'data/elections/parties/party-strength.json',
   schemas: 'data/schemas',
 };
 
@@ -96,8 +103,10 @@ export function loadFactsModel(root = process.cwd()) {
   const nonCandidatesDoc = readJson(at(FACT_PATHS.nonCandidates), { persons: [] });
   /** @type {Partial<HonoursDocument>} */
   const honoursDoc = readJson(at(FACT_PATHS.honours), { honours: [] });
+  /** @type {Partial<PartyStrengthDocument>} */
+  const strengthDoc = readJson(at(FACT_PATHS.partyStrength), { snapshots: [] });
   return {
-    officesDoc, tenureDocs, eventsDoc, affiliationsDoc, nonCandidatesDoc, honoursDoc,
+    officesDoc, tenureDocs, eventsDoc, affiliationsDoc, nonCandidatesDoc, honoursDoc, strengthDoc,
     institutions: officesDoc.institutions || [],
     offices: officesDoc.offices || [],
     tenures: Object.values(tenureDocs).flatMap((doc) => doc.tenures || []),
@@ -105,6 +114,7 @@ export function loadFactsModel(root = process.cwd()) {
     affiliations: affiliationsDoc.affiliations || [],
     nonCandidates: nonCandidatesDoc.persons || [],
     honours: honoursDoc.honours || [],
+    strength: strengthDoc.snapshots || [],
   };
 }
 
@@ -220,10 +230,15 @@ export function formatSpan(start, end, { startBy = null, stillInPostOn = null } 
  *   personIds   Set of person ids in data/elections/persons/person_registry.json
  *   candidateOfficialIds  Map official id -> candidate person id (registered people must not share one)
  *   partyIds    Set of party_registry.json ids
+ *   siteParties Set of the ids of the parties the site has of its own (the party resolver's, which
+ *               include the parties of the results that party_registry.json lacks); a party-strength
+ *               row may name one of these (the Workers and Unemployed Action Group, 18 Dec 2026)
  *   electionKeys  Set of "<body>__<date>" keys under data/elections-source
+ *   bodySlugs   Set of elections bodies (the directories of data/elections-source/data/elections)
+ *   councilIds  Set of data/registries/councils.json ids
  * Returns a list of error strings; empty means valid.
  * @param {FactsModel} model
- * @param {{ personIds?: Set<string>, candidateOfficialIds?: Map<string, string>, partyIds?: Set<string>, electionKeys?: Set<string> }} [refs]
+ * @param {{ personIds?: Set<string>, candidateOfficialIds?: Map<string, string>, partyIds?: Set<string>, siteParties?: Set<string>, electionKeys?: Set<string>, bodySlugs?: Set<string>, councilIds?: Set<string> }} [refs]
  * @returns {string[]}
  */
 export function checkFactsModel(model, refs = {}) {
@@ -329,6 +344,23 @@ export function checkFactsModel(model, refs = {}) {
     if (h.startBy && h.start) err(`${what}: both a start and an in-post-by date`);
     if (!(h.citations || []).length) err(`${what}: no citation`);
   }
+  unique(model.strength || [], 'party strength');
+  for (const s of model.strength || []) {
+    const what = `party strength ${s.id}`;
+    const where = s.council || s.area;
+    if (s.id !== [s.body, where, s.date].filter(Boolean).join(':')) err(`${what}: id is not body${where ? `:${where}` : ''}:date`);
+    if (refs.bodySlugs && !refs.bodySlugs.has(s.body)) err(`${what}: unknown body ${s.body}`);
+    if (s.council && refs.councilIds && !refs.councilIds.has(s.council)) err(`${what}: unknown council ${s.council}`);
+    if (s.council && s.area) err(`${what}: both a council and an area`);
+    if (precisionOf(s.date) !== s.precision) err(`${what}: date ${s.date} recorded as ${s.precision}`);
+    for (const row of s.seats || []) {
+      if (row.partyId && !knownParty(row.partyId) && !refs.siteParties?.has(row.partyId)) err(`${what}: unknown party ${row.partyId}`);
+      if (row.partyId && row.kind !== 'party') err(`${what}: ${row.printedAs} is ${row.kind} but names a party`);
+    }
+    const held = (s.seats || []).reduce((n, row) => n + row.seats, 0) + (s.vacant || 0);
+    if (held !== s.total) err(`${what}: seats and vacancies add up to ${held}, not the total ${s.total}`);
+    if (!(s.citations || []).length) err(`${what}: no citation`);
+  }
   return errors;
 }
 
@@ -341,7 +373,7 @@ export async function schemaErrors(model, root = process.cwd()) {
   const { default: Ajv } = await import('ajv');
   const ajv = new Ajv({ allErrors: true, jsonPointers: true });
   const dir = path.join(root, FACT_PATHS.schemas);
-  for (const name of ['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours']) {
+  for (const name of ['citation', 'offices', 'tenures', 'party-events', 'affiliations', 'non-candidate-persons', 'honours', 'party-strength']) {
     ajv.addSchema(JSON.parse(readFileSync(path.join(dir, `${name}.schema.json`), 'utf8')), name);
   }
   /** @type {string[]} */
@@ -357,48 +389,13 @@ export async function schemaErrors(model, root = process.cwd()) {
   run('affiliations', model.affiliationsDoc, FACT_PATHS.affiliations);
   run('non-candidate-persons', model.nonCandidatesDoc, FACT_PATHS.nonCandidates);
   if (model.honoursDoc) run('honours', model.honoursDoc, FACT_PATHS.honours);
+  if (model.strengthDoc) run('party-strength', model.strengthDoc, FACT_PATHS.partyStrength);
   return errors;
 }
 
-/**
- * Folded as build-browse-indexes.mjs normalizeName folds the party-names.json keys.
- * @param {string | null | undefined} value
- */
-export function normalizeLabel(value) {
-  return String(value || '').replace(/\s+/g, ' ').trim().normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
-
-/**
- * party_registry.json id -> the Browse party slug (data/browse/parties.json), or null. Browse
- * keys parties by label, the registry by identity, and the two coincide for most parties
- * (uup, alliance, fianna-fail); otherwise the registry entity's name and aliases are looked up
- * in party-names.json (label -> slug), as a candidacy's label is.
- * @param {{ id: string, name?: string, shortName?: string | null, aliases?: (string | { string?: string } | null)[] }[]} registryEntities
- *   party_registry.json entities
- * @param {Record<string, string>} partyNames  party-names.json: folded label -> Browse slug
- * @param {Set<string>} browseSlugs
- * @returns {(id: string | null | undefined) => string | null}
- */
-export function browsePartySlugResolver(registryEntities, partyNames, browseSlugs) {
-  const byId = new Map(registryEntities.map((e) => [e.id, e]));
-  /** @type {Map<string, string | null>} */
-  const cache = new Map();
-  return (id) => {
-    if (!id) return null;
-    if (cache.has(id)) return /** @type {string | null} */ (cache.get(id));
-    let slug = browseSlugs.has(id) ? id : null;
-    const e = byId.get(id);
-    if (!slug && e) {
-      for (const label of [e.name, e.shortName, ...(e.aliases || []).map((a) => (typeof a === 'string' ? a : a?.string))]) {
-        const hit = partyNames[normalizeLabel(label)];
-        if (hit && browseSlugs.has(hit)) { slug = hit; break; }
-      }
-    }
-    cache.set(id, slug);
-    return slug;
-  };
-}
+// normalizeLabel and browsePartySlugResolver are pure, shared with the Elections app's party-strength
+// tables: packages/core/src/party-browse-slugs.mjs (w59-seats, 18 Dec 2026).
+export { browsePartySlugResolver, normalizeLabel } from '@civgraph/core/party-browse-slugs.mjs';
 
 /**
  * Lookups the Browse build uses: tenures by person and by office, events and leaders by party.

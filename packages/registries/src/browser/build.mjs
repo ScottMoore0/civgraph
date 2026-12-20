@@ -54,6 +54,9 @@
  *                        and the grouped entries, packages/map/src/election-groups.mjs
  *   election-context.json site/apps/elections (lib/seat-change.js, lib/body-story.js, the election and
  *                        contest pages): designations, governments, result volumes and leaflet links, at /pkg/
+ *   party-strength.json  site/apps/elections (lib/party-strength.js, the body and council pages): the checked
+ *                        states of the parties (data/elections/parties/party-strength.json, a facts file, with
+ *                        the registry labels of the parties it names), at /pkg/ (w59-seats, 18 Dec 2026)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -70,6 +73,8 @@ import { browserSourceKinds } from '../source-kinds.mjs';
 import { browserJurisdictions } from '../jurisdictions.mjs';
 import { browserProviders } from '../providers.mjs';
 import { browserElectionContext, browserSittingMembers } from '../election-context.mjs';
+import { browserPartyStrength } from '../party-strength.mjs';
+import { createPartyResolver } from '../party-resolver.mjs';
 
 /** @typedef {import('../statuses.mjs').StatusMachineFields} StatusMachineFields */
 
@@ -181,7 +186,14 @@ export function browserSlices(root = REPO_ROOT) {
     'sitting-members.json': browserSittingMembers(loadRegistry('election-context', { root })),
     // The laws that barred women from being elected, read by the elections API alone (view=elected-gender).
     'gender-statutes.json': /** @type {{ statutes: Array<{ electionKey: string, electionTitle?: string, notTitle?: string, before: string }> }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'facts', 'gender-rules.json'), 'utf8')))
-      .statutes.map(({ electionKey, electionTitle, notTitle, before }) => ({ electionKey, ...(electionTitle ? { electionTitle } : {}), ...(notTitle ? { notTitle } : {}), before }))
+      .statutes.map(({ electionKey, electionTitle, notTitle, before }) => ({ electionKey, ...(electionTitle ? { electionTitle } : {}), ...(notTitle ? { notTitle } : {}), before })),
+    // The checked states of the parties, shown on the Elections app's body and council pages (a facts
+    // file, read as gender-statutes.json is), with the labels each party's Browse page is found by.
+    'party-strength.json': browserPartyStrength(
+      JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party-strength.json'), 'utf8')),
+      /** @type {{ entities?: import('../party-strength.mjs').RegistryParty[] }} */ (JSON.parse(readFileSync(path.join(root, 'data', 'elections', 'parties', 'party_registry.json'), 'utf8'))).entities || [],
+      loadRegistry('jurisdictions', { root }).jurisdictions,
+      createPartyResolver(/** @type {import('../party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (parties))))
   };
 }
 
