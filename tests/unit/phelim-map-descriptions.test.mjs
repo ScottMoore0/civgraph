@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
 import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { withCredits } from '../../scripts/ingest/idb-phelim/source-credits.mjs';
 import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
 const rels = '<Relationships><Relationship Id="rId9" Type="hyperlink" Target="https://example.org/a?x=1&amp;y=2" TargetMode="External"/></Relationships>';
@@ -223,4 +224,15 @@ test('his note that a row needs no description is told from his other notes', ()
   assert.ok(isRedundantNote(' (Redundant category) '));
   assert.ok(!isRedundantNote('(To be written by Scott)'));
   assert.ok(!isRedundantNote('A redundant category of maps (see below).'));
+});
+
+test('a source number his document leaves empty takes the credit of his comment; one he has filled keeps his words', () => {
+  const credits = [{ map: 'a', n: '2', text: 'Paddy Matthews: Waterford wards', to: 'b' }, { map: 'gone', n: '1', text: 'x' }];
+  const maps = { a: { text: ['t'], sources: [{ items: [{ n: '1', text: 'one' }, { n: '3', text: 'three' }] }] } };
+  const out = withCredits(maps, credits);
+  assert.deepEqual(out.a.sources[0]?.items.map((i) => i.n), ['1', '2', '3']);
+  assert.deepEqual(out.a.sources[0]?.items[1], { n: '2', text: 'Paddy Matthews: Waterford wards', map: 'b' });
+  assert.equal(maps.a.sources[0]?.items.length, 2, 'the input is not changed');
+  assert.deepEqual(withCredits(out, [{ map: 'a', n: '2', text: 'other' }]), out);
+  assert.deepEqual(Object.keys(out), ['a']);
 });

@@ -5,7 +5,7 @@
  * map id, and the source lists under a row heading as its row's `sources` (owner, 10 Dec 2026:
  * "Yes, please proceed").
  *
- *   node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]
+ *   node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file.docx> [--write [--rows-only]] [--report <dir>]
  *
  * Without --write it only reports. --report writes the import's account into <dir>: what was taken,
  * what was left out and why (map-descriptions-import.json, and unmatched.tsv for the owner).
@@ -18,9 +18,14 @@
  * cannot place may be resolved by hand, with how, in data/intake/phelim-description-heading-matches.json.
  * That list is used only while its `apply` is true: until then (owner, 18 Dec 2026: the hand matches
  * wait for Phelim's confirmation by email) the headings it resolves are left out and listed as
- * awaiting confirmation. To switch them on, set `apply` to true and run the import again.
+ * awaiting confirmation, even where a map has since taken the heading's words as its name and the
+ * rules would now place it. To switch them on, set `apply` to true and run the import again.
  * The import replaces what an earlier run wrote (`maps`, rows' `sources`), so a later export of the
- * document re-imports cleanly.
+ * document re-imports cleanly. With --rows-only it writes the rows' texts and sources alone and
+ * leaves every map's text as it stands.
+ *
+ * A source number his document leaves empty and one of his comments answers is filled from
+ * data/intake/phelim-source-credits.json (source-credits.mjs).
  *
  * A row's own text (rows[id].text) is his text under the row heading, less the lines that only give a
  * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). Where his document says the row needs
@@ -34,6 +39,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRedundantNote, plain } from './descriptions-docx.mjs';
+import { withCredits } from './source-credits.mjs';
 import { closestMap, keepParagraph, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
@@ -50,11 +56,13 @@ const opt = (/** @type {string} */ name) => { const i = args.indexOf(name); retu
 const DOCX = opt('--docx');
 const REPORT = opt('--report');
 const WRITE = args.includes('--write');
-if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]'); process.exit(2); }
+const ROWS_ONLY = args.includes('--rows-only');
+if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx> [--write [--rows-only]] [--report <dir>]'); process.exit(2); }
 
 const ROOT = process.cwd();
 const DESCRIPTIONS = path.join(ROOT, 'data/catalogue/descriptions.json');
 const HAND = path.join(ROOT, 'data/intake/phelim-description-heading-matches.json');
+const CREDITS = path.join(ROOT, 'data/intake/phelim-source-credits.json');
 
 /**
  * The named files of a .docx (a zip), inflated.
@@ -219,7 +227,7 @@ for (const row of rows) {
     let rowId = series ? series.id : '';
     /** A match by hand while the hand list is not applied. @type {{ id: string, rowId: string, how: string } | null} */
     let awaiting = null;
-    if (!mm.id) {
+    if (!mm.id || !handApplied) {
       const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue);
       if (byHand.id && handApplied) { mm = byHand; rowId = byHand.rowId || rowId; }
       else if (byHand.id) awaiting = { id: byHand.id, rowId: byHand.rowId || rowId, how: byHand.how };
@@ -305,6 +313,7 @@ if (REPORT) {
 }
 
 if (WRITE) {
+  const { credits } = JSON.parse(readFileSync(CREDITS, 'utf8'));
   // `maps` after `rows`, in the document's order; the rows' sources replaced by this run's.
   /** @type {Record<string, unknown>} */
   const next = {};
@@ -328,7 +337,7 @@ if (WRITE) {
       // Rows his document describes that had no text on the site, in the document's order.
       for (const [id, text] of Object.entries(rowTexts)) if (!descriptions.rows[id]) r[id] = rowSources[id] ? { text, sources: rowSources[id] } : { text };
       next[k] = r;
-      next['maps'] = maps;
+      next['maps'] = withCredits(ROWS_ONLY ? descriptions.maps || {} : maps, credits);
       continue;
     }
     next[k] = v;

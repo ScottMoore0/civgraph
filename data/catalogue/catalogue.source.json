@@ -458,7 +458,6 @@
     "water-quality-water-bodies",
     "water-quality-water-monitoring-points",
     "water-quality-drinking-water-protected-areas",
-    "water-quality-wfd-status",
     "municipal-services-and-utilities-water-supply"
    ],
    "toBeAdded": []
@@ -2594,16 +2593,7 @@
     "local-authorities-1927",
     "local-authorities-1921"
    ],
-   "local": [
-    "dlr-administrative-area"
-   ],
-   "labels": {
-    "dlr-administrative-area": "Dún Laoghaire-Rathdown"
-   },
    "kind": "Boundary",
-   "localOf": {
-    "dlr-administrative-area": "local-authorities-2024"
-   },
    "current": [
     "local-authorities-2024"
    ]
@@ -3528,17 +3518,10 @@
    "variantOf": {
     "tailte-settlements-generalised-20m": "roi-settlements-ungeneralised"
    },
-   "local": [
-    "oda-map-00330-cityboundary"
-   ],
    "labels": {
-    "oda-map-00330-cityboundary": "Galway City boundary",
     "tailte-settlements-generalised-20m": "Generalised 20m",
     "roi-settlements-ungeneralised": "Census 2016",
     "roi-settlements-2011": "Census 2011"
-   },
-   "localOf": {
-    "oda-map-00330-cityboundary": "roi-settlements-ungeneralised"
    },
    "versionLabels": {
     "roi-settlements-ungeneralised": "Ungeneralised"
@@ -3864,7 +3847,6 @@
     "sa-2011",
     "soa-2011",
     "oa-2001",
-    "wards-2001",
     "census-grid-2021"
    ],
    "labels": {
@@ -3873,7 +3855,6 @@
     "oa-2001": "Census 2001 Output Areas",
     "sdz-2021": "Census 2021 Super Data Zones",
     "soa-2011": "Census 2011 Super Output Areas",
-    "wards-2001": "Census 2001",
     "census-grid-2021": "1km Grid Squares"
    },
    "units": {
@@ -3881,14 +3862,10 @@
     "sa-2011": "Small Areas",
     "oa-2001": "Output Areas",
     "sdz-2021": "Super Data Zones",
-    "soa-2011": "Super Output Areas",
-    "wards-2001": "Wards"
+    "soa-2011": "Super Output Areas"
    },
    "ownNames": true,
    "noCount": true,
-   "notes": {
-    "wards-2001": "In the 2001 Census NISRA used the 1993 wards as its larger census areas, the role Super Output Areas played in 2011 and Super Data Zones in 2021. Same map as Wards 1993."
-   },
    "undated": [
     "census-grid-2021"
    ]
@@ -4580,11 +4557,9 @@
    "members": [
     "wicklow-fire-stations",
     "dcc-fire-stations",
-    "dcc-dublin-fire-brigade-stations-dublin-region",
     "dcc-garda-station"
    ],
    "labels": {
-    "dcc-dublin-fire-brigade-stations-dublin-region": "Dublin Fire Brigade Stations",
     "dcc-garda-station": "Garda Station (Dublin City)",
     "wicklow-fire-stations": "Fire Stations (Wicklow)",
     "dcc-fire-stations": "Fire Stations (Dublin City)"
@@ -4705,8 +4680,7 @@
    "scope": "Northern Ireland",
    "arrangement": "editions",
    "members": [
-    "county-ed-1924-06-20",
-    "county-ed-1921-05-03"
+    "county-ed-1924-06-20"
    ],
    "toBeAdded": [
     "county-ed-1969-04-02",
@@ -4860,7 +4834,6 @@
     "dlr-bridges",
     "tailte-road-intersections",
     "tailte-road-interchanges",
-    "tailte-motorway-access-exit-points",
     "osni-open-data-50k-transport-text-labelling",
     "transport-lines-road-rail",
     "oda-map-00862-winter-service-plan-routes-roscommon"
@@ -4872,25 +4845,9 @@
     "dlr-bridges": "Bridges (Dún Laoghaire-Rathdown)",
     "tailte-road-intersections": "Intersections",
     "tailte-road-interchanges": "Interchanges",
-    "tailte-motorway-access-exit-points": "Motorway Access & Exit Points",
     "osni-open-data-50k-transport-text-labelling": "Road Names (OSNI 1:50,000)",
     "transport-lines-road-rail": "Roads and Railways (Northern Ireland)",
     "oda-map-00862-winter-service-plan-routes-roscommon": "Winter Service Plan (Roscommon)"
-   },
-   "kind": "Places",
-   "unitFromLabel": true
-  },
-  {
-   "id": "water-quality-wfd-status",
-   "name": "Water Framework Directive Status",
-   "subject": "water-quality",
-   "scope": "Northern Ireland",
-   "arrangement": "set",
-   "members": [
-    "niea-river-segments"
-   ],
-   "labels": {
-    "niea-river-segments": "River Segments"
    },
    "kind": "Places",
    "unitFromLabel": true
@@ -6223,7 +6180,6 @@
     "dlr-land-use-zoning",
     "dlr-specific-local-objectives-polygon",
     "dlr-boundary-plan-areas",
-    "dlr-cherrywood-adapted-planning-scheme",
     "dlr-strategic-land-reserve",
     "dlr-existing-conservation-areas",
     "dlr-protected-structures",
@@ -6236,7 +6192,6 @@
     "dlr-dlr-development-plan-2016-2022-zoning-objectives": "Land-use Zoning (2016–2022)",
     "dlr-specific-local-objectives-polygon": "Local Objectives (2022–2028)",
     "dlr-boundary-plan-areas": "Local Area Plans (2022–2028)",
-    "dlr-cherrywood-adapted-planning-scheme": "Cherrywood Planning Scheme (2022–2028)",
     "dlr-strategic-land-reserve": "Strategic Land Reserve (2022–2028)",
     "dlr-existing-conservation-areas": "Architectural Conservation Areas (2022–2028)",
     "dlr-development-plans": "Architectural Conservation Areas (2010–2016)",
@@ -6942,6 +6897,66 @@
   {
    "id": "roi-lea-cso-2022",
    "why": "Not signed off by the owner (8 Dec 2026): only the census statistics for LEAs in 2022 are drawn on it."
+  },
+  {
+   "id": "wards-2001",
+   "why": "Phelim Birch's comment of 30 Nov 2026, approved by the owner on 20 Dec 2026: the copy of the 1993 ward map can be removed from the 2001 census areas. This record draws the same file as wards-1993 (cloneOf).",
+   "to": "wards-1993"
+  },
+  {
+   "id": "oda-map-00330-cityboundary",
+   "why": "Phelim Birch's comment of 30 Nov 2026, approved by the owner on 20 Dec 2026: not a settlements map. It is one area, the boundary of Galway City Council, which the Administrative Counties map of 2019 has.",
+   "to": "local-authorities-2024"
+  },
+  {
+   "id": "county-ed-1921-05-03",
+   "why": "Phelim Birch's comment of 29 Nov 2026, approved by the owner on 20 Dec 2026: remove this map; the county electoral areas were reformed in 1919 and 1920, so it is not the map of 1921. Compared 20 Dec 2026: its 121 divisions are the six counties' 121 of county-ed-1911, name for name and within 2% of each area.",
+   "to": "county-ed-1911"
+  },
+  {
+   "id": "dlr-administrative-area",
+   "why": "Phelim Birch's comment of 26 Nov 2026, approved by the owner on 20 Dec 2026: one feature. It is the boundary of Dún Laoghaire-Rathdown, which the Administrative Counties map of 2019 has.",
+   "to": "local-authorities-2024"
+  },
+  {
+   "id": "dlr-cherrywood-adapted-planning-scheme",
+   "why": "Phelim Birch's comment of 1 Dec 2026, approved by the owner on 20 Dec 2026: one feature of Local Area Plans (2022–2028). Compared 20 Dec 2026: it is that map's area \"Boundary of Adopted Cherrywood Planning Scheme\" (265 ha), the same length and area.",
+   "to": "dlr-boundary-plan-areas"
+  },
+  {
+   "id": "dcc-dublin-fire-brigade-stations-dublin-region",
+   "why": "Phelim Birch's comment of 5 Dec 2026, approved by the owner on 20 Dec 2026: the same as Fire Stations (Dublin City). Compared 20 Dec 2026: the same 14 stations.",
+   "to": "dcc-fire-stations"
+  },
+  {
+   "id": "tailte-motorway-access-exit-points",
+   "why": "Phelim Birch's comment of 3 Dec 2026, approved by the owner on 20 Dec 2026: the same as the interchanges map with one point missing. Compared 20 Dec 2026: its 42 points are 42 of the 43 of tailte-road-interchanges, at the same places.",
+   "to": "tailte-road-interchanges"
+  },
+  {
+   "id": "niea-river-segments",
+   "why": "Phelim Birch's comment of 6 Dec 2026, approved by the owner on 20 Dec 2026: the same as the Northern Ireland rivers map. Compared 20 Dec 2026: the same 36,016 segments and the same total length (38,790 km) as rivers-2016.",
+   "to": "rivers-2016"
+  },
+  {
+   "id": "gsni-superficial-by-deposit",
+   "why": "Phelim Birch's comment of 2 Dec 2026, approved by the owner on 20 Dec 2026: remove the two parts, the same map with other label attributes. The whole map stays and draws from the first of them.",
+   "to": "gsni-superficial-geology-polygons-250k"
+  },
+  {
+   "id": "gsni-superficial-conventional",
+   "why": "Phelim Birch's comment of 2 Dec 2026, approved by the owner on 20 Dec 2026: remove the two parts, the same map with other label attributes. The whole map stays and draws from the first of them.",
+   "to": "gsni-superficial-geology-polygons-250k"
+  },
+  {
+   "id": "gsni-bedrock-by-formation",
+   "why": "Phelim Birch's comment of 2 Dec 2026, approved by the owner on 20 Dec 2026: remove the two parts, the same map with other label attributes. The whole map stays and draws from the first of them.",
+   "to": "gsni-bedrock-geology-polygons-250k"
+  },
+  {
+   "id": "gsni-bedrock-by-age",
+   "why": "Phelim Birch's comment of 2 Dec 2026, approved by the owner on 20 Dec 2026: remove the two parts, the same map with other label attributes. The whole map stays and draws from the first of them.",
+   "to": "gsni-bedrock-geology-polygons-250k"
   }
  ],
  "signedOff": [
@@ -7967,6 +7982,7 @@
   "trees-hedgerows-and-woodland-wicklow-county-council": "built-heritage-and-protected-structures-protected-structures--points",
   "water-quality-catchment-management-areas": "rivers-lakes-and-catchments-river-basins-group",
   "water-quality-river-water-quality--roi": "water-quality-river-water-quality",
-  "water-quality-water-monitoring-points--roi": "water-quality-water-monitoring-points"
+  "water-quality-water-monitoring-points--roi": "water-quality-water-monitoring-points",
+  "water-quality-wfd-status": "rivers-lakes-and-catchments-rivers-and-lakes"
  }
 }

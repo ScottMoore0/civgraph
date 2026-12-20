@@ -857,7 +857,7 @@
   },
   "development-plans-and-zoning-other-councils": {
    "text": [
-    "Boundaries relating to various administrative counties’ Development Plans."
+    "Boundaries relating to various administrative counties’ Development Plans. For point maps relating to CDPs, see Places -> Planning & Property -> County Development Plans (Other)."
    ],
    "links": []
   },
@@ -975,7 +975,25 @@
   },
   "planning-applications-and-registers-planning-registers--points": {
    "text": [
-    "Points representing plans in administrative counties’ planning registers."
+    "Environmental Impact Assessment locations in the Republic of Ireland."
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Department of Housing, Local Government and Heritage - data.gov.ie - EIA_Location_Point - Dataset",
+         "url": "https://data.gov.ie/dataset/eia_location_point"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
    ]
   },
   "roads-and-traffic-road-network": {
@@ -1159,7 +1177,25 @@
   },
   "built-heritage-and-protected-structures-topographic-sites": {
    "text": [
-    "A map of Irish topographic sites."
+    "Tailte Éireann describes a Site as “a large contiguous area encompassing multiple objects that are related in some way”."
+   ],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Tailte Éireann - data.gov.ie - High Value Dataset - Sites - Dataset",
+         "url": "https://data.gov.ie/dataset/high-value-dataset-sites1"
+        },
+        {
+         "text": ": no licence specified."
+        }
+       ]
+      }
+     ]
+    }
    ]
   },
   "development-plans-and-zoning-roscommon-county-development-plan--points": {
@@ -1209,7 +1245,7 @@
   },
   "built-heritage-and-protected-structures-protected-structures--points": {
    "text": [
-    "Protected structures designated as such in administrative counties’ Record of Protected Structures (RPS)."
+    "Point maps relating to various administrative counties’ Development Plans. For boundaries relating to CDPs, see Boundaries -> Planning & Property -> County Development Plans (Other)."
    ],
    "links": []
   },
@@ -1245,7 +1281,7 @@
   },
   "municipal-services-and-utilities-wifi4eu-access-points": {
    "text": [
-    "Various maps of Irish WiFi4EU access points and eligible entities."
+    "Various maps of Irish WiFi facilities."
    ]
   },
   "municipal-services-and-utilities-street-lighting": {
@@ -1310,7 +1346,7 @@
   },
   "nature-habitats-and-designated-sites-wetlands-survey": {
    "text": [
-    "Location data from a 2017 survey of the wetlands of Roscommon and Longford. For boundary data, see Boundaries -> Environment -> Wetlands (Roscommon)."
+    "Location data from a 2017 survey of the wetlands of Roscommon and Longford. For boundary data, see Boundaries -> Environment -> Designated Environmental Areas -> Wetland Sites (Roscommon)."
    ],
    "links": [
     {
@@ -1353,7 +1389,7 @@
   },
   "aerial-imagery-and-elevation-elevation-models": {
    "text": [
-    "Various maps of Irish elevation models."
+    "2D terrain maps of Ireland."
    ]
   },
   "ireland-3d-terrain": {
@@ -1387,19 +1423,39 @@
   },
   "energy-and-climate-energy-infrastructure--boundaries": {
    "text": [
-    "A map of Decarbonising Zones in Dún Laoghaire-Rathdown."
+    "A map of Dún Laoghaire-Rathdown’s Decarbonising Zone, described as a “chosen area where local authorities and communities work together to find local solutions to global problems”."
    ],
-   "links": []
+   "links": [],
+   "sources": [
+    {
+     "items": [
+      {
+       "n": "1",
+       "text": [
+        {
+         "text": "Dún Laoghaire-Rathdown County Council - ",
+         "url": "https://data.gov.ie/dataset/dlr-decarbonising-zone"
+        },
+        {
+         "text": "data.gov.ie",
+         "url": "http://data.gov.ie"
+        },
+        {
+         "text": " - Decarbonising Zone DLR - Dataset",
+         "url": "https://data.gov.ie/dataset/dlr-decarbonising-zone"
+        },
+        {
+         "text": ": Licensed under Creative Commons Attribution 4.0 International."
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "water-quality-water-monitoring-points": {
    "text": [
     "Various maps of Irish water monitoring points."
-   ],
-   "links": []
-  },
-  "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points": {
-   "text": [
-    "Maps of land in Ireland affected by theoretical flood events."
    ],
    "links": []
   },
@@ -1467,6 +1523,46 @@
    "text": [
     "Maps of grid tiles used by the Ordnance Survey of Northern Ireland."
    ]
+  },
+  "census-small-areas--ni": {
+   "text": [
+    "Statistical areas created for Northern Ireland censuses."
+   ]
+  },
+  "housing-and-regeneration-residential-land-availability": {
+   "text": [
+    "Residential land availability in Dún Laoghaire-Rathdown as of September 27th 2018."
+   ]
+  },
+  "housing-and-regeneration-unfinished-housing": {
+   "text": [
+    "A record of unfinished housing in Dún Laoghaire-Rathdown from a 2012 survey."
+   ]
+  },
+  "housing-and-regeneration-leaseholds": {
+   "text": [
+    "Leasehold title boundaries in the Republic of Ireland as of July 1st 2026."
+   ]
+  },
+  "housing-and-regeneration-building-groups": {
+   "text": [
+    "Building groups are “a terrace of Buildings that share a Distinctive Name”."
+   ]
+  },
+  "municipal-services-and-utilities-authorised-waste-sites": {
+   "text": [
+    "Annual records of waste tonnage accepted by authorised landfill sites in Northern Ireland."
+   ]
+  },
+  "geophysics-and-geochemical-survey-tellus-rural-soil": {
+   "text": [
+    "Various geochemical statistics in Northern Ireland."
+   ]
+  },
+  "historic-and-printed-maps-osni-historical-six-inch-maps": {
+   "text": [
+    "Historic 1:10,560 (six inch to one mile) maps created by the Ordnance Survey of Ireland. As of now, we only have maps of the six counties that later made up Northern Ireland."
+   ]
   }
  },
  "maps": {
@@ -1490,6 +1586,11 @@
          "text": ": used for Republic of Ireland counties. Licensed under Creative Commons Attribution 4.0 International."
         }
        ]
+      },
+      {
+       "n": "2",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Waterford boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -2249,6 +2350,11 @@
          "url": "https://www.irishstatutebook.ie/eli/1955/prv/1/enacted/en/print.html"
         }
        ]
+      },
+      {
+       "n": "4",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Cork/Waterford boundaries",
+       "map": "eds-1926"
       }
      ]
     }
@@ -2352,6 +2458,11 @@
          "text": " (1945 Geographia Plan of Dublin)"
         }
        ]
+      },
+      {
+       "n": "12",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Howth boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -2393,6 +2504,11 @@
        "n": "1",
        "text": "Administrative Counties (Republic of Ireland), 1944",
        "map": "local-authorities-1944"
+      },
+      {
+       "n": "2",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Waterford boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -2411,6 +2527,11 @@
        "n": "1",
        "text": "Administrative Counties (Republic of Ireland), 1942",
        "map": "local-authorities-1942"
+      },
+      {
+       "n": "2",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Howth boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -2530,6 +2651,11 @@
       {
        "n": "7",
        "text": "Townlands"
+      },
+      {
+       "n": "8",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Dublin boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -3244,6 +3370,10 @@
        "n": "13",
        "text": "Administrative Counties (Republic of Ireland), 1980",
        "map": "local-authorities-1980"
+      },
+      {
+       "n": "14",
+       "text": "Paddy Matthews: Galway boundaries"
       }
      ]
     }
@@ -3464,6 +3594,10 @@
          "text": " (1945 Geographia Plan of Dublin, 1958 Geographia Plan of Dublin)"
         }
        ]
+      },
+      {
+       "n": "6",
+       "text": "Paddy Matthews: Cork wards, Limerick wards and Dublin DEDs"
       }
      ]
     }
@@ -3487,6 +3621,10 @@
        "n": "2",
        "text": "Administrative Counties (Republic of Ireland), 1966",
        "map": "local-authorities-1966"
+      },
+      {
+       "n": "3",
+       "text": "Paddy Matthews: Waterford wards"
       }
      ]
     }
@@ -3687,6 +3825,11 @@
          "url": "https://www.irishstatutebook.ie/eli/1950/si/1/made/en/print"
         }
        ]
+      },
+      {
+       "n": "3",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: Limerick boundary",
+       "map": "eds-1926"
       }
      ]
     }
@@ -3857,6 +4000,11 @@
       {
        "n": "19",
        "text": "Minutes of Dublin City Council 1943, item 273"
+      },
+      {
+       "n": "20",
+       "text": "Paddy Matthews' Census 1926 DED/ward map: 1900 ward boundaries and the DEDs",
+       "map": "eds-1926"
       }
      ]
     }
@@ -3964,6 +4112,10 @@
       {
        "n": "2",
        "text": "Dublin Corporation Act 1900 (accessed on the Houses of the Oireachtas online public catalogue)"
+      },
+      {
+       "n": "3",
+       "text": "Paddy Matthews: Dublin DEDs"
       }
      ]
     }
