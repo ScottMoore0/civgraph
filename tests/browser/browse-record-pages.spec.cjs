@@ -150,7 +150,7 @@ test('the under-review note is lifted round by round: a passing round has none, 
 });
 
 test('the Licence page lists Irish Election Literature as an archive Civgraph links to, not a source of facts', async ({ page }) => {
-  await page.goto(`${BASE}/pages/about#licence`, { timeout: 120_000 });
+  await page.goto(`${BASE}/pages/about.html#licence`, { timeout: 120_000 });
   await expect(page.locator('#rights-linked-only')).toHaveText('Linked to, not a source of facts');
   const list = page.locator('#rights-linked-only ~ ul.sources-list').first();
   await expect(list).toContainText('Irish Election Literature');
@@ -194,7 +194,7 @@ test('on a phone the long sections start folded, the key one open; on a desktop 
         expect(await page.locator(`details#${folded?.id}`).evaluate((d) => d.open)).toBe(true);
       } else {
         // the desktop page is as the server wrote it: only the sections the template folds are closed
-        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords'], `${url} #${s.id}`).toContain(s.id);
+        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords', 'cite'], `${url} #${s.id}`).toContain(s.id);
       }
       await context.close();
     }
