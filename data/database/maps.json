@@ -3203,7 +3203,7 @@
         "color": "#FF6F00",
         "weight": 1
       },
-      "labelProperty": "ED_ENGLISH",
+      "labelProperty": "SA_PUB2022",
       "keywords": [
         "small areas",
         "census",
@@ -15997,7 +15997,7 @@
         "color": "#556B2F",
         "weight": 2
       },
-      "labelProperty": "Province",
+      "labelProperty": "NAME",
       "date": 2001,
       "variants": [],
       "references": [
@@ -30689,7 +30689,7 @@
         "weight": 1,
         "fillOpacity": 0.4
       },
-      "labelProperty": "mineral_type",
+      "labelProperty": "RESOURCE",
       "keywords": [
         "mineral",
         "coal",
@@ -31959,7 +31959,8 @@
         "palette": "wfd",
         "default": "#9e9e9e"
       },
-      "date": 2015
+      "date": 2015,
+      "labelProperty": "Stat_2015"
     },
     {
       "id": "wq-wfd-river-water-bodies",
@@ -31990,7 +31991,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/wfd-river-water-bodies-2nd-cycle1"
         }
       ],
-      "date": 2016
+      "date": 2016,
+      "labelProperty": "namespace"
     },
     {
       "id": "wq-wfd-monitoring-sites",
@@ -32025,7 +32027,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/wfd-river-and-lake-monitoring-sites-2nd-cycle1"
         }
       ],
-      "date": 2017
+      "date": 2017,
+      "labelProperty": "monitori_1"
     },
     {
       "id": "wq-lake-water-bodies",
@@ -32057,7 +32060,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/lake-water-bodies1"
         }
       ],
-      "date": 2016
+      "date": 2016,
+      "labelProperty": "namespace"
     },
     {
       "id": "wq-groundwater-bodies",
@@ -32089,7 +32093,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/northern-ireland-groundwater-bodies2"
         }
       ],
-      "date": 2016
+      "date": 2016,
+      "labelProperty": "NAME"
     },
     {
       "id": "wq-groundwater-dwpa",
@@ -32121,7 +32126,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/groundwater-drinking-water-protected-areas-dwpas1"
         }
       ],
-      "date": 2016
+      "date": 2016,
+      "labelProperty": "namespace"
     },
     {
       "id": "wq-surface-dwpa",
@@ -33192,7 +33198,8 @@
           "url": "https://admin.opendatani.gov.uk/dataset/agricultural-critical-risk-areas"
         }
       ],
-      "date": 2015
+      "date": 2015,
+      "labelProperty": "riskscore2"
     },
     {
       "id": "wq-network-contribution",
@@ -35868,7 +35875,7 @@
         "color": "#A6CEE3",
         "weight": 2
       },
-      "labelProperty": "Name",
+      "labelProperty": null,
       "keywords": [
         "geology-geophysics",
         "groundwater flooding — low probability (roi)"
@@ -35896,7 +35903,7 @@
         "color": "#5B9DC9",
         "weight": 2
       },
-      "labelProperty": "Name",
+      "labelProperty": null,
       "keywords": [
         "geology-geophysics",
         "groundwater flooding — medium probability (roi)"
@@ -35953,7 +35960,7 @@
         "color": "#3F8DB0",
         "weight": 2
       },
-      "labelProperty": "Scenario",
+      "labelProperty": null,
       "keywords": [
         "physical-geography",
         "nifm river flood extents — current scenario"
@@ -35992,7 +35999,7 @@
         "color": "#4F94B5",
         "weight": 2
       },
-      "labelProperty": "Scenario",
+      "labelProperty": null,
       "keywords": [
         "physical-geography",
         "national coastal flood extents 2021 — current scenario"
@@ -36032,7 +36039,7 @@
         "color": "#2D7A8F",
         "weight": 2
       },
-      "labelProperty": "Stn_No",
+      "labelProperty": "WATERBODY",
       "keywords": [
         "physical-geography",
         "fsu catchment boundaries — gauged 2025"
@@ -36946,7 +36953,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/northern-ireland-railways-nir-bridges"
         }
       ],
-      "labelProperty": "Shape",
+      "labelProperty": "Local_Name",
       "date": "2015-09-14"
     },
     {
@@ -37018,7 +37025,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/northern-ireland-railways-nir-signal-posts"
         }
       ],
-      "labelProperty": "Shape",
+      "labelProperty": null,
       "date": 2015
     },
     {
@@ -37060,7 +37067,7 @@
         }
       ],
       "date": "2021-02-01",
-      "labelProperty": "RefID",
+      "labelProperty": "SiteName",
       "bounds": [
         [
           54.0421879,
@@ -37109,7 +37116,7 @@
         }
       ],
       "date": "2017-01-01",
-      "labelProperty": "AuthRef1_31Dec2017"
+      "labelProperty": "tonnesforlandfill_2017"
     },
     {
       "id": "belfast-cycle-network",
@@ -37145,7 +37152,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/belfast-bicycle-network"
         }
       ],
-      "labelProperty": "Ref_No",
+      "labelProperty": "ROUTE",
       "date": 2017
     },
     {
@@ -37226,7 +37233,7 @@
         }
       ],
       "date": "2026-03-31",
-      "labelProperty": "dhr_number"
+      "labelProperty": "site_name"
     },
     {
       "id": "ni-industrial-heritage",
@@ -37298,7 +37305,7 @@
         }
       ],
       "date": "2026-03-31",
-      "labelProperty": "COUNTY"
+      "labelProperty": "EDITED_TYP"
     },
     {
       "id": "ni-mineral-prospecting-licences",
@@ -37336,7 +37343,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/mineral-prospecting-licences"
         }
       ],
-      "labelProperty": "Licence Number"
+      "labelProperty": "Licence Holder"
     },
     {
       "id": "ni-mining-leases",
@@ -37371,7 +37378,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/mining-leases"
         }
       ],
-      "labelProperty": "Lease Number"
+      "labelProperty": "Lease Holder"
     },
     {
       "id": "roi-national-planning-applications",
@@ -37417,7 +37424,7 @@
           "url": "https://data.gov.ie/dataset/national-planning-applications"
         }
       ],
-      "labelProperty": "Development Address",
+      "labelProperty": "ApplicationNumber",
       "bounds": [
         [
           51.4306495,
@@ -37463,7 +37470,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id",
+      "labelProperty": null,
       "date": "2013-12-31"
     },
     {
@@ -37498,7 +37505,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id"
+      "labelProperty": null
     },
     {
       "id": "tii-collision-rates-2014-2016",
@@ -37532,7 +37539,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Site_ID",
+      "labelProperty": "Threshold",
       "date": 2014,
       "dateEnd": 2016
     },
@@ -37568,7 +37575,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Site_ID",
+      "labelProperty": "Threshold",
       "date": 2011,
       "dateEnd": 2013
     },
@@ -37605,7 +37612,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Name",
+      "labelProperty": null,
       "date": 2016
     },
     {
@@ -37641,7 +37648,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Name",
+      "labelProperty": null,
       "date": 2016
     },
     {
@@ -37875,7 +37882,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "type_stands",
+      "labelProperty": "location_stand",
       "date": "2026-01-29"
     },
     {
@@ -37951,7 +37958,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "No.",
+      "labelProperty": "Street Name",
       "date": 2020
     },
     {
@@ -38072,7 +38079,7 @@
           "note": "Source - Dublin City Council, CC-BY 4.0"
         }
       ],
-      "labelProperty": "id",
+      "labelProperty": null,
       "date": 2026
     },
     {
@@ -38156,7 +38163,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Council:",
+      "labelProperty": "Artwork title:",
       "date": "2025-05"
     },
     {
@@ -38243,7 +38250,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Equipment",
+      "labelProperty": "Location N",
       "date": 2021
     },
     {
@@ -38282,7 +38289,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id",
+      "labelProperty": "description",
       "date": "2021-07"
     },
     {
@@ -38324,7 +38331,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id"
+      "labelProperty": null
     },
     {
       "id": "dcc-dublin-metropolitan-area-existing-protected-cycle-infrastructure-2025",
@@ -38486,7 +38493,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "DlCnstt",
+      "labelProperty": "Pllng_D",
       "date": "2019-05-31"
     },
     {
@@ -38604,7 +38611,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "StationID",
+      "labelProperty": "StaionName",
       "date": 2025
     },
     {
@@ -38943,7 +38950,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id",
+      "labelProperty": null,
       "date": "2012-06"
     },
     {
@@ -39198,7 +39205,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id",
+      "labelProperty": "Name",
       "date": "2021-07"
     },
     {
@@ -39277,7 +39284,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "RPS_ID",
+      "labelProperty": "DESCRIPTION",
       "date": 2022,
       "dateEnd": 2028
     },
@@ -39521,7 +39528,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Site Number",
+      "labelProperty": "Site Name",
       "date": 2025
     },
     {
@@ -39921,7 +39928,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Ref_No_"
+      "labelProperty": "Bridge_Nam"
     },
     {
       "id": "dlr-burial-grounds",
@@ -40075,7 +40082,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "CouncilID",
+      "labelProperty": "Address",
       "date": 2021
     },
     {
@@ -40116,7 +40123,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "TITLE"
+      "labelProperty": "DerelictSi"
     },
     {
       "id": "dlr-boundary-plan-areas",
@@ -40319,7 +40326,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Description"
+      "labelProperty": "Location"
     },
     {
       "id": "dlr-institutional-lands",
@@ -40398,7 +40405,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "ZoningObje",
+      "labelProperty": "ObjectiveD",
       "date": 2022,
       "dateEnd": 2028
     },
@@ -40479,7 +40486,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "HYPERLINK",
+      "labelProperty": "Location",
       "date": 2022,
       "dateEnd": 2028
     },
@@ -40519,7 +40526,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "RPS_NUMBER",
+      "labelProperty": "STRUCTURE_NAME",
       "date": 2022,
       "dateEnd": 2028
     },
@@ -40687,7 +40694,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "MAP_NUMBER",
+      "labelProperty": "OBJECTIVE_1",
       "date": 2022,
       "dateEnd": 2028
     },
@@ -40962,7 +40969,7 @@
           "url": "https://data.gov.ie/dataset/development-plans-dlr"
         }
       ],
-      "labelProperty": "OBJECTIVE",
+      "labelProperty": "DESCRIPTIO",
       "date": 2010,
       "dateEnd": 2016
     },
@@ -41087,7 +41094,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "DESC",
+      "labelProperty": "DESC_RESOL",
       "date": 2016,
       "dateEnd": 2022
     },
@@ -41128,7 +41135,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Shape",
+      "labelProperty": null,
       "date": "2021-04-19"
     },
     {
@@ -41500,7 +41507,7 @@
           "note": "Listed by Phelim Birch in his Local Electoral Areas spreadsheet (List tab, following census year 2022)."
         }
       ],
-      "labelProperty": "LE_ID",
+      "labelProperty": "ENGLISH",
       "date": "2019-04-16"
     },
     {
@@ -41616,7 +41623,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Identifier",
+      "labelProperty": "Location",
       "date": 2018
     },
     {
@@ -41693,7 +41700,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Name",
+      "labelProperty": "Title",
       "date": 2017
     },
     {
@@ -41737,7 +41744,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "ServiceProvider"
+      "labelProperty": "Location"
     },
     {
       "id": "dlr-public-toilets",
@@ -41814,7 +41821,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Name",
+      "labelProperty": "Title",
       "date": 2014
     },
     {
@@ -42010,7 +42017,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "TD_ID"
+      "labelProperty": "ENGLISH"
     },
     {
       "id": "dlr-tree-preservation-orders",
@@ -42202,7 +42209,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "id"
+      "labelProperty": "description"
     },
     {
       "id": "sdcc-bicycle-parking-stands",
@@ -42241,7 +42248,7 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "FID_1",
+      "labelProperty": "location",
       "date": "2022-12"
     },
     {
@@ -42633,7 +42640,7 @@
         }
       ],
       "date": 2008,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42684,7 +42691,7 @@
         }
       ],
       "date": 2011,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42735,7 +42742,7 @@
         }
       ],
       "date": 2012,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42786,7 +42793,7 @@
         }
       ],
       "date": 2013,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42837,7 +42844,7 @@
         }
       ],
       "date": 2014,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42888,7 +42895,7 @@
         }
       ],
       "date": 2015,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42939,7 +42946,7 @@
         }
       ],
       "date": 2016,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -42990,7 +42997,7 @@
         }
       ],
       "date": 2017,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43041,7 +43048,7 @@
         }
       ],
       "date": 2018,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43091,7 +43098,7 @@
         }
       ],
       "date": 2019,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43141,7 +43148,7 @@
         }
       ],
       "date": 2020,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43191,7 +43198,7 @@
         }
       ],
       "date": 2021,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43241,7 +43248,7 @@
         }
       ],
       "date": 2010,
-      "labelProperty": "INSTRUCTION_REFERENCE",
+      "labelProperty": "DEFECT_DETAIL",
       "chunked": true,
       "bounds": [
         [
@@ -43364,7 +43371,7 @@
         }
       ],
       "date": "2013-01-01",
-      "labelProperty": "AuthRef1_31Dec2013"
+      "labelProperty": "tonnesforlandfill_2013"
     },
     {
       "id": "niea-landfill-sites-2014",
@@ -43400,7 +43407,7 @@
         }
       ],
       "date": "2014-01-01",
-      "labelProperty": "AuthRef1_31Dec2014"
+      "labelProperty": "tonnesforlandfill_2014"
     },
     {
       "id": "niea-landfill-sites-2015",
@@ -43436,7 +43443,7 @@
         }
       ],
       "date": "2015-01-01",
-      "labelProperty": "AuthRef1_31Dec2015"
+      "labelProperty": "tonnesforlandfill_2015"
     },
     {
       "id": "niea-landfill-sites-2016",
@@ -43472,7 +43479,7 @@
         }
       ],
       "date": "2016-01-01",
-      "labelProperty": "AuthRef1_31Dec2016"
+      "labelProperty": "tonnesforlandfill_2016"
     },
     {
       "id": "niea-transitional-water-bodies",
@@ -43640,7 +43647,7 @@
           "url": "https://admin.opendatani.gov.uk/dataset/pedestrain-crossing"
         }
       ],
-      "labelProperty": "ITEM_TYPE_NAME"
+      "labelProperty": "SECTION_NAME"
     },
     {
       "id": "translink-metro-glider-routes",
@@ -49092,7 +49099,7 @@
           "url": "https://peatlands-geoportal-queensub.hub.arcgis.com/"
         }
       ],
-      "labelProperty": "Site_ID",
+      "labelProperty": "Descriptio",
       "licence": "Open Government Licence v3.0",
       "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
@@ -49192,7 +49199,7 @@
         "weight": 1,
         "fillOpacity": 0.45
       },
-      "labelProperty": "Code_18",
+      "labelProperty": "ID",
       "keywords": [
         "CORINE",
         "land cover",
@@ -49606,7 +49613,7 @@
       ],
       "licence": "OGL v3.0",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
-      "labelProperty": "WARD93_ID",
+      "labelProperty": "WARDS",
       "bounds": [
         [
           54.0228784,
@@ -50486,7 +50493,7 @@
       ],
       "licence": "OGL v3.0",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
-      "labelProperty": "namespace",
+      "labelProperty": "F2018_statu",
       "bounds": [
         [
           53.9592616,
@@ -50635,7 +50642,8 @@
           "url": "https://data.gov.ie/dataset/co-wicklow-polling-stations",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Station_Na"
     },
     {
       "id": "co-wicklow-protected-structures",
@@ -50661,7 +50669,7 @@
       ],
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
-      "labelProperty": "Townland",
+      "labelProperty": "Building_Address",
       "bounds": [
         [
           52.7085653,
@@ -50809,7 +50817,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2019-03-01"
+      "date": "2019-03-01",
+      "labelProperty": "BUILDING_N"
     },
     {
       "id": "greater-dublin-area-cycle-infrastructure-nta",
@@ -50836,7 +50845,7 @@
       ],
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
-      "labelProperty": "shareduse",
+      "labelProperty": "classifica",
       "bounds": [
         [
           53.1023406,
@@ -50940,7 +50949,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "ObjectiveID"
     },
     {
       "id": "cork-city-parks",
@@ -51017,7 +51027,8 @@
           "note": "Recommended the 40 Dáil constituencies enacted by the Electoral (Amendment) (Dáil Constituencies) Act 2013 and first used at the February 2016 general election; dated June 2012. Copy held by Civgraph: https://data.civgraph.net/data/sources/ie-boundary-committee-reports/2012-constituency/Constituency_Commission_Report_2012.pdf"
         }
       ],
-      "date": "2013-03-20"
+      "date": "2013-03-20",
+      "labelProperty": "NAME"
     },
     {
       "id": "oda-map-00093-boundaries",
@@ -51046,7 +51057,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2017
+      "date": 2017,
+      "labelProperty": "SiteName"
     },
     {
       "id": "oda-map-00115-planning-application-boundaries-roscommon",
@@ -51077,7 +51089,8 @@
           "url": "https://data.gov.ie/dataset/planning-application-boundaries-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "ApplicationNumber"
     },
     {
       "id": "oda-map-00118-planning-exemptions-local-authorities",
@@ -51165,7 +51178,8 @@
           "url": "https://data.gov.ie/dataset/polling-stations-for-general-election-2024_fcc",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "POLLING_STATION"
     },
     {
       "id": "oda-map-00121-polling-stations-presidential-election-2025-fcc",
@@ -51193,7 +51207,8 @@
           "url": "https://data.gov.ie/dataset/polling-stations-presidential-election-2025_fcc",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "POLLING_STATION"
     },
     {
       "id": "oda-map-00125-settlement-boundaries-roscommon-cdp-2022-2028",
@@ -51223,7 +51238,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Settlement"
     },
     {
       "id": "oda-map-00140-electoral-areas-roscommon",
@@ -51262,7 +51278,8 @@
           "note": "Listed by Phelim Birch in his Local Electoral Areas spreadsheet (List tab, following census year 2016)."
         }
       ],
-      "date": "2014-01-31"
+      "date": "2014-01-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00150-co-wicklow-polling-districts",
@@ -51291,7 +51308,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2019
+      "date": 2019,
+      "labelProperty": "Poll_Dist_Name"
     },
     {
       "id": "oda-map-00152-galway-county-council-polling-stations",
@@ -51320,7 +51338,8 @@
           "url": "https://data.gov.ie/dataset/galway-county-council-polling-stations1",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00153-local-election-areas",
@@ -51354,7 +51373,8 @@
           "note": "Listed by Phelim Birch in his Local Electoral Areas spreadsheet (List tab, following census year 2022)."
         }
       ],
-      "date": "2019-04-16"
+      "date": "2019-04-16",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00154-local-election-results-2014-roscommon",
@@ -51439,7 +51459,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2014
+      "date": 2014,
+      "labelProperty": "Polling_District"
     },
     {
       "id": "oda-map-00157-polling-districts-2019-sdcc",
@@ -51468,7 +51489,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2019
+      "date": 2019,
+      "labelProperty": "TextString"
     },
     {
       "id": "oda-map-00158-polling-station-locations-2024-sdcc",
@@ -51496,7 +51518,8 @@
           "url": "https://data.gov.ie/dataset/polling-station-locations-2024-sdcc2",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "PollingStationName"
     },
     {
       "id": "oda-map-00159-polling-stations-roscommon",
@@ -51525,7 +51548,8 @@
           "url": "https://data.gov.ie/dataset/polling-stations-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Station_Name"
     },
     {
       "id": "oda-map-00205-4dublin-pipeline-all",
@@ -51553,7 +51577,8 @@
           "url": "https://data.gov.ie/dataset/4dublin_pipeline_all",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Tier"
     },
     {
       "id": "oda-map-00221-eia-location-point",
@@ -51584,7 +51609,8 @@
           "url": "https://data.gov.ie/dataset/eia_location_point",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Applicant_name"
     },
     {
       "id": "oda-map-00224-gzt-current-plan",
@@ -51612,7 +51638,8 @@
           "url": "https://data.gov.ie/dataset/gzt-current-plan1",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "ZONE_DESC"
     },
     {
       "id": "oda-map-00300-planning-application-points-roscommon",
@@ -51643,7 +51670,8 @@
           "url": "https://data.gov.ie/dataset/planning-application-points-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Description"
     },
     {
       "id": "oda-map-00302-planning-register",
@@ -51674,7 +51702,8 @@
           "url": "https://data.gov.ie/dataset/planning_register",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "REF"
     },
     {
       "id": "oda-map-00303-westmeath-planning-applications",
@@ -51705,7 +51734,8 @@
           "url": "https://data.gov.ie/dataset/westmeath-planning-applications",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "DevDescription"
     },
     {
       "id": "oda-map-00330-cityboundary",
@@ -51733,7 +51763,8 @@
           "url": "https://data.gov.ie/dataset/cityboundary",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "DESC0"
     },
     {
       "id": "oda-map-00343-galway-city-electoral-divisions",
@@ -51762,7 +51793,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2019-05-31"
+      "date": "2019-05-31",
+      "labelProperty": "ED_NAME"
     },
     {
       "id": "oda-map-00358-galway-city-polling-districts-opendata",
@@ -51791,7 +51823,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2021
+      "date": 2021,
+      "labelProperty": "Enum_Area"
     },
     {
       "id": "oda-map-00370-angling-stands-roscommon",
@@ -51820,7 +51853,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired",
@@ -51850,7 +51884,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00377-architectural-conservation-areas-roscommon-cdp-2022-2028",
@@ -51880,7 +51915,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00383-areas-suitable-for-windfarm-development-roscommon-cdp-2022-2028",
@@ -51910,7 +51946,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Suitability"
     },
     {
       "id": "oda-map-00384-areas-under-urban-influence-roscommon-cdp-2022-2028",
@@ -51940,7 +51977,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "ED_NAME"
     },
     {
       "id": "oda-map-00387-arts-facilities-roscommon",
@@ -51968,7 +52006,8 @@
           "url": "https://data.gov.ie/dataset/arts-facilities-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00394-average-wind-speeds-roscommon-cdp-2014-2020-expired",
@@ -52028,7 +52067,8 @@
         }
       ],
       "date": 2012,
-      "dateEnd": 2018
+      "dateEnd": 2018,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00399-ballaghaderreen-lap-2017-2023-expired-roscommon",
@@ -52058,7 +52098,8 @@
         }
       ],
       "date": 2017,
-      "dateEnd": 2023
+      "dateEnd": 2023,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00415-bicycle-warning-signs-fcc",
@@ -52086,7 +52127,8 @@
           "url": "https://data.gov.ie/dataset/bicycle-warning-signs_fcc",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "name"
     },
     {
       "id": "oda-map-00421-boyle-lap-2012-2018-expired-roscommon",
@@ -52116,7 +52158,8 @@
         }
       ],
       "date": 2012,
-      "dateEnd": 2018
+      "dateEnd": 2018,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00422-boyle-lap-2015-2021-roscommon",
@@ -52146,7 +52189,8 @@
         }
       ],
       "date": 2015,
-      "dateEnd": 2021
+      "dateEnd": 2021,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00438-car-parking-locations-roscommon",
@@ -52175,7 +52219,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00439-castlerea-lap-2012-2018-expired-roscommon",
@@ -52205,7 +52250,8 @@
         }
       ],
       "date": 2012,
-      "dateEnd": 2018
+      "dateEnd": 2018,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00440-castlerea-lap-2016-2022-expired-roscommon",
@@ -52235,7 +52281,8 @@
         }
       ],
       "date": 2016,
-      "dateEnd": 2022
+      "dateEnd": 2022,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00451-certificate-of-registration-locations-sdcc",
@@ -52294,7 +52341,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2023-05-16"
+      "date": "2023-05-16",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00469-cootehall-lap-2009-2015-expired-roscommon",
@@ -52324,7 +52372,8 @@
         }
       ],
       "date": 2009,
-      "dateEnd": 2015
+      "dateEnd": 2015,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00471-core-retail-areas-roscommon-cdp-2022-2028",
@@ -52354,7 +52403,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Settlement"
     },
     {
       "id": "oda-map-00472-cortober-lap-2014-2020-expired-roscommon",
@@ -52384,7 +52434,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00475-county-council-offices-roscommon",
@@ -52413,7 +52464,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-06-02"
+      "date": "2021-06-02",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00497-cycleways-sdcc",
@@ -52442,7 +52494,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2022-01-27"
+      "date": "2022-01-27",
+      "labelProperty": "RefName"
     },
     {
       "id": "oda-map-00553-elphin-lap-2014-2020-expired-roscommon",
@@ -52472,7 +52525,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00571-fossit-3-town",
@@ -52500,7 +52554,8 @@
           "url": "https://data.gov.ie/dataset/fossit-3-town1",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "ID"
     },
     {
       "id": "oda-map-00583-geological-sites-audit-2012-roscommon",
@@ -52528,7 +52583,8 @@
           "url": "https://data.gov.ie/dataset/geological-sites-audit-2012-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Site_name"
     },
     {
       "id": "oda-map-00589-hedgerows",
@@ -52557,7 +52613,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2026-02-05"
+      "date": "2026-02-05",
+      "labelProperty": "Hedgerows"
     },
     {
       "id": "oda-map-00591-hodson-bay-lap-2014-2020-expired-roscommon",
@@ -52587,7 +52644,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00610-land-use-zoning-roscommon-cdp-2022-2028",
@@ -52617,7 +52675,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Zoning"
     },
     {
       "id": "oda-map-00612-landscape-character-areas-roscommon-cdp-2014-2020-expired",
@@ -52673,7 +52732,8 @@
           "url": "https://data.gov.ie/dataset/landscape-character-areas-roscommon-cdp-2022-20281",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired",
@@ -52701,7 +52761,8 @@
           "url": "https://data.gov.ie/dataset/landscape-character-types-roscommon-cdp-2014-2020-expired1",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Char_type"
     },
     {
       "id": "oda-map-00620-libraries-roscommon",
@@ -52730,7 +52791,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-06-01"
+      "date": "2021-06-01",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00625-locations",
@@ -52759,7 +52821,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2017
+      "date": 2017,
+      "labelProperty": "SiteName"
     },
     {
       "id": "oda-map-00627-lough-key-lap-2015-2021-expired-roscommon",
@@ -52789,7 +52852,8 @@
         }
       ],
       "date": 2015,
-      "dateEnd": 2021
+      "dateEnd": 2021,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00634-monksland-bellanamullia-lap-2010-2016-expired-roscommon",
@@ -52819,7 +52883,8 @@
         }
       ],
       "date": 2010,
-      "dateEnd": 2016
+      "dateEnd": 2016,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00635-monksland-bellanamullia-lap-2016-2022-roscommon",
@@ -52849,7 +52914,8 @@
         }
       ],
       "date": 2016,
-      "dateEnd": 2022
+      "dateEnd": 2022,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00639-municipal-district",
@@ -52888,7 +52954,8 @@
           "note": "Map of the Westmeath local electoral areas and municipal districts recommended by Committee No. 1 (archived copy of boundarycommittee.ie/Maps/Westmeath LEA Report Map 2018.pdf); published with the report, Jul 2018. The original host is gone; Civgraph's copy of the archived file (https://www.boundarycommittee.ie/Maps/Westmeath%20LEA%20Report%20Map%202018.pdf)."
         }
       ],
-      "date": "2019-04-16"
+      "date": "2019-04-16",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00647-operational-areas-roscommon",
@@ -52916,7 +52983,8 @@
           "url": "https://data.gov.ie/dataset/operational-areas-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00649-other-community-facilities",
@@ -52945,7 +53013,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00661-playgrounds-roscommon",
@@ -52974,7 +53043,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00687-public-moorings-and-piers-roscommon",
@@ -53003,7 +53073,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00689-public-slipways-roscommon",
@@ -53032,7 +53103,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00694-record-of-protected-structures-roscommon-cdp-2014-2020-expired",
@@ -53062,7 +53134,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "NAME"
     },
     {
       "id": "oda-map-00695-record-of-protected-structures-roscommon-cdp-2022-2028",
@@ -53092,7 +53165,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "NAME"
     },
     {
       "id": "oda-map-00698-recycle-bring-banks-roscommon",
@@ -53121,7 +53195,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2022-02-09"
+      "date": "2022-02-09",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00704-roosky-lap-2009-2015-expired-roscommon",
@@ -53151,7 +53226,8 @@
         }
       ],
       "date": 2009,
-      "dateEnd": 2015
+      "dateEnd": 2015,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00705-roscommon-community-parks",
@@ -53180,7 +53256,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00707-roscommon-lap-2008-2014-expired-roscommon",
@@ -53210,7 +53287,8 @@
         }
       ],
       "date": 2008,
-      "dateEnd": 2014
+      "dateEnd": 2014,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00708-roscommon-lap-2014-2020-expired-roscommon",
@@ -53240,7 +53318,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "ZONE_ORIG"
     },
     {
       "id": "oda-map-00709-roscommon-public-parks",
@@ -53269,7 +53348,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00732-scenic-routes-roscommon-cdp-2014-2020",
@@ -53299,7 +53379,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00733-scenic-routes-roscommon-cdp-2022-2028",
@@ -53329,7 +53410,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00734-scenic-views-roscommon-cdp-2014-2020",
@@ -53359,7 +53441,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00735-scenic-views-roscommon-cdp-2022-2028",
@@ -53389,7 +53472,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00736-scenic-views-extents-roscommon-cdp-2022-2028",
@@ -53419,7 +53503,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00741-settlement-flood-zones-roscommon-cdp-2022-2028",
@@ -53447,7 +53532,8 @@
           "url": "https://data.gov.ie/dataset/settlement-flood-zones-roscommon-cdp-2022-20281",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Settlement"
     },
     {
       "id": "oda-map-00755-sports-facilities-roscommon",
@@ -53476,7 +53562,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2021-05-31"
+      "date": "2021-05-31",
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00786-thatch-building-survey-roscommon",
@@ -53505,7 +53592,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2009-10"
+      "date": "2009-10",
+      "labelProperty": "Address"
     },
     {
       "id": "oda-map-00791-tourism-attractions-roscommon",
@@ -53533,7 +53621,8 @@
           "url": "https://data.gov.ie/dataset/tourism-attractions-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00792-town-core-residential-opportunity-sites-roscommon-cdp-2022-2028",
@@ -53563,7 +53652,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "Settlement"
     },
     {
       "id": "oda-map-00808-treelines",
@@ -53591,7 +53681,8 @@
           "url": "https://data.gov.ie/dataset/treelines1",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Treelines"
     },
     {
       "id": "oda-map-00822-water-district-areas-roscommon",
@@ -53619,7 +53710,8 @@
           "url": "https://data.gov.ie/dataset/water-district-areas-roscommon",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Water_District"
     },
     {
       "id": "oda-map-00829-westmeath-county-council-libraries",
@@ -53647,7 +53739,8 @@
           "url": "https://data.gov.ie/dataset/westmeath-county-council-libraries",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "labelProperty": "Name"
     },
     {
       "id": "oda-map-00859-wildlife-corridors",
@@ -53676,7 +53769,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": "2026-02-05"
+      "date": "2026-02-05",
+      "labelProperty": "Corridors"
     },
     {
       "id": "oda-map-00860-wind-energy-development-potential-roscommon-cdp-2014-2020-expire",
@@ -53706,7 +53800,8 @@
         }
       ],
       "date": 2014,
-      "dateEnd": 2020
+      "dateEnd": 2020,
+      "labelProperty": "Suitability"
     },
     {
       "id": "oda-map-00862-winter-service-plan-routes-roscommon",
@@ -53735,7 +53830,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "date": 2026
+      "date": 2026,
+      "labelProperty": "Road_Number"
     },
     {
       "id": "oda-map-00913-covid-19-hse-daily-booster-vaccination-figures",
@@ -53821,7 +53917,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "ACA_location"
     },
     {
       "id": "oda-map-01068-cork-city-zoning-development-plan-2022-2028",
@@ -53851,7 +53948,8 @@
         }
       ],
       "date": 2022,
-      "dateEnd": 2028
+      "dateEnd": 2028,
+      "labelProperty": "ZoneOrig_1"
     },
     {
       "id": "eds-leinster-1946",
@@ -54853,7 +54951,7 @@
         "planning",
         "area"
       ],
-      "labelProperty": "GPA_NAME",
+      "labelProperty": "GPA_NAME_E",
       "references": [
         {
           "label": "data.gov.ie — Gaeltacht Language Planning Area Boundaries Generalised 20m — Tailte Éireann",
@@ -56320,7 +56418,8 @@
           "label": "GeoJSON",
           "file": "https://data-osi.opendata.arcgis.com/api/download/v1/items/623241dd5acd4502b58972ef634fa324/geojson?layers=2"
         }
-      ]
+      ],
+      "labelProperty": "GUID"
     },
     {
       "id": "tailte-hvd-building-groups",
@@ -56568,7 +56667,7 @@
         "parcels",
         "leasehold"
       ],
-      "labelProperty": "COUNTY_NAM",
+      "labelProperty": "SP_ID",
       "references": [
         {
           "label": "data.gov.ie — Cadastral Parcels Leasehold — Tailte Éireann HVD",
@@ -61881,7 +61980,8 @@
         "republic of ireland",
         "historic"
       ],
-      "date": "1921-05-03"
+      "date": "1921-05-03",
+      "labelProperty": "ENGLISH"
     },
     {
       "id": "local-authorities-1927",
@@ -61910,7 +62010,8 @@
         "republic of ireland",
         "historic"
       ],
-      "date": "1927-10-25"
+      "date": "1927-10-25",
+      "labelProperty": "ENGLISH"
     },
     {
       "id": "pobal-hp-2022-ed",
