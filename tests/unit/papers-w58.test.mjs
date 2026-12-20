@@ -45,15 +45,16 @@ test('W58P-02 County Sligo 1835 has 804 electors; the borough keeps its 694', ()
 test('W58P-03 a proved number of voters moves from the electorate to the total poll; Thorne\'s figures stay', () => {
   const records = inBatch('w58-voters-not-electors-2026-12-17');
   assert.equal(records.length, 26);
-  const moved = records.filter((r) => set(r, POLL) !== undefined);
+  const moved = records.filter((r) => set(r, POLL) !== undefined && !(r.alsoBatches || []).includes('w59-papers-owner-2026-12-18'));
   assert.equal(moved.length, 19);
   for (const r of moved) assert.equal(set(r, ELECTORATE), '');
   assert.equal(set(fix('1826-06-07/cavan'), POLL), '4706');
   assert.equal(set(fix('1831-04-28/newry'), POLL), '554');
-  // Cleared: no electorate and no poll.
+  // Cleared: no electorate and no poll. Dublin University 1830 has its 79 voters as the poll since the owner's yes of
+  // 18 Dec 2026 to North's 16 votes (w59-papers round 2; papers-w59.test.mjs W59P-05); its electorate stays cleared.
   for (const c of ['1826-06-07/county-galway', '1830-07-29/dublin-university', '1830-12-04/youghal']) {
     assert.equal(set(fix(c), ELECTORATE), '');
-    assert.equal(set(fix(c), POLL), undefined);
+    assert.equal(set(fix(c), POLL), c === '1830-07-29/dublin-university' ? '79' : undefined);
   }
   assert.equal(set(fix('1831-04-28/kilkenny-city'), 'electorateSource'), 'Estimated number qualified to vote, 1831 (History of Parliament)');
   for (const c of ['1802-07-05/county-mayo', '1818-06-17/county-cork', '1831-04-28/kinsale', '1831-04-28/coleraine']) assert.equal(fix(c), undefined, c);

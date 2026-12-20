@@ -90,7 +90,11 @@
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
     "w58-voters-not-electors-2026-12-17": "Contests of 1818-1831 whose electorate was the History of Parliament's \"number of voters\". In the 1820-1832 volume (D. R. Fisher, 2009) that heading is the number who polled, set apart from the \"estimated number qualified to vote\"; the return of 1829 (H.C. 1829 (208)) prints the same figures as the freeholders or electors who polled at seven of these contests. Where the figure is proved to be the number who voted at that contest (the return, or Fisher's \"number of voters\" for that year with the votes adding to it), it is moved from the electorate to the total poll; where it is that number for another contest, or the votes held do not add to it, the electorate is cleared and no poll is shown; where Fisher prints it as the number qualified to vote, it stays the electorate under his heading. The figures taken from the 1790-1820 volume (R. G. Thorne, 1986), which uses \"number of voters\" for the electors, are left as they are. Owner approval of 17 Dec 2026 (stream w58-papers).",
     "w58-persons-polled-2026-12-17": "The number of people who voted at Irish contests of 1806-1829 (the return of 1829, H.C. 1829 (208), xxii, 1) and at the general election of January 1835 (the return of 1836, H.C. 1836 (227), xliii, 469), shown as the total poll, read from the page images. A figure is added only where it fits the votes Civgraph holds: in a one-seat contest at least the votes cast, in a two-seat one between half the votes and all of them. Left out, and listed in the stream report: figures the return prints as a sum of votes, the Limerick tables of 1817 and 1818 that disagree with each other, Cork city 1826 (printed 1,998, its classes 1,989), and contests where the figure does not fit the votes or electorate held. Owner approval of 17 Dec 2026 (stream w58-papers).",
-    "w58-return-1829-votes-2026-12-17": "Candidates' votes that the return of contested elections since 1805 (H.C. 1829 (208), xxii, 1) prints differently from Civgraph, read from the page images. Civgraph's figures (Walker, the History of Parliament) are kept; the return's are given in a source note with its page, since the return has misprints of its own. Owner approval of 17 Dec 2026 (stream w58-papers)."
+    "w58-return-1829-votes-2026-12-17": "Candidates' votes that the return of contested elections since 1805 (H.C. 1829 (208), xxii, 1) prints differently from Civgraph, read from the page images. Civgraph's figures (Walker, the History of Parliament) are kept; the return's are given in a source note with its page, since the return has misprints of its own. Owner approval of 17 Dec 2026 (stream w58-papers).",
+    "w59-stooks-smith-2026-12-18": "Figures of 1826-1841 where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and a second independent source agree against the figure shown: the electorates of six seats at the general election of 1841 (Walker's Parliamentary Election Results in Ireland 1801-1922 prints the same), and the number of people who voted at Cork city in December 1826, Galway in 1832 and Dungarvan in May 1835 (the returns of 1829 and 1836 print the same). Read by eye from the 1842 edition and Walker's printed pages. Owner brief of 18 Dec 2026 (stream w59-papers); standing approval for facts two independent sources agree on.",
+    "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers).",
+    "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
+    "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers)."
   },
   "records": [
     {
@@ -289462,6 +289466,19 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Morgan_O'Connell",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 229",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
         }
       ],
       "operations": [
@@ -289471,9 +289488,23 @@
           "set": {
             "sourcePersonId": "wikipedia:Morgan John O'Connell"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1401"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 229)"
         }
       ],
-      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40."
+      "internalNote": "The Morgan O'Connell returned for Kerry is Morgan John O'Connell (1811-1875), MP for County Kerry from 1835 to 1852 (Wikipedia), not his cousin Morgan O'Connell (1804-1885), MP for Meath 1832-40.",
+      "alsoBatches": [
+        "w59-stooks-smith-2026-12-18"
+      ],
+      "reason": "The electorate was shown as 1,523 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 229) both print 1,401 electors for this election."
     },
     {
       "batch": "person-identity-splits-2026-11-02",
@@ -302776,9 +302807,16 @@
           "publisher": "Wikipedia",
           "url": null,
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 239",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
         }
       ],
-      "reason": "Gregory Cuffe Martin (20 votes) was not elected; Sligo's one seat went to John Martin (213). The record marked more candidates elected than there were seats.",
+      "reason": "Gregory Cuffe Martin (20 votes) was not elected; Sligo's one seat went to John Martin (213). The record marked more candidates elected than there were seats. 397 people voted: Stooks Smith's Register (p. 239) prints 397 voted, and in this one-seat contest the votes shown add to 397.",
       "category": "arithmetic",
       "operations": [
         {
@@ -302787,7 +302825,15 @@
           "set": {
             "Status": "Not elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "397"
         }
+      ],
+      "alsoBatches": [
+        "w59-stooks-smith-voted-2026-12-18"
       ]
     },
     {
@@ -302878,9 +302924,16 @@
           "publisher": "Wikipedia",
           "url": null,
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 235",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
         }
       ],
-      "reason": "John Denis Browne (305) lost the 1836 by-election to Robert Dillon Browne; one seat was filled. The record marked more candidates elected than there were seats.",
+      "reason": "John Denis Browne (305) lost the 1836 by-election to Robert Dillon Browne; one seat was filled. The record marked more candidates elected than there were seats. 904 people voted: Stooks Smith's Register (p. 235) prints 904 voted, and in this one-seat contest the votes shown add to 904.",
       "category": "arithmetic",
       "operations": [
         {
@@ -302889,7 +302942,15 @@
           "set": {
             "Status": "Not elected"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "904"
         }
+      ],
+      "alsoBatches": [
+        "w59-stooks-smith-voted-2026-12-18"
       ]
     },
     {
@@ -451612,8 +451673,26 @@
           "op": "set",
           "path": "electorateNote",
           "value": "The History of Parliament gives 96 as the full number of electors"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "80"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w59-stooks-smith-voted-2026-12-18"
+      ],
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 225",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "80 people voted: Stooks Smith's Register (p. 225) prints 80 voted, and in this one-seat contest the votes shown add to 80."
     },
     {
       "batch": "w48-freeholders-1831-2026-12-07",
@@ -459765,12 +459844,12 @@
       },
       "additionalSources": [
         {
-          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 76",
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 60",
           "publisher": "Royal Irish Academy",
           "kind": "academic"
         }
       ],
-      "reason": "The electorate was shown as 694, which is the figure printed for the borough of Sligo on the same page of the return; the county's is 804, which Walker's volume also gives (p. 76).",
+      "reason": "The electorate was shown as 694, which is the figure printed for the borough of Sligo on the same page of the return; the county's is 804, which Walker's volume also gives (p. 60).",
       "category": "electorate",
       "operations": [
         {
@@ -459781,8 +459860,11 @@
         {
           "op": "set",
           "path": "electorateSource",
-          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 8; the same in Walker, p. 76)"
+          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 8; the same in Walker, p. 60)"
         }
+      ],
+      "alsoBatches": [
+        "w59-papers-doubts-2026-12-18"
       ]
     },
     {
@@ -460264,7 +460346,7 @@
         "kind": "academic",
         "accessed": "2026-10-01"
       },
-      "reason": "The 79 shown before as the electorate is the History of Parliament's number of voters in 1830, which counts John Henry North's votes as 16 where Walker, whose figure is shown, prints 13; it is not the electorate (the History of Parliament gives 96 qualified to vote), and it is not shown as the total poll.",
+      "reason": "The 79 shown before as the electorate is the History of Parliament's number of voters in 1830; it is not the electorate (the History of Parliament gives 96 qualified to vote). John Henry North's votes were shown as 13, Walker's figure (p. 42). Stooks Smith's Register (p. 225) and the History of Parliament both give him 16, and both give 79 voters, which is 33 + 30 + 16 in this one-seat contest; the 79 is now the total poll. Walker prints 13. Owner decision of 18 Dec 2026, which replaces his October choice of Walker's figure.",
       "category": "figures",
       "operations": [
         {
@@ -460276,6 +460358,37 @@
           "op": "set",
           "path": "electorateSource",
           "value": ""
+        },
+        {
+          "op": "candidate",
+          "name": "John Henry North",
+          "set": {
+            "Total_Votes": "16",
+            "Candidate_First_Pref_Votes": "16"
+          }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "79"
+        }
+      ],
+      "alsoBatches": [
+        "w59-papers-owner-2026-12-18"
+      ],
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 225",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 42",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
         }
       ]
     },
@@ -461276,8 +461389,30 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "1480"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2132"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors registered as qualified to vote at the general election (House of Commons return, H.C. 1836 (227), xliii, 469, p. 5; the same in Walker, p. 57)"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "w59-papers-doubts-2026-12-18"
+      ],
+      "additionalSources": [
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 57",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 2,478 (Wikipedia's figure, which is Stooks Smith's, p. 224). The return of 1836 (p. 5) and Walker (p. 57) both print 2,132; the return notes that the books held many dead or repeated names."
     },
     {
       "batch": "w58-persons-polled-2026-12-17",
@@ -461737,9 +461872,37 @@
         "kind": "official",
         "accessed": "2026-12-16"
       },
-      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 19) prints other votes: Shirley 1,851 (shown: Evelyn John Shirley, 1,889); Westenra 1,569 (shown: Hon. Henry Robert Westenra, 1,502); Leslie 1,237 (shown: Charles Powell Leslie, 1,240); Tyler 171 (shown: Walter Taylor, 170). The figures shown are kept; the return has misprints of its own.",
+      "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 19) prints other votes: Shirley 1,851 (shown: Evelyn John Shirley, 1,889); Westenra 1,569 (shown: Hon. Henry Robert Westenra, 1,502); Leslie 1,237 (shown: Charles Powell Leslie, 1,240); Tyler 171 (shown: Walter Tyler, 170). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
-      "operations": []
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Walter Taylor",
+          "set": {
+            "Surname": "Tyler",
+            "candidateName": "Walter Tyler"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w59-papers-owner-2026-12-18"
+      ],
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 38",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The fourth candidate was shown as Walter Taylor, Walker's spelling (p. 38). Stooks Smith's Register (p. 237) and the return of 1829 (p. 19) both print Walter Tyler. Owner decision of 18 Dec 2026."
     },
     {
       "batch": "w58-return-1829-votes-2026-12-17",
@@ -461754,6 +461917,1124 @@
       "sourceNote": "The return of contested elections of 1829 (H.C. 1829 (208), xxii, 1, p. 21) prints other votes: Roe 536 (shown: James Roe, 660). The figures shown are kept; the return has misprints of its own.",
       "category": "source-check",
       "operations": []
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/clare.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 69",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 219",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 1,848 (from Wikipedia's election box). Walker (p. 69) and Stooks Smith's Register (p. 219) both print 1,785 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1785"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 69; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 219)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/ennis.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 161 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 227) both print 230 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "230"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 227)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/enniskillen.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 70",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 181 (from Wikipedia's election box). Walker (p. 70) and Stooks Smith's Register (p. 227) both print 179 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "179"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 70; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 227)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/londonderry-city.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 71",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 742 (from Wikipedia's election box). Walker (p. 71) and Stooks Smith's Register (p. 234) both print 906 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "906"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 71; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 234)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/newry.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 71",
+        "publisher": "Royal Irish Academy",
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "The electorate was shown as 623 (from Wikipedia's election box). Walker (p. 71) and Stooks Smith's Register (p. 237) both print 1,089 electors for this election.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1089"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Electors at the general election of 1841 (Walker, Parliamentary Election Results in Ireland 1801-1922, p. 71; the same in H. S. Smith, Register of Parliamentary Contested Elections, 2nd edn 1842, p. 237)"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1826-12-29/cork-city.json",
+      "source": {
+        "title": "Return of the number of electors polled at contested elections in Ireland since 1805 (H.C. 1829 (208), xxii, 1), p. 7",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244488-1001",
+        "kind": "official",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 221",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "1,989 people voted: the return of 1829 (p. 7) prints 1,541 freemen and 448 freeholders polled, which add to 1,989 (its printed total of 1,998 is a misprint), and in this one-seat contest Stooks Smith's votes (p. 221: 1,020 and 969) and the votes shown (1,019 and 970) also add to 1,989.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1989"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/galway-borough.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 229",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 5",
+          "publisher": "House of Commons",
+          "url": "https://archive.org/details/op1245340-1001",
+          "kind": "official",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "1,795 people voted: Stooks Smith (p. 229) prints 2,062 registered and 1,795 voted at this election. The return of 1836 (p. 5) prints the same two figures for Galway under the general election of 1835, which Galway did not poll (Walker, p. 58; Stooks Smith, p. 229), so they belong to 1832. The votes (1,265, 951 and 807, two seats) fit 1,795 voters.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1795"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-05-04/dungarvan.json",
+      "source": {
+        "title": "Return of the number of electors registered and the number who voted at the last general election in counties, cities and boroughs in Ireland (H.C. 1836 (227), xliii, 469), p. 9",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1245340-1001",
+        "kind": "official",
+        "accessed": "2026-12-18"
+      },
+      "additionalSources": [
+        {
+          "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 227",
+          "publisher": "Simpkin, Marshall, and Co.",
+          "url": null,
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Parliamentary Election Results in Ireland, 1801-1922, ed. B. M. Walker (Royal Irish Academy, 1978), p. 61",
+          "publisher": "Royal Irish Academy",
+          "kind": "academic",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "reason": "448 people voted: the return of 1836 (p. 9) and Stooks Smith (p. 227) both print 448 voted at the poll where Michael O'Loghlen had 360 votes and John Matthew Galwey 88, which add to 448 in this one-seat contest. Both place the poll at the general election of January 1835; Walker (p. 61) dates it 4 May 1835, as shown here.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "448"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/armagh-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "411 people voted: Stooks Smith's Register (p. 215) prints 411 voted, and in this one-seat contest the votes shown add to 411.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "411"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/armagh-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "438 people voted: Stooks Smith's Register (p. 215) prints 438 voted, and in this one-seat contest the votes shown add to 438.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "438"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/athlone.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "229 people voted: Stooks Smith's Register (p. 215) prints 229 voted, and in this one-seat contest the votes shown add to 229.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "229"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/athlone.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "47 people voted: Stooks Smith's Register (p. 215) prints 47 voted, and in this one-seat contest the votes shown add to 47.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "47"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/bandon.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "233 people voted: Stooks Smith's Register (p. 215) prints 233 voted, and in this one-seat contest the votes shown add to 233.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "233"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/bandon.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 215",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "214 people voted: Stooks Smith's Register (p. 215) prints 214 voted, and in this one-seat contest the votes shown add to 214.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "214"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-02-18/county-carlow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 216",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "1,302 people voted: Stooks Smith's Register (p. 216) prints 1,302 voted, and in this one-seat contest the votes shown add to 1,302.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1302"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1840-12-05/county-carlow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 216",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "1,277 people voted: Stooks Smith's Register (p. 216) prints 1,277 voted, and in this one-seat contest the votes shown add to 1,277.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1277"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/carlow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 217",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "265 people voted: Stooks Smith's Register (p. 217) prints 265 voted, and in this one-seat contest the votes shown add to 265.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "265"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/carlow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 217",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "340 people voted: Stooks Smith's Register (p. 217) prints 340 voted, and in this one-seat contest the votes shown add to 340.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "340"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1839-02-27/carlow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 217",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "331 people voted: Stooks Smith's Register (p. 217) prints 331 voted, and in this one-seat contest the votes shown add to 331.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "331"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/carrickfergus.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 217",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "948 people voted: Stooks Smith's Register (p. 217) prints 948 voted, and in this one-seat contest the votes shown add to 948.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "948"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/carrickfergus.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 217",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "864 people voted: Stooks Smith's Register (p. 217) prints 864 voted, and in this one-seat contest the votes shown add to 864.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "864"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/clonmel.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 219",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "474 people voted: Stooks Smith's Register (p. 219) prints 474 voted, and in this one-seat contest the votes shown add to 474.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "474"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1835-01-06/clonmel.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 219",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "514 people voted: Stooks Smith's Register (p. 219) prints 514 voted, and in this one-seat contest the votes shown add to 514.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "514"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/clonmel.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 219",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "425 people voted: Stooks Smith's Register (p. 219) prints 425 voted, and in this one-seat contest the votes shown add to 425.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "425"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/coleraine.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 220",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "206 people voted: Stooks Smith's Register (p. 220) prints 206 voted, and in this one-seat contest the votes shown add to 206.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "206"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/drogheda.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 223",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "249 people voted: Stooks Smith's Register (p. 223) prints 249 voted, and in this one-seat contest the votes shown add to 249.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "249"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/dublin-university.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 225",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "64 people voted: Stooks Smith's Register (p. 225) prints 64 voted, and in this one-seat contest the votes shown add to 64.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "64"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/dundalk.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 226",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "295 people voted: Stooks Smith's Register (p. 226) prints 295 voted, and in this one-seat contest the votes shown add to 295.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "295"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-06-29/dungannon.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 226",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "124 people voted: Stooks Smith's Register (p. 226) prints 124 voted, and in this one-seat contest the votes shown add to 124.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "124"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/dungarvan.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 226",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "577 people voted: Stooks Smith's Register (p. 226) prints 577 voted, and in this one-seat contest the votes shown add to 577.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "577"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-05-16/dungarvan.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 226",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "562 people voted: Stooks Smith's Register (p. 226) prints 562 voted, and in this one-seat contest the votes shown add to 562.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "562"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-02-16/dungarvan.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 226",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "447 people voted: Stooks Smith's Register (p. 226) prints 447 voted, and in this one-seat contest the votes shown add to 447.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "447"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1838-02-12/galway-borough.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 228",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "604 people voted: Stooks Smith's Register (p. 228) prints 604 voted, and in this one-seat contest the votes shown add to 604.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "604"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-02-28/county-kilkenny.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 230",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "605 people voted: Stooks Smith's Register (p. 230) prints 605 voted, and in this one-seat contest the votes shown add to 605.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "605"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/kilkenny-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 230",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "125 people voted: Stooks Smith's Register (p. 230) prints 125 voted, and in this one-seat contest the votes shown add to 125.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "125"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1841-02-24/king-s-county.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 231",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "636 people voted: Stooks Smith's Register (p. 231) prints 636 voted, and in this one-seat contest the votes shown add to 636.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "636"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/kinsale.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 231",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "186 people voted: Stooks Smith's Register (p. 231) prints 186 voted, and in this one-seat contest the votes shown add to 186.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "186"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-02/londonderry-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "264 people voted: Stooks Smith's Register (p. 234) prints 264 voted, and in this one-seat contest the votes shown add to 264.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "264"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/londonderry-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "265 people voted: Stooks Smith's Register (p. 234) prints 265 voted, and in this one-seat contest the votes shown add to 265.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "265"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/londonderry-city.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "534 people voted: Stooks Smith's Register (p. 234) prints 534 voted, and in this one-seat contest the votes shown add to 534.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "534"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1836-12-30/longford.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 234",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "1,145 people voted: Stooks Smith's Register (p. 234) prints 1,145 voted, and in this one-seat contest the votes shown add to 1,145.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "1145"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/mallow.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 235",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "440 people voted: Stooks Smith's Register (p. 235) prints 440 voted, and in this one-seat contest the votes shown add to 440.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "440"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1834-05-17/monaghan.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "2,062 people voted: Stooks Smith's Register (p. 237) prints 2,062 voted, and in this one-seat contest the votes shown add to 2,062.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "2062"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/newry.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "969 people voted: Stooks Smith's Register (p. 237) prints 969 voted, and in this one-seat contest the votes shown add to 969.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "969"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/newry.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "643 people voted: Stooks Smith's Register (p. 237) prints 643 voted, and in this one-seat contest the votes shown add to 643.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "643"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/portarlington.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 237",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "131 people voted: Stooks Smith's Register (p. 237) prints 131 voted, and in this one-seat contest the votes shown add to 131.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "131"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/tralee.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 240",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "162 people voted: Stooks Smith's Register (p. 240) prints 162 voted, and in this one-seat contest the votes shown add to 162.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "162"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/tralee.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 240",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "139 people voted: Stooks Smith's Register (p. 240) prints 139 voted, and in this one-seat contest the votes shown add to 139.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "139"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1830-03-02/county-waterford.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 241",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "779 people voted: Stooks Smith's Register (p. 241) prints 779 voted, and in this one-seat contest the votes shown add to 779.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "779"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-12-08/youghal.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 244",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "27 people voted: Stooks Smith's Register (p. 244) prints 27 voted, and in this one-seat contest the votes shown add to 27.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "batch": "w59-stooks-smith-voted-2026-12-18",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1837-07-24/youghal.json",
+      "source": {
+        "title": "H. S. Smith, The Register of Parliamentary Contested Elections; containing the uncontested elections since 1830, 2nd edn (London: Simpkin, Marshall, and Co., 1842), p. 244",
+        "publisher": "Simpkin, Marshall, and Co.",
+        "url": null,
+        "kind": "academic",
+        "accessed": "2026-12-18"
+      },
+      "reason": "308 people voted: Stooks Smith's Register (p. 244) prints 308 voted, and in this one-seat contest the votes shown add to 308.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "308"
+        }
+      ]
     }
   ]
 }
