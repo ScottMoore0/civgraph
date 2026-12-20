@@ -426,7 +426,7 @@ export class FlatViewRenderMethods {
             { id: 'flat-glpr', name: 'NI Government Land & Property Register (snapshots)', years: '2020-2023', extent: 'Northern Ireland',
               mapIds: [
                   'glpr-2020-03', 'glpr-2021-03', 'glpr-2021-08',
-                  'glpr-2021-09', 'glpr-2022-04', 'glpr-2023-04'
+                  'glpr-2021-09', 'glpr-2021-12', 'glpr-2022-04', 'glpr-2023-04'
               ] },
             { id: 'flat-peacelines', name: 'Peacelines (Northern Ireland)', years: '', extent: 'Northern Ireland', mapIds: ['peacelines'] },
             { id: 'flat-roi-planning', name: 'ROI National Planning Applications', years: '', extent: 'Republic of Ireland',
