@@ -37,6 +37,13 @@ export interface CatalogueSegment {
 /** A paragraph, or a source's words: text, or text with links (Phelim Birch's own, as written). */
 export type CatalogueWords = string | CatalogueSegment[];
 
+/** A row of the catalogue a description names (and the map in it, when it names one), by the words that name it. */
+export interface CatalogueRef {
+  text: string;
+  row: string;
+  map?: string;
+}
+
 /** One numbered source of a description: its number as written, its words, and the map it names. */
 export interface CatalogueSource {
   n: string;
@@ -57,6 +64,8 @@ export interface CatalogueSourceGroup {
  */
 export interface CatalogueAbout {
   text?: CatalogueWords[];
+  /** words of the text that name another row of the catalogue, each a link to it; the text stays as written */
+  refs?: CatalogueRef[];
   links?: Array<{ url: string; label: string }>;
   sources?: CatalogueSourceGroup[];
   /** who wrote it (descriptions.json `author`), credited under it */

@@ -25,7 +25,8 @@
  * leaves every map's text as it stands.
  *
  * A source number his document leaves empty and one of his comments answers is filled from
- * data/intake/phelim-source-credits.json (source-credits.mjs).
+ * data/intake/phelim-source-credits.json (source-credits.mjs). The links he asked for in his comments
+ * come from data/intake/phelim-description-links.json (source-links.mjs).
  *
  * A row's own text (rows[id].text) is his text under the row heading, less the lines that only give a
  * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). Where his document says the row needs
@@ -40,6 +41,7 @@ import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRedundantNote, plain } from './descriptions-docx.mjs';
 import { withCredits } from './source-credits.mjs';
+import { withLinks } from './source-links.mjs';
 import { closestMap, keepParagraph, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
@@ -63,6 +65,8 @@ const ROOT = process.cwd();
 const DESCRIPTIONS = path.join(ROOT, 'data/catalogue/descriptions.json');
 const HAND = path.join(ROOT, 'data/intake/phelim-description-heading-matches.json');
 const CREDITS = path.join(ROOT, 'data/intake/phelim-source-credits.json');
+/** The links he asked for in his comments (source-links.mjs). */
+const LINKS = path.join(ROOT, 'data/intake/phelim-description-links.json');
 
 /**
  * The named files of a .docx (a zip), inflated.
@@ -314,6 +318,8 @@ if (REPORT) {
 
 if (WRITE) {
   const { credits } = JSON.parse(readFileSync(CREDITS, 'utf8'));
+  /** @type {import('./source-links.mjs').DescriptionLinks} */
+  const links = JSON.parse(readFileSync(LINKS, 'utf8'));
   // `maps` after `rows`, in the document's order; the rows' sources replaced by this run's.
   /** @type {Record<string, unknown>} */
   const next = {};
@@ -336,8 +342,8 @@ if (WRITE) {
       }
       // Rows his document describes that had no text on the site, in the document's order.
       for (const [id, text] of Object.entries(rowTexts)) if (!descriptions.rows[id]) r[id] = rowSources[id] ? { text, sources: rowSources[id] } : { text };
-      next[k] = r;
-      next['maps'] = withCredits(ROWS_ONLY ? descriptions.maps || {} : maps, credits);
+      next[k] = withLinks(r, links.rows, links);
+      next['maps'] = withLinks(withCredits(ROWS_ONLY ? descriptions.maps || {} : maps, credits), links.maps, links);
       continue;
     }
     next[k] = v;

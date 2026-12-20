@@ -277,6 +277,16 @@ if (existsSync(peoplePath)) {
       }
     }
   };
+  // The words of a description that link to another row: they are in its text, and the row (and map) exist.
+  const checkRefs = (/** @type {string} */ where, /** @type {{ text?: unknown[], refs?: { text?: string, row?: string, map?: string }[] }} */ d) => {
+    const words = (d.text || []).map((p) => (Array.isArray(p) ? p.map((s) => s?.text || '').join('') : String(p)));
+    for (const r of d.refs || []) {
+      if (!r.text || !words.some((w) => w.includes(String(r.text)))) fail(`descriptions: ${where} links words that are not in its text: ${r.text}`);
+      if (!r.row || !seriesIds.has(r.row)) fail(`descriptions: ${where} links to row ${r.row}, which the catalogue does not have`);
+      if (r.map && !built.maps[r.map]) fail(`descriptions: ${where} links to map ${r.map}, which the catalogue does not have`);
+    }
+  };
+  for (const [id, d] of Object.entries({ ...desc.rows, ...desc.maps })) checkRefs(`${desc.rows?.[id] ? 'row' : 'map'} ${id}`, /** @type {Parameters<typeof checkRefs>[1]} */ (d));
   for (const [id, d] of Object.entries(desc.rows || {})) { if (!seriesIds.has(id)) fail(`descriptions: row ${id} is not a catalogue series`); checkOne(`row ${id}`, d); checkSources(`row ${id}`, /** @type {{ sources?: unknown }} */ (d).sources); }
   // A map's own description (descriptions.json `maps`): a map of the catalogue, its paragraphs, its
   // sources, at least one of the two; built into map-about.json, which a Details page loads when

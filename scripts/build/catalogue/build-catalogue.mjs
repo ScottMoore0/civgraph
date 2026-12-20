@@ -951,7 +951,7 @@ const placesDoc = { schemaVersion: 1, maps: placeMaps, places };
 // A map's description goes in only when the map is in the pane (its `row` and `heading` say where
 // in his document it stands and are not shown).
 for (const [id, own] of Object.entries(descriptions.maps || {})) {
-  if (out.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.sources ? { sources: own.sources } : {}) });
+  if (out.maps[id]) aboutDoc.maps[id] = describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}), ...(own.sources ? { sources: own.sources } : {}) });
 }
 /** @type {[string, unknown][]} */
 const files = [['data/catalogue/catalogue.json', catalogue], ['data/catalogue/places.json', placesDoc], ['data/catalogue/map-about.json', aboutDoc]];

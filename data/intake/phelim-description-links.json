@@ -1,0 +1,101 @@
+{
+ "about": "Links Phelim Birch asked for in his descriptions (comments of 19 to 28 Nov 2026), added without changing a word of his text. Read by scripts/ingest/idb-phelim/import-map-descriptions.mjs (source-links.mjs). `rows` and `maps`: words of a description that name another catalogue row, and the row. `sources`: a source that is a Civgraph map, and the map. `transcripts`: a Local Government Board Order whose \"(Transcript)\" links to our copy of the order.",
+ "rows": {
+  "local-government-administrative-areas": [
+   {
+    "text": "Administrative Counties (Northern Ireland)",
+    "row": "counties-counties--ni"
+   }
+  ],
+  "development-plans-and-zoning-roscommon-county-development-plan": [
+   {
+    "text": "Places -> Planning & Property -> County Development Plans (Roscommon)",
+    "row": "development-plans-and-zoning-roscommon-county-development-plan--points"
+   }
+  ],
+  "development-plans-and-zoning-dun-laoghaire-rathdown": [
+   {
+    "text": "Places -> Planning & Property -> County Development Plan (Dún Laoghaire-Rathdown)",
+    "row": "development-plans-and-zoning-dun-laoghaire-rathdown--points"
+   }
+  ],
+  "development-plans-and-zoning-other-councils": [
+   {
+    "text": "Places -> Planning & Property -> County Development Plans (Other)",
+    "row": "built-heritage-and-protected-structures-protected-structures--points"
+   }
+  ],
+  "planning-applications-and-registers-planning-application-boundaries": [
+   {
+    "text": "Places -> Planning & Property -> Planning Applications",
+    "row": "planning-applications-and-registers-planning-application-boundaries--points"
+   }
+  ],
+  "planning-applications-and-registers-planning-application-boundaries--points": [
+   {
+    "text": "Boundaries -> Planning & Property -> Planning Applications",
+    "row": "planning-applications-and-registers-planning-application-boundaries"
+   }
+  ],
+  "development-plans-and-zoning-roscommon-county-development-plan--points": [
+   {
+    "text": "Boundaries -> Planning & Property -> County Development Plans (Roscommon)",
+    "row": "development-plans-and-zoning-roscommon-county-development-plan"
+   }
+  ],
+  "development-plans-and-zoning-dun-laoghaire-rathdown--points": [
+   {
+    "text": "Boundaries -> Planning & Property -> County Development Plan (Dún Laoghaire-Rathdown)",
+    "row": "development-plans-and-zoning-dun-laoghaire-rathdown"
+   }
+  ],
+  "built-heritage-and-protected-structures-protected-structures--points": [
+   {
+    "text": "Boundaries -> Planning & Property -> County Development Plans (Other)",
+    "row": "development-plans-and-zoning-other-councils"
+   }
+  ],
+  "nature-habitats-and-designated-sites-wetlands-survey": [
+   {
+    "text": "Boundaries -> Environment -> Designated Environmental Areas -> Wetland Sites (Roscommon)",
+    "row": "nature-habitats-and-designated-sites-designated-and-protected-sites",
+    "map": "oda-map-00093-boundaries"
+   }
+  ]
+ },
+ "maps": {
+  "counties-ireland-1922": [
+   {
+    "text": "pre-partition Administrative Counties",
+    "row": "local-government-local-authorities--ireland"
+   }
+  ],
+  "local-authorities-1921": [
+   {
+    "text": "Administrative Counties (pre-partition)",
+    "row": "local-government-local-authorities--ireland"
+   }
+  ]
+ },
+ "sources": {
+  "Administrative Counties, 1994": "local-authorities-1994",
+  "Dublin Electoral Counties": "dublin-electoral-counties-1985",
+  "Townlands": "all-ireland-townlands",
+  "Republic of Ireland": "roi-1938",
+  "Northern Ireland": "ni-1921",
+  "District Electoral Divisions/Wards (Republic of Ireland), 03 May 1921": "eds-roi-1921-05-03",
+  "District Electoral Divisions, 1921": "ded-1921-05-03",
+  "NUTS Regions, NUTS 2016-21 Level 1": "nuts-1-2003-2021",
+  "NUTS Regions, NUTS 1999 Level 3": "nuts-3-2003-2013",
+  "Island of Ireland": "ireland-island",
+  "West of the Bann": "east-west-bann"
+ },
+ "transcripts": {
+  "Local Government Board Order December 13th 1921 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1921-12-13.pdf",
+  "Local Government Board Order March 21st 1921 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1921-03-21.pdf",
+  "Local Government Board Order January 20th 1919 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1919-01-20.pdf",
+  "Local Government Board Order January 26th 1916 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1916-01-26.pdf",
+  "Local Government Board Order September 8th 1914 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1914-09-08.pdf",
+  "Local Government Board Order March 18th 1913 (Transcript)": "https://data.civgraph.net/data/documents/electoral-divisions/local-government-board-order-1913-03-18.pdf"
+ }
+}

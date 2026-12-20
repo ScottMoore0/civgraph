@@ -510,16 +510,26 @@ export function aboutHtml(about, { heading = '', sources = false } = {}) {
   if (!about?.text?.length) return '';
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
+  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
 }
 
 /**
  * A description's words as written: plain text, or text with its links (each opening in a new tab).
+ * Words that name another row of the catalogue (`refs`) link to that row (Phelim Birch, 19-27 Nov
+ * 2026): data-cn-goto opens it in the pane, and from a Details page (map-details.js).
  * @param {import('./catalogue-types.d.ts').CatalogueWords} words
+ * @param {import('./catalogue-types.d.ts').CatalogueRef[]} [refs]
  */
-export function wordsHtml(words) {
-  if (typeof words === 'string') return esc(words);
-  return words.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : esc(s.text))).join('');
+export function wordsHtml(words, refs = []) {
+  const plainHtml = (/** @type {string} */ text) => {
+    const ref = refs.find((r) => text.includes(r.text));
+    if (!ref) return esc(text);
+    const at = text.indexOf(ref.text);
+    const link = `<a href="#cat=series/${esc([ref.row, ref.map].filter(Boolean).join('/'))}" data-cn-goto="${esc(ref.row)}"${ref.map ? ` data-map="${esc(ref.map)}"` : ''}>${esc(ref.text)}</a>`;
+    return `${esc(text.slice(0, at))}${link}${esc(text.slice(at + ref.text.length))}`;
+  };
+  if (typeof words === 'string') return plainHtml(words);
+  return words.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : plainHtml(s.text))).join('');
 }
 
 /**
@@ -548,7 +558,7 @@ export function sourcesHtml(groups) {
 export function mapAboutHtml(about, { heading = '' } = {}) {
   if (!about?.text?.length && !about?.sources?.length) return '';
   const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
+  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
 }
 
 /**

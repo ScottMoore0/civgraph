@@ -319,6 +319,15 @@ export class MapDetailsMethods {
         // once the descriptions have come and been drawn in.
         const aboutBox = /** @type {HTMLElement | null} */ (detailView.querySelector('[data-catalogue-about]'));
         aboutBox?.addEventListener('click', (event) => {
+            // Words that name another row of the catalogue (view-maps.js wordsHtml) open that row in the list.
+            const row = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-cn-goto]'));
+            if (row) {
+                event.preventDefault();
+                this._returnMapId = null;
+                this.showCatalogueListView(true);
+                this._catalogueNext?.go?.(['series', row.dataset['cnGoto'], row.dataset['map']].filter(Boolean).join('/'));
+                return;
+            }
             const a = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-detail-map]'));
             if (!a) return;
             event.preventDefault();
