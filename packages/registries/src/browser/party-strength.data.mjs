@@ -4484,6 +4484,7 @@ export default {
     {
      "printedAs": "Human Dignity Alliance",
      "kind": "party",
+     "partyId": "human-dignity-alliance",
      "seats": 1
     }
    ],
@@ -4563,6 +4564,15 @@ export default {
    ]
   },
   {
+   "id": "human-dignity-alliance",
+   "name": "Human Dignity Alliance",
+   "siteName": "Human Dignity Alliance",
+   "shortName": "Human Dignity Alliance",
+   "aliases": [
+    "Human Dignity Alliance"
+   ]
+  },
+  {
    "id": "independents-4-change",
    "name": "Independents 4 Change",
    "siteName": "Independents 4 Change",
@@ -4611,7 +4621,7 @@ export default {
    "id": "right-to-change",
    "name": "Right to Change",
    "siteName": "Right to Change",
-   "shortName": "Right to Change",
+   "shortName": "R2C",
    "aliases": [
     "Right to Change"
    ]
