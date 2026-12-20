@@ -168,10 +168,10 @@ test('on the catalogue: a hidden copy, version or part opens the map it links to
     ['roi-lea-cso-2022', 'roi-lea-2019'],
   ];
   for (const [id, to] of kept) assert.equal(h.get(id), to, id);
-  // Every map in no row that a link sends elsewhere: 36 followed (12 of them retired on 20 Dec 2026, w60-catalogue), the 5 referendums not.
+  // Every map in no row that a link sends elsewhere: 38 followed (14 of them retired on 20 Dec 2026, w60-catalogue), the 5 referendums not.
   const linked = Object.entries(doc.mapLinks || {}).filter(([id, l]) => l.map && l.map !== id && !doc.series.some((s) => [...s.members, ...(s.local || [])].some((m) => m.id === id)));
-  assert.equal(linked.length, 41);
-  assert.equal(linked.filter(([id]) => h.has(id)).length, 36);
+  assert.equal(linked.length, 43);
+  assert.equal(linked.filter(([id]) => h.has(id)).length, 38);
 });
 
 test("a map's own description: a census statistic's, as its record has it; none for other maps", () => {
