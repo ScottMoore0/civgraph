@@ -4591,7 +4591,7 @@
           "label": "Largescale",
           "description": "OSNI largescale boundary resolution",
           "files": {
-            "fgb": "data/maps/local-government/Wards_1993_Largescale.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1993_Largescale.fgb"
           },
           "useLOD": true
         },
@@ -4600,7 +4600,7 @@
           "label": "1:50,000",
           "description": "OSNI 50K boundary resolution",
           "files": {
-            "fgb": "data/maps/local-government/Wards_1993_50k.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/local-government/Wards_1993_50k.fgb"
           }
         },
         {
@@ -9316,8 +9316,8 @@
           "label": "Republic of Ireland",
           "slug": "roi-counties-2011",
           "files": {
-            "geojson": "data/maps/baronies-parishes/ROI_Counties_2011.geojson",
-            "fgb": "data/maps/baronies-parishes/ROI_Counties_2011.fgb",
+            "geojson": "https://data.civgraph.net/data/maps/baronies-parishes/ROI_Counties_2011.geojson",
+            "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/ROI_Counties_2011.fgb",
             "downloads": {
               "shapefile": "data/downloads/ROI_Counties_2011.zip"
             }
@@ -11478,7 +11478,7 @@
           "label": "Census 2011 (with demographics)",
           "description": "All 3,409 Electoral Divisions with Census 2011 population and housing data",
           "files": {
-            "fgb": "data/maps/electoral-divisions/ROI_EDs_Census_2011.fgb"
+            "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/ROI_EDs_Census_2011.fgb"
           },
           "useLOD": true
         }

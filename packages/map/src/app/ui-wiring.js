@@ -238,7 +238,7 @@ export class UiWiringMethods {
     };
     uiController.onDownloadFgb = async (mapId) => {
       const mapConfig = dataService.getMapById(mapId);
-      const url = resolveMapDownloadUrl(mapConfig);
+      const url = resolveMapDownloadUrl(mapConfig, (id) => dataService.getMapById(id));
       if (url) this.triggerDownload(url, url.split('/').pop());
     };
     uiController.onExportMapImage = (mapId, format, options) => this.exportMapImage(mapId, format, options);

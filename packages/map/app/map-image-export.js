@@ -356,16 +356,17 @@ const MAX_WHOLE_FILE_BYTES = 40 * 1024 * 1024;
  * archive.org, which sends no CORS headers, so a copy on Civgraph's own bucket (or this site)
  * is preferred; the download link is the fallback.
  * @param {{ files?: unknown, downloads?: unknown, sourceFile?: unknown, [key: string]: unknown } | null | undefined} mapConfig
+ * @param {(id: string) => Record<string, unknown> | null | undefined} [getMapById] finds the map a clone draws
  * @returns {string | null}
  */
-export function resolveVectorSourceUrl(mapConfig) {
+export function resolveVectorSourceUrl(mapConfig, getMapById) {
   if (!mapConfig) return null;
   // The filter keeps strings only.
   const candidates = /** @type {string[]} */ ([
     typeof mapConfig.files === 'object' && mapConfig.files ? /** @type {{ fgb?: unknown }} */ (mapConfig.files).fgb : null,
     /** @type {{ fgb?: unknown } | undefined} */ (mapConfig.downloads)?.fgb,
     mapConfig.sourceFile,
-    resolveMapDownloadUrl(mapConfig)
+    resolveMapDownloadUrl(mapConfig, getMapById)
   ].filter((value) => typeof value === 'string' && /\.fgb(\?|$)/i.test(value)));
   /** @param {string} value */
   const ownHost = (value) => /^https:\/\/data\.civgraph\.net\//i.test(value) || value.startsWith('/') || !/^[a-z]+:/i.test(value);
@@ -733,12 +734,13 @@ export async function buildMapSvg(app, mapId, options = {}) {
   if (!mainConfig) throw new Error('That map is not in the catalogue.');
   /** @type {Array<{ id: string, url: string, config: MapRecord | undefined }>} */
   let sources = [];
-  const own = resolveVectorSourceUrl(mainConfig);
+  const getMapById = (/** @type {string} */ id) => dataService.getMapById(id);
+  const own = resolveVectorSourceUrl(mainConfig, getMapById);
   if (own) sources.push({ id: mainConfig.id, url: own, config: mainConfig });
   else {
     for (const childId of compositeChildIds(mainConfig)) {
       const child = /** @type {MapRecord | undefined} */ (dataService.getMapById(childId));
-      const url = resolveVectorSourceUrl(child);
+      const url = resolveVectorSourceUrl(child, getMapById);
       if (url) sources.push({ id: childId, url, config: child });
     }
   }

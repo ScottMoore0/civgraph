@@ -2167,6 +2167,9 @@ export class CatalogueNext {
   /** @param {string} id */
   details(id) { this.ui.showCatalogueDetailView?.(id, true); }
 
+  /** A map's own data file, or the file of the map it draws (`cloneOf`). @param {string} id @returns {string | null} */
+  fileUrlOf(id) { return resolveMapDownloadUrl(this.full(id), (other) => this.full(other)); }
+
   /**
    * What a map can be downloaded as: its data files (FlatGeobuf, GeoJSON, the source's own files,
    * statistics), then, unless `images` is false, a picture of the current view.
@@ -2177,14 +2180,14 @@ export class CatalogueNext {
     /** @type {MenuItem[]} */
     const out = [];
     if (!full) return out;
-    if (resolveMapDownloadUrl(full)) out.push({ label: 'FlatGeobuf (.fgb)', icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(id) });
+    if (this.fileUrlOf(id)) out.push({ label: 'FlatGeobuf (.fgb)', icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(id) });
     // A map made of several layers with no file of its own (the electoral divisions: one layer per
     // province) offers each layer's own file, named by its part. It offered only a picture of the
     // view (Phelim Birch, 17 Dec 2026: "the ED download issue").
     else {
       const variants = /** @type {Array<string | { id?: string, label?: string }>} */ ((/** @type {{ variants?: unknown[] }} */ (full)).variants || []);
       for (const cid of compositeChildIds(full)) {
-        if (!resolveMapDownloadUrl(this.full(cid))) continue;
+        if (!this.fileUrlOf(cid)) continue;
         const v = variants.find((x) => typeof x === 'object' && x?.id === cid);
         const part = (typeof v === 'object' && v?.label) || this.labelOf(cid);
         out.push({ label: `${part}: FlatGeobuf (.fgb)`, icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(cid) });
@@ -2205,7 +2208,7 @@ export class CatalogueNext {
   mapImagesFor(id) {
     const full = this.full(id);
     if (!full || !this.ui.onExportMapImage) return [];
-    const vector = resolveMapDownloadUrl(full) || compositeChildIds(full).some((cid) => resolveMapDownloadUrl(this.full(cid)));
+    const vector = this.fileUrlOf(id) || compositeChildIds(full).some((cid) => this.fileUrlOf(cid));
     if (!vector) return [];
     const exportImage = /** @type {(mapId: string, format: string) => unknown} */ (this.ui.onExportMapImage);
     return [

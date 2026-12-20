@@ -26,7 +26,13 @@ const doc = JSON.parse(readFileSync(SRC, 'utf8'));
 const problems = [];
 let checked = 0;
 
-for (const map of doc.maps || []) {
+// A map's parts (`variants`) carry files of their own, read the same way. Four of theirs were
+// relative until 20 Dec 2026, and had no download for it.
+const holders = (doc.maps || []).flatMap((map) => [map, ...(map.variants || [])
+  .filter((v) => v && typeof v === 'object')
+  .map((v) => ({ id: `${map.id} > ${v.id}`, files: v.files && { fgb: v.files.fgb, geojson: v.files.geojson } }))]);
+
+for (const map of holders) {
   const files = map.files;
   if (!files || typeof files !== 'object') continue;
   for (const [key, value] of Object.entries(files)) {
