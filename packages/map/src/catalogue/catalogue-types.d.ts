@@ -61,6 +61,10 @@ export interface CatalogueAbout {
   sources?: CatalogueSourceGroup[];
   /** who wrote it (descriptions.json `author`), credited under it */
   by?: string;
+  /** in place of `by` under a text the program wrote: "Generated from Civgraph's records" */
+  credit?: string;
+  /** an election's Context section, in its author's words */
+  context?: { text: string[]; by: string };
 }
 
 /** A map of the catalogue as its row draws it (the document's `maps`, by id). */

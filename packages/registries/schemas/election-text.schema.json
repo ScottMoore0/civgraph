@@ -1,0 +1,520 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/registries/election-text.schema.json",
+  "title": "Election text registry (data/registries/election-text.json)",
+  "description": "The sentences, names and settings of the results texts of Northern Ireland elections (packages/core/src/election-text/). packages/registries/src/election-text.mjs holds the checks a schema cannot state.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "description",
+    "credit",
+    "settings",
+    "sentences",
+    "bodies",
+    "districtPoll",
+    "otherPolls",
+    "councils",
+    "referendums",
+    "systems",
+    "parties",
+    "independents",
+    "ballotLabels",
+    "notNewParties",
+    "offices",
+    "blocs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who the results texts are credited to, wherever one is shown."
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "parties_named",
+        "most_extra_sentences",
+        "name_defeats_up_to",
+        "no_seats_vote_share",
+        "big_change_parliament",
+        "big_change_council",
+        "new_party_council",
+        "lost_all_from",
+        "long_gap_years",
+        "short_gap_months",
+        "near_poll_days",
+        "late_appointment_days",
+        "councils_named"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parties_named": {
+          "$ref": "#/$defs/setting"
+        },
+        "most_extra_sentences": {
+          "$ref": "#/$defs/setting"
+        },
+        "name_defeats_up_to": {
+          "$ref": "#/$defs/setting"
+        },
+        "no_seats_vote_share": {
+          "$ref": "#/$defs/setting"
+        },
+        "big_change_parliament": {
+          "$ref": "#/$defs/setting"
+        },
+        "big_change_council": {
+          "$ref": "#/$defs/setting"
+        },
+        "new_party_council": {
+          "$ref": "#/$defs/setting"
+        },
+        "lost_all_from": {
+          "$ref": "#/$defs/setting"
+        },
+        "long_gap_years": {
+          "$ref": "#/$defs/setting"
+        },
+        "short_gap_months": {
+          "$ref": "#/$defs/setting"
+        },
+        "near_poll_days": {
+          "$ref": "#/$defs/setting"
+        },
+        "late_appointment_days": {
+          "$ref": "#/$defs/setting"
+        },
+        "councils_named": {
+          "$ref": "#/$defs/setting"
+        }
+      }
+    },
+    "sentences": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z]+(-[a-z]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/sentence"
+      }
+    },
+    "bodies": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/body"
+      }
+    },
+    "districtPoll": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What a round of district council elections is called beside another poll."
+    },
+    "otherPolls": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Polls that are named beside others but not described."
+    },
+    "councils": {
+      "type": "object",
+      "required": [
+        "kinds",
+        "nominalDays"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "suffix",
+              "one",
+              "many"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "suffix": {
+                "type": "string",
+                "description": "How the slug of a council of this kind ends; empty for the rest."
+              },
+              "rural": {
+                "type": "boolean",
+                "description": "Elected with the county and rural district councils."
+              },
+              "one": {
+                "type": "string",
+                "minLength": 1
+              },
+              "many": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "nominalDays": {
+          "type": "object",
+          "required": [
+            "value",
+            "about"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "integer"
+              }
+            },
+            "about": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "referendums": {
+      "type": "object",
+      "required": [
+        "polls",
+        "ukWide",
+        "areaWord",
+        "linked"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "polls": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__[0-9a-z-]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ukWide": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__[0-9a-z-]+$"
+          }
+        },
+        "areaWord": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__[0-9a-z-]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "linked": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__[0-9a-z-]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__[0-9a-z-]+$"
+          },
+          "description": "A vote in the Republic of Ireland on the same day."
+        }
+      }
+    },
+    "systems": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "parties": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Each party's name in a sentence, with \"the\" where it takes it."
+    },
+    "independents": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "one",
+          "many"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "one": {
+            "type": "string",
+            "minLength": 1
+          },
+          "many": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Labels of people elected without a party: listed last, in words."
+    },
+    "ballotLabels": {
+      "type": "object",
+      "required": [
+        "about",
+        "labels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "party",
+              "label",
+              "use"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "party": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "use": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "notNewParties": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Labels, not parties: never \"won seats for the first time\"."
+    },
+    "offices": {
+      "type": "object",
+      "required": [
+        "firstMinister",
+        "primeMinister"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "firstMinister": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primeMinister": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "blocs": {
+      "type": "object",
+      "required": [
+        "about",
+        "unionist",
+        "nationalist"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unionist": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "nationalist": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "setting": {
+      "type": "object",
+      "required": [
+        "value",
+        "about"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "about": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "required": [
+        "when",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When the sentence is used."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "opening",
+        "poll",
+        "members",
+        "extras",
+        "uncontestedBy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "opening": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lastOpening": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The opening of the last election of the series."
+        },
+        "poll": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the election is called beside another poll."
+        },
+        "members": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the people elected are called."
+        },
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What one of these elections is called in \"the first ... at which\". A body without one is not a series."
+        },
+        "seriesPlace": {
+          "type": "string",
+          "description": "Added after \"seats\" in those sentences."
+        },
+        "extras": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "seats",
+              "new-system",
+              "first-largest",
+              "blocs",
+              "votes-not-seats",
+              "defeats",
+              "lost-all",
+              "no-seats",
+              "returned",
+              "first-seats",
+              "changes",
+              "kept",
+              "turnout"
+            ]
+          },
+          "description": "The rules of the extra sentences, in the order they are considered."
+        },
+        "returnedFrom": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A party back after an election without seats is mentioned from this many."
+        },
+        "uncontestedBy": {
+          "enum": [
+            "constituency",
+            "seat"
+          ]
+        },
+        "uncontestedRecord": {
+          "type": "boolean"
+        },
+        "government": {
+          "enum": [
+            "prime-ministers",
+            "first-ministers",
+            "chief-executive"
+          ]
+        }
+      }
+    }
+  }
+}

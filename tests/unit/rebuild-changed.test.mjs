@@ -122,12 +122,14 @@ test('the data chain runs each step after what it reads', () => {
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [
-    'map-mirror', 'persons', 'data-entries', 'timeline-changes', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
+    'map-mirror', 'persons', 'data-entries', 'timeline-changes', 'records', 'graph-ids', 'person-addresses', 'election-texts', 'i18n', 'catalogue', 'catalogue-check',
     'build', 'ni-local', 'records-again', 'local-artefacts', 'stats-home', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
   ]);
-  for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'ni-local', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
+  for (const reader of ['graph-ids', 'person-addresses', 'election-texts', 'catalogue', 'ni-local', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
   // The NI council year files read the election manifest the records build writes and the maps index npm run build writes.
   assert.ok(at('build') < at('ni-local'));
+  // The catalogue shows the elections' results texts, and Browse reads them in the second build.
+  assert.ok(at('election-texts') < at('catalogue') && at('election-texts') < at('records-again'));
   // The ledgers, the catalogue, the maps index (npm run build) and the NI year files feed the records: the second build follows them all.
   for (const feeder of ['graph-ids', 'person-addresses', 'catalogue', 'build', 'ni-local']) assert.ok(at(feeder) < at('records-again'), feeder);
   for (const reader of ['local-artefacts', 'elections-app', 'records-check']) assert.ok(at('records-again') < at(reader), reader);

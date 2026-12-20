@@ -14,7 +14,9 @@
  * contests, those returned unopposed, candidacies, seats), the pre-partition scope note, a table
  * of the polls (council, date, seats, contests, each linking to the poll's own page), the
  * completeness and hatching lines, and the map link. The description is the owner's
- * (descriptions.json `elections`, keyed ni-local__1949), absent until he writes one. The polls and
+ * (descriptions.json `elections`, keyed ni-local__1949); where he has written none, a year from 1921
+ * shows which councils voted and when, written by rule and credited to the records (owner,
+ * 20 December 2026), and its Context section where one is written. The polls and
  * figures come from the card (D1); a card built before they were added falls back to the year
  * file's rounds. The Browse client replaces the hero with its own rendering when it runs, so
  * nothing is shown twice.
@@ -37,7 +39,7 @@ export const GROUPED_YEAR = /^(ni-local|ireland-local)(?:-|__)(\d{4})$/;
  *   one council poll of the round (the card's `councils`)
  * @typedef {{ polls?: number, contests?: number, unopposed?: number, candidacies?: number, seats?: number }} RoundFigures
  * @typedef {{
- *   title?: string, description?: string, descriptionBy?: string, interactiveUrl?: string,
+ *   title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text: string[], by: string }, interactiveUrl?: string,
  *   scopeNote?: string, councils?: YearPoll[], roundFigures?: RoundFigures
  * }} YearCard  election_cards.card
  */
@@ -137,7 +139,8 @@ export function groupedYearHero({ card, yearFile = null, coverage = null }) {
   return html`<p class="browse-kicker">Election</p>
 <h1 class="browse-title">${card.title}</h1>
 ${card.description ? html`<p class="browse-description">${card.description}</p>` : ''}
-${card.description && card.descriptionBy ? html`<p class="browse-description-by">Description: ${card.descriptionBy}</p>` : ''}
+${card.description && (card.descriptionBy || card.descriptionCredit) ? html`<p class="browse-description-by">${card.descriptionBy ? `Description: ${card.descriptionBy}` : card.descriptionCredit}</p>` : ''}
+${card.context ? html`<div class="browse-context"><h2>Context</h2>${card.context.text.map((p) => html`<p class="browse-description">${p}</p>`)}<p class="browse-description-by">Context: ${card.context.by}</p></div>` : ''}
 ${card.scopeNote ? html`<p class="browse-note browse-scope-note" role="note">${card.scopeNote}</p>` : ''}
 ${figures ? html`<p class="browse-round-figures">${figures}.</p>` : ''}
 ${summary ? html`<p class="browse-note browse-completeness-note" role="note">${summary}.</p>` : ''}

@@ -33,7 +33,9 @@
  * " · " ("Person · Sinn Féin · 1982–2016 · Belfast West, Louth · 15 contests"), never a
  * sentence the code composes (the owner's rule). A description that is the record's own data (a
  * source's or a map's description, an election's meta.description) is used as it is, with
- * nothing added.
+ * nothing added. One exception (owner, 20 December 2026): a year of council elections from 1921 has
+ * the results text written by rule from the records (scripts/build/build-election-texts.mjs), and
+ * its page's description is that text.
  *
  * A record that is definitely absent answers 404 (with the shell, which says "not found");
  * a lookup that cannot be made (no binding, a failed query, a detail file under another

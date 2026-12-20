@@ -1,6 +1,5 @@
 // Stage: the election manifest -> Browse election, contest and NI local-group records.
 import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../../lib/election-names.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, niLocalGroupScopeNote } from '@civgraph/map/ni-local-groups.mjs';
@@ -9,36 +8,34 @@ import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
 import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
+import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
 import { dateText } from '@civgraph/core/format.js';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
 /** @typedef {import('./types.mjs').ElectionDetail} ElectionDetail */
-/** @typedef {import('./types.mjs').ElectionAbout} ElectionAbout */
 /** @typedef {import('./types.mjs').ElectionArticle} ElectionArticle */
 /** @typedef {import('./types.mjs').NiElectionRecord} NiElectionRecord */
 /** @typedef {import('./types.mjs').AboutCache} AboutCache */
 /** @typedef {import('./types.mjs').BrowseElection} BrowseElection */
 
-// What an election is, in a few sentences with links (Phelim Birch's descriptions document,
-// data/catalogue/descriptions.json): the election page's lede, its links among the references.
+// What an election's page says of it (scripts/lib/election-about.mjs): a person's description with
+// its links (Phelim Birch's descriptions document), or the results text the program writes from the
+// records where there is none, each credited; and the Context section, where one is written.
 // (A function, read on first use: main() runs before this module's later constants exist.)
 /**
  * @param {string} key
- * @returns {ElectionAbout | undefined}
  */
 function electionAboutFor(key) {
-  if (!/** @type {AboutCache} */ (electionAboutFor).all) {
-    try {
-      const doc = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/descriptions.json'), 'utf8'));
-      /** @type {AboutCache} */ (electionAboutFor).all = doc.elections || {};
-      // Who wrote them, credited under the description (citations review P07, 24 Nov 2026).
-      /** @type {AboutCache} */ (electionAboutFor).author = typeof doc.author === 'string' ? doc.author.trim() : '';
-    } catch { /** @type {AboutCache} */ (electionAboutFor).all = {}; }
-  }
-  // set just above
-  return /** @type {Record<string, ElectionAbout>} */ (/** @type {AboutCache} */ (electionAboutFor).all)[key];
+  const cache = /** @type {AboutCache} */ (electionAboutFor);
+  cache.of ||= readElectionAbouts(ROOT);
+  return cache.of(key);
+}
+
+/** The record fields of what an election's page says of it. @param {ReturnType<typeof electionAboutFor>} about */
+function aboutFields(about) {
+  return { description: about?.text?.join(' '), descriptionBy: about?.by, descriptionCredit: about?.credit, context: about?.context };
 }
 
 /**
@@ -86,8 +83,7 @@ export function buildElections(manifest, thumbnailIds) {
       year: entry.year || Number(entry.date?.slice(0, 4)) || null,
       decade,
       subtitle: cleanText(entry.displaySubtitle || ''),
-      description: about ? about.text.join(' ') : undefined,
-      descriptionBy: about ? /** @type {AboutCache} */ (electionAboutFor).author || undefined : undefined,
+      ...aboutFields(about),
       provider: cleanText(entry.displayProvider || entry.body || ''),
       category: 'Elections',
       geography: electionGeographyLabel(entry),
@@ -158,9 +154,12 @@ export function roundFigures(polls) {
  * 13 Dec 2026: the polls of one calendar year are one round, one election). It lists the councils
  * that polled, each linking to its own poll's page with its date, seats, contests and the contests
  * returned unopposed; the round's figures; the parties' seats and votes over all of them; and the
- * map link that opens the year grouped (packages/map/app/ni-local-view.js). Its description is the
- * owner's, from data/catalogue/descriptions.json `elections` under the round's key
- * (ni-local__1949, ireland-local__1911), and absent until he writes one: the code composes none.
+ * map link that opens the year grouped (packages/map/app/ni-local-view.js). Its description is
+ * the owner's, from data/catalogue/descriptions.json `elections` under the round's key
+ * (ni-local__1949, ireland-local__1911). Until 20 December 2026 the code composed none where he had
+ * not written one. The owner changed that rule that day: a year from 1921 then shows which councils
+ * voted and when, written by rule from the records and credited to them
+ * (scripts/build/build-election-texts.mjs). A year before 1921 still shows none.
  * A pre-partition year carries the owner's scope note (niLocalGroupScopeNote).
  * @param {BrowseElection[]} parentElections
  * @param {Map<string | undefined, ElectionDetail>} [details]  each poll's bundle (readElectionDetails)
@@ -216,8 +215,7 @@ export function buildNiLocalGroupRecords(parentElections, details = new Map()) {
       year: Number(year),
       decade: `${Math.floor(Number(year) / 10) * 10}s`,
       subtitle: group.displaySubtitle,
-      description: about ? about.text.join(' ') : undefined,
-      descriptionBy: about ? /** @type {AboutCache} */ (electionAboutFor).author || undefined : undefined,
+      ...aboutFields(about),
       scopeNote: niLocalGroupScopeNote(year, rounds) || undefined,
       roundFigures: roundFigures(councils),
       provider: group.body,

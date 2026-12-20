@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "about": "Results texts of Northern Ireland elections that are switched off, and party totals they leave out, until the records are settled (owner, 20 December 2026). Read by scripts/build/build-election-texts.mjs, which prints both lists each time. elections: an election in this list shows no results text. recordsHave gives the party totals the records hold now and why they are doubted; when the records no longer hold those figures the build says the hold is out of date and npm run check:election-texts fails, so that a person reads the new text and deletes the entry here. partyTotals: the party is named in the text without its number of seats, and no gain or loss is worked out from it. Delete an entry here once research settles it.",
+ "elections": [
+  {
+   "election": "northern-ireland-assembly__1973-06-28",
+   "since": "2026-12-20",
+   "reason": "The three members for West Belfast elected for the West Belfast Loyalist Coalition are filed under other labels: John Laird under the Ulster Unionist Party, Hugh Smyth under independent unionist and Jean Coulter under Vanguard.",
+   "sources": [
+    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 534",
+    "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 84-85",
+    "ARK, Northern Ireland Elections, 1973 Assembly election, West Belfast (www.ark.ac.uk/elections/awb.htm)"
+   ],
+   "recordsHave": {
+    "uup": 32,
+    "vanguard-unionist-progressive-party": 8,
+    "independent-unionist": 2
+   }
+  },
+  {
+   "election": "northern-ireland-constitutional-convention__1975-05-01",
+   "since": "2026-12-20",
+   "reason": "Jean Coulter (West Belfast) is filed under Vanguard; three sources have her as an Ulster Unionist Party member, which gives the Ulster Unionist Party 19 and Vanguard 14.",
+   "sources": [
+    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), pp. 542-543",
+    "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 89",
+    "ARK, Northern Ireland Elections, 1975 Convention election, West Belfast (www.ark.ac.uk/elections/cwb.htm)"
+   ],
+   "recordsHave": {
+    "uup": 18,
+    "vanguard-unionist-progressive-party": 15
+   }
+  },
+  {
+   "election": "local-government-local-government-districts__1981-05-20",
+   "since": "2026-12-20",
+   "reason": "Five members of the United Ulster Unionist Party are filed under the Ulster Unionist Party: Robert Overend, Francis Little, Samuel Parke, Philip Black and James Davis. The official result sheets give the Ulster Unionist Party 151 and the United Ulster Unionist Party 5.",
+   "sources": [
+    "Chief Electoral Officer for Northern Ireland, Local Government Elections 1981: the official result sheets",
+    "ARK, Northern Ireland Elections, Local government elections 1981"
+   ],
+   "recordsHave": {
+    "uup": 156
+   }
+  }
+ ],
+ "partyTotals": [
+  {
+   "election": "local-government-local-government-districts__1973-05-30",
+   "party": "uup",
+   "since": "2026-12-20",
+   "reason": "Sources disagree on which members elected as plain \"Unionist\" belonged to the party: Elliott and Flackes count 233 Official Unionists, the records have 214, and ARK keeps 22 members called \"Unionist\" apart.",
+   "sources": [
+    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 532",
+    "ARK, Northern Ireland Elections, Local government elections 1973"
+   ]
+  },
+  {
+   "election": "local-government-local-government-districts__1997-05-21",
+   "party": "uup",
+   "since": "2026-12-20",
+   "reason": "Published totals differ: ARK's headline and the records have 185, ARK's council tables add up to 186, and CAIN's table has 188.",
+   "sources": [
+    "ARK, Northern Ireland Elections, Local government elections 1997 (www.ark.ac.uk/elections/flg97.htm)",
+    "CAIN, Results of elections held in Northern Ireland: local government, 21 May 1997 (cain.ulster.ac.uk/issues/politics/election/rd1997.htm)"
+   ]
+  }
+ ]
+}

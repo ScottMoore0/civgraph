@@ -36,6 +36,7 @@ export * as SourceKindsRegistryTypes from './generated/registries/source-kinds.j
 export * as ProvidersRegistryTypes from './generated/registries/providers.js';
 export * as LegislatureTermsRegistryTypes from './generated/registries/legislature-terms.js';
 export * as ElectionContextRegistryTypes from './generated/registries/election-context.js';
+export * as ElectionTextRegistryTypes from './generated/registries/election-text.js';
 
 // The generated root documents and the records table map, flat.
 export type { Tables, TableName } from './generated/records-db.js';
@@ -54,6 +55,7 @@ export type { SourceKindsRegistry } from './generated/registries/source-kinds.js
 export type { ProvidersRegistry } from './generated/registries/providers.js';
 export type { LegislatureTermsRegistry } from './generated/registries/legislature-terms.js';
 export type { ElectionContextRegistry } from './generated/registries/election-context.js';
+export type { ElectionTextRegistry } from './generated/registries/election-text.js';
 export type { OfficesRegistryRegistry } from './generated/registries/offices-registry.js';
 export type { OfficesDocument } from './generated/facts/offices.js';
 export type { TenuresDocument } from './generated/facts/tenures.js';

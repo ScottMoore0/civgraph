@@ -25,7 +25,8 @@
   },
   "include": [
     "src/*.js",
-    "src/*.mjs"
+    "src/*.mjs",
+    "src/election-text/*.mjs"
   ],
   "references": [
     { "path": "../registries/tsconfig.project.browser.json" },

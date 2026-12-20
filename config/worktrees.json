@@ -62,6 +62,10 @@
     "check:public-map-count": [{ "records": "BROWSE_DIR", "file": "maps.json" }],
     "check:status": [{ "records": "PROVENANCE_FILE" }],
     "check:provenance": [{ "records": "PROVENANCE_FILE" }, { "records": "PROVENANCE_PART_DIR" }],
+    "check:election-texts": [
+      { "records": "ELECTION_MANIFEST" },
+      { "records": "ELECTION_BUNDLE_DIR" }
+    ],
     "check:site-figures": [{ "records": "ELECTION_BUNDLE_DIR" }],
     "check:test2": [{ "records": "ELECTION_MANIFEST" }],
     "test:elections-unit": [{ "records": "PROVENANCE_FILE" }, { "records": "ELECTION_BUNDLE_DIR" }]

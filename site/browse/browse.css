@@ -277,6 +277,12 @@ a:hover {
   margin: var(--space-1) 0 0;
 }
 
+/* An election's Context section, in its author's words (data/catalogue/election-contexts.json). */
+.browse-context h2 {
+  font-size: var(--text-lg);
+  margin: var(--space-4) 0 var(--space-1);
+}
+
 /* The index page: its search box over the directory, each section once, a flat row. */
 [data-browse-home] .browse-shell {
   display: block;

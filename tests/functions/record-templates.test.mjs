@@ -256,6 +256,22 @@ test('election: infobox, previous and next of the same body, result, constituenc
   assert.deepEqual(ld.organizer, { '@type': 'Organization', name: 'Dáil Éireann' });
   // Without a link to the body, the body is text.
   assert.ok(render(electionBody(ELECTION_PAGE)).includes('<dt>Body</dt><dd>Dáil Éireann</dd>'));
+  assert.ok(!body.includes('id="context"'), 'no Context heading without a text');
+});
+
+test('election: a results text is credited to the records, and the Context section to its author', () => {
+  const card = { ...ELECTION_PAGE.card, description: 'Northern Ireland elected 18 MPs.', descriptionBy: undefined, descriptionCredit: "Generated from Civgraph's records", context: { text: ['Why it was called.', 'What followed.'], by: 'Phelim Birch' } };
+  const body = render(electionBody({ ...ELECTION_PAGE, card })).replaceAll('&#39;', "'");
+  const [description, context] = [/<details[^>]*id="description"[\s\S]*?<\/details>/, /<details[^>]*id="context"[\s\S]*?<\/details>/].map((re) => body.match(re)?.[0] || '');
+  assert.match(description || '', /Generated from Civgraph's records/);
+  assert.match(description || '', /<p>Northern Ireland elected 18 MPs\.<\/p>/);
+  assert.doesNotMatch(description || '', /blockquote|By /, 'the program is nobody quoted');
+  assert.match(context || '', /Context/);
+  assert.match(context || '', /By Phelim Birch/);
+  assert.match(context || '', /<blockquote class="cg-citation-block"><p>Why it was called\.<\/p><p>What followed\.<\/p><\/blockquote>/);
+  assert.ok(body.indexOf('id="description"') < body.indexOf('id="context"'));
+  // Context alone still shows.
+  assert.match(render(electionBody({ ...ELECTION_PAGE, card: { ...card, description: undefined } })), /id="context"/);
 });
 
 // The 1996 Forum's regional list is the whole electorate again (w55-carried): the infobox showed

@@ -242,6 +242,14 @@ function renderPortalSection(section) {
   `;
 }
 
+/**
+ * The Context section of an election, in its author's words (data/catalogue/election-contexts.json); nothing without one.
+ * @param {{ text: string[], by: string } | undefined} context
+ */
+function contextHtml(context) {
+  if (!context?.text?.length) return '';
+  return `<div class="browse-context"><h2>Context</h2>${context.text.map((p) => `<p class="browse-description">${escapeHtml(p)}</p>`).join('')}<p class="browse-description-by">Context: ${escapeHtml(context.by)}</p></div>`;
+}
 
 /** @param {{ label: string, singular: string }} config @param {BrowseItem | null} item */
 export function setHero(config, item) {
@@ -254,6 +262,8 @@ export function setHero(config, item) {
     ${item ? `<p class="browse-kicker">${escapeHtml(config.singular)}</p>` : listKicker()}
     ${description ? `<p class="browse-description${item ? '' : ' browse-description--line'}">${escapeHtml(description)}</p>` : ''}
     ${description && item?.['descriptionBy'] ? `<p class="browse-description-by">Description: ${escapeHtml(String(item['descriptionBy']))}</p>` : ''}
+    ${description && item?.['descriptionCredit'] ? `<p class="browse-description-by">${escapeHtml(String(item['descriptionCredit']))}</p>` : ''}
+    ${contextHtml(item?.['context'])}
   `;
   if (item) {
     setDocumentHead({

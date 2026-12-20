@@ -506,10 +506,11 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
  * @param {{ heading?: string, sources?: boolean }} [options]
  */
 export function aboutHtml(about, { heading = '', sources = false } = {}) {
-  if (!about?.text?.length) return '';
+  const context = about?.context?.text?.length ? `<span class="cn-label">Context</span>${about.context.text.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="cn-about__by">Context: ${esc(about.context.by)}</p>` : '';
+  if (!about?.text?.length) return context && `<div class="cn-about">${context}</div>`;
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
-  const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
+  const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
+  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}${context}</div>`;
 }
 
 /**
@@ -546,7 +547,7 @@ export function sourcesHtml(groups) {
  */
 export function mapAboutHtml(about, { heading = '' } = {}) {
   if (!about?.text?.length && !about?.sources?.length) return '';
-  const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
+  const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
   return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
 }
 

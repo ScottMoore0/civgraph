@@ -41,6 +41,7 @@ import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/path
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
 import { withStatistics } from './statistics.mjs';
+import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
 
@@ -149,7 +150,7 @@ const ALT = {
 };
 // What a row or an election is, in a few sentences with their links (Phelim Birch's
 // descriptions document): shown when it is opened, on a map's Details page and on Browse.
-/** @type {{ rows?: Record<string, unknown>, maps?: Record<string, { text?: unknown, sources?: unknown }>, elections?: Record<string, unknown>, author?: unknown }} */
+/** @type {{ rows?: Record<string, unknown>, maps?: Record<string, { text?: unknown, sources?: unknown }>, author?: unknown }} */
 const descriptions = read('data/catalogue/descriptions.json');
 /** Who wrote the descriptions (descriptions.json `author`), '' when it names nobody. */
 const descriptionAuthor = typeof descriptions.author === 'string' ? descriptions.author.trim() : '';
@@ -167,6 +168,9 @@ const describedBy = (about) => {
   const by = (typeof own === 'string' && own.trim()) || descriptionAuthor;
   return by ? { ...about, by } : about;
 };
+// An election's description, or the results text written from the records where it has none, and its
+// Context section (scripts/lib/election-about.mjs, as Browse).
+const electionAbout = readElectionAbouts(ROOT);
 // Maps kept out of the pane on purpose, each with its reason; their parts may be placed instead.
 const hiddenIds = new Set((source.hidden || []).map((h) => h.id));
 /** @type {{ records: Map<string, MapRecord>, parts: Map<string, PartLink[]> }} */
@@ -645,8 +649,9 @@ const niLocalGroupRecords = [...niLocalGroups].map(([year, rounds]) => {
   };
   const thumb = isIrelandLocalYear(year) && thumbs.has('administrative-counties-1899') ? 'administrative-counties-1899' : niLocalThumb;
   if (thumb) rec.thumb = thumb;
-  // The owner's description of the round, under its key (ni-local__1949), when he writes one.
-  if (descriptions.elections?.[group.key]) rec.about = describedBy(descriptions.elections[group.key]);
+  // The owner's description of the round, under its key (ni-local__1949), or its results text.
+  const about = electionAbout(group.key);
+  if (about) rec.about = about;
   return rec;
 });
 const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map((e) => {
@@ -666,7 +671,8 @@ const electionsOut = [...elections.filter((e) => !isNiLocalCouncilRound(e)).map(
   if (e.bodyGroup) rec.bodyGroup = e.bodyGroup;
   if (e.placeholder || e.loadable === false) rec.mapless = true;
   if (e.displaySubtitle) rec.subtitle = e.displaySubtitle;
-  if (descriptions.elections?.[e.key]) rec.about = describedBy(descriptions.elections[e.key]);
+  const about = electionAbout(e.key);
+  if (about) rec.about = about;
   // Where it was held: Westminster elections before 1922 were all-Ireland ones.
   // The 1918 general election, filed as the first Dail's, was an all-island Westminster election.
   // A body data/registries/election-bodies.json describes says where its elections were held

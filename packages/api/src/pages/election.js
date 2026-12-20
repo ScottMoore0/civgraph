@@ -42,7 +42,7 @@ import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-
  * @typedef {{ slug?: string, title?: string, date?: string | null }} ConstituencyContestRef  one of a constituency record's contests
  * @typedef {{ slug: string, title: string, previous: ConstituencyContestRef | null, next: ConstituencyContestRef | null }} ElectionPageConstituency
  *   the contest's constituency page, with the contests before and after this one there
- * @typedef {{ title?: string, description?: string, descriptionBy?: string, interactiveUrl?: string, bodySlug?: string,
+ * @typedef {{ title?: string, description?: string, descriptionBy?: string, descriptionCredit?: string, context?: { text: string[], by: string }, interactiveUrl?: string, bodySlug?: string,
  *   partySummary?: Array<{ party?: string, seats?: number, stood?: number, votes?: number, share?: number, colour?: string, unopposedSeats?: number }>,
  *   totals?: { seats?: number, validPoll?: number, constituencies?: number },
  *   references?: Array<{ label?: string, url?: string, source?: string, role?: string, note?: string }>,

@@ -57,6 +57,12 @@ test('P07: descriptions name their author, and the catalogue credits it under ea
   const html = aboutHtml({ text: ['A paragraph.'], by: 'Phelim Birch' });
   assert.match(html, /<p class="cn-about__by">Description: Phelim Birch<\/p><\/div>$/);
   assert.doesNotMatch(aboutHtml({ text: ['A paragraph.'] }), /Description:/);
+  // An election's results text and its Context section (owner, 20 December 2026).
+  const both = aboutHtml({ text: ['A result.'], credit: 'Generated from the records', context: { text: ['Why.'], by: 'Scott Moore' } });
+  assert.match(both, /<p>A result\.<\/p><p class="cn-about__by">Generated from the records<\/p><span class="cn-label">Context<\/span><p>Why\.<\/p><p class="cn-about__by">Context: Scott Moore<\/p><\/div>$/);
+  assert.doesNotMatch(both, /Description:/);
+  assert.match(aboutHtml({ context: { text: ['Why.'], by: 'Scott Moore' } }), /^<div class="cn-about"><span class="cn-label">Context/);
+  assert.equal(aboutHtml({}), '');
 });
 
 test('S15: each downloadable map file gets a licence note beside it, and the downloads carry their terms', async () => {

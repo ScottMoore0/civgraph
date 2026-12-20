@@ -20,7 +20,8 @@
  *   the map mirror check (verify-map-mirror.mjs: the local data/maps/ files the builds read
  *   against R2; network and credentials, SKIPPED without them), persons:rebuild (election data changed and not already re-stamped from these files),
  *   timeline changes, records:build (skipped when tmp/records was built from
- *   exactly these inputs), the graph-id and person-address ledgers, the catalogue and its check,
+ *   exactly these inputs), the graph-id and person-address ledgers, the Northern Ireland elections'
+ *   results texts (each change printed), the catalogue and its check,
  *   npm run build, the NI council rounds (they read the election manifest records:build writes),
  *   records:build again (only when the steps before changed its inputs: the ledgers, the catalogue,
  *   the maps index and the NI council year files feed it), the local artefacts (sitemaps, Browse cache tokens,
@@ -64,7 +65,7 @@ import { isLinkedWorktree } from '../dev/worktree/lib.mjs';
 // Outputs the builds themselves write: a change here says nothing about what to rebuild.
 export const GENERATED = [
   /^site\/app\/build\//, /^site\/(maps\/(classic\/)?)?index\.html$/,
-  /^site\/agent\//, /^data\/catalogue\/(catalogue|places|people)\.json$/, /^data\/browse\//, /^data\/graph\//,
+  /^site\/agent\//, /^data\/catalogue\/(catalogue|places|people|election-results-texts)\.json$/, /^data\/browse\//, /^data\/graph\//,
   /^data\/database\/(corpus-index|data-entries|election-provenance|site-stats|status)\.json$/, /^data\/database\/election-provenance-parts\//,
   /^data\/database\/[a-z-]+-d1-import\.sql$/, /^data\/database\/elections-schema\.sql$/,
   /^data\/elections\/published-graph-ids\.json$/, /^data\/elections\/persons\/published-person-addresses\.json$/,
@@ -210,6 +211,9 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'records', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'every records input (its transforms: the election manifest, summaries, person stamps, provenance, Browse, party profiles, office pages, the graph)' });
     add({ id: 'graph-ids', cmd: 'node', args: ['scripts/build/build-graph-id-ledger.mjs'], after: 'the records build' });
     add({ id: 'person-addresses', cmd: 'node', args: ['scripts/build/build-person-address-ledger.mjs'], after: 'the records build' });
+    // The results texts of the Northern Ireland elections: the catalogue shows them and Browse reads
+    // them in the second records build. It prints each text that changed, with its words.
+    add({ id: 'election-texts', cmd: 'node', args: ['scripts/build/build-election-texts.mjs'], after: 'the records build (the results) and the registries' });
     // The catalogue reads en.json and ga.json, which are built, not committed (R10, 6 Dec 2026).
     add({ id: 'i18n', cmd: 'npm', args: ['run', '-s', 'i18n:build'], after: 'the translation sources (the catalogue reads the language files)' });
     add({ id: 'catalogue', cmd: 'node', args: ['scripts/build/catalogue/build-catalogue.mjs'], after: 'the records build (its people) and the maps' });
@@ -220,7 +224,7 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     // before records:build and so used the previous build's manifest). They are records inputs: the
     // second build follows them.
     add({ id: 'ni-local', cmd: 'node', args: ['scripts/build/build-ni-local-grouped.mjs'], after: 'the records build (its election manifest), the NI council rounds, maps.json and the maps index' });
-    add({ id: 'records-again', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'the ledgers, the catalogue, the maps index and the NI council year files written above' });
+    add({ id: 'records-again', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: "the ledgers, the elections' results texts, the catalogue, the maps index and the NI council year files written above" });
     add({ id: 'local-artefacts', cmd: 'npm', args: ['run', '-s', 'build:local-artefacts'], after: 'the final records build (sitemaps, Browse cache tokens, site figures, status, licence)' });
     // --apply takes one page. About states no figures since 18 Dec 2026 (Phelim Birch's text).
     add({ id: 'stats-home', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/index.html', '--require', 'publicMaps,statistics,elections,people'], after: 'the site figures' });

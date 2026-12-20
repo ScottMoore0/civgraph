@@ -108,12 +108,11 @@
  *   title?: string, displayTitle?: string, displayProvider?: string, contestType?: string, type?: string,
  *   constituencies?: (string | null | undefined)[], results?: ContestResult[]
  * }} ElectionLike
- * @typedef {{ text: string[], links?: RawReferenceItem[] }} ElectionAbout
  * @typedef {{ url?: string, qid?: string }} ElectionArticle
  * @typedef {import('@civgraph/core/election-view-model.mjs').ElectionRecord} NiElectionRecord
  * @typedef {import('../../lib/election-names.mjs').ElectionNameScope} ElectionNameScope
  * Lookups read once and kept on the function that reads them (its own property).
- * @typedef {{ all?: Record<string, ElectionAbout>, author?: string }} AboutCache
+ * @typedef {{ of?: ReturnType<typeof import('../../lib/election-about.mjs').readElectionAbouts> }} AboutCache
  * @typedef {{ all?: Record<string, ElectionArticle> }} ArticleCache
  * @typedef {{ registry?: import('@civgraph/registries/election-bodies.mjs').ElectionBodiesRegistry }} RegistryCache
  * @typedef {{ labels?: Map<string, string> }} LabelsCache

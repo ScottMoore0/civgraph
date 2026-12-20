@@ -437,18 +437,29 @@ export function electionBody(page, { canonical, links } = {}) {
         }),
       }),
     });
-    const description = card?.description && card.descriptionBy
+    // A person's description is quoted and credited to them; a results text the program wrote from
+    // the records is plain and credited to the records (owner, 20 December 2026).
+    const description = card?.description && (card.descriptionBy || card.descriptionCredit)
       ? recordSection({
         id: 'description',
         title: 'Description',
-        note: `By ${card.descriptionBy}`,
-        body: html`<blockquote class="cg-citation-block"><p>${card.description}</p></blockquote>`,
+        note: card.descriptionBy ? `By ${card.descriptionBy}` : card.descriptionCredit,
+        body: card.descriptionBy ? html`<blockquote class="cg-citation-block"><p>${card.description}</p></blockquote>` : html`<p>${card.description}</p>`,
+      })
+      : '';
+    // Why the election was called and what followed, in its author's words; no heading without one.
+    const context = card?.context
+      ? recordSection({
+        id: 'context',
+        title: 'Context',
+        note: `By ${card.context.by}`,
+        body: html`<blockquote class="cg-citation-block">${card.context.text.map((p) => html`<p>${p}</p>`)}</blockquote>`,
       })
       : '';
     body = recordLayout({
       header,
       infobox: box,
-      main: [reviewNote(page), description, result, constituencies, areaResults(election), sources.section, electionLiteratureSection(page.literature || []), openDataSection(election)],
+      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, electionLiteratureSection(page.literature || []), openDataSection(election)],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {

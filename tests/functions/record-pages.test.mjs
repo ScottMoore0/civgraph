@@ -25,7 +25,7 @@ import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mj
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SHELL = readFileSync(path.join(ROOT, 'site', 'browse', 'index.html'), 'utf8');
 
-// A round (owner, 13 Dec 2026): no description until the owner writes one; its polls and figures.
+// A round (owner, 13 Dec 2026) with no description on its card; its polls and figures.
 const GROUPED_NI = {
   id: 'ni-local__1946', key: 'ni-local__1946', slug: 'ni-local-1946', entryKind: 'election',
   title: '1946 Northern Ireland local elections',
@@ -309,12 +309,15 @@ test('a grouped local-election year renders from its card and year file, server-
   assert.ok(body.includes('<link rel="canonical" href="https://civgraph.net/browse/elections/ni-local-1946">'));
   const year = JSON.parse(readFileSync(path.join(ROOT, 'render/metadata/ni-local/1946.json'), 'utf8'));
   // The card's polls (D1): council, date, seats, contests and those returned unopposed, each
-  // linking to its own page; the round's figures in one line; no description written by code.
+  // linking to its own page; the round's figures in one line; nothing where the card has no text.
   assert.ok(body.includes('<h2>Polls</h2>'));
   assert.ok(body.includes('<a href="/browse/elections/antrim-county-council-1946-05-30">Antrim County Council</a>'));
   assert.ok(body.includes('<td>30 May 1946</td><td class="browse-num">23</td><td class="browse-num">23</td><td class="browse-num">19</td>'));
   assert.ok(body.includes('2 polls, 30 contests (21 returned unopposed), 75 candidacies, 51 seats.'));
-  assert.ok(!body.includes('browse-description"'), 'no description until the owner writes one');
+  assert.ok(!body.includes('browse-description"'), 'no description on the card, none on the page');
+  assert.ok(!body.includes('Context'), 'no heading without a Context text');
+  const described = String(groupedYearHero({ card: { ...GROUPED_NI, description: 'Elections for two of them.', descriptionCredit: "Generated from Civgraph's records", context: { text: ['Why it was held.', 'What followed.'], by: 'Scott Moore' } }, yearFile: null }));
+  assert.match(described, /<p class="browse-description">Elections for two of them\.<\/p>\s*<p class="browse-description-by">Generated from Civgraph(&#39;|')s records<\/p>\s*<div class="browse-context"><h2>Context<\/h2><p class="browse-description">Why it was held\.<\/p><p class="browse-description">What followed\.<\/p><p class="browse-description-by">Context: Scott Moore<\/p><\/div>/);
   assert.match(body, /\d+ council rounds, [\d,]+ contests; \d+ complete, \d+ partial/);
   // Without the card's polls (a card built before them), the year file's rounds, each linked,
   // a partial one with its completeness line (data/elections/round-completeness.json), read from

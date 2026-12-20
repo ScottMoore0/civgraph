@@ -1,0 +1,718 @@
+{
+ "schemaVersion": 1,
+ "description": "The words of the results texts of Northern Ireland elections, and the rules' settings. The program (packages/core/src/election-text/) fills these sentences from Civgraph's records; it writes no sentence of its own. Approved by the owner, 20 December 2026. To change how the texts read, change a sentence here and run npm run build:election-texts, which lists the texts that changed. Words in {curly brackets} are filled in from the records: keep them. {Number} is the number in words with a capital; {number} is in words below ten. Schema: packages/registries/schemas/election-text.schema.json; checks: packages/registries/src/election-text.mjs.",
+ "credit": "Generated from Civgraph's records",
+ "settings": {
+  "parties_named": {
+   "value": 3,
+   "about": "How many parties a council election names."
+  },
+  "most_extra_sentences": {
+   "value": 3,
+   "about": "After the results, no more than this many extra sentences (owner, 20 December 2026: three)."
+  },
+  "name_defeats_up_to": {
+   "value": 3,
+   "about": "Name the sitting members who lost if there were this many or fewer; otherwise give the number."
+  },
+  "no_seats_vote_share": {
+   "value": 10,
+   "about": "Mention a party that won no seats if it had at least this share (%) of the votes."
+  },
+  "big_change_parliament": {
+   "value": 8,
+   "about": "Mention changes since the last election when one party gained or lost this share (%) of all the seats."
+  },
+  "big_change_council": {
+   "value": 5,
+   "about": "The same, for the district councils."
+  },
+  "new_party_council": {
+   "value": 2,
+   "about": "Mention a party's first council seats if they were at least this share (%) of the seats."
+  },
+  "lost_all_from": {
+   "value": 2,
+   "about": "Mention a party that lost all its seats if it had this many (or still had a large vote)."
+  },
+  "long_gap_years": {
+   "value": 6,
+   "about": "\"the first since 1935\" when the last election was this many years before."
+  },
+  "short_gap_months": {
+   "value": 11,
+   "about": "\"held ten months after the previous election\" when it was this many months or fewer."
+  },
+  "near_poll_days": {
+   "value": 30,
+   "about": "Mention another Northern Ireland poll this many days before or after."
+  },
+  "late_appointment_days": {
+   "value": 180,
+   "about": "Say how long after the election the First Ministers were appointed, if longer than this."
+  },
+  "councils_named": {
+   "value": 3,
+   "about": "Name the councils that voted, 1921 to 1972, if there were this many or fewer; otherwise count them."
+  }
+ },
+ "sentences": {
+  "addition.same-day": {
+   "when": "Added to an opening after a comma. At most one of these is used: the first that applies. Another Northern Ireland poll was held on the same day.",
+   "text": "held on the same day as {polls}"
+  },
+  "addition.short-gap": {
+   "when": "The previous election of the same body was short_gap_months ago or fewer.",
+   "text": "held {months} months after the previous election"
+  },
+  "addition.long-gap": {
+   "when": "The previous election of the same body was long_gap_years ago or more.",
+   "text": "the first since {year}"
+  },
+  "addition.before": {
+   "when": "Another Northern Ireland poll was held up to near_poll_days earlier.",
+   "text": "held {days} days after {polls}"
+  },
+  "addition.after": {
+   "when": "Another Northern Ireland poll was held up to near_poll_days later.",
+   "text": "held {days} days before {polls}"
+  },
+  "results.list": {
+   "when": "The usual case: one seat to a constituency.",
+   "text": "Northern Ireland elected {number} {members}: {list}."
+  },
+  "results.list-constituencies": {
+   "when": "A constituency had more than one seat.",
+   "text": "Northern Ireland elected {number} {members} from {constituencies} constituencies: {list}."
+  },
+  "results.one-party": {
+   "when": "One party won every seat.",
+   "text": "Northern Ireland elected {number} {members}, all from {party}{share}."
+  },
+  "results.one-party-constituencies": {
+   "when": "One party won every seat, and a constituency had more than one.",
+   "text": "Northern Ireland elected {number} {members} from {constituencies} constituencies, all from {party}{share}."
+  },
+  "results.one-party-share": {
+   "when": "Added to the last two when every seat was contested.",
+   "text": ", which had {share} of the vote"
+  },
+  "results.list-two-tiers": {
+   "when": "The 1996 Forum: constituency seats and regional list seats.",
+   "text": "Northern Ireland elected {number} {members}, {first} in {constituencies} constituencies and {second} from regional party lists: {list}."
+  },
+  "results.by-elections": {
+   "when": "The by-elections of 23 January 1986: the opening.",
+   "text": "By-elections held on {date} in {number} of Northern Ireland's {all} constituencies."
+  },
+  "results.by-elections-list": {
+   "when": "The by-elections of 23 January 1986: who won.",
+   "text": "They elected {number} {members}: {list}."
+  },
+  "extra.seats-up": {
+   "when": "The number of seats rose since the last election of the same body.",
+   "text": "The number of seats had risen from {before} to {now}."
+  },
+  "extra.seats-up-new": {
+   "when": "The number of seats rose because of one new constituency.",
+   "text": "The number of seats had risen from {before} to {now}, and {name} was a new constituency."
+  },
+  "extra.seats-down": {
+   "when": "The number of seats fell since the last election of the same body.",
+   "text": "The number of seats had fallen from {before} to {now}."
+  },
+  "extra.new-system": {
+   "when": "The voting system differs from the last election of the same body, for the first time.",
+   "text": "It was the first {series} to use {system} in place of {old}."
+  },
+  "extra.new-system-except": {
+   "when": "The same, where a constituency kept the old system.",
+   "text": "It was the first {series} to use {system} in place of {old}, which {exception} kept."
+  },
+  "extra.first-largest": {
+   "when": "A party won the most seats for the first time in the series. Never claimed for the first election of a series.",
+   "text": "It was the first {series} at which {party} won the most seats{where}."
+  },
+  "extra.nationalists-ahead": {
+   "when": "Nationalist members outnumbered unionist members for the first time (see blocs).",
+   "text": "Nationalists won more seats than unionists for the first time ({nationalists} to {unionists})."
+  },
+  "extra.unionists-below-half": {
+   "when": "Unionist members were half or fewer of those elected for the first time (see blocs).",
+   "text": "Unionists won {unionists} of the {number} seats, the first time they had not won a majority."
+  },
+  "extra.votes-not-seats": {
+   "when": "The party with the most votes did not win the most seats. Only when every seat was contested.",
+   "text": "{party} won the most votes, {share} to {second}'s {second_share}."
+  },
+  "extra.votes-not-seats-first": {
+   "when": "The same, for a party that had not won the most votes before in the series.",
+   "text": "{party} won the most votes for the first time, {share} to {second}'s {second_share}."
+  },
+  "extra.took": {
+   "when": "One sitting member stood and lost a seat (Westminster).",
+   "text": "{winner} took {seat} from {loser}{office}."
+  },
+  "extra.took-two": {
+   "when": "Two sitting members stood and lost their seats.",
+   "text": "{winner} took {seat} from {loser}{office}, and {winner2} took {seat2} from {loser2}{office2}."
+  },
+  "extra.office": {
+   "when": "Added when the records show the defeated member held the office on polling day.",
+   "text": ", {office}"
+  },
+  "extra.leader-office": {
+   "when": "How the office of a defeated party leader is written.",
+   "text": "the leader of {party}"
+  },
+  "extra.president-office": {
+   "when": "How the office of a defeated party president is written.",
+   "text": "the president of {party}"
+  },
+  "extra.defeated": {
+   "when": "Three or more sitting members lost, up to name_defeats_up_to.",
+   "text": "{Number} sitting MPs were defeated: {list}."
+  },
+  "extra.defeated-name": {
+   "when": "Each member in that list.",
+   "text": "{name} ({seat}{office})"
+  },
+  "extra.defeated-one-party": {
+   "when": "The same, where all were of one party.",
+   "text": "{Number} sitting MPs, all from {party}, were defeated: {list}."
+  },
+  "extra.defeated-many": {
+   "when": "More than name_defeats_up_to lost.",
+   "text": "{Number} sitting MPs were defeated."
+  },
+  "extra.defeated-many-office": {
+   "when": "More than name_defeats_up_to lost, and one or more held an office.",
+   "text": "{Number} sitting MPs were defeated, among them {list}."
+  },
+  "extra.kept": {
+   "when": "A member kept the seat as an independent after winning it for a party.",
+   "text": "{name}, elected for {old} in {year}, kept {seat} as {new}."
+  },
+  "extra.kept-for": {
+   "when": "A member kept the seat for another party.",
+   "text": "{name}, elected for {old} in {year}, kept {seat} for {new}."
+  },
+  "extra.lost-all": {
+   "when": "A party that had won at least lost_all_from seats last time won none.",
+   "text": "{party}, which had won {before} in {year}, won none."
+  },
+  "extra.lost-all-share": {
+   "when": "The same, where it still had a share of the vote of no_seats_vote_share or more.",
+   "text": "{party}, which had won {before} in {year}, won none with {share} of the vote."
+  },
+  "extra.lost-all-two": {
+   "when": "Two parties did.",
+   "text": "{party} and {party2}, which had won {before} and {before2} seats in {year}, won none."
+  },
+  "extra.no-seats": {
+   "when": "A party won no seats with at least no_seats_vote_share of the votes.",
+   "text": "{party} won {share} of the votes cast but no seats."
+  },
+  "extra.returned": {
+   "when": "A party that won none last time, but had won seats before that, won seats again.",
+   "text": "{party}, which had won no seats in {year}, won {now}."
+  },
+  "extra.first-seats-one": {
+   "when": "A party won its first seat in the series, and won seats again later (or it is the latest election).",
+   "text": "It was the first {series} at which {party} won a seat{where}."
+  },
+  "extra.first-seats-many": {
+   "when": "One or more parties won their first seats.",
+   "text": "It was the first {series} at which {parties} won seats{where}."
+  },
+  "extra.changes": {
+   "when": "The number of seats is the same, and one party gained or lost at least big_change_parliament (councils: big_change_council) of them: the biggest gain and the biggest loss.",
+   "text": "Compared with {year}, {up_party} gained {up} and {down_party} lost {down}."
+  },
+  "extra.changes-up": {
+   "when": "The same, where no loss was half that large.",
+   "text": "Compared with {year}, {up_party} gained {up}."
+  },
+  "extra.changes-down": {
+   "when": "The same, where no gain was half that large.",
+   "text": "Compared with {year}, {down_party} lost {down}."
+  },
+  "extra.uncontested-one": {
+   "when": "One constituency of several seats was uncontested. The uncontested sentences always follow the results, outside the limit.",
+   "text": "One of the {all} constituencies was uncontested."
+  },
+  "extra.uncontested-seats": {
+   "when": "More than one seat was uncontested.",
+   "text": "{Number} of the {all} seats were uncontested{record}."
+  },
+  "extra.uncontested-one-seat": {
+   "when": "One seat was uncontested.",
+   "text": "One of the {all} seats was uncontested."
+  },
+  "extra.uncontested-constituencies": {
+   "when": "Several constituencies of several seats were uncontested.",
+   "text": "{Number} of the {all} constituencies were uncontested."
+  },
+  "extra.uncontested-named": {
+   "when": "One or two constituencies of several seats were uncontested.",
+   "text": "{names} {was} uncontested."
+  },
+  "extra.uncontested-record": {
+   "when": "Added where no other election of the series had as many uncontested seats.",
+   "text": ", the most at any {series}"
+  },
+  "extra.turnout-low": {
+   "when": "The lowest turnout in the unbroken run of elections with every seat contested.",
+   "text": "Turnout was {turnout}, the lowest at any {series}{since}."
+  },
+  "extra.turnout-high": {
+   "when": "The highest turnout in that run.",
+   "text": "Turnout was {turnout}, the highest at any {series}{since}."
+  },
+  "extra.turnout-since": {
+   "when": "Added where the run does not go back to the start of the series.",
+   "text": " in Northern Ireland since {year}"
+  },
+  "extra.defeated-office-name": {
+   "when": "Each member in that list.",
+   "text": "{name} ({seat}), {office}"
+  },
+  "government.first-pm": {
+   "when": "The first election to the Parliament of Northern Ireland. These are always the last sentence, outside the limit.",
+   "text": "{name} became the first Prime Minister of Northern Ireland."
+  },
+  "government.pm": {
+   "when": "The Prime Minister on polling day, where he stayed in office.",
+   "text": "{name} remained Prime Minister."
+  },
+  "government.pm-next": {
+   "when": "One new Prime Minister before the next election.",
+   "text": "{name} took over in {date}."
+  },
+  "government.pm-next-two": {
+   "when": "Two new Prime Ministers before the next election.",
+   "text": "{name} took over in {date}, followed by {name2} in {date2}."
+  },
+  "government.first-ministers": {
+   "when": "The first appointment after an Assembly election.",
+   "text": "{head} and {deputy} were appointed as First Minister and deputy First Minister in {date}{late}."
+  },
+  "government.first-ministers-again": {
+   "when": "The same two people were appointed again.",
+   "text": "{head} and {deputy} were reappointed as First Minister and deputy First Minister."
+  },
+  "government.late": {
+   "when": "Added when the appointment came more than late_appointment_days after the election.",
+   "text": ", {months} months after the election"
+  },
+  "government.chief-executive": {
+   "when": "The Executive of 1974.",
+   "text": "{name} was Chief Executive of the Northern Ireland Executive from {start} to {end}."
+  },
+  "district.opening": {
+   "when": "A district council round with the same councils and no more seats than the last.",
+   "text": "Elections for Northern Ireland's {councils} district councils, which had a total of {seats} seats"
+  },
+  "district.opening-up": {
+   "when": "More seats than last time.",
+   "text": "Elections for Northern Ireland's {councils} district councils, which had a total of {seats} seats (up from {before})"
+  },
+  "district.opening-first": {
+   "when": "The first round.",
+   "text": "First elections for Northern Ireland's {councils} district councils, which had a total of {seats} seats"
+  },
+  "district.opening-new": {
+   "when": "A new set of councils.",
+   "text": "First elections for Northern Ireland's {councils} new district councils, which had a total of {seats} seats (the {old_councils} councils they replaced had {before})"
+  },
+  "district.parties": {
+   "when": "The parties with the most seats, up to parties_named, with their share of the seats: the first.",
+   "text": "{party} won {n} seats ({share})"
+  },
+  "district.others": {
+   "when": "Each further party.",
+   "text": "{party} won {n} ({share})"
+  },
+  "district.parties-no-figure": {
+   "when": "The first party, where its total is withheld (data/catalogue/election-text-holds.json).",
+   "text": "{party} won the most seats"
+  },
+  "district.others-no-figure": {
+   "when": "A further party, where its total is withheld (data/catalogue/election-text-holds.json).",
+   "text": "{party} was next"
+  },
+  "district.system": {
+   "when": "The voting system differs from the last council elections before 1973.",
+   "text": "They were held by the single transferable vote, in place of {old} at the previous council elections."
+  },
+  "district.first-largest": {
+   "when": "A party won the most seats for the first time. \"Full round\" leaves by-elections out.",
+   "text": "It was the first full round of district council elections at which {party} won the most seats."
+  },
+  "district.first-seats-one": {
+   "when": "A party won its first seat.",
+   "text": "It was the first full round of district council elections at which {party} won a seat."
+  },
+  "district.first-seats-many": {
+   "when": "One or more parties won their first seats, of at least new_party_council of the seats.",
+   "text": "It was the first full round of district council elections at which {parties} won seats."
+  },
+  "district.uncontested": {
+   "when": "Electoral areas with no contest.",
+   "text": "{Number} seats were uncontested, in {areas}."
+  },
+  "district.area": {
+   "when": "Each area in that list.",
+   "text": "{name} ({council})"
+  },
+  "dates.exact": {
+   "when": "Every council voted on one day.",
+   "text": "on {date}"
+  },
+  "dates.mainly": {
+   "when": "At least four councils in five voted on one day.",
+   "text": "mainly on {date}"
+  },
+  "dates.months": {
+   "when": "Otherwise: the months.",
+   "text": "in {months} {year}"
+  },
+  "dates.between": {
+   "when": "By-elections in three months or more.",
+   "text": "between {first} and {last} {year}"
+  },
+  "councils.opening": {
+   "when": "A year, 1921 to 1972, when the county and rural district councils were elected. These texts say only which councils voted and when (owner, 20 December 2026).",
+   "text": "Elections for {number} of Northern Ireland's councils ({breakdown}). The urban councils voted {urban_dates}, and the county and rural district councils {rural_dates}."
+  },
+  "councils.opening-urban": {
+   "when": "A year when only urban councils were.",
+   "text": "Elections for {number} of Northern Ireland's urban councils, held {dates}."
+  },
+  "councils.opening-named-one": {
+   "when": "Only one council was elected that year.",
+   "text": "Election for {list}, held {dates}."
+  },
+  "councils.opening-named": {
+   "when": "So few councils were elected that year (councils_named or fewer) that they can be named.",
+   "text": "Elections for {list}, held {dates}."
+  },
+  "councils.also-one": {
+   "when": "Added in a year with one by-election as well.",
+   "text": "There was also a by-election for {list} {dates}."
+  },
+  "councils.also": {
+   "when": "Added in a year with by-elections for councils_named or fewer councils as well.",
+   "text": "There were also by-elections for {list} {dates}."
+  },
+  "councils.also-many": {
+   "when": "Added in a year with by-elections for more councils as well.",
+   "text": "There were also by-elections for {number} councils {dates}."
+  },
+  "referendum.opening": {
+   "when": "A referendum in Northern Ireland alone.",
+   "text": "Referendum held in Northern Ireland on the question “{question}”"
+  },
+  "referendum.opening-uk": {
+   "when": "A referendum across the United Kingdom (referendums.ukWide).",
+   "text": "Referendum held across the United Kingdom on the question “{question}”"
+  },
+  "referendum.result": {
+   "when": "The result.",
+   "text": "Northern Ireland voted {first_share} {first} / {second_share} {second}, on a turnout of {turnout}."
+  },
+  "referendum.areas": {
+   "when": "The votes were counted in more than one area.",
+   "text": "{first} had a majority in {won} of the {all} {area_word}."
+  },
+  "referendum.linked-result": {
+   "when": "A vote in the Republic of Ireland on the same day (referendums.linked).",
+   "text": "On the same day the Republic of Ireland voted {first_share} {first} / {second_share} {second} on the 19th amendment to its constitution."
+  }
+ },
+ "bodies": {
+  "house-of-commons-of-the-united-kingdom": {
+   "opening": "Election for the {nth} Parliament of the United Kingdom",
+   "poll": "the UK general election",
+   "members": "MPs",
+   "series": "UK general election",
+   "seriesPlace": " in Northern Ireland",
+   "extras": [
+    "seats",
+    "new-system",
+    "first-largest",
+    "blocs",
+    "votes-not-seats",
+    "defeats",
+    "lost-all",
+    "no-seats",
+    "returned",
+    "first-seats",
+    "kept",
+    "turnout"
+   ],
+   "returnedFrom": 1,
+   "uncontestedBy": "constituency"
+  },
+  "parliament-of-northern-ireland": {
+   "opening": "Election for the {nth} Parliament of Northern Ireland",
+   "poll": "the election for the Parliament of Northern Ireland",
+   "members": "MPs",
+   "series": "general election to the Parliament",
+   "lastOpening": "Election for the {nth} and last Parliament of Northern Ireland",
+   "extras": [
+    "seats",
+    "new-system",
+    "first-largest",
+    "votes-not-seats",
+    "lost-all",
+    "no-seats",
+    "returned",
+    "first-seats",
+    "changes"
+   ],
+   "returnedFrom": 2,
+   "uncontestedBy": "seat",
+   "uncontestedRecord": true,
+   "government": "prime-ministers"
+  },
+  "northern-ireland-assembly": {
+   "opening": "Election for the {nth} Northern Ireland Assembly",
+   "poll": "the Northern Ireland Assembly election",
+   "members": "MLAs",
+   "series": "election to the Assembly",
+   "extras": [
+    "seats",
+    "new-system",
+    "first-largest",
+    "blocs",
+    "votes-not-seats",
+    "lost-all",
+    "no-seats",
+    "returned",
+    "first-seats",
+    "changes",
+    "turnout"
+   ],
+   "returnedFrom": 2,
+   "uncontestedBy": "seat",
+   "government": "first-ministers"
+  },
+  "northern-ireland-assembly.unnumbered": {
+   "opening": "Election for the Northern Ireland Assembly of {year}",
+   "poll": "the Northern Ireland Assembly election",
+   "members": "members",
+   "extras": [
+    "votes-not-seats",
+    "no-seats"
+   ],
+   "uncontestedBy": "seat",
+   "government": "chief-executive"
+  },
+  "northern-ireland-constitutional-convention": {
+   "opening": "Election for the Northern Ireland Constitutional Convention",
+   "poll": "the Constitutional Convention election",
+   "members": "members",
+   "extras": [
+    "votes-not-seats",
+    "no-seats"
+   ],
+   "uncontestedBy": "seat"
+  },
+  "northern-ireland-forum-for-political-dialogue": {
+   "opening": "Election for the Northern Ireland Forum for Political Dialogue",
+   "poll": "the Forum election",
+   "members": "members",
+   "extras": [
+    "votes-not-seats",
+    "no-seats"
+   ],
+   "uncontestedBy": "seat"
+  }
+ },
+ "districtPoll": "the district council elections",
+ "otherPolls": {
+  "european-parliament": "the European Parliament election"
+ },
+ "councils": {
+  "kinds": [
+   {
+    "suffix": "-county-council",
+    "rural": true,
+    "one": "county council",
+    "many": "county councils"
+   },
+   {
+    "suffix": "-rural-district-council",
+    "rural": true,
+    "one": "rural district council",
+    "many": "rural district councils"
+   },
+   {
+    "suffix": "",
+    "one": "urban council",
+    "many": "urban councils"
+   },
+   {
+    "suffix": "-town-commissioners",
+    "one": "town commission",
+    "many": "town commissions"
+   }
+  ],
+  "nominalDays": {
+   "value": [
+    15,
+    16
+   ],
+   "about": "Council polls dated on these days of the month carry the day fixed by law, not a known polling day; only the month is given."
+  }
+ },
+ "referendums": {
+  "polls": {
+   "northern-ireland-referendum__1973-03-08-border-poll": "the border poll",
+   "northern-ireland-referendum__1975-06-05-eec-membership": "the referendum on European Community membership",
+   "northern-ireland-referendum__1998-05-22-belfast-agreement": "the Good Friday Agreement referendum",
+   "northern-ireland-referendum__2011-05-05-alternative-vote": "the Alternative Vote referendum",
+   "northern-ireland-referendum__2016-06-23-eu-membership": "the EU referendum"
+  },
+  "ukWide": [
+   "northern-ireland-referendum__1975-06-05-eec-membership",
+   "northern-ireland-referendum__2011-05-05-alternative-vote",
+   "northern-ireland-referendum__2016-06-23-eu-membership"
+  ],
+  "areaWord": {
+   "northern-ireland-referendum__2011-05-05-alternative-vote": "counting areas",
+   "northern-ireland-referendum__2016-06-23-eu-membership": "constituencies"
+  },
+  "linked": {
+   "northern-ireland-referendum__1998-05-22-belfast-agreement": "ireland-referendum__1998-05-22-northern-ireland"
+  }
+ },
+ "systems": {
+  "fptp": "first past the post",
+  "block-vote": "first past the post",
+  "stv-hare": "the single transferable vote",
+  "stv-gregory": "the single transferable vote"
+ },
+ "parties": {
+  "uup": "the Ulster Unionist Party",
+  "dup": "the Democratic Unionist Party",
+  "sinn-fein": "Sinn Féin",
+  "sdlp": "the SDLP",
+  "alliance": "Alliance",
+  "tuv": "Traditional Unionist Voice",
+  "green": "the Green Party",
+  "pbp": "People Before Profit",
+  "pup": "the Progressive Unionist Party",
+  "ukup": "the UK Unionist Party",
+  "ni-womens-coalition": "the Northern Ireland Women's Coalition",
+  "ulster-democratic-party": "the Ulster Democratic Party",
+  "ulster-popular-unionist-party": "the Ulster Popular Unionist Party",
+  "uuup": "the United Ulster Unionist Party",
+  "vanguard-unionist-progressive-party": "the Vanguard Unionist Progressive Party",
+  "unionist-party-of-northern-ireland": "the Unionist Party of Northern Ireland",
+  "protestant-unionist": "the Protestant Unionist Party",
+  "ni-labour": "the Northern Ireland Labour Party",
+  "labour-coalition": "the Labour Coalition",
+  "irish-labour": "Irish Labour",
+  "independent-labour": "Independent Labour",
+  "ind-labour-group": "the Independent Labour Group",
+  "ind-unionist-party": "the Independent Unionist Party",
+  "republican-labour": "Republican Labour",
+  "commonwealth-labour-party": "the Commonwealth Labour Party",
+  "socialist-republican-party": "the Socialist Republican Party",
+  "nationalist-party": "the Nationalist Party",
+  "national-democratic-party": "the National Democratic Party",
+  "ulster-liberal": "the Ulster Liberal Party",
+  "unbought-tenants": "the Unbought Tenants",
+  "unity": "Unity",
+  "fianna-fail": "Fianna Fáil",
+  "iip": "the Irish Independence Party",
+  "irish-citizen-association": "the Irish Citizen Association",
+  "progressive-unionist": "the Ulster Progressive Unionist Association",
+  "conservative": "the Conservatives",
+  "pro-assembly-unionist": "the Pro-Assembly Unionists",
+  "ratepayers-association": "the Ratepayers' Association",
+  "united-loyalist-unionist": "the United Loyalist Unionists"
+ },
+ "independents": {
+  "independent": {
+   "one": "independent",
+   "many": "independents"
+  },
+  "independent-other": {
+   "one": "independent",
+   "many": "independents"
+  },
+  "independent-unionist": {
+   "one": "independent unionist",
+   "many": "independent unionists"
+  },
+  "unofficial-unionist": {
+   "one": "unofficial unionist",
+   "many": "unofficial unionists"
+  },
+  "independent-nationalist": {
+   "one": "independent nationalist",
+   "many": "independent nationalists"
+  },
+  "anti-partitionist": {
+   "one": "anti-partition candidate",
+   "many": "anti-partition candidates"
+  },
+  "anti-h-block": {
+   "one": "anti-H-Block candidate",
+   "many": "anti-H-Block candidates"
+  },
+  "republican": {
+   "one": "Republican",
+   "many": "Republicans"
+  }
+ },
+ "ballotLabels": {
+  "about": "A label on the ballot that the records file under a later party: the label is used instead.",
+  "labels": [
+   {
+    "party": "sinn-fein",
+    "label": "Republican",
+    "use": "republican"
+   }
+  ]
+ },
+ "notNewParties": [
+  "independent-labour",
+  "ind-labour-group"
+ ],
+ "offices": {
+  "firstMinister": "the First Minister",
+  "primeMinister": "the Prime Minister of Northern Ireland"
+ },
+ "blocs": {
+  "about": "Who counts as unionist and nationalist in the two sentences about the blocs. The parties of 1998 on are as in the register of Assembly designations.",
+  "unionist": [
+   "dup",
+   "uup",
+   "tuv",
+   "pup",
+   "ukup",
+   "independent-unionist",
+   "ulster-popular-unionist-party",
+   "uuup",
+   "vanguard-unionist-progressive-party",
+   "protestant-unionist",
+   "unofficial-unionist",
+   "ind-unionist-party"
+  ],
+  "nationalist": [
+   "sinn-fein",
+   "sdlp",
+   "nationalist-party",
+   "independent-nationalist",
+   "unity",
+   "anti-partitionist",
+   "republican",
+   "fianna-fail",
+   "national-democratic-party"
+  ]
+ }
+}
