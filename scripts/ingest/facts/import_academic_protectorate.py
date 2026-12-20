@@ -49,7 +49,7 @@ WIKI = {'kind': 'web', 'title': 'Wikipedia, "MPs for Ireland in the Protectorate
         'url': 'https://en.wikipedia.org/wiki/MPs_for_Ireland_in_the_Protectorate_Parliament', 'accessed': '2026-12-20'}
 ORDINANCE = {'kind': 'official', 'title': 'Ordinance of 27 June 1654 for the distribution of the Irish seats, in C. H. Firth and R. S. Rait (eds), Acts and Ordinances of the Interregnum, 1642-1660 (1911), pp. 932-933',
              'url': 'https://www.british-history.ac.uk/no-series/acts-ordinances-interregnum/pp932-933', 'accessed': '2026-12-20'}
-HOP_TEMPLE = {'kind': 'book', 'title': 'The History of Parliament: the House of Commons 1660-1690, ed. B. D. Henning (1983), member biography: TEMPLE, Sir John (c.1601-77) (Sligo, Roscommon and Leitrim 1654)',
+HOP_TEMPLE = {'kind': 'web', 'title': 'The History of Parliament: the House of Commons 1660-1690, ed. B. D. Henning (1983), member biography: TEMPLE, Sir John (c.1601-77) (Sligo, Roscommon and Leitrim 1654)',
               'url': 'https://www.historyofparliamentonline.org/volume/1660-1690/member/temple-sir-john-1601-77'}
 PARLIAMENTS = {'1654-09-03': '1655-01-22', '1656-09-17': '1658-02-04', '1659-01-27': '1659-04-22'}
 HELD = {   # printed name -> person id, and the evidence (w60-data phase 1; Temple: phase 2)
