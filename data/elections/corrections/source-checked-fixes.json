@@ -87,6 +87,7 @@
     "w57-records-2026-12-16": "Northern Ireland labels, votes and a name the labour research of 15-16 Dec 2026 proved wrong (stream w57-records; owner approval of 16 Dec 2026): Jack Beattie, Belfast West 1945, Independent Labour; Robert Gageby, Belfast North, January 1910, Labour, held as Labour Party (UK) because the site reads a bare Labour as Irish Labour; John Gerard Brady, not Jack Beattie, Belfast Pottinger 1953; the 1953 votes of Belfast Falls. With them the polling day of the three Belfast contests of January 1910, confirmed by two independent sources (standing approval of 3 Dec 2026). Facts and citations only.",
     "w59-corrections-2026-12-18": "Votes, party labels and electorates that two agreeing independent sources confirm (stream w59-corrections; the owner's decision of 18 Dec 2026 extending the standing two-source rule of 3 Dec 2026 to vote figures, party labels and electorates): the 1918 general election in Ireland, held twice (the Dail record from ElectionsIreland.org and the Westminster record), checked against the newspapers of 30 December 1918 to 4 January 1919 (Thomas H. Burn Labour Unionist; Mid Armagh, South Roscommon, East Donegal and East Down votes; the Belfast Labour Representation Committee's four candidates, James Bennett Independent Labour and Michael Carolan Sinn Fein, held as Irish Labour and Independent), Niall Cusack Independent Labour in Belfast South 1997, and the Belfast council electorates of St George's and Shankill, 15 January 1927. Winifred Carney's 1918 vote is held for a page check. Round 2 (owner approval of 18 Dec 2026): Mark Langhammer's European election label of 1989, the Labour Representation Group (ARK; Elliott & Flackes). Facts and citations only.",
     "w60-data-2026-12-20": "Party labels, figures and names two sources confirm (stream w60-data; owner decisions B8 and B10 of 20 Dec 2026). Northern Ireland councils: 22 United Ulster Unionist Party candidacies of 1977 and 1981 the import had filed as UUP, twelve other labels of 1973-2001, and Court's total poll of 2001, each read on the Electoral Office's declaration sheet, with ARK's page and, for the UUUP, the party name the import took from Wikipedia. The Dail record of the 1918 election: Denis Kilbride's vote, the labels of William Alexander and Sir Walter Nugent, and the names McCalmont and Hazleton (w59-loose-ends).",
+    "w60-labour-2026-12-20": "Northern Ireland candidacies whose label is some kind of Labour (stream w60-labour's research; owner approval of 20 Dec 2026), two sources each: district councils of 1973-97 and by-elections of 1986-95 printed Labour, Independent Labour, Militant Labour or a local Labour league and held as Independent or with no label; the Labour Party of Northern Ireland of 1985 and Labour '87 apart from Malachi Curran's party of 1998; Frank Hanna and the Independent Labour Group; Heath 1983, Holmes 1990, Cusack 1994 and 1998, O'Connor 1998, Foster 1974. Where the sources are the official sheet and ARK alone, the record says ARK may have worked from the sheet. The council candidacies before 1973 are rules in party-label-interpretations.json.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -3818,7 +3819,7 @@
         "url": "https://www.ark.ac.uk/elections/85-89lgcoleraine.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Total poll was 6.36 (thousands); ARK gives 6,359, which is the valid poll (6,210) plus spoilt votes (149).",
+      "reason": "Total poll was 6.36 (thousands); ARK gives 6,359, which is the valid poll (6,210) plus spoilt votes (149). Roberta Woods (17 May 1989) stood for Labour '87: the Electoral Office's declaration sheet prints \"MS. The Labour Party 87\" and ARK Lab '87. The sheet is the primary record; ARK may have worked from it.",
       "category": "figures",
       "operations": [
         {
@@ -3837,9 +3838,36 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Skerries"
+        },
+        {
+          "op": "candidate",
+          "name": "Roberta Woods",
+          "set": {
+            "Party_Name": "Labour '87",
+            "Party_As_Printed": "MS. The Labour Party 87"
+          }
         }
       ],
-      "internalNote": "Patrick McGowan: candidate id T197089928 was shared with candidates of the same name in other councils (kept by Omagh); given T197089928-coleraine."
+      "internalNote": "Patrick McGowan: candidate id T197089928 was shared with candidates of the same name in other councils (kept by Omagh); given T197089928-coleraine.",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1989, Coleraine: Skerries (PDF p. 16: Roberta Woods printed \"MS. The Labour Party 87\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Coleraine council, 1989: Roberta Woods, Lab '87, 134)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcoleraine.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ]
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -185647,9 +185675,38 @@
           "set": {
             "Candidate_Id": "T2047308257-fermanagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Campbell",
+          "set": {
+            "Party_Name": "Fermanagh Labour League",
+            "Party_As_Printed": "Fer. Lab. League"
+          }
         }
       ],
-      "internalNote": "Nigel Dodds: candidate id T1014313225 was shared with candidates of the same name in other councils (kept by Belfast); given T1014313225-fermanagh. Samuel Foster: candidate id T2047308257 was shared with candidates of the same name in other councils (kept by Armagh); given T2047308257-fermanagh."
+      "internalNote": "Nigel Dodds: candidate id T1014313225 was shared with candidates of the same name in other councils (kept by Belfast); given T1014313225-fermanagh. Samuel Foster: candidate id T2047308257 was shared with candidates of the same name in other councils (kept by Armagh); given T2047308257-fermanagh.",
+      "source": {
+        "title": "Local Government Election Results 1981, Fermanagh: Fermanagh Area E (PDF p. 64: Thomas Campbell printed \"Fer. Lab. League\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Fermanagh council, 1981: Thomas Campbell, LABL, 362)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgfermanagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Thomas Campbell (20 May 1981) stood for the Fermanagh Labour League: the Electoral Office's declaration sheet prints \"Fer. Lab. League\" and ARK LABL. The sheet is the primary record; ARK may have worked from it."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -186465,9 +186522,52 @@
           "set": {
             "Candidate_Id": "T3697887310-ards"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh McMullan",
+          "set": {
+            "Party_Name": "Labour Party of Northern Ireland",
+            "Party_As_Printed": "Labour Party of Northern Ireland"
+          }
         }
       ],
-      "internalNote": "Thomas Benson: candidate id T3697887310 was shared with candidates of the same name in other councils (kept by Larne); given T3697887310-ards."
+      "internalNote": "Thomas Benson: candidate id T3697887310 was shared with candidates of the same name in other councils (kept by Larne); given T3697887310-ards.",
+      "source": {
+        "title": "Local Government Election Results 1985, Ards: Newtownards (PDF p. 128: Hugh McMullan printed \"Labour Party of Northern Ireland\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Ards council, 1985: Hugh McMullan, LPNI, 188)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgards.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 21 January 1985, p. 25 (the Labour Party of Northern Ireland launched under Paddy Devlin and Billy Blease)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 310 (the party went into Labour '87 in March 1987)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Hugh McMullan (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"Labour Party of Northern Ireland\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -186775,9 +186875,38 @@
           "set": {
             "Candidate_Id": "T1141721093-coleraine"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Timothy Blackman",
+          "set": {
+            "Party_Name": "Labour '87",
+            "Party_As_Printed": "Dr. The Labour Party"
+          }
         }
       ],
-      "internalNote": "William Thompson: candidate id T1141721093 was shared with candidates of the same name in other councils (kept by Omagh); given T1141721093-coleraine."
+      "internalNote": "William Thompson: candidate id T1141721093 was shared with candidates of the same name in other councils (kept by Omagh); given T1141721093-coleraine.",
+      "source": {
+        "title": "Local Government Election Results 1989, Coleraine: Coleraine Town (PDF p. 14: Timothy Blackman printed \"Dr. The Labour Party\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Coleraine council, 1989: Timothy Blackman, Lab '87, 100)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcoleraine.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Timothy Blackman (17 May 1989) stood for Labour '87: the Electoral Office's declaration sheet prints \"Dr. The Labour Party\" and ARK Lab '87. The sheet is the primary record; ARK may have worked from it."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -186789,9 +186918,45 @@
           "set": {
             "Candidate_Id": "T29893361-armagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Eugene Turley",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "INDEPENDENT LABOUR"
+          }
         }
       ],
-      "internalNote": "Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh."
+      "internalNote": "Thomas Johnston: candidate id T29893361 was shared with candidates of the same name in other councils (kept by Fermanagh); given T29893361-armagh.",
+      "source": {
+        "title": "Local Government Election Results 1989, Armagh: Cusher (PDF p. 67: Eugene Turley printed \"INDEPENDENT LABOUR\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Armagh council, 1989: Eugene Turley, Lab, 100)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgarmagh.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 18 May 1989, p. 49 (Cusher: E. Turley (Ind. Lab.) 100)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Eugene Turley (17 May 1989) stood as Independent Labour: the Electoral Office's declaration sheet prints \"INDEPENDENT LABOUR\" and ARK Lab, short for the Ind. Lab. of the Belfast Telegraph."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -187817,9 +187982,38 @@
           "set": {
             "Candidate_Id": "T801010737-derry"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Anderson",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "Labour"
+          }
         }
       ],
-      "internalNote": "James Millar: candidate id T801010737 was shared with candidates of the same name in other councils (kept by Ballymena); given T801010737-derry."
+      "internalNote": "James Millar: candidate id T801010737 was shared with candidates of the same name in other councils (kept by Ballymena); given T801010737-derry.",
+      "source": {
+        "title": "Local Government Election Results 1993, Derry: Waterside (PDF p. 11: William Anderson printed \"Labour\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Derry council, 1993: William Anderson, Lab, 139)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "William Anderson (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188099,9 +188293,38 @@
           "set": {
             "Candidate_Id": "T922374970-magherafelt"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Harry Hutchinson",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "Labour"
+          }
         }
       ],
-      "internalNote": "Harry Hutchinson: candidate id T922374970 was shared with candidates of the same name in other councils (kept by Cookstown); given T922374970-magherafelt."
+      "internalNote": "Harry Hutchinson: candidate id T922374970 was shared with candidates of the same name in other councils (kept by Cookstown); given T922374970-magherafelt.",
+      "source": {
+        "title": "Local Government Election Results 1997, Magherafelt: Magherafelt Town (PDF p. 41: Harry Hutchinson printed \"Labour\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Magherafelt council, 1997: Harry Hutchinson, Lab, 73)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgmagherafelt.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Harry Hutchinson (21 May 1997) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -228798,13 +229021,40 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnandm.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg81-NaM-Area-B\"); it is Newry and Mourne Area B, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg81-NaM-Area-B\"); it is Newry and Mourne Area B, as ARK Northern Ireland Elections names it. Johnny Ward (20 May 1981) stood as Independent Labour: the Electoral Office's declaration sheet prints \"Indp. Labour\" and ARK Ind Lab. The sheet is the primary record; ARK may have worked from it.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Newry and Mourne Area B"
+        },
+        {
+          "op": "candidate",
+          "name": "Johnny Ward",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "Indp. Labour"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Newry and Mourne: Newry and Mourne Area B (PDF p. 83: Johnny Ward printed \"Indp. Labour\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Newry and Mourne council, 1981: Johnny Ward, Ind Lab, 33)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgnandm.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -228855,13 +229105,40 @@
         "url": "https://www.ark.ac.uk/elections/85-89lgnandm.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NaM-Crotlieve\"); it is the Crotlieve electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NaM-Crotlieve\"); it is the Crotlieve electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it. Johnny Ward (15 May 1985) stood as Independent Labour: the Electoral Office's declaration sheet prints \"INDEPENDENT LABOUR\" and ARK Ind Lab. The sheet is the primary record; ARK may have worked from it.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Crotlieve"
+        },
+        {
+          "op": "candidate",
+          "name": "Johnny Ward",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "INDEPENDENT LABOUR"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985, Newry and Mourne: Crotlieve (PDF p. 78: Johnny Ward printed \"INDEPENDENT LABOUR\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Newry and Mourne council, 1985: Johnny Ward, Ind Lab, 30)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgnandm.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -229205,13 +229482,40 @@
         "url": "https://www.ark.ac.uk/elections/lgnandm.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg93-NaM-Newry-Town\"); it is the Newry Town electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg93-NaM-Newry-Town\"); it is the Newry Town electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it. Noel Sloan (19 May 1993) stood as Independent Labour: the Electoral Office's declaration sheet prints \"INDEPENDENT LABOUR\" and ARK Ind Lab. The sheet is the primary record; ARK may have worked from it.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Newry Town"
+        },
+        {
+          "op": "candidate",
+          "name": "Noel Sloan",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "INDEPENDENT LABOUR"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1993, Newry and Mourne: Newry Town (PDF p. 80: Noel Sloan printed \"INDEPENDENT LABOUR\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Newry and Mourne council, 1993: Noel Sloan, Ind Lab, 210)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgnandm.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -232156,11 +232460,38 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "13725"
+        },
+        {
+          "op": "candidate",
+          "name": "Billy Lynn",
+          "set": {
+            "Party_Name": "Militant Labour",
+            "Party_As_Printed": "Militant Labour"
+          }
         }
       ],
-      "reason": "Upper Falls had 13,725 votes polled (13,301 valid and 424 spoilt), as the Electoral Office's result sheet gives; it had been imported as 13.72.",
+      "reason": "Upper Falls had 13,725 votes polled (13,301 valid and 424 spoilt), as the Electoral Office's result sheet gives; it had been imported as 13.72. Billy Lynn (19 May 1993) stood for Militant Labour: the Electoral Office's declaration sheet prints \"Militant Labour\" and ARK Militant Labour. The sheet is the primary record; ARK may have worked from it.",
       "category": "figures",
-      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29."
+      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29.",
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1993, Belfast: Upper Falls (PDF p. 143: Billy Lynn printed \"Militant Labour\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1993: Billy Lynn, Militant Labour, 144)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ]
     },
     {
       "batch": "ark-crosscheck-2026-10-29",
@@ -286605,7 +286936,7 @@
         "url": "https://www.ark.ac.uk/elections/flg81.htm",
         "accessed": "2026-11-02"
       },
-      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen.",
+      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Malachi Curran (20 May 1981) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. Wikipedia's page calls him Independent Labour.",
       "category": "party-labels",
       "operations": [
         {
@@ -286615,6 +286946,33 @@
             "Party_As_Printed": "WPRC",
             "Party_Name": "Workers Party Republican Clubs"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Malachi Curran",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "Labour"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981, Down: Down Area B (PDF p. 97: Malachi Curran printed \"Labour\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Down council, 1981: Malachi Curran, Lab, 665)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgdown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -292353,9 +292711,23 @@
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1981, Antrim: Antrim Area C (PDF p. 111: John Gibbons printed \"Antrim Labour Leag.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Antrim council, 1981: John Gibbons, Labour League, 562)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgantrim.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
-      "reason": "Jack Allen, UUP councillor in Antrim 1973-93, is not the Londonderry Jack Allen (John Alexander Allen) of the 1982 and 1998 Assembly elections: in 1973 and 1977 both were elected on the same day to different councils. Given the id T2426291746-antrim so the registry stops joining them. Nothing in the results changes. Antrim Area C (20 May 1981): 6,984 votes were polled (6,748 valid and 236 invalid; the sheet's 48.3% of 14,454 electors), not 6,954; the handwritten poll on the Electoral Office's declaration sheet was misread.",
+      "reason": "Jack Allen, UUP councillor in Antrim 1973-93, is not the Londonderry Jack Allen (John Alexander Allen) of the 1982 and 1998 Assembly elections: in 1973 and 1977 both were elected on the same day to different councils. Given the id T2426291746-antrim so the registry stops joining them. Nothing in the results changes. Antrim Area C (20 May 1981): 6,984 votes were polled (6,748 valid and 236 invalid; the sheet's 48.3% of 14,454 electors), not 6,954; the handwritten poll on the Electoral Office's declaration sheet was misread. John Gibbons (20 May 1981) stood for the Antrim Labour League: the Electoral Office's declaration sheet prints \"Antrim Labour Leag.\" and ARK Labour League. The sheet is the primary record; ARK may have worked from it.",
       "category": "person-identity",
       "operations": [
         {
@@ -292369,10 +292741,19 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "6984"
+        },
+        {
+          "op": "candidate",
+          "name": "John Gibbons",
+          "set": {
+            "Party_Name": "Antrim Labour League",
+            "Party_As_Printed": "Antrim Labour Leag."
+          }
         }
       ],
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w60-labour-2026-12-20"
       ]
     },
     {
@@ -303757,7 +304138,7 @@
         "url": "https://en.wikipedia.org/wiki/South_Down_(Assembly_constituency)",
         "accessed": "2026-11-11"
       },
-      "reason": "Dermot Nesbitt held 6,137.99 after the sixth stage (6,133.54 + 4.45), not 0.",
+      "reason": "Dermot Nesbitt held 6,137.99 after the sixth stage (6,133.54 + 4.45), not 0. Patrick O'Connor stood in South Down in 1998 as Independent Labour: Elliott and Flackes and ARK give it with his 121 votes.",
       "category": "arithmetic",
       "operations": [
         {
@@ -303767,6 +304148,32 @@
           "set": {
             "Total_Votes": "6137.99"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick O'Connor",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
+      ],
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 598 (South Down: Ind. Lab. 121)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (South Down 1998: O'Connor, Ind Lab, 121)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/98sd.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ]
     },
@@ -361934,9 +362341,23 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BT-Laganbank.xls",
           "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local Government Election Results 1993, Belfast: Laganbank (PDF p. 136: Peter Hadden printed \"Militant Labour\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1993: Peter Hadden, Militant, 142)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
         }
       ],
-      "reason": "Corrected to the Electoral Office's official result sheet (pp. 136-137; owner approval, 4 Dec 2026): Caroline Bingham's stage 9 transfer is +13.70 (1,081.80), not +13.00 (1,081.10), and her stage 10 transfer +3.00, not +3.70; stage 10 reaches 1,084.80 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 136-137; owner approval, 4 Dec 2026): Caroline Bingham's stage 9 transfer is +13.70 (1,081.80), not +13.00 (1,081.10), and her stage 10 transfer +3.00, not +3.70; stage 10 reaches 1,084.80 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give. Peter Hadden (19 May 1993) stood for Militant Labour: the Electoral Office's declaration sheet prints \"Militant Labour\" and ARK Militant. The sheet is the primary record; ARK may have worked from it.",
       "category": "stages",
       "operations": [
         {
@@ -361956,7 +362377,18 @@
             "Transfers": "3.00",
             "Total_Votes": "1084.80"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Peter Hadden",
+          "set": {
+            "Party_Name": "Militant Labour",
+            "Party_As_Printed": "Militant Labour"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w60-labour-2026-12-20"
       ]
     },
     {
@@ -455061,6 +455493,789 @@
           "set": {
             "Party_Name": "UUP",
             "Party_As_Printed": "Un."
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1995-05-31/balmoral.json",
+      "source": {
+        "title": "Electoral Office for Northern Ireland, result sheet: Balmoral (Belfast) by-election, 31 May 1995",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "http://www.eoni.org.uk/getattachment/Elections/Election-results-and-statistics/By-election-results/balmoral_by-election_result_31_may_1995.pdf",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Belfast Telegraph, 2 May 1995, p. 3 (\"a Labour candidate\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Niall Cusack's label at the Balmoral by-election of 31 May 1995 is Labour: the Electoral Office's result sheet and the Belfast Telegraph print it and neither names a party, so he is under Labour with no party named.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Niall Cusack",
+          "set": {
+            "Party_Name": "Local Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-10-21/cityside.json",
+      "source": {
+        "title": "Electoral Office for Northern Ireland, result sheet: Cityside (Derry) by-election, 21 October 1993",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "http://www.eoni.org.uk/getattachment/Elections/Election-results-and-statistics/By-election-results/cityside_by-election_result_21_october_1993.pdf",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Derry Journal, 5 October 1993, p. 3 (Pat Muldowney, Labour candidate in the Cityside by-election)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Derry Journal, 28 September 1993, p. 6; 26 October 1993, p. 7 (\"Labour Party candidate\", 168 votes)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Pat Muldowney's label at the Cityside by-election of 21 October 1993 is Labour: the Electoral Office's result sheet and the Derry Journal print it. The Journal's \"Labour Party\" does not say which, and no Labour party of the time is known to have stood candidates in Derry, so he is under Labour with no party named.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "P. Muldowney",
+          "set": {
+            "Party_Name": "Local Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1986-05-01/antrim-line.json",
+      "source": {
+        "title": "Electoral Office for Northern Ireland, result sheet: Antrim Line (Newtownabbey) by-election, 1 May 1986",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "http://www.eoni.org.uk/getattachment/Elections/Election-results-and-statistics/By-election-results/antrim_line_by-election_result_1_may_1986-2.pdf",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 310 (the Newtownabbey Labour Party)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "James Devlin stood for the Newtownabbey Labour Party on 1 May 1986: the Electoral Office's result sheet prints the name in full, and Elliott and Flackes record the party.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Devlin",
+          "set": {
+            "Party_Name": "Newtownabbey Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1983-06-09/strangford.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 35 (Strangford: Samuel Raymond Heath, Ind Lab, 430)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 558 (Ind. Lab.)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 10 June 1983, p. 27 (S. Heath (Ind. Lab) 430)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Samuel Heath stood in Strangford in 1983 as Independent Labour: Walker, Elliott and Flackes and the Belfast Telegraph agree.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel Heath",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1990-05-17/upper-bann.json",
+      "source": {
+        "title": "Belfast Telegraph, 11 May 1990, p. 37 (the Independent Labour candidate, Mr Erskine Holmes)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/",
+        "kind": "newspaper",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Upper Bann by-election 1990: Holmes, Independent Labour, 235)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/bub.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "CAIN, Westminster by-election, Upper Bann, 17 May 1990 (For the Right to Vote Labour)",
+          "publisher": "CAIN",
+          "url": "https://cain.ulster.ac.uk/issues/politics/election/1990/rwby1990.htm",
+          "kind": "web",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The Irish News, 4 May 1990, p. 3 (the ballot banner)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Erskine Holmes stood at the Upper Bann by-election of 17 May 1990 as Independent Labour (Belfast Telegraph, ARK). His ballot label was \"For the Right to Vote Labour\", the banner of a group that wanted the British Labour Party to take members in Northern Ireland; it was not the Northern Ireland Labour Party.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Erskine Holmes",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "For the Right to Vote Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/belfast-south.json",
+      "source": {
+        "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 598 (Lab. 2,729: the nine candidates of the Labour Party of Northern Ireland, 2,667, and Cusack, 62)",
+        "publisher": "Blackstaff Press",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (1998 Assembly candidates: Cusack, Labour)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/fa98cands.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "News Letter, 27 June 1998, p. 7 (Cusack, Lab)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Niall Cusack stood in Belfast South in 1998 as Labour, the label of the nine candidates of Malachi Curran's Labour Party of Northern Ireland: Elliott and Flackes count his 62 votes in that party's 2,729, and ARK and the News Letter print Labour. No source read names him as a member; the party is read from the shared label and total.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Niall Cusack",
+          "set": {
+            "Party_Name": "Labour Party of Northern Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1958-03-20/belfast-central.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 69 (Belfast Central: Hanna, Ind Lab, 4,683)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "The Irish News, 12 March 1958, p. 1 (Independent Labour candidate for Belfast Central)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The Irish News, 28 April 1958, p. 1 (the Independent Labour Group formed on 27 April)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Frank Hanna stood in March 1958 as Independent Labour: Walker and The Irish News print it. The Independent Labour Group was formed afterwards, on 27 April 1958.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Frank Hanna",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/parliament-of-northern-ireland/1962-05-31/belfast-falls.json",
+      "source": {
+        "title": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 73 (Belfast Falls: Brennan, Ind Lab, 2,343)",
+        "publisher": "Royal Irish Academy",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Belfast News-Letter, 29 May 1962, p. 6 (disowned in a statement signed by Frank Hanna, chairman)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "The Irish News, 21 May 1962, p. 1 (nominated by a Falls section)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "John Joseph Brennan stood in Falls in 1962 as Independent Labour, as Walker prints: a Falls section nominated him and the Independent Labour Group disowned him before the poll.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Joseph Brennan",
+          "set": {
+            "Party_Name": "Independent Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1959-10-08/belfast-west.json",
+      "source": {
+        "title": "UK Parliament election results: Belfast West, 8 October 1959 (Independent Labour Group)",
+        "publisher": "UK Parliament",
+        "url": "https://electionresults.parliament.uk/",
+        "kind": "web",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "The Irish News, 12 January 1959, p. 1 (Frank Hanna: the Independent Labour Group had decided to contest the seat)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "John Brennan was the candidate of Frank Hanna's Independent Labour Group at Belfast West in 1959: the UK Parliament's results and The Irish News. Walker's short form, Ind Lab, fits either reading.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Brennan",
+          "set": {
+            "Party_Name": "Ind. Labour Group"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/balmoral.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Belfast: Balmoral (PDF p. 137: Stanley Graham printed \"LPNI\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1985: Stanley Graham, LPNI, 186)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 21 January 1985, p. 25 (the Labour Party of Northern Ireland launched under Paddy Devlin and Billy Blease)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 310 (the party went into Labour '87 in March 1987)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Stanley Graham (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"LPNI\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Stanley Graham",
+          "set": {
+            "Party_Name": "Labour Party of Northern Ireland",
+            "Party_As_Printed": "LPNI"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/coleraine-town.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Coleraine: Coleraine Town (PDF p. 18: Timothy Blackman printed \"L.P.N.I.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Coleraine council, 1985: Timothy Blackman, LPNI, 110)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcoleraine.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 21 January 1985, p. 25 (the Labour Party of Northern Ireland launched under Paddy Devlin and Billy Blease)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 310 (the party went into Labour '87 in March 1987)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Timothy Blackman (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P.N.I.\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Timothy Blackman",
+          "set": {
+            "Party_Name": "Labour Party of Northern Ireland",
+            "Party_As_Printed": "L.P.N.I."
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/oldpark.json",
+      "source": {
+        "title": "Local Government Election Results 1985, Belfast: Oldpark (PDF p. 146: Paddy Devlin printed \"L.P. (N.I.)\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1985: Paddy Devlin, LPNI, 472)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Belfast Telegraph, 21 January 1985, p. 25 (the Labour Party of Northern Ireland launched under Paddy Devlin and Billy Blease)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 310 (the party went into Labour '87 in March 1987)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Paddy Devlin (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P. (N.I.)\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Paddy Devlin",
+          "set": {
+            "Party_Name": "Labour Party of Northern Ireland",
+            "Party_As_Printed": "L.P. (N.I.)"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/european-parliament/1994-06-09/northern-ireland.json",
+      "source": {
+        "title": "ElectionsIreland.org, candidate 5013: Niall Cusack (Independent Labour)",
+        "publisher": "ElectionsIreland.org",
+        "url": "https://electionsireland.org/candidate.cfm?ID=5013",
+        "kind": "web",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "Belfast Telegraph, 15 April 1994, p. 8 (standing to allow an independent Labour voice to be heard)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/",
+          "kind": "newspaper",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 577 (Labour)",
+          "publisher": "Blackstaff Press",
+          "url": null,
+          "kind": "book",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Niall Cusack stood at the European election of 1994 as Labour on the ballot and as an independent of the Labour kind: ElectionsIreland and the Belfast Telegraph. He was filed under the Labour Party of Northern Ireland, but the party of 1985 had gone into Labour '87 in March 1987 and Malachi Curran's dates from 1998.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Niall Cusack",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/strabane-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1973, Strabane: Strabane Area A (PDF p. 149: Robert King printed \"Ind. Lab\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Strabane council, 1973: Robert King, Ind Lab, 91)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/73-81lgstrabane.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Robert King (30 May 1973) stood as Independent Labour: the Electoral Office's declaration sheet prints \"Ind. Lab\" and ARK Ind Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert King",
+          "set": {
+            "Party_Name": "Independent Labour",
+            "Party_As_Printed": "Ind. Lab"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1974-10-10/londonderry.json",
+      "source": {
+        "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 541 (Lab. and TU, 846)",
+        "publisher": "Blackstaff Press",
+        "url": null,
+        "kind": "book",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Londonderry, October 1974: Foster, Labour and Trade Union, 846)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/cldy.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Richard Foster stood in Londonderry in October 1974 for the Labour and Trade Union Group, as in February: Elliott and Flackes and ARK.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Richard Foster",
+          "set": {
+            "Party_Name": "Labour and Trade Union Group"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/cookstown-central.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Cookstown: Cookstown Central (PDF p. 45: Harry Hutchinson printed \"Militant Labour\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Cookstown council, 1993: Harry Hutchinson, Militant Labour, 44)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgcookstown.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Harry Hutchinson (19 May 1993) stood for Militant Labour: the Electoral Office's declaration sheet prints \"Militant Labour\" and ARK Militant Labour. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Harry Hutchinson",
+          "set": {
+            "Party_Name": "Militant Labour",
+            "Party_As_Printed": "Militant Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/balmoral.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Belfast: Balmoral (PDF p. 130: Niall Cusack printed \"Labour\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1993: Niall Cusack, Lab, 113)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Niall Cusack (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Niall Cusack",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/pottinger.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Belfast: Pottinger (PDF p. 141: Colin Ballentine printed \"Labour\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Belfast council, 1993: Colin Ballentine, Lab, 271)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Colin Ballentine (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Colin Ballentine",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "Labour"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/cityside.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Derry: Cityside (PDF p. 7: Anthony Martin printed \"LABOUR\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Derry council, 1993: Anthony Martin, Lab, 189)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Anthony Martin (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Anthony Martin",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "LABOUR"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/northland-corrected.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Derry: Northland (PDF p. 8: Patrick Muldowney printed \"LABOUR\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Derry council, 1993: Patrick Muldowney, Lab, 187)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1993, Derry: Northland (PDF p. 8: Richard Foster printed \"LABOUR\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "ARK Northern Ireland Elections (Derry council, 1993: Richard Foster, Lab, 175)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Patrick Muldowney (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. Richard Foster (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Muldowney",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "LABOUR"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Richard Foster",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "LABOUR"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w60-labour-2026-12-20",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/shantallow.json",
+      "source": {
+        "title": "Local Government Election Results 1993, Derry: Shantallow (PDF p. 30: Robert Lindsay printed \"LABOUR\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "additionalSources": [
+        {
+          "title": "ARK Northern Ireland Elections (Derry council, 1993: Robert Lindsay, Lab, 295)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "results-compilation",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Robert Lindsay (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Lindsay",
+          "set": {
+            "Party_Name": "Local Labour",
+            "Party_As_Printed": "LABOUR"
           }
         }
       ]

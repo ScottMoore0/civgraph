@@ -144,6 +144,8 @@ PARTY_MAP = {
     'republican labour party': 'republican-labour', 'republican labour': 'republican-labour',
     'unity': 'unity', 'pup': 'pup', 'progressive unionist party': 'pup',
     'irsp': 'irsp', 'irish republican socialist party': 'irsp',
+    # the book ends in 1999 and its Labour Party of Northern Ireland is Paddy Devlin's of 1985
+    'labour party of northern ireland': 'labour-party-of-northern-ireland-1985', 'labour party of ni': 'labour-party-of-northern-ireland-1985',
     'labour 87': 'labour-87', 'ulster democratic party': 'ulster-democratic-party', 'udp': 'ulster-democratic-party',
     'ulster loyalist democratic party': 'ulster-democratic-party', 'uldp': 'ulster-democratic-party',
     'ulster loyalist democratic party uldp': 'ulster-democratic-party',
@@ -161,6 +163,10 @@ PARTY_MAP = {
     'uuup former': 'uuup',
     'ni labour party': 'ni-labour', 'newtownabbey labour party': 'newtownabbey-labour',
     'communist party of northern ireland': 'communist-ni',
+}
+# Party foundings the book dates later than the party is in print: not loaded, listed with the reason.
+FOUNDING_REFUSED = {
+    'republican-labour': 'the book says 1960; the party is named in print by 27 February 1956 (Belfast News-Letter, p. 8)',
 }
 # Strings that name no single party at a single time: never guessed.
 PARTY_REFUSED = {
@@ -934,6 +940,9 @@ def main():
                 continue
             planned.append((etype, date, prec))
         for etype, date, prec in planned:
+            if etype == 'founded' and pid in FOUNDING_REFUSED:
+                miss(f, label, FOUNDING_REFUSED[pid])
+                continue
             related = []
             if etype == 'founded':
                 related += rel(d.get('split_from'), 'split from', pid) + rel(d.get('from_party'), 'split from', pid)

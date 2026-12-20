@@ -42,6 +42,69 @@
       "evidence": "Warrenpoint 1926: J.P. is an honour; (U.) is the Unionist label."
     },
     {
+      "printed": ["Lab."],
+      "party": "Irish Labour",
+      "bodies": ["newry-urban-district-council"],
+      "from": "1949-01-01",
+      "until": "1950-01-01",
+      "override": true,
+      "evidence": "Newry 1949, 18 candidates: the Newry Labour Party had left the Northern Ireland Labour Party (The Irish News, 27 January 1949, p. 3) and is the Newry branch of the Irish Labour Party (The Irish News, 11 June 1949, p. 2); Newry Journal, \"Tom Kelly, Labour Champion\", has Kelly staying with the Irish Labour Party and the one Labour man elected that year. Kelly is named; the other 17 are read by slate, as one Newry Labour list. Result: The Irish News, 20 May 1949, p. 3. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["Lab."],
+      "party": "Irish Labour",
+      "bodies": ["newry-urban-district-council"],
+      "from": "1958-01-01",
+      "until": "1959-01-01",
+      "override": true,
+      "evidence": "Newry 1958, 12 candidates: the council went from the Irish Citizens Association to Irish Labour (Dundalk Democrat, 24 May 1958, p. 2), with nine Irish Labour members (Irish Weekly, 7 June 1958, p. 6); the Irish Labour branch picked the six South Ward candidates (Irish Weekly, 10 May 1958, p. 3). The three who lost (O'Neill, Pearce, Campbell) are read by slate. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["Labour"],
+      "party": "NI Labour",
+      "bodies": ["newry-urban-district-council"],
+      "from": "1929-01-01",
+      "until": "1930-01-01",
+      "evidence": "Newry West Ward 1929, six candidates read by slate (Newry Reporter, 17 January 1929, p. 5, gives the five elected as Labour's): the Newry Labour Party was affiliated to the Labour Party of Northern Ireland, the NILP (its secretary, The Irish News, 14 May 1929, p. 6; Newry Journal, \"Labour in Newry 2\"). The North and South Ward rows already read NI Labour. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["Labour"],
+      "party": "NI Labour",
+      "bodies": ["londonderry-county-borough-council", "londonderry-county-borough-council-aldermen"],
+      "from": "1929-01-01",
+      "until": "1930-01-01",
+      "evidence": "Londonderry 1929, six returned unopposed (Derry Journal, 7 January 1929, p. 8): the Derry Labour Party was part of the Northern Ireland Labour Party (Derry Journal, 4 January 1928, p. 3; Fermanagh Herald, 6 April 1929, p. 8, at the NILP conference). Bradley (Irish Independent, 15 April 1929, p. 10), Meenan (The Irish News, 11 February 1929) and Healy (Derry Journal, 15 April 1929, p. 5) are named with the party; McNulty, Doherty and McMenamin are read by slate. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["Labour"],
+      "party": "NI Labour",
+      "bodies": ["belfast-county-borough-council"],
+      "from": "1968-10-16",
+      "until": "1968-10-17",
+      "candidates": ["William Gunning"],
+      "evidence": "Belfast Pottinger by-election, 16 October 1968: William Gunning was the Northern Ireland Labour Party's candidate (Irish Press, 4 September 1968, p. 10; Belfast News-Letter, 11 September 1968, p. 5). Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["I.L."],
+      "party": "Ind. Labour Group",
+      "bodies": ["belfast-county-borough-council", "belfast-county-borough-council-aldermen"],
+      "from": "1958-05-21",
+      "until": "1958-05-22",
+      "candidates": ["E. F. M'Entee", "Charles Daley", "G. Lavery", "P. Brennan", "J. Brennan", "J. M'Donagh", "P. Bunting"],
+      "override": true,
+      "evidence": "Belfast, Falls and Smithfield, 21 May 1958: I.L. is Frank Hanna's Independent Labour Group, formed on 27 April 1958. The Irish Independent, 29 April 1958, p. 8, names six of the seven as its candidates; The Irish News, 6 May 1958, p. 2, adds Bunting; The Irish News, 22 May 1958, p. 1, and the Irish Press, 22 May 1958, p. 13, give the group both wards. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
+      "printed": ["Lab."],
+      "party": "Belfast Labour",
+      "bodies": ["belfast-county-borough-council"],
+      "from": "1924-01-15",
+      "until": "1924-01-16",
+      "candidates": ["Samuel Geddis", "Clarke Scott", "James Atchison Kennedy", "John Beattie", "John William Milan", "William Addis"],
+      "override": true,
+      "evidence": "Belfast, 15 January 1924, before the Northern Ireland Labour Party was formed that March: the Belfast Labour Party's meeting approved its candidates (The Irish News, 19 December 1923, p. 5; Belfast News-Letter, 20 December 1923, p. 9), and the News-Letter of 8 January 1924, p. 6, counts them as the party's nominees. John Malcolm (Cromac) is not matched: his nomination is an open question. Researched by w60-labour; owner approval of 20 Dec 2026."
+    },
+    {
       "printed": ["J.P. (I.)"],
       "party": "Independent",
       "evidence": "Warrenpoint 1929: J.P. is an honour; (I.) is the Independent label."
@@ -499,9 +562,16 @@
     {
       "whenParty": ["Northern Ireland Labour Party"],
       "party": "NI Labour",
-      "bodies": ["lurgan-borough-council", "portadown-borough-council"],
+      "region": "ni",
       "override": true,
-      "evidence": "One party: the site files the Northern Ireland Labour Party as NI Labour before 1973; the County Armagh pilot used the full name."
+      "evidence": "One party under its full and its short name: the site files the Northern Ireland Labour Party as NI Labour. The full name came from the County Armagh pilot (Lurgan, Portadown) and the council results of 1973 on (w60-labour; owner approval of 20 Dec 2026)."
+    },
+    {
+      "whenParty": ["Irish Labour Party"],
+      "party": "Irish Labour",
+      "region": "ni",
+      "override": true,
+      "evidence": "One party under its full and its short name: the site files the Irish Labour Party's candidates in Northern Ireland as Irish Labour (w60-labour; owner approval of 20 Dec 2026)."
     },
     {
       "whenParty": ["Independent Alliance", "Independent Alliance (Ireland)"],
