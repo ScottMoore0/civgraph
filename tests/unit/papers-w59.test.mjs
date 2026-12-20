@@ -73,7 +73,8 @@ test('W59P-04 every w59 record names a file that exists and a batch that is desc
     for (const b of [r.batch, ...(r.alsoBatches || [])]) assert.ok(doc.batches[b], b);
   }
   // Round 1: 11 files. Round 2 (owner's answers of 18 Dec 2026): Dublin University 1830, Monaghan 1826 and 46 polls.
-  assert.equal(seen.size, 11 + 2 + 46);
+  // And the 14 files of w59-corrections, whose batch came in with its own branch.
+  assert.equal(seen.size, 11 + 2 + 46 + 14);
 });
 
 test('W59P-05 Dublin University 1830: North 16 and 79 voted (Stooks Smith and the History of Parliament; owner yes)', () => {
