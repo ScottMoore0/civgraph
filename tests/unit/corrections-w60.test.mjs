@@ -1,6 +1,6 @@
 // The election records, birth dates and voting system corrected by stream w60-data (the owner's decisions B8 and
 // B10 of 20 Dec 2026, and the standing two-source rule): the United Ulster Unionist Party candidates of 1977 and
-// 1981 the import had filed as UUP, ten other council labels, Court's poll of 2001, five facts of the Dail record
+// 1981 the import had filed as UUP, twelve other council labels, Court's poll of 2001, five facts of the Dail record
 // of 1918, three birth dates, and Queen's University's single transferable vote at Stormont after 1929.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -54,6 +54,8 @@ const LABELS = [
   ['1973-05-30/cookstown-area-a', 'Laurence Loughran', 'Independent'],
   ['1973-05-30/moyle-area-b', 'R. W. Taggart', 'Independent'],
   ['1973-05-30/ballymena-area-c', 'Elizabeth Roulton', 'Vanguard Unionist Progressive Party'],
+  ['1973-05-30/ballymoney-area-b-corrected', 'William Logan', 'UUP'],
+  ['1973-05-30/ballymoney-area-c', 'Frederick Holland', 'UUP'],
   ['1981-05-20/ballymoney-area-a', 'Olive Craig', 'UUP'],
   ['1985-05-15/lg85-nod-ballyholme-and-groomsport', 'Enid Stringer', 'UUP'],
   ['1989-05-17/carrick-castle', 'Margaret Cross', 'DUP'],
@@ -66,7 +68,7 @@ test('W60D-01 the batch is described, has one record per contest, and every reco
   assert.ok(fixes.batches[BATCH]);
   const files = fixes.records.map((/** @type {any} */ r) => r.sourceFile);
   assert.equal(new Set(files).size, files.length, 'one record per sourceFile');
-  assert.equal(mine.length, 36);
+  assert.equal(mine.length, 38);
   for (const r of mine) {
     const sources = [r.source, ...(r.additionalSources || [])];
     assert.ok(sources.length >= 2, `${r.sourceFile} cites a second source`);
