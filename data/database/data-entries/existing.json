@@ -5174,7 +5174,7 @@
   {
    "id": "data-population-1981-ward1972",
    "type": "data-entry",
-   "name": "Population present on census night (Census 1981, provisional, by 1972 Ward)",
+   "name": "Enumerated population (Census 1981, provisional, by 1972 Ward)",
    "slug": "data-population-1981-ward1972",
    "category": "data-population",
    "description": "",
@@ -5215,8 +5215,8 @@
     }
    },
    "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
-   "topic": "population-present",
-   "topicLabel": "Population present on census night",
+   "topic": "enumerated-population",
+   "topicLabel": "Enumerated population",
    "theme": "population",
    "year": 1981,
    "areaType": "Ward 1972",
@@ -5235,7 +5235,7 @@
   {
    "id": "data-population-1971-ward1972",
    "type": "data-entry",
-   "name": "Population present on census night (Census 1971, by 1972 Ward)",
+   "name": "Enumerated population (Census 1971, by 1972 Ward)",
    "slug": "data-population-1971-ward1972",
    "category": "data-population",
    "description": "",
@@ -5276,8 +5276,8 @@
     }
    },
    "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
-   "topic": "population-present",
-   "topicLabel": "Population present on census night",
+   "topic": "enumerated-population",
+   "topicLabel": "Enumerated population",
    "theme": "population",
    "year": 1971,
    "areaType": "Ward 1972",
@@ -5338,8 +5338,8 @@
     }
    },
    "joinCrosswalk": "data/database/census-join-crosswalks/wards-1972.json",
-   "topic": "population-present-change",
-   "topicLabel": "Change in population present on census night",
+   "topic": "enumerated-population-change",
+   "topicLabel": "Change in enumerated population",
    "theme": "population",
    "period": "1971–1981",
    "areaType": "Ward 1972",
