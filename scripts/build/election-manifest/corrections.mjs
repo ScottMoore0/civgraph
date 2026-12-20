@@ -508,7 +508,16 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
       const matched = rows().filter((row) => fixCandidateName(row) === want);
       if (!matched.length && lenient) continue;
       if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no candidate "${op.name}"`);
-      for (const row of matched) Object.assign(row, op.set);
+      for (const row of matched) {
+        Object.assign(row, op.set);
+        // A fix written against the import's field (`party`) also corrects the count rows a count sidecar
+        // made from that import, which carry the label and its colour as Party_Name and Party_Colour.
+        const party = op.set?.['party'];
+        if (party && 'Party_Name' in row && !op.set?.['Party_Name']) {
+          row['Party_Name'] = party;
+          if (!op.set?.['Party_Colour']) row['Party_Colour'] = ElectionDomain.partyColour(party);
+        }
+      }
     } else if (op.op === 'candidateCount') {
       const matched = rows().filter((row) => fixCandidateName(row) === normalizeName(op.name) && String(row['Count_Number']) === String(op.count));
       if (!matched.length && lenient) continue;
