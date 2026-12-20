@@ -2820,6 +2820,10 @@ export default {
    "#ff3300"
   ],
   [
+   "socialist-party-of-ireland",
+   "#ff3333"
+  ],
+  [
    "socialist-republican-party",
    "#228b22"
   ],
