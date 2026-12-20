@@ -164,6 +164,20 @@ export function getTileProfile(id = '') {
       note: 'Dense DfI defect points: categorical fields only up to z9, the full record from z10; points at the grid origin (no location) left out.'
     };
   }
+  // Two of DfI's 1,572 pedestrian crossings (both on roads in Newtownards) have no location: EASTING
+  // and NORTHING 0, the Irish Grid's origin, in the sea off Kerry (Phelim Birch, 4 Dec 2026). They
+  // stay in the download and leave the map, as the surface defects above do.
+  if (key.includes('dfi-pedestrian-crossings')) {
+    return {
+      maxSize: '10000000',
+      maxFeatures: '10000000',
+      simplification: '1',
+      simplificationMaxZoom: '0',
+      lowZoomAttributeCutoff,
+      sourceWhere: 'NOT (EASTING < 1000 AND NORTHING < 1000)',
+      note: 'Default profile; crossings with no location (at the grid origin) left out.'
+    };
+  }
   // DAERA's agricultural critical risk areas: 172,265 field parcels, 20 attributes each.
   // MEASURED built from z0 with every attribute: the worst tile is 5.3 MB decompressed
   // (about 3 MB stored, at GDAL's MAX_SIZE) at z9 and 3.9 MB at z8; from z10 it is under

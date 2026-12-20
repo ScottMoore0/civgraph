@@ -35,3 +35,7 @@ test('the DfI defect years leave out the grid-origin points and fit Northern Ire
     }
   }
 });
+
+test('the two pedestrian crossings with no location stay off the tiles (Phelim Birch, 4 Dec 2026)', () => {
+  assert.equal(getTileProfile('dfi-pedestrian-crossings').sourceWhere, 'NOT (EASTING < 1000 AND NORTHING < 1000)');
+});

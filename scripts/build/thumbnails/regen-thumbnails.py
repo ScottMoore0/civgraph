@@ -45,6 +45,7 @@ EMPTY_GEOMS = {'polys': [], 'lines': [], 'points': []}
 # recorded with no location sit at the Irish Grid origin, in the sea off Kerry.
 SOURCE_WHERE = {
     'dfi-surface-defects': 'NOT (EASTING < 1000 AND NORTHING < 1000)',
+    'dfi-pedestrian-crossings': 'NOT (EASTING < 1000 AND NORTHING < 1000)',
 }
 
 def source_where(map_id):
