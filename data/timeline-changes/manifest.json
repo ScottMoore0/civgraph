@@ -10,10 +10,10 @@
   "minLineM": 150.0,
   "redrawnShiftM": 15.0
  },
- "pairCount": 295,
+ "pairCount": 292,
  "kinds": {
-  "none": 132,
-  "changes": 159,
+  "none": 131,
+  "changes": 157,
   "unavailable": 4
  },
  "pairs": [
@@ -1484,30 +1484,6 @@
    "toSources": [
     "render/source-cache/vector-intake/wards-2022-final-recommendations.fgb"
    ]
-  },
-  {
-   "id": "county-ed-1921-05-03__county-ed-1922-10-31",
-   "chainId": "deas",
-   "column": null,
-   "fromMapId": "county-ed-1921-05-03",
-   "toMapId": "county-ed-1922-10-31",
-   "fromDate": "1921-05-03",
-   "toDate": "1922-10-31",
-   "kind": "none",
-   "count": 0,
-   "text": "Drawn from the same data as the previous edition: no boundary changes.",
-   "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "c0c70a61f1f1c528",
-   "fromSources": [
-    "render/source-cache/vector-intake/county-ed-1921-05-03.fgb"
-   ],
-   "toSources": [
-    "render/source-cache/vector-intake/county-ed-1921-05-03.fgb"
-   ],
-   "changeNote": "The county electoral divisions of the Local Government (Ireland) Act 1898 in the six counties (121 divisions; the county boroughs of Belfast and Londonderry are outside them), as drawn for 1911 by Paddy Matthews (county-ed-1911). They stood until the December 1923 schemes took effect for the 1924 county council elections. No order altering them between 1911 and 1923 has been found. At Larne harbou"
   },
   {
    "id": "county-ed-1922-10-31__county-ed-1922-11-06",
@@ -4380,6 +4356,29 @@
    "renamed": 2
   },
   {
+   "id": "elb-1984__elb-1993",
+   "chainId": "ni-elbs",
+   "column": null,
+   "fromMapId": "elb-1984",
+   "toMapId": "elb-1993",
+   "fromDate": "1984-01-01",
+   "toDate": "1993-05-19",
+   "kind": "changes",
+   "count": 1,
+   "text": "1 change, 32 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/elb-1984__elb-1993.json",
+   "bytes": 2192,
+   "signature": "65c8a301148a276d",
+   "fromSources": [
+    "render/source-cache/vector-intake/elb-1984.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/elb-1993.fgb"
+   ]
+  },
+  {
    "id": "counties-ireland-1915__counties-ireland-1922",
    "chainId": "counties",
    "column": null,
@@ -4516,29 +4515,6 @@
    "signature": "83b17ec7ef10daf8",
    "fromSources": [
     "data/maps/baronies-parishes/Provinces_1899.fgb"
-   ],
-   "toSources": [
-    "data/maps/baronies-parishes/Provinces_1955.fgb"
-   ]
-  },
-  {
-   "id": "provinces-1955__provinces",
-   "chainId": "provinces",
-   "column": null,
-   "fromMapId": "provinces-1955",
-   "toMapId": "provinces",
-   "fromDate": "1955-04-01",
-   "toDate": "2019-01-01",
-   "kind": "none",
-   "count": 0,
-   "text": "Drawn from the same data as the previous edition: no boundary changes.",
-   "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "c62ae27aae1045ce",
-   "fromSources": [
-    "data/maps/baronies-parishes/Provinces_1955.fgb"
    ],
    "toSources": [
     "data/maps/baronies-parishes/Provinces_1955.fgb"
@@ -5389,32 +5365,6 @@
    ],
    "labelVariants": {
     "code": 469
-   }
-  },
-  {
-   "id": "wards-2001__soa-2011",
-   "chainId": "super-census",
-   "column": null,
-   "fromMapId": "wards-2001",
-   "toMapId": "soa-2011",
-   "fromDate": "2001-01-01",
-   "toDate": "2011-01-01",
-   "kind": "changes",
-   "count": 256,
-   "text": "256 changes, 104,183 ha in all. 15 units are drawn in one edition only (a change of coverage) and are not compared.",
-   "redrawn": false,
-   "meanShiftM": 0.4,
-   "path": "data/timeline-changes/wards-2001__soa-2011.json",
-   "bytes": 893904,
-   "signature": "6755fbabf44b545a",
-   "fromSources": [
-    "render/source-cache/vector-intake/wards-1993.fgb"
-   ],
-   "toSources": [
-    "data/maps/census-areas/SOA2011.fgb"
-   ],
-   "labelVariants": {
-    "numbered part": 155
    }
   },
   {
@@ -6610,88 +6560,56 @@
    "renamed": 1
   },
   {
-   "id": "eds-1997__eds-2006",
+   "id": "eds-1997__eds-2019",
    "chainId": "roi-electoral-divisions",
    "column": null,
    "fromMapId": "eds-1997",
-   "toMapId": "eds-2006",
+   "toMapId": "eds-2019",
    "fromDate": "1997-02-15",
-   "toDate": "2006-01-01",
-   "kind": "changes",
-   "count": 4,
-   "text": "4 changes (1 unit named differently in the two source files), 49 ha in all. 1,997 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "toDate": "2019-05-31",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes.",
    "redrawn": false,
-   "meanShiftM": 4.0,
-   "path": "data/timeline-changes/eds-1997__eds-2006.json",
-   "bytes": 5172,
-   "signature": "8780a31f3c5d5d77",
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/eds-1997__eds-2019.json",
+   "bytes": 282,
+   "signature": "a1871711b3e85603",
    "fromSources": [
+    "data/maps/electoral-divisions/EDs_Connacht_1996.fgb",
+    "data/maps/electoral-divisions/EDs_Munster_1996.fgb",
+    "data/maps/electoral-divisions/EDs_Ulster_1996.fgb",
     "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb"
    ],
    "toSources": [
-    "data/maps/electoral-divisions/ROI_EDs_Census_2011.fgb",
-    "render/source-cache/vector-intake/eds-connacht-2006.fgb",
-    "render/source-cache/vector-intake/eds-leinster-2006.fgb",
-    "render/source-cache/vector-intake/eds-munster-2006.fgb",
-    "render/source-cache/vector-intake/eds-ulster-2006.fgb"
-   ],
-   "named": 1,
-   "labelVariants": {
-    "parenthetical": 7
-   }
+    "data/maps/electoral-divisions/EDs_Connacht_1996.fgb",
+    "data/maps/electoral-divisions/EDs_Ulster_1996.fgb",
+    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb",
+    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Munster_2019.fgb"
+   ]
   },
   {
-   "id": "eds-2006__eds-2019",
-   "chainId": "roi-electoral-divisions",
+   "id": "eds-2006__eds-2022",
+   "chainId": "cso-electoral-divisions",
    "column": null,
    "fromMapId": "eds-2006",
-   "toMapId": "eds-2019",
-   "fromDate": "2006-01-01",
-   "toDate": "2019-05-31",
+   "toMapId": "eds-2022",
+   "fromDate": "2006-04-23",
+   "toDate": "2022-04-03",
    "kind": "changes",
-   "count": 6,
-   "text": "6 changes (2 units named differently in the two source files), 3,094 ha in all. 921 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 25,
+   "text": "25 changes (5 renames), 8,293 ha in all.",
    "redrawn": false,
-   "meanShiftM": 3.8,
-   "path": "data/timeline-changes/eds-2006__eds-2019.json",
-   "bytes": 11539,
-   "signature": "d7fdb5d5cdd67423",
+   "meanShiftM": 3.7,
+   "path": "data/timeline-changes/eds-2006__eds-2022.json",
+   "bytes": 52563,
+   "signature": "4d3734afb403ce13",
    "fromSources": [
     "data/maps/electoral-divisions/ROI_EDs_Census_2011.fgb",
     "render/source-cache/vector-intake/eds-connacht-2006.fgb",
     "render/source-cache/vector-intake/eds-leinster-2006.fgb",
     "render/source-cache/vector-intake/eds-munster-2006.fgb",
     "render/source-cache/vector-intake/eds-ulster-2006.fgb"
-   ],
-   "toSources": [
-    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb",
-    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Munster_2019.fgb"
-   ],
-   "named": 2,
-   "labelVariants": {
-    "other name field": 23,
-    "parenthetical": 7
-   }
-  },
-  {
-   "id": "eds-2019__eds-2022",
-   "chainId": "roi-electoral-divisions",
-   "column": null,
-   "fromMapId": "eds-2019",
-   "toMapId": "eds-2022",
-   "fromDate": "2019-05-31",
-   "toDate": "2022-01-01",
-   "kind": "changes",
-   "count": 16,
-   "text": "16 changes, 3,020 ha in all. 912 units are drawn in one edition only (a change of coverage) and are not compared.",
-   "redrawn": false,
-   "meanShiftM": 0.1,
-   "path": "data/timeline-changes/eds-2019__eds-2022.json",
-   "bytes": 21960,
-   "signature": "c092ec0184be8833",
-   "fromSources": [
-    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Leinster_1997.fgb",
-    "data/maps/electoral-divisions/Electoral Divisions 1986-2019/EDs_Munster_2019.fgb"
    ],
    "toSources": [
     "data/maps/electoral-divisions/2022_CSO_EDs_Connacht.fgb",
@@ -6699,8 +6617,11 @@
     "data/maps/electoral-divisions/2022_CSO_EDs_Munster.fgb",
     "render/source-cache/vector-intake/eds-ulster-2022.fgb"
    ],
+   "renamed": 5,
    "labelVariants": {
-    "parenthetical": 3
+    "other name field": 83,
+    "parenthetical": 6,
+    "qualifier": 1
    }
   },
   {
