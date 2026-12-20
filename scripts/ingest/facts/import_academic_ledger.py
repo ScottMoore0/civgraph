@@ -281,9 +281,26 @@ REGISTER = {
 }
 DISPLAY = {'Lord Rooker': ('Jeff Rooker', ['Lord Rooker', 'Jeff Rooker'])}
 
+# Rows whose words were read off a poor print and which waited on the page image. Stream w59-page-images read the
+# images (18 Dec 2026); its list (--page-checks: fact_id, verdict) lets a confirmed row in. Four deputy chairs of
+# O'Flynn 2003, p. 88 were paired with the line below theirs; the image gives the committee, set here. The row of the
+# Presiding Officer there is not on the page. (Owner decision B7, 20 Dec 2026; stream w60-data.)
+PAGE_CORRECTED = {
+    'r21-0049': 'ni-assembly-committee-deputy-chair-business',
+    'r21-0051': 'ni-assembly-committee-deputy-chair-committee-of-the-centre',
+    'r21-0053': 'ni-assembly-committee-deputy-chair-public-accounts',
+    'r21-0055': 'ni-assembly-committee-deputy-chair-standards-and-privileges',
+}
+PAGE_NOT_THERE = {'r21-0047': 'the page names Lord Alderdice only as chair of the Business Committee'}
+# A row the text layer lost, read on the same image: the ledger row it is modelled on -> what differs
+PAGE_ADDED = {
+    'r21-p88-audit': ('r21-0055', {'person_as_printed': 'Billy Hutchinson', 'civgraph_person_id': '101355', 'office_id': 'ni-assembly-committee-deputy-chair-audit',
+                                   'value': 'Deputy Chairperson; party PUP'}),
+}
+
 COMMITTEE = {   # slug -> committee name, for the deputy chairs the NI yearbooks print under "NI Assembly committee"
     'agriculture-and-rural-development': 'Agriculture and Rural Development', 'assembly-and-executive-review': 'Assembly and Executive Review',
-    'audit': 'Audit', 'committee-of-the-centre': 'Committee of the Centre', 'culture-arts-and-leisure': 'Culture, Arts and Leisure',
+    'audit': 'Audit', 'business': 'Business', 'committee-of-the-centre': 'Committee of the Centre', 'culture-arts-and-leisure': 'Culture, Arts and Leisure',
     'education': 'Education', 'employment-and-learning': 'Employment and Learning', 'enterprise-trade-and-investment': 'Enterprise, Trade and Investment',
     'environment': 'Environment', 'finance-and-personnel': 'Finance and Personnel',
     'health-social-services-and-public-safety': 'Health, Social Services and Public Safety',
@@ -363,7 +380,7 @@ def ledger_citation(r):
     return c
 
 
-def office_rows(rows, persons, report):
+def office_rows(rows, persons, report, confirmed=frozenset()):
     """The yearbook office rows this step takes, each with its office id, person id and role offices; the rest are
     reported with the reason."""
     out = []
@@ -372,11 +389,14 @@ def office_rows(rows, persons, report):
             continue
         def skip(why):
             report.append({'fact': r['fact_id'], 'section': 'office', 'result': why, 'target': r['office_id']})
+        if r['fact_id'] in PAGE_NOT_THERE:
+            skip('not taken: not on the page (' + PAGE_NOT_THERE[r['fact_id']] + ')')
+            continue
         if r['status'] != 'new':
             if r['status'] != 'agrees' and r['fact_id'] not in RESEARCHED_FACTS:
                 skip(f"not taken: {r['status']}")
             continue
-        if 'image-check' in r['text_basis']:
+        if 'image-check' in r['text_basis'] and r['fact_id'] not in confirmed and r['fact_id'] not in PAGE_CORRECTED and r['fact_id'] not in PAGE_ADDED:
             skip('not taken: waits on the page image')
             continue
         if r['fact_id'] in STALE:
@@ -385,7 +405,7 @@ def office_rows(rows, persons, report):
         if r['rank'] == '15' and 'parades-commission' in r['office_id']:
             skip('not taken: ' + STALE_PARADES_2000)
             continue
-        oid = r['office_id'].replace('NEW:', '').strip()
+        oid = PAGE_CORRECTED.get(r['fact_id']) or r['office_id'].replace('NEW:', '').strip()
         if not oid and r['office_or_body'].strip() == 'Procedure and Privileges (Dáil)':
             oid = 'oireachtas-committee-chair-procedure-and-privileges-dail'
         if not oid or oid.startswith('('):
@@ -471,7 +491,27 @@ WEB = {
                                    'url': 'https://www.nipolicingboard.org.uk/files/nipolicingboard/media-files/nipb-annual-report-201112.pdf', 'accessed': '2026-12-18'},
     'nipb-annual-report-2013-14': {'kind': 'official', 'title': 'Northern Ireland Policing Board, Annual Report and Accounts 2013-14, p. 9 (members: Trevor Lunn 1/4/13 - 1/10/13)', 'publisher': 'Northern Ireland Policing Board',
                                    'url': 'https://www.nipolicingboard.org.uk/files/nipolicingboard/media-files/nipb-annual-report-201314.pdf', 'accessed': '2026-12-18'},
+    'nia-minutes-2016-05-12': {'kind': 'official', 'title': 'Northern Ireland Assembly, Minutes of Proceedings, 12 May 2016 (Arlene Foster and Martin McGuinness nominated and the pledge of office affirmed)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://www.niassembly.gov.uk/assembly-business/minutes-of-proceedings/session-2016-2017/12-may-2016', 'accessed': '2026-12-20'},
+    'cain-ministers-2016-21': {'kind': 'web', 'title': 'CAIN, Northern Ireland Executive: Ministers 2016-2021',
+        'publisher': 'CAIN, Ulster University', 'url': 'https://cain.ulster.ac.uk/issues/politics/executive/2016-2021_ministers.html', 'accessed': '2026-12-20'},
+    'sos-statement-2017-01-10': {'kind': 'official', 'title': 'Secretary of State for Northern Ireland, oral statement to the House of Commons on the political situation in Northern Ireland, 10 January 2017 (the deputy First Minister resigned on 9 January; the First Minister ceased to hold office)',
+        'publisher': 'Northern Ireland Office', 'url': 'https://www.gov.uk/government/speeches/secretary-of-state-statement-on-political-situation-in-northern-ireland', 'accessed': '2026-12-20'},
+    'irish-times-2017-01-09': {'kind': 'newspaper', 'title': 'The Irish Times, "Northern Ireland on election footing as Martin McGuinness resigns as Deputy First Minister" (9 January 2017)',
+        'publisher': 'The Irish Times', 'url': 'https://www.irishtimes.com/news/politics/northern-ireland-on-election-footing-as-martin-mcguinness-resigns-as-deputy-first-minister-1.2930300', 'accessed': '2026-12-20'},
+    'nia-procedures-members': {'kind': 'official', 'title': 'Northern Ireland Assembly (archive), Committee on Procedures: membership (Lord Browne replaced Lord Morrow as Chairperson on 13 April 2010)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://archive.niassembly.gov.uk/procedures/2007mandate/procedures_mem.htm', 'accessed': '2026-12-20'},
+    'nia-procedures-report-2010': {'kind': 'official', 'title': 'Northern Ireland Assembly (archive), Committee on Procedures, End of Session Report 2009-10 (the change of Chairperson)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://archive.niassembly.gov.uk/procedures/2007mandate/reports/end_of_session_report_0910.htm', 'accessed': '2026-12-20'},
+    'irish-examiner-2005-06-24': {'kind': 'newspaper', 'title': 'Irish Examiner, "Empey wins UUP leadership battle" (24 June 2005: elected that night, 321 votes to 287, to take over from David Trimble)',
+        'publisher': 'Irish Examiner', 'url': 'https://www.irishexaminer.com/news/arid-30208688.html', 'accessed': '2026-12-20'},
+    'irish-times-2005-06-25': {'kind': 'newspaper', 'title': 'The Irish Times, "Empey elected new leader of the UUP" (25 June 2005: elected the night before, 321 votes to 287)',
+        'publisher': 'The Irish Times', 'url': 'https://www.irishtimes.com/news/empey-elected-new-leader-of-the-uup-1.460046', 'accessed': '2026-12-20'},
+    'irish-times-2005-05-08': {'kind': 'newspaper', 'title': 'The Irish Times, "Trimble\'s \'tremendous contribution\' praised" (8 May 2005: his resignation announced on 7 May, to take effect at the Ulster Unionist Council)',
+        'publisher': 'The Irish Times', 'url': 'https://www.irishtimes.com/news/trimble-s-tremendous-contribution-praised-1.1312174', 'accessed': '2026-12-20'},
 }
+STAGE5_NI_2016 = {'kind': 'academic', 'title': "'Northern Ireland 2016', Irish Political Studies 32(4) (2017), pp. 523-549", 'page': '523',
+                  'url': 'https://doi.org/10.1080/07907184.2017.1375712', 'fact': '07907184.2017.1375712#1'}
 STAGE5_FOSTER_ENV = {'kind': 'academic', 'title': "McEvoy, Joanne, 'The Northern Ireland Assembly Election 2007', Irish Political Studies 22(3) (2007), pp. 367-381",
                      'page': '378', 'url': 'https://doi.org/10.1080/07907180701527292', 'fact': '07907180701527292#62'}
 STAGE5_MALLON = [
@@ -503,7 +543,44 @@ RESEARCHED = [
     {'person': '23244', 'office': 'ni-policing-board-member', 'start': '2011-05-24', 'end': '2013-10-01', 'began': 'appointed', 'ended': None,
      'web': ['nipb-previous-members', 'nipb-annual-report-2011-12', 'nipb-annual-report-2013-14'], 'facts': ['r12-0033'],
      'how': 'Trevor Lunn, Alliance MLA for Lagan Valley, a political member named in the Board\'s records'},
+    # (the three below: w60-data, 20 Dec 2026)
+    # Arlene Foster and Martin McGuinness after the 2016 election: both took the pledge of office on 12 May 2016; the joint
+    # office fell with Mr McGuinness's resignation at 5 pm on 9 January 2017
+    {'person': '57642', 'office': 'ni-first-minister', 'start': '2016-05-12', 'end': '2017-01-09', 'began': 'appointed', 'ended': None,
+     'note': "Ceased to hold office with the deputy First Minister's resignation (Northern Ireland Act 1998, s. 16B(2)).",
+     'web': ['nia-minutes-2016-05-12', 'cain-ministers-2016-21', 'sos-statement-2017-01-10', 'irish-times-2017-01-09'], 'carried': [STAGE5_NI_2016],
+     'how': 'Arlene Foster, DUP MLA for Fermanagh and South Tyrone, named in the Assembly record'},
+    {'person': '6976', 'office': 'ni-deputy-first-minister', 'start': '2016-05-12', 'end': '2017-01-09', 'began': 'appointed', 'ended': 'resigned',
+     'web': ['nia-minutes-2016-05-12', 'cain-ministers-2016-21', 'sos-statement-2017-01-10', 'irish-times-2017-01-09'],
+     'how': 'Martin McGuinness, Sinn Féin MLA for Foyle, named in the Assembly record'},
+    # The chair of the Committee on Procedures from 13 April 2010: the yearbook prints "John Browne"; the Assembly names Lord Browne
+    {'person': '57185', 'office': 'ni-assembly-committee-chair-procedures', 'start': '2010-04-13', 'end': None, 'began': 'appointed', 'ended': None, 'still': '2010-12-31',
+     'web': ['nia-procedures-members', 'nia-procedures-report-2010'], 'facts': ['r20-0046', 'r20-0052'],
+     'how': "Wallace Browne (Lord Browne of Belmont), DUP MLA for Belfast East, whom the Assembly's record names; the yearbook prints John Browne"},
 ]
+# Held tenures of the journal steps completed by two independent sources (w60-data, 20 Dec 2026): tenure id -> what is
+# set or dropped, and the sources cited on it. Applied after those steps, which write the tenure without it.
+COMPLETED = {
+    'uup-leader:84615:1995-09-08': {'set': {'end': '2005-06-24', 'endPrecision': 'day', 'ended': 'resigned'}, 'drop': ['stillInPostOn'],
+                                    'web': ['irish-examiner-2005-06-24', 'irish-times-2005-06-25', 'irish-times-2005-05-08']},
+    'uup-leader:24489:by-2007-03': {'set': {'start': '2005-06-24', 'startPrecision': 'day', 'began': 'elected'}, 'drop': ['startBy'],
+                                    'web': ['irish-examiner-2005-06-24', 'irish-times-2005-06-25']},
+    # in post on 31 Dec 2016 is said on the tenure from 12 May 2016
+    'ni-first-minister:57642:2016-01': {'drop': ['stillInPostOn'], 'web': []},
+}
+
+
+def complete_held(tenures):
+    for t in tenures:
+        x = COMPLETED.get(t['id'])
+        if not x:
+            continue
+        t.update(x.get('set', {}))
+        for k in x.get('drop', []):
+            t.pop(k, None)
+        t['citations'] += [dict(WEB[k], fact=f'w59-academic:{k}') for k in x['web']]
+
+
 RESEARCHED_FACTS = {f for x in RESEARCHED for f in x.get('facts', [])}
 TAKE_OVER = {'ni-executive-minister-environment:57642:2007-05-08': 0, 'ni-deputy-first-minister:54816:by-2001': 4}
 
@@ -513,6 +590,8 @@ def researched_tenures():
     for i, x in enumerate(RESEARCHED):
         t = {'id': None, 'personId': x['person'], 'officeId': x['office'], 'start': x['start'], 'startPrecision': precision(x['start']),
              'end': x.get('end'), 'endPrecision': precision(x.get('end')), 'began': x.get('began'), 'ended': x.get('ended')}
+        if x.get('still'):
+            t['stillInPostOn'] = x['still']
         if x.get('note'):
             t['note'] = x['note']
         t['matchedBy'] = x['how']
@@ -539,6 +618,7 @@ def build_tenures(taken_rows, rows_by_id, mine):
             doc['tenures'] = [t for t in doc['tenures'] if t['id'] not in TAKE_OVER]
             for t in doc['tenures']:
                 t['citations'] = [c for c in t['citations'] if c.get('fact') not in mine]
+            complete_held(doc['tenures'])
             tenure_docs[name] = doc
     held = [t for d in tenure_docs.values() for t in d['tenures']]
     gov_ids = {t['id'] for t in tenure_docs.get('ireland-governments.json', {'tenures': []})['tenures']}
@@ -685,10 +765,15 @@ def write_report(path, report):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--ledger', required=True)
+    ap.add_argument('--page-checks', required=True, help='the rows read again on the page images (checked-rows.csv)')
     ap.add_argument('--report', required=True)
     ap.add_argument('--write', action='store_true')
     a = ap.parse_args()
     rows = read_ledger(a.ledger)
+    by_fact = {r['fact_id']: r for r in rows}
+    rows += [dict(by_fact[model], fact_id=fid, **differs) for fid, (model, differs) in PAGE_ADDED.items()]
+    with open(a.page_checks, encoding='utf-8-sig', newline='') as fh:
+        confirmed = {r['fact_id'] for r in csv.DictReader(fh) if r['verdict'] == 'confirmed'}
     ids = [r['fact_id'] for r in rows]
     if len(ids) != len(set(ids)):
         sys.exit('FAIL: the ledger repeats a fact id')
@@ -697,7 +782,7 @@ def main():
     occ = occupation_rows(rows, persons, report)
     mine = set(ids) | {f'w59-academic:{k}' for k in WEB}
     rows_by_id = {r['fact_id']: r for r in rows}
-    taken_rows = office_rows(rows, persons, report)
+    taken_rows = office_rows(rows, persons, report, confirmed)
     off_doc, tenure_docs, new, added_offices, registered, rep2 = build_tenures(taken_rows, rows_by_id, mine)
     report += rep2
     print(f'offices: {len(new)} tenures, {len(added_offices)} new offices, {len(registered)} persons registered')
