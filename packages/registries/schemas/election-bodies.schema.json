@@ -59,7 +59,8 @@
             "required": ["election", "body", "why"],
             "additionalProperties": false,
             "properties": {
-              "election": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__\\d{4}-\\d{2}-\\d{2}", "description": "The election's key (<body>__<date>)." },
+              "election": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*__\\d{4}(-\\d{2}-\\d{2}|$)", "description": "The election's key (<body>__<date>), or a year of council rounds the catalogue lists as one entry (ireland-local__1920, packages/map/src/ni-local-groups.mjs)." },
+              "filedUnder": { "$ref": "#/$defs/slug", "description": "The body the entry is filed under, where its key does not begin with it: a year of council rounds before partition is under irish-local-elections." },
               "body": { "$ref": "#/$defs/slug", "description": "The body it is also listed under: a body on a catalogue shelf, not its own." },
               "title": { "type": "string", "minLength": 1, "description": "Its title on that body's catalogue shelf, where its own does not fit there (the 1918 election without its First Dáil marker on Westminster's)." },
               "why": { "type": "string", "minLength": 1 }
