@@ -12,7 +12,7 @@ import { contestNames } from '../../../pkg/registries/src/browser/election-type-
 export const DIMENSIONS = Object.freeze({
   election: { label: 'Election', contest: true },
   body: { label: 'Body', contest: true },
-  kind: { label: 'General or by-election', contest: true },
+  kind: { label: 'General or bye-election', contest: true },
   voting_system: { label: 'Voting system', contest: true },
   year: { label: 'Year', contest: true },
   decade: { label: 'Decade', contest: true },

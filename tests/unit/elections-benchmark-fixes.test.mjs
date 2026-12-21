@@ -219,13 +219,21 @@ test('fix 7: an exclusion is badged at the count whose column passes the votes o
 
 // ------------------------------------------------------------------ 8. the leftovers
 
-test('fix 8: titles read "by-election" in the app; other fields keep the source\'s spelling', async () => {
-  const { readerTitles } = await import('../../site/apps/elections/lib/api.js');
-  const answer = readerTitles({ elections: [{ displayTitle: '1923 Dublin South bye-election', note: 'a bye-election note' }], item: { title: '1927 Irish bye-elections', electionTitle: 'Bye-election' } });
-  assert.equal(answer.elections[0]?.displayTitle, '1923 Dublin South by-election');
-  assert.equal(answer.elections[0]?.note, 'a bye-election note');
-  assert.equal(answer.item.title, '1927 Irish by-elections');
-  assert.equal(answer.item.electionTitle, 'By-election');
+test('the spelling goes by the body: "bye-election", and "by-election" for the United Kingdom and Northern Ireland (Phelim Birch, 21 Dec 2026)', async () => {
+  const { byeElectionWord, spellByeElection } = await import('../../packages/core/src/bye-election.mjs');
+  for (const body of ['Dáil Éireann', 'dail-eireann', 'dail-eireann__1956-04-30', 'Seanad Éireann', 'seanad-eireann', 'Irish House of Commons', 'irish-house-of-commons__1798-01-01']) assert.equal(byeElectionWord(body), 'bye-election', body);
+  for (const body of ['House of Commons of the United Kingdom', 'parliament-of-northern-ireland', 'Belfast County Borough Council', 'northern-ireland-assembly__1983-04-20', '', null]) assert.equal(byeElectionWord(body), 'by-election', String(body));
+  assert.equal(spellByeElection('Elected at the bye-election of 2011', 'house-of-commons-of-the-united-kingdom'), 'Elected at the by-election of 2011');
+  assert.equal(spellByeElection('1923 Dublin South by-election', 'dail-eireann'), '1923 Dublin South bye-election');
+  assert.equal(spellByeElection('Bye-elections', 'northern-ireland-assembly'), 'By-elections');
+  assert.equal(spellByeElection('Results by election', 'dail-eireann'), 'Results by election');
+});
+
+test('search reads the two spellings as one word', async () => {
+  const { foldSearchText, slugify } = await import('../../packages/core/src/format.js');
+  assert.equal(foldSearchText('1923 Dublin South bye-election'), '1923 dublin south by-election');
+  assert.equal(foldSearchText('Bye elections'), 'by elections');
+  assert.equal(slugify('1923 bye-election'), '1923-bye-election', 'an address keeps the spelling it has');
 });
 
 test('fix 8: the census section starts hidden and stays hidden where nothing is held', async () => {

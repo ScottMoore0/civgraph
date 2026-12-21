@@ -21,7 +21,7 @@
 @elections.compare.pages_only The Seanad's vocational panels are shown on each election's own page only: this comparison leaves them out. ¦ ¦
 @elections.limits.under_review These results are under review: some candidates' names, and candidates missing from the lists, are being checked against the sources. ¦ ¦
 @elections.limits.gender_breakdown_hidden A table by gender is shown only where nearly every candidacy in the selection has a recorded gender. ¦ ¦
-@elections.limits.incumbency_derived Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since. ¦ ¦
+@elections.limits.incumbency_derived Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a bye-election since. ¦ ¦
 @elections.limits.party_as_printed Party is the label on the ballot paper as recorded. ¦ ¦
 @elections.limits.votes_missing_one {n} candidate has no vote figure in the sources Civgraph holds. ¦ ¦
 @elections.limits.votes_missing {n} candidates have no vote figure in the sources Civgraph holds. ¦ ¦
@@ -103,7 +103,7 @@
 @elections.methods.change_title Change since the previous election ¦ ¦
 @elections.methods.change_link How change is worked out ¦ ¦
 @elections.methods.change_p1 The seat change (±) is a party's seats at this election minus its seats at the body's previous general election. The share change (± pts) is the difference between its two vote shares, in percentage points. A vote change is given only when both elections have recorded votes. ¦ ¦
-@elections.methods.change_p2 Change is shown between general elections only: a by-election is not compared, since the election before it filled every seat. Parties are matched by their names as the party table gives them (see party labels); a party that won seats last time and did not stand this time is listed with its losses. ¦ ¦
+@elections.methods.change_p2 Change is shown between general elections only: a bye-election is not compared, since the election before it filled every seat. Parties are matched by their names as the party table gives them (see party labels); a party that won seats last time and did not stand this time is listed with its losses. ¦ ¦
 @elections.methods.change_p3 Compare sets any two elections side by side the same way. Between two bodies, parties are matched by their labels only. Contest by contest, contests are matched by name, and a contest is marked changed when its winning party differs, or, where it elects several members, the party with most seats. ¦ ¦
 @elections.methods.swing_title Swing on the results map ¦ ¦
 @elections.methods.swing_link How swing is worked out ¦ ¦
@@ -123,7 +123,7 @@
 @elections.methods.party_labels_p3 The pivot tables' Party, the swingometer and the notional results count parties the same way. The pivot tables' Party (ballot label) keeps each label as printed, so one party can appear there under several spellings. A candidacy with no label reads No party recorded. ¦ ¦
 @elections.methods.incumbency_title Incumbency ¦ ¦
 @elections.methods.incumbency_link How incumbency is worked out ¦ ¦
-@elections.methods.incumbency_p1 Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a by-election since. Someone elected then who left the body before this election still counts. ¦ ¦
+@elections.methods.incumbency_p1 Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a bye-election since. Someone elected then who left the body before this election still counts. ¦ ¦
 @elections.methods.incumbency_p2 Incumbency is unknown for a candidacy with no person link, and for every candidacy at the first election of a body that Civgraph holds. ¦ ¦
 @elections.methods.seat_estimates_title Seat estimates ¦ ¦
 @elections.methods.seat_estimates_link How seats are estimated ¦ ¦
@@ -252,8 +252,8 @@ No poll (Union) ¦ ¦
 @elections.map_view.descending descending ¦ ¦
 # el-bodies (14 Nov 2026): the by-election tracker and council control (site/apps/elections/lib/bodies-text.js).
 # {n} {k} {m} {total} are numbers, {year} a year, {name} a party or council name.
-@elections.bodies.be_title By-elections and vacancies ¦ ¦
-@elections.bodies.be_lead Every by-election on file, in every body, with the council seats filled by co-option where the records hold them. Filter, sort and download the list: the address keeps the view. ¦ ¦
+@elections.bodies.be_title Bye-elections and vacancies ¦ ¦
+@elections.bodies.be_lead Every bye-election on file, in every body, with the council seats filled by co-option where the records hold them. Filter, sort and download the list: the address keeps the view. ¦ ¦
 @elections.bodies.body Body ¦ ¦
 @elections.bodies.area Area ¦ ¦
 @elections.bodies.winning_party Winning party ¦ ¦
@@ -274,7 +274,7 @@ No poll (Union) ¦ ¦
 @elections.bodies.not_recorded_option Not recorded ¦ ¦
 @elections.bodies.yes Yes ¦ ¦
 @elections.bodies.no No ¦ ¦
-@elections.bodies.by_elections By-elections ¦ ¦
+@elections.bodies.by_elections Bye-elections ¦ ¦
 @elections.bodies.co_options Co-options ¦ ¦
 @elections.bodies.date Date ¦ ¦
 @elections.bodies.turnout Turnout ¦ ¦
@@ -289,10 +289,10 @@ No poll (Union) ¦ ¦
 @elections.bodies.defending Defending ¦ ¦
 @elections.bodies.share Share ¦ ¦
 @elections.bodies.co_opted Co-opted ¦ ¦
-@elections.bodies.no_match No by-election matches these filters. ¦ ¦
-@elections.bodies.be_unavailable The by-election list is not available here yet: it is built with the pivot tables' data. ¦ ¦
-@elections.bodies.be_summary_one {n} by-election, {m} changed hands. ¦ ¦
-@elections.bodies.be_summary {n} by-elections, {m} changed hands. ¦ ¦
+@elections.bodies.no_match No bye-election matches these filters. ¦ ¦
+@elections.bodies.be_unavailable The bye-election list is not available here yet: it is built with the pivot tables' data. ¦ ¦
+@elections.bodies.be_summary_one {n} bye-election, {m} changed hands. ¦ ¦
+@elections.bodies.be_summary {n} bye-elections, {m} changed hands. ¦ ¦
 @elections.bodies.be_held {n} held by the defending party. ¦ ¦
 @elections.bodies.be_unknown For {n}, the defending party is not recorded. ¦ ¦
 @elections.bodies.be_co_option_one {n} seat filled by co-option. ¦ ¦
@@ -301,10 +301,10 @@ No poll (Union) ¦ ¦
 @elections.bodies.basis_seat the member for the seat ¦ ¦
 @elections.bodies.basis_cause named in the cause ¦ ¦
 @elections.bodies.about_figures About these figures ¦ ¦
-@elections.bodies.be_note_what A by-election here is a contest of a by-election, or a council contest its source files as filling a casual vacancy. Pre-1973 Northern Ireland councils filed many vacancies this way. ¦ ¦
-@elections.bodies.be_note_defending The defending party is the party of the member the by-election replaced, and only where the records link that member to the seat: the one member of a single-member seat at its last election, or the one sitting member that the recorded cause of the vacancy names. Otherwise it is not recorded, and whether the seat changed hands cannot be said. ¦ ¦
+@elections.bodies.be_note_what A bye-election here is a contest of a bye-election, or a council contest its source files as filling a casual vacancy. Pre-1973 Northern Ireland councils filed many vacancies this way. ¦ ¦
+@elections.bodies.be_note_defending The defending party is the party of the member the bye-election replaced, and only where the records link that member to the seat: the one member of a single-member seat at its last election, or the one sitting member that the recorded cause of the vacancy names. Otherwise it is not recorded, and whether the seat changed hands cannot be said. ¦ ¦
 @elections.bodies.be_note_co_option Co-options are council seats filled without a poll, from the cited tenures of council offices. The member each replaced is not linked in the records. ¦ ¦
-@elections.bodies.be_note_held Changed hands counts the by-elections whose winner stood for another party than the defending one. A winner without a party label is not counted either way. ¦ ¦
+@elections.bodies.be_note_held Changed hands counts the bye-elections whose winner stood for another party than the defending one. A winner without a party label is not counted either way. ¦ ¦
 @elections.bodies.cc_title Council control ¦ ¦
 @elections.bodies.cc_lead Who controlled each council after each election, with the seats by party: Northern Ireland's councils from 1899 and the Republic's councils, as far as the records hold them. ¦ ¦
 @elections.bodies.year Year ¦ ¦
@@ -320,7 +320,7 @@ No poll (Union) ¦ ¦
 @elections.bodies.event Event ¦ ¦
 @elections.bodies.composition Composition after ¦ ¦
 @elections.bodies.election Election ¦ ¦
-@elections.bodies.by_election By-election ¦ ¦
+@elections.bodies.by_election Bye-election ¦ ¦
 @elections.bodies.co_option Co-option ¦ ¦
 @elections.bodies.whole_council whole council elected ¦ ¦
 @elections.bodies.part_council part of the council elected ¦ ¦
@@ -478,7 +478,7 @@ parliamentary constituencies ¦ ¦
 @elections.places.area_no_maps No boundary map is held for these contests, so Civgraph cannot say whether the area changed between them. ¦ ¦
 @elections.places.area_bodies Bodies ¦ ¦
 @elections.places.area_trend Share of the vote ¦ ¦
-@elections.places.area_trend_note General elections with every candidate's votes recorded. By-elections, unopposed returns and contests with missing votes are left out. ¦ ¦
+@elections.places.area_trend_note General elections with every candidate's votes recorded. Bye-elections, unopposed returns and contests with missing votes are left out. ¦ ¦
 @elections.places.area_members Members ¦ ¦
 @elections.places.area_members_new new ¦ ¦
 @elections.places.area_contests Every contest ¦ ¦
@@ -491,9 +491,9 @@ parliamentary constituencies ¦ ¦
 @elections.places.col_turnout Turnout ¦ ¦
 @elections.places.col_result Result ¦ ¦
 @elections.places.col_seat Seat {n} ¦ ¦
-@elections.places.by_election by-election ¦ ¦
+@elections.places.by_election bye-election ¦ ¦
 @elections.places.general general ¦ ¦
-@elections.places.by_election_winner By-election ¦ ¦
+@elections.places.by_election_winner Bye-election ¦ ¦
 @elections.places.other_bodies This name in other bodies ¦ ¦
 @elections.places.all_contests_here Every contest in {name} ¦ ¦
 @elections.places.hold {party} hold ¦ ¦
@@ -823,7 +823,7 @@ parliamentary constituencies ¦ ¦
 
 # Sitting members who lost or did not stand (owner's approval C15, 7 Dec 2026; lib/outgoing.js). {date} and {on} are dates, {names} a list of seats or people.
 @elections.outgoing.heading Sitting members who lost or did not stand ¦ ¦
-@elections.outgoing.lead Sitting members are those elected at the previous general election ({date}) and at by-elections since. Members recorded as having died or given up the seat before this election are left out. ¦ ¦
+@elections.outgoing.lead Sitting members are those elected at the previous general election ({date}) and at bye-elections since. Members recorded as having died or given up the seat before this election are left out. ¦ ¦
 @elections.outgoing.lead_official Sitting members are those in office on {on}, shortly before the Assembly was dissolved: the members elected at the previous election ({date}) and those who replaced others since. The party shown is the one a member was elected for or came in for. ¦ ¦
 @elections.outgoing.lost Stood and lost ({n}) ¦ ¦
 @elections.outgoing.lost_none No sitting member who stood lost. ¦ ¦
@@ -831,9 +831,9 @@ parliamentary constituencies ¦ ¦
 @elections.outgoing.not_standing_none Every sitting member stood. ¦ ¦
 @elections.outgoing.meaning “Did not stand” means not a candidate anywhere in this election. The records do not say why. ¦ ¦
 @elections.outgoing.stood_in member for {seat}, stood in {contest} ¦ ¦
-@elections.outgoing.by_election elected at the by-election of {date} ¦ ¦
+@elections.outgoing.by_election elected at the bye-election of {date} ¦ ¦
 @elections.outgoing.replacement came in between elections ¦ ¦
-@elections.outgoing.vacancies For this body a death or resignation near the end of a term, with no by-election after it, is not always on file. Some members listed as not standing may have died or left before the election. ¦ ¦
+@elections.outgoing.vacancies For this body a death or resignation near the end of a term, with no bye-election after it, is not always on file. Some members listed as not standing may have died or left before the election. ¦ ¦
 @elections.outgoing.great_britain Contests in Great Britain are not on file, so a member who stood there is listed as not standing. ¦ ¦
 @elections.outgoing.unknown Not worked out, because the records do not say who held each seat: {names}. ¦ ¦
 @elections.outgoing.unsure Not listed, because a candidate with a similar name may be the same person: {names}. ¦ ¦
@@ -978,7 +978,7 @@ parliamentary constituencies ¦ ¦
 @elections.records.highest_turnout_about The turnout of one contest (%), as recorded or worked out. ¦ ¦
 @elections.records.lowest_turnout Lowest turnout ¦ ¦
 @elections.records.longest_careers Longest careers ¦ ¦
-@elections.records.longest_careers_about Parliaments, assemblies and offices: the years from a person's first election won to their last (by-elections included). ¦ ¦
+@elections.records.longest_careers_about Parliaments, assemblies and offices: the years from a person's first election won to their last (bye-elections included). ¦ ¦
 
 # Links out (benchmark improvement 9, approved 29 Nov 2026; lib/links-out.js).
 @elections.links.volume Official result volume ¦ ¦

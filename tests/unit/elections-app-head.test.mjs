@@ -48,7 +48,7 @@ test('the tools\' titles are the ones their views give (one wording: the shared 
     assert.match(readFileSync(new URL(`../../site/apps/elections/${file}`, import.meta.url), 'utf8'), pattern, view);
     assert.ok(String(pattern).includes(TOOL_TITLES[view]), view);
   }
-  assert.equal(TOOL_TITLES.byelections, 'By-elections and vacancies');
+  assert.equal(TOOL_TITLES.byelections, 'Bye-elections and vacancies');
   assert.equal(TOOL_TITLES.control, 'Council control');
   assert.equal(TOOL_TITLES.methods, 'How the figures are worked out');
 });

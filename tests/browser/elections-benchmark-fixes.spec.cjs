@@ -86,13 +86,12 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     await expect(outcome).toHaveText(new RegExp(`^Excluded Count ${count} of ${heads.length}$`));
   });
 
-  test('fix 8: no census section on a Republic contest; "by-election" in titles; the Body filter grouped', async ({ page }) => {
+  test('fix 8: no census section on a Republic contest; "bye-election" in the titles of a Dáil contest; the Body filter grouped', async ({ page }) => {
     await page.goto('/elections/dail-eireann-2024-11-29/dublin-central/');
     await expect(page.locator('[data-el-census]')).toHaveAttribute('data-state', 'not-held', { timeout: 20000 });
     await expect(page.locator('[data-el-census]')).toBeHidden();
     await page.goto('/elections/body/dail-eireann/');
-    await expect(page.locator('main')).toContainText('1923 Dublin South by-election', { timeout: 20000 });
-    await expect(page.locator('main')).not.toContainText('bye-election');
+    await expect(page.locator('main')).toContainText('1923 Dublin South bye-election', { timeout: 20000 });
     if (!EXTRACTS) return; // the by-election table is built with the pivot extracts
     await page.goto('/elections/byelections/');
     const body = page.locator('#be-body');

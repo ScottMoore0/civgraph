@@ -24,7 +24,8 @@ export function slugify(value) {
  * Text folded for search, on both sides (the stored search columns and the query): accents
  * dropped ("Micheal" finds "Micheál"), lower case, and the curly apostrophes and the backtick read
  * as the straight one, so "O'Neill" finds "O’Neill" and the other way round (phone keyboards type
- * ’). Words, spaces and other punctuation are kept as they are.
+ * ’). "Bye-election" and "by-election" are one word here, as the site writes both by body
+ * (bye-election.mjs). Words, spaces and other punctuation are kept as they are.
  * @param {unknown} value
  * @returns {string}
  */
@@ -33,7 +34,8 @@ export function foldSearchText(value) {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[‘’`]/g, "'")
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/\bbye(?=[- ]election)/g, 'by');
 }
 
 /**
