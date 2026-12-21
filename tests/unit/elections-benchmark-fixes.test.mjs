@@ -220,7 +220,7 @@ test('fix 7: an exclusion is badged at the count whose column passes the votes o
 // ------------------------------------------------------------------ 8. the leftovers
 
 test('the spelling goes by the body: "bye-election", and "by-election" for the United Kingdom and Northern Ireland (Phelim Birch, 21 Dec 2026)', async () => {
-  const { byeElectionWord, spellByeElection } = await import('../../packages/core/src/bye-election.mjs');
+  const { byeElectionWord, spellByeElection } = await import('@civgraph/core/bye-election.mjs');
   for (const body of ['Dáil Éireann', 'dail-eireann', 'dail-eireann__1956-04-30', 'Seanad Éireann', 'seanad-eireann', 'Irish House of Commons', 'irish-house-of-commons__1798-01-01']) assert.equal(byeElectionWord(body), 'bye-election', body);
   for (const body of ['House of Commons of the United Kingdom', 'parliament-of-northern-ireland', 'Belfast County Borough Council', 'northern-ireland-assembly__1983-04-20', '', null]) assert.equal(byeElectionWord(body), 'by-election', String(body));
   assert.equal(spellByeElection('Elected at the bye-election of 2011', 'house-of-commons-of-the-united-kingdom'), 'Elected at the by-election of 2011');
@@ -230,7 +230,7 @@ test('the spelling goes by the body: "bye-election", and "by-election" for the U
 });
 
 test('search reads the two spellings as one word', async () => {
-  const { foldSearchText, slugify } = await import('../../packages/core/src/format.js');
+  const { foldSearchText, slugify } = await import('@civgraph/core/format.js');
   assert.equal(foldSearchText('1923 Dublin South bye-election'), '1923 dublin south by-election');
   assert.equal(foldSearchText('Bye elections'), 'by elections');
   assert.equal(slugify('1923 bye-election'), '1923-bye-election', 'an address keeps the spelling it has');

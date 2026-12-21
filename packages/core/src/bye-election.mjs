@@ -6,7 +6,7 @@
  */
 
 /** The other bodies that hold them: the Oireachtas, and the Irish House of Commons before the Union. */
-const BYE = /^(?:d[aá]il|seanad|irish[ -]house[ -]of[ -]commons)\b/i;
+const BYE = /^(?:d[aá]il|seanad|irish[ -]house[ -]of[ -]commons)(?![a-z])/i;
 
 /** The word for one body's own contests, by its name or its slug. @param {unknown} body @returns {'bye-election' | 'by-election'} */
 export const byeElectionWord = (body) => (BYE.test(String(body ?? '')) ? 'bye-election' : 'by-election');
