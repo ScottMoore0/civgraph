@@ -5367,6 +5367,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/athlone-roscommon.json",
       "source": {
         "title": "Roscommon County Council: (Athlone) 1974 Local Election Results, Counts, Transfers",
@@ -5374,7 +5377,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=213&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 4223, and 4 elected for 4 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 4223, and 4 elected for 4 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 5,486 electors and 4 members (printed as Athlone).",
       "category": "gap-fill",
       "operations": [
         {
@@ -5476,6 +5488,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 845
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 5486
         }
       ]
     },
@@ -8114,6 +8131,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/boyle.json",
       "source": {
         "title": "Roscommon County Council: (Boyle) 1974 Local Election Results, Counts, Transfers",
@@ -8121,7 +8141,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=214&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 5459, and 5 elected for 5 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 5459, and 5 elected for 5 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 7,163 electors and 5 members.",
       "category": "gap-fill",
       "operations": [
         {
@@ -8253,6 +8282,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 910
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7163
         }
       ]
     },
@@ -9669,6 +9703,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/castleconnell.json",
       "source": {
         "title": "Limerick County Council: (Castleconnell) 1974 Local Election Results, Counts, Transfers",
@@ -9676,7 +9713,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=394&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9898, and 6 elected for 6 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9898, and 6 elected for 6 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,827 electors and 6 members.",
       "category": "gap-fill",
       "operations": [
         {
@@ -9798,6 +9844,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1415
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13827
         }
       ]
     },
@@ -10822,6 +10873,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/connemara.json",
       "source": {
         "title": "Galway County Council: (Connemara) 1974 Local Election Results, Counts, Transfers",
@@ -10829,7 +10883,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=162&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 8041, and 4 elected for 4 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 8041, and 4 elected for 4 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 12,784 electors and 4 members.",
       "category": "gap-fill",
       "operations": [
         {
@@ -10940,6 +11003,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1609
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12784
         }
       ]
     },
@@ -14516,6 +14584,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/killorglin.json",
       "source": {
         "title": "Kerry County Council: (Killorglin) 1974 Local Election Results, Counts, Transfers",
@@ -14523,7 +14594,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=361&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 12339, and 6 elected for 6 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 12339, and 6 elected for 6 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 16,538 electors and 6 members.",
       "category": "gap-fill",
       "operations": [
         {
@@ -14675,6 +14755,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1763
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 16538
         }
       ]
     },
@@ -18691,6 +18776,9 @@
     },
     {
       "batch": "roi-local-2026-10-18",
+      "alsoBatches": [
+        "dail-1974-electorates-2026-12-21"
+      ],
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/roscommon.json",
       "source": {
         "title": "Roscommon County Council: (Roscommon) 1974 Local Election Results, Counts, Transfers",
@@ -18698,7 +18786,16 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=215&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 9802, and 9 elected for 9 seats.",
+      "additionalSources": [
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 9802, and 9 elected for 9 seats. Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,018 electors and 9 members.",
       "category": "gap-fill",
       "operations": [
         {
@@ -18889,6 +18986,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 981
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13018
         }
       ]
     },
@@ -339978,46 +340080,6 @@
     },
     {
       "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/connemara.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 12,784 electors and 4 members.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 12784
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/killorglin.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 16,538 electors and 6 members.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 16538
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/kilkenny.json",
       "source": {
         "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
@@ -340053,26 +340115,6 @@
           "op": "set",
           "path": "meta.electorate",
           "value": 4717
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/castleconnell.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,827 electors and 6 members.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 13827
         }
       ]
     },
@@ -340158,46 +340200,6 @@
     },
     {
       "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/athlone-roscommon.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 5,486 electors and 4 members (printed as Athlone).",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 5486
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/boyle.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 7,163 electors and 5 members.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 7163
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/castlerea.json",
       "source": {
         "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
@@ -340213,26 +340215,6 @@
           "op": "set",
           "path": "meta.electorate",
           "value": 11241
-        }
-      ]
-    },
-    {
-      "batch": "dail-1974-electorates-2026-12-21",
-      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/roscommon.json",
-      "source": {
-        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
-        "publisher": "Houses of the Oireachtas",
-        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
-        "kind": "official",
-        "accessed": "2026-12-20"
-      },
-      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,018 electors and 9 members.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 13018
         }
       ]
     },
