@@ -6,9 +6,10 @@ import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ROI_STAGGERED_LOCAL_YEARS, isRoiStaggeredLocalYear, isRoiStaggeredRound, roiLocalYearKey, roiLocalYearTitle,
+  ROI_STAGGERED_LOCAL_YEARS, isRoiStaggeredLocalYear, isRoiStaggeredRound, roiLocalYearKey, roiLocalYearTitle, roiLocalDayTitle,
   groupRoiStaggeredRounds, buildRoiLocalYearEntry, replaceRoiStaggeredRoundsWithYears,
 } from '@civgraph/core/roi-local-years.mjs';
+import { canonicalElectionTitle } from '../../scripts/lib/election-names.mjs';
 import { buildPreviousElectionKeyLookup } from '../../scripts/build/election-manifest/entries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -62,4 +63,10 @@ test('a polling day of a staggered year is compared with no other round, and no 
   const previous = buildPreviousElectionKeyLookup(['1950-09-20', '1955-06-23', '1955-06-24', '1960-06-29', '1967-06-28']
     .map((date) => ({ ...round(date), body: 'Local Authorities of Ireland', constituencies: [] })));
   assert.deepEqual([...previous], [['ireland-local__1967-06-28', 'ireland-local__1950-09-20']]);
+});
+
+test('a polling day of a staggered year is titled with its day; the other years are not', () => {
+  assert.equal(canonicalElectionTitle({ bodySlug: 'ireland-local', date: '1960-06-23' }), '1960 Irish local elections (23 June 1960)');
+  assert.equal(canonicalElectionTitle({ bodySlug: 'ireland-local', date: '1955-06-30' }), roiLocalDayTitle('1955-06-30'));
+  assert.equal(canonicalElectionTitle({ bodySlug: 'ireland-local', date: '1950-09-20' }).includes('('), canonicalElectionTitle({ bodySlug: 'ireland-local', date: '1950-09-20' }).includes('(administrative counties)'));
 });

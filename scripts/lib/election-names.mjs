@@ -1,3 +1,4 @@
+import { isRoiStaggeredRound, roiLocalDayTitle } from '@civgraph/core/roi-local-years.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import {
   councilNameOn, councilsById, eraTitles, plainTitleBodies, pre1973CouncilBodyNames
@@ -520,6 +521,8 @@ export function canonicalElectionTitle({
   // are named before either of those checks can claim them.
   // In the years town and borough councils were elected on the same day, the round Civgraph
   // holds is the administrative counties' alone (Phelim Birch's review, 11 Nov 2026).
+  // A polling day of 1928, 1934, 1955 or 1960 is one of several that year, so it is named with its day.
+  if (isRoiStaggeredRound({ bodySlug, date })) return roiLocalDayTitle(date);
   if (bodySlug === 'ireland-local') return `${year} Irish local elections${IRELAND_LOCAL_COUNTY_ONLY_YEARS.has(year) ? ' (administrative counties)' : ''}`.trim();
   // A party's own ballots (docs/facts-model.md): "September 1995 Ulster Unionist Party leadership
   // election", "September 1997 Fianna Fáil presidential nomination", "June 2020 Fianna Fáil programme

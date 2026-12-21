@@ -11,6 +11,7 @@ import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
 import { dateText } from '@civgraph/core/format.js';
+import { roiLocalDayTitle } from '@civgraph/core/roi-local-years.mjs';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -560,7 +561,7 @@ export function buildStatisticsOnlyRounds(days, byKey) {
   return days.map(({ key, date, year }) => {
     const table = byKey.get(key);
     const councils = (table?.groups || []).flatMap((group) => group.rows.map((row) => (group.kind === 'county-borough' ? `${row.name} county borough` : row.name)));
-    const title = `${year} Irish local elections (${dateText(date)})`;
+    const title = roiLocalDayTitle(date);
     return compactObject({
       id: key,
       key,
