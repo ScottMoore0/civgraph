@@ -130,6 +130,29 @@ export function rowCount(s, rec) {
   return { features, unit: features ? (r?.unit || s.unit || '') : '', editions: editions.length, from: features && from ? from.id : null };
 }
 
+/** A topic of a series of statistics. @typedef {import('./catalogue-types.d.ts').CatalogueTopic} CatalogueTopic */
+
+/** The topic a statistic is in: the last whose measures start at or before its own. Undefined for a map. @param {CatalogueRow} s @param {CatalogueRowMember} m @returns {CatalogueTopic | undefined} */
+export const topicOf = (s, m) => s.topics?.findLast((t) => t.from <= (m.measure ?? 0));
+
+/** A topic's measures, in its order. @param {CatalogueRow} s @param {CatalogueTopic} t @returns {string[]} */
+export function topicMeasures(s, t) {
+  const next = s.topics?.[s.topics.indexOf(t) + 1];
+  return (s.measures || []).slice(t.from, next?.from);
+}
+
+/** A statistic's label within its topic: "Catholic, NI 2021, by council", or "NI 2021, by ward" where the topic has one measure. @param {CatalogueRow} s @param {CatalogueRowMember} m */
+export function statisticLabel(s, m) {
+  const topic = topicOf(s, m);
+  return topic && topicMeasures(s, topic).length > 1 ? `${s.measures?.[m.measure ?? 0]}, ${m.label}` : m.label;
+}
+
+/** A statistic's name with its topic: "Religion, Catholic, NI 2021, by council"; '' for a map. @param {CatalogueRow} s @param {CatalogueRowMember | undefined} m */
+export const statisticName = (s, m) => { const topic = m && topicOf(s, m); return topic ? `${topic.name}, ${statisticLabel(s, m)}` : ''; };
+
+/** How many topics a series of statistics lists: its own, or the maps of a row of maps (Road Traffic Collisions). @param {CatalogueRow} s */
+export const topicCount = (s) => s.topics?.length || rowEditions(s).length;
+
 /**
  * The pairs a row's Compare offers: every drawable edition (or version) of the row, the first
  * choice and then the other. Fewer than two: no Compare.
@@ -242,11 +265,13 @@ export const passesProviders = (ids, chosen) => !chosen?.length || chosen.some((
 export function mapTitle(s, id) {
   if (!s) return '';
   const member = [...(s.members || []), ...(s.local || [])].find((m) => m.id === id);
+  // A statistic goes by its topic, not by the series the topic is in: "Religion: Catholic, NI 2021, by council".
+  const topic = member && topicOf(s, member);
+  if (topic) return `${topic.fullName || topic.name}${topicMeasures(s, topic).length > 1 ? ': ' : ', '}${statisticLabel(s, member)}`;
   // A row that shares its name with another goes by its full one; some maps go by another name than
   // their row's ("District Electoral Divisions/Wards, 1994"), or by their own alone ("Garda Regions").
   const name = member?.rowName || s.fullName || s.name;
-  // A measure of a statistic leads its label: "Religion: Catholic, NI 2021, by council".
-  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return s.ownNames ? member.label : `${name}${'measure' in member ? ': ' : ', '}${member.label}`;
+  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return s.ownNames ? member.label : `${name}, ${member.label}`;
   return name;
 }
 

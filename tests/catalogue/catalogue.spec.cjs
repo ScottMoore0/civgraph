@@ -50,8 +50,10 @@ const loaded = (page) => page.evaluate(() => window.__civgraphTest2.app.getLoade
 // (as a reader who had opened them this session) unless a test asks for the default.
 const ELECTION_SHELVES = ['dail', 'westminster', 'ni-devolved', 'ni-local', 'irish-local', 'pre-partition-local', 'european', 'referendum', 'presidential'];
 // Every shelf's id, and every theme's: the Statistics section has a shelf for each (icons.js themeShelfId).
-const STATISTIC_THEMES = catalogue.subjects.find((s) => s.id === 'census-statistics').themes;
-const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_THEMES.map((t) => `statistics-${t.id}`)];
+const STATISTIC_CATEGORIES = catalogue.subjects.find((s) => s.id === 'census-statistics').categories;
+/** The rows of the Statistics section, in its order: each series is one (Phelim Birch, 21 Dec 2026). */
+const STATISTIC_ROWS = STATISTIC_CATEGORIES.flatMap((c) => c.series.map((id) => catalogue.series.find((s) => s.id === id)));
+const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_CATEGORIES.map((c) => `statistics-${c.id}`)];
 const generals = catalogue.elections.filter((e) => e.kind !== 'by-election');
 // An election the election-bodies registry also lists under a second body has a row on that body's
 // shelf too (groups.alsoListed: the 1918 election on the Dáil and Westminster shelves).
@@ -716,13 +718,14 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   // Collisions are under Statistics (15 Nov 2026).
   await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
-  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions are
-  // the last, under Other (Phelim Birch, 13 and 14 Dec 2026).
-  await expect(pane(page).locator('.cn-shelf__name')).toHaveText(STATISTIC_THEMES.map((t) => t.name));
+  // Statistics has a row for each series under its two categories, the collisions among Other's
+  // (Phelim Birch, 13, 14 and 21 Dec 2026).
+  await expect(pane(page).locator('.cn-shelf__head')).toHaveCount(0);
+  await expect(pane(page).locator('.cn-category')).toHaveText(STATISTIC_CATEGORIES.map((c) => c.name));
+  await expect(pane(page).locator('.cn-row__name')).toHaveText(STATISTIC_ROWS.map((s) => s.name));
   const collisions = row(page, 'roads-and-traffic-psni-road-traffic-collisions');
-  await expect(collisions).toHaveCount(0);
-  await pane(page).locator('[data-cn-shelf="statistics-other-road-traffic-collisions"]').click();
   await expect(collisions).toBeVisible();
+  await expect(collisions.locator('.cn-chip__label')).toHaveText(['2018 (Northern Ireland)', '2017 (Northern Ireland)', '2016 (Northern Ireland)', '2015 (Northern Ireland)', '2014 (Northern Ireland)', 'Rates 2014–2016 (Republic of Ireland)', '2013 (Northern Ireland)', 'Rates 2011–2013 (Republic of Ireland)']);
   // From there, a link to Provinces goes to Boundaries with its shelf and row open.
   await page.evaluate(() => { location.hash = 'cat=series/counties-provinces'; });
   await expect(pane(page).locator('[data-cn-tab="boundaries"]')).toHaveAttribute('aria-current', 'true');
@@ -1534,15 +1537,15 @@ test('W59b at 375px: the tab reads Scanned and the Statistics icons are still 22
   await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-tab="historic"] .cn-tab__label')).toHaveText('Scanned');
-  const sizes = await pane(page).locator('.cn-shelf__icon svg, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
-  expect(sizes.length).toBe(STATISTIC_THEMES.length + 2);
+  const sizes = await pane(page).locator('.cn-row__icon, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  expect(sizes.length).toBe(17 + 2);
   for (const b of sizes) expect(b).toEqual([22, 22]);
 });
 
-test('W59 the Statistics headings and their two categories carry Alessio Coci\'s icons at 22px, in the heading\'s colour', async ({ page }) => {
+test('W59 the 17 series of Phelim Birch\'s list and their two categories carry Alessio Coci\'s icons at 22px, in the colour of the words', async ({ page }) => {
   await open(page, 'cat=statistics');
-  const heads = pane(page).locator('.cn-shelf__icon svg');
-  await expect(heads).toHaveCount(STATISTIC_THEMES.length);
+  const heads = pane(page).locator('.cn-row__icon');
+  await expect(heads).toHaveCount(17);
   const looks = await heads.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), box: el.getAttribute('viewBox'), stroke: el.getAttribute('stroke') }; }));
   for (const l of looks) expect(l).toEqual({ w: 22, h: 22, box: '0 0 24 24', stroke: 'currentColor' });
   const cats = pane(page).locator('.cn-category .cn-category__icon svg');
@@ -1677,7 +1680,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText(`Statistics › ${STATISTIC_THEMES.find((t) => t.series.includes(single.id)).name}`);
+  await expect(trail).toHaveText(`Statistics › ${STATISTIC_CATEGORIES.find((c) => c.series.includes(single.id)).name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {
@@ -1743,11 +1746,13 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   const description = (id) => page.evaluate((x) => window.uiController._catalogueNext.mapDescription(x), id);
   // The census statistics' own texts were AI-written and are gone (the 16 longer ones on 24 Nov, the
   // 69 template ones on 27 Nov 2026, owner-approved): none is left to show.
-  const census = catalogue.series.filter((x) => /^census-statistics-/.test(x.id));
+  const census = catalogue.series.filter((x) => x.topics);
   expect(census.length).toBeGreaterThan(0);
   for (const s of census.slice(0, 20)) expect(await description(s.members[0].id)).toBe('');
-  const one = row(page, census.find((x) => x.members.length === 1).id);
+  const one = row(page, census[0].id);
   await one.scrollIntoViewIfNeeded();
+  await one.locator('[data-cn-expand]').click();
+  await expect(one.locator('.cn-picker')).toBeVisible();
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
   // The mechanism, with a description given to two maps of a row: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.

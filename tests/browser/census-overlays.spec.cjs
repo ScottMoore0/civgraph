@@ -92,8 +92,9 @@ test.describe('census statistic overlays', () => {
     await page.waitForLoadState('networkidle');
     expect(fetched).toEqual([]);
     await page.locator('[data-cn-tab="statistics"]').click();
-    await page.locator('[data-cn-shelf="statistics-census-population"]').click();
-    const row = page.locator('[data-cn-series="census-statistics-median-age"]');
+    const row = page.locator('[data-cn-series="statistics-census-population"]');
+    await row.locator('[data-cn-expand]').click();
+    await row.locator('.cn-picker select').selectOption({ label: 'Age & Sex' });
     expect(fetched).toEqual([]);
     await row.locator('[data-cn-act="details"]').click();
     await expect(page.locator('#catalogueDetailView')).toContainText('LGD 2014');
@@ -211,13 +212,12 @@ test.describe('census statistic overlays', () => {
     // Entries marked hidden (data-entries.json `hidden: true`: the Pobal 2011 and 2016 indexes,
     // hidden in Phelim's catalogue review, 11 Nov 2026) are left out of the catalogue; every
     // other one is offered, ready to add.
-    // So are the 28 maps of 16 Dec 2026 that have no place in the Statistics list yet
-    // (ni_stats_topics.py AWAITING_PLACE).
-    const AWAITING_PLACE = /^ni-(2011|2021|2011-2021)-(deprived|low-paying|married|never-married|crowded)-/;
+    // The 28 maps of 16 Dec 2026 that waited for a place have one (Phelim Birch's list, 21 Dec 2026).
+    const PLACED = /^ni-(2011|2021|2011-2021)-(deprived|low-paying|married|never-married|crowded)-/;
     const hidden = status.filter((s) => s.hidden);
     expect(hidden.filter((s) => s.status !== 'missing')).toEqual([]);
-    expect(hidden.filter((s) => !AWAITING_PLACE.test(s.id)).map((s) => s.id)).toEqual(['pobal-hp-2016-ed', 'pobal-hp-2011-ed']);
-    expect(status.filter((s) => AWAITING_PLACE.test(s.id)).map((s) => s.hidden)).toEqual(Array(28).fill(true));
+    expect(hidden.map((s) => s.id)).toEqual(['pobal-hp-2016-ed', 'pobal-hp-2011-ed']);
+    expect(status.filter((s) => PLACED.test(s.id))).toHaveLength(28);
     expect(status.filter((s) => !s.hidden && s.status !== 'ready')).toEqual([]);
   });
 });

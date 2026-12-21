@@ -1,137 +1,215 @@
 /**
- * The Statistics section's rows: one a subject, with the one button that puts it on the map. Its
- * place, year and area are chosen in the strip under the map (views/statistic-strip.mjs), which asks
- * here for them (stripCard), for its menu (openStripMenu), and to change them (changeStatistic).
- * `c` is the catalogue controller (index.js).
+ * The Statistics section's rows: one a series (Population), drawn as every map row is (view-maps.js),
+ * with its topics (Age, Sex ...) as its chips and in its "Details for" menu (Phelim Birch, 21 Dec
+ * 2026). This file holds which statistic a topic's chip and the opened row stand for, and the menus of
+ * its measure, place, year and area. The strip under the map (views/statistic-strip.mjs) shows one
+ * topic, and asks here for its choices (stripCard), its menu (openStripMenu), and to change them
+ * (changeStatistic). `c` is the catalogue controller (index.js).
  */
-import { startingStatistic, statisticChoices, statisticsToRemove } from '../views/statistic-choices.mjs';
+import { jurisdictions } from '../../../registries/src/browser/jurisdiction-names.mjs';
+import { choiceOptionsHtml, startingStatistic, statisticChoices, statisticsToRemove } from '../views/statistic-choices.mjs';
 import dataService from '../data-service.js';
 import { icon } from './icons.js';
 import { openMenu } from './menu.js';
-import { esc, inkOn, SCOPE_SHORT, shortProvider, span } from './util.js';
+import { statisticName, topicMeasures, topicOf } from './row-model.mjs';
+import { esc, inkOn, shortProvider } from './util.js';
 
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
+/** @typedef {import('./catalogue-types.d.ts').CatalogueTopic} CatalogueTopic */
+/** @typedef {import('./search.js').SearchHit} SearchHit */
 /** @typedef {import('../views/statistic-choices.mjs').StatisticItem} StatisticItem */
 /** @typedef {import('../views/statistic-choices.mjs').StatisticArea} StatisticArea */
 
-/** Whether a row is a subject of statistics. @param {CatalogueRow | undefined} s */
-export const isCard = (s) => Boolean(s?.members[0]?.at);
-/** @param {CatalogueRow} s */
-const itemsOf = (s) => /** @type {StatisticItem[]} a subject's members each have their place */ (s.members);
+/** Whether a row is a series of statistics. @param {CatalogueRow | undefined} s @returns {s is CatalogueRow & { topics: [CatalogueTopic, ...CatalogueTopic[]] }} */
+export const isCard = (s) => Boolean(s?.topics);
 /** @param {CatalogueNext} c @param {CatalogueRow} s @returns {StatisticArea[]} */
 const areasOf = (c, s) => c.subjectById?.get(s.subject)?.areas || [];
 /** @param {CatalogueNext} c @param {string | undefined} id */
 const cardOf = (c, id) => { const s = c.seriesById?.get(String(c.seriesOfMap?.get(String(id)))); return s && isCard(s) ? s : null; };
+/** @param {CatalogueRow} s @param {string} id */
+const memberOf = (s, id) => s.members.find((m) => m.id === id);
+/** @param {CatalogueRow} s @param {string} id */
+const topicOfMap = (s, id) => { const m = memberOf(s, id); return m && topicOf(s, m); };
+
+/** Each topic's statistics, worked out once: a series can hold hundreds. @type {WeakMap<CatalogueTopic, StatisticItem[]>} */
+const itemsByTopic = new WeakMap();
+
+/** A topic's statistics, their measures counted within the topic. @param {CatalogueRow} s @param {CatalogueTopic} t */
+function itemsOf(s, t) {
+  let items = itemsByTopic.get(t);
+  if (!items) {
+    items = s.members.filter((m) => topicOf(s, m) === t).map((m) => ({ id: m.id, at: /** @type {StatisticItem['at']} each statistic has its place */ (m.at), measure: (m.measure ?? 0) - t.from }));
+    itemsByTopic.set(t, items);
+  }
+  return items;
+}
 
 /** The statistics on the map, oldest first. @param {CatalogueNext} c */
 export const statisticsOnMap = (c) => c.loadedIds().filter((id) => c.rec(id).kind === 'statistic');
 
+/** What a topic opens on: the newest by county or council in the place last chosen. @param {CatalogueNext} c @param {CatalogueRow} s @param {StatisticItem[]} items */
+const startOf = (c, s, items) => String(startingStatistic(items, areasOf(c, s), c.statisticPlace)?.id || '');
+
+/** Whether a search found this topic. @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t */
+const found = (c, s, t) => Boolean(c.hitFor(s)?.topics?.includes(t.id));
+
 /**
- * The statistic a row's button acts on: the one on the map, the one a link opened, the one a search
- * named by its year ("catholic 1911"), else the newest by county or council in the place last chosen.
+ * A topic's statistics, or those a search named: by a year in it ("catholic 1911"), or by some of its
+ * measures only ("presbyterian" under Religion).
+ * @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t
+ */
+function named(c, s, t) {
+  const all = itemsOf(s, t);
+  const ids = new Set(found(c, s, t) ? c.hitFor(s)?.members : []);
+  const hits = all.filter((m) => ids.has(m.id));
+  const measures = new Set(hits.map((m) => m.measure));
+  return hits.length && (/\d{4}/.test(c.query) || measures.size < topicMeasures(s, t).length) ? hits : all;
+}
+
+/**
+ * The statistic a topic's chip puts on the map: the one of it that is there (which the chip takes
+ * off), the one the opened row shows, one a search named, else the one the topic opens on.
+ * @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t
+ */
+function topicStatistic(c, s, t) {
+  const items = itemsOf(s, t);
+  const linked = c.selected.get(s.id);
+  return (items.find((m) => c.isLoaded(m.id)) || items.find((m) => m.id === linked))?.id || startOf(c, s, named(c, s, t));
+}
+
+/**
+ * The statistic an opened series shows: the one chosen in it or by a link, the one on the map, the
+ * best a search found, else its first topic's.
  * @param {CatalogueNext} c @param {CatalogueRow} s
  */
 export function chosenStatistic(c, s) {
-  const named = items(c, s);
-  const linked = named.find((m) => m.id === c.selected.get(s.id));
-  return itemsOf(s).find((m) => c.isLoaded(m.id))?.id || linked?.id || String(startingStatistic(named, areasOf(c, s), c.statisticPlace)?.id);
+  const linked = c.selected.get(s.id);
+  if (linked && memberOf(s, linked)) return linked;
+  const on = c.loadedIds().findLast((id) => memberOf(s, id));
+  const best = c.hitFor(s)?.topics?.[0];
+  return on || topicStatistic(c, s, /** @type {CatalogueTopic} a series has a topic */ (s.topics?.find((t) => t.id === best) || s.topics?.[0]));
 }
 
 /**
- * A subject's statistics, or those a search found: one with a year in it ("catholic 1911"), or one
- * that names some of its measures only ("presbyterian" under Religion).
- * @param {CatalogueNext} c @param {CatalogueRow} s
- */
-function items(c, s) {
-  const hits = new Set(c.query ? c.hitFor(s)?.members || [] : []);
-  const measures = new Set(itemsOf(s).filter((m) => hits.has(m.id)).map((m) => m.measure ?? 0));
-  const part = /\d{4}/.test(c.query) || (measures.size > 0 && measures.size < (s.measures?.length || 1));
-  return part && hits.size && hits.size < s.members.length ? itemsOf(s).filter((m) => hits.has(m.id)) : itemsOf(s);
-}
-
-/**
- * The statistic an old link to one of a statistic's measures opens on (catalogue.json `formerly`):
- * the one that measure starts on, in the place last chosen. '' for a row it did not join.
+ * The statistic an old link opens on: that of a topic which had a row of its own, or of a row that is
+ * now one of a topic's measures (catalogue.json `formerly`), in the place last chosen. A link that
+ * redirected to one of those rows before (seriesRedirects) opens where that one does. '' for any other.
  * @param {CatalogueNext} c @param {CatalogueRow} s @param {string} old the old row's id
  */
 export function formerStatistic(c, s, old) {
-  const measure = s.formerly?.[old];
-  if (measure === undefined || !isCard(s)) return '';
-  return String(startingStatistic(itemsOf(s).filter((m) => (m.measure ?? 0) === measure), areasOf(c, s), c.statisticPlace)?.id || '');
+  const redirects = c.data.seriesRedirects || {};
+  const seen = new Set();
+  for (let id = /** @type {string | undefined} */ (old); id && !seen.has(id); id = redirects[id]) {
+    seen.add(id);
+    const measure = s.formerly?.[id];
+    const topic = measure === undefined ? s.topics?.find((t) => t.id === id) : topicOf(s, { id, label: '', measure });
+    if (topic) return startOf(c, s, itemsOf(s, topic).filter((m) => measure === undefined || m.measure === measure - topic.from));
+  }
+  return '';
 }
 
-/** A statistic drawn: the link that chose it has done its work. @param {CatalogueNext} c @param {string} id */
+/** A statistic drawn: the link or menu that chose it has done its work. @param {CatalogueNext} c @param {string} id */
 export function drawn(c, id) {
   const s = cardOf(c, id);
   if (s) c.selected.delete(s.id);
 }
 
-/** What a row's button draws, as its attributes. @param {CatalogueNext} c @param {CatalogueRow} s */
-function target(c, s) {
-  const id = chosenStatistic(c, s);
-  const label = s.members.find((m) => m.id === id)?.label || '';
-  // Said on the row only when a link or a search chose it.
-  const asked = !c.isLoaded(id) && id !== startingStatistic(itemsOf(s), areasOf(c, s), c.statisticPlace)?.id;
-  return { id, name: `${s.name}, ${label}: on the map`, asked: asked ? label : '' };
+/** A place chosen in an opened series: the next topic opened, or added, starts in it. @param {CatalogueNext} c @param {string} id the statistic that place led to */
+export function choosePlace(c, id) {
+  const s = cardOf(c, id);
+  const at = s && memberOf(s, id)?.at;
+  if (at) c.statisticPlace = at[0];
 }
 
-/** The subject's name under its heading: "Catholic" under Religion. A search has no headings to lean on. @param {CatalogueNext} c @param {CatalogueRow} s */
-function nameUnderHeading(c, s) {
-  const heading = `${c.themeOf(s)?.name}: `;
-  if (c.query || !s.name.startsWith(heading)) return s.name;
-  const rest = s.name.slice(heading.length);
-  return rest.charAt(0).toUpperCase() + rest.slice(1);
+/** Whether the filters (Where, Years) leave any of a topic's statistics. @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t */
+const passes = (c, s, t) => itemsOf(s, t).some((m) => (!c.filters.scope || jurisdictions[m.at[0]]?.name === c.filters.scope) && c.editionInYears(m.id));
+/** How many of a series' topics the filters leave. @param {CatalogueNext} c @param {CatalogueRow} s */
+export const topicsLeft = (c, s) => (s.topics || []).filter((t) => passes(c, s, t)).length;
+
+/** What a chip draws. @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t */
+function target(c, s, t) {
+  const id = topicStatistic(c, s, t);
+  return { id, name: `${statisticName(s, memberOf(s, id))}: on the map` };
+}
+
+/** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} t @param {string} [label] @param {string} [state] */
+function chipHtml(c, s, t, label = t.name, state = '') {
+  const { id, name } = target(c, s, t);
+  return `<button type="button" class="cn-chip${state}" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" data-topic="${esc(t.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}"><span class="cn-chip__dot" aria-hidden="true"></span>${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(label)}</span></button>`;
 }
 
 /**
- * A statistic's row, drawn as a map's is in Boundaries, Places and Historic (Phelim Birch, 16 Dec
- * 2026): thumbnail, name, its places and years, its publishers, and the same buttons. What it
- * measures is chosen in the strip under the map, not listed here.
+ * A series' chips: its topics, each putting its statistic on the map in one click, those a search
+ * found first, then those the filters leave.
  * @param {CatalogueNext} c @param {CatalogueRow} s
- * @param {(id: string) => string} tools a map's own buttons (view-maps.js mapToolsHtml); Zoom is in the row's menu
  */
-export function cardHtml(c, s, tools) {
-  const { id, name, asked } = target(c, s);
-  const places = (s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', ');
-  const short = nameUnderHeading(c, s);
-  const dot = '<span class="cn-row__dot" aria-hidden="true">·</span>';
-  const meta = [places, span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join(dot);
-  const credit = [s.provider || []].flat().map(shortProvider).join(', ');
-  return `<li class="cn-row cn-stat" data-cn-series="${esc(s.id)}" style="--c:${s.color};--on:${inkOn(String(s.color))}">
-    <span class="cn-row__stripe" aria-hidden="true"></span>
-    <span class="cn-row__thumb">${c.thumb(s.thumb)}</span>
-    <div class="cn-row__title cn-row__title--static"><span class="cn-row__text"><span class="cn-row__name"${short === s.name ? '' : ` title="${esc(s.name)}"`}>${short === s.name ? '' : `<span class="visually-hidden">${esc(s.name.slice(0, -short.length))}</span>`}${esc(short)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta}</span><span class="cn-row__credit">${esc(credit)}</span></span><span class="cn-row__asked" data-cn-asked>${esc(asked)}</span></span></div>
-    <span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions"><button type="button" class="cn-add" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>${tools(id)}<button type="button" class="cn-iconbtn" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(s.name)}" title="More">${icon('ellipsis')}</button></span>
-  </li>`;
+export function topicChipsHtml(c, s) {
+  const topics = s.topics || [];
+  const some = topics.some((t) => !found(c, s, t));
+  const list = topics.map((t) => ({ t, hit: some && found(c, s, t), out: !passes(c, s, t) }));
+  return list.sort((a, b) => Number(b.hit) - Number(a.hit) || Number(a.out) - Number(b.out))
+    .map((x) => chipHtml(c, s, x.t, x.t.name, `${x.hit ? ' cn-chip--hit' : ''}${x.out ? ' cn-chip--out' : ''}`)).join('');
 }
 
-/** The rows and quick picks follow the map and the place last chosen. @param {CatalogueNext} c */
+/** The statistic a search named by more than its topic ("catholic 1911"), said on the row; '' when it named none. @param {CatalogueNext} c @param {CatalogueRow} s */
+export function askedLabel(c, s) {
+  const topic = s.topics?.find((t) => t.id === c.hitFor(s)?.topics?.[0]);
+  const id = topic ? topicStatistic(c, s, topic) : '';
+  return topic && id !== startOf(c, s, itemsOf(s, topic)) ? statisticName(s, memberOf(s, id)) : '';
+}
+
+/**
+ * What an opened series shows (view-maps.js): the chosen statistic, its topic, the lines of the
+ * "Details for" menu (each leading to where that topic opens), and the menus of its measure, place,
+ * year and area.
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ */
+export function panelOf(c, s) {
+  const id = chosenStatistic(c, s);
+  const topic = /** @type {CatalogueTopic} a statistic is in a topic */ (topicOfMap(s, id));
+  const list = (s.topics || []).map((t) => ({ id: t === topic ? id : startOf(c, s, itemsOf(s, t)), label: t.name }));
+  return { id, topic, list, menus: choiceMenusHtml(c, s, topic, id) };
+}
+
+/** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueTopic} topic @param {string} id */
+function choiceMenusHtml(c, s, topic, id) {
+  const choices = statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
+  if (!choices) return '';
+  const options = choiceOptionsHtml(choices);
+  /** @param {keyof typeof options} kind @param {string} label */
+  const menu = (kind, label) => `<label class="cn-choice"><span class="cn-label">${label}</span><select class="cn-picker__select" data-cn-pick-edition="${esc(s.id)}" data-cn-choice="${kind}">${options[kind]}</select></label>`;
+  const measures = choices.measures.length > 0;
+  return `<div class="cn-choices" role="group" aria-label="${esc(topic.name)}: ${measures ? 'measure, ' : ''}place, year and area">${measures ? menu('measure', 'Measure') : ''}${menu('place', 'Place')}${menu('year', 'Year')}${menu('area', 'Area')}</div>`;
+}
+
+/** The rows, their opened panels and the quick picks follow the map and the place last chosen. @param {CatalogueNext} c */
 export function syncCards(c) {
-  for (const button of /** @type {NodeListOf<HTMLElement>} */ (c.root.querySelectorAll('.cn-stat .cn-add, .cn-picks .cn-chip'))) {
+  for (const shown of /** @type {NodeListOf<HTMLElement>} */ (c.root.querySelectorAll('[data-statistic]'))) {
+    const s = cardOf(c, shown.dataset['statistic']);
+    if (!s) continue;
+    // A statistic taken off the map stays the one its opened series shows.
+    const wasOn = shown.querySelector('.cn-add[aria-pressed="true"]');
+    if (wasOn && !c.selected.has(s.id) && !s.members.some((m) => c.isLoaded(m.id))) c.selected.set(s.id, String(shown.dataset['statistic']));
+    if (shown.dataset['statistic'] !== chosenStatistic(c, s)) c.rerenderPanel(s.id);
+  }
+  for (const button of /** @type {NodeListOf<HTMLElement>} */ (c.root.querySelectorAll('.cn-chip[data-topic]'))) {
     const s = c.seriesById.get(String(button.dataset['series']));
-    if (!s || button.getAttribute('aria-busy')) continue;
-    const { id, name, asked } = target(c, s);
-    if (button.dataset['cnToggle'] === id && button.getAttribute('aria-label') === name) continue;
+    const t = s?.topics?.find((x) => x.id === button.dataset['topic']);
+    if (!s || !t || button.getAttribute('aria-busy')) continue;
+    const { id, name } = target(c, s, t);
+    if (button.dataset['cnToggle'] === id) continue;
     button.dataset['cnToggle'] = id;
     button.setAttribute('aria-label', name);
-    const row = button.closest('.cn-stat');
-    if (!row) continue;
-    for (const tool of /** @type {NodeListOf<HTMLElement>} */ (row.querySelectorAll('[data-map]'))) tool.dataset['map'] = id;
-    /** @type {HTMLElement} */ (row.querySelector('[data-cn-asked]')).textContent = asked;
   }
 }
 
-/** The subjects most asked for, above the headings: one tap puts each on the map. @param {CatalogueNext} c */
+/** The topics most asked for, above the rows: one tap puts each on the map. @param {CatalogueNext} c */
 export function picksHtml(c) {
-  // In the order of the headings.
-  const order = (/** @type {CatalogueRow} */ s) => c.subjectById.get(s.subject)?.series.indexOf(s.id) ?? 0;
-  const picks = c.data.series.filter((s) => s.pick).sort((a, b) => order(a) - order(b));
-  if (c.query || !picks.length) return '';
-  return `<div class="cn-picks" role="group" aria-label="Quick picks">${picks.map((s) => {
-    const { id, name } = target(c, s);
-    return `<button type="button" class="cn-chip" data-cn-toggle="${esc(id)}" data-series="${esc(s.id)}" aria-pressed="${String(c.isLoaded(id))}" aria-label="${esc(name)}" style="--c:${s.color};--on:${inkOn(String(s.color))}">${icon('check', 'cn-icon cn-chip__check')}<span class="cn-chip__label">${esc(s.pick)}</span></button>`;
-  }).join('')}</div>`;
+  const order = c.data.subjects.flatMap((sub) => sub.series);
+  const rows = c.query ? [] : c.data.series.filter((s) => s.topics?.some((t) => t.pick)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  if (!rows.length) return '';
+  return `<div class="cn-picks" role="group" aria-label="Quick picks">${rows.map((s) => (s.topics || []).filter((t) => t.pick).map((t) => chipHtml(c, s, t, t.pick)).join('')).join('')}</div>`;
 }
 
 /**
@@ -169,7 +247,7 @@ async function showStatistic(c, id, how = {}) {
  */
 export async function changeStatistic(c, id, from) {
   const s = cardOf(c, id);
-  const at = s && itemsOf(s).find((m) => m.id === id)?.at;
+  const at = s?.members.find((m) => m.id === id)?.at;
   if (!at) return;
   // A choice made while a statistic is on its way to the map, or the one chosen is still leaving
   // it, waits its turn: the last choice made is the one drawn.
@@ -189,16 +267,15 @@ const linkAndCite = (c, anchor, id, s) => [
   { label: 'Cite', icon: 'quote', onSelect: () => { c.cite(id, s || undefined, anchor); } },
 ];
 
-/** A row's actions beyond its buttons. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id */
+/** The chosen statistic's actions beyond its buttons, in an opened series. @param {CatalogueNext} c @param {HTMLElement} anchor @param {string} id */
 export async function openMore(c, anchor, id) {
   await dataService.ensureStatistics(id);
   const s = cardOf(c, id);
   const compare = !c.isLoaded(id) && statisticsOnMap(c).length > 0;
   openMenu(anchor, [
     ...(compare ? [{ label: 'Compare with the one on the map', icon: 'columns', onSelect: () => { showStatistic(c, id, { compare: true }); } }] : []),
-    ...(c.boundsOf(id) ? [{ label: 'Zoom to', icon: 'maximize', onSelect: () => { c.zoom(id); } }] : []),
     ...linkAndCite(c, anchor, id, s),
-  ], { label: s?.name || 'More' });
+  ], { label: (s && topicOfMap(s, id)?.name) || 'More' });
 }
 
 /** What the strip itself does for its menu; fold where it can be folded. @typedef {{ key: () => void, catalogue: () => void, fold?: (() => void) | null }} StripActions */
@@ -207,11 +284,12 @@ export async function openMore(c, anchor, id) {
 export async function openStripMenu(c, anchor, id, strip) {
   await dataService.ensureStatistics(id);
   const s = cardOf(c, id);
-  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id, s.measures);
+  const topic = s && topicOfMap(s, id);
+  const choices = topic && statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
   const others = choices ? [...choices.measures, ...choices.years, ...choices.places].filter((o) => o.id && o.id !== id) : [];
   /** @type {import('./menu.js').MenuItem[]} */
   const compare = [
-    { heading: `Compare ${s?.name || ''} with` },
+    { heading: `Compare ${topic?.name || ''} with` },
     ...others.map((o) => ({ label: o.label, icon: 'columns', onSelect: () => { showStatistic(c, o.id, { compare: true }); } })),
     { label: 'Another subject', icon: 'info', onSelect: () => { c.go('statistics'); strip.catalogue(); } },
   ];
@@ -226,11 +304,11 @@ export async function openStripMenu(c, anchor, id, strip) {
     { separator: true },
     { heading: 'Download' },
     ...c.downloadsFor(id),
-  ], { label: s?.name || 'More' });
+  ], { label: topic?.name || 'More' });
 }
 
 /**
- * Two statistics' names side by side in as few words as tell them apart: their subjects, measures,
+ * Two statistics' names side by side in as few words as tell them apart: their topics, measures,
  * years, places or areas, the first that differs. Null for other maps.
  * @param {CatalogueNext} c @param {string} a @param {string} b @returns {[string, string] | null}
  */
@@ -244,14 +322,15 @@ export function shortPair(c, a, b) {
 }
 
 /**
- * What the strip shows for a statistic: its subject, its choices, its publishers' short names, and
+ * What the strip shows for a statistic: its topic, its choices, its publishers' short names, and
  * whether it is the one behind in a comparison.
  * @param {CatalogueNext} c @param {string} id
  */
 export function stripCard(c, id) {
   const s = cardOf(c, id);
-  const choices = s && statisticChoices(itemsOf(s), areasOf(c, s), id, s.measures);
+  const topic = s && topicOfMap(s, id);
+  const choices = topic && statisticChoices(itemsOf(s, topic), areasOf(c, s), id, topicMeasures(s, topic));
   if (!choices) return null;
   const pair = c.compare;
-  return { choices, name: s.name, credit: [dataService.getStatistic(id)?.provider || []].flat().map(shortProvider).join(', '), behind: Boolean(pair && id === (pair.value >= 50 ? pair.a : pair.b)) };
+  return { choices, name: topic.name, credit: [dataService.getStatistic(id)?.provider || []].flat().map(shortProvider).join(', '), behind: Boolean(pair && id === (pair.value >= 50 ? pair.a : pair.b)) };
 }

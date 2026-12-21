@@ -180,3 +180,24 @@ test('search finds a row by its Irish name and by a name it had before, not by k
     .find(({ k, s }) => /^[a-z]{6,}$/.test(k) && !catalogue.series.some((x) => names(x).includes(k.slice(0, 5))) && !names(s).includes(k));
   if (keywordOnly) assert.ok(!search.query(keywordOnly.k).series.some((h) => h.id === keywordOnly.s.id), `"${keywordOnly.k}" is only a keyword`);
 });
+
+test('a series of statistics is one hit, found by any of its topics, their measures and the names they had', () => {
+  const find = (words, options) => search.query(words, options).series;
+  const best = (words) => { const [hit] = find(words).filter((h) => h.topics); return [hit?.id, hit?.topics?.[0]]; };
+  // A topic's name, a series' name, everyday words, and names of rows since joined into a topic.
+  assert.deepEqual(best('unpaid care'), ['statistics-census-health', 'census-statistics-provides-unpaid-care']);
+  assert.deepEqual(best('marriage'), ['statistics-census-population', 'census-statistics-marriage-civil-partnership']);
+  assert.deepEqual(best('presbyterian'), ['statistics-census-birthplace-identity', 'census-statistics-religion']);
+  assert.deepEqual(best('median age'), ['statistics-census-population', 'census-statistics-median-age']);
+  assert.deepEqual(best('no car or van'), ['statistics-census-housing', 'census-statistics-households-with-no-car-or-van']);
+  assert.deepEqual(best('personal independence payment'), ['statistics-other-benefits', 'census-statistics-benefits']);
+  assert.equal(find('population')[0].id, 'statistics-census-population');
+  // One hit a row, and only the statistics of the topics found.
+  for (const words of ['age', 'housing', 'religion', 'work']) { const ids = find(words).map((h) => h.id); assert.equal(new Set(ids).size, ids.length, words); }
+  const hit = find('presbyterian').find((h) => h.topics);
+  assert.deepEqual(hit.topics, ['census-statistics-religion']);
+  assert.ok(hit.members.length && hit.members.every((id) => /presbyterian/.test(id)));
+  // A year narrows it to the statistics of that year.
+  const old = find('catholic 1911').find((h) => h.id === 'statistics-census-birthplace-identity');
+  assert.ok(old.members.length && old.members.every((id) => /1911/.test(catalogue.maps[id].date || catalogue.maps[id].years?.join() || '')));
+});

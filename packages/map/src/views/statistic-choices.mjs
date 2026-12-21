@@ -2,7 +2,7 @@
  * A statistic's choices: the place, year and area its figures are shown for, drawn in the strip
  * under the map (statistic-strip.mjs). Pure.
  *
- * A card (a catalogue row) holds one statistic for each combination that exists. Every option
+ * A card (a topic of a series' row) holds one statistic for each combination that exists. Every option
  * carries the id of the statistic it leads to: the combination asked for, or the nearest one there
  * is, so no choice has an empty result. A card that joins several measures (Religion: Catholic,
  * Presbyterian ...) has a fourth choice, the measure; a place without the measure shown leads to
@@ -160,25 +160,36 @@ export function statisticsToRemove(loaded, id, { from = '', compare = false } = 
 const esc = (value) => escapeHtml(String(value ?? ''));
 
 /**
- * The three choices, each a menu whose options are statistics, and before them the measure where the
- * card has more than one. The menu lies unseen over its short text, so the text can be small without
- * an iPhone zooming the page to the menu.
- * @param {StatisticChoices} c @param {string} name the subject, for a screen reader
+ * The options of each choice's menu, as markup: the measures (those found only in another place under
+ * their own heading), the places, the years and the areas. The strip and a series' opened row draw
+ * their menus from it.
+ * @param {StatisticChoices} c
+ * @returns {{ measure: string, place: string, year: string, area: string }}
  */
-export function statisticChoicesHtml(c, name) {
+export function choiceOptionsHtml(c) {
   /** @param {ChoiceOption} o */
   const option = (o) => `<option value="${esc(o.id)}"${o.id === c.id ? ' selected' : ''}${o.id ? '' : ' disabled'}>${esc(o.label)}</option>`;
-  /** @param {string} kind @param {string} label @param {ChoiceOption[]} list @param {string} [options] */
-  const choice = (kind, label, list, options = list.map(option).join('')) => {
-    const now = list.find((o) => o.id === c.id);
-    return `<span class="stat-choices__choice"><select data-statistic-choice="${kind}" data-from="${esc(c.id)}" aria-label="${label}">${options}</select><span class="stat-choices__text" aria-hidden="true">${esc(now?.short || now?.label.replace(/, about .*/, '').replace('–', '⁠–⁠'))}</span></span>`;
+  /** @param {ChoiceOption[]} list @param {string} heading */
+  const grouped = (list, heading) => {
+    const apart = list.filter((o) => o.change);
+    return list.filter((o) => !o.change).map(option).join('') + (apart.length ? `<optgroup label="${heading}">${apart.map(option).join('')}</optgroup>` : '');
   };
-  const changes = c.years.filter((y) => y.change);
-  const years = c.years.filter((y) => !y.change).map(option).join('') + (changes.length ? `<optgroup label="Change between years">${changes.map(option).join('')}</optgroup>` : '');
-  // Measures found only in another place follow under their own heading.
-  const elsewhere = c.measures.filter((m) => m.change);
-  const measures = c.measures.filter((m) => !m.change).map(option).join('') + (elsewhere.length ? `<optgroup label="In other places">${elsewhere.map(option).join('')}</optgroup>` : '');
-  return c.measures.length
-    ? `<div class="stat-choices" role="group" aria-label="${esc(name)}: measure, place, year and area">${choice('measure', 'Measure', c.measures, measures)}${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`
-    : `<div class="stat-choices" role="group" aria-label="${esc(name)}: place, year and area">${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years, years)}${choice('area', 'Area', c.areas)}</div>`;
+  return { measure: grouped(c.measures, 'In other places'), place: c.places.map(option).join(''), year: grouped(c.years, 'Change between years'), area: c.areas.map(option).join('') };
+}
+
+/**
+ * The three choices, each a menu whose options are statistics, and before them the measure where the
+ * topic has more than one. The menu lies unseen over its short text, so the text can be small without
+ * an iPhone zooming the page to the menu.
+ * @param {StatisticChoices} c @param {string} name the topic, for a screen reader
+ */
+export function statisticChoicesHtml(c, name) {
+  const options = choiceOptionsHtml(c);
+  /** @param {keyof typeof options} kind @param {string} label @param {ChoiceOption[]} list */
+  const choice = (kind, label, list) => {
+    const now = list.find((o) => o.id === c.id);
+    return `<span class="stat-choices__choice"><select data-statistic-choice="${kind}" data-from="${esc(c.id)}" aria-label="${label}">${options[kind]}</select><span class="stat-choices__text" aria-hidden="true">${esc(now?.short || now?.label.replace(/, about .*/, '').replace('–', '⁠–⁠'))}</span></span>`;
+  };
+  const measures = c.measures.length > 0;
+  return `<div class="stat-choices" role="group" aria-label="${esc(name)}: ${measures ? 'measure, ' : ''}place, year and area">${measures ? choice('measure', 'Measure', c.measures) : ''}${choice('place', 'Place', c.places)}${choice('year', 'Year', c.years)}${choice('area', 'Area', c.areas)}</div>`;
 }

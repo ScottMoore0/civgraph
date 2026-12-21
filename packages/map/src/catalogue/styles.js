@@ -282,7 +282,8 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo-toggle[aria-pressed="true"] { background: var(--cn-amber-bg); color: var(--cn-amber-ink); border-color: transparent; }
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
-/* A statistic's row is a map's row; this is the one a link or a search chose, when it is not the first. */
+/* A series of statistics: its icon before its name, and the statistic a search found in it. */
+.cn-row__icon { width: 22px; height: 22px; margin: -5px 6px -5px 0; vertical-align: -5px; color: var(--cn-muted); }
 .cn-row__asked { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
 .cn-row__asked:empty { display: none; }
 .cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
@@ -374,6 +375,15 @@ export const CATALOGUE_CSS = `
    line, the menu and its buttons under them with the pane's whole width for the name. */
 @container (max-width: 520px) { .cn-picker { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "for acts" "nav nav"; } }
 .cn-picker .cn-iconbtn:disabled { opacity: .4; cursor: default; background: none; }
+/* An opened series of statistics: under "Details for", the menus of its measure, place, year and area,
+   two to a line in the side pane and on a phone, then its Add button. */
+.cn-statistic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cn-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 10px; margin-bottom: 10px; }
+.cn-choice { display: grid; gap: 2px; min-width: 0; }
+.cn-picks .cn-chip__dot { display: none; }
+@media (max-width: 768px), (pointer: coarse) {
+  .cn-statistic .cn-picker__select, .cn-statistic__choices .cn-add { min-height: 44px; font-size: 16px; }
+}
 .cn-picker__more .cn-icon { transition: transform .15s ease; }
 .cn-picker__more[aria-expanded="true"] .cn-icon { transform: rotate(180deg); }
 /* The Details page's actions: the catalogue's buttons, outside the catalogue's own root. */

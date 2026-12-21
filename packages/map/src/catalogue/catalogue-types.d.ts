@@ -106,9 +106,9 @@ export interface CatalogueRowMember extends CatalogueMember {
   /** The name the map goes by in place of its row's ("District Electoral Divisions/Wards"). */
   rowName?: string;
   version?: string;
-  /** A statistic's place, year and area among its card's choices. */
+  /** A statistic's place, year and area among its topic's choices. */
   at?: import('../views/statistic-choices.mjs').StatisticAt;
-  /** Which of its statistic's measures it is (an index into the row's `measures`). */
+  /** Which of its row's measures it is (an index into `measures`; the first where there is none). */
   measure?: number;
 }
 
@@ -123,13 +123,13 @@ export interface CatalogueRow extends CatalogueSeries {
   ownNames?: boolean;
   /** The countries of a statistic counted in more than one, for the Country filter. */
   scopes?: string[];
-  /** A statistic's card in the quick picks: its name there. */
-  pick?: string;
   /** The curator's short credit, shown on the collapsed row (credits.mjs shortRowCredit). */
   credit?: string;
-  /** A statistic of several measures: their names, in its order. */
+  /** A series of statistics: its topics, in order. */
+  topics?: CatalogueTopic[];
+  /** The measures of a series' topics, one topic's after another's. */
   measures?: string[];
-  /** A statistic of several measures: each old row it joined, and the measure that row's links open on. */
+  /** Each old row that is now a measure of a topic, and that measure (an index into `measures`), which the old row's links open on. */
   formerly?: Record<string, number>;
   /** The derived-from lines of the row's maps, each once. */
   derivedFrom?: string[];
@@ -145,16 +145,33 @@ export interface CatalogueRow extends CatalogueSeries {
   unit?: string;
 }
 
+/** A topic of a series of statistics (Age, under Population). */
+export interface CatalogueTopic {
+  /** Its own row's id before it joined its series' row (21 Dec 2026): an old link to it opens the series at it. */
+  id: string;
+  name: string;
+  /** Its first measure in the row's `measures`; its last is the one before the next topic's first. */
+  from: number;
+  /** Its name with the place that sets it apart from a topic of the same name in another series. */
+  fullName?: string;
+  /** Its name in the quick picks, if it is one. */
+  pick?: string;
+  /** The words and the old names a search finds it by. */
+  aliases?: string[];
+  alt?: string[];
+  about?: CatalogueAbout;
+}
+
 /** A subject: the rows under one heading of a shelf. */
 export interface CatalogueSubject {
   id: string;
   name: string;
   kind?: string;
   series: string[];
-  /** The headings its rows sit under in a section of its own (Statistics). */
-  themes?: Array<{ id: string; name: string; category?: string; series: string[] }>;
-  /** The categories its headings are in (Statistics: Census, Other). */
-  categories?: Array<{ id: string; name: string }>;
+  /** The categories its rows are in (Statistics: Census, Other). */
+  categories?: Array<{ id: string; name: string; series: string[] }>;
+  /** How many source tables its statistics are made from. */
+  tables?: number;
   /** The area types its statistics are by. */
   areas?: import('../views/statistic-choices.mjs').StatisticArea[];
 }
@@ -165,8 +182,8 @@ export interface CatalogueShelf {
   name: string;
   subjects: string[];
   flat?: boolean;
-  /** A heading of the Statistics section: the category it is in (Census, Other). */
-  category?: { id: string; name: string };
+  /** A category of the Statistics section (Census, Other): a heading over its rows, always open. */
+  category?: true;
   first?: string[];
   last?: string[];
 }

@@ -1,9 +1,10 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
-// The Statistics list and strip (owner, 8 Dec 2026): a line a subject, whose button draws it in place
-// of the statistic on the map; its place, year and area, and its key, are in a strip under the map.
-// Phelim Birch's arrangement (13 and 14 Dec 2026): Census and Other, their series, and statistics of
-// several measures (Religion: Catholic, Presbyterian ...), the measure a fourth choice in the strip.
+// The Statistics list and strip (owner, 8 Dec 2026): a statistic is drawn in place of the one on the
+// map; its place, year and area, and its key, are in a strip under the map.
+// Phelim Birch's arrangement (13, 14 and 21 Dec 2026): Census and Other, each series one row that opens
+// as Counties does, its topics (Religion) as its chips and in its "Details for" menu, and topics of
+// several measures (Religion: Catholic, Presbyterian ...), the measure a fourth choice.
 
 const RELIGION = 'census-statistics-religion';
 const PASSPORT = 'census-statistics-irish-passport';
@@ -14,7 +15,20 @@ const SIZES = { 320: touch(320, 640), 390: touch(390, 844), 768: touch(768, 1024
 
 const onMap = (page) => page.evaluate(() => window.__civgraphTest2.app.getLoadedLayerIds());
 const view = (page) => page.evaluate(() => { const m = window.__civgraphTest2.mapController.map; return [m.getZoom().toFixed(2), m.getCenter().lng.toFixed(2), m.getCenter().lat.toFixed(2)]; });
+const HOUSING = 'statistics-census-housing';
+const POPULATION = 'statistics-census-population';
 const card = (page, id) => page.locator(`[data-cn-series="${id}"]`);
+const chip = (page, topic) => page.locator(`.cn-chips [data-topic="${topic}"]`);
+/** Shows every topic of a series, where some are behind "+N more". */
+async function allTopics(page, series) {
+  await expect(card(page, series)).toBeVisible({ timeout: 30000 });
+  const more = card(page, series).locator('[data-cn-more]');
+  if (await more.isVisible()) await more.click();
+}
+/** An opened series: its "Details for" menu, and the menus of its measure, place, year and area. */
+const detailsFor = (page, series) => card(page, series).locator('.cn-picker select');
+const panelChoice = (page, series, kind) => card(page, series).locator(`[data-cn-choice="${kind}"]`);
+const panelStatistic = (page, series) => card(page, series).locator('[data-statistic]').getAttribute('data-statistic');
 const strip = (page) => page.locator('#statisticStrip');
 const choice = (box, kind) => box.locator(`[data-statistic-choice="${kind}"]`);
 const height = async (locator) => (await locator.boundingBox()).height;
@@ -47,26 +61,25 @@ for (const [width, use] of Object.entries(SIZES)) {
       await openCatalogue(page, small);
       const phone = await page.evaluate(() => Boolean(window.uiController.isMobile));
       await page.locator('[data-cn-tab="statistics"]').click();
-      await page.locator(`[data-cn-shelf="${IDENTITY}"]`).click();
-      // A row is laid out as a map's is in Boundaries, and does not list the measures it holds
-      // (Phelim Birch, 16 Dec 2026): the strip's first choice has them.
-      const religion = card(page, RELIGION);
-      await expect(religion.locator('.cn-row__name')).toHaveText('Religion');
-      await expect(religion).not.toContainText('Presbyterian');
-      await expect(religion.locator('.cn-row__meta')).toHaveText(/NI, ROI, All-island·1911–2022/);
+      // A series is laid out as Counties is in Boundaries, its topics its chips (Phelim Birch, 21 Dec
+      // 2026); the measures of a topic are in its menus.
+      const row = card(page, IDENTITY);
+      await expect(row.locator('.cn-row__name')).toHaveText('Birthplace & Identity');
+      await expect(row).toContainText('7 topics');
+      await expect(row).not.toContainText('Presbyterian');
+      await expect(row.locator('.cn-row__meta')).toHaveText(/NI, ROI, All-island·\d{4}–\d{4}/);
       const layout = (row) => row.evaluate((el) => {
         const style = (selector, ...names) => { const found = getComputedStyle(el.querySelector(selector)); return names.map((n) => found[n]); };
-        return { columns: getComputedStyle(el).gridTemplateColumns.split(' ').slice(0, 2), padding: getComputedStyle(el).padding, name: style('.cn-row__name', 'fontSize', 'fontWeight', 'display'), meta: style('.cn-row__meta', 'fontSize', 'display'), credit: style('.cn-row__credit', 'fontSize'), end: style('.cn-row__end', 'gridRowStart', 'gap'), add: style('.cn-add', 'minHeight', 'borderTopColor'), tool: style('.cn-iconbtn', 'width', 'height', 'borderTopColor'), buttons: el.querySelectorAll('.cn-row__end button').length };
+        return { columns: getComputedStyle(el).gridTemplateColumns.split(' ').slice(0, 2), padding: getComputedStyle(el).padding, name: style('.cn-row__name', 'fontSize', 'fontWeight', 'display'), meta: style('.cn-row__meta', 'fontSize', 'display'), credit: style('.cn-row__credit', 'fontSize'), end: style('.cn-row__end', 'gridRowStart', 'gap'), tool: style('.cn-iconbtn', 'width', 'height', 'borderTopColor') };
       });
-      const statistic = await layout(card(page, PASSPORT));
+      const statistic = await layout(row);
       await page.locator('[data-cn-tab="boundaries"]').click();
       await page.locator('[data-cn-shelf]').first().click();
-      const map = page.locator('.cn-row:has(> .cn-row__end > .cn-add)').first();
-      await expect(map).toBeVisible();
-      expect(statistic).toEqual(await layout(map));
+      await expect(card(page, 'counties-counties')).toBeVisible();
+      expect(statistic).toEqual(await layout(card(page, 'counties-counties')));
       await page.locator('[data-cn-tab="statistics"]').click();
-      await expect(religion).toBeVisible();
-      const add = religion.locator('.cn-add');
+      await allTopics(page, IDENTITY);
+      const add = chip(page, RELIGION);
       await expect(add).toHaveAccessibleName(/Religion, Catholic/);
       await add.click();
       await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual(['data-2021-religion-catholic-lgd']);
@@ -91,8 +104,9 @@ for (const [width, use] of Object.entries(SIZES)) {
       // A second subject, compared, in the place last chosen.
       await openCatalogue(page, phone);
       await page.evaluate(() => window.uiController._catalogueNext.go('statistics'));
-      await page.locator('[data-cn-shelf="statistics-census-housing"]').click();
-      await card(page, NO_CAR).locator('[data-cn-act="statistic-more"]').click();
+      await card(page, HOUSING).locator('[data-cn-expand]').click();
+      await detailsFor(page, HOUSING).selectOption({ label: 'Car/Van Availability' });
+      await card(page, HOUSING).locator('[data-cn-act="statistic-more"]').click();
       await page.getByRole('menuitem', { name: 'Compare with the one on the map' }).click();
       await expect.poll(async () => (await onMap(page)).map((id) => id.slice(0, 4)), { timeout: 30000 }).toEqual(['roi-', 'roi-']);
       const controls = strip(page).locator('.compare-controls');
@@ -115,8 +129,9 @@ for (const [width, use] of Object.entries(SIZES)) {
       await expect.poll(async () => (await onMap(page)).length).toBe(1);
       await expect(controls).toHaveCount(0);
       await openCatalogue(page, phone);
-      await expect(card(page, NO_CAR).locator('.cn-add')).toHaveText(/On map/);
-      await card(page, NO_CAR).locator('.cn-add').click();
+      await expect(card(page, HOUSING).locator('.cn-add')).toHaveText(/On map/);
+      await expect(chip(page, NO_CAR)).toHaveAttribute('aria-pressed', 'true');
+      await card(page, HOUSING).locator('.cn-add').click();
       await expect.poll(() => onMap(page)).toEqual([]);
       await expect(strip(page)).toHaveCount(0);
     });
@@ -329,14 +344,34 @@ test('the list and the strip by keyboard', async ({ page }) => {
   await page.goto('/maps/');
   await openCatalogue(page, false);
   await page.locator('[data-cn-tab="statistics"]').click();
-  await page.locator(`[data-cn-shelf="${IDENTITY}"]`).focus();
+  // The row opens with Enter; then link, cite, its topics, and "Details for".
+  const row = card(page, IDENTITY);
+  await row.locator('[data-cn-expand]').focus();
   await page.keyboard.press('Enter');
+  await expect(row.locator('[data-cn-expand]')).toBeFocused();
+  await expect(row.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
+  for (const next of ['[data-cn-act="row-link"]', '[data-cn-act="row-cite"]', '[data-topic="census-statistics-birthplace"]']) {
+    await page.keyboard.press('Tab');
+    await expect(row.locator(next)).toBeFocused();
+  }
+  // The topic's menu, by typing its name; the focus stays on each menu that is changed.
+  await detailsFor(page, IDENTITY).focus();
+  await page.keyboard.type('Religion');
+  await expect.poll(() => panelStatistic(page, IDENTITY)).toBe('data-2021-religion-catholic-lgd');
+  await expect(detailsFor(page, IDENTITY)).toBeFocused();
+  await panelChoice(page, IDENTITY, 'measure').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(() => panelStatistic(page, IDENTITY)).toBe('ni-2021-religion-presbyterian-lgd');
+  await expect(panelChoice(page, IDENTITY, 'measure')).toBeFocused();
+  for (const kind of ['place', 'year', 'area']) {
+    await page.keyboard.press('Tab');
+    await expect(panelChoice(page, IDENTITY, kind)).toBeFocused();
+  }
   await page.keyboard.press('Tab');
-  await expect(card(page, 'census-statistics-birthplace').locator('.cn-add')).toBeFocused();
-  await card(page, RELIGION).locator('.cn-add').focus();
+  await expect(row.locator('.cn-add')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 30000 });
-  await expect(card(page, RELIGION).locator('.cn-add')).toBeFocused();
+  await expect(row.locator('.cn-add')).toBeFocused();
   // Name, measure, place, year, area, more, colours.
   await strip(page).locator('[data-statistic-key]').focus();
   for (const next of ['[data-statistic-choice="measure"]', '[data-statistic-choice="place"]', '[data-statistic-choice="year"]', '[data-statistic-choice="area"]', '[data-statistic-more]', '.test2-statistic-strip__scale']) {
@@ -361,31 +396,106 @@ test('search finds a subject by everyday words, and Details lists its areas in o
   await expect(details.locator('[data-statistic-ranks] li')).toHaveCount(11);
   await expect(details.locator('.catalogue-detail__overall')).toHaveText('All areas together: 42.3%');
   await expect(details.locator('a[href^="/pages/census-explorer#"]')).toHaveCount(1);
-  for (const [words, id] of [['without a car', NO_CAR], ['roman catholic', RELIGION], ['gaeilge', 'census-statistics-irish-ability'], ['renting', 'census-statistics-ownership']]) {
+  // Everyday words, the topics' names, and names the statistics had before.
+  for (const [words, id] of [['without a car', NO_CAR], ['roman catholic', RELIGION], ['gaeilge', 'census-statistics-irish-ability'], ['renting', 'census-statistics-ownership'], ['median age', 'census-statistics-median-age'], ['occupancy rating', 'census-statistics-crowded-occupancy-rating'], ['aged 65 and over', 'census-statistics-age'], ['median house price', 'census-statistics-median-sale-price']]) {
     await page.goto('/maps/');
     await openCatalogue(page, false);
     await page.locator('[data-cn-tab="statistics"]').click();
     await page.fill('#searchInput', words);
-    await expect(card(page, id).first(), words).toBeVisible({ timeout: 15000 });
+    await expect(chip(page, id), words).toBeVisible({ timeout: 15000 });
   }
   // A search for one measure of a statistic: its button puts that measure on the map, and the row says so.
   await page.fill('#searchInput', 'presbyterian');
-  await expect(card(page, RELIGION).locator('.cn-add')).toHaveAccessibleName(/^Religion, Presbyterian Church in Ireland, NI 2021, by council/, { timeout: 15000 });
-  await expect(card(page, RELIGION).locator('[data-cn-asked]')).toHaveText('Presbyterian Church in Ireland, NI 2021, by council');
+  await expect(chip(page, RELIGION)).toHaveAccessibleName(/^Religion, Presbyterian Church in Ireland, NI 2021, by council/, { timeout: 15000 });
+  await expect(card(page, IDENTITY).locator('.cn-row__asked')).toHaveText('Religion, Presbyterian Church in Ireland, NI 2021, by council');
 });
 
-test('the list has Census and Other, each over its series; an old link to a row now a measure opens that measure', async ({ page }) => {
-  test.setTimeout(120000);
+test('Census and Other list their series, and every old link to one opens the series at the same topic', async ({ page }) => {
+  test.setTimeout(180000);
   await page.goto('/maps/');
   await openCatalogue(page, false);
   await page.locator('[data-cn-tab="statistics"]').click();
   await expect(page.locator('.cn-category')).toHaveText(['Census', 'Other']);
-  await expect(page.locator('#cn-category-other + .cn-shelf .cn-shelf__name')).toHaveText('Mid-year Population Estimates');
-  // The road traffic collisions, as they were, are the last series (Phelim Birch, 14 Dec 2026).
-  await page.locator('[data-cn-shelf="statistics-other-road-traffic-collisions"]').click();
+  // No heading to open first: each series is a row (Phelim Birch, 21 Dec 2026).
+  await expect(page.locator('#cn-shelf-statistics-census .cn-row__name')).toHaveText(['Population', 'Housing', 'Birthplace & Identity', 'Language', 'Health', 'Education', 'Work']);
+  await expect(page.locator('#cn-shelf-statistics-other .cn-row__name').first()).toHaveText('Mid-year Population Estimates');
+  // The road traffic collisions are a series of maps, in his order (14 and 21 Dec 2026).
   await expect(card(page, 'roads-and-traffic-psni-road-traffic-collisions')).toBeVisible();
-  await page.evaluate(() => { location.hash = 'cat=series/census-statistics-religion-presbyterian'; });
-  await expect.poll(() => page.evaluate(() => window.uiController._catalogueNext.routeString()), { timeout: 30000 }).toMatch(/^series\/census-statistics-religion\/.*presbyterian/);
+  const route = () => page.evaluate(() => window.uiController._catalogueNext.routeString());
+  const open = async (hash) => { await page.evaluate((h) => { location.hash = h; }, hash); };
+  // A row of its own until 21 Dec; one joined as a measure on 14 Dec; the Contents names of the two.
+  for (const [old, expected, topic] of [
+    ['census-statistics-age', new RegExp(`^series/${POPULATION}/`), 'Age'],
+    ['census-statistics-religion-presbyterian', /^series\/statistics-census-birthplace-identity\/.*presbyterian/, 'Religion'],
+    ['census-statistics-households-with-no-car-or-van', new RegExp(`^series/${HOUSING}/.*no-car`), 'Car/Van Availability'],
+  ]) {
+    await open(`cat=series/${old}`);
+    await expect.poll(route, { message: old, timeout: 30000 }).toMatch(expected);
+    await expect(page.locator(`[data-cn-series="${(await route()).split('/')[1]}"] .cn-picker select option:checked`), old).toHaveText(topic);
+  }
+  // An old link to a topic at one statistic keeps the statistic.
+  await open(`cat=series/${RELIGION}/data-2021-religion-catholic-ward`);
+  await expect.poll(route, { timeout: 30000 }).toBe(`series/${IDENTITY}/data-2021-religion-catholic-ward`);
+  await expect(panelChoice(page, IDENTITY, 'area').locator('option:checked')).toHaveText('Ward');
+});
+
+test('Population opens as Counties does: its topics, then place, year and area; added, changed and opened again from its address', async ({ page }) => {
+  test.setTimeout(180000);
+  await page.goto('/maps/');
+  await openCatalogue(page, false);
+  await page.locator('[data-cn-tab="statistics"]').click();
+  const row = card(page, POPULATION);
+  await row.locator('[data-cn-expand]').click();
+  await expect(detailsFor(page, POPULATION).locator('option')).toHaveText(['Usual Resident Population', 'Enumerated Population', 'Age', 'Sex', 'Age & Sex', 'Marriage/Civil Partnership']);
+  await expect(panelChoice(page, POPULATION, 'measure').locator('option:checked')).toHaveText('Population');
+  await detailsFor(page, POPULATION).selectOption({ label: 'Age' });
+  await expect(detailsFor(page, POPULATION)).toBeFocused();
+  await panelChoice(page, POPULATION, 'measure').selectOption({ label: 'Aged 65 and over' });
+  await panelChoice(page, POPULATION, 'place').selectOption({ label: 'Republic of Ireland' });
+  await panelChoice(page, POPULATION, 'year').selectOption({ index: 1 });
+  await expect(panelChoice(page, POPULATION, 'year')).toBeFocused();
+  await expect(panelChoice(page, POPULATION, 'measure').locator('option:checked')).toHaveText('Aged 65 and over');
+  const chosen = await panelStatistic(page, POPULATION);
+  expect(chosen).toMatch(/^roi-/);
+  // Nothing is drawn until it is added; the next topic starts in the place last chosen.
+  expect(await onMap(page)).toEqual([]);
+  await row.locator('.cn-add').click();
+  await expect.poll(() => onMap(page), { timeout: 30000 }).toEqual([chosen]);
+  await expect(row.locator('.cn-add')).toHaveText(/On map/);
+  await expect(chip(page, 'census-statistics-age')).toHaveAttribute('aria-pressed', 'true');
+  // The strip's choice is the panel's too.
+  await choice(strip(page), 'place').selectOption({ label: 'Northern Ireland' });
+  await expect.poll(() => panelStatistic(page, POPULATION), { timeout: 30000 }).toMatch(/^(ni|data)-/);
+  // Another topic is looked at without leaving the map; its Add takes the place of the one there.
+  await detailsFor(page, POPULATION).selectOption({ label: 'Marriage/Civil Partnership' });
+  await panelChoice(page, POPULATION, 'measure').selectOption({ label: 'Single: never married or in a civil partnership' });
+  const address = await page.evaluate(() => location.href);
+  const single = await panelStatistic(page, POPULATION);
+  expect(address).toContain(single);
+  // Its address opens it again.
+  await page.goto('about:blank');
+  await page.goto(address);
+  await openCatalogue(page, false);
+  await expect(detailsFor(page, POPULATION).locator('option:checked')).toHaveText('Marriage/Civil Partnership', { timeout: 30000 });
+  expect(await panelStatistic(page, POPULATION)).toBe(single);
+});
+
+test.describe('an opened series on a phone', () => {
+  test.use(touch(375, 812));
+  test('its menus are a finger\'s size, and nothing runs off the pane', async ({ page }) => {
+    test.setTimeout(120000);
+    await page.goto(`/maps/#cat=series/${POPULATION}`);
+    await openCatalogue(page, true);
+    const row = card(page, POPULATION);
+    await expect(row.locator('.cn-picker select')).toBeVisible({ timeout: 30000 });
+    for (const control of await row.locator('.cn-statistic select, .cn-statistic .cn-add').all()) expect(Math.round((await control.boundingBox()).height)).toBeGreaterThanOrEqual(44);
+    await detailsFor(page, POPULATION).selectOption({ label: 'Marriage/Civil Partnership' });
+    const box = await row.boundingBox();
+    for (const control of await row.locator('.cn-statistic select, .cn-statistic button').all()) { const b = await control.boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width); }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    await row.locator('.cn-add').click();
+    await expect.poll(async () => (await onMap(page)).length, { timeout: 30000 }).toBe(1);
+  });
 });
 
 test('a link to a statistic\'s Details opens it before the catalogue has loaded', async ({ page }) => {
@@ -403,8 +513,8 @@ test('quick changes of area while the maps are still being drawn: the last one i
   // A slow connection: the tiles take longer to arrive than the reader takes to choose again.
   await page.evaluate(() => { window.__civgraphTest2.mapController.waitUntilSettled = () => new Promise((done) => { setTimeout(() => done('timeout'), 20000); }); });
   await page.locator('[data-cn-tab="statistics"]').click();
-  await page.locator(`[data-cn-shelf="${IDENTITY}"]`).click();
-  await card(page, RELIGION).locator('.cn-add').click();
+  await allTopics(page, IDENTITY);
+  await chip(page, RELIGION).click();
   const area = choice(strip(page), 'area');
   await expect(area).toBeVisible({ timeout: 30000 });
   // Back to the first, once the second is drawn.
@@ -454,15 +564,20 @@ test('a change of area does not wait for the tiles still on their way', async ({
   }
 });
 
-test('the Statistics tab counts its subjects, as the list shows them, not every map', async ({ page }) => {
+test('the Statistics tab counts its topics, and the line under it gives Phelim Birch\'s three figures', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('/maps/');
   await openCatalogue(page, false);
-  const [subjects, maps] = await page.evaluate(() => { const rows = window.uiController._catalogueNext.data.series.filter((s) => s.kind === 'Statistics'); return [rows.length, rows.reduce((n, s) => n + s.members.length, 0)]; });
-  expect(maps).toBeGreaterThan(subjects * 5);
-  await expect(page.locator('[data-cn-tab="statistics"] .cn-tab__count')).toHaveText(subjects.toLocaleString('en-GB'));
+  const [series, topics, tables] = await page.evaluate(() => {
+    const { data } = window.uiController._catalogueNext;
+    const rows = data.series.filter((s) => s.kind === 'Statistics');
+    return [rows.length, rows.reduce((n, s) => n + (s.topics?.length || s.members.filter((m) => !m.of).length), 0), data.subjects.reduce((n, sub) => n + (sub.tables || 0), 0)];
+  });
+  expect(tables).toBeGreaterThan(200);
+  await expect(page.locator('[data-cn-tab="statistics"] .cn-tab__count')).toHaveText(topics.toLocaleString('en-GB'));
   await page.locator('[data-cn-tab="statistics"]').click();
-  await expect(page.locator('.cn-summary--count')).toContainText(`${subjects.toLocaleString('en-GB')} subjects`);
+  // "(no.) series with (no.) total topics and (no.) total tables" (21 Dec 2026).
+  await expect(page.locator('.cn-summary--count')).toHaveText(`${series} series with ${topics} total topics and ${tables} total tables`);
 });
 
 // Irish speakers by county (w52-stats, 9 Dec 2026): its CSVs are new, so until they are uploaded to the
@@ -540,9 +655,9 @@ for (const [width, height] of [[375, 812], [390, 844]]) {
       await page.goto('/maps/');
       await openCatalogue(page, true);
       await page.locator('[data-cn-tab="statistics"]').click();
-      await page.locator('[data-cn-shelf="statistics-census-language"]').click();
-      const row = card(page, 'census-statistics-irish-ability');
-      await expect(row).toBeVisible();
+      const row = card(page, 'statistics-census-language');
+      await row.locator('[data-cn-expand]').click();
+      await expect(row.locator('.cn-picker')).toBeVisible();
       expect(await axe('#catalogueFlatView')).toEqual([]);
       await row.locator('.cn-add').click();
       await expect(strip(page).locator('[data-statistic-choice]')).toHaveCount(4, { timeout: 60000 });
