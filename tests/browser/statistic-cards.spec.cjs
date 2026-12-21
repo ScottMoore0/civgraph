@@ -379,7 +379,7 @@ test('the list and the strip by keyboard', async ({ page }) => {
     await expect(strip(page).locator(next)).toBeFocused();
   }
   await strip(page).locator('[data-statistic-key]').press('Enter');
-  await expect(page.getByRole('dialog', { name: /key and notes/ })).toContainText('20–29.9%');
+  await expect(page.getByRole('dialog', { name: /key and notes/ })).toContainText('10–13.9%');
   await page.keyboard.press('Escape');
   await expect(strip(page).locator('[data-statistic-key]')).toBeFocused();
   await strip(page).locator('[data-statistic-more]').press('Enter');
