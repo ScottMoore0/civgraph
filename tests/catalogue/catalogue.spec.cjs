@@ -680,7 +680,7 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
   await openPick(ed, '31 May 2019 (current)');
-  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('Fingal (2019)');
+  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('County Dublin');
   await openPick(ed, '15 Feb 1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
   // Parts have their own download.

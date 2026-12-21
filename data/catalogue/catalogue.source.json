@@ -3098,7 +3098,7 @@
    "labels": {
     "dcc-electoral-divisions": "Dublin City",
     "ed-boundaries-dlr": "Dún Laoghaire-Rathdown",
-    "electoral-divisions-fcc2": "Fingal (2019)",
+    "electoral-divisions-fcc2": "County Dublin",
     "oda-map-00343-galway-city-electoral-divisions": "Galway City",
     "district-electoral-divisions-boundaries": "Monaghan",
     "eds-1926": "1 Oct 1921",
@@ -3859,13 +3859,17 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "nuts-1-2024-2027",
+    "nuts-2-2024-2027",
+    "nuts-3-2024-2027",
     "nuts-2-2016-2021",
     "nuts-3-2016-2021",
+    "nuts-1-2003-2021",
     "nuts-2-2003-2013",
     "nuts-3-2003-2013",
-    "nuts-1-2024-2027",
-    "nuts-1-2003-2021",
     "nuts-1-1999",
+    "nuts-2-1999",
+    "nuts-3-1999",
     "nuts-1-1995",
     "nuts-2-1995",
     "nuts-3-1995",
@@ -3877,13 +3881,17 @@
     "nuts-2-all-ireland"
    ],
    "labels": {
-    "nuts-2-2016-2021": "NUTS 2 (2016, 2021)",
-    "nuts-3-2016-2021": "NUTS 3 (2016, 2021)",
-    "nuts-2-2003-2013": "NUTS 2 (1999, 2003, 2006, 2010, 2013)",
-    "nuts-3-2003-2013": "NUTS 3 (1999, 2003, 2006, 2010, 2013)",
     "nuts-1-2024-2027": "NUTS 2024-27 Level 1",
+    "nuts-2-2024-2027": "NUTS 2024-27 Level 2",
+    "nuts-3-2024-2027": "NUTS 2024-27 Level 3",
+    "nuts-2-2016-2021": "NUTS 2016-21 Level 2",
+    "nuts-3-2016-2021": "NUTS 2016-21 Level 3",
     "nuts-1-2003-2021": "NUTS 2003-21 Level 1",
+    "nuts-2-2003-2013": "NUTS 2003-13 Level 2",
+    "nuts-3-2003-2013": "NUTS 2003-13 Level 3",
     "nuts-1-1999": "NUTS 1999 Level 1",
+    "nuts-2-1999": "NUTS 1999 Level 2",
+    "nuts-3-1999": "NUTS 1999 Level 3",
     "nuts-1-1995": "NUTS 1995 Level 1",
     "nuts-2-1995": "NUTS 1995 Level 2",
     "nuts-3-1995": "NUTS 1995 Level 3",
@@ -3895,13 +3903,17 @@
     "nuts-2-all-ireland": "CSO and OSNI (2011)"
    },
    "units": {
+    "nuts-1-2024-2027": "NUTS 1 Regions",
+    "nuts-2-2024-2027": "NUTS 2 Regions",
+    "nuts-3-2024-2027": "NUTS 3 Regions",
     "nuts-2-2016-2021": "NUTS 2 Regions",
     "nuts-3-2016-2021": "NUTS 3 Regions",
+    "nuts-1-2003-2021": "NUTS 1 Regions",
     "nuts-2-2003-2013": "NUTS 2 Regions",
     "nuts-3-2003-2013": "NUTS 3 Regions",
-    "nuts-1-2024-2027": "NUTS 1 Regions",
-    "nuts-1-2003-2021": "NUTS 1 Regions",
     "nuts-1-1999": "NUTS 1 Regions",
+    "nuts-2-1999": "NUTS 2 Regions",
+    "nuts-3-1999": "NUTS 3 Regions",
     "nuts-1-1995": "NUTS 1 Regions",
     "nuts-2-1995": "NUTS 2 Regions",
     "nuts-3-1995": "NUTS 3 Regions",
@@ -3982,7 +3994,6 @@
    "arrangement": "set",
    "members": [
     "env-noise-major-roads-lden",
-    "env-noise-agglomeration-lden",
     "env-noise-major-rail-lden",
     "dcc-noise-maps-from-traffic-sources-in-dublin-city-council"
    ],
@@ -5202,11 +5213,17 @@
    "labels": {
     "gsni-bedrock-geology-lines-250k": "Bedrock Geology 1:250,000 (Lines)",
     "gsi-karst-data": "Karst",
-    "bedrock-boreholes-150000-ireland-roi-itm-unverified": "Bedrock Boreholes 1:100,000 (unverified)",
-    "gsi-bedrock-boreholes-50k": "Bedrock Boreholes 1:50,000",
+    "bedrock-boreholes-150000-ireland-roi-itm-unverified": "1:100,000 (unverified)",
+    "gsi-bedrock-boreholes-50k": "Bedrock Boreholes",
     "gsni-core-cuttings-register": "Core and Cuttings Register"
    },
-   "unitFromLabel": true
+   "unitFromLabel": true,
+   "variantOf": {
+    "bedrock-boreholes-150000-ireland-roi-itm-unverified": "gsi-bedrock-boreholes-50k"
+   },
+   "versionLabels": {
+    "gsi-bedrock-boreholes-50k": "1:50,000"
+   }
   },
   {
    "id": "planning-applications-and-registers-planning-registers--points",
@@ -6955,6 +6972,11 @@
    "id": "dcc-moby-bikes",
    "why": "Phelim Birch's comment of 4 Dec 2026, approved by the owner on 21 Dec 2026: live location data, where bikes stood when the file was made. Dublinbikes Stations, whose stations are fixed, stays.",
    "to": "cycling-and-walking-bicycle-parking-stands"
+  },
+  {
+   "id": "env-noise-agglomeration-lden",
+   "why": "Phelim Birch, 21 Dec 2026 (answer 7c), approved by the owner the same day: taken off the catalogue. Nothing is deleted; its address opens the Environmental Noise row.",
+   "to": "noise-and-air-quality-environmental-noise"
   }
  ],
  "signedOff": [

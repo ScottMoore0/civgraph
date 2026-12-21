@@ -6,6 +6,7 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, yearSpan } from '@civgraph/core/format.js';
+import { spellByeElection } from '@civgraph/core/bye-election.mjs';
 import electionTypes from '@civgraph/registries/browser/election-types.mjs';
 import { backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
@@ -94,6 +95,7 @@ export function bodyBody(record, { canonical, links } = {}) {
     aliases: record.officialName && record.officialName !== title ? [record.officialName] : [],
   });
 
+  const byElections = spellByeElection('Bye-elections', record.title || record.slug);
   const box = infobox({
     label: 'Body',
     rows: [
@@ -104,7 +106,7 @@ export function bodyBody(record, { canonical, links } = {}) {
       { label: 'Voting system', value: votingSystemLabel(record.votingSystem) },
       { label: 'Elections', value: numberText(record.electionCount || null) },
       { label: 'General elections', value: numberText(record.generalCount || null) },
-      { label: 'By-elections', value: numberText(record.byElectionCount || null) },
+      { label: byElections, value: numberText(record.byElectionCount || null) },
       { label: 'Years', value: yearSpan(record.firstYear, record.lastYear) },
       { label: 'Constituencies', value: numberText(constituencyTotal || null) },
     ],
@@ -113,7 +115,7 @@ export function bodyBody(record, { canonical, links } = {}) {
   const termTable = dataTable({
     label: 'Terms',
     cards: true,
-    columns: [{ label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Election', rowHeader: true }, { label: 'Seats', num: true }, { label: 'Elected', num: true }, { label: 'By-elections' }, { label: 'Largest parties' }],
+    columns: [{ label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Election', rowHeader: true }, { label: 'Seats', num: true }, { label: 'Elected', num: true }, { label: byElections }, { label: 'Largest parties' }],
     rows: terms.map((t) => {
       const bys = (t.byElections || []).filter((b) => b.electionSlug);
       return [

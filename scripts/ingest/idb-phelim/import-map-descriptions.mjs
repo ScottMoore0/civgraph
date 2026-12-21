@@ -118,12 +118,14 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ apply?: boolean, matches: { row: string, heading: string, id: string, how: string }[] }} */
+/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string } }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 /** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
 const handApplied = hand.apply === true;
 
-const rowMatches = matchRows(rows, catalogue, descriptions);
+const rowMatches = matchRows(rows, catalogue, descriptions, handApplied ? hand.rows : []);
+/** Rows of his document whose own text waits (the hand list's `rowTextsHeld`): their maps' texts do not. */
+const heldText = new Set(hand.rowTextsHeld?.rows || []);
 const names = rowNameIndex(rowMatches, catalogue);
 const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue);
 
@@ -195,6 +197,7 @@ for (const row of rows) {
     const removed = (/** @type {string} */ why) => { if (!before) return kept(why); rowTextsRemoved.add(rowId); account.rowTextsRemoved.push({ row: row.heading, rowId, why, removed: before }); };
     if (heldRow(rm.id)) kept(`row described by ${descriptions.rows[rm.id]?.by}`);
     else if (row.red.length) kept(`red (${row.red.join(', ')})`);
+    else if (heldText.has(row.heading)) kept(String(hand.rowTextsHeld?.why));
     else if (!words.length) removed('no text under the heading in his document');
     else if (words.every(isRedundantNote)) removed(`his note: ${words.join(' ')}`);
     else if (words.some(isNote)) kept(`his note: ${words.filter(isNote).join(' ')}`);
@@ -202,7 +205,9 @@ for (const row of rows) {
   }
   // The row's own source lists (its text is on the site already, rows).
   if (row.sources.some((g) => g.items.length)) {
-    if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
+    const sole = !rm.id && !row.maps.length && handApplied ? matchByHand(row.heading, '', hand.matches, catalogue) : null;
+    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '' });
+    else if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
     else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
     else if (heldRow(rm.id)) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
     else if (!descriptions.rows[rm.id]) {
@@ -218,7 +223,11 @@ for (const row of rows) {
       for (const u of kept.unlinked) account.unlinked.push({ row: row.heading, heading: '', text: u });
     }
   }
+  /** How often each heading has stood in the row so far. @type {Map<string, number>} */
+  const seen = new Map();
   for (const dm of row.maps) {
+    const nth = (seen.get(dm.heading) || 0) + 1;
+    seen.set(dm.heading, nth);
     const where = { row: row.heading, heading: dm.heading };
     for (const g of dm.sources) if (g.empty.length) account.emptyNumbers.push({ ...where, empty: g.empty.map((n) => `${g.label ? `(${g.label}) ` : ''}[${n}]`) });
     for (const t of dm.trailing) account.trailing.push({ ...where, text: plain(t) });
@@ -231,8 +240,8 @@ for (const row of rows) {
     let rowId = series ? series.id : '';
     /** A match by hand while the hand list is not applied. @type {{ id: string, rowId: string, how: string } | null} */
     let awaiting = null;
-    if (!mm.id || !handApplied) {
-      const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue);
+    const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue, nth);
+    if (!mm.id || !handApplied || byHand.nth) {
       if (byHand.id && handApplied) { mm = byHand; rowId = byHand.rowId || rowId; }
       else if (byHand.id) awaiting = { id: byHand.id, rowId: byHand.rowId || rowId, how: byHand.how };
     }

@@ -11,6 +11,7 @@ import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
 import { dateText } from '@civgraph/core/format.js';
+import { spellByeElection } from '@civgraph/core/bye-election.mjs';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -257,12 +258,10 @@ function electionTitleOverride(key) {
 }
 
 /**
- * One spelling for one thing: the sources mix "bye-election" (Irish usage) and "by-election".
- * @param {unknown} title
+ * One spelling for one body: the sources mix "bye-election" and "by-election" (bye-election.mjs).
+ * @param {unknown} title @param {unknown} body
  */
-function readerElectionTitle(title) {
-  return cleanText(title).replace(/\b([Bb])ye-election/g, '$1y-election');
-}
+const readerElectionTitle = (title, body) => spellByeElection(cleanText(title), body);
 
 /**
  * Titles and dates as a reader sees them, applied before contests, parties and people copy the
@@ -276,7 +275,7 @@ function readerElectionTitle(title) {
 export function applyElectionReaderFixes(elections, details) {
   for (const election of elections) {
     const override = electionTitleOverride(election.key);
-    const title = override?.title || readerElectionTitle(election.title);
+    const title = override?.title || readerElectionTitle(election.title, election.key);
     election.title = title;
     if (override?.kind) election.kind = override.kind;
     const isoDate = /^\d{4}(?:-\d{2}(?:-\d{2})?)?/.exec(String(election.date || ''))?.[0] || null;

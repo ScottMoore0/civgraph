@@ -10,7 +10,7 @@ test.use({ serviceWorkers: 'block' });
 const { BASE } = require('./helpers/base-url.cjs');
 
 // The heading was visible, over a lede, until 21 Dec 2026: the owner's decision on Phelim Birch's
-// question C-O90 hides it from view (it stays for screen readers) and drops the lede.
+// question C-O90 hides it from view (it stays for screen readers).
 test('T1-05 · the page has one heading in the accessibility tree and a descriptive title', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto(`${BASE}/maps/`, { waitUntil: 'domcontentloaded' });
@@ -18,7 +18,9 @@ test('T1-05 · the page has one heading in the accessibility tree and a descript
   await page.waitForTimeout(2000);
   const h1s = page.getByRole('heading', { level: 1 });
   await expect(h1s).toHaveCount(1);
-  expect((await h1s.first().textContent()).trim().length, 'h1 text was empty').toBeGreaterThan(10);
+  // "Maps", in his answer of 21 Dec 2026 (5b), and the one line for screen readers after it.
+  await expect(h1s.first()).toHaveText('Maps');
+  await expect(page.locator('p.catalogue-heading')).toHaveText("Civgraph's collection of maps.");
   const title = await page.title();
   expect(title).not.toBe('Civgraph');
   expect(title).toContain('Civgraph');

@@ -51,12 +51,16 @@ test('their live layers carry Eurostat\'s codes: UKN0A-0G for 2021 and UKN10-16 
   }
 });
 
-test('the catalogue row lists them first, labelled by version, signed off', () => {
-  // By NUTS iteration, not by Republic and Northern Ireland (Phelim Birch review #8), labelled by the
-  // iterations' years (his comment of 15 Nov 2026).
-  assert.deepEqual(series.members.slice(0, 4), ['nuts-2-2016-2021', 'nuts-3-2016-2021', 'nuts-2-2003-2013', 'nuts-3-2003-2013']);
-  assert.equal(series.labels['nuts-3-2016-2021'], 'NUTS 3 (2016, 2021)');
-  assert.equal(series.labels['nuts-2-2003-2013'], 'NUTS 2 (1999, 2003, 2006, 2010, 2013)');
+test('the catalogue row lists the NUTS maps in the order of Phelim Birch\'s document, each year once, and the four are signed off', () => {
+  // By NUTS iteration, not by Republic and Northern Ireland (Phelim Birch review #8); his document's order
+  // and headings since his answers of 21 Dec 2026, when 1999 and 2024-27 got their own maps at every level.
+  assert.deepEqual(series.members.filter((id) => !series.variantOf[id]).map((id) => series.labels[id]), [
+    'NUTS 2024-27 Level 1', 'NUTS 2024-27 Level 2', 'NUTS 2024-27 Level 3', 'NUTS 2016-21 Level 2', 'NUTS 2016-21 Level 3',
+    'NUTS 2003-21 Level 1', 'NUTS 2003-13 Level 2', 'NUTS 2003-13 Level 3', 'NUTS 1999 Level 1', 'NUTS 1999 Level 2', 'NUTS 1999 Level 3',
+    'NUTS 1995 Level 1', 'NUTS 1995 Level 2', 'NUTS 1995 Level 3', 'NUTS 1981-92 Level 1', 'NUTS 1981-92 Level 2', 'NUTS 1981-92 Level 3',
+  ]);
+  assert.equal(series.labels['nuts-3-2016-2021'], 'NUTS 2016-21 Level 3');
+  assert.equal(series.labels['nuts-2-2003-2013'], 'NUTS 2003-13 Level 2');
   const signed = new Set(read('data/catalogue/catalogue.source.json').signedOff.map((s) => s.id));
   for (const id of Object.keys(EXPECTED)) assert.ok(signed.has(id), id);
 });
@@ -82,10 +86,9 @@ test('the Republic-only Tailte Eireann maps and the 2011 map are versions of the
   for (const id of Object.keys(series.variantOf)) assert.equal(all.filter((s) => s.members.includes(id)).length, 1, `${id} is in one row`);
 });
 
-// Phelim Birch's NUTS maps of 1981-92, 1995 and 1999 (levels 1-3) and 2024-27 (level 1), added as he named
-// them, credited to him, CC BY 4.0 (owner, 9 Dec 2026). He wrote no per-map description, so there is none.
-// His 1999 levels 2-3 and 2024-27 levels 2-3 are the same areas as nuts-[23]-2003-2013 and
-// nuts-[23]-2016-2021, so they are not added twice.
+// Phelim Birch's NUTS maps of 1981-92, 1995 and 1999 (levels 1-3) and 2024-27 (levels 1-3), added as he named
+// them, credited to him, CC BY 4.0 (owner, 9 Dec 2026; 1999 and 2024-27 levels 2-3 on 21 Dec 2026). What he
+// wrote about each is in data/catalogue/descriptions.json, not in maps.json.
 const PHELIM = {
   'nuts-1-1981-1992': ['R7B', 'R8'],
   'nuts-2-1981-1992': ['R7B', 'R8'],
@@ -94,8 +97,12 @@ const PHELIM = {
   'nuts-2-1995': ['IE', 'UKB'],
   'nuts-3-1995': ['UKB', ...range('IE00', 1, 8)],
   'nuts-1-1999': ['IE', 'UKN'],
+  'nuts-2-1999': ['IE01', 'IE02', 'UKN'],
+  'nuts-3-1999': [...range('IE01', 1, 3), ...range('IE02', 1, 5), ...range('UKN0', 1, 5)],
   'nuts-1-2003-2021': ['IE', 'UKN'],
   'nuts-1-2024-2027': ['IE'],
+  'nuts-2-2024-2027': ['IE04', 'IE05', 'IE06'],
+  'nuts-3-2024-2027': IE_2016,
 };
 
 test("Phelim Birch's NUTS maps carry his names, his credit, CC BY 4.0, no description, and the codes of their version", () => {

@@ -12,8 +12,8 @@
  },
  "pairCount": 292,
  "kinds": {
-  "none": 131,
-  "changes": 157,
+  "none": 132,
+  "changes": 156,
   "unavailable": 4
  },
  "pairs": [
@@ -5592,11 +5592,11 @@
    "meanShiftM": 0.2,
    "path": "data/timeline-changes/eds-1911__eds-1912.json",
    "bytes": 64861,
-   "signature": "4f279dbbe2096f45",
+   "signature": "4d4e996e64d764c6",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1911-area-ids-2026-12-12.fgb",
     "render/source-cache/vector-intake/eds-leinster-1910-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1911-area-ids-2026-12-08.fgb",
+    "render/source-cache/vector-intake/eds-munster-1911-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1911.fgb"
    ],
    "toSources": [
@@ -5868,7 +5868,7 @@
    "meanShiftM": 0.2,
    "path": "data/timeline-changes/eds-roi-1921-05-03__eds-1926.json",
    "bytes": 57956,
-   "signature": "10959ef35ee0ddb7",
+   "signature": "df1a549187597c7d",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1919-2026-11-23.fgb",
@@ -5878,7 +5878,7 @@
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1926-area-ids-2026-12-12.fgb",
     "render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb",
-    "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-08.fgb",
+    "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1926.fgb"
    ],
    "named": 3,
@@ -5897,27 +5897,28 @@
    "fromDate": "1921-10-01",
    "toDate": "1931-04-01",
    "kind": "changes",
-   "count": 33,
-   "text": "33 changes (3 units named differently in the two source files), 783 ha in all. 999 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 45,
+   "text": "45 changes (3 units named differently in the two source files), 1,328 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.3,
    "path": "data/timeline-changes/eds-1926__eds-roi-1931.json",
-   "bytes": 41324,
-   "signature": "811e43a44f43ecd6",
+   "bytes": 54559,
+   "signature": "96a02e08eb1a47c0",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1926-area-ids-2026-12-12.fgb",
     "render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb",
-    "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-08.fgb",
+    "render/source-cache/vector-intake/eds-munster-1926-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1926.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1931-2026-11-23.fgb",
+    "render/source-cache/vector-intake/eds-munster-1921.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "named": 3,
    "labelVariants": {
-    "parenthetical": 22,
+    "parenthetical": 42,
     "qualifier": 8
    },
    "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
@@ -6175,14 +6176,14 @@
    "toMapId": "eds-roi-1955",
    "fromDate": "1954-06-14",
    "toDate": "1955-04-01",
-   "kind": "changes",
-   "count": 1,
-   "text": "1 rename. Drawn in one edition only, so not compared: KILCULLIHEEN.",
+   "kind": "none",
+   "count": 0,
+   "text": "No boundary changes. Drawn in one edition only, so not compared: KILCULLIHEEN.",
    "redrawn": false,
    "meanShiftM": 0.0,
    "path": "data/timeline-changes/eds-roi-1954__eds-roi-1955.json",
-   "bytes": 3516,
-   "signature": "ad1f4d2f6e73d3fb",
+   "bytes": 356,
+   "signature": "9c62799531c6dd15",
    "fromSources": [
     "render/source-cache/vector-intake/Wards_DEDs_Munster_1950.fgb",
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
@@ -6192,10 +6193,9 @@
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
-   "renamed": 1,
    "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
   },
   {
@@ -6207,17 +6207,17 @@
    "fromDate": "1955-04-01",
    "toDate": "1957-11-01",
    "kind": "changes",
-   "count": 13,
-   "text": "13 renames.",
+   "count": 14,
+   "text": "14 renames.",
    "redrawn": false,
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1955__eds-roi-1957.json",
-   "bytes": 63756,
-   "signature": "ca59b155187554d4",
+   "bytes": 66916,
+   "signature": "d0e94c6ea57db4b2",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1919-2026-07-26.fgb",
     "render/source-cache/vector-intake/eds-leinster-1954-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1955-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
    "toSources": [
@@ -6226,7 +6226,7 @@
     "render/source-cache/vector-intake/eds-munster-1957.fgb",
     "render/source-cache/vector-intake/eds-ulster-1921-2026-07-26.fgb"
    ],
-   "renamed": 13,
+   "renamed": 14,
    "labelVariants": {
     "qualifier": 1
    },
@@ -6247,7 +6247,7 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1957__eds-roi-1965.json",
    "bytes": 8736,
-   "signature": "d2393f20c43a98a7",
+   "signature": "68ebbd61673408da",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1957-2026-11-23.fgb",
@@ -6257,7 +6257,7 @@
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "renamed": 2,
@@ -6278,17 +6278,17 @@
    "meanShiftM": 0.0,
    "path": "data/timeline-changes/eds-roi-1965__eds-roi-1966.json",
    "bytes": 298,
-   "signature": "f76bd713bfe02cff",
+   "signature": "b9decead8bf93314",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1965-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "changeNote": "Corrected 23 Nov 2026 from Phelim Birch's answers of 21 Nov 2026: the ward names Dún Laoghaire No. 2 and No. 3, which had been on each other's wards, were exchanged."
@@ -6308,17 +6308,17 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/eds-roi-1966__eds-roi-1970.json",
    "bytes": 15086,
-   "signature": "1f1da7a0e8ad78ce",
+   "signature": "a669a35446b985fc",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1966-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "renamed": 1,
@@ -6339,11 +6339,11 @@
    "meanShiftM": 0.2,
    "path": "data/timeline-changes/eds-roi-1970__eds-1971.json",
    "bytes": 237471,
-   "signature": "fbbb2b1016543c0a",
+   "signature": "dcdbe54c329966ea",
    "fromSources": [
     "render/source-cache/vector-intake/eds-connacht-1957.fgb",
     "render/source-cache/vector-intake/eds-leinster-1963-2026-11-23.fgb",
-    "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-16.fgb",
+    "render/source-cache/vector-intake/eds-munster-1970-area-ids-2026-12-21.fgb",
     "render/source-cache/vector-intake/eds-ulster-1963.fgb"
    ],
    "toSources": [

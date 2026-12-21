@@ -33,28 +33,6 @@ export const layerUrl = (layerId) => `/_api/layers/${encodeURIComponent(layerId)
 /** @type {Map<string, Promise<unknown>>} */
 const cache = new Map();
 
-/**
- * One spelling for one thing in the titles the app shows: the sources' "bye-election" (the
- * Oireachtas spelling, kept in the records) reads "by-election", as Browse already shows it
- * (D5 of the review of 28 Nov 2026; benchmark of 29 Nov 2026, fix 8). Every string under a key
- * ending in "title" (displayTitle, electionTitle, title), at any depth; other fields are left
- * alone. Pure: returns the value it was given, changed in place.
- * @template T
- * @param {T} value
- * @returns {T}
- */
-export function readerTitles(value) {
-  if (Array.isArray(value)) { for (const v of value) readerTitles(v); return value; }
-  if (value && typeof value === 'object') {
-    const o = /** @type {Record<string, unknown>} */ (value);
-    for (const [k, v] of Object.entries(o)) {
-      if (typeof v === 'string') { if (/title$/i.test(k) && /bye-election/i.test(v)) o[k] = v.replace(/\b([Bb])ye-election/g, '$1y-election'); }
-      else if (v && typeof v === 'object') readerTitles(v);
-    }
-  }
-  return value;
-}
-
 /** The fields that hold a contest's name. */
 const NAME_FIELDS = new Set(['constituency', 'resultName', 'contest', 'contestName', 'name']);
 /** A contest name of the registry inside a title ("2009 Dublin South-Central by-election"), longest first. */
@@ -97,7 +75,7 @@ function fetchOnce(base, params) {
   const url = qs ? `${base}?${qs}` : base;
   if (!cache.has(url)) {
     cache.set(url, earlyAnswer(url).then((early) => early ?? fetchAgain(url))
-      .then((answer) => readerNames(readerTitles(answer)))
+      .then((answer) => readerNames(answer))
       .catch((err) => { cache.delete(url); throw err; }));
   }
   return /** @type {Promise<unknown>} */ (cache.get(url));

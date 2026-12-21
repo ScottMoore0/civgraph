@@ -46,7 +46,7 @@ test('election-types: the readers show the words they showed before', () => {
   assert.equal(systemName('block-vote'), 'block vote'); // shown raw until 6 Dec 2026 (Cork City 1918)
   assert.equal(systemName(''), 'unknown system');
   assert.equal(systemName(null), 'unknown system');
-  assert.deepEqual({ ...electionKindLabels, referendum: 'Referendums', other: 'Other' }, { general: 'General elections', 'by-election': 'By-elections', union: 'Members at the Union', referendum: 'Referendums', other: 'Other' });
+  assert.deepEqual({ ...electionKindLabels, referendum: 'Referendums', other: 'Other' }, { general: 'General elections', 'by-election': 'Bye-elections', union: 'Members at the Union', referendum: 'Referendums', other: 'Other' });
 });
 
 test('election-types: a recall petition is listed with the by-elections; a referendum under no kind', () => {

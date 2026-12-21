@@ -191,30 +191,34 @@ export function matchMapAnywhere(heading, catalogue) {
 /**
  * A map heading resolved by hand (data/intake/phelim-description-heading-matches.json): the map
  * listed for his row heading and map heading, as written, if that map is in the catalogue. The
- * hand list is read only where the rules above find no map; each entry says how it was resolved.
+ * hand list is read only where the rules above find no map, or where a heading stands more than once
+ * in his row (an entry's `nth` says which); each entry says how it was resolved.
  * @param {string} rowHeading
  * @param {string} heading
- * @param {{ row: string, heading: string, id: string, how: string }[]} matches
+ * @param {{ row: string, heading: string, nth?: number, id: string, how: string }[]} matches
  * @param {CatalogueLike} catalogue
- * @returns {MapMatch & { rowId?: string }}
+ * @param {number} [nth] which of the row's headings of these words it is, from 1
+ * @returns {MapMatch & { rowId?: string, nth?: number }}
  */
-export function matchByHand(rowHeading, heading, matches, catalogue) {
-  const hit = matches.find((m) => squash(m.row) === squash(rowHeading) && squash(m.heading) === squash(heading));
+export function matchByHand(rowHeading, heading, matches, catalogue, nth = 1) {
+  const hit = matches.find((m) => squash(m.row) === squash(rowHeading) && squash(m.heading) === squash(heading) && (m.nth === undefined || m.nth === nth));
   if (!hit) return { id: null, how: '', candidates: [], why: 'not in the hand list' };
   if (!catalogue.maps[hit.id]) return { id: null, how: '', candidates: [hit.id], why: `the hand list names ${hit.id}, which is not in the catalogue` };
   const row = catalogue.series.find((s) => rowMaps(s).some((m) => m.id === hit.id));
-  return { id: hit.id, how: `by hand: ${hit.how}`, candidates: [hit.id], ...(row ? { rowId: row.id } : {}) };
+  return { id: hit.id, how: `by hand: ${hit.how}`, candidates: [hit.id], ...(row ? { rowId: row.id } : {}), ...(hit.nth ? { nth: hit.nth } : {}) };
 }
 
 /**
  * Which catalogue row each of his row headings is (the row rule above). A row two headings claim
- * is given to neither, and both are listed.
+ * is given to neither, and both are listed. A row the rules leave unmatched may be resolved by hand
+ * (the hand list's `rows`), if no other heading has that row.
  * @param {DocRow[]} rows
  * @param {CatalogueLike} catalogue
  * @param {DescriptionsLike} descriptions
+ * @param {{ row: string, id: string, how: string }[]} [byHand]
  * @returns {Map<DocRow, RowMatch>}
  */
-export function matchRows(rows, catalogue, descriptions) {
+export function matchRows(rows, catalogue, descriptions, byHand = []) {
   /** @type {Map<string, string[]>} */
   const byText = new Map();
   for (const [id, d] of Object.entries(descriptions.rows || {})) {
@@ -258,6 +262,11 @@ export function matchRows(rows, catalogue, descriptions) {
     if (claimants.length < 2) continue;
     for (const row of claimants) out.set(row, { id: null, how: '', candidates: [id], why: `${claimants.length} headings of the document answer to row ${id}` });
   }
+  // A row resolved by hand, where the rules found none and no other heading has the row.
+  for (const [row, m] of out) {
+    const hit = m.id ? undefined : byHand.find((h) => squash(h.row) === squash(row.heading));
+    if (hit && seriesIds.has(hit.id) && ![...out.values()].some((x) => x.id === hit.id)) out.set(row, { id: hit.id, how: `by hand: ${hit.how}`, candidates: [hit.id] });
+  }
   // A row still unmatched (renamed on the site since): the row its maps are in, where at least one
   // of its map headings is the label or name of exactly one map in the whole catalogue and all such
   // maps are in the same row, and no other heading has that row.
@@ -282,7 +291,9 @@ export function matchRows(rows, catalogue, descriptions) {
 
 /**
  * The rows a source may name, by the names it may use: each matched heading's names, and each
- * catalogue row's name. A name two rows share names neither.
+ * catalogue row's name unless a heading of his has it (he cites his own document: "District Electoral
+ * Divisions/Wards" is his Republic row, though the catalogue has a pre-partition row of that name). A
+ * name two rows share names neither.
  * @param {Map<DocRow, RowMatch>} rowMatches
  * @param {CatalogueLike} catalogue
  * @returns {Map<string, string | null>} name -> row id, null where ambiguous
@@ -292,7 +303,8 @@ export function rowNameIndex(rowMatches, catalogue) {
   const ids = new Map();
   const add = (/** @type {string} */ name, /** @type {string} */ id) => ids.set(name, new Set([...(ids.get(name) || []), id]));
   for (const [row, m] of rowMatches) if (m.id) for (const n of headingNames(row.heading)) add(n, m.id);
-  for (const s of catalogue.series) add(squash(s.name), s.id);
+  const his = new Set(ids.keys());
+  for (const s of catalogue.series) if (!his.has(squash(s.name))) add(squash(s.name), s.id);
   return new Map([...ids].map(([n, set]) => [n, set.size === 1 ? /** @type {string} */ ([...set][0]) : null]));
 }
 

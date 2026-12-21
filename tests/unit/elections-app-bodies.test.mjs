@@ -165,7 +165,7 @@ test('every word of the two views is keyed for translation (R10)', () => {
   const en = JSON.parse(readFileSync(path.join(ROOT, 'site/assets/i18n/en.json'), 'utf8'));
   const values = new Set(Object.values(en.strings || en).map(String));
   for (const s of TEXT_KEYS) assert.ok(values.has(s), `not keyed: ${s}`);
-  for (const label of ['By-elections', 'Council control']) assert.ok(values.has(label), label);
+  for (const label of ['Bye-elections', 'Council control']) assert.ok(values.has(label), label);
   assert.equal(fill('{n} of {total}.', { n: '3', total: '9' }), '3 of 9.');
   assert.equal(fill('{n} {x}', { n: 1 }), '1 {x}');
 });
