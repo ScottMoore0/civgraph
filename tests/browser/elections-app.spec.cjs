@@ -79,10 +79,12 @@ test.describe('Civgraph Elections', () => {
     await shot(page, '01-home');
   });
 
-  test('the app is linked from /apps/ and the home page, at /elections/ (never its file address)', async ({ page }) => {
-    for (const url of ['/apps/', '/']) {
+  // The home page's Apps panel, which linked it too, went with Phelim Birch's text (owner approval, 18 Dec 2026):
+  // Home links the apps page, and the apps page the app.
+  test('the app is linked from /apps/, which the home page links, at /elections/ (never its file address)', async ({ page }) => {
+    for (const [url, link] of [['/apps/', '/elections/'], ['/', '/apps/']]) {
       await page.goto(url);
-      await expect(page.locator('a[href="/elections/"]')).not.toHaveCount(0); // on / it is in the Apps panel, not on screen
+      await expect(page.locator(`a[href="${link}"]`)).not.toHaveCount(0);
       await expect(page.locator('a[href^="/apps/elections"]')).toHaveCount(0);
     }
   });

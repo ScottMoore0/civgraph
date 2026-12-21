@@ -4484,6 +4484,7 @@ export default {
     {
      "printedAs": "Human Dignity Alliance",
      "kind": "party",
+     "partyId": "human-dignity-alliance",
      "seats": 1
     }
    ],
@@ -4560,6 +4561,15 @@ export default {
    "aliases": [
     "Green",
     "Green / Ecology"
+   ]
+  },
+  {
+   "id": "human-dignity-alliance",
+   "name": "Human Dignity Alliance",
+   "siteName": "Human Dignity Alliance",
+   "shortName": "Human Dignity Alliance",
+   "aliases": [
+    "Human Dignity Alliance"
    ]
   },
   {

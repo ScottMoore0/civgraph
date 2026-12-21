@@ -92,3 +92,15 @@ print(json.dumps({'new': new, 'lost': lost, 'lost2': lost2}))`, IMPORTER, JSON.s
   assert.deepEqual(out.new[1].citations, [own], 'an untagged citation is the run\'s own: nothing is carried');
   assert.deepEqual(out.lost, ['irish-commons-gone:900001:1700']);
 });
+
+test('a tenure whose seat another source settles is filed under that seat (Hardman, Drogheda 1797)', { skip }, () => {
+  const tenures = [
+    { id: 'irish-commons-member:126008:1797', officeId: 'irish-commons-member', personId: '126008' },
+    { id: 'irish-commons-member:126019:1797', officeId: 'irish-commons-member', personId: '126019' },
+  ];
+  const [hardman, parnell] = call('file_decided_seats', [tenures]);
+  assert.equal(hardman.id, 'irish-commons-drogheda:126008:1797');
+  assert.equal(hardman.officeId, 'irish-commons-drogheda');
+  assert.ok(hardman.note);
+  assert.deepEqual(parnell, tenures[1]);
+});

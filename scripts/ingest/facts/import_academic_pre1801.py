@@ -26,6 +26,7 @@ Writes (with --write):
   data/elections/persons/reference-dates.json         dates of birth and death of held persons (source academic:<doi>)
   data/elections-source/data/elections/irish-house-of-commons/1798-03-16/drogheda.json and its date in
   data/elections-source/data/elections_index.json     the by-election of 14-16 March 1798
+  data/elections/web-checked-sources.json             the articles cited on the Westminster contests they agree with
 Every citation, date entry and registration of this step carries the tag '@w59-pre1801' in its fact, and is taken
 out first: a second run writes every file again byte for byte. The Irish Parliament import (import_irish_parliament.py)
 keeps the poll file, its index date and the tagged citations when it rewrites its own (write_polls,
@@ -111,14 +112,14 @@ TENURES = {
     'r31-0026': ('irish-commons-belfast', '907016', None, '1707', None, None, None, 'died', None),
     'r31-0029': ('irish-commons-belfast', '907017', None, None, '1707', None, None, None, None),
     'r31-0030': ('irish-commons-dungannon', '907018', None, None, '1707', None, None, None, None),
-    'r29-0033': ('chief-secretary-ireland', '900332', '1865', None, None, None, 'appointed', None, None),
+    'r29-0033': ('chief-secretary-ireland', '123823', '1865', None, None, None, 'appointed', None, None),
 }
 # further rows cited on a new tenure: row -> the rows
 EXTRA_CITES = {'r28-0002': ['r28-0001'], 'r31-0018': ['r31-0017'], 'r31-0020': ['r31-0017', 'r31-0019']}
-HELD_MATCH = {'900332': 'the Chief Secretary Civgraph holds (900332, Chief Secretary from 16 Dec 1868), whom the article names in both terms'}
+HELD_MATCH = {'123823': 'the Chief Secretary Civgraph holds (123823, Chief Secretary from 16 Dec 1868), whom the article names in both terms'}
 # rows that support a held tenure: row -> the tenure ids it is cited on
 CITE = {
-    'r28-0003': ['irish-commons-member:126008:1797'],
+    'r28-0003': ['irish-commons-drogheda:126008:1797'],
     'r28-0018': ['irish-commons-drogheda:901466:by-1791'],
     'r29-0007': ['irish-commons-ardee:901474:by-1791'],
     'r29-0009': ['irish-commons-monaghan:900462:1800'],
@@ -128,7 +129,7 @@ CITE = {
     'r29-0021': ['irish-lords-member:901451:1770-05'],
     'r29-0026': ['irish-commons-county-louth:901332:1782'],
     'r29-0028': ['irish-commons-county-louth:126088:1795'],
-    'r29-0034': ['chief-secretary-ireland:900332:1868-12-16'],
+    'r29-0034': ['chief-secretary-ireland:123823:1868-12-16'],
     'r29-0038': ['irish-commons-county-louth:125406:1768'],
     'r30-0003': ['irish-commons-ardee:900789:1661'],
     'r30-0005': ['irish-commons-ardee:901484:1749-10-10'],
@@ -161,6 +162,37 @@ DATES = {
 }
 CHECKED = {('126088', 'born'): [{'title': 'The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986), member biography: FORTESCUE, William Charles (1764-1829)',
                                   'url': 'https://www.historyofparliamentonline.org/volume/1790-1820/member/fortescue-william-charles-1764-1829'}]}
+# The eleven rows after the Union that agree with a held Westminster contest (owner, 20 Dec 2026, question 4): the
+# article is cited on the contest in web-checked-sources.json, after its candidates' votes and the members returned
+# are compared with the contest file. contest -> its rows, the page cited, and what each names: candidate -> votes
+# (None where the article gives only who was returned) and whether elected
+UK = 'house-of-commons-of-the-united-kingdom'
+POST_UNION = {
+    '1802-07-05/drogheda': (['r28-0009', 'r28-0010', 'r28-0011'], '320, 330, 332', {'Edward Hardman': (213, True), 'Henry Meade Ogle': (208, False)}),
+    '1807-05-04/drogheda': (['r28-0013'], '320', {'Hon. Thomas Henry Foster': (None, True)}),
+    '1812-10-05/drogheda': (['r28-0014'], '322', {'Henry Meade Ogle': (None, True)}),
+    '1818-06-17/drogheda': (['r28-0015'], '322', {'Henry Meade Ogle': (None, True)}),
+    '1826-06-07/county-louth': (['r29-0039', 'r29-0040', 'r29-0041'], '14',
+                                {'Alexander Dawson': (862, True), 'John Leslie Foster': (552, True), 'Matthew Fortescue': (547, False)}),
+    # Chichester Parkinson-Fortescue, member for County Louth 1847-74: every contest he was returned at
+    '1847-07-29/county-louth': (['r29-0032'], '8', {'Chichester Fortescue': (None, True)}),
+    '1852-07-07/county-louth': (['r29-0032'], '8', {'Chichester Fortescue': (None, True)}),
+    '1854-02-27/county-louth': (['r29-0032', 'r29-0037'], '8, 17', {'Chichester Fortescue': (None, True)}),
+    '1857-03-27/county-louth': (['r29-0032'], '8', {'Chichester Fortescue': (None, True)}),
+    '1859-04-28/county-louth': (['r29-0032'], '8', {'Chichester Fortescue': (None, True)}),
+    '1865-07-11/county-louth': (['r29-0032'], '8', {'Chichester Parkinson-Fortescue': (None, True)}),
+    '1866-03-22/county-louth': (['r29-0032'], '8', {'Chichester Parkinson-Fortescue': (None, True)}),
+    '1868-11-17/county-louth': (['r29-0032'], '8', {'Chichester Parkinson-Fortescue': (None, True)}),
+    '1869-01-11/county-louth': (['r29-0032'], '8', {'Chichester Parkinson-Fortescue': (None, True)}),
+}
+POST_UNION_ROWS = {fid for rows_, _, _ in POST_UNION.values() for fid in rows_}
+# what a row says of the whole contest, beside the candidates: row -> (what is compared, how it agrees)
+POST_UNION_ALSO = {'r28-0011': ('number voted', '421 voted, the votes added'), 'r29-0037': ('date', 'by-election held 27 Feb 1854')}
+WEB_CHECKED = os.path.join(REPO, 'data', 'elections', 'web-checked-sources.json')
+WEB_BATCH = 'academic-pre1801-2026-12-20'
+WEB_NOTE = ('Two journal articles on County Louth (Corcoran 1984 on Drogheda, O Neill 1997 on the Fortescues) compared with the held '
+            'Westminster contests they name, 1802-69 (owner, 20 Dec 2026): the votes and the members returned. A record is written only where '
+            'all agree. Cited by author, title, journal, volume, year, page and DOI; facts only.')
 POLL_ROWS = ['r28-0005', 'r28-0006', 'r28-0007', 'r28-0008']
 # rows used through another row: row -> the row that carries it
 USED_WITH = {
@@ -172,13 +204,7 @@ USED_WITH = {
 # rows not loaded: row -> why
 LEFT_OUT = {
     'r28-0004': 'a candidate at the general election of Nov 1797, which is not filed (no day, no votes); he is a candidate at the 1798 poll',
-    'r28-0009': 'agrees with the held 1802 UK contest: after the Union, nothing to change',
-    'r28-0010': 'agrees with the held 1802 UK contest: after the Union, nothing to change',
-    'r28-0011': 'agrees with the held 1802 UK contest: after the Union, nothing to change',
     'r28-0012': 'the 1802 electorate is the author\'s estimate ("about 520": voters plus non-voters): not a figure the lists give',
-    'r28-0013': 'agrees with the held 1807 UK contest: after the Union, nothing to change',
-    'r28-0014': 'agrees with the held 1812 UK contest: after the Union, nothing to change',
-    'r28-0015': 'agrees with the held 1818 UK contest: after the Union, nothing to change',
     'r28-0016': 'conflict: the article has Ogle winning in 1820; the held 1820 Drogheda result elected Henry Metcalfe',
     'r28-0019': 'no office for the mayor of Drogheda',
     'r28-0020': 'no office for the mayor of Drogheda',
@@ -195,13 +221,8 @@ LEFT_OUT = {
     'r29-0023': 'no date for his Dundalk seat, and the date it would end at conflicts (r29-0024)',
     'r29-0024': 'conflict: a Louth seat from 1757 against the held 1761 (the article itself says 1761 on p. 11)',
     'r29-0027': 'conflict: a seat from 1790 against the held Louth seat from 1795; the article does not name the seat',
-    'r29-0032': 'agrees with the held UK candidacies 1847-74: after the Union, nothing to change',
     'r29-0035': 'a swearing at Windsor is the UK Privy Council, which Civgraph has no office for',
     'r29-0036': 'no offices for these UK posts',
-    'r29-0037': 'agrees with the held 1854 by-election: after the Union, nothing to change',
-    'r29-0039': 'agrees with the held 1826 UK contest: after the Union, nothing to change',
-    'r29-0040': 'agrees with the held 1826 UK contest: after the Union, nothing to change',
-    'r29-0041': 'agrees with the held 1826 UK contest: after the Union, nothing to change',
     'r30-0002': 'no office for a county high sheriff',
     'r30-0009': 'conflict: a seat for Charles Ruxton from 1768 would be a third Ardee member beside John Ruxton (from 1751) and George Lowther (the list of 1769)',
     'r30-0010': 'waits on the page image (the family tree\'s text is garbled)',
@@ -235,6 +256,35 @@ def work_title(citation):
     return re.sub(r'\s*\(\d{4}\),\s*pp\.\s*[\d\-–]+\s*$', '', citation.strip())
 
 
+def post_union_records(rows):
+    """The web-checked records of POST_UNION; stops where a contest file does not say what the article says."""
+    out = []
+    for contest, (fids, page, named) in POST_UNION.items():
+        path = os.path.join(ELECTIONS_DIR, UK, contest + '.json')
+        held = {c['candidateName']: c for c in json.load(open(path, encoding='utf-8'))['Constituency']['countGroup']}
+        votes = {n: int((c.get('Candidate_First_Pref_Votes') or '0').replace(',', '')) for n, c in held.items()}
+        agree, compared = [], []
+        for name, (polled, elected) in named.items():
+            if name not in held or (held[name]['Status'] == 'Elected') != elected or (polled is not None and votes[name] != polled):
+                sys.exit(f'FAIL: {contest}: {name} is not held as the article has him ({held.get(name)})')
+            agree.append(name + (f' votes {polled},' if polled is not None else '') + (' elected' if elected else ' not elected'))
+            compared += ['candidate votes'] if polled is not None and 'candidate votes' not in compared else []
+        compared.append('who was elected')
+        if 'r28-0011' in fids and sum(votes.values()) != 421:
+            sys.exit(f'FAIL: {contest}: the votes do not add to the 421 who voted')
+        for fid in fids:
+            if fid in POST_UNION_ALSO:
+                compared.append(POST_UNION_ALSO[fid][0])
+                agree.append(POST_UNION_ALSO[fid][1])
+        r = rows[fids[0]]
+        out.append({'batch': WEB_BATCH, 'file': f'{UK}/{contest}.json',
+                    'title': f"{r['citation'].strip()}, at p{'p' if re.search(r'[,-]', page) else ''}. {page} (doi:{r['doi']})",
+                    'publisher': 'Journal of the County Louth Archaeological and Historical Society', 'url': 'https://doi.org/' + r['doi'],
+                    'kind': 'academic', 'scope': 'this contest', 'checked': True, 'compared': compared, 'disagreements': [],
+                    'check': 'All agree: ' + '; '.join(agree) + '.', 'accessed': '2026-12-20'})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ledger', required=True)
@@ -246,7 +296,7 @@ def main():
     from import_journal_offices import tenure_id   # noqa: E402
 
     # every row is accounted for, once
-    groups = [set(TENURES), set(CITE), set(DATES), set(POLL_ROWS), set(USED_WITH), set(LEFT_OUT)]
+    groups = [set(TENURES), set(CITE), set(DATES), set(POLL_ROWS), set(USED_WITH), POST_UNION_ROWS, set(LEFT_OUT)]
     seen = set()
     for g in groups:
         if seen & g:
@@ -366,6 +416,8 @@ def main():
                      "Ralph Smyth's petition after the general election of November 1797.")}
     poll_file = os.path.join(ELECTIONS_DIR, BODY, '1798-03-16', 'drogheda.json')
 
+    web = post_union_records(rows)
+
     # ---- report
     report = []
     for fid in sorted(rows):
@@ -382,6 +434,8 @@ def main():
             what = 'poll irish-house-of-commons/1798-03-16/drogheda.json'
         elif fid in USED_WITH:
             what = USED_WITH[fid]
+        elif fid in POST_UNION_ROWS:
+            what = 'cited on the held contests ' + ', '.join(c for c, (fids, _, _) in POST_UNION.items() if fid in fids)
         else:
             what = 'not loaded: ' + LEFT_OUT[fid]
         report.append({'fact_id': fid, 'status': r['status'], 'person': r['person_as_printed'], 'result': what})
@@ -391,7 +445,7 @@ def main():
         w.writeheader()
         w.writerows(report)
     print(f'pre-1801: {len(tenures)} tenures, {len(persons)} persons registered, {cited} citations on held tenures, '
-          f'{dated} reference-date entries, 1 poll; rows {len(rows)} (left out {len(LEFT_OUT)})')
+          f'{dated} reference-date entries, 1 poll, {len(web)} held contests cited; rows {len(rows)} (left out {len(LEFT_OUT)})')
     if not a.write:
         print('(dry run: pass --write)')
         return
@@ -416,6 +470,10 @@ def main():
     body = next(b for b in index['bodies'] if b['slug'] == BODY)
     body['dates'] = merge_body_dates(body['dates'], {'1798-03-16': ['Drogheda']})
     dump(INDEX_FILE, index, indent=2)
+    checked = json.load(open(WEB_CHECKED, encoding='utf-8'))
+    checked['batches'] = [b for b in checked['batches'] if b['id'] != WEB_BATCH] + [{'id': WEB_BATCH, 'note': WEB_NOTE}]
+    checked['records'] = [q for q in checked['records'] if q.get('batch') != WEB_BATCH] + web
+    dump(WEB_CHECKED, checked)
     print('written')
 
 

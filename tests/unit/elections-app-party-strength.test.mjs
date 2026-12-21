@@ -128,12 +128,13 @@ test('a party\'s Browse page: by its id where that is a page, else by its regist
 
 // The groupings the tables print that the site has no party for: they keep the source's wording
 // (and no link). Giving one a party on the site fails this test until the importer maps it.
-const UNREGISTERED = ['Human Dignity Alliance'];
+/** @type {string[]} */
+const UNREGISTERED = []; // the last, the Human Dignity Alliance, is a party since 20 Dec 2026
 // Each party the tables name, by the name the site shows it by (the results, the council control
 // tables, its Browse page): the owner's decision of 18 Dec 2026, Fianna Fáil with its accent.
 const SITE_NAMES = {
   'alliance': 'Alliance Party of Northern Ireland', 'aontu': 'Aontú', 'dup': 'Democratic Unionist Party', 'fianna-fail': 'Fianna Fáil',
-  'fine-gael': 'Fine Gael', 'green-ie': 'Green', 'green-party-ni': 'Green', 'independents-4-change': 'Independents 4 Change',
+  'fine-gael': 'Fine Gael', 'green-ie': 'Green', 'green-party-ni': 'Green', 'human-dignity-alliance': 'Human Dignity Alliance', 'independents-4-change': 'Independents 4 Change',
   'labour-party-ireland': 'Irish Labour', 'ni21': 'NI21', 'pbp': 'People Before Profit', 'progressive-democrats': 'Progressive Democrats',
   'right-to-change': 'Right to Change', 'sdlp': 'Social Democratic and Labour Party', 'sinn-fein': 'Sinn Féin', 'social-democrats': 'Social Democrats',
   'socialist-party': 'Socialist Party', 'solidarity-pbp': 'Solidarity–People Before Profit', 'tuv': 'Traditional Unionist Voice', 'ukip': 'UKIP',
@@ -192,6 +193,10 @@ test('every party in the 81 tables is named as the site names it, never a source
   const ul = tables.flatMap((t) => t.rows.filter((r) => r.printedAs === 'United Left').map((r) => ({ t, r })));
   assert.deepEqual(ul.map(({ t }) => t.id), ['dail-eireann:2013-12-31', 'seanad-eireann:2013-12-31']);
   assert.ok(ul.every(({ r }) => r.partyId === 'united-left' && r.label === 'United Left'));
+  // The Human Dignity Alliance (one seat in the Seanad of 2020): in the registry since 20 Dec 2026, linked.
+  const hda = tables.flatMap((t) => t.rows.filter((r) => r.printedAs === 'Human Dignity Alliance').map((r) => ({ t, r })));
+  assert.deepEqual(hda.map(({ t, r }) => [t.id, r.partyId]), [['seanad-eireann:2020-12-31', 'human-dignity-alliance']]);
+  assert.equal(strengthSlugs(strengthParties, { 'human dignity alliance': 'human-dignity-alliance' })('human-dignity-alliance'), 'human-dignity-alliance');
   assert.equal(strengthSlugs(strengthParties, { 'united left': 'united-left' })('united-left'), 'united-left');
   assert.equal(strengthSlugs(strengthParties, { 'workers and unemployed action group': 'workers-and-unemployed-action-group' })('workers-and-unemployed-action-group'), 'workers-and-unemployed-action-group');
 });
