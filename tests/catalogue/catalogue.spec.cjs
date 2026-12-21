@@ -19,7 +19,7 @@ const LGD_NEWEST = lgd.members[0].id;
 
 const ofKind = (kind) => catalogue.series.filter((s) => s.kind === kind);
 /** The rows of Surfaces & Scans, merged into the Scanned section (owner, 18 Dec 2026). */
-const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'geophysics-and-geochemical-survey-tellus-magnetic', 'geophysics-and-geochemical-survey-tellus-electromagnetic', 'water-quality-pollution-risk'];
+const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'water-quality-pollution-risk'];
 const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Scanned']];
 const mapsOf = (kind) => ofKind(kind).reduce((n, s) => n + s.members.length + (s.local?.length || 0), 0);
 const pane = (page) => page.locator('#catalogueFlatView [data-cn-root]');
@@ -103,7 +103,7 @@ test('C01 every series is listed, with thumbnail, years and jurisdiction', async
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
   await expect(row(page, LGD).locator('.catalogue-flat__toc-thumbwrap')).toHaveCount(1);
   await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('NI');
-  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1972–2022');
+  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1972–present');
   expect(errors).toEqual([]);
 });
 
@@ -278,7 +278,7 @@ test('C07 other versions of an edition and a map\'s parts are reachable', async 
   await row(page, LGD).locator('[data-cn-expand]').click();
   await openPick(row(page, LGD), '1993');
   const versions = row(page, LGD).locator('.cn-sub', { hasText: 'Versions' });
-  await expect(versions).toContainText('OSNI 1:50,000');
+  await expect(versions).toContainText('1:50,000');
   // Each version has its own chip, Zoom, Download and Details.
   await expect(versions.locator('.cn-chip[data-cn-toggle]')).toHaveCount(await versions.locator('.cn-vlist__item').count());
   await expect(versions.locator('[data-cn-act="details"]')).toHaveCount(await versions.locator('.cn-vlist__item').count());
@@ -341,7 +341,7 @@ test('C09 provider and feature count are shown', async ({ page }) => {
   await expect(row(page, LGD).locator('.cn-facts')).not.toContainText('Local Government Boundary Commission');
   // The opened row keeps its strip of chips (N54); a chip's hover names the provider.
   await expect(row(page, LGD).locator(`:scope > .cn-chips [data-cn-toggle="${LGD_NEWEST}"]`)).toHaveAttribute('title', /Local Government Boundary Commission/);
-  await expect(row(page, 'census-census-grid').locator('.cn-row__credit')).toContainText(/\d,\d{3} /);
+  await expect(row(page, 'electoral-divisions-wards').locator('.cn-row__credit')).toContainText(/462 Wards/);
 });
 
 test('C10 each chip takes the colour of its row (the loaded-layers panel shows the colour a map is drawn in: N56)', async ({ page }) => {
@@ -414,7 +414,7 @@ test('C15 by-elections are one filter away', async ({ page }) => {
   await pane(page).locator('[data-cn-filter="ekind"][data-value="by-election"]').click();
   const expected = catalogue.elections.filter((e) => e.kind === 'by-election').length;
   await expect(pane(page).locator('.cn-erow')).toHaveCount(expected);
-  await expect(pane(page).locator('.cn-erow').first()).toContainText(/Bye?-election/);
+  await expect(pane(page).locator('.cn-erow').first()).toContainText(/bye?-election/i);
 });
 
 test('C16 books keep their covers, View, Markdown and Archive.org, readable in both themes', async ({ page }) => {
@@ -463,7 +463,7 @@ test('N69 places group by name and kind: a point shows a pin, a district lists i
   // Named as searched, they lead the list: the district (more editions) first.
   await expect(pane(page).locator('.cn-place').first()).toHaveAttribute('data-cn-place-kind', 'Local Government District');
   await expect(lgd.locator('summary .cn-place__kind')).toHaveText('Local Government District · 3 editions');
-  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name');
+  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name · 2015');
   // The district's closed row shows a shape; the town's its pin, an icon's size in the gazetteer's colour.
   await expect(lgd.locator('summary .cn-place__thumb--pin')).toHaveCount(0);
   const pin = town.locator('summary .cn-place__thumb--pin svg');
@@ -676,7 +676,7 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   // The 2019 ED council maps show with the 2019 edition only.
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
-  await openPick(ed, '31 May 2019');
+  await openPick(ed, '31 May 2019 (current)');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('Fingal (2019)');
   await openPick(ed, '15 Feb 1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
@@ -712,8 +712,9 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   await pane(page).locator('[data-cn-tab="places"]').click();
   for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="historic"]').click();
-  // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
-  await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
+  // Coastline from OSNI Orthophotos, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
+  // Collisions are under Statistics (15 Nov 2026).
+  await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
   // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions are
   // the last, under Other (Phelim Birch, 13 and 14 Dec 2026).
@@ -745,14 +746,14 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   await pane(page).locator('[data-cn-tab="statistics"]').click();
   const stats = ofKind('Statistics').filter((s) => s.members.every((m) => catalogue.maps[m.id].status === 'placeholder'));
   for (const s of stats.slice(0, 5)) await expect(row(page, s.id).locator('.cn-badge--todo')).toHaveCount(1);
-  // Transport: routes and networks first, then collisions and road defects, and Way Points and
-  // GDF2s last (Phelim Birch's review, 11 Nov 2026).
+  // Transport: routes and networks first, and road defects last (Phelim Birch's reviews, 11 Nov and
+  // Dec 2026).
   await pane(page).locator('[data-cn-tab="places"]').click();
   const names = await pane(page).locator('#cn-shelf-transport .cn-row__name').allTextContents();
   expect(names[0]).toBe('Roads');
   // The collision rows are one since Phelim Birch's review of 12 Nov 2026 (#46/#47), listed under
   // Statistics since his comment of 15 Nov 2026; and "NI" left the defects row (#49).
-  expect(names.slice(-4)).toEqual(['Pothole Enquiries', 'Road Surface Defects', 'Way Points', 'GDF2s']);
+  expect(names.slice(-4)).toEqual(['Harbours, Ferries & Piers', 'Parking', 'Potholes', 'Surface Defects']);
   expect(names).not.toContain('Road Traffic Collisions');
   // Water opens with the coast (#70: the shelf's `first` list).
   expect((await pane(page).locator('#cn-shelf-water .cn-row__name').allTextContents())[0]).toBe('Coast');
@@ -775,13 +776,9 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   // Pre-partition Westminster maps are one all-island map each, with no parts.
   expect(catalogue.maps['pc-1885-ireland'].parts).toBeUndefined();
   expect(catalogue.maps['pc-1918-ireland'].parts).toBeUndefined();
-  // 2001 Wards keep their place among the census areas, with a note saying why.
-  const ward01 = row(page, 'census-super-output-area').locator('.cn-chips [data-cn-toggle="wards-2001"]');
-  await pane(page).locator('[data-cn-tab="boundaries"]').click();
-  const more = row(page, 'census-super-output-area').locator('[data-cn-more]:visible');
-  if (await more.count()) await more.click();
-  await expect(ward01).toHaveText(/2001/);
-  expect(await ward01.getAttribute('title')).toContain('Same map as Wards 1993');
+  // The 2001 copy of the 1993 wards is off the list (Phelim Birch, 30 Nov 2026); its address leads to them.
+  await expect(pane(page).locator('[data-cn-toggle="wards-2001"]')).toHaveCount(0);
+  expect(catalogue.mapLinks['wards-2001'] ?? catalogue.redirects['wards-2001']).toBeTruthy();
 });
 
 test('N28 live planning maps are dated as at their snapshot (owner, 11 Nov 2026)', async ({ page }) => {
@@ -907,8 +904,8 @@ test('W16 an election also listed under a second body is on both shelves, one re
   await expect(pane(page).locator(`#cn-shelf-e-dail [data-cn-election="${key}"]`)).toHaveCount(1);
   const westminster = pane(page).locator(`#cn-shelf-e-westminster [data-cn-election="${key}"]`);
   await expect(westminster).toHaveCount(1);
-  // Filed under the Dáil, it says so on the Westminster shelf; its shelf count includes it.
-  await expect(westminster.locator('.cn-badge').first()).toHaveText('Dáil');
+  // No tag names its body (Phelim Birch, Dec 2026); the Westminster shelf's count includes it.
+  await expect(westminster.locator('.cn-badge')).toHaveCount(0);
   const onShelf = catalogue.elections.filter((e) => e.kind !== 'by-election' && e.bodySlug === 'house-of-commons-of-the-united-kingdom').length + 1;
   await expect(pane(page).locator('#cn-shelf-e-westminster .cn-erow')).toHaveCount(onShelf);
   // Turned on from one shelf, both rows show it on the map.
@@ -927,7 +924,7 @@ test('W19 the European shelf lists each year 1979-2019 as one entry for both ele
   await expect(shelf.locator('[data-cn-election="european-parliament__2019-05-23"], [data-cn-election="ireland-european__2019-05-24"]')).toHaveCount(0);
   const y2019 = shelf.locator('[data-cn-election="european-parliament-2019"]');
   await expect(y2019.locator('.cn-erow__title')).toHaveText('2019 European Parliament election');
-  await expect(y2019.locator('.cn-badge').first()).toHaveText('European');
+  await expect(y2019.locator('.cn-badge')).toHaveCount(0);
   // Each election keeps its own results page.
   await expect(y2019.locator('.cn-erow__members a')).toHaveText(['Republic of Ireland', 'Northern Ireland']);
   await expect(y2019.locator('.cn-erow__members a').first()).toHaveAttribute('href', '/browse/elections/ireland-european-2019-05-24');
@@ -1017,7 +1014,7 @@ test('W19 a member\'s own address still opens that election alone', async ({ pag
 
 test('N09 rows put their details beside the name; no blurbs, no histogram', async ({ page }) => {
   await open(page);
-  const r = row(page, 'counties-counties');
+  const r = row(page, 'electoral-divisions-wards');
   const [name, meta] = await Promise.all([r.locator('.cn-row__name').boundingBox(), r.locator('.cn-row__meta').boundingBox()]);
   expect(Math.abs(name.y - meta.y)).toBeLessThan(8);
   expect(meta.x).toBeGreaterThan(name.x + name.width - 1);
@@ -1102,7 +1099,7 @@ test('N22 a copied map link opens its row, even one that named only the section'
   await open(page, 'layers=eds-2019&lng=-8.05000&lat=53.50197&zoom=5.86&cat=boundaries', { shelves: 'closed' });
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
-  await expectPicked(ed, '31 May 2019');
+  await expectPicked(ed, '31 May 2019 (current)');
   await expect(ed).toBeInViewport();
   // The row's title starts below the sticky section tabs, not under them.
   const [tabsBottom, titleTop] = await page.evaluate(() => [document.querySelector('[data-cn-tabs]').getBoundingClientRect().bottom, document.querySelector('[data-cn-series="electoral-divisions-electoral-divisions"] .cn-row__name').getBoundingClientRect().top]);
