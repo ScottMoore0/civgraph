@@ -7065,10 +7065,10 @@
     {
       "layerId": "translink-rail-stations-vector",
       "kind": "pmtiles",
-      "localPath": "render/pmtiles/generated/translink-rail-stations-vector-test.pmtiles",
-      "targetKey": "data/maps/test/pmtiles/generated/translink-rail-stations-vector-test.pmtiles",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-rail-stations-vector-test.pmtiles",
-      "bytes": 55882,
+      "localPath": "render/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles",
+      "bytes": 40851,
       "exists": true
     },
     {
@@ -9618,7 +9618,7 @@
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-rail-halts-vector-test.pmtiles --file render/pmtiles/generated/translink-rail-halts-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-rail-platforms-vector-test.pmtiles --file render/pmtiles/generated/translink-rail-platforms-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-rail-signal-posts-vector-test.pmtiles --file render/pmtiles/generated/translink-rail-signal-posts-vector-test.pmtiles --remote --content-type application/octet-stream",
-    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-rail-stations-vector-test.pmtiles --file render/pmtiles/generated/translink-rail-stations-vector-test.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles --file render/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/translink-ulsterbus-goldliner-routes-vector-test.pmtiles --file render/pmtiles/generated/translink-ulsterbus-goldliner-routes-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/transport-lines-road-rail-vector-test.pmtiles --file render/pmtiles/generated/transport-lines-road-rail-vector-test.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/ttwa-2007-vector-test.pmtiles --file render/pmtiles/generated/ttwa-2007-vector-test.pmtiles --remote --content-type application/octet-stream",
