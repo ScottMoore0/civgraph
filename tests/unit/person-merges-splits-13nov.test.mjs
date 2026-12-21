@@ -29,7 +29,7 @@ test('PMS-01 Daniel Kennedy is three men: ei:1338 and ie:2117 no longer join the
   assert.equal(new Set([111063, leix, nenagh]).size, 3);
   assert.equal(byId.get(111063).candidacies, 3);
   assert.equal(byId.get(leix).candidacies, 2);
-  assert.equal(byId.get(nenagh).candidacies, 5);
+  assert.equal(byId.get(nenagh).candidacies, 7); // with 1955 and 1960 (w60-roi-locals)
   assert.ok(!holders('ie:2117').length, 'ie:2117 is set aside on the declared rows');
   assert.doesNotMatch(crosswalk, /^ie:2117,ei:1338,/m);
   assert.equal(redirect.get(130990), nenagh);
@@ -71,7 +71,7 @@ test('PMS-06 John Beirne of Roscommon is one man, over the Snr/Jnr and two-Oirea
   const e = byId.get(100298);
   assert.ok(e.sourcePersonIds.includes('ei:4933') && e.sourcePersonIds.includes('ei:2114'));
   assert.equal(e.firstYear, 1943);
-  assert.equal(e.candidacies, 9); // with Boyle 1945 and 1950 (w49-people)
+  assert.equal(e.candidacies, 11); // with Boyle 1945 and 1950 (w49-people), 1955 and 1960 (w60-roi-locals)
   assert.ok(!byId.has(111146));
   assert.equal(redirect.get(111146), 100298);
   const row = confirmed.find(([keep, drop]) => keep === '100298' && drop === '111146');
