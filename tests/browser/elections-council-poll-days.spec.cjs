@@ -5,8 +5,9 @@ const path = require('path');
 // The polling days of the Republic's 1934, 1955 and 1960 local elections, when councils polled on
 // different days (stream w52-local-stat-dates, owner's "1" of 10 Dec 2026; OT28): each proved day
 // is a round of its own at /elections/ireland-local-<date>/, holding only the Department of
-// Housing's figures for the councils that polled that day. Since w60-roi-locals (Dec 2026) every day
-// but 8 November 1934 also has contests, from IrelandElection.com; that one is statisticsOnly.
+// Housing's figures for the councils that polled that day. Since w60-roi-locals (Dec 2026) seven of
+// the days also have contests, from IrelandElection.com; 8 November 1934, 28 June 1955 and
+// 30 June 1960 have none (statisticsOnly).
 // The figures come from the records build's election detail; without a records build the spec
 // skips. COUNCIL_SHOTS=<folder> saves full-page screenshots.
 const ROOT = path.join(__dirname, '..', '..');
