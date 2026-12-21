@@ -14,10 +14,36 @@
 
 import { rowCreditLine } from '../../../core/src/credits.mjs';
 import { yearSpan } from '../../../core/src/format.js';
+import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRowMember} CatalogueRowMember */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueMapRec} CatalogueMapRec */
+
+/** One of a map's other dates (maps.json `alternateDates`): a year or a day, and what it is the date of. */
+/** @typedef {{ date: string, note?: string }} AlternateDate */
+
+/** Whether a value is an alternate date as maps.json may give one: YYYY or YYYY-MM-DD, with a note or none. */
+/** @param {unknown} d @returns {d is AlternateDate} */
+export function isAlternateDate(d) {
+  const { date, note } = /** @type {{ date?: unknown, note?: unknown }} */ (d && typeof d === 'object' ? d : {});
+  const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
+  return (day || (typeof date === 'string' && /^\d{4}$/.test(date))) && (note === undefined || (typeof note === 'string' && Boolean(note.trim())));
+}
+
+/**
+ * A map's other dates as its Details list them, in date order: "01 Apr 1919 (local elections); 1920".
+ * Filled in by hand, for a map that more than one date belongs to (Phelim Birch's question C-O74;
+ * owner's decision, 21 Dec 2026).
+ * @param {readonly unknown[] | undefined} dates
+ * @returns {string}
+ */
+export function alternateDatesText(dates) {
+  return (dates || []).filter(isAlternateDate)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((d) => `${formatDisplayDate(d.date)}${d.note ? ` (${d.note.trim()})` : ''}`)
+    .join('; ');
+}
 /** @typedef {(id: string) => CatalogueMapRec} RecordOf */
 
 /** A row's actions, by the shape of the row. @typedef {'row' | 'map' | 'none'} RowActionKind */

@@ -54,7 +54,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
  *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
  *   boundaryOrdersSource?: unknown, files?: { fgb?: unknown }, sourceDownloads?: unknown[], keywords?: string[],
- *   style?: { color?: string, fillColor?: string }
+ *   style?: { color?: string, fillColor?: string }, alternateDates?: { date: string, note?: string }[]
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
@@ -70,13 +70,15 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[],
  *   formerly?: Record<string, number>,
  *   current?: string[], range?: import('./row-years.mjs').CuratedRange, noCount?: boolean, ownNames?: boolean, rowNames?: Record<string, string>,
- *   noOrders?: string[]
+ *   noOrders?: string[], credit?: string
  * }} SourceSeries
  *   current: the maps still in force ("2019 (current)", and a span ending "present"); range: the
  *   span the curator gives; noCount: no feature counts; ownNames: its maps go by their own names
  *   ("Garda Regions", not "Garda Areas, Garda Regions"); rowNames: the name some maps go by in
  *   place of the row's ("District Electoral Divisions/Wards, 1994"); undated: true when no map of the
  *   row has a date, or the maps that have none; noOrders: the maps whose boundary orders are not listed
+ *   credit: the curator's short credit, which a collapsed row shows in place of the one built from
+ *   its maps' providers (packages/core/src/credits.mjs shortRowCredit)
  */
 /**
  * @typedef {{
@@ -93,7 +95,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   bounds?: number[], features?: number, geometry?: string, description?: string, note?: string,
  *   orders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[], ordersSource?: unknown, licence?: string,
  *   download?: boolean, kind?: string, keywords?: string[], color?: string, parts?: Labelled[], years?: number[],
- *   counties?: Labelled[], unit?: string, noCount?: boolean, dateEffective?: string, dateEnd?: string
+ *   counties?: Labelled[], unit?: string, noCount?: boolean, dateEffective?: string, dateEnd?: string,
+ *   alternateDates?: { date: string, note?: string }[]
  * }} MapOut
  */
 /** @typedef {{ id: string, label: string, of?: string, version?: string, at?: import('./statistics.mjs').StatisticAt, measure?: number, rowName?: string }} Member */
@@ -104,7 +107,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, pick?: string, measures?: string[], formerly?: Record<string, number>
+ *   description?: string, about?: unknown, pick?: string, measures?: string[], formerly?: Record<string, number>, credit?: string
  * }} SeriesOut
  */
 /**
@@ -354,6 +357,8 @@ function addMap(id) {
   if (/-01-01$/.test(rec.date) && m.dateEffective === rec.date && m.date === rec.date) rec.dateEffective = rec.date;
   // A map of a span of years, such as a plan's or a survey's (maps.json `dateEnd`): "2022–2028".
   if (rec.date && m['dateEnd']) rec.dateEnd = String(m['dateEnd']);
+  // The map's other dates, filled in by hand in maps.json (checked by scripts/check/rules/catalogue.mjs).
+  if (m.alternateDates?.length) rec.alternateDates = m.alternateDates;
   if (m.dateKind === 'as-at' && m.dateNote) rec.dateNote = String(m.dateNote).slice(0, 300);
   const p = providers(m);
   if (p.length) rec.provider = p;
@@ -589,6 +594,8 @@ for (const s of source.series) {
     // A statistic's measures, in its order, and the measure each of its old rows' links opens on.
     ...(s.measures ? { measures: s.measures } : {}),
     ...(s.formerly ? { formerly: s.formerly } : {}),
+    // The curator's short credit for the collapsed row (credits.mjs shortRowCredit).
+    ...(typeof s.credit === 'string' && s.credit.trim() ? { credit: s.credit.trim() } : {}),
     arrangement: s.arrangement,
     kind: kindOf(s, recs),
     members,

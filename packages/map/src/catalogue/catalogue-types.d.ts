@@ -94,6 +94,8 @@ export interface CatalogueMapRec extends CatalogueMapRecord {
   color?: string;
   note?: string;
   dateNote?: string;
+  /** The other dates that belong to the map, filled in by hand (row-model.mjs alternateDatesText). */
+  alternateDates?: { date: string, note?: string }[];
   licence?: string;
   orders?: CatalogueOrder[];
   ordersSource?: string;
@@ -123,6 +125,8 @@ export interface CatalogueRow extends CatalogueSeries {
   scopes?: string[];
   /** A statistic's card in the quick picks: its name there. */
   pick?: string;
+  /** The curator's short credit, shown on the collapsed row (credits.mjs shortRowCredit). */
+  credit?: string;
   /** A statistic of several measures: their names, in its order. */
   measures?: string[];
   /** A statistic of several measures: each old row it joined, and the measure that row's links open on. */

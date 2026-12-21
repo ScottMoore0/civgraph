@@ -9,7 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalogueTrail, comparable, countEdition, datedList, detailHolders, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
+import { alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, isAlternateDate, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
 import { otherSubject } from '../../scripts/build/catalogue/records.mjs';
 
 /** @type {Record<string, any>} */
@@ -220,4 +220,13 @@ test('neighbours: the maps either side on the strip; none past either end or for
   assert.deepEqual(neighbours(list, 'c'), { prev: { id: 'b' }, next: null });
   assert.deepEqual(neighbours(list, 'z'), { prev: null, next: null });
   assert.deepEqual(neighbours([{ id: 'a' }], 'a'), { prev: null, next: null });
+});
+
+test("a map's alternate dates read in date order, each with its note; anything else is left out", () => {
+  assert.equal(alternateDatesText([{ date: '1920' }, { date: '1919-04-01', note: 'local elections' }]), '01 Apr 1919 (local elections); 1920');
+  assert.equal(alternateDatesText([{ date: 'April 1919' }, null, { date: '1919-13-40' }]), '');
+  assert.equal(alternateDatesText(undefined), '');
+  assert.ok(isAlternateDate({ date: '1919' }));
+  assert.ok(!isAlternateDate({ date: '1919', note: ' ' }));
+  assert.ok(!isAlternateDate('1919'));
 });

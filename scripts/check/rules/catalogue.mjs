@@ -36,6 +36,7 @@ import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
 import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs';
+import { isAlternateDate } from '@civgraph/map/catalogue/row-model.mjs';
 import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 
 /** @typedef {import('../../build/catalogue/records.mjs').CatalogueRecord} CatalogueRecord */
@@ -46,7 +47,7 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
  *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
- *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present']
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown
  * }} SourceSeries
  */
 /** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
@@ -211,6 +212,12 @@ if (unplaced > 25) fail(`… and ${unplaced - 25} more maps in no series`);
 const placedHidden = [...placed.keys()].filter((id) => mapById.get(id)?.hidden);
 if (placedHidden.length) fail(`${placedHidden.length} hidden maps are placed in the catalogue: ${placedHidden.slice(0, 8).join(', ')}`);
 
+// A map's other dates, typed in by hand: each a year or a day, with a note or none.
+for (const m of mapById.values()) {
+  const dates = /** @type {{ alternateDates?: unknown }} */ (m).alternateDates;
+  if (dates !== undefined && !(Array.isArray(dates) && dates.length && dates.every(isAlternateDate))) fail(`map ${m.id}: alternateDates must be a list of { date: YYYY or YYYY-MM-DD, note? }`);
+}
+
 // ---- the built output
 /** @type {Map<string, string>} */
 const slugs = new Map();
@@ -332,6 +339,7 @@ for (const s of source.series) {
   for (const [field, ids] of Object.entries({ current: s.current, undated: Array.isArray(s.undated) ? s.undated : [], noOrders: s.noOrders, rowNames: Object.keys(s.rowNames || {}) })) {
     for (const id of ids || []) if (!own.has(id)) fail(`series ${s.id} lists ${id} in ${field}, which is not one of its maps`);
   }
+  if (s.credit !== undefined && !(typeof s.credit === 'string' && s.credit.trim())) fail(`series ${s.id}: credit must be a non-empty string`);
   if (s.range && !(Number.isInteger(s.range[0]) && (s.range[1] === 'present' || (Number.isInteger(s.range[1]) && s.range[1] >= s.range[0])))) fail(`series ${s.id}: range must be a first year and a last year, or "present"`);
   for (const id of Object.keys(s.notes || {})) {
     if (!s.members.includes(id) && !(s.local || []).includes(id)) fail(`series ${s.id} has a note on ${id}, which is not one of its maps`);

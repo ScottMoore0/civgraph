@@ -14,8 +14,8 @@ import { scopeIcon } from './scope-icons.js';
 import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
-import { compactRowCreditLine, rowCreditLine } from '../../../core/src/credits.mjs';
-import { rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours } from './row-model.mjs';
+import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
+import { alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { setHidden } from '../state-helpers.mjs';
@@ -342,10 +342,11 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
   // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
-  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026).
+  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026). A row with a
+  // curator's short credit shows that while collapsed (credits.mjs shortRowCredit; owner, 21 Dec 2026).
   const first = /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
   const fullWho = single ? c.mapSummary(first.id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
-  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : compactRowCreditLine(s, { name: shortProvider, people: PEOPLE });
+  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : shortRowCredit(s, { name: shortProvider, people: PEOPLE });
   const second = [who, ...tally].filter(Boolean);
   // A shortened or long line, clamped to two lines while the row is closed, keeps its full text
   // for hovering; a row of one map has its summary on the title already.
@@ -644,6 +645,7 @@ function factsHtml(_c, _sel, r) {
   const rows = /** @type {Array<[string, string]>} */ ([
     // Days, months and years only, "as at" where the date is a snapshot's (Phelim Birch, 1 Dec 2026).
     r.date && ['Date', mapDate(r)],
+    r.alternateDates?.length && ['Alternate dates', alternateDatesText(r.alternateDates)],
     r.licence && ['Licence', r.licence],
     r.status && r.status !== 'ready' && ['Status', r.status === 'placeholder' ? 'To be added: listed, not yet drawn' : 'Incomplete'],
     r.note && ['Note', r.note],
