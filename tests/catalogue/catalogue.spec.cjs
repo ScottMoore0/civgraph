@@ -770,7 +770,7 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   expect(catalogue.maps['eds-1986'].date).toBe('1986-04-12');
   expect(catalogue.maps['fingal-polling-station-data'].years).toEqual([2011, 2016]);
   const g = catalogue.series.find((s) => s.id === 'language-and-gaeltacht-gaeltacht-areas');
-  expect(g.members.find((m) => m.id === 'tailte-gaeltacht-boundaries-generalised-20m').of).toBe('roi-gaeltacht-areas');
+  expect(g.members.find((m) => m.id === 'tailte-gaeltacht-boundaries-generalised-20m').of).toBe('tailte-gaeltacht-boundaries-ungeneralised'); // the full-detail map leads (owner's decision 5, 21 Dec 2026)
   // Every main map with other versions says how it differs: none is "<row> (main)".
   for (const s of catalogue.series) for (const m of s.members) if (s.members.some((v) => v.of === m.id)) expect(m.version, `${s.id} ${m.id}`).toBeTruthy();
   // Pre-partition Westminster maps are one all-island map each, with no parts.
@@ -1342,12 +1342,12 @@ test('N43 load-order colours, the legend\'s names in the loaded-layers panel, an
   expect(colours.map((c) => c.toLowerCase())).toEqual(palette.slice(0, 3).map((c) => c.toLowerCase()));
   // The panel names each layer as the legend does.
   const names = await page.locator('#activeLayersList .active-layer-item__name').allTextContents();
-  expect(names.sort()).toEqual(['Baronies', 'Civil Parishes', 'Counties, 1922'].sort());
+  expect(names.sort()).toEqual(['Baronies, Generalised 20m', 'Civil Parishes', 'Counties, 1922'].sort());
   // A reader's colour, kept with the layer's preferences; Reset brings back the load-order colour.
   await page.evaluate(() => document.getElementById('activeLayers')?.classList.remove('hidden'));
   await page.locator('#activeLayersList .opacity-toggle-btn[data-map-id="baronies-all-ireland"]').click();
   const input = page.locator('#activeLayersList .layer-colour-input[data-map-id="baronies-all-ireland"]');
-  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies');
+  await expect(input).toHaveAttribute('aria-label', 'Colour, Baronies, Generalised 20m');
   await input.evaluate((el) => { el.value = '#123456'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   await expect.poll(() => page.evaluate(() => window.mapController.getLayerColour('baronies-all-ireland'))).toBe('#123456');
   await page.locator('#activeLayersList .layer-colour-reset[data-map-id="baronies-all-ireland"]').click();

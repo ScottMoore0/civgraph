@@ -4122,28 +4122,36 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "tailte-gaeltacht-boundaries-ungeneralised",
     "roi-gaeltacht-areas",
     "tailte-gaeltacht-boundaries-generalised-20m",
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m"
    ],
    "variantOf": {
-    "tailte-gaeltacht-boundaries-generalised-20m": "roi-gaeltacht-areas"
+    "roi-gaeltacht-areas": "tailte-gaeltacht-boundaries-ungeneralised",
+    "tailte-gaeltacht-boundaries-generalised-20m": "tailte-gaeltacht-boundaries-ungeneralised",
+    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised"
    },
    "labels": {
+    "tailte-gaeltacht-boundaries-ungeneralised": "1982",
+    "roi-gaeltacht-areas": "CSO, Census 2011",
     "tailte-gaeltacht-boundaries-generalised-20m": "Generalised 20m",
-    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Language Planning Areas",
-    "roi-gaeltacht-areas": "1982"
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Language Planning Areas",
+    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Generalised 20m"
    },
    "kind": "Boundary",
    "unit": "Counties",
    "units": {
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Language Planning Areas",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Language Planning Areas"
    },
    "versionLabels": {
-    "roi-gaeltacht-areas": "Ungeneralised"
+    "tailte-gaeltacht-boundaries-ungeneralised": "Tailte Éireann Ungeneralised",
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Ungeneralised"
    },
    "current": [
-    "roi-gaeltacht-areas"
+    "tailte-gaeltacht-boundaries-ungeneralised"
    ],
    "ownNames": true
   },
@@ -5511,8 +5519,19 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "baronies-all-ireland-ungeneralised",
     "baronies-all-ireland"
-   ]
+   ],
+   "variantOf": {
+    "baronies-all-ireland": "baronies-all-ireland-ungeneralised"
+   },
+   "labels": {
+    "baronies-all-ireland": "Generalised 20m",
+    "baronies-all-ireland-ungeneralised": "Ireland"
+   },
+   "versionLabels": {
+    "baronies-all-ireland-ungeneralised": "Tailte Éireann Ungeneralised/OSM"
+   }
   },
   {
    "id": "place-and-street-names-place-names-gazetteer",
