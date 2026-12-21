@@ -18,13 +18,13 @@ test('the two planning maps carry their snapshot dates in maps.json', () => {
   const national = byId.get('roi-national-planning-applications');
   const roscommon = byId.get('oda-map-00115-planning-application-boundaries-roscommon');
   assert.deepEqual([national.date, national.dateKind], ['2026-04-20', 'as-at']);
-  assert.deepEqual([roscommon.date, roscommon.dateKind], ['2026-07-08', 'as-at']);
+  assert.deepEqual([roscommon.date, roscommon.dateKind], ['2026-12-20', 'as-at']);
   assert.match(national.dateNote, /ETL\) of 20 Apr 2026/);
-  assert.match(roscommon.dateNote, /downloaded 8 Jul 2026/);
-  // The live layer is the 8 Jul 2026 fetch, not the April download (owner, 13 Nov 2026).
+  assert.match(roscommon.dateNote, /downloaded 20 Dec 2026/);
+  // The live layer is the 20 Dec 2026 fetch, not the April download (owner, 13 Nov 2026).
   for (const path of ['render/metadata/maps-test.json', 'render/metadata/maps-test-index.json']) {
     const layer = JSON.parse(readFileSync(path, 'utf8')).layers.find((l) => l.id === 'oda-map-00115-planning-application-boundaries-roscommon-vector');
-    assert.equal(layer.date, '2026-07-08', path);
+    assert.equal(layer.date, '2026-12-20', path);
   }
 });
 
@@ -36,9 +36,9 @@ test('seven more live layers are dated as at their snapshot (owner, 13 Nov 2026,
   const byId = new Map(maps.map((m) => [m.id, m]));
   // The date of the data as fetched: the download, or the data's own date where it states one.
   const expected = {
-    'oda-map-00300-planning-application-points-roscommon': '2026-07-08',
+    'oda-map-00300-planning-application-points-roscommon': '2026-12-20',
     'oda-map-00303-westmeath-planning-applications': '2026-07-08',
-    'oda-map-00302-planning-register': '2026-07-08',
+    'oda-map-00302-planning-register': '2026-12-20',
     'oda-map-00221-eia-location-point': '2026-07-08',
     'dlr-public-ev-charging-points': '2026-04-26',
     'roads-pothole-enquiries': '2018-03-31',

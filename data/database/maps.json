@@ -4303,7 +4303,7 @@
       "category": "townlands",
       "featured": true,
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/townlands/Townlands_AllIreland.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/townlands/Townlands_AllIreland-2026-12-20.fgb"
       },
       "provider": [
         "Tailte Éireann",
@@ -33362,7 +33362,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-ammonia.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-ammonia-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -33546,7 +33546,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-dissolved-copper.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-dissolved-copper-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -33592,7 +33592,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-dissolved-zinc.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-dissolved-zinc-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -33684,7 +33684,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-conductivity.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-conductivity-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -33730,7 +33730,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-alkalinity.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-alkalinity-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -33776,7 +33776,7 @@
         "NIEA"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-soluble-phosphorus.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/water-quality/rwq-soluble-phosphorus-2026-12-20.fgb"
       },
       "style": {
         "color": "#888888",
@@ -35921,6 +35921,43 @@
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
     },
     {
+      "id": "glpr-2021-12",
+      "name": "December 2021",
+      "slug": "glpr-2021-12",
+      "category": "land-property",
+      "date": "2021-12",
+      "provider": [
+        "Land & Property Services"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/land-property/glpr-2021-12-2026-12-20.fgb"
+      },
+      "style": {
+        "color": "#7B68EE",
+        "weight": 2
+      },
+      "labelProperty": "ADDRESS",
+      "keywords": [
+        "GLPR",
+        "government land",
+        "property",
+        "public sector",
+        "asset",
+        "northern ireland",
+        "2021"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Government Land and Property Register",
+          "url": "https://admin.opendatani.gov.uk/dataset/government-land-and-property-assets",
+          "note": "OpenDataNI resource \"Government Land and Property Assets December 2021\" (4,228 parcels)."
+        }
+      ],
+      "licence": "Open Government Licence v3.0",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    },
+    {
       "id": "glpr-2021-03",
       "name": "March 2021",
       "slug": "glpr-2021-03",
@@ -36479,11 +36516,7 @@
         "Translink"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/transport-translink/translink-rail-stations.fgb",
-        "downloads": {
-          "geojson": "https://data.civgraph.net/data/maps/transport-translink/translink-rail-stations.geojson"
-        },
-        "geojson": "https://data.civgraph.net/data/maps/transport-translink/translink-rail-stations.geojson"
+        "fgb": "https://data.civgraph.net/data/maps/transport-translink/translink-rail-stations-2026-12-21.fgb"
       },
       "style": {
         "color": "#1565C0",
@@ -37662,11 +37695,7 @@
         "Dublin City Council"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/roi-dcc/dcc-dcc-public-bin-locations.fgb",
-        "downloads": {
-          "geojson": "https://data.civgraph.net/data/maps/roi-dcc/dcc-dcc-public-bin-locations.geojson"
-        },
-        "geojson": "https://data.civgraph.net/data/maps/roi-dcc/dcc-dcc-public-bin-locations.geojson"
+        "fgb": "https://data.civgraph.net/data/maps/roi-dcc/dcc-dcc-public-bin-locations-2026-12-20.fgb"
       },
       "style": {
         "color": "#FF6F00",
@@ -37691,7 +37720,8 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Bin_ID"
+      "labelProperty": "Bin_ID",
+      "date": "2026-05-01"
     },
     {
       "id": "dcc-dcc-public-cycle-parking-stands",
@@ -38197,11 +38227,7 @@
         "Dublin City Council"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/roi-dcc/dcc-enterprise-centres.fgb",
-        "downloads": {
-          "geojson": "https://data.civgraph.net/data/maps/roi-dcc/dcc-enterprise-centres.geojson"
-        },
-        "geojson": "https://data.civgraph.net/data/maps/roi-dcc/dcc-enterprise-centres.geojson"
+        "fgb": "https://data.civgraph.net/data/maps/roi-dcc/dcc-enterprise-centres-2026-12-20.fgb"
       },
       "style": {
         "color": "#FF6F00",
@@ -38224,7 +38250,8 @@
           "url": "https://data.gov.ie/"
         }
       ],
-      "labelProperty": "Enterprise Hubs"
+      "labelProperty": "Enterprise Hubs",
+      "date": "2026-09-09"
     },
     {
       "id": "dcc-fire-stations",
@@ -50006,7 +50033,7 @@
         "Office of Public Works"
       ],
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/flood/community-scale-flood-model-nodes-current-scenario.fgb"
+        "fgb": "https://data.civgraph.net/data/maps/flood/community-scale-flood-model-nodes-current-scenario-2026-12-20.fgb"
       },
       "style": {
         "color": "#1F6FB2",
@@ -50042,7 +50069,8 @@
           "url": "https://data.gov.ie/dataset/community-scale-flood-model-nodes-current-scenario",
           "note": "CC BY 4.0"
         }
-      ]
+      ],
+      "date": "2026-12-08"
     },
     {
       "id": "river-and-lake-monitoring-points-2024",
@@ -50631,7 +50659,8 @@
       "licence": "CC0 1.0",
       "attribution": "Released under a Creative Commons CC0 1.0 Public Domain Dedication.",
       "files": {
-        "source": "https://data.gov.ie/dataset/dail-constituencies-2013-sdcc2"
+        "source": "https://data.gov.ie/dataset/dail-constituencies-2013-sdcc2",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00101-dail-constituencies-2013-sdcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50666,7 +50695,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/boundaries"
+        "source": "https://data.gov.ie/dataset/boundaries",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00093-boundaries-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50688,9 +50718,9 @@
       "name": "Planning Application Boundaries (Roscommon)",
       "slug": "oda-map-00115-planning-application-boundaries-roscommon",
       "category": "Boundaries",
-      "date": "2026-07-08",
+      "date": "2026-12-20",
       "dateKind": "as-at",
-      "dateNote": "downloaded 8 Jul 2026, with applications received up to 17 Jun 2026",
+      "dateNote": "downloaded 20 Dec 2026, with applications received up to 13 Dec 2026",
       "provider": [
         "Roscommon County Council"
       ],
@@ -50699,7 +50729,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/planning-application-boundaries-roscommon"
+        "source": "https://data.gov.ie/dataset/planning-application-boundaries-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00115-planning-application-boundaries-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50788,7 +50819,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-stations-for-general-election-2024_fcc"
+        "source": "https://data.gov.ie/dataset/polling-stations-for-general-election-2024_fcc",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00120-polling-stations-for-general-election-2024-fcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50817,7 +50849,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-stations-presidential-election-2025_fcc"
+        "source": "https://data.gov.ie/dataset/polling-stations-presidential-election-2025_fcc",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00121-polling-stations-presidential-election-2025-fcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50846,7 +50879,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/settlement-boundaries-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/settlement-boundaries-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00125-settlement-boundaries-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50877,7 +50911,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/electoral-areas-roscommon"
+        "source": "https://data.gov.ie/dataset/electoral-areas-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00140-electoral-areas-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50917,7 +50952,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/co-wicklow-polling-districts"
+        "source": "https://data.gov.ie/dataset/co-wicklow-polling-districts",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00150-co-wicklow-polling-districts-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50948,7 +50984,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/galway-county-council-polling-stations1"
+        "source": "https://data.gov.ie/dataset/galway-county-council-polling-stations1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00152-galway-county-council-polling-stations-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -50977,7 +51014,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/local-election-areas1"
+        "source": "https://data.gov.ie/dataset/local-election-areas1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00153-local-election-areas-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51068,7 +51106,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-districts-roscommon"
+        "source": "https://data.gov.ie/dataset/polling-districts-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00156-polling-districts-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51098,7 +51137,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-districts-2019-sdcc1"
+        "source": "https://data.gov.ie/dataset/polling-districts-2019-sdcc1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00157-polling-districts-2019-sdcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51128,7 +51168,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-station-locations-2024-sdcc2"
+        "source": "https://data.gov.ie/dataset/polling-station-locations-2024-sdcc2",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00158-polling-station-locations-2024-sdcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51158,7 +51199,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/polling-stations-roscommon"
+        "source": "https://data.gov.ie/dataset/polling-stations-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00159-polling-stations-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51187,7 +51229,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/4dublin_pipeline_all"
+        "source": "https://data.gov.ie/dataset/4dublin_pipeline_all",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00205-4dublin-pipeline-all-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51201,7 +51244,8 @@
           "note": "CC BY 4.0"
         }
       ],
-      "labelProperty": "Tier"
+      "labelProperty": "Tier",
+      "date": "2026-08-24"
     },
     {
       "id": "oda-map-00221-eia-location-point",
@@ -51219,7 +51263,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/eia_location_point"
+        "source": "https://data.gov.ie/dataset/eia_location_point",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00221-eia-location-point-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51248,7 +51293,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/gzt-current-plan1"
+        "source": "https://data.gov.ie/dataset/gzt-current-plan1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00224-gzt-current-plan-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51262,16 +51308,17 @@
           "note": "CC BY 4.0"
         }
       ],
-      "labelProperty": "ZONE_DESC"
+      "labelProperty": "ZONE_DESC",
+      "date": "2026-10-22"
     },
     {
       "id": "oda-map-00300-planning-application-points-roscommon",
       "name": "Planning Application Points (Roscommon)",
       "slug": "oda-map-00300-planning-application-points-roscommon",
       "category": "Points of Interest",
-      "date": "2026-07-08",
+      "date": "2026-12-20",
       "dateKind": "as-at",
-      "dateNote": "downloaded 8 Jul 2026 (Roscommon County Council open data, linked from data.gov.ie)",
+      "dateNote": "downloaded 20 Dec 2026 (Roscommon County Council open data, linked from data.gov.ie)",
       "provider": [
         "Roscommon County Council"
       ],
@@ -51280,7 +51327,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/planning-application-points-roscommon"
+        "source": "https://data.gov.ie/dataset/planning-application-points-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00300-planning-application-points-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51301,9 +51349,9 @@
       "name": "Planning Register",
       "slug": "oda-map-00302-planning-register",
       "category": "Boundaries",
-      "date": "2026-07-08",
+      "date": "2026-12-20",
       "dateKind": "as-at",
-      "dateNote": "downloaded 8 Jul 2026 (South Dublin County Council open data, linked from data.gov.ie)",
+      "dateNote": "downloaded 20 Dec 2026 (South Dublin County Council open data, linked from data.gov.ie)",
       "provider": [
         "South Dublin County Council"
       ],
@@ -51312,7 +51360,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/planning_register"
+        "source": "https://data.gov.ie/dataset/planning_register",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00302-planning-register-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51344,7 +51393,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/westmeath-planning-applications"
+        "source": "https://data.gov.ie/dataset/westmeath-planning-applications",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00303-westmeath-planning-applications-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51402,7 +51452,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/galway_city_electoral_divisions"
+        "source": "https://data.gov.ie/dataset/galway_city_electoral_divisions",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00343-galway-city-electoral-divisions-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51432,7 +51483,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/galway-city-polling-districts-opendata3"
+        "source": "https://data.gov.ie/dataset/galway-city-polling-districts-opendata3",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00358-galway-city-polling-districts-opendata-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51462,7 +51514,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/angling-stands-roscommon"
+        "source": "https://data.gov.ie/dataset/angling-stands-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00370-angling-stands-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51492,7 +51545,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/architectural-conservation-areas-roscommon-cdp-2014-2020-expired1"
+        "source": "https://data.gov.ie/dataset/architectural-conservation-areas-roscommon-cdp-2014-2020-expired1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51523,7 +51577,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/architectural-conservation-areas-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/architectural-conservation-areas-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00377-architectural-conservation-areas-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51554,7 +51609,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/areas-suitable-for-windfarm-development-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/areas-suitable-for-windfarm-development-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00383-areas-suitable-for-windfarm-development-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51585,7 +51641,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/areas-under-urban-influence-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/areas-under-urban-influence-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00384-areas-under-urban-influence-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51616,7 +51673,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/arts-facilities-roscommon"
+        "source": "https://data.gov.ie/dataset/arts-facilities-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00387-arts-facilities-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51645,7 +51703,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/average-wind-speeds-roscommon-cdp-2014-2020-expired1"
+        "source": "https://data.gov.ie/dataset/average-wind-speeds-roscommon-cdp-2014-2020-expired1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00394-average-wind-speeds-roscommon-cdp-2014-2020-expired-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51675,7 +51734,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/ballaghaderreen-lap-2012-2018-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/ballaghaderreen-lap-2012-2018-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00398-ballaghaderreen-lap-2012-2018-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51706,7 +51766,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/ballaghaderreen-lap-2017-2023-expired-roscommon1"
+        "source": "https://data.gov.ie/dataset/ballaghaderreen-lap-2017-2023-expired-roscommon1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00399-ballaghaderreen-lap-2017-2023-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51737,7 +51798,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/bicycle-warning-signs_fcc"
+        "source": "https://data.gov.ie/dataset/bicycle-warning-signs_fcc",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00415-bicycle-warning-signs-fcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51766,7 +51828,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/boyle-lap-2012-2018-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/boyle-lap-2012-2018-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00421-boyle-lap-2012-2018-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51797,7 +51860,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/boyle-lap-2015-2021-roscommon"
+        "source": "https://data.gov.ie/dataset/boyle-lap-2015-2021-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00422-boyle-lap-2015-2021-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51828,7 +51892,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/car-parking-locations-roscommon"
+        "source": "https://data.gov.ie/dataset/car-parking-locations-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00438-car-parking-locations-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51858,7 +51923,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/castlerea-lap-2012-2018-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/castlerea-lap-2012-2018-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00439-castlerea-lap-2012-2018-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51889,7 +51955,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/castlerea-lap-2016-2022-expired-roscommon1"
+        "source": "https://data.gov.ie/dataset/castlerea-lap-2016-2022-expired-roscommon1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00440-castlerea-lap-2016-2022-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51950,7 +52017,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/civic-amenity-sites-roscommon"
+        "source": "https://data.gov.ie/dataset/civic-amenity-sites-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00454-civic-amenity-sites-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -51980,7 +52048,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/cootehall-lap-2009-2015-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/cootehall-lap-2009-2015-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00469-cootehall-lap-2009-2015-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52011,7 +52080,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/core-retail-areas-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/core-retail-areas-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00471-core-retail-areas-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52042,7 +52112,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/cortober-lap-2014-2020-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/cortober-lap-2014-2020-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00472-cortober-lap-2014-2020-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52073,7 +52144,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/county-council-offices-roscommon"
+        "source": "https://data.gov.ie/dataset/county-council-offices-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00475-county-council-offices-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52103,7 +52175,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/cycleways-sdcc4"
+        "source": "https://data.gov.ie/dataset/cycleways-sdcc4",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00497-cycleways-sdcc-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52133,7 +52206,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/elphin-lap-2014-2020-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/elphin-lap-2014-2020-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00553-elphin-lap-2014-2020-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52164,7 +52238,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/fossit-3-town1"
+        "source": "https://data.gov.ie/dataset/fossit-3-town1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00571-fossit-3-town-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52193,7 +52268,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/geological-sites-audit-2012-roscommon"
+        "source": "https://data.gov.ie/dataset/geological-sites-audit-2012-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00583-geological-sites-audit-2012-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52222,7 +52298,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/hedgerows"
+        "source": "https://data.gov.ie/dataset/hedgerows",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00589-hedgerows-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52252,7 +52329,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/hodson-bay-lap-2014-2020-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/hodson-bay-lap-2014-2020-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00591-hodson-bay-lap-2014-2020-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52283,7 +52361,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/land-use-zoning-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/land-use-zoning-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00610-land-use-zoning-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52342,7 +52421,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/landscape-character-areas-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/landscape-character-areas-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00613-landscape-character-areas-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52371,7 +52451,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/landscape-character-types-roscommon-cdp-2014-2020-expired1"
+        "source": "https://data.gov.ie/dataset/landscape-character-types-roscommon-cdp-2014-2020-expired1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52400,7 +52481,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/libraries-roscommon"
+        "source": "https://data.gov.ie/dataset/libraries-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00620-libraries-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52430,7 +52512,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/locations"
+        "source": "https://data.gov.ie/dataset/locations",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00625-locations-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52460,7 +52543,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/lough-key-lap-2015-2021-expired-roscommon1"
+        "source": "https://data.gov.ie/dataset/lough-key-lap-2015-2021-expired-roscommon1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00627-lough-key-lap-2015-2021-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52491,7 +52575,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/monksland-bellanamullia-lap-2010-2016-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/monksland-bellanamullia-lap-2010-2016-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00634-monksland-bellanamullia-lap-2010-2016-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52522,7 +52607,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/monksland-bellanamullia-lap-2016-2022-roscommon"
+        "source": "https://data.gov.ie/dataset/monksland-bellanamullia-lap-2016-2022-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00635-monksland-bellanamullia-lap-2016-2022-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52553,7 +52639,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/municipal-district"
+        "source": "https://data.gov.ie/dataset/municipal-district",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00639-municipal-district-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52593,7 +52680,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/operational-areas-roscommon"
+        "source": "https://data.gov.ie/dataset/operational-areas-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00647-operational-areas-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52622,7 +52710,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/other-community-facilities"
+        "source": "https://data.gov.ie/dataset/other-community-facilities",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00649-other-community-facilities-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52652,7 +52741,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/playgrounds-roscommon"
+        "source": "https://data.gov.ie/dataset/playgrounds-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00661-playgrounds-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52682,7 +52772,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/public-moorings-and-piers-roscommon"
+        "source": "https://data.gov.ie/dataset/public-moorings-and-piers-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00687-public-moorings-and-piers-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52712,7 +52803,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/public-slipways-roscommon"
+        "source": "https://data.gov.ie/dataset/public-slipways-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00689-public-slipways-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52742,7 +52834,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/record-of-protected-structures-roscommon-cdp-2014-2020-expired1"
+        "source": "https://data.gov.ie/dataset/record-of-protected-structures-roscommon-cdp-2014-2020-expired1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00694-record-of-protected-structures-roscommon-cdp-2014-2020-expired-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52773,7 +52866,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/record-of-protected-structures-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/record-of-protected-structures-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00695-record-of-protected-structures-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52804,7 +52898,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/recycle-bring-banks-roscommon"
+        "source": "https://data.gov.ie/dataset/recycle-bring-banks-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00698-recycle-bring-banks-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52834,7 +52929,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/roosky-lap-2009-2015-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/roosky-lap-2009-2015-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00704-roosky-lap-2009-2015-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52865,7 +52961,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/roscommon-community-parks"
+        "source": "https://data.gov.ie/dataset/roscommon-community-parks",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00705-roscommon-community-parks-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52895,7 +52992,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/roscommon-lap-2008-2014-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/roscommon-lap-2008-2014-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00707-roscommon-lap-2008-2014-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52926,7 +53024,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/roscommon-lap-2014-2020-expired-roscommon"
+        "source": "https://data.gov.ie/dataset/roscommon-lap-2014-2020-expired-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00708-roscommon-lap-2014-2020-expired-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52957,7 +53056,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/roscommon-public-parks"
+        "source": "https://data.gov.ie/dataset/roscommon-public-parks",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00709-roscommon-public-parks-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -52987,7 +53087,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/scenic-routes-roscommon-cdp-2014-20201"
+        "source": "https://data.gov.ie/dataset/scenic-routes-roscommon-cdp-2014-20201",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00732-scenic-routes-roscommon-cdp-2014-2020-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53018,7 +53119,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/scenic-routes-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/scenic-routes-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00733-scenic-routes-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53049,7 +53151,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/scenic-views-roscommon-cdp-2014-20201"
+        "source": "https://data.gov.ie/dataset/scenic-views-roscommon-cdp-2014-20201",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00734-scenic-views-roscommon-cdp-2014-2020-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53080,7 +53183,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/scenic-views-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/scenic-views-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00735-scenic-views-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53111,7 +53215,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/scenic-views-extents-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/scenic-views-extents-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00736-scenic-views-extents-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53142,7 +53247,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/settlement-flood-zones-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/settlement-flood-zones-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00741-settlement-flood-zones-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53171,7 +53277,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/sports-facilities-roscommon"
+        "source": "https://data.gov.ie/dataset/sports-facilities-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00755-sports-facilities-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53201,7 +53308,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/thatch-building-survey-roscommon"
+        "source": "https://data.gov.ie/dataset/thatch-building-survey-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00786-thatch-building-survey-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53231,7 +53339,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/tourism-attractions-roscommon"
+        "source": "https://data.gov.ie/dataset/tourism-attractions-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00791-tourism-attractions-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53260,7 +53369,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/town-core-residential-opportunity-sites-roscommon-cdp-2022-20281"
+        "source": "https://data.gov.ie/dataset/town-core-residential-opportunity-sites-roscommon-cdp-2022-20281",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00792-town-core-residential-opportunity-sites-roscommon-cdp-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53291,7 +53401,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/treelines1"
+        "source": "https://data.gov.ie/dataset/treelines1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00808-treelines-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53320,7 +53431,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/water-district-areas-roscommon"
+        "source": "https://data.gov.ie/dataset/water-district-areas-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00822-water-district-areas-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53349,7 +53461,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/westmeath-county-council-libraries"
+        "source": "https://data.gov.ie/dataset/westmeath-county-council-libraries",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00829-westmeath-county-council-libraries-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53378,7 +53491,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/wildlife-corridors1"
+        "source": "https://data.gov.ie/dataset/wildlife-corridors1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00859-wildlife-corridors-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53408,7 +53522,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/wind-energy-development-potential-roscommon-cdp-2014-2020-expired1"
+        "source": "https://data.gov.ie/dataset/wind-energy-development-potential-roscommon-cdp-2014-2020-expired1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00860-wind-energy-development-potential-roscommon-cdp-2014-2020-expire-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53439,7 +53554,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/winter-service-plan-routes-roscommon"
+        "source": "https://data.gov.ie/dataset/winter-service-plan-routes-roscommon",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-00862-winter-service-plan-routes-roscommon-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53525,7 +53641,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/architectural-conservation-areas1"
+        "source": "https://data.gov.ie/dataset/architectural-conservation-areas1",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-01042-architectural-conservation-areas-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -53556,7 +53673,8 @@
       "licence": "CC BY 4.0",
       "attribution": "Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
       "files": {
-        "source": "https://data.gov.ie/dataset/cork-city-council-zoning-2022-development"
+        "source": "https://data.gov.ie/dataset/cork-city-council-zoning-2022-development",
+        "fgb": "https://data.civgraph.net/data/maps/open-data-ireland/oda-map-01068-cork-city-zoning-development-plan-2022-2028-2026-12-20.fgb"
       },
       "keywords": [
         "open-data",
@@ -57432,7 +57550,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/ROI_Local_Authorities_1915_2026-08-16.fgb?v=abc360d66f4dec0a2405b311920e7e72"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Administrative_Counties_1915.fgb"
       },
       "style": {
         "color": "#4A148C",
@@ -57464,7 +57582,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/ROI_Local_Authorities_1920-06-19_2026-08-16.fgb?v=777e5687834655f391e9e7c391b5c574"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Administrative_Counties_1920-06-19.fgb"
       },
       "style": {
         "color": "#4A148C",
@@ -57496,7 +57614,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/ROI_Local_Authorities_1920-06-25_2026-08-16.fgb?v=a6d41694167bd1473db1743c54d51f99"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Administrative_Counties_1920-06-25.fgb"
       },
       "style": {
         "color": "#4A148C",
@@ -57528,7 +57646,7 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "files": {
-        "fgb": "https://data.civgraph.net/data/maps/local-government/ROI_Local_Authorities_1920-10-04_2026-08-16.fgb?v=d06bac802dab8c945b413c9928a92b04"
+        "fgb": "https://data.civgraph.net/data/maps/local-government/Administrative_Counties_1920-10-04.fgb"
       },
       "style": {
         "color": "#4A148C",

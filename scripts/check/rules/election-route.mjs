@@ -326,7 +326,7 @@ function assertCatalogueMetadata() {
   // ADDRESS in every release that carries it (2021-03 onward); the catalogue had 'Address'
   // for 2022/2023, which names no field, and the render records labelled every release by
   // OWNER. 2020-03 has no address field at all, so it keeps OWNER.
-  const glprLabelFields = { 'glpr-2020-03': 'OWNER', 'glpr-2021-03': 'ADDRESS', 'glpr-2021-08': 'ADDRESS', 'glpr-2021-09': 'ADDRESS', 'glpr-2022-04': 'ADDRESS', 'glpr-2023-04': 'ADDRESS' };
+  const glprLabelFields = { 'glpr-2020-03': 'OWNER', 'glpr-2021-03': 'ADDRESS', 'glpr-2021-08': 'ADDRESS', 'glpr-2021-09': 'ADDRESS', 'glpr-2021-12': 'ADDRESS', 'glpr-2022-04': 'ADDRESS', 'glpr-2023-04': 'ADDRESS' };
   for (const [id, field] of Object.entries(glprLabelFields)) {
     const renderLayer = (testMetadata.layers || []).find((item) => item.id === `${id}-vector`);
     assert(findMap(id)?.labelProperty === field && renderLayer?.labelProperty === field, `${id} must label GLPR features by ${field} in the catalogue and the render record`);

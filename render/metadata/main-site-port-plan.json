@@ -56625,6 +56625,64 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "glpr-2021-12",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "December 2021",
+      "category": "Government Land and Property Register",
+      "categoryId": "land-property",
+      "group": "Public Services",
+      "date": "2021-12",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Land & Property Services"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Land & Property Services"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "glpr-2021-12-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.0601271,
+          -8.095533
+        ],
+        [
+          55.2047499,
+          -5.6583988
+        ]
+      ],
+      "style": {
+        "color": "#7B68EE",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/land-property/glpr-2021-12.fgb"
+        },
+        {
+          "kind": "geojson",
+          "file": "https://data.civgraph.net/data/maps/land-property/glpr-2021-12.geojson"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Government Land and Property Register",
+          "url": "https://admin.opendatani.gov.uk/dataset/government-land-and-property-assets"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "glpr-2021-03",
       "cloneOf": null,
       "parentId": null,
