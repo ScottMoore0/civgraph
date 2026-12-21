@@ -175,14 +175,16 @@ export function tieLabelHtml(parties, escape) {
  */
 export function stripePatternSvg(id, colours, stripe = 4) {
   const width = stripe * colours.length;
-  const bands = colours.map((c, i) => `<rect x="${i * stripe}" y="0" width="${stripe}" height="${width}" style="fill:${c};stroke:none;"/>`).join('');
+  // A clear band is left out: SVG readers differ on a fill with an alpha.
+  const bands = colours.map((c, i) => (rgbaOf(c)[3] === 0 ? '' : `<rect x="${i * stripe}" y="0" width="${stripe}" height="${width}" style="fill:${c};stroke:none;"/>`)).join('');
   return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${width}" height="${width}" patternTransform="rotate(45)">${bands}</pattern>`;
 }
 
 // ------------------------------------------------------------------ stripes
 
-/** The bytes of a hex colour ("#abc", "#aabbcc", "#aabbccdd"). @param {string} hex @returns {[number, number, number, number]} */
+/** The bytes of a hex colour ("#abc", "#aabbcc", "#aabbccdd"), or of 'transparent'. @param {string} hex @returns {[number, number, number, number]} */
 export function rgbaOf(hex) {
+  if (hex === 'transparent') return [0, 0, 0, 0];
   let h = String(hex).replace('#', '');
   if (h.length === 3 || h.length === 4) h = [...h].map((x) => x + x).join('');
   const n = (/** @type {number} */ i) => parseInt(h.slice(i, i + 2), 16);

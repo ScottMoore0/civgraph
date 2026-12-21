@@ -9,5 +9,6 @@
 /** @type {Readonly<Record<string, string>>} */
 export const MODE_HINTS = Object.freeze({
   winner: 'The party with the most seats; ties are striped. In a one-seat contest, the party of the candidate elected.',
+  topVotes: 'The party with the most votes, all its candidates\' votes added up; under STV, first-preference votes. Ties are striped.',
   leadingParty: 'The party with the most votes; under STV, first-preference votes.',
 });

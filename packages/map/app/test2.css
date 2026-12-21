@@ -4364,6 +4364,48 @@ body.test2-party-strip-open {
   white-space: nowrap;
 }
 
+/* The switch between the two party colourings (owner, 20 Dec 2026): one control of two buttons, at
+   the strip's start, so the chips scroll and it does not. */
+.test2-party-strip__colouring {
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.test2-party-strip__colouring button {
+  padding: 0 8px;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 1px);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.test2-party-strip__colouring-short {
+  display: none;
+}
+
+.test2-party-strip__colouring button:hover {
+  background: var(--surface-sunken);
+}
+
+.test2-party-strip__colouring button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.test2-party-strip__colouring button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .test2-party-strip__dots {
   display: inline-flex;
   gap: 2px;
@@ -4577,7 +4619,17 @@ body.test2-party-strip-open {
   /* The chips need the width: the heading's words stay as the list's name (aria-labelledby reads
      hidden text), the download keeps its icon. */
   .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden),
-  .test2-party-strip__export-text {
+  .test2-party-strip__export-text,
+  .test2-party-strip__colouring-long {
+    display: none;
+  }
+
+  .test2-party-strip__colouring-short {
+    display: inline;
+  }
+
+  /* With the switch beside them the chips are short of room, so the heading's dots give way. */
+  .test2-party-strip__colouring ~ .test2-party-strip__heading .test2-party-strip__dots {
     display: none;
   }
 }
