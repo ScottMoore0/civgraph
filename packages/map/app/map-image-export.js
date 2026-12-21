@@ -36,7 +36,9 @@ import { creditLine, mergedDerivedFromLines } from '../../core/src/credits.mjs';
 import { imageLicence, LICENCE_PAGE_URL } from '../../core/src/licence-rights.mjs';
 import { EXPORT_COLOURS } from '../src/views/colours.mjs';
 import { MODE_HINTS } from '../src/views/mode-hints.mjs';
-import { TIE_WORDS, stripePatternSvg } from '../../core/src/seat-ties.mjs';
+import { stripePatternSvg } from '../../core/src/seat-ties.mjs';
+import { PARTY_MODES, modeParty, voteLeadOf } from '../src/election/palette.mjs';
+import { STRIPE_WORDS, UNOPPOSED_NOTE } from '../src/election/tie-stripes.mjs';
 import { createState } from '../src/state-helpers.mjs';
 import { CONTEXT_OUTLINE_LOAD } from '../src/app/export-context-state.mjs';
 
@@ -56,8 +58,6 @@ export const WIKI_STYLE = Object.freeze({
 /** More features than this in view and the export stops and asks the reader to zoom in. */
 export const MAX_FEATURES = 6000;
 
-/** The key's one stripes row for ties (core seat-ties.mjs TIE_WORDS, keyed in elections.txt). */
-const TIE_KEY_WORDS = Object.freeze({ shared: TIE_WORDS.keyShared, tie: TIE_WORDS.keyTies });
 const TARGET_WIDTH = 800;
 const CONTEXT_LAND_URL = '/assets/map/context-land.json';
 const CONTEXT_LOUGHS_URL = '/assets/map/context-loughs.json';
@@ -602,7 +602,7 @@ export function electionColouring(app, mapIds) {
   if (!styleMapId || !mapIds.some((id) => id === styleMapId || backing.has(id))) return null;
   const bundle = em.activeBundle;
   const mode = em.activeMode || 'winner';
-  const partyMode = mode === 'winner' || mode === 'leadingParty';
+  const partyMode = PARTY_MODES.includes(mode);
   const results = em.resultsByLayer?.get(styleMapId)
     // A bundle without one of these ids finds nothing by it.
     || em.resultsByLayer?.get(/** @type {string} */ (bundle.layerId))
@@ -611,9 +611,12 @@ export function electionColouring(app, mapIds) {
   const tally = new Map();
   // Ties for most seats in stripes, as the map draws them (owner, 13 Dec 2026): by contest name,
   // each tie's stripes one <pattern>; the key gives one generic stripes row, as the map's does.
-  const ties = mode === 'winner' ? em.tieStripes?.('winner') : null;
+  // The Most votes mode's stripes too: ties for votes, and areas whose votes are missing.
+  const ties = mode === 'winner' || mode === 'topVotes' ? em.tieStripes?.(mode) : null;
   /** @type {Map<string, { colours: string[], kind: string }>} */
   const tiedByName = new Map((ties?.tied || []).map((t) => [String(t.result.constituency || ''), { colours: t.colours, kind: t.lead.kind }]));
+  // Areas returned unopposed, coloured by seats in the Most votes mode: a line of the key.
+  let unopposed = 0;
   /** @type {Map<string, string>} the stripes' pattern ids by their colours */
   const patterns = new Map();
   const patternFor = (/** @type {string[]} */ colours) => {
@@ -625,7 +628,7 @@ export function electionColouring(app, mapIds) {
     styleMapId,
     title: bundle.displayTitle || em.activeEntry.displayTitle || `${bundle.body || 'Election'} ${bundle.date || ''}`.trim(),
     date: bundle.date || '',
-    modeLabel: partyMode ? (mode === 'winner' ? 'winning party' : 'leading party') : mode,
+    modeLabel: partyMode ? (mode === 'winner' ? 'winning party' : mode === 'topVotes' ? 'party with the most votes' : 'leading party') : mode,
     /** @param {Record<string, unknown>} properties @param {string} name */
     colourFor(properties, name) {
       let result = null;
@@ -638,13 +641,14 @@ export function electionColouring(app, mapIds) {
       const tie = tiedByName.get(String(/** @type {{ constituency?: unknown }} */ (result).constituency || ''));
       if (tie) {
         const pattern = patternFor(tie.colours);
-        const words = tie.kind === 'shared' ? TIE_KEY_WORDS.shared : TIE_KEY_WORDS.tie;
+        const words = String(STRIPE_WORDS[tie.kind] || STRIPE_WORDS['tie']);
         if (!tally.has(words)) tally.set(words, { party: words, colour: `url(#${pattern})`, pattern, count: 0 });
         /** @type {LegendItem} */ (tally.get(words)).count += 1;
         return { colour: `url(#${pattern})`, party: '', matched: true };
       }
+      if (mode === 'topVotes' && voteLeadOf(result).kind === 'unopposed') unopposed += 1;
       const colour = em.colourForMode(mode, result) || WIKI_STYLE.electionUnmatched;
-      const party = partyMode ? (mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty) || '' : '';
+      const party = partyMode ? modeParty(mode, result) : '';
       if (party) {
         const key = `${party}|${colour}`;
         if (!tally.has(key)) tally.set(key, { party, colour, count: 0 });
@@ -652,7 +656,8 @@ export function electionColouring(app, mapIds) {
       }
       return { colour, party, matched: true };
     },
-    legend: () => [...tally.values()].sort((a, b) => Number(Boolean(a.pattern)) - Number(Boolean(b.pattern)) || b.count - a.count || a.party.localeCompare(b.party)),
+    legend: () => [...[...tally.values()].sort((a, b) => Number(Boolean(a.pattern)) - Number(Boolean(b.pattern)) || b.count - a.count || a.party.localeCompare(b.party)),
+      ...(unopposed ? [{ party: UNOPPOSED_NOTE, colour: 'none', count: unopposed }] : [])],
     // The <pattern>s of the ties drawn, for the SVG's <defs>.
     patternDefs: () => [...patterns].map(([key, id]) => stripePatternSvg(id, key.split('|'))).join(''),
     hint: MODE_HINTS[mode] || ''

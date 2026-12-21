@@ -203,6 +203,7 @@ export interface ElectionsView extends Unbound<Pick<ElectionManager,
   | 'isElectionLoaded'
   | 'lastSeatCircleRenderMs'
   | 'legendModel'
+  | 'setStylingMode'
   | 'partyStripModel'
   | 'load'
   | 'loadBundle'

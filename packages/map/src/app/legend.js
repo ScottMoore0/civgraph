@@ -100,6 +100,9 @@ export class LegendMethods {
     // The same markup again changes nothing (updateMapLegend runs on every layer change).
     if (strip.dataset['html'] !== html) {
       const scroll = strip.querySelector('.test2-party-strip__list')?.scrollLeft || 0;
+      // The switch's button that was pressed keeps the focus in the new markup.
+      const active = /** @type {HTMLElement | null} */ (document.activeElement);
+      const focused = active && strip.contains(active) ? active.dataset['electionColouring'] : '';
       strip.innerHTML = html;
       strip.dataset['html'] = html;
       const list = strip.querySelector('.test2-party-strip__list');
@@ -110,6 +113,11 @@ export class LegendMethods {
       bindStripScroll(strip, this.partyStripScroll.signal);
       const key = /** @type {HTMLElement | null} */ (strip.querySelector('[data-election-notes]'));
       key?.addEventListener('click', () => { if (model) stripPopUp('electionPartyStrip', electionNotesHtml(model), 'Map key', key); });
+      /** @type {NodeListOf<HTMLElement>} */ (strip.querySelectorAll('[data-election-colouring]')).forEach((button) => {
+        const mode = String(button.dataset['electionColouring']);
+        button.addEventListener('click', () => this.elections?.setStylingMode(mode));
+        if (mode === focused) button.focus({ preventScroll: true });
+      });
       this.bindMapImageExport(strip);
     }
     document.body.classList.add('test2-party-strip-open');

@@ -7,7 +7,8 @@
  */
 import { withMethods } from './manager-this.mjs';
 import { buildCouncilSummary } from './results-model.mjs';
-import { MODE_LABELS } from './palette.mjs';
+import { MODE_LABELS, PARTY_MODES, modeParty, voteLeadOf } from './palette.mjs';
+import { offeredModes } from './panel-model.mjs';
 import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
 import { numericColour as sharedNumericColour } from '../views/election-renderer.mjs';
 import { siteNumber } from '../../../core/src/format.js';
@@ -15,7 +16,7 @@ import { partyStripGroup, stripChipColour } from '../views/party-strip-view.mjs'
 import { buildPartySummary, NO_LABEL } from '../../../core/src/election-domain.mjs';
 import { normalizeName } from './result-match.mjs';
 import { escapeHtml } from './pane-format.mjs';
-import { tieKeyNotes } from './tie-stripes.mjs';
+import { UNOPPOSED_NOTE, tieKeyNotes } from './tie-stripes.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../../app/election-manager.js').BundleResult} BundleResult */
@@ -54,25 +55,27 @@ export class LegendMethods {
     const district = this.isLocalGovernmentElection() && this.activeLocalMode === 'district';
     // A district map's rows are its councils, read as results.
     /** @type {BundleResult[]} */
-    const rows = district
+    const rows = district && mode === 'topVotes' ? this.councilPaintRows(mode) : district
       ? /** @type {BundleResult[]} */ (/** @type {unknown} */ (buildCouncilSummary(this.currentResults()).map((row) => ({ winnerParty: row.leadingParty, leadingParty: row.leadingParty, colour: this.mainPanePartyColour(row.leadingParty, row.colour), leadingColour: this.mainPanePartyColour(row.leadingParty, row.colour) }))))
       : this.currentResults();
     const measure = MODE_LABELS[mode] || mode;
     const title = district ? `${measure} by council` : measure;
     /** @type {import('../views/legend-view.mjs').LegendModel} */
     const model = { title, election: this.activeBundle.displayTitle || this.activeEntry.displayTitle || '', items: [], ramp: null, seats: false };
-    if (['winner', 'leadingParty'].includes(mode)) {
+    if (PARTY_MODES.includes(mode)) {
       /** @type {Map<string, import('../views/legend-view.mjs').LegendItem>} */
       const byKey = new Map();
       const byCandidate = this.isAreaResultsGeographyMode();
       // Ties for most seats are drawn in stripes (map-style-methods.js tieStripes): one generic
       // stripes swatch in the key, not counted under the party a label names.
-      const ties = district ? null : this.tieStripes(mode);
+      const ties = district && mode !== 'topVotes' ? null : this.tieStripes(mode);
       const tied = new Set((ties?.tied || []).map((t) => String(t.result.constituency || '')));
       if (ties) model.keyNotes = tieKeyNotes(ties.tied);
+      const unopposed = mode === 'topVotes' ? rows.filter((result) => voteLeadOf(result).kind === 'unopposed').length : 0;
+      if (unopposed) model.keyNotes = [...(model.keyNotes || []), { kind: 'note', text: UNOPPOSED_NOTE, count: unopposed }];
       for (const result of rows) {
         if (tied.has(String(result.constituency || ''))) continue;
-        const party = mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty;
+        const party = modeParty(mode, result);
         if (!party) continue;
         const colour = this.colourForMode(mode, result);
         const key = `${byCandidate ? result.leadingName : party}|${colour}`;
@@ -125,7 +128,18 @@ export class LegendMethods {
     const ramp = !legend.items.length && legend.ramp ? { ...legend.ramp, title: legend.title } : null;
     const notes = legend.keyNotes || [];
     if (!groups.length && !ramp && !notes.length) return null;
-    return { groups, ramp, notes, coloured: legend.heading || '', seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+    return { groups, ramp, notes, mode: this.niLocal?.active ? null : this.activeMode, colourings: this.colouringSwitch(), coloured: legend.heading || '', seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+  }
+
+  /**
+   * The strip's switch between the two party colourings, where the open election offers both: the
+   * mode shown, which may be neither. The pre-1973 NI councils' view has a control of its own.
+   * @returns {{ mode: string } | null}
+   * @this {ElectionManager}
+   */
+  colouringSwitch() {
+    if (this.niLocal?.active || !this.activeEntry || this.isTurnoutGeographyMode()) return null;
+    return offeredModes(this.activeEntry).includes('topVotes') ? { mode: this.activeMode } : null;
   }
 
   /**
@@ -200,10 +214,10 @@ export class LegendMethods {
       `).join('');
       return;
     }
-    if (['winner', 'leadingParty'].includes(mode)) {
+    if (PARTY_MODES.includes(mode)) {
       const parties = new Map();
       for (const result of this.activeBundle.results || []) {
-        const party = mode === 'winner' ? result.winnerParty : result.leadingParty;
+        const party = modeParty(mode, result);
         if (!party) continue;
         parties.set(party, this.mainPanePartyColour(party));
       }

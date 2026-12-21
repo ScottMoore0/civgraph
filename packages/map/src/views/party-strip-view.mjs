@@ -41,6 +41,8 @@ import { MODE_HINTS } from './mode-hints.mjs';
  * @property {boolean} bars vote-share bars are drawn on the map
  * @property {LegendModel['ramp'] & { title: string } | null} [ramp] the scale the areas are coloured by, with what it measures
  * @property {import('./legend-view.mjs').LegendKeyNote[]} [notes] swatches that are not a party
+ * @property {string | null} [mode] the colouring shown (election/palette.mjs MODE_LABELS), for the heading's hint
+ * @property {{ mode: string } | null} [colourings] the switch between Most votes and Most seats, with the mode shown (either or neither); null where the election does not offer both
  * @property {string} [coloured] what the areas are coloured by, in words
  * @property {string | null} electionMapId the map an SVG of this view can be downloaded of
  */
@@ -168,6 +170,20 @@ const noteSwatch = ({ kind, colours }) => (kind === 'note' ? '' : `<i class="tes
 /** What the areas are coloured by and the swatches that are not a party, over the map. @param {PartyStripModel} model */
 export const electionNotesHtml = ({ notes = [], coloured }) => `${coloured ? `<h2 class="test2-statistic-key__name">${esc(coloured)}</h2>` : ''}<ul class="test2-map-legend__list">${notes.map((note) => `<li>${noteSwatch(note) || '<i></i>'}<span class="test2-map-legend__name">${esc(note.text)}</span>${note.count === undefined ? '' : `<span class="test2-map-legend__count">${esc(siteNumber(note.count))}</span>`}</li>`).join('')}</ul>`;
 
+/** The switch's buttons, by the colouring mode each sets, and its name (keyed in data/i18n/strings/app.txt). */
+export const COLOURING_WORDS = Object.freeze({ group: 'Colour the map by', topVotes: 'Most votes', winner: 'Most seats' });
+
+/**
+ * The switch between the two party colourings (owner, 20 Dec 2026): two buttons, the one shown
+ * pressed; neither is where the Style picker has another. A phone shows one word of each. Wired by
+ * app/legend.js.
+ * @param {string} mode
+ */
+function colouringSwitch(mode) {
+  const button = (/** @type {'topVotes' | 'winner'} */ id) => `<button type="button" data-election-colouring="${id}" aria-pressed="${String(mode === id)}" aria-label="${esc(COLOURING_WORDS[id])}" title="${esc(MODE_HINTS[id])}"><span class="test2-party-strip__colouring-long">${esc(COLOURING_WORDS[id])}</span><span class="test2-party-strip__colouring-short">${id === 'topVotes' ? 'Votes' : 'Seats'}</span></button>`;
+  return `<div class="test2-party-strip__colouring" role="group" aria-label="${esc(COLOURING_WORDS.group)}">${button('topVotes')}${button('winner')}</div>`;
+}
+
 /** The words of the buttons at the chips' two ends (owner, 18 Dec 2026; keyed in data/i18n/strings/app.txt). */
 export const SCROLL_WORDS = { back: 'Scroll the parties left', forward: 'Scroll the parties right' };
 
@@ -202,7 +218,8 @@ export function partyStripHtml(model) {
   // What the areas' colours are based on, on the heading's hover and for a screen reader: areas
   // won (the Winner mode) or led (the Leading party mode).
   const shownCount = sameCount ? String(groups[0]?.count || '') : '';
-  const hint = shownCount.endsWith('-won') ? MODE_HINTS['winner'] : shownCount.endsWith('-led') ? MODE_HINTS['leadingParty'] : '';
+  const areas = shownCount.endsWith('-won') || shownCount.endsWith('-led');
+  const hint = areas && model.mode === 'topVotes' ? MODE_HINTS['topVotes'] : shownCount.endsWith('-won') ? MODE_HINTS['winner'] : shownCount.endsWith('-led') ? MODE_HINTS['leadingParty'] : '';
   const note = [model.coloured, model.seatDots
     ? 'One dot per seat on the map, in the colour of the party that won it'
     : model.bars ? 'Bars on the map: each party\'s share of the vote' : ''].filter(Boolean).join('. ');
@@ -222,8 +239,9 @@ export function partyStripHtml(model) {
   const key = notes.length ? `<button type="button" class="test2-party-strip__export test2-party-strip__key" data-election-notes aria-haspopup="dialog" title="${esc(notes.map((n) => n.text).join('; '))}">${notes.map(noteSwatch).join('')}<span>Key</span></button>` : '';
   const download = model.electionMapId ? `<button type="button" class="test2-party-strip__export" data-map-image-export="${esc(model.electionMapId)}" title="Download map (SVG)" aria-label="Download map (SVG)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="test2-party-strip__export-text" data-export-label>SVG</span></button>` : '';
   const scale = ramp ? `<p class="test2-party-strip__ramp"><b>${esc(ramp.title)}</b> <span>${esc(ramp.low)}</span><i style="background:${esc(ramp.gradient)}" aria-hidden="true"></i><span class="visually-hidden"> to </span><span>${esc(ramp.high)}</span></p>` : '';
-  if (!groupHtml) return scale + key + download;
-  return `${scale}<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
+  const colouring = model.colourings ? colouringSwitch(model.colourings.mode) : '';
+  if (!groupHtml) return colouring + scale + key + download;
+  return `${colouring}${scale}<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
     + (model.seatDots ? '<span class="test2-party-strip__dots" aria-hidden="true"><i></i><i></i><i></i></span>' : '')
     + `<span${hint ? ` title="${esc(hint)}"` : ''}>${esc(heading)}</span>${hint ? `<span class="visually-hidden">. ${esc(hint)}</span>` : ''}${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
     + scrollButton('back')

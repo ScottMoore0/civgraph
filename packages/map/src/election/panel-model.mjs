@@ -12,7 +12,7 @@ import { defineMachine } from '../../../core/src/state-machine.mjs';
 import { defineChoice } from '../state-helpers.mjs';
 
 /** The map's colouring modes, in the order an election offers them. */
-export const DEFAULT_MODE_ORDER = Object.freeze(['winner', 'leadingParty', 'voteShare', 'turnout', 'majority', 'seats', 'quota']);
+export const DEFAULT_MODE_ORDER = Object.freeze(['winner', 'topVotes', 'leadingParty', 'voteShare', 'turnout', 'majority', 'seats', 'quota']);
 
 /** The views of a whole election, and of a council (or a local election in district mode). */
 export const ELECTION_VIEWS = Object.freeze(['party', 'candidate', 'local-party', 'constituency', 'trends']);
@@ -110,14 +110,28 @@ export function entityPageFields(page, entity, returnView) {
 }
 
 /**
+ * The colouring modes an election offers: those its build found figures for, and Most votes where
+ * it is an election of parties with votes on record. Not a referendum, nor a national contest shown
+ * by area (a presidential election: one person is elected, no area elects anybody).
+ * @param {{ stylingModes?: string[], contestType?: unknown, geographyModes?: ReadonlyArray<{ dataKind?: string }> } | null | undefined} entry
+ * @returns {string[]}
+ */
+export function offeredModes(entry) {
+  const modes = entry?.stylingModes || [];
+  const votes = ['winner', 'leadingParty', 'voteShare'].every((mode) => modes.includes(mode))
+    && normalizeName(entry?.contestType || 'election') === 'election'
+    && !(entry?.geographyModes || []).some((mode) => mode.dataKind === 'area-results');
+  return votes && !modes.includes('topVotes') ? modes.flatMap((mode) => (mode === 'winner' ? [mode, 'topVotes'] : [mode])) : modes;
+}
+
+/**
  * The colouring mode an election opens in: the current one if it offers it, else its first usual mode, else winner.
- * @param {{ stylingModes?: string[] } | null | undefined} entry
+ * @param {Parameters<typeof offeredModes>[0]} entry
  * @param {string} currentMode
  */
 export function stylingModeFor(entry, currentMode) {
-  return entry?.stylingModes?.includes(currentMode)
-    ? currentMode
-    : (entry?.stylingModes?.find((mode) => DEFAULT_MODE_ORDER.includes(mode)) || 'winner');
+  const modes = offeredModes(entry);
+  return modes.includes(currentMode) ? currentMode : (modes.find((mode) => DEFAULT_MODE_ORDER.includes(mode)) || 'winner');
 }
 
 /**

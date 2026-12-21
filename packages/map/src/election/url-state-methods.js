@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { electionURLState, LOCAL_MODE, OVERLAY_MODE, restoredPanelView } from './panel-model.mjs';
+import { electionURLState, LOCAL_MODE, offeredModes, OVERLAY_MODE, restoredPanelView } from './panel-model.mjs';
 import { findGroupedYear, groupedYearForLayerId, groupedYearOptionsFromParams, inTimelineSeries } from './grouped-years.mjs';
 import { withMethods } from './manager-this.mjs';
 import { groupsByMember, inGroupTimelineSeries } from '../election-groups.mjs';
@@ -97,7 +97,7 @@ export class UrlStateMethods {
       await this.switchGeographyMode(geographyMode);
     }
     const mode = params.get('electionMode');
-    if (mode && this.activeEntry?.stylingModes?.includes(mode)) {
+    if (mode && offeredModes(this.activeEntry).includes(mode)) {
       this.activeMode = mode;
       this.applyActiveStyle();
     }
