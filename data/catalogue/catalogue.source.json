@@ -3984,9 +3984,7 @@
     "dcc-dublin-public-cycle-parking-facilities",
     "dcc-dcc-public-cycle-parking-stands",
     "dlr-bicycle-maintenance-stands",
-    "dcc-bleeperbike",
     "dcc-dublinbikes-api",
-    "dcc-moby-bikes",
     "dcc-pedestrian-and-cycle-counter-api-for-dublin-region",
     "greater-dublin-area-cycle-infrastructure-nta",
     "dcc-dublin-metropolitan-area-existing-protected-cycle-infrastructure-2025",
@@ -3996,9 +3994,7 @@
     "dcc-dublin-public-cycle-parking-facilities": "Parking Facilities (Dublin City)",
     "dcc-dcc-public-cycle-parking-stands": "Cycle Parking Stands (Dublin City)",
     "dlr-bicycle-maintenance-stands": "Bicycle Maintenance Stands (Dún Laoghaire-Rathdown)",
-    "dcc-bleeperbike": "Bleeperbike (Dublin City)",
     "dcc-dublinbikes-api": "Dublinbikes",
-    "dcc-moby-bikes": "Moby Bikes (Dublin City)",
     "dcc-pedestrian-and-cycle-counter-api-for-dublin-region": "Pedestrian and Cycle Counters (Dublin)",
     "sdcc-bicycle-parking-stands": "Parking Stands (South Dublin)",
     "dlr-bicycle-parking-stands": "Parking Stands (Dún Laoghaire-Rathdown)",
@@ -6907,6 +6903,16 @@
    "id": "wards-1993-50k",
    "why": "Phelim Birch's comment of 28 Nov 2026, approved by the owner on 20 Dec 2026: remove from the parts; the map's versions already have it.",
    "to": "osni-open-data-50k-boundaries-wards-1993"
+  },
+  {
+   "id": "dcc-bleeperbike",
+   "why": "Phelim Birch's comment of 4 Dec 2026, approved by the owner on 21 Dec 2026: live location data, where bikes stood when the file was made. Dublinbikes Stations, whose stations are fixed, stays.",
+   "to": "cycling-and-walking-bicycle-parking-stands"
+  },
+  {
+   "id": "dcc-moby-bikes",
+   "why": "Phelim Birch's comment of 4 Dec 2026, approved by the owner on 21 Dec 2026: live location data, where bikes stood when the file was made. Dublinbikes Stations, whose stations are fixed, stays.",
+   "to": "cycling-and-walking-bicycle-parking-stands"
   }
  ],
  "signedOff": [

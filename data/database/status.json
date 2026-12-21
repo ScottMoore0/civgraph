@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T16:56:01.863Z",
+  "generatedAt": "2026-12-20T14:51:00.979Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -399,7 +399,7 @@
           "known": 3410,
           "onSite": 3410,
           "full": 3409,
-          "verified": 2610
+          "verified": 2619
         },
         "segments": [
           {
@@ -415,7 +415,7 @@
             "known": 1116,
             "onSite": 1116,
             "full": 1116,
-            "verified": 320,
+            "verified": 329,
             "basis": "B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978) lists 982; the site holds 1,116, drawing on further lists, so the larger figure is the total."
           },
           {
@@ -2233,11 +2233,11 @@
         "id": "government-and-administration",
         "name": "Government & Administration",
         "totals": {
-          "known": 128,
-          "complete": 49,
+          "known": 127,
+          "complete": 48,
           "partial": 56,
           "notDrawn": 23,
-          "versions": 5
+          "versions": 7
         },
         "series": [
           {
@@ -2246,7 +2246,7 @@
             "scope": "Northern Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1930,
+              1921,
               1969
             ],
             "known": 57,
@@ -2268,7 +2268,7 @@
             "complete": 22,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 0
+            "versions": 1
           },
           {
             "id": "local-government-poor-law-unions--ireland",
@@ -2292,28 +2292,13 @@
             "shelf": "government-and-administration",
             "years": [
               1899,
-              1921
+              1920
             ],
             "known": 6,
             "complete": 4,
             "partial": 0,
             "notDrawn": 2,
             "versions": 0
-          },
-          {
-            "id": "local-government-local-government-districts",
-            "name": "Local Government Districts",
-            "scope": "Northern Ireland",
-            "shelf": "government-and-administration",
-            "years": [
-              1972,
-              2022
-            ],
-            "known": 6,
-            "complete": 6,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
           },
           {
             "id": "local-government-towns-improvement-act-towns",
@@ -2329,6 +2314,21 @@
             "partial": 0,
             "notDrawn": 6,
             "versions": 0
+          },
+          {
+            "id": "local-government-local-government-districts",
+            "name": "Local Government Districts",
+            "scope": "Northern Ireland",
+            "shelf": "government-and-administration",
+            "years": [
+              1972,
+              2022
+            ],
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 2
           },
           {
             "id": "public-service-areas-garda-areas",
@@ -2382,7 +2382,7 @@
             "shelf": "government-and-administration",
             "years": [
               1984,
-              2015
+              1993
             ],
             "known": 2,
             "complete": 2,
@@ -2395,10 +2395,7 @@
             "name": "Gaeltacht Areas",
             "scope": "Republic of Ireland",
             "shelf": "government-and-administration",
-            "years": [
-              1982,
-              2013
-            ],
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -2455,7 +2452,10 @@
             "name": "Legal Towns and Cities",
             "scope": "Republic of Ireland",
             "shelf": "government-and-administration",
-            "years": null,
+            "years": [
+              2011,
+              2011
+            ],
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -2514,24 +2514,9 @@
           "complete": 129,
           "partial": 88,
           "notDrawn": 3,
-          "versions": 14
+          "versions": 15
         },
         "series": [
-          {
-            "id": "electoral-divisions-district-electoral-divisions",
-            "name": "District Electoral Divisions",
-            "scope": "Northern Ireland",
-            "shelf": "elections-and-representation",
-            "years": [
-              1921,
-              1930
-            ],
-            "known": 57,
-            "complete": 12,
-            "partial": 45,
-            "notDrawn": 0,
-            "versions": 0
-          },
           {
             "id": "electoral-divisions-county-electoral-divisions",
             "name": "County Electoral Divisions",
@@ -2539,11 +2524,26 @@
             "shelf": "elections-and-representation",
             "years": [
               1921,
-              1924
+              1969
             ],
-            "known": 56,
-            "complete": 14,
+            "known": 57,
+            "complete": 15,
             "partial": 42,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "electoral-divisions-district-electoral-divisions",
+            "name": "District Electoral Divisions",
+            "scope": "Northern Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              1921,
+              1969
+            ],
+            "known": 57,
+            "complete": 12,
+            "partial": 45,
             "notDrawn": 0,
             "versions": 0
           },
@@ -2568,7 +2568,7 @@
             "scope": "Republic of Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              1947,
+              1923,
               2023
             ],
             "known": 17,
@@ -2583,7 +2583,7 @@
             "scope": "Northern Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              1921,
+              1920,
               2023
             ],
             "known": 10,
@@ -2609,7 +2609,7 @@
           },
           {
             "id": "electoral-divisions-district-electoral-divisions--ireland",
-            "name": "District Electoral Divisions/Wards",
+            "name": "District Electoral Divisions",
             "scope": "Ireland",
             "shelf": "elections-and-representation",
             "years": [
@@ -2625,10 +2625,10 @@
           {
             "id": "elections-and-voting-polling-stations",
             "name": "Polling Stations",
-            "scope": "Ireland",
+            "scope": "Republic of Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              2014,
+              2011,
               2025
             ],
             "known": 7,
@@ -2644,40 +2644,10 @@
             "shelf": "elections-and-representation",
             "years": [
               1979,
-              2023
+              2024
             ],
             "known": 6,
             "complete": 6,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "electoral-divisions-district-electoral-areas",
-            "name": "District Electoral Areas",
-            "scope": "Northern Ireland",
-            "shelf": "elections-and-representation",
-            "years": [
-              1972,
-              2012
-            ],
-            "known": 5,
-            "complete": 5,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 2
-          },
-          {
-            "id": "elections-and-voting-polling-districts",
-            "name": "Polling Districts",
-            "scope": "Republic of Ireland",
-            "shelf": "elections-and-representation",
-            "years": [
-              2011,
-              2021
-            ],
-            "known": 5,
-            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -2698,12 +2668,27 @@
             "versions": 2
           },
           {
+            "id": "electoral-divisions-district-electoral-areas",
+            "name": "District Electoral Areas",
+            "scope": "Northern Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              1972,
+              2012
+            ],
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 3
+          },
+          {
             "id": "electoral-divisions-local-electoral-areas",
             "name": "Local Electoral Areas",
             "scope": "Republic of Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              2009,
+              1998,
               2019
             ],
             "known": 4,
@@ -2711,6 +2696,21 @@
             "partial": 0,
             "notDrawn": 1,
             "versions": 3
+          },
+          {
+            "id": "elections-and-voting-polling-districts",
+            "name": "Polling Districts",
+            "scope": "Republic of Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              2019,
+              2019
+            ],
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
           },
           {
             "id": "elections-and-voting-av-referendum-counting-areas",
@@ -2756,6 +2756,21 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
+          },
+          {
+            "id": "elections-and-voting-polling-stations--ni",
+            "name": "Polling Stations",
+            "scope": "Northern Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              2026,
+              2026
+            ],
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
           }
         ]
       },
@@ -2763,11 +2778,11 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1859,
-          "complete": 1859,
+          "known": 1827,
+          "complete": 1827,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 4
+          "versions": 5
         },
         "series": [
           {
@@ -2839,8 +2854,8 @@
               1841,
               2022
             ],
-            "known": 100,
-            "complete": 100,
+            "known": 103,
+            "complete": 103,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3236,21 +3251,6 @@
             "versions": 3
           },
           {
-            "id": "water-quality-river-water-quality",
-            "name": "River Water Quality Monitoring 1990 to 2018",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1990,
-              2018
-            ],
-            "known": 13,
-            "complete": 13,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-roi-built-before-1919",
             "name": "Age",
             "scope": "Republic of Ireland",
@@ -3321,18 +3321,6 @@
             ],
             "known": 11,
             "complete": 11,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
-            "name": "Geochemistry",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": null,
-            "known": 10,
-            "complete": 10,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3443,18 +3431,6 @@
             "versions": 0
           },
           {
-            "id": "census-small-areas--ni",
-            "name": "Northern Ireland Census Areas",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": null,
-            "known": 6,
-            "complete": 6,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "census-statistics-standardised-death-rate",
             "name": "Standardised Death Rate",
             "scope": "Ireland",
@@ -3465,21 +3441,6 @@
             ],
             "known": 6,
             "complete": 6,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "municipal-services-and-utilities-authorised-waste-sites",
-            "name": "Authorised Landfill Sites",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2013,
-              2017
-            ],
-            "known": 5,
-            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3515,13 +3476,13 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-population-change-1971-1981",
-            "name": "Enumerated Population",
+            "id": "census-super-output-area",
+            "name": "Intermediate Census Areas",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              1971,
-              1981
+              2001,
+              2021
             ],
             "known": 3,
             "complete": 3,
@@ -3537,6 +3498,21 @@
             "years": [
               2021,
               2025
+            ],
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-small-areas--ni",
+            "name": "Smallest Census Areas",
+            "scope": "Northern Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              2001,
+              2021
             ],
             "known": 3,
             "complete": 3,
@@ -3632,7 +3608,7 @@
             "complete": 2,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 2
           },
           {
             "id": "settlements-settlements--ni",
@@ -3710,29 +3686,11 @@
             "versions": 0
           },
           {
-            "id": "water-quality-wfd-status--boundaries",
-            "name": "Water Framework Directive Status",
-            "scope": "Northern Ireland",
+            "id": "settlements-built-up-areas--points",
+            "name": "Built-Up Areas",
+            "scope": "Republic of Ireland",
             "shelf": "people-and-places",
-            "years": [
-              2015,
-              2018
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "water-quality-pollution-risk--boundaries",
-            "name": "Agricultural Critical Risk Areas",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2015,
-              2015
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3740,13 +3698,13 @@
             "versions": 0
           },
           {
-            "id": "settlements-built-up-areas--points",
-            "name": "Built-Up Areas",
-            "scope": "Republic of Ireland",
+            "id": "census-census-grid",
+            "name": "Census Grid",
+            "scope": "Northern Ireland",
             "shelf": "people-and-places",
             "years": [
-              2024,
-              2024
+              2021,
+              2021
             ],
             "known": 1,
             "complete": 1,
@@ -3759,10 +3717,7 @@
             "name": "Centres of Population",
             "scope": "Republic of Ireland",
             "shelf": "people-and-places",
-            "years": [
-              2024,
-              2024
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3792,21 +3747,6 @@
             "years": [
               2023,
               2024
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "flooding-and-coastal-risk-extreme-sea-levels",
-            "name": "Extreme Sea Levels",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2018,
-              2018
             ],
             "known": 1,
             "complete": 1,
@@ -3850,18 +3790,6 @@
               1911,
               1911
             ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "water-quality-river-water-quality-south-dublin",
-            "name": "Monthly River Quality (South Dublin)",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3918,10 +3846,7 @@
             "name": "Street Names",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
-            "years": [
-              2015,
-              2015
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3933,10 +3858,7 @@
             "name": "Urban Place Names",
             "scope": "Northern Ireland",
             "shelf": "people-and-places",
-            "years": [
-              2015,
-              2015
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -3949,11 +3871,11 @@
         "id": "planning-and-property",
         "name": "Planning & Property",
         "totals": {
-          "known": 90,
-          "complete": 90,
+          "known": 67,
+          "complete": 67,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 2
+          "versions": 5
         },
         "series": [
           {
@@ -3963,40 +3885,10 @@
             "shelf": "planning-and-property",
             "years": [
               2008,
-              2023
+              2017
             ],
             "known": 16,
             "complete": 16,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "development-plans-and-zoning-roscommon-county-development-plan",
-            "name": "County Development Plans (Roscommon)",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2014,
-              2028
-            ],
-            "known": 14,
-            "complete": 14,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "development-plans-and-zoning-dun-laoghaire-rathdown--points",
-            "name": "County Development Plan (Dún Laoghaire-Rathdown)",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2022,
-              2028
-            ],
-            "known": 13,
-            "complete": 13,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4008,10 +3900,10 @@
             "shelf": "planning-and-property",
             "years": [
               2010,
-              2028
+              2022
             ],
-            "known": 9,
-            "complete": 9,
+            "known": 13,
+            "complete": 13,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4023,17 +3915,32 @@
             "shelf": "planning-and-property",
             "years": [
               2014,
-              2028
+              2022
             ],
-            "known": 6,
-            "complete": 6,
+            "known": 10,
+            "complete": 10,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "development-plans-and-zoning-roscommon-county-development-plan",
+            "name": "County Development Plans (Roscommon)",
+            "scope": "Republic of Ireland",
+            "shelf": "planning-and-property",
+            "years": [
+              2014,
+              2022
+            ],
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "property-land-and-buildings-ni-government-land-and-property-register",
-            "name": "Government Land and Property Assets",
+            "name": "Government Land & Property Register",
             "scope": "Northern Ireland",
             "shelf": "planning-and-property",
             "years": [
@@ -4047,43 +3954,28 @@
             "versions": 0
           },
           {
-            "id": "built-heritage-and-protected-structures-protected-structures--points",
-            "name": "County Development Plans (Other)",
+            "id": "housing-and-regeneration-housing-and-land",
+            "name": "Other",
+            "scope": "Ireland",
+            "shelf": "planning-and-property",
+            "years": [
+              2026,
+              2026
+            ],
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "development-plans-and-zoning-dun-laoghaire-rathdown--points",
+            "name": "County Development Plan (Dún Laoghaire-Rathdown)",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": null,
             "known": 4,
             "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "development-plans-and-zoning-other-councils",
-            "name": "County Development Plans (Other)",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2022,
-              2028
-            ],
-            "known": 4,
-            "complete": 4,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "parks-and-open-space-parks--boundaries",
-            "name": "Parks & Open Spaces",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2016,
-              2022
-            ],
-            "known": 3,
-            "complete": 3,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4093,19 +3985,10 @@
             "name": "Planning Applications",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
-            "years": null,
-            "known": 3,
-            "complete": 3,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "historic-and-printed-maps-osni-map-sheet-coverage-grid",
-            "name": "Ordnance Survey of Northern Ireland Grid Tiles",
-            "scope": "Northern Ireland",
-            "shelf": "planning-and-property",
-            "years": null,
+            "years": [
+              2026,
+              2026
+            ],
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -4113,65 +3996,8 @@
             "versions": 0
           },
           {
-            "id": "air-and-sea-transport-airfield-area",
-            "name": "Airfield Area",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2024,
-              2024
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "historic-and-printed-maps-osni-benchmarks",
-            "name": "Benchmarks",
-            "scope": "Northern Ireland",
-            "shelf": "planning-and-property",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "housing-and-regeneration-building-groups",
-            "name": "Building Groups",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2026,
-              2026
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "planning-applications-and-registers-derelict-sites",
-            "name": "Derelict Sites",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2025,
-              2025
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "planning-applications-and-registers-planning-registers--points",
-            "name": "Environmental Impact Assessments",
+            "name": "Derelict Sites (Dún Laoghaire-Rathdown)",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": [
@@ -4185,8 +4011,8 @@
             "versions": 0
           },
           {
-            "id": "development-plans-and-zoning-national-zoning",
-            "name": "Land-use Zoning",
+            "id": "development-plans-and-zoning-other-councils",
+            "name": "Development Plans & Zoning",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": null,
@@ -4194,38 +4020,11 @@
             "complete": 1,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "housing-and-regeneration-leaseholds",
-            "name": "Leaseholds",
-            "scope": "Republic of Ireland",
-            "shelf": "planning-and-property",
-            "years": [
-              2026,
-              2026
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "housing-and-regeneration-neighbourhood-renewal-areas",
-            "name": "Neighbourhood Renewal Areas",
-            "scope": "Northern Ireland",
-            "shelf": "planning-and-property",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
+            "versions": 4
           },
           {
             "id": "planning-applications-and-registers-planning-application-boundaries",
-            "name": "Planning Applications",
+            "name": "Planning Application Boundaries",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": [
@@ -4236,16 +4035,16 @@
             "complete": 1,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 2
+            "versions": 1
           },
           {
-            "id": "housing-and-regeneration-residential-land-availability",
-            "name": "Residential Land Availability (Dún Laoghaire-Rathdown)",
+            "id": "planning-applications-and-registers-planning-registers--points",
+            "name": "Planning Register",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": [
-              2018,
-              2018
+              2026,
+              2026
             ],
             "known": 1,
             "complete": 1,
@@ -4254,13 +4053,13 @@
             "versions": 0
           },
           {
-            "id": "housing-and-regeneration-unfinished-housing",
-            "name": "Unfinished Housing (Dún Laoghaire-Rathdown)",
+            "id": "planning-applications-and-registers-planning-registers",
+            "name": "Planning Registers (South Dublin)",
             "scope": "Republic of Ireland",
             "shelf": "planning-and-property",
             "years": [
-              2012,
-              2012
+              2026,
+              2026
             ],
             "known": 1,
             "complete": 1,
@@ -4274,28 +4073,16 @@
         "id": "transport",
         "name": "Transport",
         "totals": {
-          "known": 92,
-          "complete": 92,
+          "known": 97,
+          "complete": 97,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 2
+          "versions": 1
         },
         "series": [
           {
-            "id": "cycling-and-walking-bicycle-parking-stands",
-            "name": "Cycling Infrastructure",
-            "scope": "Republic of Ireland",
-            "shelf": "transport",
-            "years": null,
-            "known": 13,
-            "complete": 13,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
             "id": "roads-and-traffic-ni-road-surface-defects",
-            "name": "Surface Defects",
+            "name": "Road Surface Defects",
             "scope": "Northern Ireland",
             "shelf": "transport",
             "years": [
@@ -4309,35 +4096,44 @@
             "versions": 0
           },
           {
-            "id": "roads-and-traffic-road-network",
-            "name": "Roads",
-            "scope": "Ireland",
+            "id": "cycling-and-walking-bicycle-parking-stands",
+            "name": "Cycling Infrastructure",
+            "scope": "Republic of Ireland",
             "shelf": "transport",
             "years": null,
-            "known": 9,
-            "complete": 9,
+            "known": 11,
+            "complete": 11,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "parking-accessible-parking",
-            "name": "Parking",
-            "scope": "Republic of Ireland",
+            "id": "roads-and-traffic-traffic-management-and-signs",
+            "name": "Road Signs & Infrastructure",
+            "scope": "Ireland",
             "shelf": "transport",
-            "years": [
-              2018,
-              2026
-            ],
-            "known": 8,
-            "complete": 8,
+            "years": null,
+            "known": 10,
+            "complete": 10,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 1
+          },
+          {
+            "id": "roads-and-traffic-road-network",
+            "name": "Roads",
+            "scope": "Ireland",
+            "shelf": "transport",
+            "years": null,
+            "known": 10,
+            "complete": 10,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "roads-and-traffic-pothole-enquiries",
-            "name": "Potholes",
+            "name": "Pothole Enquiries",
             "scope": "Northern Ireland",
             "shelf": "transport",
             "years": [
@@ -4351,21 +4147,9 @@
             "versions": 0
           },
           {
-            "id": "roads-and-traffic-traffic-management-and-signs",
-            "name": "Road Signs & Infrastructure",
-            "scope": "Ireland",
-            "shelf": "transport",
-            "years": null,
-            "known": 8,
-            "complete": 8,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
-            "id": "rail-and-public-transport-stations-and-stops",
-            "name": "Railway Stations & Infrastructure",
-            "scope": "Ireland",
+            "id": "parking-accessible-parking",
+            "name": "Parking",
+            "scope": "Republic of Ireland",
             "shelf": "transport",
             "years": null,
             "known": 7,
@@ -4375,13 +4159,13 @@
             "versions": 0
           },
           {
-            "id": "air-and-sea-transport-harbours-and-ferries",
-            "name": "Harbours, Ferries & Piers",
-            "scope": "Republic of Ireland",
+            "id": "cycling-and-walking-cycle-network",
+            "name": "Cycling Routes",
+            "scope": "Ireland",
             "shelf": "transport",
             "years": [
-              2021,
-              2024
+              2013,
+              2025
             ],
             "known": 6,
             "complete": 6,
@@ -4390,31 +4174,25 @@
             "versions": 0
           },
           {
-            "id": "rail-and-public-transport-rail-network",
-            "name": "Railway Lines",
-            "scope": "Ireland",
+            "id": "air-and-sea-transport-harbours-and-ferries",
+            "name": "Harbours, Ferries & Piers",
+            "scope": "Republic of Ireland",
             "shelf": "transport",
-            "years": [
-              2015,
-              2026
-            ],
-            "known": 4,
-            "complete": 4,
+            "years": null,
+            "known": 6,
+            "complete": 6,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "cycling-and-walking-border-crossings",
-            "name": "Border Crossings",
+            "id": "rail-and-public-transport-stations-and-stops",
+            "name": "Railway Stations & Infrastructure",
             "scope": "Ireland",
             "shelf": "transport",
-            "years": [
-              2018,
-              2024
-            ],
-            "known": 3,
-            "complete": 3,
+            "years": null,
+            "known": 6,
+            "complete": 6,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4428,6 +4206,30 @@
               2018,
               2025
             ],
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "rail-and-public-transport-rail-network",
+            "name": "Railway Lines",
+            "scope": "Ireland",
+            "shelf": "transport",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "air-and-sea-transport-airports-group",
+            "name": "Airports & Airfields",
+            "scope": "Republic of Ireland",
+            "shelf": "transport",
+            "years": null,
             "known": 3,
             "complete": 3,
             "partial": 0,
@@ -4435,13 +4237,13 @@
             "versions": 0
           },
           {
-            "id": "cycling-and-walking-cycle-network",
-            "name": "Cycleways",
+            "id": "cycling-and-walking-border-crossings",
+            "name": "Border Crossings",
             "scope": "Ireland",
             "shelf": "transport",
             "years": [
-              2013,
-              2022
+              2018,
+              2018
             ],
             "known": 3,
             "complete": 3,
@@ -4450,8 +4252,8 @@
             "versions": 0
           },
           {
-            "id": "air-and-sea-transport-airports-group",
-            "name": "Airports",
+            "id": "cycling-and-walking-walking-routes",
+            "name": "Walking Routes",
             "scope": "Republic of Ireland",
             "shelf": "transport",
             "years": null,
@@ -4478,10 +4280,7 @@
             "name": "Luas",
             "scope": "Republic of Ireland",
             "shelf": "transport",
-            "years": [
-              2025,
-              2025
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -4492,18 +4291,6 @@
             "id": "cycling-and-walking-pedestrian-crossings",
             "name": "Pedestrian Crossings",
             "scope": "Northern Ireland",
-            "shelf": "transport",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "cycling-and-walking-walking-routes",
-            "name": "Walking Routes",
-            "scope": "Republic of Ireland",
             "shelf": "transport",
             "years": null,
             "known": 1,
@@ -4530,8 +4317,8 @@
         "id": "heritage-and-culture",
         "name": "Heritage & Culture",
         "totals": {
-          "known": 48,
-          "complete": 48,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4539,10 +4326,13 @@
         "series": [
           {
             "id": "built-heritage-and-protected-structures-heritage-surveys-and-sites",
-            "name": "Heritage Sites & Landmarks",
+            "name": "Heritage Sites",
             "scope": "Ireland",
             "shelf": "heritage-and-culture",
-            "years": null,
+            "years": [
+              2026,
+              2026
+            ],
             "known": 9,
             "complete": 9,
             "partial": 0,
@@ -4563,12 +4353,12 @@
           },
           {
             "id": "culture-and-the-arts-museums-galleries-and-venues",
-            "name": "Museums, Archives, Galleries & Arts",
+            "name": "Museums, Galleries & Arts Venues",
             "scope": "Republic of Ireland",
             "shelf": "heritage-and-culture",
             "years": null,
-            "known": 6,
-            "complete": 6,
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4590,10 +4380,7 @@
             "name": "Public Art",
             "scope": "Republic of Ireland",
             "shelf": "heritage-and-culture",
-            "years": [
-              2014,
-              2025
-            ],
+            "years": null,
             "known": 5,
             "complete": 5,
             "partial": 0,
@@ -4601,14 +4388,62 @@
             "versions": 0
           },
           {
+            "id": "culture-and-the-arts-libraries",
+            "name": "Libraries",
+            "scope": "Republic of Ireland",
+            "shelf": "heritage-and-culture",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "historic-and-printed-maps-osni-mapping-products",
+            "name": "OSNI Mapping Products",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "historic-and-printed-maps-osni-historical-six-inch-maps",
-            "name": "1:10,560 Ordnance Survey Historic Maps",
+            "name": "OSNI Historical Six-Inch Maps",
             "scope": "Northern Ireland",
             "shelf": "heritage-and-culture",
             "years": [
-              1829,
-              1862
+              1832,
+              1850
             ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "historic-and-printed-maps-osni-map-sheet-coverage-grid",
+            "name": "OSNI Map Sheet Coverage Grid",
+            "scope": "Northern Ireland",
+            "shelf": "heritage-and-culture",
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "built-heritage-and-protected-structures-protected-structures--points",
+            "name": "Protected Structures",
+            "scope": "Republic of Ireland",
+            "shelf": "heritage-and-culture",
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -4623,30 +4458,6 @@
             "years": null,
             "known": 2,
             "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "historic-and-printed-maps-osni-base-map",
-            "name": "Base Map",
-            "scope": "Northern Ireland",
-            "shelf": "heritage-and-culture",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "historic-and-printed-maps-osni-bilingual-map",
-            "name": "Bilingual Map",
-            "scope": "Northern Ireland",
-            "shelf": "heritage-and-culture",
-            "years": null,
-            "known": 1,
-            "complete": 1,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4676,13 +4487,13 @@
             "versions": 0
           },
           {
-            "id": "built-heritage-and-protected-structures-world-heritage-site",
-            "name": "Giant’s Causeway and Causeway Coast World Heritage Site",
+            "id": "built-heritage-and-protected-structures-listed-buildings",
+            "name": "Listed Buildings",
             "scope": "Northern Ireland",
             "shelf": "heritage-and-culture",
             "years": [
-              1986,
-              1986
+              2026,
+              2026
             ],
             "known": 1,
             "complete": 1,
@@ -4695,10 +4506,7 @@
             "name": "Locales",
             "scope": "Republic of Ireland",
             "shelf": "heritage-and-culture",
-            "years": [
-              2026,
-              2026
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -4734,20 +4542,8 @@
           },
           {
             "id": "built-heritage-and-protected-structures-topographic-sites",
-            "name": "Sites",
+            "name": "Topographic Sites",
             "scope": "Republic of Ireland",
-            "shelf": "heritage-and-culture",
-            "years": null,
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "historic-and-printed-maps-osni-street-maps",
-            "name": "Street Maps",
-            "scope": "Northern Ireland",
             "shelf": "heritage-and-culture",
             "years": null,
             "known": 1,
@@ -4762,43 +4558,28 @@
         "id": "local-services-and-amenities",
         "name": "Local Services & Amenities",
         "totals": {
-          "known": 47,
-          "complete": 47,
+          "known": 55,
+          "complete": 55,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
           {
-            "id": "parks-and-open-space-parks",
-            "name": "Parks & Open Spaces",
-            "scope": "Republic of Ireland",
-            "shelf": "local-services-and-amenities",
-            "years": null,
-            "known": 9,
-            "complete": 9,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "sport-and-recreation-sports-and-leisure-facilities",
             "name": "Sports & Leisure Facilities",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": [
-              2021,
-              2025
-            ],
-            "known": 9,
-            "complete": 9,
+            "years": null,
+            "known": 8,
+            "complete": 8,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "community-education-and-civic-facilities-community-and-education",
-            "name": "Community & Education Facilities",
+            "id": "parks-and-open-space-parks",
+            "name": "Parks & Open Spaces",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
             "years": null,
@@ -4809,20 +4590,35 @@
             "versions": 0
           },
           {
-            "id": "municipal-services-and-utilities-waste-and-recycling",
-            "name": "Waste & Recycling",
-            "scope": "Ireland",
+            "id": "municipal-services-and-utilities-authorised-waste-sites",
+            "name": "Authorised Waste Sites",
+            "scope": "Northern Ireland",
             "shelf": "local-services-and-amenities",
-            "years": null,
-            "known": 5,
-            "complete": 5,
+            "years": [
+              2013,
+              2021
+            ],
+            "known": 6,
+            "complete": 6,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
-            "id": "culture-and-the-arts-libraries",
-            "name": "Libraries",
+            "id": "community-education-and-civic-facilities-community-and-education",
+            "name": "Community & Education Facilities",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 6,
+            "complete": 6,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "emergency-services-fire-stations",
+            "name": "Fire & Garda Stations",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
             "years": null,
@@ -4833,16 +4629,16 @@
             "versions": 0
           },
           {
-            "id": "emergency-services-fire-stations",
-            "name": "Fire & Garda Stations",
+            "id": "municipal-services-and-utilities-waste-and-recycling",
+            "name": "Waste & Recycling",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
             "years": [
-              2019,
-              2025
+              2026,
+              2026
             ],
-            "known": 3,
-            "complete": 3,
+            "known": 4,
+            "complete": 4,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4852,10 +4648,7 @@
             "name": "Local Authority Offices",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": [
-              2021,
-              2025
-            ],
+            "years": null,
             "known": 3,
             "complete": 3,
             "partial": 0,
@@ -4864,15 +4657,48 @@
           },
           {
             "id": "municipal-services-and-utilities-wifi4eu-access-points",
-            "name": "WiFi",
+            "name": "WiFi4EU",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": [
-              2024,
-              2025
-            ],
+            "years": null,
             "known": 3,
             "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "parks-and-open-space-allotments",
+            "name": "Allotments & Community Gardens",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "enterprise-and-economy-enterprise-centres-and-markets",
+            "name": "Enterprise Centres & Markets",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "parks-and-open-space-playgrounds",
+            "name": "Playgrounds",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 2,
+            "complete": 2,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4882,10 +4708,19 @@
             "name": "Public Toilets",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": [
-              2021,
-              2025
-            ],
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "sport-and-recreation-skateboard-parks",
+            "name": "Skateboard Parks",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -4897,12 +4732,33 @@
             "name": "Street Lighting",
             "scope": "Republic of Ireland",
             "shelf": "local-services-and-amenities",
-            "years": [
-              2021,
-              2021
-            ],
+            "years": null,
             "known": 2,
             "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "municipal-services-and-utilities-water-supply",
+            "name": "Water Districts (Roscommon)",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "municipal-services-and-utilities-water-supply--points",
+            "name": "Water Pipelines",
+            "scope": "Republic of Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": null,
+            "known": 1,
+            "complete": 1,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4913,13 +4769,28 @@
         "id": "water",
         "name": "Water",
         "totals": {
-          "known": 39,
-          "complete": 39,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
+          {
+            "id": "water-quality-river-water-quality",
+            "name": "River Water Quality",
+            "scope": "Ireland",
+            "shelf": "water",
+            "years": [
+              1990,
+              1990
+            ],
+            "known": 14,
+            "complete": 14,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
           {
             "id": "rivers-lakes-and-catchments-rivers-and-lakes",
             "name": "Rivers, Lakes & Waterfalls",
@@ -4927,22 +4798,10 @@
             "shelf": "water",
             "years": [
               2016,
-              2026
+              2016
             ],
-            "known": 8,
-            "complete": 8,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "rivers-lakes-and-catchments-river-basins-group",
-            "name": "River Basins & Catchments",
-            "scope": "Ireland",
-            "shelf": "water",
-            "years": null,
-            "known": 6,
-            "complete": 6,
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4952,9 +4811,12 @@
             "name": "Theoretical Flood Extents",
             "scope": "Ireland",
             "shelf": "water",
-            "years": null,
-            "known": 6,
-            "complete": 6,
+            "years": [
+              2021,
+              2022
+            ],
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4972,14 +4834,26 @@
             "versions": 0
           },
           {
+            "id": "rivers-lakes-and-catchments-river-basins-group",
+            "name": "River Basins & Catchments",
+            "scope": "Ireland",
+            "shelf": "water",
+            "years": [
+              2016,
+              2025
+            ],
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "water-quality-water-bodies",
             "name": "Water Bodies",
             "scope": "Northern Ireland",
             "shelf": "water",
-            "years": [
-              2009,
-              2016
-            ],
+            "years": null,
             "known": 4,
             "complete": 4,
             "partial": 0,
@@ -4992,7 +4866,7 @@
             "scope": "Ireland",
             "shelf": "water",
             "years": [
-              2017,
+              2024,
               2024
             ],
             "known": 3,
@@ -5002,14 +4876,23 @@
             "versions": 0
           },
           {
+            "id": "water-quality-catchment-management-areas",
+            "name": "Catchment Management Areas",
+            "scope": "Northern Ireland",
+            "shelf": "water",
+            "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "water-quality-drinking-water-protected-areas",
             "name": "Drinking Water Protected Areas",
             "scope": "Northern Ireland",
             "shelf": "water",
-            "years": [
-              2016,
-              2016
-            ],
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -5018,10 +4901,40 @@
           },
           {
             "id": "coasts-seas-and-islands-seas-and-island",
-            "name": "Seas & the island of Ireland",
+            "name": "Seas & the Island of Ireland",
             "scope": "Ireland",
             "shelf": "water",
             "years": null,
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points",
+            "name": "Theoretical Flood Extents",
+            "scope": "Ireland",
+            "shelf": "water",
+            "years": [
+              2018,
+              2018
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "water-quality-wfd-status--boundaries",
+            "name": "Water Framework Directive Status",
+            "scope": "Northern Ireland",
+            "shelf": "water",
+            "years": [
+              2015,
+              2015
+            ],
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -5041,9 +4954,9 @@
             "versions": 0
           },
           {
-            "id": "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points",
-            "name": "Theoretical Flood Extents (Current Day Scenario)",
-            "scope": "Ireland",
+            "id": "water-quality-wfd-status",
+            "name": "Water Framework Directive Status",
+            "scope": "Northern Ireland",
             "shelf": "water",
             "years": null,
             "known": 1,
@@ -5053,9 +4966,21 @@
             "versions": 0
           },
           {
-            "id": "municipal-services-and-utilities-water-supply",
-            "name": "Water Districts (Roscommon)",
+            "id": "rivers-lakes-and-catchments-water",
+            "name": "Water Points",
             "scope": "Republic of Ireland",
+            "shelf": "water",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "water-quality-pollution-risk--boundaries",
+            "name": "Water Pollution Risk",
+            "scope": "Northern Ireland",
             "shelf": "water",
             "years": null,
             "known": 1,
@@ -5070,8 +4995,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 56,
-          "complete": 56,
+          "known": 64,
+          "complete": 64,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -5079,31 +5004,31 @@
         "series": [
           {
             "id": "nature-habitats-and-designated-sites-habitat-network",
-            "name": "Habitat Networks",
+            "name": "Habitats",
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 25,
-            "complete": 25,
+            "known": 28,
+            "complete": 28,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "nature-habitats-and-designated-sites-designated-and-protected-sites",
-            "name": "Designated Environmental Areas",
+            "name": "Protected Areas",
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 13,
-            "complete": 13,
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
           },
           {
             "id": "agriculture-and-land-management-livestock-holdings",
-            "name": "Livestock",
+            "name": "Livestock Holdings",
             "scope": "Northern Ireland",
             "shelf": "environment-and-land-use",
             "years": [
@@ -5129,8 +5054,35 @@
             "versions": 0
           },
           {
+            "id": "trees-hedgerows-and-woodland-trees-woodlands-and-tpos",
+            "name": "Trees & Woodlands",
+            "scope": "Republic of Ireland",
+            "shelf": "environment-and-land-use",
+            "years": null,
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "energy-and-climate-energy-infrastructure",
             "name": "Energy Infrastructure",
+            "scope": "Republic of Ireland",
+            "shelf": "environment-and-land-use",
+            "years": [
+              2026,
+              2026
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "trees-hedgerows-and-woodland-hedgerows-and-corridors",
+            "name": "Hedgerows & Wildlife Corridors (Roscommon)",
             "scope": "Republic of Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
@@ -5145,7 +5097,10 @@
             "name": "Land Cover",
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
-            "years": null,
+            "years": [
+              2018,
+              2018
+            ],
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -5153,8 +5108,38 @@
             "versions": 0
           },
           {
-            "id": "trees-hedgerows-and-woodland-trees-woodlands-and-tpos",
-            "name": "Trees",
+            "id": "landscape-and-scenic-amenity-landscape-character-areas",
+            "name": "Landscape Character Areas",
+            "scope": "Ireland",
+            "shelf": "environment-and-land-use",
+            "years": [
+              2022,
+              2022
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "landscape-and-scenic-amenity-landscape-character-types",
+            "name": "Landscape Character Types",
+            "scope": "Republic of Ireland",
+            "shelf": "environment-and-land-use",
+            "years": [
+              2014,
+              2014
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "trees-hedgerows-and-woodland-wicklow-county-council",
+            "name": "Tree Preservation Orders (Wicklow)",
             "scope": "Republic of Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
@@ -5166,13 +5151,10 @@
           },
           {
             "id": "energy-and-climate-energy-infrastructure--boundaries",
-            "name": "Decarbonising Zone (Dún Laoghaire-Rathdown)",
+            "name": "Decarbonising Zones (Dún Laoghaire-Rathdown)",
             "scope": "Republic of Ireland",
             "shelf": "environment-and-land-use",
-            "years": [
-              2026,
-              2026
-            ],
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -5181,13 +5163,22 @@
           },
           {
             "id": "land-cover-and-land-use-land-use",
-            "name": "Historical Land Use",
+            "name": "Land Use",
             "scope": "Northern Ireland",
             "shelf": "environment-and-land-use",
-            "years": [
-              2025,
-              2025
-            ],
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "trees-hedgerows-and-woodland-hedgerows-and-corridors--lines",
+            "name": "Treelines (Roscommon)",
+            "scope": "Republic of Ireland",
+            "shelf": "environment-and-land-use",
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -5199,10 +5190,19 @@
             "name": "Wetlands (Roscommon)",
             "scope": "Republic of Ireland",
             "shelf": "environment-and-land-use",
-            "years": [
-              2017,
-              2017
-            ],
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "nature-habitats-and-designated-sites-wetlands-survey--boundaries",
+            "name": "Wetlands (Roscommon)",
+            "scope": "Republic of Ireland",
+            "shelf": "environment-and-land-use",
+            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -5215,16 +5215,16 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 59,
-          "complete": 59,
+          "known": 68,
+          "complete": 68,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 1
+          "versions": 0
         },
         "series": [
           {
             "id": "aerial-imagery-and-elevation-osni-orthophoto-coverage",
-            "name": "Coastline from OSNI Orthophotos",
+            "name": "OSNI Orthophoto Coverage",
             "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": [
@@ -5233,30 +5233,6 @@
             ],
             "known": 13,
             "complete": 13,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geology-and-soils-geology-maps",
-            "name": "Geology",
-            "scope": "Ireland",
-            "shelf": "earth-and-terrain",
-            "years": null,
-            "known": 11,
-            "complete": 11,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-radiometric",
-            "name": "Tellus Regional Airborne Geophysical Survey",
-            "scope": "Northern Ireland",
-            "shelf": "earth-and-terrain",
-            "years": null,
-            "known": 10,
-            "complete": 10,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -5277,11 +5253,14 @@
             "versions": 0
           },
           {
-            "id": "geology-and-soils-geology-maps--lines",
+            "id": "geology-and-soils-geology-maps",
             "name": "Geology",
             "scope": "Ireland",
             "shelf": "earth-and-terrain",
-            "years": null,
+            "years": [
+              2012,
+              2012
+            ],
             "known": 5,
             "complete": 5,
             "partial": 0,
@@ -5292,6 +5271,45 @@
             "id": "hills-and-mountains-hills-and-highlands",
             "name": "Mountains",
             "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              2026,
+              2026
+            ],
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-radiometric",
+            "name": "Radiometric Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
+            "name": "Soil Geochemistry",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 5,
+            "complete": 5,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-stream-sediments",
+            "name": "Stream Sediment & Water Geochemistry",
+            "scope": "Northern Ireland",
             "shelf": "earth-and-terrain",
             "years": null,
             "known": 5,
@@ -5324,6 +5342,60 @@
               2026,
               2026
             ],
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geology-and-soils-boreholes-and-cores",
+            "name": "Boreholes & Cores",
+            "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              1500,
+              2026
+            ],
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-magnetic",
+            "name": "Magnetic Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geology-and-soils-minerals-and-mining",
+            "name": "Minerals & Mining",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": [
+              2025,
+              2025
+            ],
+            "known": 3,
+            "complete": 3,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-electromagnetic",
+            "name": "Electromagnetic Survey",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,
@@ -5332,13 +5404,25 @@
           },
           {
             "id": "aerial-imagery-and-elevation-elevation-models",
-            "name": "Terrain (2D)",
+            "name": "Elevation Models",
             "scope": "Ireland",
             "shelf": "earth-and-terrain",
             "years": [
               2014,
               2026
             ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "geology-and-soils-geology-maps--lines",
+            "name": "Geology",
+            "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
             "known": 2,
             "complete": 2,
             "partial": 0,

@@ -162,6 +162,8 @@ for (const size of SIZES) {
       await expect(main.locator('h2')).toHaveText(['Why Civgraph exists']);
       await expect(main).toContainText('Site founder and owner Scott Moore has been posting maps and graphics to Twitter for years');
       await expect(main).toContainText('Civgraph exists as a solution to these issues, and is firmly a cross-border project.');
+      // The section fades in when it is scrolled to (09-animations.js), and is hidden until then: go to it as a reader does.
+      await main.locator('section .cta-row').scrollIntoViewIfNeeded();
       await expect(main.getByRole('link', { name: 'Our about page' })).toHaveAttribute('href', '/pages/about');
       await expect(main.locator('.byline')).toHaveText('(Written by Phelim Birch, based on a May 2025 blog post by Scott Moore)');
       await expect(main.locator('.byline a')).toHaveAttribute('href', 'https://scottmoore.xyz/p/ive-made-100-historic-ni-maps-available');

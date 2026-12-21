@@ -344119,9 +344119,9 @@
     "ireland-local"
    ],
    "parties": [
-    "Independent",
     "Irish Labour",
     "Non party/Independent",
+    "Socialist Party of Ireland",
     "Workers'",
     "Workers' Party"
    ],
@@ -348233,6 +348233,7 @@
    ],
    "parties": [
     "Fianna Fáil",
+    "Independent",
     "Non party/Independent"
    ],
    "keyedBy": "src",
@@ -490184,7 +490185,7 @@
     "ireland-local"
    ],
    "parties": [
-    "National Party",
+    "Independent",
     "Non party/Independent"
    ],
    "keyedBy": "src",
@@ -531151,7 +531152,10 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Chichester Parkinson-Fortescue, 1st Baron Carlingford)",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "mergedFrom": [
+    900332
+   ]
   },
   {
    "id": "p123829",
@@ -614224,7 +614228,7 @@
    ],
    "parties": [
     "Irish Labour",
-    "Socialist"
+    "Socialist Labour Party"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21891)",
@@ -626263,7 +626267,8 @@
     "ireland-local"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Socialist Labour Party"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:11197)",
@@ -638721,7 +638726,7 @@
     "ireland-local"
    ],
    "parties": [
-    "Independent"
+    "Socialist Labour Party"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:11219)",
@@ -661333,7 +661338,7 @@
     "ireland-local"
    ],
    "parties": [
-    "Independent"
+    "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:22051)",
@@ -762358,7 +762363,7 @@
     "ireland-local"
    ],
    "parties": [
-    "Sinn Féin"
+    "Sinn Féin (Workers' Party)"
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -1117703,29 +1117708,6 @@
    "matchKeys": [
     "chaworth brabazon",
     "chaworth brabazon 6th earl of meath"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900332",
-   "personId": 900332,
-   "displayName": "Chichester Fortescue",
-   "aliases": [
-    "Chichester Fortescue"
-   ],
-   "matchKeys": [
-    "chichester fortescue"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
