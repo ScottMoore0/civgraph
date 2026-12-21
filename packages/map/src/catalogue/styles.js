@@ -283,7 +283,7 @@ export const CATALOGUE_CSS = `
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
 /* A series of statistics: its icon before its name, and the statistic a search found in it. */
-.cn-row__icon { width: 22px; height: 22px; margin: -5px 6px -5px 0; vertical-align: -5px; color: var(--cn-muted); }
+.cn-row__icon { width: 22px; height: 22px; margin: -6px 6px -4px 0; vertical-align: -3px; color: var(--cn-muted); }
 .cn-row__asked { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
 .cn-row__asked:empty { display: none; }
 .cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
@@ -375,11 +375,12 @@ export const CATALOGUE_CSS = `
    line, the menu and its buttons under them with the pane's whole width for the name. */
 @container (max-width: 520px) { .cn-picker { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "for acts" "nav nav"; } }
 .cn-picker .cn-iconbtn:disabled { opacity: .4; cursor: default; background: none; }
-/* An opened series of statistics: under "Details for", the menus of its measure, place, year and area,
-   two to a line in the side pane and on a phone, then its Add button. */
+/* An opened series of statistics: under "Details for", the menu of its measure, the longest names, on a
+   line of its own, then its place and year, then its area, and its Add button. */
 .cn-statistic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.cn-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 10px; margin-bottom: 10px; }
-.cn-choice { display: grid; gap: 2px; min-width: 0; }
+.cn-choices { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px 10px; margin-bottom: 10px; }
+.cn-choice:has([data-cn-choice="measure"]) { grid-column: 1 / -1; }
+.cn-choice { display: grid; gap: 2px; min-width: 0; justify-items: start; }
 .cn-picks .cn-chip__dot { display: none; }
 @media (max-width: 768px), (pointer: coarse) {
   .cn-statistic .cn-picker__select, .cn-statistic__choices .cn-add { min-height: 44px; font-size: 16px; }
