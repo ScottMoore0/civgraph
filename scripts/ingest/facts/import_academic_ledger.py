@@ -503,6 +503,14 @@ WEB = {
         'publisher': 'Northern Ireland Assembly', 'url': 'https://archive.niassembly.gov.uk/procedures/2007mandate/procedures_mem.htm', 'accessed': '2026-12-20'},
     'nia-procedures-report-2010': {'kind': 'official', 'title': 'Northern Ireland Assembly (archive), Committee on Procedures, End of Session Report 2009-10 (the change of Chairperson)',
         'publisher': 'Northern Ireland Assembly', 'url': 'https://archive.niassembly.gov.uk/procedures/2007mandate/reports/end_of_session_report_0910.htm', 'accessed': '2026-12-20'},
+    'nia-minutes-2020-01-14': {'kind': 'official', 'title': 'Northern Ireland Assembly, Minutes of Proceedings, Tuesday 14 January 2020 (the Speaker confirmed the appointment of Mr Paul Givan as Chairperson of the Committee for Justice)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://www.niassembly.gov.uk/assembly-business/minutes-of-proceedings/session-2019-20/tuesday-14-january-2020', 'accessed': '2026-12-21'},
+    'nia-minutes-2021-06-14': {'kind': 'official', 'title': 'Northern Ireland Assembly, Minutes of Proceedings, Monday 14 June 2021 (Mr Paul Givan resigned as Chairperson of the Committee for Justice, with immediate effect; Mr Mervyn Storey nominated to the vacancy)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://www.niassembly.gov.uk/assembly-business/minutes-of-proceedings/session-2020---2021/monday-14-june-2021', 'accessed': '2026-12-21'},
+    'nia-justice-membership-2017-22': {'kind': 'official', 'title': 'Northern Ireland Assembly, Committee for Justice 2017-2022: membership (with effect from 14 June 2021 Mr Mervyn Storey replaced Mr Paul Givan as Chairperson)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://www.niassembly.gov.uk/assembly-business/committees/2017-2022/justice/membership/', 'accessed': '2026-12-21'},
+    'nia-open-data-givan-roles': {'kind': 'official', 'title': 'Northern Ireland Assembly open data: member roles of Paul Givan (Committee for Justice, Committee Chair, 14 January 2020 to 14 June 2021)',
+        'publisher': 'Northern Ireland Assembly', 'url': 'https://data.niassembly.gov.uk/members.asmx/GetMemberRolesByPersonId_JSON?personId=268', 'accessed': '2026-12-21'},
     'irish-examiner-2005-06-24': {'kind': 'newspaper', 'title': 'Irish Examiner, "Empey wins UUP leadership battle" (24 June 2005: elected that night, 321 votes to 287, to take over from David Trimble)',
         'publisher': 'Irish Examiner', 'url': 'https://www.irishexaminer.com/news/arid-30208688.html', 'accessed': '2026-12-20'},
     'irish-times-2005-06-25': {'kind': 'newspaper', 'title': 'The Irish Times, "Empey elected new leader of the UUP" (25 June 2005: elected the night before, 321 votes to 287)',
@@ -557,6 +565,12 @@ RESEARCHED = [
     {'person': '57185', 'office': 'ni-assembly-committee-chair-procedures', 'start': '2010-04-13', 'end': None, 'began': 'appointed', 'ended': None, 'still': '2010-12-31',
      'web': ['nia-procedures-members', 'nia-procedures-report-2010'], 'facts': ['r20-0046', 'r20-0052'],
      'how': "Wallace Browne (Lord Browne of Belmont), DUP MLA for Belfast East, whom the Assembly's record names; the yearbook prints John Browne"},
+    # Paul Givan's second term as chair of the Committee for Justice, after the Assembly returned in January 2020; he
+    # resigned on 14 June 2021, three days before he became First Minister (owner, 21 Dec 2026; w60-data). The
+    # yearbook's 2020 row is cited here, not on his first term (2011-14), which it had been read into.
+    {'person': '98200', 'office': 'ni-assembly-committee-chair-justice', 'start': '2020-01-14', 'end': '2021-06-14', 'began': 'appointed', 'ended': 'resigned',
+     'web': ['nia-minutes-2020-01-14', 'nia-minutes-2021-06-14', 'nia-justice-membership-2017-22', 'nia-open-data-givan-roles'], 'facts': ['r17-0051'],
+     'how': "Paul Givan, DUP MLA for Lagan Valley, named in the Assembly's record"},
 ]
 # Held tenures of the journal steps completed by two independent sources (w60-data, 20 Dec 2026): tenure id -> what is
 # set or dropped, and the sources cited on it. Applied after those steps, which write the tenure without it.
@@ -665,6 +679,9 @@ def build_tenures(taken_rows, rows_by_id, mine):
             t['matchedBy'] = how_of[(oid, pid)]
             t['citations'] = []
             add_cites(t, seg['facts'])
+            if set(seg['facts']) <= RESEARCHED_FACTS:
+                # already cited on the researched tenure that settles them (above), not on an older open term
+                continue
             clash = [h for h in held_by_key.get((oid, pid), []) if overlaps(h, t) or inside_open(h, t)]
             gov = [h for h in held_by_key.get((oid, pid), []) if h['id'] in gov_ids and gov04_overlap(h, t)]
             if gov and not clash:

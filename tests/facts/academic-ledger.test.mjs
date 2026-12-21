@@ -55,7 +55,7 @@ test('yearbook tenures: snapshots give in post by, never a start; no stale list 
 
 test('tenures settled by research cite two independent records beside the work', () => {
   const settled = tenures.filter((t) => factsOf(t).some((f) => f.startsWith('w59-academic:')));
-  assert.equal(settled.length, 9); // 6 of 18 Dec + Foster and McGuinness 2016-17, and Browne (w60-data)
+  assert.equal(settled.length, 10); // 6 of 18 Dec + Foster and McGuinness 2016-17, Browne (w60-data), and Givan's Justice term of 2020-21 (owner, 21 Dec 2026)
   for (const t of settled) assert.ok(t.citations.filter((c) => c.kind !== 'academic').length >= 2, t.id);
   const foster = settled.find((t) => t.personId === '57642' && t.officeId === 'ni-executive-minister-enterprise-trade-and-investment');
   assert.deepEqual([foster.start, foster.end], ['2008-06-09', '2011-05-16']);
@@ -101,4 +101,13 @@ test('the Ulster Unionist leadership passed from David Trimble to Reg Empey on 2
   assert.deepEqual([trimble.end, trimble.endPrecision, trimble.stillInPostOn], ['2005-06-24', 'day', undefined]);
   assert.deepEqual([empey.start, empey.startPrecision, empey.startBy], ['2005-06-24', 'day', undefined]);
   for (const t of [trimble, empey]) assert.ok(new Set(t.citations.filter((c) => c.kind === 'newspaper').map((c) => c.publisher)).size >= 2, t.id);
+});
+
+test("Paul Givan chairs the Committee for Justice from 14 January 2020 to 14 June 2021, and the 2020 yearbook row is cited there, not on his 2011 term", () => {
+  const term = tenures.find((t) => t.id === 'ni-assembly-committee-chair-justice:98200:2020-01-14');
+  assert.deepEqual([term.start, term.end, term.began, term.ended], ['2020-01-14', '2021-06-14', 'appointed', 'resigned']);
+  assert.ok(term.citations.some((c) => c.fact === 'r17-0051'));
+  assert.ok(term.citations.filter((c) => /Minutes of Proceedings/.test(c.title)).length >= 2);
+  const first = stage5.find((t) => t.id === 'ni-assembly-committee-chair-justice:98200:by-2011-12-31');
+  assert.ok(!first.citations.some((c) => c.fact === 'r17-0051'));
 });
