@@ -28,7 +28,7 @@ export interface UiCallbacks {
   onMapLoad: (mapId: string, options?: { replace?: string[] }) => Promise<unknown>;
   onMapUnload: (mapId: string) => Promise<unknown>;
   onMapToggle: (mapId: string) => void;
-  onCheckMapLoaded: (mapId: string) => boolean;
+  onCheckMapLoaded: (mapId: string, how?: { single?: boolean }) => boolean;
   onCheckMapSettled: (mapId: string) => string;
   onCheckMapVisible: (mapId: string) => boolean;
   onLoadSingleFeature: (mapId: string, featureId: string | number, featureName: string | null, bbox: number[] | null | undefined, options?: Record<string, unknown>) => Promise<{ feature?: DetailFeature & { featureName?: string } } | null>;

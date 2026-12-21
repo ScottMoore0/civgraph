@@ -191,7 +191,7 @@ export class UiWiringMethods {
       this.updateActiveLayers();
       this.updateURLState();
     };
-    uiController.onCheckMapLoaded = (mapId) => this.isMapLoaded(mapId);
+    uiController.onCheckMapLoaded = (mapId, how) => this.isMapLoaded(mapId, how);
     uiController.onCheckMapSettled = (mapId) => this.settleOutcomes?.get(mapId) || 'unknown';
     uiController.onCheckMapVisible = (mapId) => this.isMapVisible(mapId);
     uiController.onReorderLayers = (ids) => this.setActiveLayerOrder(ids);

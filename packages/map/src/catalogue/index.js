@@ -2071,7 +2071,7 @@ export class CatalogueNext {
   /* ================================================================ actions on the map */
 
   /** @param {string} id */
-  isLoaded(id) { try { return Boolean(this.ui?.onCheckMapLoaded?.(id)); } catch { return false; } }
+  isLoaded(id) { try { return Boolean(this.ui?.onCheckMapLoaded?.(id, { single: this.data?.maps[id]?.kind === 'statistic' })); } catch { return false; } }
   /** @param {string} id */
   isVisible(id) { try { return this.ui?.onCheckMapVisible ? Boolean(this.ui.onCheckMapVisible(id)) : true; } catch { return true; } }
   /** @param {CatalogueRowElection} e */

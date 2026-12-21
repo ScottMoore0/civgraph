@@ -293,7 +293,7 @@ export interface CatalogueUi {
   showCatalogueDetailView?(mapId: string, addToHistory?: boolean): void;
   onAddressSelect?: ((lat: number, lon: number, label: string) => void) | null;
   onOpenElectionEntityDetail?: ((kind: string, id: string, name: string) => void) | null;
-  onCheckMapLoaded?: ((mapId: string) => unknown) | null;
+  onCheckMapLoaded?: ((mapId: string, how?: { single?: boolean }) => unknown) | null;
   onCheckMapVisible?: ((mapId: string) => unknown) | null;
   onCheckElectionLoaded?: ((body: string, date: string) => unknown) | null;
   onMapLoad?: ((mapId: string, options?: { replace?: string[] }) => unknown) | null;
