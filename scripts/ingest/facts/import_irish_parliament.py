@@ -711,6 +711,7 @@ def main():
     ours = {i['id'] for i in inst} | {o['id'] for o in offs}
     offices_doc['institutions'] = [i for i in offices_doc['institutions'] if i['id'] not in ours] + inst
     offices_doc['offices'] = [o for o in offices_doc['offices'] if o['id'] not in ours] + offs
+    file_decided_seats(tenures)
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t.get('startBy') or t['end'] or '', t['id']))
     lost = keep_tagged_citations(tenures, json.load(open(TENURES_FILE, encoding='utf-8'))['tenures'])
     if lost and args.write:
@@ -759,6 +760,22 @@ def main():
 # by-election of 1798, academic-pre1801 step) with its date in the elections index, and citations on its tenures
 # whose fact carries '@<step>' (the academic steps tag theirs so). A run keeps all of them as they stand.
 TAG_MARK = '@'
+
+# Seats a biography does not name, filed where another source does (owner, 20 Dec 2026, w59-pre1801 question 1):
+# tenure id -> (the seat's office, a note).
+DECIDED_SEATS = {
+    'irish-commons-member:126008:1797': ('irish-commons-drogheda', 'Returned in November 1797; unseated on petition and elected again on 16 March 1798'),
+}
+
+
+def file_decided_seats(tenures):
+    """Give the tenures of DECIDED_SEATS their seat, its note and the id that follows from it."""
+    for t in tenures:
+        if t['id'] in DECIDED_SEATS:
+            office, note = DECIDED_SEATS[t['id']]
+            t['id'] = office + t['id'][len(t['officeId']):]
+            t['officeId'], t['note'] = office, note
+    return tenures
 
 
 def tagged(c):

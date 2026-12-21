@@ -847,6 +847,18 @@ test('selected Dail 2024 Galway East pane computes constituency percentages and 
   // The changes sit under the vote and share values; the minus is a real minus sign.
   expect(state.summaryChanges[0].slice(3, 7)).toEqual(['', '', '+11,694', '+0.34']);
 
+  // The pane opens tall since 18 Dec 2026 (pane-height.mjs), at its limit in this window: pull it down
+  // first, so there is room for the drag up that the checks below are about.
+  const opened = await page.evaluate(() => {
+    const handle = document.querySelector('[data-election-pane-resize]').getBoundingClientRect();
+    return { height: document.getElementById('electionResultsPane').getBoundingClientRect().height, x: handle.left + handle.width / 2, y: handle.top + handle.height / 2 };
+  });
+  await page.mouse.move(opened.x, opened.y);
+  await page.mouse.down();
+  await page.mouse.move(opened.x, opened.y + 90);
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => document.getElementById('electionResultsPane').getBoundingClientRect().height)).toBeLessThan(opened.height - 60);
+
   const beforeResize = await page.evaluate(() => {
     const pane = document.getElementById('electionResultsPane').getBoundingClientRect();
     const appMain = document.querySelector('.app-main').getBoundingClientRect();

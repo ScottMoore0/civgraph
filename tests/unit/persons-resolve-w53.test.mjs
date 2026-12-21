@@ -50,8 +50,9 @@ test('W53R-01 each merged id redirects to the person who keeps his id, is no lon
 
 test('W53R-02 the decisions join the persons the research settled; the probable duplicates were left to later research (w55-persons)', () => {
   const rows = read('data/facts/journal-person-decisions.csv').trim().split('\n');
-  // w55-persons (15 Dec 2026) added 22 decisions after these 90 (persons-w55.test.mjs)
-  assert.equal(rows.filter((r) => !/research of 15 Dec 2026 \(w55-persons/.test(r)).length - 1, 90, '89 research matches and the Somerville registration that moved');
+  // w55-persons (15 Dec 2026) added 22 decisions after these 90 (persons-w55.test.mjs), and w60-land (20 Dec 2026) one:
+  // the Chief Secretary Chichester Fortescue, 900332, is 123823 (academic-pre1801.test.mjs)
+  assert.equal(rows.filter((r) => !/research of 15 Dec 2026 \(w55-persons|\(w60-land; owner yes to w59-pre1801 question 2\)/.test(r)).length - 1, 90, '89 research matches and the Somerville registration that moved');
   assert.ok(!rows.some((r) => /,126441,/.test(r)), 'Archdall (126441) is left for the owner');
   // The probable sets were not merged here; w55-persons proved and merged all 13 (its test holds those).
   // The two the research named as survivors stay unredirected.

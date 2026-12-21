@@ -99,7 +99,9 @@ PARTIES = {
     'workers and unemployed action group': 'workers-and-unemployed-action-group', 'wuag': 'workers-and-unemployed-action-group',
     'workers and unemployed action': 'workers-and-unemployed-action-group',
     # The United Left of Joan Collins and Clare Daly (founded April 2013): the site's party of its 2014 local candidates.
-    'united left': 'united-left', 'human dignity alliance': None,
+    'united left': 'united-left',
+    # Rónán Mullen's party, in the registry since 20 Dec 2026 (the owner's yes).
+    'human dignity alliance': 'human-dignity-alliance',
     'renua ireland': 'renua', 'stop the water tax - socialist party': 'socialist-party',
     'anti austerity alliance': 'anti-austerity-alliance', 'people before profit alliance': 'pbp',
     'niwc': None, 'niup': None, 'uuap': None, 'independent unionist': None,

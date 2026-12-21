@@ -1120,7 +1120,7 @@ test('N23 elections: shelves start closed, general elections by default, by-elec
   // The summary offers the by-elections the default leaves out.
   const by = catalogue.elections.length - generals.length;
   const show = pane(page).locator('.cn-summary [data-cn-filter="ekind"][data-value=""]');
-  await expect(show).toHaveText(`Click here to show ${by.toLocaleString('en-GB')} bye-elections too`);
+  await expect(show).toHaveText(`Click here to show ${by.toLocaleString('en-GB')} bye-elections too`) /* Phelim Birch's words and spelling (owner, 18 Dec 2026) */;
   await show.click();
   await expect(pane(page).locator('.cn-erow')).toHaveCount(rowsOf(catalogue.elections));
   // A link to a body opens its shelf.
