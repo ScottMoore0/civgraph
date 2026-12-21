@@ -745,6 +745,19 @@
   white-space: nowrap;
 }
 
+/* The Licence link (owner, 21 Dec 2026): light like the footer's other links, in both themes. It
+   took the page's link green before, near-invisible on the footer. Underlined, as it sits in a line of text. */
+.ftr__meta a {
+  color: var(--chrome-ink-4);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.ftr__meta a:hover,
+.ftr__meta a:focus-visible {
+  color: var(--chrome-ink-1);
+}
+
 @media (max-width: 900px) {
   .ftr {
     margin-top: 3.5rem;

@@ -157,7 +157,7 @@ for (const size of SIZES) {
       await expect(page.locator('.hero .lede')).toHaveText('Our site features a vast collection of maps, election and demographic data, profiles for people and political parties, apps for finding information and more. Everything is free to view and download.');
       await expect(page.locator('.shot-hero figcaption')).toHaveText('A map of Northern Ireland’s 1984 electoral wards, one of over 100 maps our team has custom-made for this site. From here, you can view more information on the wards and how their boundaries were drawn, see changes made from earlier/later boundaries or overlay any other map from our collection.');
       await expect(page.locator('.stats .stat__l')).toHaveText(['maps', 'statistical tables', 'elections & referendums', 'election candidates']);
-      expect(await page.locator('.stats .stat__n').evaluateAll((els) => els.map((el) => el.getAttribute('data-stat')))).toEqual(['publicMaps', 'statistics', 'elections', 'people']);
+      expect(await page.locator('.stats .stat__n').evaluateAll((els) => els.map((el) => el.getAttribute('data-stat')))).toEqual(['publicMaps', 'statistics', 'elections', 'candidates']);
       const main = page.locator('main');
       await expect(main.locator('h2')).toHaveText(['Why Civgraph exists']);
       await expect(main).toContainText('Site founder and owner Scott Moore has been posting maps and graphics to Twitter for years');
@@ -204,6 +204,17 @@ for (const size of SIZES) {
       await expect(page.locator('.stat-table, [data-stat]')).toHaveCount(0);
       await expect(page.locator('footer a[href="/pages/about#licence"]')).toHaveCount(1);
       await noSidewaysScroll(page);
+    });
+    test('Footer: the Licence link is as light as the footer’s other links, in both themes', async ({ page }) => {
+      for (const theme of ['light', 'dark']) {
+        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+        for (const url of ['/', '/pages/about.html', '/browse/']) {
+          await page.goto(url);
+          await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+          const colour = (/** @type {string} */ sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).color);
+          await expect.poll(() => colour('.ftr__meta a'), { message: `${theme} ${url}` }).toBe(await colour('.ftr__nav a'));
+        }
+      }
     });
     test('Status: its address works, hidden from search engines, linked from no menu or footer', async ({ page }) => {
       const res = await page.goto('/pages/status.html');
