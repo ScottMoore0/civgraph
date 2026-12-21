@@ -58,7 +58,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  * }} MapRecord
  */
 /** @typedef {{ id: string, name: string, blurb?: string, subjects: string[] }} SourceShelf */
-/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[], categories?: import('./statistics.mjs').Category[], cards?: import('./statistics.mjs').Card[], areas?: import('./statistics.mjs').Area[] }} SourceSubject */
+/** @typedef {{ id: string, name: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], themes?: import('./statistics.mjs').Theme[], categories?: (import('./statistics.mjs').Category & { series?: string[] })[], cards?: import('./statistics.mjs').Card[], areas?: import('./statistics.mjs').Area[], tables?: number }} SourceSubject */
 /**
  * A series as the curator writes it in catalogue.source.json.
  * @typedef {{
@@ -67,8 +67,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   moreYears?: Record<string, number[]>, localOf?: Record<string, string>, countiesFrom?: Record<string, string>,
  *   versionLabels?: Record<string, string>, labels?: Record<string, string>, notes?: Record<string, string>,
  *   units?: Record<string, string>, unit?: string, unitFromLabel?: boolean, aliases?: string[], description?: string,
- *   at?: Record<string, import('./statistics.mjs').StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[],
- *   formerly?: Record<string, number>,
+ *   at?: Record<string, import('./statistics.mjs').StatisticAt>, measure?: Record<string, number>, measures?: string[],
+ *   formerly?: Record<string, number>, topics?: import('./statistics.mjs').Topic[],
  *   current?: string[], range?: import('./row-years.mjs').CuratedRange, noCount?: boolean, ownNames?: boolean, rowNames?: Record<string, string>,
  *   noOrders?: string[], credit?: string
  * }} SourceSeries
@@ -107,7 +107,8 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   kind: string, members: Member[], todo?: Labelled[], local?: (Labelled & { of?: string })[], years?: number[], present?: boolean, fullName?: string, ownNames?: boolean,
  *   thumb?: string, color?: string, provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[],
  *   status?: Record<string, number>, aliases?: string[], alt?: string[],
- *   description?: string, about?: unknown, pick?: string, measures?: string[], formerly?: Record<string, number>, credit?: string
+ *   description?: string, about?: unknown, measures?: string[], formerly?: Record<string, number>, credit?: string,
+ *   topics?: (Omit<import('./statistics.mjs').Topic, 'scope'> & { alt?: string[], about?: unknown, fullName?: string })[]
  * }} SeriesOut
  */
 /**
@@ -156,7 +157,7 @@ const source = withStatistics(read('data/catalogue/catalogue.source.json'), read
 const ALT = {
   irishNames: catalogueIrishNames(read('site/assets/i18n/en.json').strings || {}, read('site/assets/i18n/ga.json').strings || {}),
   overlay: /** @type {Record<string, { ga?: string }>} */ (read('data/i18n/map-names.overlay.json').maps || {}),
-  oldIds: oldIdsByRow(source.seriesRedirects || {}),
+  oldIds: oldIdsByRow(source.seriesRedirects || {}, new Set(source.series.flatMap((s) => (s.topics || []).map((t) => t.id)))),
   subjectIds: source.subjects.map((/** @type {{ id: string }} */ s) => s.id),
 };
 // What a row or an election is, in a few sentences with their links (Phelim Birch's
@@ -467,6 +468,18 @@ const seriesOut = [];
 const aboutDoc = { schemaVersion: 1, maps: {}, rows: {} };
 /** @type {Set<string>} */
 const slugsSeen = new Set();
+/**
+ * A topic of a series of statistics as the pane reads it: its other names for search, and its
+ * description (Phelim Birch wrote them for the topics' own rows, 20 Dec 2026).
+ * @param {import('./statistics.mjs').Topic} t
+ */
+const topicOut = ({ scope: _scope, ...t }) => {
+  const alt = altNames({ name: t.name, members: [] }, { irishNames: ALT.irishNames, mapIrish: () => undefined, oldIds: ALT.oldIds.get(t.id) || [], subjectIds: ALT.subjectIds });
+  const about = descriptions.rows?.[t.id];
+  const { sources, ...shown } = /** @type {{ sources?: unknown }} */ (about || {});
+  if (sources) aboutDoc.rows[t.id] = sources;
+  return { ...t, ...(alt.length ? { alt } : {}), ...(about ? { about: describedBy(shown) } : {}) };
+};
 for (const s of source.series) {
   const recs = s.members.map((id) => ({ id, ...addMap(id) }));
   // A series of geographies treated as constant (townlands, like civil parishes) carries no
@@ -570,9 +583,9 @@ for (const s of source.series) {
   for (const m of members) {
     const at = s.at?.[m.id];
     if (at) m.at = at;
-    // Which of a statistic's measures it is (Religion: Catholic, Presbyterian ...).
+    // Which of its row's measures it is (Religion: Catholic, Presbyterian ...); the first goes unsaid.
     const measure = s.measure?.[m.id];
-    if (at && measure !== undefined) m.measure = measure;
+    if (at && measure) m.measure = measure;
   }
   // Dates in labels follow the site's one form, "1 Apr 1969" (packages/core/src/date-format.mjs), whether they
   // came from a map's name ("01 April 1969") or a curator's label ("04/10/1920").
@@ -590,10 +603,11 @@ for (const s of source.series) {
     scope: s.scope || '',
     // A topic counted both north and south, whichever country is asked for.
     ...(s.scopes ? { scopes: s.scopes } : {}),
-    ...(s.pick ? { pick: s.pick } : {}),
-    // A statistic's measures, in its order, and the measure each of its old rows' links opens on.
+    // A series of statistics: its topics, their measures in order, and the measure each old measure
+    // row's links open on. A topic has the description and other names its own row had.
+    ...(s.topics ? { topics: s.topics.map(topicOut) } : {}),
     ...(s.measures ? { measures: s.measures } : {}),
-    ...(s.formerly ? { formerly: s.formerly } : {}),
+    ...(s.formerly && Object.keys(s.formerly).length ? { formerly: s.formerly } : {}),
     // The curator's short credit for the collapsed row (credits.mjs shortRowCredit).
     ...(typeof s.credit === 'string' && s.credit.trim() ? { credit: s.credit.trim() } : {}),
     arrangement: s.arrangement,
@@ -637,11 +651,11 @@ for (const s of source.series) {
   if (!recs.length) entry.status = { placeholder: todoRecs.length };
   else if (statusCounts['ready'] !== recs.length) entry.status = statusCounts;
   if (s.aliases?.length) entry.aliases = s.aliases;
-  const alt = altNames(entry, { irishNames: ALT.irishNames, mapIrish: (id) => ALT.overlay[id]?.ga, oldIds: ALT.oldIds.get(s.id) || [], subjectIds: ALT.subjectIds });
+  const alt = s.topics ? [] : altNames(entry, { irishNames: ALT.irishNames, mapIrish: (id) => ALT.overlay[id]?.ga, oldIds: ALT.oldIds.get(s.id) || [], subjectIds: ALT.subjectIds });
   if (alt.length) entry.alt = alt;
   if (s.description) entry.description = s.description;
   // A row's source lists are not in the pane: they go with the maps' descriptions (map-about.json).
-  const rowAbout = descriptions.rows?.[s.id];
+  const rowAbout = s.topics ? undefined : descriptions.rows?.[s.id];
   if (rowAbout) {
     const { sources: rowSources, ...shown } = /** @type {{ sources?: unknown }} */ (rowAbout);
     entry.about = describedBy(shown);
@@ -652,10 +666,13 @@ for (const s of source.series) {
 /** The tab a kind's rows are under (data/registries/catalogue-kinds.json). @param {string} kind */
 const sectionLabelOfKind = (kind) => CATALOGUE_KINDS.kinds.find((/** @type {{ id: string }} */ k) => k.id === kind)?.sectionLabel || kind;
 // Rows that share a name are told apart wherever one of their maps is named (Phelim Birch, 27 Nov 2026).
-const fullNameOf = fullNames(seriesOut.filter((s) => s.members.length).map((s) => ({ id: s.id, name: s.name, scope: s.scope, section: sectionLabelOfKind(s.kind), until: s.present ? undefined : s.years?.[1] })));
+// A topic of the statistics stands for its series there, as its maps go by its name.
+const topics = source.series.flatMap((s) => (s.topics || []).map((/** @type {import('./statistics.mjs').Topic} */ t) => ({ id: t.id, name: t.name, scope: t.scope, section: sectionLabelOfKind('Statistics'), until: undefined })));
+const fullNameOf = fullNames([...topics, ...seriesOut.filter((s) => s.members.length && !s.topics).map((s) => ({ id: s.id, name: s.name, scope: s.scope, section: sectionLabelOfKind(s.kind), until: s.present ? undefined : s.years?.[1] }))]);
 for (const s of seriesOut) {
-  const full = fullNameOf.get(s.id);
+  const full = s.topics ? undefined : fullNameOf.get(s.id);
   if (full) s.fullName = full;
+  for (const t of s.topics || []) { const name = fullNameOf.get(t.id); if (name) t.fullName = name; }
 }
 for (const sub of source.subjects) for (const id of sub.toBeAdded || []) addMap(id);
 
@@ -941,7 +958,7 @@ const catalogue = {
   schemaVersion: 1,
   about: 'Built by scripts/build/catalogue/build-catalogue.mjs from data/catalogue/catalogue.source.json; do not edit.',
   shelves: source.shelves,
-  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.themes ? { themes: s.themes } : {}), ...(s.categories ? { categories: s.categories } : {}), ...(s.areas ? { areas: s.areas.map((a) => [a.name, a.official, a.size]) } : {}) })),
+  subjects: source.subjects.map((s) => ({ id: s.id, name: s.name, kind: s.kind, shelf: shelfOfSubject.get(s.id), series: s.series, toBeAdded: s.toBeAdded || [], ...(s.categories ? { categories: s.categories } : {}), ...(s.tables ? { tables: s.tables } : {}), ...(s.areas ? { areas: s.areas.map((a) => [a.name, a.official, a.size]) } : {}) })),
   series: seriesOut,
   maps: out.maps,
   elections: electionsOut,

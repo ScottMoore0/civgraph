@@ -24,7 +24,7 @@
  *     (catalogue.source.json `signedOff`). Re-pin with --update-baseline only deliberately.
  * Reports (without failing) the maps placed in a series but still placeholders, so that placeholders
  * are shown on purpose rather than by accident, and the statistics rows no statistic names (they are
- * listed under the series whose themes hold theirs).
+ * topics of the series whose themes hold theirs).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';

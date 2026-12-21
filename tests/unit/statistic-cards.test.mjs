@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { nearestStatistic, startingStatistic, statisticChoices, statisticChoicesHtml, statisticsToRemove, statisticYears } from '@civgraph/map/views/statistic-choices.mjs';
 import { censusExplorerUrl, statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
+import { topicsOf } from '../helpers/statistic-topics.mjs';
 
 const AREAS = [['Council', 'Local Government Districts 2014', 1], ['Council before 2015', 'Local Government Districts 1993', 1], ['County', 'Counties', 1], ['Ward', 'Wards 2014', 3], ['Small area', 'Data Zones 2021', 5]];
 const item = (id, ...at) => ({ id, at });
@@ -59,10 +60,10 @@ test('a card of several measures: a place keeps the measure where it has it, els
   assert.deepEqual([...html.matchAll(/stat-choices__text" aria-hidden="true">([^<]*)/g)].map((m) => m[1]), ['Presbyterian', 'NI', '2021', 'Ward']);
 });
 
-test('every choice of every card in the catalogue leads to a statistic of that card', () => {
+test('every choice of every topic in the catalogue leads to a statistic of that topic', () => {
   const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const { areas } = doc.subjects.find((s) => s.id === 'census-statistics');
-  const cards = doc.series.filter((s) => s.members[0]?.at);
+  const cards = topicsOf(doc);
   assert.ok(cards.length > 50);
   for (const card of cards) {
     const ids = new Set(card.members.map((m) => m.id));
@@ -94,7 +95,7 @@ test('Irish speakers by county: a slider of 7, 14 and 4 years, every stop a stat
   const doc = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const areas = doc.subjects.find((s) => s.id === 'census-statistics').areas.map((a) => [a.name, a.official, a.size]);
   // One of the two measures of Irish (Ability) (Phelim Birch's arrangement, 13 Dec 2026).
-  const card = doc.series.find((s) => s.id === 'census-statistics-irish-ability');
+  const card = topicsOf(doc).find((t) => t.id === 'census-statistics-irish-ability');
   assert.equal(card.measures[1], 'Irish speakers by county');
   const items = card.members.map((m) => ({ id: m.id, at: m.at, measure: m.measure }));
   const slider = (id) => statisticYears(statisticChoices(items, areas, id, card.measures));

@@ -49,15 +49,16 @@ export function nameFromRowId(id, subjectIds) {
 /**
  * The rows each row's old ids lead to, following a chain of redirects to its end.
  * @param {Record<string, string>} redirects  old row id -> the row it went into
- * @returns {Map<string, string[]>}  row id -> its old ids
+ * @param {Set<string>} [topics]  the topics of the statistics' series: a chain ends at one, whose old names are its own
+ * @returns {Map<string, string[]>}  row or topic id -> its old ids
  */
-export function oldIdsByRow(redirects) {
+export function oldIdsByRow(redirects, topics = new Set()) {
   /** @type {Map<string, string[]>} */
   const out = new Map();
   for (const from of Object.keys(redirects || {})) {
     let to = redirects[from];
     const seen = new Set([from]);
-    while (to && redirects[to] && !seen.has(to)) { seen.add(to); to = redirects[to]; }
+    while (to && !topics.has(to) && redirects[to] && !seen.has(to)) { seen.add(to); to = redirects[to]; }
     if (!to) continue;
     if (!out.has(to)) out.set(to, []);
     /** @type {string[]} */ (out.get(to)).push(from);
