@@ -285,6 +285,8 @@ export class CatalogueSearch {
     const shelfName = new Map(catalogue.shelves.map((s) => [s.id, s.name]));
     /** @type {SearchDoc[]} */
     this.docs = [];
+    /** Names of topics with a year in them ("Homes built before 1919"): typed whole, the year is a word. */
+    this.datedNames = new Set(catalogue.series.flatMap((s) => (s.topics || []).flatMap((t) => t.aliases || [])).map(normalise).filter((n) => /\d{4}/.test(n)));
     for (const s of catalogue.series) {
       // Each topic of a series of statistics is found on its own, by its names and its measures.
       const parts = s.topics?.length ? s.topics.map((t, i) => ({ t, until: s.topics?.[i + 1]?.from ?? Infinity })) : [null];
@@ -381,7 +383,7 @@ export class CatalogueSearch {
    *   local"), so the reader is after elections, not the parties or people sharing a word.
    */
   query(query, filters = {}) {
-    const { words, period: qPeriod } = parseQuery(query);
+    const { words, period: qPeriod } = this.datedNames.has(normalise(query)) ? { words: tokenise(query), period: null } : parseQuery(query);
     const fPeriod = filters.from || filters.to ? { from: filters.from || 0, to: filters.to || 9999 } : null;
     const period = qPeriod && fPeriod ? { from: Math.max(qPeriod.from, fPeriod.from), to: Math.min(qPeriod.to, fPeriod.to) } : (qPeriod || fPeriod);
     const phrase = words.join(' ');

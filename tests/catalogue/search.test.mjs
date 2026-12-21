@@ -191,6 +191,8 @@ test('a series of statistics is one hit, found by any of its topics, their measu
   assert.deepEqual(best('median age'), ['statistics-census-population', 'census-statistics-median-age']);
   assert.deepEqual(best('no car or van'), ['statistics-census-housing', 'census-statistics-households-with-no-car-or-van']);
   assert.deepEqual(best('personal independence payment'), ['statistics-other-benefits', 'census-statistics-benefits']);
+  // A name with a year in it is a name, not a date to search within.
+  assert.deepEqual(best('homes built before 1919'), ['statistics-census-housing', 'census-statistics-roi-built-before-1919']);
   assert.equal(find('population')[0].id, 'statistics-census-population');
   // One hit a row, and only the statistics of the topics found.
   for (const words of ['age', 'housing', 'religion', 'work']) { const ids = find(words).map((h) => h.id); assert.equal(new Set(ids).size, ids.length, words); }
