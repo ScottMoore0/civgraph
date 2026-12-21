@@ -47,10 +47,10 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
  *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
- *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, topics?: { id: string, name: string }[]
  * }} SourceSeries
  */
-/** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
+/** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], categories?: { id: string, series: string[] }[] }} SourceSubject */
 /**
  * @typedef {{
  *   shelves: { id: string, subjects?: string[], first?: string[], last?: string[] }[], subjects: SourceSubject[], series: SourceSeries[],
@@ -190,15 +190,22 @@ for (const problem of seriesRedirectProblems(source.seriesRedirects, new Set(ser
 // 1 Nov 2026): "Administrative Counties" is three series, one per scope.
 // A section shows one kind, so a plan's boundaries (Boundaries) and its points and routes (Places
 // & routes) may share the plan's name (Phelim Birch's review, 11 Nov 2026); the built addresses
-// still differ.
+// still differ. The Statistics section lists its series under Census and Other, always shown, and
+// Phelim Birch's list has a Housing, a Health and an Education in each (21 Dec 2026): one name in one
+// category is still a mistake, as is one topic's name twice in a series.
+const categoryOfSeries = new Map(source.subjects.flatMap((sub) => (sub.categories || []).flatMap((c) => c.series.map((id) => /** @type {[string, string]} */ ([id, c.id])))));
 const kindOfSeries = (/** @type {SourceSeries} */ s) => s.kind || subjectById.get(s.subject)?.seriesKind || (subjectById.get(s.subject)?.kind === 'Boundary' ? 'Boundary' : 'other');
 /** @type {Map<string, string[]>} */
 const byName = new Map();
 for (const s of source.series) {
-  const key = `${s.name.toLowerCase()}|${s.scope || ''}|${kindOfSeries(s)}`;
+  const key = `${s.name.toLowerCase()}|${s.scope || ''}|${kindOfSeries(s)}|${categoryOfSeries.get(s.id) || ''}`;
   byName.set(key, [...(byName.get(key) || []), s.id]);
 }
 for (const [key, ids] of byName) if (ids.length > 1) fail(`${ids.length} series in one scope are called "${key.split('|')[0]}" (${ids.join(', ')}): give each its years or subject`);
+for (const s of source.series) {
+  const names = (s.topics || []).map((t) => t.name.toLowerCase());
+  for (const name of new Set(names.filter((n, i) => names.indexOf(n) !== i))) fail(`series ${s.id} has two topics called "${name}"`);
+}
 for (const sub of source.subjects) for (const m of sub.toBeAdded || []) place(m, `subject ${sub.id} (to be added)`);
 
 let unplaced = 0;
@@ -256,7 +263,8 @@ if (existsSync(peoplePath)) {
 {
   /** @type {{ rows?: Record<string, Description>, maps?: Record<string, unknown>, elections?: Record<string, Description> }} */
   const desc = read('data/catalogue/descriptions.json');
-  const seriesIds = new Set(source.series.map((s) => s.id));
+  // A topic of a series of statistics is described as a row is.
+  const seriesIds = new Set(source.series.flatMap((s) => [s.id, ...(s.topics || []).map((t) => t.id)]));
   // The election manifest is built into tmp/records by the records build (packages/loader/src/paths.mjs).
   const manifestElections = JSON.parse(readFileSync(path.resolve(ROOT, ELECTION_MANIFEST), 'utf8')).elections || [];
   const electionKeys = new Set(manifestElections.map((/** @type {{ key: string }} */ e) => e.key));
