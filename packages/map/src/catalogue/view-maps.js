@@ -647,8 +647,15 @@ function seriesPanelHtml(c, s) {
     ${c.closedMaps?.has(s.id) ? '' : `<div class="cn-ed">${mapDescriptionHtml(c, id)}${factsHtml(c, m, c.rec(id))}</div>`}</div>`;
 }
 
-/** @param {CatalogueNext} _c @param {CatalogueRowMember} _sel @param {CatalogueMapRec} r */
-function factsHtml(_c, _sel, r) {
+/** A map's note as the last of its facts, '' for none. @param {string | null | undefined} note */
+export const noteHtml = (note) => (note ? `<dt>Note</dt><dd>${esc(note)}</dd>` : '');
+
+/**
+ * A map's facts. The maps' notes come after the first load (CatalogueNext.fillNotes): facts drawn
+ * before them name their map, and the note is added there when it comes.
+ * @param {CatalogueNext} c @param {CatalogueRowMember} sel @param {CatalogueMapRec} r
+ */
+function factsHtml(c, sel, r) {
   // Each fact the record has, as [label, text].
   const rows = /** @type {Array<[string, string]>} */ ([
     // Days, months and years only, "as at" where the date is a snapshot's (Phelim Birch, 1 Dec 2026).
@@ -656,7 +663,6 @@ function factsHtml(_c, _sel, r) {
     r.alternateDates?.length && ['Alternate dates', alternateDatesText(r.alternateDates)],
     r.licence && ['Licence', r.licence],
     r.status && r.status !== 'ready' && ['Status', r.status === 'placeholder' ? 'To be added: listed, not yet drawn' : 'Incomplete'],
-    r.note && ['Note', r.note],
   ].filter(Boolean)).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`);
   if (r.orders?.length) {
     // Orders that took effect on the same terms are listed together, once.
@@ -669,7 +675,9 @@ function factsHtml(_c, _sel, r) {
     }
     rows.splice(1, 0, `<dt>${r.orders.length > 1 ? 'Orders' : 'Order'}</dt><dd><ul class="cn-orders">${[...groups.values()].map((g) => `<li>${g.made.join('; ')}<ul>${g.purposes.map(([what, when]) => `<li>${esc(what)}: ${esc(when)}</li>`).join('')}</ul></li>`).join('')}</ul>${r.ordersSource ? `<span class="cn-orders__src">${esc(r.ordersSource)}</span>` : ''}</dd>`);
   }
-  return rows.length ? `<dl class="cn-facts">${rows.join('')}</dl>` : '';
+  const note = c.noteOf ? c.noteOf(sel.id) : r.note;
+  if (note) rows.push(noteHtml(note));
+  return rows.length ? `<dl class="cn-facts"${note === null ? ` data-cn-note-of="${esc(sel.id)}"` : ''}>${rows.join('')}</dl>` : '';
 }
 
 /** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueRowMember} sel */

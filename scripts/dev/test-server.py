@@ -47,11 +47,11 @@ with open(os.path.join(REPO, 'packages', 'served.json'), encoding='utf-8') as _f
 CATALOGUE_VIEWS = {'pane': 'catalogue.json', 'places': 'places.json', 'people': 'people.json'}
 # The pane split for /maps/'s first load (packages/core/src/catalogue-pane.mjs): written from
 # catalogue.json into tmp/ when it changes, as the records load stores them in D1.
-PANE_SPLIT = {'pane-core': 'catalogue-core.json', 'contests': 'contests.json'}
+PANE_SPLIT = {'pane-core': 'catalogue-core.json', 'contests': 'contests.json', 'map-notes': 'map-notes.json'}
 
 
 def _pane_split_file(view):
-    """The file of a pane half (?view=pane-core or ?view=contests), made from catalogue.json."""
+    """The file of a part of the pane (?view=pane-core, contests or map-notes), made from catalogue.json."""
     whole = os.path.join(REPO, 'data', 'catalogue', 'catalogue.json')
     out_dir = os.path.join(REPO, 'tmp', 'catalogue-split')
     out = os.path.join(out_dir, PANE_SPLIT[view])
@@ -63,9 +63,11 @@ def _pane_split_file(view):
     except OSError:
         return None
     index = doc.pop('contestIndex', {})
-    halves = {'pane-core': doc, 'contests': {'schemaVersion': doc.get('schemaVersion', 1), 'contestIndex': index}}
+    notes = {map_id: record.pop('note') for map_id, record in doc.get('maps', {}).items() if 'note' in record}
+    version = doc.get('schemaVersion', 1)
+    parts = {'pane-core': doc, 'contests': {'schemaVersion': version, 'contestIndex': index}, 'map-notes': {'schemaVersion': version, 'notes': notes}}
     os.makedirs(out_dir, exist_ok=True)
-    for name, part in halves.items():
+    for name, part in parts.items():
         with open(os.path.join(out_dir, PANE_SPLIT[name]), 'w', encoding='utf-8', newline='\n') as f:
             f.write(json.dumps(part, ensure_ascii=False, separators=(',', ':')) + '\n')
     return out

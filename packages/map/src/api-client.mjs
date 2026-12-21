@@ -107,10 +107,12 @@ export function fetchSpatialBatch(mapIds) {
 
 /** The whole catalogue document (data-service.js). */
 export const CATALOGUE_URL = '/_api/catalogue';
-/** The catalogue pane without its contest index: its first load (catalogue/flag.js). */
+/** The catalogue pane without its contest index and its maps' notes: its first load (catalogue/flag.js). */
 export const CATALOGUE_PANE_CORE_URL = '/_api/catalogue?view=pane-core';
 /** The contest index, read on the first search. */
 export const CATALOGUE_CONTESTS_URL = '/_api/catalogue?view=contests';
+/** The maps' notes, read when a row is first opened. */
+export const CATALOGUE_MAP_NOTES_URL = '/_api/catalogue?view=map-notes';
 /** The maps' own descriptions and the rows' source lists, read when a map's Details page first opens. */
 export const CATALOGUE_MAP_ABOUT_URL = '/_api/catalogue?view=map-about';
 /** The places search index. */

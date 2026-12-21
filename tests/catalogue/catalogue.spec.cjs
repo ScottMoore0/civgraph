@@ -877,6 +877,33 @@ test('N06 opening a row keeps its strip of chips; "Details for" chooses a map, b
   await expect.poll(() => route(page)).toMatch(new RegExp(`^series/${LGD}/`));
 });
 
+test("N06b a map's note is not in the first load: the first opened row asks for the notes, once, and shows them with the facts", async ({ page }) => {
+  const noted = catalogue.series.flatMap((s) => (s.members.length === 1 ? [] : s.members.filter((m) => !m.of && catalogue.maps[m.id]?.note).map((m) => ({ s, m }))));
+  const [first, second] = [noted.find(({ s }) => s.id === LGD), noted.filter(({ s }) => s.id === LGD)[1]];
+  const asked = [];
+  page.on('request', (r) => { if (r.url().includes('view=map-notes')) asked.push(r.url()); });
+  /** @type {() => void} */
+  let release = () => {};
+  const held = new Promise((resolve) => { release = () => resolve(undefined); });
+  await page.route('**/_api/catalogue?view=map-notes*', async (r) => { await held; await r.continue(); });
+  await open(page);
+  expect(asked).toEqual([]);
+  await row(page, LGD).locator('[data-cn-expand]').click();
+  await openPick(row(page, LGD), first.m.label);
+  const facts = row(page, LGD).locator('.cn-panel .cn-facts');
+  await expect(facts).toBeVisible();
+  await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(0);
+  release();
+  // The note comes last, whole, and once.
+  await expect(facts.locator('dt').last()).toHaveText('Note');
+  await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(1);
+  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[first.m.id].note.replace(/\s+/g, ' ').trim());
+  // Kept: another map's note is drawn with its facts, with no second request.
+  await openPick(row(page, LGD), second.m.label);
+  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[second.m.id].note.replace(/\s+/g, ' ').trim());
+  expect(asked).toHaveLength(1);
+});
+
 test('N07 the archived classic catalogue (/maps/classic/) is unchanged', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'CIVGRAPH_CATALOGUE', { value: 'classic', writable: false }); });
   await page.goto('/maps/');

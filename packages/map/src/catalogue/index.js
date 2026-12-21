@@ -24,7 +24,7 @@ import { AddressGeocoder, parsePostcode } from './geocoder.js';
 import { CATALOGUE_CSS } from './styles.js';
 import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
-import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
+import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_MAP_NOTES_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
 import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_ICONS, categoryShelfId, shelfLook } from './icons.js';
@@ -280,6 +280,12 @@ export class CatalogueNext {
     this.mapAbout = null;
     /** @type {Promise<void> | undefined} */
     this.mapAboutPromise = undefined;
+    // The maps' notes (?view=map-notes), not in the first load either: fillNotes asks for them when
+    // a row is first opened.
+    /** @type {Record<string, string> | null} */
+    this.mapNotes = null;
+    /** @type {Promise<void> | undefined} */
+    this.mapNotesPromise = undefined;
     /** @type {CatalogueCompare | null} */
     this.compare = null;
     this.picking = false;
@@ -625,6 +631,7 @@ export class CatalogueNext {
     this.ui.syncCatalogueSearchActionButtons?.(scope);
     this.ui.syncDownloadButtons?.(scope);
     this.rovingChips(scope);
+    this.fillNotes(scope);
     this.syncState();
     if (this.scrollTarget) requestAnimationFrame(() => this.scrollToTarget());
   }
@@ -889,6 +896,31 @@ export class CatalogueNext {
       })
       .catch(() => { this.mapAboutPromise = undefined; });
     return this.mapAboutPromise;
+  }
+
+  /** A map's note, '' when it has none, null when the notes have not come. @param {string} id @returns {string | null} */
+  noteOf(id) {
+    return this.rec(id).note || (this.mapNotes ? this.mapNotes[id] || '' : null);
+  }
+
+  /**
+   * The notes of the opened rows just drawn before the maps' notes came (view-maps.js factsHtml marks
+   * them): asked for with the first opened row and kept, then written into the facts on the page.
+   * Never rejects: a failed answer leaves a row without its note, and the next opened row asks again.
+   * @param {ParentNode} scope
+   */
+  fillNotes(scope) {
+    if (!scope.querySelector('[data-cn-note-of]')) return;
+    this.mapNotesPromise ||= fetch(CATALOGUE_MAP_NOTES_URL).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`map-notes: ${r.status}`))))
+      .then((/** @type {import('../../../types/index.js').ApiV1.CatalogueMapNotesAnswer} */ doc) => {
+        this.mapNotes = doc.notes || {};
+        this.root?.querySelectorAll('[data-cn-note-of]').forEach((facts) => {
+          const id = facts.getAttribute('data-cn-note-of') || '';
+          facts.removeAttribute('data-cn-note-of');
+          facts.insertAdjacentHTML('beforeend', MapsView.noteHtml(this.noteOf(id)));
+        });
+      })
+      .catch(() => { this.mapNotesPromise = undefined; });
   }
 
   /** The map's own description and sources (descriptions.json `maps`), for its Details page under

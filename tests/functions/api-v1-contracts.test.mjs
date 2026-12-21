@@ -460,7 +460,7 @@ async function recordsCases(env) {
       ['lists', '?type=maps&limit=3&facets=1&sort=date', 'page'], ['lists', '?type=maps&format=csv', 'csv'],
       ['catalogue', '', 'document'], ['catalogue', '?visible=1', 'document'], ['catalogue', `?id=${map.id}`, 'record-by-id'],
       ['catalogue', `?slug=${map.slug}`, 'record-by-slug'], ['catalogue', `?category=${map.category}`, 'category'],
-      ['catalogue', '?view=pane', 'pane'], ['catalogue', '?view=pane-core', 'pane-core'], ['catalogue', '?view=contests', 'contests'], ['catalogue', '?view=map-about', 'map-about'], ['catalogue', '?view=places', 'places'], ['catalogue', '?view=people', 'people'], ['catalogue', '?view=agent', 'agent'],
+      ['catalogue', '?view=pane', 'pane'], ['catalogue', '?view=pane-core', 'pane-core'], ['catalogue', '?view=contests', 'contests'], ['catalogue', '?view=map-notes', 'map-notes'], ['catalogue', '?view=map-about', 'map-about'], ['catalogue', '?view=places', 'places'], ['catalogue', '?view=people', 'people'], ['catalogue', '?view=agent', 'agent'],
       ['layers', '', 'document'], ['layers', '?view=index', 'index'], ['layers', `/${layer.id}`, 'layer'],
     ];
     if (profiled) cases.push(['parties', `?slug=${profiled.slug}&view=profile`, 'profile']);

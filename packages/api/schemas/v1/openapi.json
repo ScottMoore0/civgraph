@@ -7144,7 +7144,7 @@
       "get": {
         "operationId": "catalogue",
         "summary": "The map catalogue",
-        "description": "The answer of /_api/catalogue, which stays as an alias. Variants: pane (view=pane); pane-core (view=pane-core); contests (view=contests); map-about (view=map-about); places (view=places); people (view=people); agent (view=agent); record-by-id (id=…); record-by-slug (slug=…); category (category=…); document (the default).",
+        "description": "The answer of /_api/catalogue, which stays as an alias. Variants: pane (view=pane); pane-core (view=pane-core); contests (view=contests); map-notes (view=map-notes); map-about (view=map-about); places (view=places); people (view=people); agent (view=agent); record-by-id (id=…); record-by-slug (slug=…); category (category=…); document (the default).",
         "parameters": [
           {
             "name": "id",
@@ -7220,7 +7220,7 @@
                     },
                     {
                       "title": "pane-core (view=pane-core)",
-                      "description": "The catalogue pane without its contest index (the first load of /maps/)",
+                      "description": "The catalogue pane without its contest index and its maps' notes (the first load of /maps/)",
                       "type": "object",
                       "properties": {
                         "schemaVersion": {
@@ -7263,6 +7263,26 @@
                       "required": [
                         "schemaVersion",
                         "contestIndex"
+                      ]
+                    },
+                    {
+                      "title": "map-notes (view=map-notes)",
+                      "description": "The notes of the catalogue pane's maps, by map id: what changed since the edition before",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "notes": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "notes"
                       ]
                     },
                     {

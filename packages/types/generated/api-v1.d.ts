@@ -1616,7 +1616,7 @@ export interface CataloguePaneAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/catalogue (view=pane-core): The catalogue pane without its contest index (the first load of /maps/) */
+/** GET /api/v1/catalogue (view=pane-core): The catalogue pane without its contest index and its maps' notes (the first load of /maps/) */
 export interface CataloguePaneCoreAnswer {
   schemaVersion: number;
   shelves: unknown[];
@@ -1633,6 +1633,15 @@ export interface CatalogueContestsAnswer {
   schemaVersion: number;
   contestIndex: {
     [key: string]: string[];
+  };
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/catalogue (view=map-notes): The notes of the catalogue pane's maps, by map id: what changed since the edition before */
+export interface CatalogueMapNotesAnswer {
+  schemaVersion: number;
+  notes: {
+    [key: string]: string;
   };
   [key: string]: unknown;
 }
@@ -2578,6 +2587,7 @@ export interface V1Routes {
       pane: CataloguePaneAnswer;
       "pane-core": CataloguePaneCoreAnswer;
       contests: CatalogueContestsAnswer;
+      "map-notes": CatalogueMapNotesAnswer;
       "map-about": CatalogueMapAboutAnswer;
       places: CataloguePlacesAnswer;
       people: CataloguePeopleAnswer;
