@@ -16,9 +16,6 @@ async function boot(page, hash = '') {
   await page.goto(`/maps/${hash}`);
   await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
   await page.evaluate(() => window.__civgraphTest2.restorePromise);
-  const intro = page.locator('.catalogue-intro__close');
-  // On a phone the catalogue (and its intro) is behind the map until it is opened.
-  if (await intro.isVisible().catch(() => false)) await intro.click({ timeout: 3000 }).catch(() => {});
 }
 
 async function search(page, query) {
@@ -130,7 +127,6 @@ test.describe('phones', () => {
     await peek.locator('.mobile-catalogue-peek__open').click();
     expect(await page.evaluate(() => window.uiController.currentStateId)).toBe('info-full');
     expect(await page.evaluate(() => localStorage.getItem('civgraph.mapHintSeen'))).toBe('1');
-    await page.locator('.catalogue-intro__close').click({ timeout: 3000 }).catch(() => {});
 
     await openElectionFromSearch(page, 'Westminster 2019');
     await expect.poll(() => page.evaluate(() => window.uiController.currentStateId)).toBe('map-full');
