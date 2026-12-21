@@ -7126,6 +7126,109 @@
       "featureIdMode": "unique"
     },
     {
+      "id": "baronies-all-ireland-ungeneralised-vector",
+      "sourceMapId": "baronies-all-ireland-ungeneralised",
+      "name": "Baronies, ungeneralised",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "Tailte Éireann",
+        "OSM"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.4465803,
+          -5.4268158
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_all_ireland_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-all-ireland-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-all-ireland-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-all-ireland-ungeneralised/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "Name",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb",
+      "sourceDatasetLayer": "baronies-all-ireland-ungeneralised",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-all-ireland-ungeneralised-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-all-ireland-ungeneralised-vector-2026-12-21.labels.geojson",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "Name",
+        "Name_GA"
+      ],
+      "popupProperties": [
+        "Name",
+        "Name_GA"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb",
+        "bytes": 12256651,
+        "files": 3911,
+        "pbfFiles": 3910,
+        "maxTileBytes": 124793
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "ireland",
+        "all ireland",
+        "historic",
+        "administrative",
+        "Baronies, ungeneralised",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-all-ireland-ungeneralised-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-all-ireland-ungeneralised-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
       "id": "baronies-all-ireland-vector",
       "sourceMapId": "baronies-all-ireland",
       "name": "Baronies",
@@ -103685,6 +103788,123 @@
       "featureIdMode": "unique"
     },
     {
+      "id": "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "name": "Gaeltacht Boundaries, ungeneralised",
+      "category": "Regional Divides",
+      "group": "Physical Geography",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": 1982,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "tailte_gaeltacht_boundaries_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/metadata.json",
+      "style": {
+        "color": "#118AB2",
+        "fillColor": "#118AB2",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "COUNTY",
+      "labelPropertyFallbacks": [
+        "COUNTY"
+      ],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#118AB2",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OBJECTID",
+      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb",
+      "sourceDatasetLayer": "tailte-gaeltacht-boundaries-ungeneralised",
+      "numericProperties": [
+        "OBJECTID"
+      ],
+      "categoricalProperties": [
+        "GT_ID",
+        "GT_ENGLISH",
+        "GT_GAEILGE",
+        "COUNTY",
+        "CONTAE",
+        "PROVINCE",
+        "CENTROID_X",
+        "CENTROID_Y",
+        "GUID"
+      ],
+      "popupProperties": [
+        "OBJECTID",
+        "GT_ID",
+        "GT_ENGLISH",
+        "GT_GAEILGE",
+        "COUNTY",
+        "CONTAE",
+        "PROVINCE",
+        "CENTROID_X",
+        "CENTROID_Y",
+        "GUID"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb",
+        "bytes": 1770933,
+        "files": 572,
+        "pbfFiles": 571,
+        "maxTileBytes": 28419
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "boundaries",
+        "ungeneralised",
+        "Gaeltacht Boundaries, ungeneralised",
+        "Regional Divides",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-ungeneralised-vector.json"
+    },
+    {
       "id": "tailte-gaeltacht-boundaries-generalised-20m-vector",
       "sourceMapId": "tailte-gaeltacht-boundaries-generalised-20m",
       "name": "Gaeltacht Boundaries Generalised 20m",
@@ -103801,6 +104021,120 @@
         "vector tiles"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-generalised-20m-vector.json"
+    },
+    {
+      "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "sourceMapId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "name": "Gaeltacht Language Planning Areas, ungeneralised",
+      "category": "Regional Divides",
+      "group": "Physical Geography",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": "2013-04-16",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "tailte_gaeltacht_language_planning_area_boundaries_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/metadata.json",
+      "style": {
+        "color": "#118AB2",
+        "fillColor": "#118AB2",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "GPA_NAME_E",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#118AB2",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OBJECTID",
+      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb",
+      "sourceDatasetLayer": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "featureIndexUrl": "/render/metadata/feature-indexes/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "numericProperties": [
+        "OBJECTID"
+      ],
+      "categoricalProperties": [
+        "GPA_ID",
+        "GPA_NAME",
+        "GPA_NAME_E",
+        "Contae",
+        "County",
+        "GUID"
+      ],
+      "popupProperties": [
+        "GPA_NAME",
+        "OBJECTID",
+        "GPA_ID",
+        "GPA_NAME_E",
+        "Contae",
+        "County",
+        "GUID"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb",
+        "bytes": 1971082,
+        "files": 572,
+        "pbfFiles": 571,
+        "maxTileBytes": 29272
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "language",
+        "planning",
+        "area",
+        "Gaeltacht Language Planning Areas, ungeneralised",
+        "Regional Divides",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
     },
     {
       "id": "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m-vector",
@@ -145813,8 +146147,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 930,
+  "publicMapCount": 933,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1353
+  "detailLayerCount": 1356
 }

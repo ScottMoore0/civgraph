@@ -9142,6 +9142,33 @@
       "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles",
       "bytes": 1342268,
       "exists": true
+    },
+    {
+      "layerId": "baronies-all-ireland-ungeneralised-vector",
+      "kind": "pmtiles",
+      "localPath": "render/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "bytes": 8532418,
+      "exists": true
+    },
+    {
+      "layerId": "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "kind": "pmtiles",
+      "localPath": "render/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "bytes": 1165495,
+      "exists": true
+    },
+    {
+      "layerId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "kind": "pmtiles",
+      "localPath": "render/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "targetKey": "data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "bytes": 1302681,
+      "exists": true
     }
   ],
   "commands": [
@@ -9770,6 +9797,9 @@
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/itl-1-2021-2025-vector.pmtiles --file render/pmtiles/generated/itl-1-2021-2025-vector.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/itl-2-2021-2025-vector.pmtiles --file render/pmtiles/generated/itl-2-2021-2025-vector.pmtiles --remote --content-type application/octet-stream",
     "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/itl-3-2021-2025-vector.pmtiles --file render/pmtiles/generated/itl-3-2021-2025-vector.pmtiles --remote --content-type application/octet-stream",
-    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles --file render/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles --remote --content-type application/octet-stream"
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles --file render/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles --file render/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles --file render/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles --remote --content-type application/octet-stream",
+    "npx wrangler r2 object put boundaries-data/data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles --file render/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles --remote --content-type application/octet-stream"
   ]
 }
