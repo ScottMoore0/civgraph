@@ -473,7 +473,7 @@ test('N69 places group by name and kind: a point shows a pin, a district lists i
   expect(look.fill).toBe('rgb(255, 102, 0)');
   // Opened, the district lists its editions oldest first, each with its shape and its own buttons.
   await lgd.locator('summary').click();
-  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1972', 'Local Government Districts 1984', 'Local Government Districts 1993']);
+  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1973', 'Local Government Districts 1984', 'Local Government Districts 1993']);
   await expect(lgd.locator('.cn-place__item .cn-place__thumb--pin')).toHaveCount(0);
   await expect(lgd.locator('.cn-place__item .catalogue-search__action-strip')).toHaveCount(3);
 });
@@ -1368,7 +1368,7 @@ test('N44 the Provider filter: several providers, with counts, combined with Whe
   expect(count).toBeGreaterThan(5);
   await osni.check();
   await expect(pane(page).locator('.cn-row')).toHaveCount(count);
-  await expect(box.locator('[data-cn-provider-summary]')).toHaveText('OSNI');
+  await expect(box.locator('[data-cn-provider-summary]')).toHaveText('LPS (OSNI)');
   // A second provider widens the list; Where narrows it.
   await box.locator('[data-cn-provider="cso"]').check();
   await expect.poll(() => pane(page).locator('.cn-row').count()).toBeGreaterThan(count);
@@ -1997,17 +1997,18 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['pho
     const nuts = row(page, 'census-nuts-2-regions');
     await nuts.scrollIntoViewIfNeeded();
     const credit = nuts.locator('.cn-row__credit');
-    await expect(credit).toContainText('TÉ, OSNI, CSO');
+    await expect(credit).toContainText('TÉ, LPS (OSNI), CSO');
     await expect(credit).not.toContainText('derived from');
     expect((await credit.textContent()).length).toBeLessThan(40);
     expect(await lines(nuts)).toBeLessThanOrEqual(2);
     await expect(credit).toHaveAttribute('title', /Eurostat's NUTS codes and names/);
     await nuts.locator('[data-cn-expand]').click();
-    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, OSNI; derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
+    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, LPS (OSNI); derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
     // A row of maps derived from a person's maps keeps that person, and XrysD's own edition.
     const admin = row(page, 'local-government-administrative-areas');
     await admin.scrollIntoViewIfNeeded();
-    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
+    // Its own short credit while collapsed (owner, 21 Dec 2026: Phelim Birch's question C-O19).
+    await expect(admin.locator('.cn-row__credit')).toContainText('Moore, XrysD, Matthews');
     expect(await lines(admin)).toBeLessThanOrEqual(2);
     await admin.locator('[data-cn-expand]').click();
     await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");
