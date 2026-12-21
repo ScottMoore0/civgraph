@@ -116,6 +116,8 @@ test('a source that is wholly another map\'s name links to it; anything else sta
   assert.equal(named('Harbours, Ferries & Piers, Ferries'), 'ferries', 'a row name with a comma');
   assert.equal(named('Administrative Counties, 1994'), null, 'two rows share the name');
   assert.equal(named('Counties, 1977, page 4'), null);
+  const his = rowNameIndex(new Map([[/** @type {any} */ ({ heading: 'Electoral Divisions [2019] / Administrative Counties [other maps]' }), /** @type {any} */ ({ id: 'counties' })]]), /** @type {any} */ (catalogue));
+  assert.equal(his.get('Administrative Counties'), 'counties', 'a name in his own heading is his row, whatever other row has it');
   const kept = keepSources([{ label: '', empty: ['3'], items: [{ n: '1', segments: [{ text: 'Counties, 1957' }] }, { n: '2', segments: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }], named);
   assert.deepEqual(kept.groups, [{ items: [{ n: '1', text: 'Counties, 1957', map: 'c1957' }, { n: '2', text: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }]);
 });
@@ -190,13 +192,20 @@ test('a heading resolved by hand: only as listed, row and heading as written, an
   assert.equal(matchByHand('Harbours', 'Gone', matches, /** @type {any} */ (catalogue)).id, null, 'a map no longer in the catalogue is not taken');
 });
 
+test('the hand list tells two headings of the same words apart by their place in his row', () => {
+  const same = [{ row: 'Harbours', heading: 'Views', nth: 1, id: 'ferries', how: 'the first' }, { row: 'Harbours', heading: 'Views', nth: 2, id: 'c1977', how: 'the second' }];
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue)).id, 'ferries');
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue), 2).id, 'c1977');
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue), 3).id, null);
+});
+
 test('the hand list: each heading once, each map in the catalogue, each with how; no map taken by a heading of a row described by another author', () => {
   const hand = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8'));
   const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
   const keys = new Set();
   for (const m of hand.matches) {
-    const key = `${m.row}|${m.heading}`;
+    const key = `${m.row}|${m.heading}${m.nth ? `|${m.nth}` : ''}`;
     assert.ok(!keys.has(key), `${key} listed once`);
     keys.add(key);
     assert.ok(built.maps[m.id], `${key}: ${m.id} is a map of the catalogue`);
