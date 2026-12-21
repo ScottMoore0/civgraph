@@ -48,6 +48,7 @@
     "w8-review-2026-11-12": "Northern Ireland council contests of 2014, 2019 and 2023 whose stage totals the import had cut to whole votes: the totals rebuilt from the transfers (restoreStageFractions) were each read by eye on the Electoral Office for Northern Ireland's scanned result sheet (w8-review, 12 Nov 2026), where OCR had not found them; contests where any rebuilt total differs from the sheet are not included.",
     "w8-arith2-2026-11-12": "Contests that still failed the contest arithmetic check (scripts/check/rules/contest-arithmetic.mjs) after arith-audit and w8-arith, checked against their sources: for the Northern Ireland councils of 1973-2005, the Electoral Office's declaration sheets (its Local Government Election Results booklets) and Nicholas Whyte's ARK spreadsheets transcribing them; for the Dail, ElectionsIreland.org's count sheets and the official results. A figure is changed only where the source shows it and the corrected stage then reconciles (each transfer brings the stage total to the next, and the votes handed out match the surplus or the votes of the candidates excluded). Where the source's own figures do not add up, the contest is listed in contest-arithmetic-allowlist.json instead.",
     "gap-roi-2026-11-12": "Republic of Ireland local contests that Civgraph held with no candidates, filled from an official results book read by eye or from a newspaper's printed first count (Irish Newspaper Archives), with IrelandElection.com as the pointer and for full names: a record is added only where the source's first preferences add up to the valid poll and the elected equal the seats (gap-roi, 12 Nov 2026). Each reason says what was read where.",
+    "dail-1974-electorates-2026-12-21": "Electorates of 1974 local electoral areas that Civgraph had without one, from the Minister for Local Government's answer in Dáil Éireann on 14 May 1974, which lists every county and city electoral area with its members and electorate (owner's yes of 21 Dec 2026, stream w60-roi-locals). The other 1974 areas keep their electorate from IrelandElection.com: 69 are the same in the answer, 33 differ (listed in the stream's report).",
     "review-rest-2026-11-12": "Northern Ireland council counts of 2014, 2019 and 2023 whose transfers differed from the Electoral Office for Northern Ireland's scanned result sheet (w8-review's list, 12 Nov 2026), and contests that still failed the contest arithmetic check: each sheet was read by eye, cell by cell, and the count rows set to the sheet's transfers and stage totals (candidateCount, or replaceCountRows where a non-transferable row was missing), so that every stage's transfers add up to the surplus or the votes excluded and every stage sums to the valid poll. Where the sheet's own figures do not add up, the contest is allowlisted in contest-arithmetic-allowlist.json with the reason (review-rest, 12 Nov 2026).",
     "owner-quotas-2026-11-13": "Two 1981 council contests whose declaration sheets give a handwritten quota that does not match the Droop quota of the valid votes, and where no surplus was transferred, so the count cannot show which figure was used: Civgraph gives the calculated quota and records the sheet's reading (owner's decision, 13 November 2026).",
     "independent-alliance-2016-2026-11-13": "D\u00e1il general election of 26 February 2016: the candidates of the Independent Alliance, a grouping of independents that was not a registered party, are shown as Independent, as on the ballot paper and the official returns (non-party), each contest's note naming the members of the grouping (the label itself is set by a rule in data/elections/party-label-interpretations.json; owner's decision, 13 November 2026).",
@@ -339772,6 +339773,566 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 10246
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/miltown-malbay.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 9,606 electors and 6 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9606
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/kanturk.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 20,803 electors and 6 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 20803
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/mallow.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 26,773 electors and 7 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 26773
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/glenties.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 16,603 electors and 6 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 16603
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/letterkenny.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 18,267 electors and 6 members (printed as Ketterkenny).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 18267
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/area-no-2-artane-drumcondra-north.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 39,297 electors and 5 members (printed as Number Two).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 39297
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/area-no-6-ballyfermot-kilmainham.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 37,576 electors and 5 members (printed as Number Six).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 37576
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/area-no-4-cabra-arran-quay.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 39,092 electors and 5 members (printed as Number Four).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 39092
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/area-no-3-finglas-glasnevin.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 36,023 electors and 5 members (printed as Number Three).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 36023
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/dundrum.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 30,358 electors and 4 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 30358
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/connemara.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 12,784 electors and 4 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12784
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/killorglin.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 16,538 electors and 6 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 16538
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/kilkenny.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 14,631 electors and 8 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14631
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/dromahaire.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 4,717 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 4717
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/castleconnell.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,827 electors and 6 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13827
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/dunshaughlin.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 9,701 electors and 7 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9701
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/navan.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 12,475 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12475
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/slane.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 9,331 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9331
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/carrickmacross.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 8,304 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8304
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/athlone-roscommon.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 5,486 electors and 4 members (printed as Athlone).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 5486
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/boyle.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 7,163 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7163
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/castlerea.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 11,241 electors and 8 members (printed as Castlereagh).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 11241
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/roscommon.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 13,018 electors and 9 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13018
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/waterford-no-1.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 5,820 electors and 5 members (printed as Number One).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 5820
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/tramore.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 10,365 electors and 7 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10365
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/enniscorthy.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 14,225 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14225
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/baltinglass.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 6,352 electors and 3 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 6352
+        }
+      ]
+    },
+    {
+      "batch": "dail-1974-electorates-2026-12-21",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1974-06-18/wicklow.json",
+      "source": {
+        "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+        "kind": "official",
+        "accessed": "2026-12-20"
+      },
+      "reason": "Civgraph had no electorate for this contest. The list of electoral areas in the answer gives 10,166 electors and 5 members.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10166
         }
       ]
     },
