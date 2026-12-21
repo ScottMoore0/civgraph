@@ -490,6 +490,8 @@ test.describe('an opened series on a phone', () => {
     await expect(row.locator('.cn-picker select')).toBeVisible({ timeout: 30000 });
     for (const control of await row.locator('.cn-statistic select, .cn-statistic .cn-add').all()) expect(Math.round((await control.boundingBox()).height)).toBeGreaterThanOrEqual(44);
     await detailsFor(page, POPULATION).selectOption({ label: 'Marriage/Civil Partnership' });
+    // The pane slides open: measure once it is at rest.
+    await expect.poll(async () => { const x = (await row.boundingBox()).x; await page.waitForTimeout(150); return (await row.boundingBox()).x - x; }).toBe(0);
     const box = await row.boundingBox();
     for (const control of await row.locator('.cn-statistic select, .cn-statistic button').all()) { const b = await control.boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width); }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
