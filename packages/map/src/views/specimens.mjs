@@ -50,8 +50,6 @@ export const PARTY_STRIP_SAMPLE = {
   }],
   seatDots: true,
   bars: false,
-  mode: 'winner',
-  colourings: { mode: 'winner' },
   electionMapId: 'election-dil-ireann-2024-11-29',
 };
 
