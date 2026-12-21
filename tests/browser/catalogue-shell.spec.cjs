@@ -32,20 +32,24 @@ test('no basemap option points at a source that needs a key or is gone', async (
 });
 
 // The introduction box (heading, sentence and x) went on 21 Dec 2026: the owner's decision on
-// Phelim Birch's question C-O90. The heading stays for screen readers.
-test('the page opens at its search row, its heading kept for screen readers only', async ({ page }) => {
+// Phelim Birch's question C-O90. A heading and a line stay for screen readers, in his words.
+test('the page opens at its search row, its heading and line kept for screen readers only', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/maps/');
   await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
   await page.waitForTimeout(2000);
 
   // In the accessibility tree, one pixel in size to the eye.
-  const heading = page.getByRole('heading', { level: 1, name: 'Maps of Irish administrative geography and history' });
+  const heading = page.getByRole('heading', { level: 1, name: 'Maps', exact: true });
   await expect(heading).toHaveCount(1);
   const size = await heading.boundingBox();
   expect(size.width).toBeLessThanOrEqual(1);
   expect(size.height).toBeLessThanOrEqual(1);
-  await expect(page.locator('.catalogue-sticky-shell')).not.toContainText('Interactive maps of the administrative geography');
+  const line = page.locator('p.catalogue-heading');
+  await expect(line).toHaveText("Civgraph's collection of maps.");
+  const lineSize = await line.boundingBox();
+  expect(lineSize.width).toBeLessThanOrEqual(1);
+  expect(lineSize.height).toBeLessThanOrEqual(1);
 
   const box = await page.evaluate(() => {
     const rect = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
