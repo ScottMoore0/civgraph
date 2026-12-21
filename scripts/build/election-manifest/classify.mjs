@@ -125,7 +125,14 @@ function votingSystemForElection(entry, result = null) {
   }
   // Stormont 1921 and 1925 counted under the Representation of the People Act 1918 rules
   // (Government of Ireland Act 1920 s.14(3)): whole-paper transfers, as Elliott's tables show.
-  if (bodySlug === 'parliament-of-northern-ireland') return year > 0 && year < 1929 ? 'stv-hare' : 'fptp';
+  // From 1929 the territorial seats were single-member, first past the post; Queen's University kept
+  // its four members and the single transferable vote at every general election until it was abolished
+  // (House of Commons (Method of Voting and Redistribution of Seats) Act (NI) 1929; Walker 1918-92;
+  // Elliott 1921-72). Its by-elections were for one seat.
+  if (bodySlug === 'parliament-of-northern-ireland') {
+    const seats = parseNumber(result?.seatsTotal) || parseNumber(result?.seatsWon);
+    return year > 0 && (year < 1929 || (seats && seats > 1)) ? 'stv-hare' : 'fptp';
+  }
   if (bodySlug === 'house-of-commons-of-the-united-kingdom') {
     const seats = parseNumber(result?.seatsTotal) || parseNumber(result?.seatsWon);
     return seats && seats > 1 ? 'block-vote' : 'fptp';
