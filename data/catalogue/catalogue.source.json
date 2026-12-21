@@ -720,6 +720,14 @@
         "census-statistics-median-age-female",
         "census-statistics-median-age-male"
        ]
+      },
+      {
+       "id": "census-statistics-marriage-civil-partnership",
+       "name": "Marriage/Civil Partnership",
+       "rows": [
+        "census-statistics-married",
+        "census-statistics-never-married"
+       ]
       }
      ]
     },
@@ -808,6 +816,30 @@
        ]
       },
       {
+       "name": "Persons Per Room",
+       "rows": [
+        "census-statistics-crowded-persons-per-room"
+       ]
+      },
+      {
+       "name": "Occupancy Rating",
+       "rows": [
+        "census-statistics-crowded-occupancy-rating"
+       ]
+      },
+      {
+       "id": "census-statistics-deprivation",
+       "name": "Deprivation",
+       "rows": [
+        "census-statistics-deprived-any",
+        "census-statistics-deprived-education",
+        "census-statistics-deprived-employment",
+        "census-statistics-deprived-employment-25-64",
+        "census-statistics-deprived-health",
+        "census-statistics-deprived-housing"
+       ]
+      },
+      {
        "id": "census-statistics-one-room-homes",
        "name": "One-Room Homes",
        "rows": [
@@ -833,10 +865,10 @@
        "name": "Birthplace",
        "rows": [
         "census-statistics-born-in-northern-ireland",
+        "census-statistics-born-in-roi",
         "census-statistics-born-in-gb",
         "census-statistics-roi-born-in-uk",
-        "census-statistics-born-outside-ireland-uk",
-        "census-statistics-born-in-roi"
+        "census-statistics-born-outside-ireland-uk"
        ]
       },
       {
@@ -1031,6 +1063,12 @@
        "rows": [
         "census-statistics-roi-long-journey"
        ]
+      },
+      {
+       "name": "Low-Paying Occupations",
+       "rows": [
+        "census-statistics-low-paying"
+       ]
       }
      ]
     },
@@ -1198,11 +1236,11 @@
         "census-statistics-criminal-damage",
         "census-statistics-anti-social-behaviour",
         "census-statistics-domestic-abuse-crimes",
-        "census-statistics-violence-recorded",
         "census-statistics-burglary",
         "census-statistics-theft",
         "census-statistics-assaults-harassment",
-        "census-statistics-controlled-drug-offences"
+        "census-statistics-controlled-drug-offences",
+        "census-statistics-violence-recorded"
        ]
       }
      ]
@@ -1221,8 +1259,8 @@
        "rows": [
         "census-statistics-universal-credit",
         "census-statistics-attendance-allowance",
-        "census-statistics-working-age-welfare-households",
-        "census-statistics-personal-independence-payment"
+        "census-statistics-personal-independence-payment",
+        "census-statistics-working-age-welfare-households"
        ]
       },
       {
@@ -3426,7 +3464,7 @@
     "psni-collisions-2016": "2016 (Northern Ireland)",
     "psni-collisions-2017": "2017 (Northern Ireland)",
     "psni-collisions-2018": "2018 (Northern Ireland)",
-    "tii-collision-rates-2011-2013": "2011–2013 (Republic of Ireland)",
+    "tii-collision-rates-2011-2013": "Rates 2011–2013 (Republic of Ireland)",
     "tii-collision-rates-2014-2016": "Rates 2014–2016 (Republic of Ireland)"
    },
    "kind": "Statistics"
