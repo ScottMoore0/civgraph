@@ -1,5 +1,6 @@
 // Stage: the unique election entries and each one's previous comparable election.
 import { existsSync } from 'node:fs';
+import { isRoiStaggeredRound } from '@civgraph/core/roi-local-years.mjs';
 import { canonicalElectionTitle, isPartyInternalBody, sameYearGeneralElections } from '../../lib/election-names.mjs';
 import { OUT_MANIFEST, PRE1973_COUNCIL_BODY_SLUGS, LOCAL_GOVERNMENT_BODIES } from './context.mjs';
 import { normalizeName, unique, readJson } from './records.mjs';
@@ -200,6 +201,9 @@ function findPreviousComparableElection(entry, orderedEntries) {
   const metadata = classifyElection(entry);
   const group = comparableElectionGroup(entry);
   if (!group || metadata.contestType !== 'election') return null;
+  // One polling day of 1928, 1934, 1955 or 1960 holds only the councils that polled that day
+  // (roi-local-years.mjs), so it is compared with no other round, and no other round with it.
+  if (isRoiStaggeredRound(entry)) return null;
 
   const entryDate = String(entry.date || '');
   const entryKey = electionKey(entry);
@@ -208,6 +212,7 @@ function findPreviousComparableElection(entry, orderedEntries) {
     if (candidateMetadata.contestType !== 'election') return false;
     const candidateKey = electionKey(candidate);
     if (candidateKey === entryKey) return false;
+    if (isRoiStaggeredRound(candidate)) return false;
     if (String(candidate.date || '') >= entryDate) return false;
     if (!sameCouncilWardScheme(entry, candidate)) return false;
     return comparableElectionGroup(candidate) === group;

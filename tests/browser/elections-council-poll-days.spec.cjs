@@ -5,23 +5,24 @@ const path = require('path');
 // The polling days of the Republic's 1934, 1955 and 1960 local elections, when councils polled on
 // different days (stream w52-local-stat-dates, owner's "1" of 10 Dec 2026; OT28): each proved day
 // is a round of its own at /elections/ireland-local-<date>/, holding only the Department of
-// Housing's figures for the councils that polled that day, with no contests (statisticsOnly).
+// Housing's figures for the councils that polled that day. Since w60-roi-locals (Dec 2026) every day
+// but 8 November 1934 also has contests, from IrelandElection.com; that one is statisticsOnly.
 // The figures come from the records build's election detail; without a records build the spec
 // skips. COUNCIL_SHOTS=<folder> saves full-page screenshots.
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
 const SHOTS = process.env.COUNCIL_SHOTS || '';
 
-test.describe('Elections: statistics-only polling days of 1934, 1955 and 1960', () => {
+test.describe('Elections: polling days of 1934, 1955 and 1960', () => {
   test.skip(!RECORDS, 'needs the records build (npm run records:build)');
 
-  test('1960, 23 June: the day\'s councils, the sources, the other days; no contests, seats or parties', async ({ page }) => {
+  test('1960, 23 June: the day\'s councils, the sources, the other days, and its contests', async ({ page }) => {
     for (const [name, size] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 375, height: 812 }]]) {
       await page.setViewportSize(size);
       await page.emulateMedia({ colorScheme: 'light' });
       await page.goto('/elections/ireland-local-1960-06-23/');
       await expect(page.locator('h1')).toHaveText('1960 Irish local elections (23 June 1960)');
-      await expect(page.locator('[data-statistics-only]')).toContainText('Civgraph holds no contests, candidates or seats');
+      await expect(page.locator('[data-statistics-only]')).toHaveCount(0);
       const section = page.locator('[data-council-statistics]');
       await expect(section.locator('[data-council-row]')).toHaveCount(10);
       await expect(section.locator('[data-council-row] th')).toContainText(['Carlow', 'Dublin', 'Kildare', 'Kilkenny', 'Louth', 'Meath', 'Monaghan', 'Tipperary S.R.', 'Dublin', 'Waterford']);
@@ -30,8 +31,7 @@ test.describe('Elections: statistics-only polling days of 1934, 1955 and 1960', 
       await expect(section.locator('[data-poll-day-others] a')).toHaveCount(3);
       await expect(section.locator('[data-poll-day-others] a').first()).toHaveAttribute('href', '/elections/ireland-local-1960-06-28/');
       await expect(section.locator('[data-council-source]')).toContainText('CC BY-SA 4.0');
-      await expect(page.locator('#el-contests')).toHaveCount(0);
-      await expect(page.locator('#el-parties')).toHaveCount(0);
+      await expect(page.locator('.el-contests tbody tr')).toHaveCount(17);
       if (SHOTS) {
         fs.mkdirSync(SHOTS, { recursive: true });
         await page.screenshot({ path: path.join(SHOTS, `1960-06-23-${name}-light.png`), fullPage: true });
@@ -63,21 +63,22 @@ test.describe('Elections: statistics-only polling days of 1934, 1955 and 1960', 
     const section = page.locator('[data-council-statistics]');
     await expect(section.locator('[data-council-row] th')).toHaveText(['Limerick']);
     await expect(section.locator('[data-poll-day-sources]')).toContainText('Kerry News, 9 November 1934, p. 10');
-    await page.goto('/elections/ireland-local-1955-06-24/');
-    await expect(page.locator('[data-statistics-only]')).toBeVisible();
+    await expect(page.locator('[data-statistics-only]')).toContainText('Civgraph holds no contests, candidates or seats');
+    await expect(page.locator('#el-contests')).toHaveCount(0);
+    await expect(page.locator('#el-parties')).toHaveCount(0);
     expect(summaries).toEqual([]);
     expect(errors).toEqual([]);
   });
 
   test("the day's Browse record answers 200, titled, with no contests", async ({ page }) => {
-    const response = await page.goto('/browse/elections/ireland-local-1955-06-24', { timeout: 120_000 });
+    const response = await page.goto('/browse/elections/ireland-local-1934-11-08', { timeout: 120_000 });
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/^1955 Irish local elections \(24 June 1955\)/);
-    await expect(page.locator('h1').first()).toContainText('1955 Irish local elections (24 June 1955)');
+    await expect(page).toHaveTitle(/^1934 Irish local elections \(8 November 1934\)/);
+    await expect(page.locator('h1').first()).toContainText('1934 Irish local elections (8 November 1934)');
     await expect(page.getByText('Loading browse data')).toHaveCount(0, { timeout: 60_000 });
     await expect(page.locator('main')).toContainText('Irish local elections');
     await expect(page.locator('#el-contests, [data-contest-row]')).toHaveCount(0);
-    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '1955-06-24-browse-desktop-light.png'), fullPage: true });
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, '1934-11-08-browse-desktop-light.png'), fullPage: true });
   });
 
   test('a round with contests keeps its page as it was', async ({ page }) => {

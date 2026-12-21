@@ -9,6 +9,7 @@ import {
   ROI_STAGGERED_LOCAL_YEARS, isRoiStaggeredLocalYear, isRoiStaggeredRound, roiLocalYearKey, roiLocalYearTitle,
   groupRoiStaggeredRounds, buildRoiLocalYearEntry, replaceRoiStaggeredRoundsWithYears,
 } from '@civgraph/core/roi-local-years.mjs';
+import { buildPreviousElectionKeyLookup } from '../../scripts/build/election-manifest/entries.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -55,4 +56,10 @@ test('a list shows one entry for a staggered year, where its first date was', ()
   const list = [round('1967-06-28'), round('1955-06-30'), { key: 'x', bodySlug: 'dail-eireann', date: '1957-03-05' }, round('1955-06-23')];
   const out = replaceRoiStaggeredRoundsWithYears(list);
   assert.deepEqual(out.map((e) => e.key), ['ireland-local__1967-06-28', 'roi-local__1955', 'x']);
+});
+
+test('a polling day of a staggered year is compared with no other round, and no round with it', () => {
+  const previous = buildPreviousElectionKeyLookup(['1950-09-20', '1955-06-23', '1955-06-24', '1960-06-29', '1967-06-28']
+    .map((date) => ({ ...round(date), body: 'Local Authorities of Ireland', constituencies: [] })));
+  assert.deepEqual([...previous], [['ireland-local__1967-06-28', 'ireland-local__1950-09-20']]);
 });
