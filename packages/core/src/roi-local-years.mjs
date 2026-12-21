@@ -11,6 +11,7 @@
  * The years of one polling day (1942, 1945, 1950, 1967, and from 1974) are a single round and are
  * not grouped. No DOM, no Node APIs.
  */
+import { dateText } from './format.js';
 
 /** The years whose councils polled on different days. */
 export const ROI_STAGGERED_LOCAL_YEARS = Object.freeze([1928, 1934, 1955, 1960]);
@@ -56,6 +57,14 @@ export function roiLocalYearKey(year) {
  */
 export function roiLocalYearTitle(year) {
   return `${String(year).slice(0, 4)} Irish local elections`;
+}
+
+/**
+ * One polling day's title: "1955 Irish local elections (23 June 1955)", as the year has several.
+ * @param {string} date  YYYY-MM-DD
+ */
+export function roiLocalDayTitle(date) {
+  return `${roiLocalYearTitle(date)} (${dateText(date)})`;
 }
 
 /**

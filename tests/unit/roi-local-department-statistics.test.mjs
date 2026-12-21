@@ -44,9 +44,9 @@ test('every transcribed column sums to its printed total, but for the four known
   }
 });
 
-test('each contest of 1942, 1950 and 1967 cites the statistics for its council, never as checked', () => {
+test('each contest of 1934 to 1967 cites the statistics for its council, never as checked', () => {
   const mine = web.records.filter((/** @type {any} */ r) => r.batch === 'w52-housing-local-stats-2026-12-10');
-  const want = ['1942-08-19', '1950-09-20', '1967-06-28'].flatMap((date) => readdirSync(at(`data/elections-source/data/elections/ireland-local/${date}`))
+  const want = ['1934-06-26', '1942-08-19', '1950-09-20', '1955-06-23', '1955-06-24', '1955-06-30', '1960-06-23', '1960-06-28', '1960-06-29', '1967-06-28'].flatMap((date) => readdirSync(at(`data/elections-source/data/elections/ireland-local/${date}`))
     .filter((f) => f.endsWith('.json') && !f.startsWith('_')).map((f) => `ireland-local/${date}/${f}`));
   assert.deepEqual(mine.map((/** @type {any} */ r) => r.file).sort(), want.sort());
   for (const r of mine) {
