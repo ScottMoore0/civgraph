@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T02:34:29.263Z",
+  "generatedAt": "2026-12-21T12:13:20.076Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2763,8 +2763,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1859,
-          "complete": 1859,
+          "known": 1863,
+          "complete": 1863,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -3161,6 +3161,21 @@
             "versions": 0
           },
           {
+            "id": "census-nuts-2-regions",
+            "name": "NUTS Regions",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1981,
+              2024
+            ],
+            "known": 17,
+            "complete": 17,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 3
+          },
+          {
             "id": "census-statistics-oil-heating",
             "name": "Oil Heating",
             "scope": "Northern Ireland",
@@ -3219,21 +3234,6 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
-          },
-          {
-            "id": "census-nuts-2-regions",
-            "name": "NUTS Regions",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1981,
-              2024
-            ],
-            "known": 13,
-            "complete": 13,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 3
           },
           {
             "id": "water-quality-river-water-quality",
@@ -5085,8 +5085,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 56,
-          "complete": 56,
+          "known": 55,
+          "complete": 55,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -5137,8 +5137,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 4,
-            "complete": 4,
+            "known": 3,
+            "complete": 3,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -5230,11 +5230,11 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 59,
-          "complete": 59,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 1
+          "versions": 2
         },
         "series": [
           {
@@ -5292,18 +5292,6 @@
             "versions": 0
           },
           {
-            "id": "geology-and-soils-geology-maps--lines",
-            "name": "Geology",
-            "scope": "Ireland",
-            "shelf": "earth-and-terrain",
-            "years": null,
-            "known": 5,
-            "complete": 5,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "hills-and-mountains-hills-and-highlands",
             "name": "Mountains",
             "scope": "Ireland",
@@ -5329,6 +5317,18 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
+          },
+          {
+            "id": "geology-and-soils-geology-maps--lines",
+            "name": "Geology",
+            "scope": "Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 4,
+            "complete": 4,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 1
           },
           {
             "id": "hills-and-mountains-hills-and-highlands--boundaries",
