@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T01:30:22.392Z",
+  "generatedAt": "2026-12-21T02:34:29.263Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -298,7 +298,7 @@
         "licence": "Crown copyright, Open Government Licence",
         "unit": "items",
         "known": {
-          "value": 193,
+          "value": 194,
           "approximate": false,
           "basis": "Acts, Orders and Statutory Rules for Northern Ireland on legislation.gov.uk whose titles name boundaries, electoral areas, constituencies, wards or elections (a title search, so it misses some), together with any further items the site cites."
         },
@@ -306,11 +306,11 @@
           {
             "key": "cited",
             "label": "Cited on the site",
-            "value": 116
+            "value": 117
           }
         ],
         "facts": [
-          "186 found by the title search, and 7 more that the site cites."
+          "186 found by the title search, and 8 more that the site cites."
         ],
         "note": "Many older boundary orders (extensions of towns, for example) are not on legislation.gov.uk at all; the site cites those from the Belfast Gazette instead.",
         "detail": null,
@@ -2242,7 +2242,7 @@
         "series": [
           {
             "id": "local-government-administrative-areas",
-            "name": "Administrative Areas",
+            "name": "Rural and Urban Districts",
             "scope": "Northern Ireland",
             "shelf": "government-and-administration",
             "years": [
@@ -2306,7 +2306,7 @@
             "scope": "Northern Ireland",
             "shelf": "government-and-administration",
             "years": [
-              1972,
+              1973,
               2022
             ],
             "known": 6,
@@ -2524,7 +2524,7 @@
             "shelf": "elections-and-representation",
             "years": [
               1921,
-              1930
+              1929
             ],
             "known": 57,
             "complete": 12,

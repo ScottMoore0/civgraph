@@ -103,7 +103,7 @@ test('C01 every series is listed, with thumbnail, years and jurisdiction', async
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
   await expect(row(page, LGD).locator('.catalogue-flat__toc-thumbwrap')).toHaveCount(1);
   await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('NI');
-  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1972–present');
+  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1973–present');
   expect(errors).toEqual([]);
 });
 
@@ -1464,7 +1464,7 @@ test('N67 the Provider list: beside its button, most credited first, reorderable
   expect(await counts()).toEqual(desc);
   // A body of one jurisdiction carries its chip instead of saying it in its name; others carry none.
   const osni = prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="osni"]') });
-  await expect(osni.locator('.cn-prov__name')).toContainText('Ordnance Survey');
+  await expect(osni.locator('.cn-prov__name')).toContainText('Land & Property Services (OSNI)');
   await expect(osni.locator('.cn-prov__name')).not.toContainText('Northern Ireland');
   await expect(osni.locator('.cn-prov__juris')).toHaveText('NI');
   await expect(prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="tailte"]') }).locator('.cn-prov__juris')).toHaveText('ROI');
