@@ -54,10 +54,8 @@ test('M02 the NUTS maps published on 9 Dec and the electoral divisions carry the
     await expect(about.locator('.cn-about__by')).toHaveText('Description: Phelim Birch');
     await page.goto('about:blank');
   }
-  // A map his document gives no text of its own: its row's description, and nothing else. (Heath has
-  // a text in his 17 Dec document, matched by hand and held until he confirms the match; his
-  // "Peatlands" heading names no certain map: w59-catalogue.)
-  const none = 'ni-priority-habitats-peatland';
+  // A map his document gives no text of its own: its row's description, and nothing else.
+  const none = 'oda-map-00571-fossit-3-town';
   expect(descriptions.maps[none]).toBeUndefined();
   await openDetails(page, none);
   await expect(page.locator('#catalogueDetailView [data-map-about-loading]')).toHaveCount(0);
