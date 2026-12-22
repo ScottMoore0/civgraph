@@ -26,6 +26,8 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The NI DEDs of 1926 were the map of 24 Jun 1925 again (owner, 8 Dec 2026).
   ['maps', 'deds-ni-1926', 'ded-1925-06-24'],
   ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24'],
+  // One barony had no name on its map; the full-detail map (owner's decision 5, 21 Dec 2026) names it in Irish.
+  ['places', 'feature-132-132', 'uibh-eachach-iochterach-an-leath-iochtair-132'],
 ]);
 
 /**

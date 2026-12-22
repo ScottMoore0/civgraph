@@ -30246,6 +30246,46 @@
       ]
     },
     {
+      "id": "baronies-all-ireland-ungeneralised",
+      "name": "Baronies, ungeneralised",
+      "slug": "baronies-all-ireland-ungeneralised",
+      "category": "baronies",
+      "provider": [
+        "Tailte Éireann",
+        "OSM"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/Baronies_AllIreland_ungeneralised-2026-12-21.fgb"
+      },
+      "style": {
+        "color": "#6475A9",
+        "weight": 2
+      },
+      "labelProperty": "Name",
+      "keywords": [
+        "barony",
+        "baronies",
+        "ireland",
+        "all ireland",
+        "historic",
+        "administrative"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Baronies - National Statutory Boundaries - 2019 (ungeneralised)",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/3c002f38637f45b7b7e064aed33a2bd5",
+          "note": "Republic of Ireland baronies. Creative Commons Attribution 4.0."
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright",
+          "note": "Northern Ireland baronies. Open Database Licence (ODbL)."
+        }
+      ],
+      "attribution": "© OpenStreetMap contributors, ODbL. Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+      "licenceNote": "The OpenStreetMap data is © OpenStreetMap contributors, available under the Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
+    },
+    {
       "id": "baronies-all-ireland",
       "name": "Baronies",
       "slug": "baronies-all-ireland",
@@ -54803,6 +54843,42 @@
       "date": "2024-11-12"
     },
     {
+      "id": "tailte-gaeltacht-boundaries-ungeneralised",
+      "name": "Gaeltacht Boundaries, ungeneralised",
+      "slug": "tailte-gaeltacht-boundaries-ungeneralised",
+      "category": "regional-divides",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/tailte/gaeltacht_boundaries_ungeneralised-2026-12-21.fgb"
+      },
+      "style": {
+        "color": "#118AB2",
+        "weight": 2
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "boundaries",
+        "ungeneralised"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Gaeltacht Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/da1eb0efe35546c3ad951c87bb67cb03",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "labelProperty": "COUNTY",
+      "date": 1982,
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
       "id": "tailte-gaeltacht-boundaries-generalised-20m",
       "name": "Gaeltacht Boundaries Generalised 20m",
       "slug": "tailte-gaeltacht-boundaries-generalised-20m",
@@ -54843,6 +54919,43 @@
       ],
       "labelProperty": "COUNTY",
       "date": 1982
+    },
+    {
+      "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "name": "Gaeltacht Language Planning Areas, ungeneralised",
+      "slug": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "category": "regional-divides",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/tailte/gaeltacht_language_planning_area_boundaries_ungeneralised-2026-12-21.fgb"
+      },
+      "style": {
+        "color": "#118AB2",
+        "weight": 2
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "language",
+        "planning",
+        "area"
+      ],
+      "labelProperty": "GPA_NAME_E",
+      "references": [
+        {
+          "label": "Tailte Éireann — Gaeltacht Language Planning Area Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/2171ff392dd24185ba7be46339a4fcd7",
+          "note": "Creative Commons Attribution 4.0"
+        }
+      ],
+      "date": "2013-04-16",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m",

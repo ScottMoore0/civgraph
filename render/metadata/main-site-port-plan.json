@@ -48998,6 +48998,66 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "baronies-all-ireland-ungeneralised",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Baronies, ungeneralised",
+      "category": "Baronies",
+      "categoryId": "baronies",
+      "group": "History",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann",
+        "OSM"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann",
+        "OSM"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "baronies-all-ireland-ungeneralised-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.4465803,
+          -5.4268158
+        ]
+      ],
+      "style": {
+        "color": "#6475A9",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/baronies-parishes/Baronies_AllIreland_ungeneralised-2026-12-21.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Baronies - National Statutory Boundaries - 2019 (ungeneralised)",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/3c002f38637f45b7b7e064aed33a2bd5"
+        },
+        {
+          "label": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "baronies-all-ireland",
       "cloneOf": null,
       "parentId": null,
@@ -81603,6 +81663,60 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Gaeltacht Boundaries, ungeneralised",
+      "category": "Regional Divides",
+      "categoryId": "regional-divides",
+      "group": "Physical Geography",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "style": {
+        "color": "#118AB2",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/tailte/gaeltacht_boundaries_ungeneralised-2026-12-21.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Gaeltacht Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/da1eb0efe35546c3ad951c87bb67cb03"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "tailte-gaeltacht-boundaries-generalised-20m",
       "cloneOf": null,
       "parentId": null,
@@ -81662,6 +81776,60 @@
           "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/8351d406db9a4e0ebefc897d03a6cfd9/geojson?layers=0"
         }
       ],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Gaeltacht Language Planning Areas, ungeneralised",
+      "category": "Regional Divides",
+      "categoryId": "regional-divides",
+      "group": "Physical Geography",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Tailte Éireann"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "style": {
+        "color": "#118AB2",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/tailte/gaeltacht_language_planning_area_boundaries_ungeneralised-2026-12-21.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — Gaeltacht Language Planning Area Boundaries Ungeneralised - National Administrative Boundaries - 2015",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/2171ff392dd24185ba7be46339a4fcd7"
+        }
+      ],
+      "sourceDownloads": [],
       "variants": 0,
       "unsupportedReason": null
     },
