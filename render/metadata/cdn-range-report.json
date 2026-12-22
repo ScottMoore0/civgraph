@@ -4,8 +4,8 @@
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 984,
-    "ok": 984,
+    "assets": 988,
+    "ok": 988,
     "failed": 0
   },
   "scopedRun": {
@@ -14,9 +14,20 @@
       "tailte-gaeltacht-boundaries-ungeneralised-vector",
       "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
       "ni-livestock-poultry-2019-vector",
-      "ni-livestock-poultry-commercial-2019-vector"
+      "ni-livestock-poultry-commercial-2019-vector",
+      "eds-munster-1911-vector",
+      "eds-munster-1926-vector",
+      "eds-munster-1955-vector",
+      "eds-munster-1965-vector",
+      "eds-munster-1966-vector",
+      "eds-munster-1970-vector",
+      "eds-roi-1921-munster-vector",
+      "nuts-2-1999-vector",
+      "nuts-3-1999-vector",
+      "nuts-2-2024-2027-vector",
+      "nuts-3-2024-2027-vector"
     ],
-    "checked": 5
+    "checked": 16
   },
   "results": [
     {
@@ -3880,17 +3891,17 @@
     },
     {
       "layerId": "eds-munster-1911-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-08.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1911-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/9248227",
+      "contentRange": "bytes 0-15/9248357",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-08T18:00:12.214Z"
+      "checkedAt": "2026-12-22T00:51:35.218Z"
     },
     {
       "layerId": "eds-munster-1921-vector",
@@ -3907,17 +3918,17 @@
     },
     {
       "layerId": "eds-munster-1926-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-08.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1926-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/9249537",
+      "contentRange": "bytes 0-15/9249654",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-08T18:00:12.493Z"
+      "checkedAt": "2026-12-22T00:51:35.807Z"
     },
     {
       "layerId": "eds-munster-1944-vector",
@@ -3947,17 +3958,17 @@
     },
     {
       "layerId": "eds-munster-1955-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-2026-12-16.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1955-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7485300",
+      "contentRange": "bytes 0-15/7485463",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-17T09:40:15.871Z"
+      "checkedAt": "2026-12-22T00:51:36.300Z"
     },
     {
       "layerId": "eds-munster-1957-vector",
@@ -3974,45 +3985,45 @@
     },
     {
       "layerId": "eds-munster-1965-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-2026-12-16.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1965-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7486468",
+      "contentRange": "bytes 0-15/7486542",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-17T09:39:49.908Z"
+      "checkedAt": "2026-12-22T00:51:36.562Z"
     },
     {
       "layerId": "eds-munster-1966-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-2026-12-16.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1966-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7487853",
+      "contentRange": "bytes 0-15/7487921",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-17T09:39:50.088Z"
+      "checkedAt": "2026-12-22T00:51:36.827Z"
     },
     {
       "layerId": "eds-munster-1970-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-16.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1970-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7495988",
+      "contentRange": "bytes 0-15/7496067",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-17T09:39:50.282Z"
+      "checkedAt": "2026-12-22T00:51:37.085Z"
     },
     {
       "layerId": "eds-munster-1971-vector",
@@ -4174,17 +4185,17 @@
     },
     {
       "layerId": "eds-roi-1921-munster-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-16.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-roi-1921-munster-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/9255239",
+      "contentRange": "bytes 0-15/9255374",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
-      "checkedAt": "2026-12-17T09:39:50.575Z"
+      "checkedAt": "2026-12-22T00:51:37.251Z"
     },
     {
       "layerId": "eds-roi-1921-ulster-vector",
@@ -13012,6 +13023,62 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-22T00:52:25.580Z"
+    },
+    {
+      "layerId": "nuts-2-1999-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-2-1999-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1634543",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:51:37.422Z"
+    },
+    {
+      "layerId": "nuts-2-2024-2027-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-2-2024-2027-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/3500662",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:51:37.613Z"
+    },
+    {
+      "layerId": "nuts-3-1999-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-1999-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/2340199",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:51:37.837Z"
+    },
+    {
+      "layerId": "nuts-3-2024-2027-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/nuts-3-2024-2027-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/4096119",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:51:38.049Z"
     }
   ]
 }

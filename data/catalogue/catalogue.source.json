@@ -407,6 +407,7 @@
    "series": [
     "municipal-services-and-utilities-public-toilets",
     "municipal-services-and-utilities-wifi4eu-access-points",
+    "municipal-services-and-utilities-authorised-waste-sites",
     "municipal-services-and-utilities-street-lighting",
     "municipal-services-and-utilities-waste-and-recycling"
    ],
@@ -455,9 +456,13 @@
    "name": "Water Quality & Monitoring",
    "kind": "Dataset",
    "series": [
+    "water-quality-river-water-quality",
+    "water-quality-river-water-quality-south-dublin",
     "water-quality-water-bodies",
     "water-quality-water-monitoring-points",
     "water-quality-drinking-water-protected-areas",
+    "water-quality-wfd-status--boundaries",
+    "water-quality-pollution-risk--boundaries",
     "municipal-services-and-utilities-water-supply"
    ],
    "toBeAdded": []
@@ -479,7 +484,8 @@
    "kind": "Dataset",
    "series": [
     "flooding-and-coastal-risk-community-scale-coastal-flood-extents",
-    "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points"
+    "flooding-and-coastal-risk-community-scale-coastal-flood-extents--points",
+    "flooding-and-coastal-risk-extreme-sea-levels"
    ],
    "toBeAdded": []
   },
@@ -566,6 +572,7 @@
    "name": "Geophysics & Geochemical Survey",
    "kind": "Dataset",
    "series": [
+    "geophysics-and-geochemical-survey-tellus-rural-soil",
     "geophysics-and-geochemical-survey-tellus-airborne-survey-flight-lines"
    ],
    "toBeAdded": []
@@ -662,14 +669,7 @@
     "census-statistics-median-age",
     "census-statistics-ns-sec-1-3-abc1-proxy",
     "census-statistics-population-change-1971-1981",
-    "roads-and-traffic-psni-road-traffic-collisions",
-    "water-quality-wfd-status--boundaries",
-    "water-quality-pollution-risk--boundaries",
-    "geophysics-and-geochemical-survey-tellus-rural-soil",
-    "municipal-services-and-utilities-authorised-waste-sites",
-    "water-quality-river-water-quality",
-    "water-quality-river-water-quality-south-dublin",
-    "flooding-and-coastal-risk-extreme-sea-levels"
+    "roads-and-traffic-psni-road-traffic-collisions"
    ],
    "toBeAdded": [],
    "themes": [
@@ -816,6 +816,14 @@
        ]
       },
       {
+       "id": "census-statistics-one-room-homes",
+       "name": "One-Room Homes",
+       "rows": [
+        "census-statistics-one-room-homes",
+        "census-statistics-one-room-dwellings"
+       ]
+      },
+      {
        "name": "Persons Per Room",
        "rows": [
         "census-statistics-crowded-persons-per-room"
@@ -837,14 +845,6 @@
         "census-statistics-deprived-employment-25-64",
         "census-statistics-deprived-health",
         "census-statistics-deprived-housing"
-       ]
-      },
-      {
-       "id": "census-statistics-one-room-homes",
-       "name": "One-Room Homes",
-       "rows": [
-        "census-statistics-one-room-homes",
-        "census-statistics-one-room-dwellings"
        ]
       }
      ]
@@ -1303,96 +1303,6 @@
        "name": "Road Traffic Collisions",
        "rows": [
         "roads-and-traffic-psni-road-traffic-collisions"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-water-framework-directive-status",
-     "category": "other",
-     "name": "Water Framework Directive Status",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "Water Framework Directive Status",
-       "rows": [
-        "water-quality-wfd-status--boundaries"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-agricultural-critical-risk-areas",
-     "category": "other",
-     "name": "Agricultural Critical Risk Areas",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "Agricultural Critical Risk Areas",
-       "rows": [
-        "water-quality-pollution-risk--boundaries"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-geochemistry",
-     "category": "other",
-     "name": "Geochemistry",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "Geochemistry",
-       "rows": [
-        "geophysics-and-geochemical-survey-tellus-rural-soil"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-authorised-landfill-sites",
-     "category": "other",
-     "name": "Authorised Landfill Sites",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "Authorised Landfill Sites",
-       "rows": [
-        "municipal-services-and-utilities-authorised-waste-sites"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-river-water-quality",
-     "category": "other",
-     "name": "River Water Quality Monitoring 1990 to 2018",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "River Water Quality Monitoring 1990 to 2018",
-       "rows": [
-        "water-quality-river-water-quality"
-       ]
-      },
-      {
-       "name": "Monthly River Quality (South Dublin)",
-       "rows": [
-        "water-quality-river-water-quality-south-dublin"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "other-extreme-sea-levels",
-     "category": "other",
-     "name": "Extreme Sea Levels",
-     "themes": [],
-     "statistics": [
-      {
-       "name": "Extreme Sea Levels",
-       "rows": [
-        "flooding-and-coastal-risk-extreme-sea-levels"
        ]
       }
      ]
@@ -2947,7 +2857,7 @@
   {
    "id": "water-quality-river-water-quality",
    "name": "River Water Quality Monitoring 1990 to 2018",
-   "subject": "census-statistics",
+   "subject": "water-quality",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
@@ -2984,7 +2894,6 @@
     1990,
     2018
    ],
-   "kind": "Statistics",
    "unit": "Monitoring Points"
   },
   {
@@ -3556,7 +3465,7 @@
   {
    "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
    "name": "Geochemistry",
-   "subject": "census-statistics",
+   "subject": "geophysics-and-geochemical-survey",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
@@ -3582,8 +3491,7 @@
     "gsni-tellus-stream-sediments-au-pge": "Regional Sediments XRF Au and PGE",
     "gsni-tellus-stream-sediments-boron": "Regional Sediments Boron",
     "gsni-tellus-stream-waters-icp": "Stream Waters"
-   },
-   "kind": "Statistics"
+   }
   },
   {
    "id": "historic-and-printed-maps-osni-1-1m-thematic",
@@ -3998,6 +3906,7 @@
    "arrangement": "set",
    "members": [
     "env-noise-major-roads-lden",
+    "env-noise-agglomeration-lden",
     "env-noise-major-rail-lden",
     "dcc-noise-maps-from-traffic-sources-in-dublin-city-council"
    ],
@@ -4394,7 +4303,7 @@
   {
    "id": "municipal-services-and-utilities-authorised-waste-sites",
    "name": "Authorised Landfill Sites",
-   "subject": "census-statistics",
+   "subject": "municipal-services-and-utilities",
    "scope": "Northern Ireland",
    "arrangement": "editions",
    "members": [
@@ -4410,8 +4319,7 @@
     "niea-landfill-sites-2015": "2015",
     "niea-landfill-sites-2016": "2016",
     "niea-landfill-sites-2017": "2017"
-   },
-   "kind": "Statistics"
+   }
   },
   {
    "id": "historic-and-printed-maps-osni-map-sheet-coverage-grid",
@@ -4856,14 +4764,14 @@
   {
    "id": "water-quality-wfd-status--boundaries",
    "name": "Water Framework Directive Status",
-   "subject": "census-statistics",
+   "subject": "water-quality",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
     "water-framework-directive-2nd-cycle-interim-status1",
     "wq-surface-water-bodies-2015"
    ],
-   "kind": "Statistics",
+   "kind": "Boundary",
    "labels": {
     "water-framework-directive-2nd-cycle-interim-status1": "2018 (Interim)",
     "wq-surface-water-bodies-2015": "2015"
@@ -4888,13 +4796,13 @@
   {
    "id": "water-quality-pollution-risk--boundaries",
    "name": "Agricultural Critical Risk Areas",
-   "subject": "census-statistics",
+   "subject": "water-quality",
    "scope": "Northern Ireland",
    "arrangement": "set",
    "members": [
     "wq-agricultural-critical-risk"
    ],
-   "kind": "Statistics",
+   "kind": "Boundary",
    "labels": {
     "wq-agricultural-critical-risk": "Agricultural Critical Risk Areas"
    },
@@ -6567,10 +6475,9 @@
   {
    "id": "water-quality-river-water-quality-south-dublin",
    "name": "Monthly River Quality (South Dublin)",
-   "subject": "census-statistics",
+   "subject": "water-quality",
    "scope": "Republic of Ireland",
    "arrangement": "set",
-   "kind": "Statistics",
    "members": [
     "sdcc-monthly-river-quality-data-sdcc1"
    ],
@@ -6582,10 +6489,9 @@
   {
    "id": "flooding-and-coastal-risk-extreme-sea-levels",
    "name": "Extreme Sea Levels",
-   "subject": "census-statistics",
+   "subject": "flooding-and-coastal-risk",
    "scope": "Republic of Ireland",
    "arrangement": "set",
-   "kind": "Statistics",
    "members": [
     "rivers-coastal-flood-2018"
    ],
@@ -6999,11 +6905,6 @@
    "id": "dcc-moby-bikes",
    "why": "Phelim Birch's comment of 4 Dec 2026, approved by the owner on 21 Dec 2026: live location data, where bikes stood when the file was made. Dublinbikes Stations, whose stations are fixed, stays.",
    "to": "cycling-and-walking-bicycle-parking-stands"
-  },
-  {
-   "id": "env-noise-agglomeration-lden",
-   "why": "Phelim Birch, 21 Dec 2026 (answer 7c), approved by the owner the same day: taken off the catalogue. Nothing is deleted; its address opens the Environmental Noise row.",
-   "to": "noise-and-air-quality-environmental-noise"
   }
  ],
  "signedOff": [
@@ -8003,6 +7904,171 @@
   {
    "id": "bcn-revised-proposals",
    "by": "Scott Moore (approved in chat, item B17, the routine catalogue fixes: C-O101 \"move both parts beside bcni2018, as separate maps\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-low-paying-lgd",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-low-paying-dea",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-employment-ward",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-employment-25-64-ward",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-low-paying-sdz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-any-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-education-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-employment-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-health-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-housing-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-low-paying-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-married-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-never-married-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-crowded-persons-per-room-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-crowded-occupancy-rating-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-any-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-education-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-employment-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-health-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2021-deprived-housing-nra",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-deprived-any-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-deprived-education-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-deprived-employment-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-deprived-health-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-deprived-housing-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-2021-deprived-education-change-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-2021-deprived-employment-change-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-2011-2021-deprived-health-change-dz",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A1\", the 28 NISRA maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "nuts-2-1999",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A2\", the four NUTS maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "nuts-3-1999",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A2\", the four NUTS maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "nuts-2-2024-2027",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A2\", the four NUTS maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "nuts-3-2024-2027",
+   "by": "Scott Moore (approved in chat 22 Dec 2026: \"I approve A2\", the four NUTS maps)",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "glpr-2021-12",
+   "by": "Scott Moore (in chat 22 Dec 2026, on A4: \"don't leave it out, it should go on the website\")",
    "date": "2026-12-22"
   }
  ],
