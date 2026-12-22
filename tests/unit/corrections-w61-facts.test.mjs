@@ -143,3 +143,20 @@ test('the 1974 electorates take the figure two official sources give, and stay w
   const batch = json('data/elections/corrections/source-checked-fixes.json').records.filter((/** @type {any} */ r) => [r.batch, ...(r.alsoBatches || [])].includes('w61-electorates-1974-2026-12-22'));
   assert.equal(batch.length, 26);
 });
+
+test('the sixteen council areas settled from newspapers add up: votes to the valid poll, members to the seats', () => {
+  const areas = {
+    '1934-06-26': ['bailieborough', 'nenagh', 'borrisoleigh', 'loughrea'], '1955-06-23': ['ballyjamesduff', 'loughrea', 'swinford', 'ferbane', 'elphin', 'borrisokane'],
+    '1960-06-23': ['clane'], '1960-06-29': ['ballyjamesduff', 'ballinasloe', 'castlebar', 'cork-rural', 'castlerea'],
+  };
+  for (const [day, slugs] of Object.entries(areas)) {
+    for (const slug of slugs) {
+      const doc = contestOf(`ireland-local/${day}/${slug}`);
+      /** @type {any[]} */
+      const candidates = doc.candidates;
+      assert.equal(candidates.reduce((sum, c) => sum + c.first_pref, 0), doc.meta.valid_poll, `${day} ${slug}: votes`);
+      assert.equal(candidates.filter((c) => c.status === 'Elected').length, doc.seats, `${day} ${slug}: members`);
+      assert.equal(new Set(candidates.map((c) => c.name)).size, candidates.length, `${day} ${slug}: names`);
+    }
+  }
+});

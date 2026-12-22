@@ -94,6 +94,7 @@
     "w61-labour-2026-12-22": "Labour candidacies the first Labour batch left open (stream w60-labour's second report; owner approval of 22 Dec 2026, B15): Grimes 1977 and Greer 1981 Northern Ireland Labour Party, Hampton 1989 Labour with no party named, and the 20 council candidates of 1997 held under the Forum's Labour Coalition moved to the names on their ballot papers. The council candidacies before 1973 are rules in party-label-interpretations.json.",
     "w61-records-2026-12-22": "Two records put right (stream w60-data's research; owner approval of 22 Dec 2026, B16): J. S. Kelly's vote at Dublin St James's in December 1918, 1,368, in the Dail and Westminster copies, with the other printed figures in the contest's note; and Barbara Trotter, Lurgan 2011, UKIP.",
     "w61-electorates-1974-2026-12-22": "Electorates of 26 local electoral areas on 18 June 1974 (owner approval of 22 Dec 2026, B21: find a third source). The Minister's answer in Dáil Éireann of 14 May 1974 differed from the figure shown; the Department of Local Government's results book of February 1975, made from the returning officers' returns, agrees with the answer in 25 of them, and with The Irish Press for Rathkeale. It agrees with the figure shown for Kilmallock and Newcastle, which stay, and with neither for Bruff, Sligo, Gorey, New Ross and Wexford, which also stay.",
+    "w61-council-areas-2026-12-22": "Sixteen council electoral areas of 1934, 1955 and 1960 that were held because IrelandElection.com's figures did not add up, settled from newspapers of the time (owner approval of 22 Dec 2026). The contest files keep IrelandElection.com's figures; each correction here names its papers, and with it the first preferences equal the valid poll and the winners the seats.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -458922,6 +458923,700 @@
           "set": {
             "Party_Name": "UKIP",
             "Party_Colour": "#6D3177"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1934-06-26/loughrea.json",
+      "source": {
+        "title": "Connacht Sentinel, 3 July 1934, p. 3 (Loughrea: the eight elected, by party)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=CSL19340703.1.3",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Press, 2 July 1934, p. 1 (Loughrea: the eight elected)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19340702.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "The eight members elected are those the Connacht Sentinel and the Irish Press list; IrelandElection.com does not mark them.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Eamon Corbett",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "J. Cosgrave",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Murphy",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Lambert",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh Loughnane",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Martin Regan",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "G. O'Reilly",
+          "set": {
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Sean Canning",
+          "set": {
+            "status": "Elected"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1934-06-26/bailieborough.json",
+      "source": {
+        "title": "Irish Press, 28 June 1934, p. 7 (Bailieborough: valid votes 6,980; P. Smith, T.D., 956; P. Smith 431)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IPR19340628.1.7",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Dundalk Democrat, 30 June 1934, p. 11 (Smith, T.D., 956)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=DDT19340630.1.11",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Patrick Smith, T.D., had 956 first preferences: the Irish Press and the Dundalk Democrat print it. IrelandElection.com gives him 431, the figure of the other Patrick Smith. With 956 the first preferences add up to the valid poll of 6,980.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Smith T.D.",
+          "set": {
+            "first_pref": 956,
+            "counts": [
+              956
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1934-06-26/nenagh.json",
+      "source": {
+        "title": "Midland Tribune, 7 July 1934, pp. 1 and 8 (Nenagh: 13 candidates, valid votes 4,417; W. Gleeson, Fine Gael, 244, elected)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=MDL19340707.1.1",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Tipperary Star, 14 July 1934, p. 5 (both W. Gleesons at the council's first meeting); 30 June 1934, p. 5 (Gleeson, U.I.P., in the second count)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=TIS19340714.1.5",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "W. Gleeson of Fine Gael, elected with 244 first preferences, is added from the Midland Tribune; the Tipperary Star names him with the other six members. IrelandElection.com leaves him out, a namesake of the Fianna Fáil member William Gleeson. With him the first preferences add up to the valid poll of 4,417.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "W. Gleeson",
+            "party": "Fine Gael",
+            "first_pref": 244,
+            "counts": [
+              244
+            ],
+            "status": "Elected"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1934-06-26/borrisoleigh.json",
+      "source": {
+        "title": "Tipperary Star, 30 June 1934, p. 5 (Borrisoleigh: Jas. Ryan, Foilnamon, 434)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=TIS19340630.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Examiner, 28 June 1934, p. 10 (434)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IEX19340628.1.10",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Midland Tribune, 7 July 1934, p. 8 (434; valid papers 2,501)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=MDL19340707.1.8",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "James Ryan (Foilnamon) had 434 first preferences: three newspapers print it. IrelandElection.com gives him 263, the figure of James Ryan (Glenaguile). With 434 the first preferences add up to the valid poll of 2,501.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "James Ryan (Foilnamon)",
+              "party": "Fianna Fáil",
+              "first_pref": 434,
+              "counts": [
+                434
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:20751"
+            },
+            {
+              "name": "Joseph Donovan",
+              "party": "Fine Gael",
+              "first_pref": 418,
+              "counts": [
+                418
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:15191"
+            },
+            {
+              "name": "Michael Ryan",
+              "party": "Fine Gael",
+              "first_pref": 338,
+              "counts": [
+                338
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22070"
+            },
+            {
+              "name": "James Bourke",
+              "party": "Fine Gael",
+              "first_pref": 295,
+              "counts": [
+                295
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15132"
+            },
+            {
+              "name": "James Ryan (Glenaguile)",
+              "party": "Fianna Fáil",
+              "first_pref": 263,
+              "counts": [
+                263
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:20751"
+            },
+            {
+              "name": "James Hanly",
+              "party": "Fine Gael",
+              "first_pref": 261,
+              "counts": [
+                261
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15194"
+            },
+            {
+              "name": "James Butler",
+              "party": "Fianna Fáil",
+              "first_pref": 232,
+              "counts": [
+                232
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15195"
+            },
+            {
+              "name": "Terence Savage",
+              "party": "Fianna Fáil",
+              "first_pref": 131,
+              "counts": [
+                131
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15196"
+            },
+            {
+              "name": "Patrick Shanahan",
+              "party": "Independent Labour",
+              "first_pref": 129,
+              "counts": [
+                129
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22297"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/ballyjamesduff.json",
+      "source": {
+        "title": "Irish Press, 25 June 1955, p. 5 (Ballyjamesduff: 14 candidates, valid poll 7,364; P. Reilly, C. na P., 818)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IPR19550625.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Anglo-Celt, 2 July 1955, p. 9 (Patrick Reilly elected)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ACT19550702.1.9",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Patrick Reilly of Clann na Poblachta, elected with 818 first preferences, is added from the Irish Press; the Anglo-Celt reports his election. IrelandElection.com leaves him out. With him the first preferences add up to the valid poll of 7,364.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "Patrick Reilly",
+            "party": "Clann na Poblachta",
+            "first_pref": 818,
+            "counts": [
+              818
+            ],
+            "status": "Elected"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/loughrea.json",
+      "source": {
+        "title": "Irish Press, 25 June 1955, p. 5 (Loughrea: valid poll 12,518; R. Lahiffe 2,592)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IPR19550625.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Connacht Sentinel, 28 June 1955, p. 1 (2,592)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=CSL19550628.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Connacht Tribune, 2 July 1955, p. 25 (2,592)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19550702.1.25",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Robert Lahiffe had 2,592 first preferences, as three newspapers print, not IrelandElection.com's 2,502. With 2,592 the first preferences add up to the valid poll of 12,518.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Lahiffe",
+          "set": {
+            "first_pref": 2592,
+            "counts": [
+              2592
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/swinford.json",
+      "source": {
+        "title": "Irish Press, 25 June 1955, p. 5 (Swinford: T. Egan 391, Capt. T. Egan 259)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IPR19550625.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Ballina Herald, 2 July 1955, p. 3 (Thomas Egan, Swinford, 391; valid poll 7,895)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BNH19550702.1.3",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Western People, 2 July 1955, p. 9 (391)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=WTP19550702.1.9",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Thomas Egan had 391 first preferences: three newspapers print it. IrelandElection.com gives him 259, the figure of Captain Thomas Egan. With 391 the first preferences add up to the valid poll of 7,895.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Thomas Egan",
+          "set": {
+            "first_pref": 391,
+            "counts": [
+              391
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/ferbane.json",
+      "source": {
+        "title": "Midland Tribune, 2 July 1955, p. 3 (Ferbane: E. J. Dooley 824)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=MDL19550702.1.3",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [],
+      "reason": "Edward Dooley had 824 first preferences, as the Midland Tribune prints, not IrelandElection.com's 842. With 824 the first preferences add up to the valid poll of 4,658.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Edward Dooley",
+          "set": {
+            "first_pref": 824,
+            "counts": [
+              824
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/elphin.json",
+      "source": {
+        "title": "Irish Independent, 25 June 1955, p. 10 (Elphin: J. Farrell 441)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19550625.1.10",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Press, 25 June 1955, p. 14 (441)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19550625.1.14",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "John Farrell had 441 first preferences, as two newspapers print, not IrelandElection.com's 451. With 441 the first preferences add up to the valid poll of 6,350.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Farrell",
+          "set": {
+            "first_pref": 441,
+            "counts": [
+              441
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1955-06-23/borrisokane.json",
+      "source": {
+        "title": "Evening Echo, 24 June 1955, p. 1 (Borrisokane: J. Cahalan, F.F., 868, elected; J. Cahalan, F.G., 378)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=EEC19550624.1.1",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [],
+      "reason": "J. Cahalan of Fine Gael, not elected, with 378 first preferences, is added from the Evening Echo. IrelandElection.com leaves him out, a namesake of the Fianna Fáil member John Cahalan. With him the first preferences add up to the valid poll of 4,184. The quota printed, 836, is not the one a valid poll of 4,184 and 4 seats give, 837.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "J. Cahalan",
+            "party": "Fine Gael",
+            "first_pref": 378,
+            "counts": [
+              378
+            ],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-29/ballyjamesduff.json",
+      "source": {
+        "title": "Irish Independent, 1 July 1960, p. 14 (Ballyjamesduff: valid poll 5,956; P. Reilly, C. na P., 755; P. O'Reilly, T.D., F.G., 711; both elected)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19600701.1.14",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [],
+      "reason": "The Irish Independent prints two men where IrelandElection.com has one: Patrick Reilly of Clann na Poblachta, 755 first preferences, and Patrick O'Reilly, T.D., of Fine Gael, 711, both elected. With both the first preferences add up to the valid poll of 5,956.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick O'Reilly",
+          "set": {
+            "first_pref": 711,
+            "counts": [
+              711
+            ],
+            "party": "Fine Gael"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "Patrick Reilly",
+            "party": "Clann na Poblachta",
+            "first_pref": 755,
+            "counts": [
+              755
+            ],
+            "status": "Elected"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-29/ballinasloe.json",
+      "source": {
+        "title": "Connacht Tribune, 9 July 1960, p. 25 (Ballinasloe: valid poll 8,197; two John Kennys, F.F. 355 and S.F. 228)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=CTT19600709.1.25",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Independent, 2 July 1960, p. 14 (12 candidates; J. Kenny, S.F., 228)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19600702.1.14",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "J. Kenny of Sinn Féin, not elected, with 228 first preferences, is added from the Connacht Tribune and the Irish Independent. IrelandElection.com leaves him out, a namesake of the Fianna Fáil candidate John Kenny. With him the first preferences add up to the valid poll of 8,197.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "J. Kenny",
+            "party": "Sinn Féin",
+            "first_pref": 228,
+            "counts": [
+              228
+            ],
+            "status": ""
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-29/castlebar.json",
+      "source": {
+        "title": "Mayo News, 9 July 1960, p. 3 (Castlebar: Patrick Quinn 1,102 and Paddy Quinn 685, both F.F.; M. Fadden, C. na T.)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=MYN19600709.1.3",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Independent, 2 July 1960, p. 14 (two P. Quinns, 1,102 and 685, both elected; M. Fadden, C. na T.)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19600702.1.14",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Paddy Quinn of Fianna Fáil, elected with 685 first preferences, is added from the Mayo News and the Irish Independent. IrelandElection.com leaves him out, a namesake of the member Patrick Quinn. With him the first preferences add up to the valid poll of 6,723. The same two papers give Michael Fadden as Clann na Talmhan, not Fine Gael.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "Paddy Quinn",
+            "party": "Fianna Fáil",
+            "first_pref": 685,
+            "counts": [
+              685
+            ],
+            "status": "Elected"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Fadden",
+          "set": {
+            "party": "Clann na Talmhan"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-29/cork-rural.json",
+      "source": {
+        "title": "Evening Echo, 30 June 1960, p. 1 (Cork Rural, second count: Neville 22 transfers, total 540)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=EEC19600630.1.1",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [],
+      "reason": "L. Neville had 518 first preferences, not IrelandElection.com's 578: the Evening Echo's second count gives him 22 transfers and a total of 540, and with 518 the first preferences add up to the valid poll of 17,938. The Irish Independent of 1 July 1960 prints 578.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "L. Neville",
+          "set": {
+            "first_pref": 518,
+            "counts": [
+              518
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-23/clane.json",
+      "source": {
+        "title": "Irish Independent, 25 June 1960, p. 14 (Clane: W. Byrne 403)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19600625.1.14",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Press, 25 June 1960, p. 4 (Clane: valid poll 5,958)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19600625.1.4",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Byrne had 403 first preferences, as the Irish Independent prints, not 463, the figure of IrelandElection.com and one local paper. With 403 the first preferences add up to the valid poll of 5,958.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Byrne",
+          "set": {
+            "first_pref": 403,
+            "counts": [
+              403
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-29/castlerea.json",
+      "source": {
+        "title": "Irish Independent, 1 July 1960, p. 14 (Castlerea: valid poll 6,370; P. Concannon 738)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19600701.1.14",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Connacht Tribune, 9 July 1960, p. 25 (738)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=CTT19600709.1.25",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Patrick Concannon had 738 first preferences, as two newspapers print, not IrelandElection.com's 728. With 738 the first preferences add up to the valid poll of 6,370.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Concannon",
+          "set": {
+            "first_pref": 738,
+            "counts": [
+              738
+            ]
           }
         }
       ]
