@@ -13,7 +13,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const REGISTRY = 'data/database/council-minute-books.json';
-const ABOUT = 'Minute books of councils in the Republic of Ireland, scanned by their archives, with copies on the Internet Archive. The owner reports the councils\' permission to put them on the site (22 Dec 2026). The licence and permission are blank until he gives the wording.';
+const ABOUT = 'Minute books of councils in the Republic of Ireland, scanned by their archives, with copies on the Internet Archive. The licence and permission are blank until the owner gives the wording.';
 
 /**
  * @typedef {{ name: string, pages: number, bytes: number, md5: string }} UploadFile
