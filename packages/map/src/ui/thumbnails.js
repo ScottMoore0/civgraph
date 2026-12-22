@@ -30,15 +30,17 @@ export class ThumbnailMethods {
             // Not 'force-cache': that serves a cached copy however old, so a deploy that
             // added thumbnails left returning visitors with blank rows.
             /** @type {UIControllerFields['_thumbnailManifestPromise']} */ this._thumbnailManifestPromise = fetch('assets/thumbnails/manifest.json')
-                .then((response) => response.ok ? response.json() : [])
+                .then((response) => response.ok ? response.json() : Promise.reject(new Error(`thumbnail manifest: ${response.status}`)))
                 .then((ids) => {
                     /** @type {UIControllerFields['_thumbnailIds']} */ this._thumbnailIds = new Set(Array.isArray(ids) ? ids.map(String) : []);
                     return this._thumbnailIds;
                 })
                 .catch((error) => {
+                    // Rows are drawn without pictures this time; a failure is not kept, so the next
+                    // draw asks again instead of leaving every row blank until the page is reloaded.
                     console.warn('[UIController] Thumbnail manifest unavailable:', error);
-                    /** @type {UIControllerFields['_thumbnailIds']} */ this._thumbnailIds = new Set();
-                    return this._thumbnailIds;
+                    /** @type {UIControllerFields['_thumbnailManifestPromise']} */ this._thumbnailManifestPromise = null;
+                    return new Set();
                 });
         }
         return this._thumbnailManifestPromise;
@@ -49,7 +51,7 @@ export class ThumbnailMethods {
         if (this._featureCountManifest) return this._featureCountManifest;
         if (!this._featureCountManifestPromise) {
             /** @type {UIControllerFields['_featureCountManifestPromise']} */ this._featureCountManifestPromise = fetch('data/database/map-feature-counts.json', { cache: 'force-cache' })
-                .then((response) => response.ok ? response.json() : { counts: {} })
+                .then((response) => response.ok ? response.json() : Promise.reject(new Error(`feature counts: ${response.status}`)))
                 .then((manifest) => {
                     /** @type {{ counts: Record<string, number>, [key: string]: unknown }} */
                     const loaded = manifest && typeof manifest === 'object' ? manifest : { counts: {} };
@@ -60,9 +62,10 @@ export class ThumbnailMethods {
                     return loaded;
                 })
                 .catch((error) => {
+                    // Counts are left out this time; the next draw asks again (a failure is not kept).
                     console.warn('[UIController] Feature-count manifest unavailable:', error);
-                    /** @type {UIControllerFields['_featureCountManifest']} */ this._featureCountManifest = { counts: {} };
-                    return this._featureCountManifest;
+                    /** @type {UIControllerFields['_featureCountManifestPromise']} */ this._featureCountManifestPromise = null;
+                    return { counts: {} };
                 });
         }
         return this._featureCountManifestPromise;

@@ -26,6 +26,8 @@ import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_MAP_NOTES_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
 import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
+import { fetchWithRetry } from './fetch-retry.mjs';
+import { catalogueLoadFailureText } from '../app/load-failure-text.mjs';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_ICONS, categoryShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
@@ -330,7 +332,9 @@ export class CatalogueNext {
         // The books list is fetched alongside the catalogue rather than after it.
         const books = dataService.ensureBooksLoaded().catch(() => null);
         const [res] = await Promise.all([
-          takeCatalogueData(),
+          // Asked again after a network error, a 5xx or a 429 (fetch-retry.mjs); the first try takes
+          // the request the app started early, the others ask afresh.
+          fetchWithRetry(() => takeCatalogueData()),
           this.ui.ensureThumbnailManifest?.().catch(() => null),
           this.ui.ensureFeatureCountManifest?.().catch(() => null),
         ]);
@@ -375,6 +379,10 @@ export class CatalogueNext {
         if (Cards.statisticsOnMap(this).length) app()?.updateMapLegend?.();
         this.applyRoute(this.resolveRoute(initialCatalogueRoute()) || this.routeFromLocation() || 'maps');
       })();
+      // A load that failed is not kept: the next render (the "Try again" button, or the pane opened
+      // again) asks afresh instead of meeting the same failure until the page is reloaded.
+      const loading = this.loading;
+      loading.catch(() => { if (this.loading === loading) this.loading = null; });
     }
     await this.loading;
   }
@@ -392,8 +400,11 @@ export class CatalogueNext {
     try {
       await this.load();
     } catch (err) {
-      // fetch, res.json and load's own throw each reject with an Error.
-      this.viewEl.innerHTML = `<p class="cn-empty">The catalogue could not be loaded (${esc(/** @type {Error} */ (err).message)}).</p>`;
+      // fetch, res.json and load's own throw each reject with an Error; the reason goes to the
+      // console, the reader gets a plain sentence and a way to ask again.
+      console.warn('[catalogue] load failed:', err);
+      this.viewEl.innerHTML = `<div class="cn-empty cn-load-failed" role="alert"><p>${esc(catalogueLoadFailureText())}</p><button type="button" class="cg-button" data-cn-load-retry>Try again</button></div>`;
+      this.viewEl.querySelector('[data-cn-load-retry]')?.addEventListener('click', () => { void this.render(container, options); }, { once: true });
       return false;
     }
     // The section bar and jump bar stick below the title-and-search shell; the current pane's
@@ -1372,14 +1383,15 @@ export class CatalogueNext {
     if (this.peopleSearch) return Promise.resolve(this.peopleSearch);
     if (!this.peoplePromise) {
       /** @type {Promise<PeopleSearch | null> | undefined} */
-      this.peoplePromise = fetch(CATALOGUE_PEOPLE_URL).then((r) => (r.ok ? r.json() : null)).then((/** @type {CataloguePeopleDoc | null} */ doc) => {
-        if (!doc) return null;
+      this.peoplePromise = fetchWithRetry(() => fetch(CATALOGUE_PEOPLE_URL)).then((r) => (r.ok ? r.json() : null)).then((/** @type {CataloguePeopleDoc | null} */ doc) => {
+        // A failed answer is not kept: the next search that needs the index asks again.
+        if (!doc) { this.peoplePromise = undefined; return null; }
         /** @type {CataloguePeopleDoc | undefined} */
         this.peopleDoc = doc;
         this.peopleSearch = new PeopleSearch(doc);
         this.peopleById = new Map(doc.people.map((row) => [String(row[0]), row]));
         return this.peopleSearch;
-      }).catch(() => null);
+      }).catch(() => { this.peoplePromise = undefined; return null; });
     }
     return this.peoplePromise;
   }
@@ -2574,7 +2586,9 @@ export class CatalogueNext {
   ensurePlaces() {
     if (this.placesReady || this.placesPromise) return this.placesPromise;
     /** @type {Promise<void> | undefined} */
-    this.placesPromise = fetch(CATALOGUE_PLACES_URL).then((r) => r.json()).then((/** @type {import('./search.js').PlacesDoc} */ doc) => {
+    // Asked again after a network error, a 5xx or a 429; a failure after that leaves "What's here"
+    // without its places for the visit (placesReady is a latch), never waiting on them.
+    this.placesPromise = fetchWithRetry(() => fetch(CATALOGUE_PLACES_URL)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`places: ${r.status}`)))).then((/** @type {import('./search.js').PlacesDoc} */ doc) => {
       this.search.setPlaces(doc);
       this.placesReady = true;
       if (this.here && this.drawn) this.refreshResults();

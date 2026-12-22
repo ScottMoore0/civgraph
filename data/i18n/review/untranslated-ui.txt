@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 99, code 105, part 0, later 0.
+# Counts: interface 0, data 223, prose 99, code 107, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -184,6 +184,7 @@ prose	pages	site/pages/about.html	Every record says where it came from, and a ma
 prose	pages	site/pages/census-explorer.html	Every table in NISRA's 2001 and 2011 bulk releases and the 2021 ready-made tables, with the titles NISRA gave them. Tables marked
 code	app	packages/map/src/app/export-context-state.mjs	export context outline load
 code	app	packages/map/src/app/performance.js	Fallbacks
+code	app	packages/map/src/ui/thumbnails.js	feature counts: {x}
 prose	pages	site/pages/census-explorer.html	Find census tables for Northern Ireland (1926 to 2021) and the Republic of Ireland (1841 to 2022), see the figures here, download them, follow them across censuses, and open the boundaries they were counted on in the map.
 prose	pages	site/pages/about.html	Finding errors or bugs on the site & our maps and data (we have a page for reporting mistakes
 prose	pages	site/pages/census-explorer.html	finds every cube with a religion breakdown.
@@ -396,6 +397,7 @@ code	app	packages/map/src/election-trend-chart.mjs	the trend crosshair
 code	app	packages/map/src/election/table-controls-methods.js	thead th, tbody td:nth-child(-n+4)
 prose	pages	site/apps/index.html	This is our collection of “apps”, tools that make the job of finding information and civic documents easier.
 prose	browse	site/browse/portal.js	This is our entire collection of data and information. You can search it above or browse by category below.
+code	app	packages/map/src/ui/thumbnails.js	thumbnail manifest: {x}
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure
 data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure (ROI National Roads)
 code	app	packages/map/app/app.js	timeline apply
