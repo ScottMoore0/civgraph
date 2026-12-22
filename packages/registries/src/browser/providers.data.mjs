@@ -284,6 +284,14 @@ export default {
    ""
   ],
   [
+   "lgb-ireland",
+   "Local Government Board for Ireland",
+   "Local Government Board",
+   [
+    "Local Government Board for Ireland"
+   ]
+  ],
+  [
    "lgbc-ni",
    "Local Government Boundary Commission for Northern Ireland",
    "LGBC NI",

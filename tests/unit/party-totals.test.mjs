@@ -14,7 +14,7 @@ import {
 
 const ROOT = new URL('../../', import.meta.url);
 const read = (/** @type {string} */ rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
-const doc = read(partyTotalsFile('cork-county-borough-council'));
+const doc = read(partyTotalsFile('cork-corporation'));
 const resolver = createPartyResolver(/** @type {any} */ (loadRegistry('parties')));
 const ELECTIONS = new URL('data/elections-source/data/elections/', ROOT);
 /** Every election Civgraph holds a file for, by key (body__date). */
@@ -69,15 +69,15 @@ test('the counting rule: a poll on a day of its own is one election; one on an I
 });
 
 test('a key or slug of a party-totals body is known as one', () => {
-  assert.equal(isPartyTotalsKey('cork-county-borough-council__1929-03-20'), true);
-  assert.equal(isPartyTotalsKey('cork-county-borough-council-1929-03-20'), true);
+  assert.equal(isPartyTotalsKey('cork-corporation__1929-03-20'), true);
+  assert.equal(isPartyTotalsKey('cork-corporation-1929-03-20'), true);
   assert.equal(isPartyTotalsKey('ireland-local__1942-08-19'), false);
   assert.equal(isPartyTotalsKey('cork-county-council-1934-06-26'), false);
 });
 
 test('the party rows: merged names for registry parties, labels as printed, shares of the parties\' votes', () => {
   const round = doc.rounds.find((/** @type {{ date: string }} */ r) => r.date === '1929-03-20');
-  const rows = partyTotalsSummary(round, 'cork-county-borough-council', { resolve: resolver.resolve, colourOf: (id) => (id === 'fianna-fail' ? '#66bb66' : '') });
+  const rows = partyTotalsSummary(round, 'cork-corporation', { resolve: resolver.resolve, colourOf: (id) => (id === 'fianna-fail' ? '#66bb66' : '') });
   assert.deepEqual(rows.map((r) => [r.party, r.labels[0], r.seats, r.stood, r.votes, r.share, !!r.localGroup]), [
     ['Independent', 'Independents', 7, 16, 3667, 26.2, false],
     ['Business', 'Business', 6, 10, 3109, 22.2, true],
@@ -97,16 +97,18 @@ test('the Browse records: one an election, no contests, the round before and aft
   });
   assert.equal(records.length, 14);
   const first = /** @type {any} */ (records[0]);
-  assert.equal(first.key, 'cork-county-borough-council__1929-03-20');
+  assert.equal(first.key, 'cork-corporation__1929-03-20');
   assert.equal(first.partyTotalsOnly, true);
   assert.equal(first.resultEntryCount, 0);
   assert.deepEqual(first.constituencies, []);
   assert.equal(first.previousKey, undefined);
-  assert.equal(first.nextKey, 'cork-county-borough-council__1930-06-26');
+  assert.equal(first.nextKey, 'cork-corporation__1930-06-26');
   assert.deepEqual(first.totals, { seats: 21, validPoll: 13981 });
   assert.match(first.references[0].label, /Journal of the Cork Historical and Archaeological Society, vol. 78/);
   const y1942 = /** @type {any} */ (records.find((r) => r.date === '1942-08-19'));
   assert.equal(y1942.partyTotals.sameDayRound, 'ireland-local__1942-08-19');
   assert.equal(y1942.partyTotals.dateInSource, '1942-06');
   assert.deepEqual(y1942.partyTotals.department, { electorate: 46620, poll: 22218 });
+  // The same-day round is linked by its note, not listed as a source.
+  assert.ok(!y1942.references.some((/** @type {{ label: string }} */ r) => /sameDayRound|same day/.test(r.label)));
 });

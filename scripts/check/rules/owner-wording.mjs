@@ -11,12 +11,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { wordingList, wordingRefusals } from '../../../packages/core/src/owner-wording.mjs';
+import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const REGISTER = 'data/owner-wording.json';
-const register = /** @type {import('../../../packages/core/src/owner-wording.mjs').WordingRegister} */ (JSON.parse(readFileSync(path.join(ROOT, REGISTER), 'utf8')));
+const register = /** @type {import('@civgraph/core/owner-wording.mjs').WordingRegister} */ (JSON.parse(readFileSync(path.join(ROOT, REGISTER), 'utf8')));
 
 /** @type {Map<string, string>} every keyed line's English, across the string files */
 const keyed = new Map();

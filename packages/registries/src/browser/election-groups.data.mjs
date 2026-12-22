@@ -1763,6 +1763,9 @@ export default {
    {
     "label": "Local government",
     "match": {
+     "bodies": [
+      "cork-corporation"
+     ],
      "prefixes": [
       "local-government",
       "ireland-local"

@@ -4,7 +4,7 @@
  * party, with each party's candidates and first preferences, and no candidates or contests on
  * file. The first are the Cork Corporation's polls of 1929-1967, from the totals of the 1973
  * Journal of the Cork Historical and Archaeological Society article
- * (data/elections/party-totals/cork-county-borough-council.json).
+ * (data/elections/party-totals/cork-corporation.json).
  *
  * The counting rule they come under (owner, 22 Dec 2026): an election is counted when Civgraph
  * holds who won its seats, by candidate or by party. So each such poll is one election, except one
@@ -12,11 +12,11 @@
  * which is counted with that day. The statistics-only days hold no winners and stay out.
  *
  * Pure: no DOM, no Node APIs. The callers read the file, the party registry's resolver and the
- * election files. Unit test tests/unit/party-totals.test.mjs.
+ * election files. Unit test party-totals.test.mjs.
  */
 
 /** The bodies whose elections are held as party totals, each a file of its own. */
-export const PARTY_TOTALS_BODIES = Object.freeze(['cork-county-borough-council']);
+export const PARTY_TOTALS_BODIES = Object.freeze(['cork-corporation']);
 
 /** @param {string} body  a body slug: its party totals file, from the repository root */
 export const partyTotalsFile = (body) => `data/elections/party-totals/${body}.json`;
@@ -167,7 +167,9 @@ export function partyTotalsRecords(doc, deps) {
   return rounds.map((round, i) => {
     const year = yearOf(round.date);
     const partySummary = partyTotalsSummary(round, body, deps);
-    const used = [...new Set(['moran-1973', ...round.dateSources])].map((id) => sources.get(id)).filter((s) => !!s);
+    // The sources a reader can look up: the same-day round dates a poll but is Civgraph's own
+    // record, shown by the note that links it (partyTotals.sameDayRound), not as a source.
+    const used = [...new Set(['moran-1973', ...round.dateSources])].filter((id) => id !== 'same-day-round').map((id) => sources.get(id)).filter((s) => !!s);
     return {
       id: round.key,
       key: round.key,

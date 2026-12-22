@@ -626,7 +626,7 @@ export function buildPartyTotalsRounds() {
   };
   const fill = (/** @type {string} */ key, /** @type {Record<string, string | number>} */ values) => text(key).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
   return files.flatMap((file) => {
-    const doc = /** @type {import('@civgraph/core/party-totals.mjs').PartyTotalsDocument} */ (readJson(file));
+    const doc = /** @type {import('@civgraph/core/party-totals.mjs').PartyTotalsDocument} */ (readJson(file, { rounds: [] }));
     return /** @type {BrowseElection[]} */ (/** @type {unknown} */ (partyTotalsRecords(doc, {
       resolve: (label, context) => resolver.resolve(label, context),
       colourOf: (id) => partyColourForId(id),
@@ -634,5 +634,5 @@ export function buildPartyTotalsRounds() {
       subtitle: (seats) => fill('elections.party_totals.subtitle', { seats }),
       description: (year) => fill('elections.party_totals.description', { year, body: doc.body.name }),
     })));
-  }).sort((a, b) => compareElectionsNewestFirst(a, b));
+  }).sort((a, b) => compareElectionsNewestFirst({ date: String(a.date || ''), key: String(a.key || '') }, { date: String(b.date || ''), key: String(b.key || '') }));
 }

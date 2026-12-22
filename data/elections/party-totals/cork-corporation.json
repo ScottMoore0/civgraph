@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "about": "Elections Civgraph holds as party totals only: who won the seats by party, with no candidates or contests (owner, 22 Dec 2026, w62-1901-cork). One round a poll: its date (dateStatus settled by two sources that agree, or probable), the seats, electorate and valid poll as the source prints them, and each party's candidates, first preferences and seats won, with the label as printed. partyId is the party resolver's id for a label the party registry names (resolveAs: the name it is looked up by, where the label is a plural of it); localGroup marks a label kept as printed. exceptions lists each poll whose party first preferences do not add to its printed valid poll, with both figures. department is the Department of Housing's figure for the county borough where it has one (data/elections/roi-local-department-statistics.json). sameDayRound is the Irish local elections round of the same day, which the poll is counted with. Checked by packages/core/src/party-totals.mjs (partyTotalsErrors) in tests/unit/party-totals.test.mjs.",
+ "about": "Elections Civgraph holds as party totals only: who won the seats by party, with no candidates or contests (owner, 22 Dec 2026, w62-1901-cork). One round a poll: its date (dateStatus settled by two sources that agree, or probable), the seats, electorate and valid poll as the source prints them, and each party's candidates, first preferences and seats won, with the label as printed. partyId is the party resolver's id for a label the party registry names (resolveAs: the name it is looked up by, where the label is a plural of it); localGroup marks a label kept as printed. exceptions lists each poll whose party first preferences do not add to its printed valid poll, with both figures. department is the Department of Housing's figure for the county borough where it has one (data/elections/roi-local-department-statistics.json). sameDayRound is the Irish local elections round of the same day, which the poll is counted with. Checked by packages/core/src/party-totals.mjs (partyTotalsErrors) in its unit test, party-totals.test.mjs.",
  "body": {
-  "slug": "cork-county-borough-council",
+  "slug": "cork-corporation",
   "name": "Cork Corporation",
   "jurisdiction": "ireland",
   "votingSystem": "stv-hare"
@@ -169,7 +169,7 @@
  ],
  "rounds": [
   {
-   "key": "cork-county-borough-council__1929-03-20",
+   "key": "cork-corporation__1929-03-20",
    "date": "1929-03-20",
    "dateStatus": "settled",
    "dateSources": [
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1930-06-26",
+   "key": "cork-corporation__1930-06-26",
    "date": "1930-06-26",
    "dateStatus": "probable",
    "dateSources": [
@@ -298,7 +298,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1931-06-23",
+   "key": "cork-corporation__1931-06-23",
    "date": "1931-06-23",
    "dateStatus": "probable",
    "dateSources": [
@@ -353,7 +353,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1932-06-29",
+   "key": "cork-corporation__1932-06-29",
    "date": "1932-06-29",
    "dateStatus": "settled",
    "dateSources": [
@@ -406,7 +406,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1933-06-27",
+   "key": "cork-corporation__1933-06-27",
    "date": "1933-06-27",
    "dateStatus": "settled",
    "dateSources": [
@@ -486,7 +486,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1934-06-27",
+   "key": "cork-corporation__1934-06-27",
    "date": "1934-06-27",
    "dateStatus": "settled",
    "dateSources": [
@@ -564,7 +564,7 @@
    }
   },
   {
-   "key": "cork-county-borough-council__1935-06-26",
+   "key": "cork-corporation__1935-06-26",
    "date": "1935-06-26",
    "dateStatus": "settled",
    "dateSources": [
@@ -644,7 +644,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1936-06-24",
+   "key": "cork-corporation__1936-06-24",
    "date": "1936-06-24",
    "dateStatus": "probable",
    "dateSources": [
@@ -728,7 +728,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1942-08-19",
+   "key": "cork-corporation__1942-08-19",
    "date": "1942-08-19",
    "dateStatus": "settled",
    "dateSources": [
@@ -811,7 +811,7 @@
    }
   },
   {
-   "key": "cork-county-borough-council__1945-06-14",
+   "key": "cork-corporation__1945-06-14",
    "date": "1945-06-14",
    "dateStatus": "settled",
    "dateSources": [
@@ -904,7 +904,7 @@
    ]
   },
   {
-   "key": "cork-county-borough-council__1950-09-20",
+   "key": "cork-corporation__1950-09-20",
    "date": "1950-09-20",
    "dateStatus": "settled",
    "dateSources": [
@@ -994,7 +994,7 @@
    }
   },
   {
-   "key": "cork-county-borough-council__1955-06-30",
+   "key": "cork-corporation__1955-06-30",
    "date": "1955-06-30",
    "dateStatus": "settled",
    "dateSources": [
@@ -1066,7 +1066,7 @@
    }
   },
   {
-   "key": "cork-county-borough-council__1960-06-29",
+   "key": "cork-corporation__1960-06-29",
    "date": "1960-06-29",
    "dateStatus": "settled",
    "dateSources": [
@@ -1158,7 +1158,7 @@
    }
   },
   {
-   "key": "cork-county-borough-council__1967-06-28",
+   "key": "cork-corporation__1967-06-28",
    "date": "1967-06-28",
    "dateStatus": "settled",
    "dateSources": [

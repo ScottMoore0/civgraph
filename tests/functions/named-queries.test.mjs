@@ -372,9 +372,9 @@ test('countedElections and generalElections add the elections held as party tota
     for (const name of ['r_elections', 'election_cards']) db.exec(createTableSql(TABLE[name]));
     db.prepare("INSERT INTO r_elections (key, slug, body_slug, date, contest_type, kind, ord, meta, row_hash, row_hash_n) VALUES (?, ?, ?, ?, 'election', 'general', 0, '{}', 'h', 0)")
       .run('ireland-local__1942-08-19', 'ireland-local__1942-08-19', 'ireland-local', '1942-08-19');
-    const card = db.prepare("INSERT INTO election_cards (slug, key, body_slug, ord, card, row_hash, row_hash_n) VALUES (?, ?, 'cork-county-borough-council', 0, ?, 'h', 0)");
-    card.run('cork-county-borough-council-1929-03-20', 'cork-county-borough-council__1929-03-20', JSON.stringify({ partyTotalsOnly: true, partyTotals: {} }));
-    card.run('cork-county-borough-council-1942-08-19', 'cork-county-borough-council__1942-08-19', JSON.stringify({ partyTotalsOnly: true, partyTotals: { sameDayRound: 'ireland-local__1942-08-19' } }));
+    const card = db.prepare("INSERT INTO election_cards (slug, key, body_slug, ord, card, row_hash, row_hash_n) VALUES (?, ?, 'cork-corporation', 0, ?, 'h', 0)");
+    card.run('cork-corporation-1929-03-20', 'cork-corporation__1929-03-20', JSON.stringify({ partyTotalsOnly: true, partyTotals: {} }));
+    card.run('cork-corporation-1942-08-19', 'cork-corporation__1942-08-19', JSON.stringify({ partyTotalsOnly: true, partyTotals: { sameDayRound: 'ireland-local__1942-08-19' } }));
     const n = (/** @type {string} */ name) => db.prepare(STATS[name]).get()?.n;
     assert.equal(n('elections'), 1);
     assert.equal(n('countedElections'), 2);
