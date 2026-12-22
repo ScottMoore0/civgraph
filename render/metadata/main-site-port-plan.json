@@ -55851,7 +55851,7 @@
       "category": "Historic Boundaries",
       "categoryId": "historic",
       "group": "Built Environment",
-      "date": null,
+      "date": "2026-12-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -55884,13 +55884,18 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/heritage/hed-sites-and-monuments.fgb"
+          "file": "https://data.civgraph.net/data/maps/heritage/hed-sites-and-monuments-2026-12-01.fgb"
         }
       ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — Northern Ireland Sites and Monuments Record",
           "url": "https://admin.opendatani.gov.uk/dataset/northern-ireland-sites-and-monuments-record"
+        },
+        {
+          "label": "Department for Communities — Historic Environment Division GIS Data (ArcGIS feature service)",
+          "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+          "note": "Layer \"Sites and Monuments Record\" of the service, in the update it describes as \"published 1st December 2026\"; 18,537 records, read on 22 Dec 2026; 2 without a location are left out. Contains public sector information licensed under the Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [],
@@ -58400,7 +58405,7 @@
       "category": "Historic Boundaries",
       "categoryId": "historic",
       "group": "Built Environment",
-      "date": "2026-03-31",
+      "date": "2026-12-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -58433,11 +58438,11 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-listed-buildings.fgb"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-listed-buildings-2026-12-01.fgb"
         },
         {
           "kind": "geojson",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-listed-buildings.geojson"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-listed-buildings-2026-12-01.geojson"
         }
       ],
       "references": [
@@ -58448,6 +58453,11 @@
         {
           "label": "DfC — Buildings Database",
           "url": "https://www.communities-ni.gov.uk/services/buildings-database"
+        },
+        {
+          "label": "Department for Communities — Historic Environment Division GIS Data (ArcGIS feature service)",
+          "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+          "note": "Layer \"Historic Buildings Record\" of the service, in the update it describes as \"published 1st December 2026\"; 15,896 records, read on 22 Dec 2026; 5 without a location are left out. Contains public sector information licensed under the Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [],
@@ -58462,7 +58472,7 @@
       "category": "Historic Boundaries",
       "categoryId": "historic",
       "group": "Built Environment",
-      "date": "2026-03-31",
+      "date": "2026-12-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -58495,17 +58505,22 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-defence-heritage.fgb"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-defence-heritage-2026-12-01.fgb"
         },
         {
           "kind": "geojson",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-defence-heritage.geojson"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-defence-heritage-2026-12-01.geojson"
         }
       ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — Defence Heritage Sites Northern Ireland",
           "url": "https://admin.opendatani.gov.uk/dataset/defence-heritage"
+        },
+        {
+          "label": "Department for Communities — Historic Environment Division GIS Data (ArcGIS feature service)",
+          "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+          "note": "Layer \"Defence Heritage\" of the service, in the update it describes as \"published 1st December 2026\"; 4,611 records, read on 22 Dec 2026. Contains public sector information licensed under the Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [],
@@ -58520,7 +58535,7 @@
       "category": "Historic Boundaries",
       "categoryId": "historic",
       "group": "Built Environment",
-      "date": "2026-03-31",
+      "date": "2026-12-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -58553,17 +58568,22 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-industrial-heritage.fgb"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-industrial-heritage-2026-12-01.fgb"
         },
         {
           "kind": "geojson",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-industrial-heritage.geojson"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-industrial-heritage-2026-12-01.geojson"
         }
       ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — Industrial Heritage Record",
           "url": "https://admin.opendatani.gov.uk/dataset/industrial-heritage-record"
+        },
+        {
+          "label": "Department for Communities — Historic Environment Division GIS Data (ArcGIS feature service)",
+          "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+          "note": "Layer \"Industrial Heritage Records\" of the service, in the update it describes as \"published 1st December 2026\"; 15,788 records, read on 22 Dec 2026; 4 without a location are left out. Contains public sector information licensed under the Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [],
@@ -58578,7 +58598,7 @@
       "category": "Historic Boundaries",
       "categoryId": "historic",
       "group": "Built Environment",
-      "date": "2026-03-31",
+      "date": "2026-12-01",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -58611,17 +58631,22 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-scheduled-monument-areas.fgb"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-scheduled-monument-areas-2026-12-01.fgb"
         },
         {
           "kind": "geojson",
-          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-scheduled-monument-areas.geojson"
+          "file": "https://data.civgraph.net/data/maps/historic-environment/ni-scheduled-monument-areas-2026-12-01.geojson"
         }
       ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — Scheduled Historic Monument Areas",
           "url": "https://admin.opendatani.gov.uk/dataset/scheduled-historic-monument-areas"
+        },
+        {
+          "label": "Department for Communities — Historic Environment Division GIS Data (ArcGIS feature service)",
+          "url": "https://admin.opendatani.gov.uk/dataset/historic-environment-division-esri-rest-api",
+          "note": "Layer \"Scheduled Zones\" of the service, in the update it describes as \"published 1st December 2026\"; 2,099 records, read on 22 Dec 2026. Contains public sector information licensed under the Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [],
