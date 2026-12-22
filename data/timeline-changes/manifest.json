@@ -10,11 +10,11 @@
   "minLineM": 150.0,
   "redrawnShiftM": 15.0
  },
- "pairCount": 292,
+ "pairCount": 293,
  "kinds": {
   "none": 132,
-  "changes": 156,
-  "unavailable": 4
+  "changes": 158,
+  "unavailable": 3
  },
  "pairs": [
   {
@@ -5439,27 +5439,31 @@
    ]
   },
   {
-   "id": "roi-settlements-2011__settlements-2015",
+   "id": "roi-settlements-2011__roi-settlements-ungeneralised",
    "chainId": "settlements",
    "column": null,
    "fromMapId": "roi-settlements-2011",
-   "toMapId": "settlements-2015",
-   "fromDate": "2011-01-01",
+   "toMapId": "roi-settlements-ungeneralised",
+   "fromDate": "2011-04-10",
    "toDate": "2015-01-01",
-   "kind": "unavailable",
-   "count": 0,
-   "text": "The two editions cover different areas.",
+   "kind": "changes",
+   "count": 75,
+   "text": "75 changes (73 renames), 77 ha in all. 67 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "c1c8b793cbe29e89",
+   "meanShiftM": 0.0,
+   "path": "data/timeline-changes/roi-settlements-2011__roi-settlements-ungeneralised.json",
+   "bytes": 154920,
+   "signature": "bd1eefd789db8fdd",
    "fromSources": [
     "data/maps/physical/ROI_Settlements_2011.geojson"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/settlements-2015.fgb"
-   ]
+    "render/source-cache/vector-intake/roi-settlements-ungeneralised.fgb"
+   ],
+   "renamed": 73,
+   "labelVariants": {
+    "parenthetical": 1
+   }
   },
   {
    "id": "mep-1979__mep-2004",
@@ -7143,7 +7147,7 @@
    "meanShiftM": null,
    "path": null,
    "bytes": 0,
-   "signature": "b89bdc98b2f66c94",
+   "signature": "822e0f5919a5b866",
    "fromSources": [
     "render/source-cache/vector-intake/ni-1921.fgb"
    ],
@@ -7166,7 +7170,7 @@
    "meanShiftM": 0.1,
    "path": "data/timeline-changes/common-market-1975__belfast-agreement-1998.json",
    "bytes": 296333,
-   "signature": "a3ad11fc16e36453",
+   "signature": "a7a5a7a41ceb2d74",
    "fromSources": [
     "render/source-cache/vector-intake/ni-1921.fgb"
    ],
@@ -7175,23 +7179,46 @@
    ]
   },
   {
-   "id": "belfast-agreement-1998__av-referendum-2011",
+   "id": "belfast-agreement-1998__av-turnout-2011",
    "chainId": "referendums",
    "column": null,
    "fromMapId": "belfast-agreement-1998",
-   "toMapId": "av-referendum-2011",
+   "toMapId": "av-turnout-2011",
    "fromDate": "1998-01-01",
    "toDate": "2011-01-01",
    "kind": "changes",
-   "count": 13,
-   "text": "13 changes, 625,346 ha in all.",
+   "count": 10,
+   "text": "10 changes, 55,476 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.5,
-   "path": "data/timeline-changes/belfast-agreement-1998__av-referendum-2011.json",
-   "bytes": 262140,
-   "signature": "fff2d41b7ed8c54c",
+   "path": "data/timeline-changes/belfast-agreement-1998__av-turnout-2011.json",
+   "bytes": 89546,
+   "signature": "c0e57154c5f9bd5f",
    "fromSources": [
     "render/source-cache/vector-intake/pc-1995.fgb"
+   ],
+   "toSources": [
+    "render/source-cache/vector-intake/pc-2008.fgb"
+   ]
+  },
+  {
+   "id": "av-turnout-2011__av-referendum-2011",
+   "chainId": "referendums",
+   "column": null,
+   "fromMapId": "av-turnout-2011",
+   "toMapId": "av-referendum-2011",
+   "fromDate": "2011-01-01",
+   "toDate": "2011-05-05",
+   "kind": "changes",
+   "count": 8,
+   "text": "8 changes, 593,002 ha in all.",
+   "redrawn": false,
+   "meanShiftM": 0.1,
+   "path": "data/timeline-changes/av-turnout-2011__av-referendum-2011.json",
+   "bytes": 215720,
+   "signature": "c0cffc6a4434b595",
+   "fromSources": [
+    "render/source-cache/vector-intake/pc-2008.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/av-referendum-2011.fgb"
