@@ -182,7 +182,7 @@ function aboutLabel(e) {
  * @param {CatalogueNext} c @param {CatalogueRowElection} e
  */
 function aboutDetailsHtml(c, e) {
-  const about = e.about || c.data.electionTexts?.[e.key];
+  const about = e.about || c.data?.electionTexts?.[e.key];
   if (!about && !e.described) return '';
   return `<details class="cn-erow__about"${about ? '' : ` data-cn-election-text="${esc(e.key)}"`}><summary>${esc(aboutLabel(e))}</summary>${about ? aboutHtml(about) : '<p>Loading...</p>'}</details>`;
 }

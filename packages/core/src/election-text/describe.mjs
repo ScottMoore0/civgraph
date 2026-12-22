@@ -14,6 +14,7 @@ import { byText, capital, daysBetween, joined, longDate, monthText, monthsBetwee
 /** @typedef {import('./facts.mjs').Tallied} Tallied */
 /** @typedef {import('./facts.mjs').CouncilRound} CouncilRound */
 /** @typedef {import('./facts.mjs').WithheldFigure} WithheldFigure */
+/** @typedef {import('./facts.mjs').Wording} Wording */
 /** @typedef {import('./writer.mjs').Writer} Writer */
 
 // ---- Openings
