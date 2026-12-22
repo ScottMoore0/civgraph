@@ -95,6 +95,7 @@
     "w61-records-2026-12-22": "Two records put right (stream w60-data's research; owner approval of 22 Dec 2026, B16): J. S. Kelly's vote at Dublin St James's in December 1918, 1,368, in the Dail and Westminster copies, with the other printed figures in the contest's note; and Barbara Trotter, Lurgan 2011, UKIP.",
     "w61-electorates-1974-2026-12-22": "Electorates of 26 local electoral areas on 18 June 1974 (owner approval of 22 Dec 2026, B21: find a third source). The Minister's answer in Dáil Éireann of 14 May 1974 differed from the figure shown; the Department of Local Government's results book of February 1975, made from the returning officers' returns, agrees with the answer in 25 of them, and with The Irish Press for Rathkeale. It agrees with the figure shown for Kilmallock and Newcastle, which stay, and with neither for Bruff, Sligo, Gorey, New Ross and Wexford, which also stay.",
     "w61-council-areas-2026-12-22": "Sixteen council electoral areas of 1934, 1955 and 1960 that were held because IrelandElection.com's figures did not add up, settled from newspapers of the time (owner approval of 22 Dec 2026). The contest files keep IrelandElection.com's figures; each correction here names its papers, and with it the first preferences equal the valid poll and the winners the seats.",
+    "w62-facts-2026-12-22": "The owner's answers of 22 Dec 2026 (third message): five unionists of the 1973 council elections under the label Unionist Unity, each printed wording kept; and five electorates of June 1974 from the Department of Local Government's results book.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -8728,7 +8729,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=393&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 7447, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 7447, and 5 elected for 5 seats. The electorate is 11,241, from the Department of Local Government's results book of 1975, made from the returning officers' returns. Civgraph had 11,340; the Minister's answer in Dáil Éireann of 14 May 1974 gives 11,322.",
       "category": "gap-fill",
       "operations": [
         {
@@ -8746,7 +8747,7 @@
             },
             {
               "name": "Michael J. Noonan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1763,
               "counts": [
                 1763
@@ -8756,7 +8757,7 @@
             },
             {
               "name": "Michael Cotter",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 857,
               "counts": [
                 857
@@ -8786,7 +8787,7 @@
             },
             {
               "name": "Larry Leavy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 639,
               "counts": [
                 639
@@ -8796,7 +8797,7 @@
             },
             {
               "name": "Paddy Fitzgerald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 422,
               "counts": [
                 422
@@ -8830,6 +8831,23 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7515
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 11241
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 34 (electorate 11,241)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -14028,7 +14046,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=238&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 9449, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 9449, and 5 elected for 5 seats. The electorate is 13,469, from the Department of Local Government's results book of 1975, made from the returning officers' returns. Civgraph had 13,252; the Minister's answer in Dáil Éireann of 14 May 1974 gives 13,531.",
       "category": "gap-fill",
       "operations": [
         {
@@ -14046,7 +14064,7 @@
             },
             {
               "name": "Lorcan Allen",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1237,
               "counts": [
                 1237
@@ -14066,7 +14084,7 @@
             },
             {
               "name": "Rory Murphy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 922,
               "counts": [
                 922
@@ -14086,7 +14104,7 @@
             },
             {
               "name": "J. Doran",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 888,
               "counts": [
                 888
@@ -14116,7 +14134,7 @@
             },
             {
               "name": "M. Kennedy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 566,
               "counts": [
                 566
@@ -14170,6 +14188,23 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 9651
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13469
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 64 (electorate 13,469)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -18294,7 +18329,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=239&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9289, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9289, and 5 elected for 5 seats. The electorate is 14,068, from the Department of Local Government's results book of 1975, made from the returning officers' returns. Civgraph had 13,680; the Minister's answer in Dáil Éireann of 14 May 1974 gives 14,162.",
       "category": "gap-fill",
       "operations": [
         {
@@ -18302,7 +18337,7 @@
           "candidates": [
             {
               "name": "Hugh Byrne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1467,
               "counts": [
                 1467
@@ -18312,7 +18347,7 @@
             },
             {
               "name": "Sean O'Gorman",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1424,
               "counts": [
                 1424
@@ -18322,7 +18357,7 @@
             },
             {
               "name": "Jimmy Curtis",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1210,
               "counts": [
                 1210
@@ -18382,7 +18417,7 @@
             },
             {
               "name": "N. O'Brien",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 563,
               "counts": [
                 563
@@ -18426,6 +18461,23 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 9624
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 14068
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 65 (electorate 14,068)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -22335,7 +22387,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=240&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 16 candidates with first preferences summing to the valid poll of 11127, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 16 candidates with first preferences summing to the valid poll of 11127, and 6 elected for 6 seats. The electorate is 16,804, from the Department of Local Government's results book of 1975, made from the returning officers' returns. Civgraph had 15,964; the Minister's answer in Dáil Éireann of 14 May 1974 gives 16,652.",
       "category": "gap-fill",
       "operations": [
         {
@@ -22373,7 +22425,7 @@
             },
             {
               "name": "Martin Ryan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1133,
               "counts": [
                 1133
@@ -22383,7 +22435,7 @@
             },
             {
               "name": "Tommy Howlin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1009,
               "counts": [
                 1009
@@ -22393,7 +22445,7 @@
             },
             {
               "name": "Seamus Cullimore",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 721,
               "counts": [
                 721
@@ -22433,7 +22485,7 @@
             },
             {
               "name": "Robert Lambert",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 462,
               "counts": [
                 462
@@ -22483,7 +22535,7 @@
             },
             {
               "name": "Sean Rossiter",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 196,
               "counts": [
                 196
@@ -22527,6 +22579,23 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 11513
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 16804
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 65 (electorate 16,804)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -119005,7 +119074,7 @@
           "name": "John Wright",
           "set": {
             "Party_Name": "Vanguard Unionist Progressive Party",
-            "Party_As_Printed": "Loy. Un. Coa. (Van.)",
+            "Party_As_Printed": "Loy. Un. Col. (Van.)",
             "Party_Colour": "#FF8C00"
           }
         }
@@ -119019,7 +119088,7 @@
           "accessed": "2026-10-27"
         },
         {
-          "title": "Local Government Election Results 1973, Craigavon: Area B (PDF p. 65: Wright printed \"Loy. Un. Coa. (Van.)\")",
+          "title": "Local Government Election Results 1973, Craigavon: Area B (PDF p. 65: Wright printed \"Loy. Un. Col. (Van.)\")",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "kind": "official",
@@ -291542,19 +291611,59 @@
           "set": {
             "Transfers": "24.88"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Anderson",
+          "set": {
+            "Party_Name": "Unionist Unity",
+            "Party_As_Printed": "Unity Un.",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Fred Giboney",
+          "set": {
+            "Party_Name": "Unionist Unity",
+            "Party_As_Printed": "Unity Col.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "Patrick Donnelly, Omagh councillor 1973-85, is not the South Armagh MP Patrick Donnelly, who died in 1947 (Wikipedia; Wikidata Q7146390). Given the id T4234802399-omagh so the registry stops joining him to the MP.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w62-facts-2026-12-22"
       ],
-      "reason": "Omagh Area B (30 May 1973): 4,087 votes were polled, 89 of them invalid (3,998 valid), and the quota was 800 (4 seats), as the Electoral Office's declaration sheet gives them (Edgar McDowell's surplus of 279 and Joseph Anderson's of 231.40 bring each to 800), not 4,187, 82 and 812; Joseph Anderson received 174.96 from McDowell's surplus at stage 2 (579.96) and 24.88 from John Chambers's exclusion at stage 3.",
+      "reason": "Omagh Area B (30 May 1973): 4,087 votes were polled, 89 of them invalid (3,998 valid), and the quota was 800 (4 seats), as the Electoral Office's declaration sheet gives them (Edgar McDowell's surplus of 279 and Joseph Anderson's of 231.40 bring each to 800), not 4,187, 82 and 812; Joseph Anderson received 174.96 from McDowell's surplus at stage 2 (579.96) and 24.88 from John Chambers's exclusion at stage 3. Joseph Anderson and Fred Giboney stood on 30 May 1973 as joint unionist candidates: the Electoral Office's declaration sheet prints \"Unity Un.\" and \"Unity Col.\". They are under Unionist Unity, a description, not a party.",
       "additionalSources": [
         {
           "title": "Local Government Election Results 1973, Omagh: Area B (PDF p. 144)",
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1973, Omagh: Area B (PDF p. 144: Anderson printed \"Unity Un.\", Giboney \"Unity Col.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "The Irish News, 2 June 1973, p. 6 (Omagh B: J. Anderson, Unity Un.; Giboney, Utd. Col.)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=INW19730602.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Ulster Herald, 19 May 1973, p. 4 (F. Giboney, \"United Coalition\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ULH19730519.1.4",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -337384,13 +337493,43 @@
         "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
         "accessed": "2026-11-12"
       },
-      "reason": "Fermanagh Area A (30 May 1973): there were 86 invalid votes (6,273 polled, 6,187 valid), as the Electoral Office's declaration sheet gives them, not 89.",
+      "reason": "Fermanagh Area A (30 May 1973): there were 86 invalid votes (6,273 polled, 6,187 valid), as the Electoral Office's declaration sheet gives them, not 89. Jack Leahy and Samuel Hutchinson stood on 30 May 1973 as Unionist Unity: the Electoral Office's declaration sheet prints \"Un. Unity\". It describes a joint unionist candidacy, not a party, and is not the nationalist label Unity.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Spoiled",
           "value": "86"
+        },
+        {
+          "op": "candidate",
+          "name": "Jack Leahy",
+          "set": {
+            "Party_Name": "Unionist Unity",
+            "Party_As_Printed": "Un. Unity",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Hutchinson",
+          "set": {
+            "Party_Name": "Unionist Unity",
+            "Party_As_Printed": "Un. Unity",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1973, Fermanagh: Area A (PDF p. 84: Leahy and Hutchinson printed \"Un. Unity\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -341331,7 +341470,7 @@
         "url": "https://www.irishnewsarchive.com/?a=d&d=SCH19740621.1.1",
         "accessed": "2026-11-12"
       },
-      "reason": "Civgraph held no candidates for this contest. Sligo Champion, 21 June 1974, p. 1 prints its first count: 21 of the 23 first preferences (John Mulrooney, Seamus Kennelly could not be read in the OCR) agree with IrelandElection.com's (https://irelandelection.com/election/1974_local_election-sligo_county_council_sligo/5/168/217), whose 23 candidates' first preferences add up to the valid poll of 10,630 with 9 elected for 9 seats. Full names and the elected are IrelandElection.com's.",
+      "reason": "Civgraph held no candidates for this contest. Sligo Champion, 21 June 1974, p. 1 prints its first count: 21 of the 23 first preferences (John Mulrooney, Seamus Kennelly could not be read in the OCR) agree with IrelandElection.com's (https://irelandelection.com/election/1974_local_election-sligo_county_council_sligo/5/168/217), whose 23 candidates' first preferences add up to the valid poll of 10,630 with 9 elected for 9 seats. Full names and the elected are IrelandElection.com's. The electorate is 15,682, from the Department of Local Government's results book of 1975, made from the returning officers' returns. Civgraph had 15,371, as the Sligo Champion prints; the Minister's answer in Dáil Éireann of 14 May 1974 gives 6,251.",
       "category": "gap-fill",
       "operations": [
         {
@@ -341339,7 +341478,7 @@
           "candidates": [
             {
               "name": "Ray MacSharry",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1591,
               "counts": [
                 1591
@@ -341359,7 +341498,7 @@
             },
             {
               "name": "William Farrell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 887,
               "counts": [
                 887
@@ -341429,7 +341568,7 @@
             },
             {
               "name": "John Mulrooney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 476,
               "counts": [
                 476
@@ -341449,7 +341588,7 @@
             },
             {
               "name": "Albert Higgins",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 418,
               "counts": [
                 418
@@ -341519,7 +341658,7 @@
             },
             {
               "name": "Martin Keaveney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 223,
               "counts": [
                 223
@@ -341593,6 +341732,23 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 10954
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15682
+        }
+      ],
+      "alsoBatches": [
+        "w62-facts-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 54 (electorate 15,682)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -459577,7 +459733,8 @@
             ]
           }
         }
-      ]
+      ],
+      "internalNote": "William Norton (Irish Labour), elected at Clane, is the Labour leader of 1932-60 and TD for Kildare (ei:1545): Eoghan Corry, \"Kildare's Labour Party Leader\", Kildare Voice, 14 September 2007, on Kildare eHistory (https://kildarelibraries.ie/ehistory/william-norton-labour-leader/), says he did not stand for the council until after he had resigned the leadership in 1960; IrelandElection.com has William Norton, Labour, elected for Clane in June 1960 (https://irelandelection.com). Owner's source, 22 Dec 2026."
     },
     {
       "batch": "w61-council-areas-2026-12-22",
@@ -459680,6 +459837,39 @@
           "op": "set",
           "path": "meta.valid_poll",
           "value": 5697
+        }
+      ]
+    },
+    {
+      "batch": "w62-facts-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/omagh-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1973, Omagh: Area A (PDF p. 143: Anderson printed \"Unity Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112823id_/http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Ulster Herald, 5 May 1973, p. 9 (Cecil Anderson, \"Unity Unionist\", among the nominations)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ULH19730505.1.9",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Cecil Anderson stood on 30 May 1973 as a Unity Unionist, as the Electoral Office's declaration sheet (\"Unity Un.\") and the Ulster Herald print it. He is under Unionist Unity, a description of joint unionist candidates, not a party.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Cecil Anderson",
+          "set": {
+            "Party_Name": "Unionist Unity",
+            "Party_As_Printed": "Unity Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ]
     },
