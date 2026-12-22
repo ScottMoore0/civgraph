@@ -123,7 +123,7 @@ export class FlatViewRenderMethods {
             // ── Historic Geographies ──
             { id: 'flat-townlands', name: 'Townlands', years: '', extent: 'Ireland', mapIds: ['all-ireland-townlands'] },
             { id: 'flat-civil-parishes', name: 'Civil Parishes', years: '', extent: 'Ireland', classIds: ['ireland-civil-parishes'], thumbMapId: 'civil-parishes-by-province' },
-            { id: 'flat-baronies', name: 'Baronies', years: '', extent: 'Ireland', mapIds: ['baronies-all-ireland'] },
+            { id: 'flat-baronies', name: 'Baronies', years: '', extent: 'Ireland', mapIds: ['baronies-all-ireland-ungeneralised', 'baronies-all-ireland'] },
             { id: 'flat-counties', name: 'Counties (Ireland)', years: '1899-1977', extent: 'Ireland', classIds: ['ni-counties'] },
             { id: 'flat-provinces', name: 'Provinces', years: '1899-1955', extent: 'Ireland', classIds: ['ireland-provinces'], mapIds: ['tailte-province-boundaries-generalised-20m'] },
             { id: 'flat-polities', name: 'Polities', years: '', extent: '', mapIds: ['ni-1921', 'roi-1938'] },
@@ -164,7 +164,7 @@ export class FlatViewRenderMethods {
             { id: 'flat-hsct', name: 'Health and Social Care Trusts (Northern Ireland) (2007)', years: '2007', extent: 'Northern Ireland', mapIds: ['hsct-2007', 'ni-health-trust-boundaries'] },
             { id: 'flat-roi-garda-areas', name: 'An Garda Síochána Areas (Republic of Ireland)', years: '2011', extent: 'Republic of Ireland', classIds: ['roi-garda-areas'] },
             { id: 'flat-roi-gaeltacht', name: 'Gaeltacht Areas (Republic of Ireland)', years: '1926-1982', extent: 'Republic of Ireland', classIds: ['roi-gaeltacht'],
-              mapIds: ['tailte-gaeltacht-boundaries-generalised-20m', 'tailte-gaeltacht-language-planning-area-boundaries-generalised-20m'] },
+              mapIds: ['tailte-gaeltacht-boundaries-ungeneralised', 'tailte-gaeltacht-boundaries-generalised-20m', 'tailte-gaeltacht-language-planning-area-boundaries-ungeneralised', 'tailte-gaeltacht-language-planning-area-boundaries-generalised-20m'] },
             // ── District-level Electoral Units ──
             { id: 'flat-roi-lea', name: 'Local Electoral Areas (Republic of Ireland)', years: '2008', extent: 'Republic of Ireland', classIds: ['roi-lea'] },
             { id: 'flat-deas', name: 'District Electoral Areas (1973-)', years: '1972-2012', extent: 'Northern Ireland', classIds: ['ni-deas'] },

@@ -2913,7 +2913,9 @@
     "pc-1948",
     "pc-1920",
     "osni-open-data-50k-boundaries-parliamentary-constituencies",
-    "bcni2018"
+    "bcni2018",
+    "bcn-revised-proposals",
+    "bcn-final-recommendations"
    ],
    "variantOf": {
     "osni-open-data-50k-boundaries-parliamentary-constituencies": "pc-2008"
@@ -2924,7 +2926,9 @@
     "osni-open-data-50k-boundaries-parliamentary-constituencies": "1:50,000",
     "pc-1982": "1982",
     "pc-1920": "1920",
-    "bcni2018": "2016 (unused)"
+    "bcni2018": "2016 (unused)",
+    "bcn-final-recommendations": "2018 final recommendations (unused)",
+    "bcn-revised-proposals": "2018 revised proposals (unused)"
    },
    "kind": "Boundary",
    "versionLabels": {
@@ -4080,28 +4084,36 @@
    "scope": "Republic of Ireland",
    "arrangement": "set",
    "members": [
+    "tailte-gaeltacht-boundaries-ungeneralised",
     "roi-gaeltacht-areas",
     "tailte-gaeltacht-boundaries-generalised-20m",
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m"
    ],
    "variantOf": {
-    "tailte-gaeltacht-boundaries-generalised-20m": "roi-gaeltacht-areas"
+    "roi-gaeltacht-areas": "tailte-gaeltacht-boundaries-ungeneralised",
+    "tailte-gaeltacht-boundaries-generalised-20m": "tailte-gaeltacht-boundaries-ungeneralised",
+    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised"
    },
    "labels": {
+    "tailte-gaeltacht-boundaries-ungeneralised": "1982",
+    "roi-gaeltacht-areas": "CSO, Census 2011",
     "tailte-gaeltacht-boundaries-generalised-20m": "Generalised 20m",
-    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Language Planning Areas",
-    "roi-gaeltacht-areas": "1982"
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Language Planning Areas",
+    "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Generalised 20m"
    },
    "kind": "Boundary",
    "unit": "Counties",
    "units": {
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Language Planning Areas",
     "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m": "Language Planning Areas"
    },
    "versionLabels": {
-    "roi-gaeltacht-areas": "Ungeneralised"
+    "tailte-gaeltacht-boundaries-ungeneralised": "Tailte Éireann Ungeneralised",
+    "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised": "Ungeneralised"
    },
    "current": [
-    "roi-gaeltacht-areas"
+    "tailte-gaeltacht-boundaries-ungeneralised"
    ],
    "ownNames": true
   },
@@ -5474,8 +5486,19 @@
    "scope": "Ireland",
    "arrangement": "set",
    "members": [
+    "baronies-all-ireland-ungeneralised",
     "baronies-all-ireland"
-   ]
+   ],
+   "variantOf": {
+    "baronies-all-ireland": "baronies-all-ireland-ungeneralised"
+   },
+   "labels": {
+    "baronies-all-ireland": "Generalised 20m",
+    "baronies-all-ireland-ungeneralised": "Ireland"
+   },
+   "versionLabels": {
+    "baronies-all-ireland-ungeneralised": "Tailte Éireann Ungeneralised/OSM"
+   }
   },
   {
    "id": "place-and-street-names-place-names-gazetteer",
@@ -5635,15 +5658,19 @@
     "ni-livestock-bovine",
     "ni-livestock-ovine",
     "ni-livestock-porcine",
+    "ni-livestock-poultry-2019",
     "ni-livestock-poultry",
+    "ni-livestock-poultry-commercial-2019",
     "ni-livestock-caprine"
    ],
    "labels": {
     "ni-livestock-bovine": "Bovine",
     "ni-livestock-ovine": "Sheep",
     "ni-livestock-porcine": "Pig",
-    "ni-livestock-poultry": "Poultry (non-commercial)",
-    "ni-livestock-caprine": "Goat"
+    "ni-livestock-poultry": "Poultry (non-commercial) 2018",
+    "ni-livestock-caprine": "Goat",
+    "ni-livestock-poultry-2019": "Poultry (non-commercial) 2019",
+    "ni-livestock-poultry-commercial-2019": "Poultry (commercial) 2019"
    },
    "kind": "Places",
    "unitFromLabel": true
@@ -7843,6 +7870,41 @@
    "id": "ni-2011-2021-household-size-change-settlement",
    "by": "Scott Moore (approved in chat)",
    "date": "2026-12-16"
+  },
+  {
+   "id": "baronies-all-ireland-ungeneralised",
+   "by": "Scott Moore (approved in chat, item C24: \"no need to send me pictures to review, just upload and go ahead\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "tailte-gaeltacht-boundaries-ungeneralised",
+   "by": "Scott Moore (approved in chat, item C24: \"no need to send me pictures to review, just upload and go ahead\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+   "by": "Scott Moore (approved in chat, item C24: \"no need to send me pictures to review, just upload and go ahead\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-livestock-poultry-2019",
+   "by": "Scott Moore (approved in chat, item D25: \"Please do add the new poultry maps\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ni-livestock-poultry-commercial-2019",
+   "by": "Scott Moore (approved in chat, item D25: \"Please do add the new poultry maps\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "bcn-final-recommendations",
+   "by": "Scott Moore (approved in chat, item B17, the routine catalogue fixes: C-O101 \"move both parts beside bcni2018, as separate maps\")",
+   "date": "2026-12-22"
+  },
+  {
+   "id": "bcn-revised-proposals",
+   "by": "Scott Moore (approved in chat, item B17, the routine catalogue fixes: C-O101 \"move both parts beside bcni2018, as separate maps\")",
+   "date": "2026-12-22"
   },
   {
    "id": "ni-2021-low-paying-lgd",

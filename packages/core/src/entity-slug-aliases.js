@@ -26,10 +26,17 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The NI DEDs of 1926 were the map of 24 Jun 1925 again (owner, 8 Dec 2026).
   ['maps', 'deds-ni-1926', 'ded-1925-06-24'],
   ['sources', 'map-source-deds-ni-1926', 'map-source-ded-1925-06-24'],
+  // One barony had no name on its map; the full-detail map (owner's decision 5, 21 Dec 2026) names it in Irish.
+  ['places', 'feature-132-132', 'uibh-eachach-iochterach-an-leath-iochtair-132'],
   // OSNI is one provider under one name since the owner's decision of 21 Dec 2026 (Phelim Birch's C-O1):
   // the maps that were already under it had a publisher page of their own. Redirect approved by the
   // owner on 22 Dec 2026 (A10).
   ['publishers', 'lps-osni', 'osni'],
+  // Their only maps changed hands under Phelim Birch's notes (owner's approval of B17, 22 Dec 2026): the
+  // seas map is now credited to the Flanders Marine Institute, which published it (C-O60), and Stormont
+  // 1969 to Paddy Matthews, who drew it (C-O10; the Commission stays in its credits).
+  ['publishers', 'iho', 'vliz'],
+  ['publishers', 'ibc-ni-1967', 'paddy-matthews'],
 ]);
 
 /**

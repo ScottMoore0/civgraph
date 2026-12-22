@@ -1049,9 +1049,15 @@
           "name": "County Electoral Divisions 2 Apr 1969"
         },
         {
+          "id": "deas-1972-vector",
+          "mapId": "deas-1972",
+          "date": "1973-03-27",
+          "name": "District Electoral Areas 1972"
+        },
+        {
           "id": "deas-1984-vector",
           "mapId": "deas-1984",
-          "date": "1984",
+          "date": "1985-05-15",
           "name": "District Electoral Areas 1984"
         },
         {
@@ -1063,7 +1069,7 @@
         {
           "id": "deas-2012-vector",
           "mapId": "deas-2012",
-          "date": "2012",
+          "date": "2014-05-22",
           "name": "District Electoral Areas 2012"
         }
       ]
@@ -1453,7 +1459,7 @@
         {
           "id": "elb-1984-vector",
           "mapId": "elb-1984",
-          "date": "1984",
+          "date": "1985-05-15",
           "name": "Education and Library Boards 1984"
         },
         {
@@ -1675,19 +1681,19 @@
         {
           "id": "stormont-1920-vector",
           "mapId": "stormont-1920",
-          "date": "1920",
+          "date": "1920-12-23",
           "name": "1920 NI Parliament"
         },
         {
           "id": "stormont-1929-vector",
           "mapId": "stormont-1929",
-          "date": "1929",
+          "date": "1929-04-16",
           "name": "1929 NI Parliament"
         },
         {
           "id": "stormont-1969-vector",
           "mapId": "stormont-1969",
-          "date": "1969",
+          "date": "1968-11-28",
           "name": "1969 NI Parliament"
         },
         {
@@ -1813,7 +1819,7 @@
         {
           "id": "settlements-2015-vector",
           "mapId": "settlements-2015",
-          "date": "2015",
+          "date": "2014-11",
           "name": "Settlements 2015"
         },
         {
@@ -2075,16 +2081,16 @@
           "name": "1998 Belfast Agreement Referendum Turnout Areas"
         },
         {
-          "id": "av-referendum-2011-vector",
-          "mapId": "av-referendum-2011",
-          "date": "2011",
-          "name": "AV Referendum Counting Areas 2011"
-        },
-        {
           "id": "av-turnout-2011-alias",
           "mapId": "av-turnout-2011",
           "date": "2011",
           "name": "2011 AV Referendum Turnout Areas"
+        },
+        {
+          "id": "av-referendum-2011-vector",
+          "mapId": "av-referendum-2011",
+          "date": "2011-05-05",
+          "name": "AV Referendum Counting Areas 2011"
         },
         {
           "id": "eu-referendum-2016-alias",
@@ -6886,10 +6892,9 @@
       "categoryId": "referendums",
       "group": "Elections and Government",
       "provider": [
-        "Land & Property Services (OSNI)",
-        "Electoral Commission"
+        "Scott Moore"
       ],
-      "date": 2011,
+      "date": "2011-05-05",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -7122,6 +7127,109 @@
       ],
       "detailUrl": "/render/metadata/layer-details-test2/av-turnout-2011-alias.json",
       "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/av-turnout-2011-alias.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
+    },
+    {
+      "id": "baronies-all-ireland-ungeneralised-vector",
+      "sourceMapId": "baronies-all-ireland-ungeneralised",
+      "name": "Baronies, ungeneralised",
+      "category": "Baronies",
+      "group": "History",
+      "provider": [
+        "Tailte Éireann",
+        "OSM"
+      ],
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.4465803,
+          -5.4268158
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "baronies_all_ireland_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/baronies-all-ireland-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/baronies-all-ireland-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/baronies-all-ireland-ungeneralised/metadata.json",
+      "style": {
+        "color": "#6475A9",
+        "fillColor": "#6475A9",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "Name",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#6475A9",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "civ_fid",
+      "idProperty": "civ_fid",
+      "sourceFile": "render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb",
+      "sourceDatasetLayer": "baronies-all-ireland-ungeneralised",
+      "featureIndexUrl": "/render/metadata/feature-indexes/baronies-all-ireland-ungeneralised-vector.json",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/baronies-all-ireland-ungeneralised-vector-2026-12-21.labels.geojson",
+      "numericProperties": [],
+      "categoricalProperties": [
+        "Name",
+        "Name_GA"
+      ],
+      "popupProperties": [
+        "Name",
+        "Name_GA"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/baronies-all-ireland-ungeneralised.fgb",
+        "bytes": 12255683,
+        "files": 3911,
+        "pbfFiles": 3910,
+        "maxTileBytes": 124762
+      },
+      "keywords": [
+        "barony",
+        "baronies",
+        "ireland",
+        "all ireland",
+        "historic",
+        "administrative",
+        "Baronies, ungeneralised",
+        "Baronies",
+        "History",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/baronies-all-ireland-ungeneralised-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/baronies-all-ireland-ungeneralised-vector.json",
       "duplicateFeatureIdCount": 0,
       "featureIdMode": "unique"
     },
@@ -7404,7 +7512,7 @@
     {
       "id": "bcn-final-recommendations-vector",
       "sourceMapId": "bcn-final-recommendations",
-      "name": "Parliamentary Constituencies 2023",
+      "name": "Boundary Commission for Northern Ireland, Final Recommendations (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
       "provider": [
@@ -7412,7 +7520,7 @@
       ],
       "date": 2018,
       "dateAdded": null,
-      "dateEffective": "2024-07-04",
+      "dateEffective": null,
       "description": "Boundary Commission for Northern Ireland — Final Recommendations for the abandoned 2018 Westminster redistribution.",
       "notes": "Generated from render/source-cache/vector-intake/bcn-final-recommendations.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
@@ -7503,14 +7611,17 @@
         "Parliamentary Constituencies",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "boundary commission",
+        "2018",
+        "unused"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/bcn-final-recommendations-vector.json"
     },
     {
       "id": "bcn-revised-proposals-vector",
       "sourceMapId": "bcn-revised-proposals",
-      "name": "Parliamentary Constituencies 2023",
+      "name": "Boundary Commission for Northern Ireland, Revised Proposals (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
       "provider": [
@@ -7518,7 +7629,7 @@
       ],
       "date": 2018,
       "dateAdded": null,
-      "dateEffective": "2024-07-04",
+      "dateEffective": null,
       "description": "Boundary Commission for Northern Ireland — Revised Proposals (January 2018) for the abandoned 2018 Westminster redistribution.",
       "notes": "Generated from render/source-cache/vector-intake/bcn-revised-proposals.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
@@ -7615,7 +7726,10 @@
         "Parliamentary Constituencies",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "boundary commission",
+        "2018",
+        "unused"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/bcn-revised-proposals-vector.json"
     },
@@ -8318,7 +8432,7 @@
       "category": "Physical Geography",
       "group": "Physical Geography",
       "provider": [
-        "IHO",
+        "Flanders Marine Institute",
         "Scott Moore"
       ],
       "date": null,
@@ -12072,8 +12186,7 @@
       "category": "Settlements",
       "group": "Communities",
       "provider": [
-        "Tailte Éireann",
-        "CSO"
+        "Tailte Éireann"
       ],
       "date": "2022-04-03",
       "dateAdded": null,
@@ -12111,7 +12224,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "COUNTY",
+      "labelProperty": "URBAN_AREA_NAME",
       "labelPropertyFallbacks": [
         "COUNTY"
       ],
@@ -19377,7 +19490,7 @@
       "provider": [
         "Scott Moore"
       ],
-      "date": 1972,
+      "date": "1973-03-27",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -19493,7 +19606,7 @@
       "provider": [
         "Scott Moore"
       ],
-      "date": 1984,
+      "date": "1985-05-15",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -19730,7 +19843,7 @@
       "provider": [
         "Land & Property Services (OSNI)"
       ],
-      "date": 2012,
+      "date": "2014-05-22",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -34502,7 +34615,6 @@
       "category": "Regional Divides",
       "group": "Physical Geography",
       "provider": [
-        "Land & Property Services (OSNI)",
         "Scott Moore"
       ],
       "date": null,
@@ -55278,9 +55390,9 @@
       "category": "Education and Library Boards",
       "group": "Public Services",
       "provider": [
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
-      "date": 1984,
+      "date": "1985-05-15",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -67607,8 +67719,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "date": "1978-05-05",
       "dateAdded": null,
@@ -67722,8 +67833,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "date": "2004-02-27",
       "dateAdded": null,
@@ -67837,8 +67947,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "date": "2009-02-24",
       "dateAdded": null,
@@ -67952,8 +68061,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "date": "2014-02-05",
       "dateAdded": null,
@@ -68067,8 +68175,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "date": "2019-03-12",
       "dateAdded": null,
@@ -68183,7 +68290,7 @@
       "category": "European Regions",
       "group": "Elections and Government",
       "provider": [
-        "Tailte Éireann"
+        "Scott Moore"
       ],
       "date": "2023-12-19",
       "dateAdded": null,
@@ -77331,6 +77438,212 @@
         "vector tiles"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/ni-livestock-poultry-vector.json"
+    },
+    {
+      "id": "ni-livestock-poultry-commercial-2019-vector",
+      "sourceMapId": "ni-livestock-poultry-commercial-2019",
+      "name": "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "group": "Physical Geography",
+      "provider": [
+        "DAERA"
+      ],
+      "date": "2019-04",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.044715,
+          -7.89456
+        ],
+        [
+          55.235356,
+          -5.497471
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "ni_livestock_poultry_commercial_2019",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+      "tiles": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/metadata.json",
+      "style": {
+        "color": "#FFC107",
+        "fillColor": "#FFC107",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "labelProperty": null,
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#FFC107",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "id",
+      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb",
+      "sourceDatasetLayer": "ni-livestock-poultry-commercial-2019",
+      "numericProperties": [
+        "flocks"
+      ],
+      "categoricalProperties": [
+        "type",
+        "date"
+      ],
+      "popupProperties": [
+        "type",
+        "date",
+        "flocks"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb",
+        "bytes": 489341,
+        "files": 522,
+        "pbfFiles": 521,
+        "maxTileBytes": 32837
+      },
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "Environment",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles",
+        "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+        "commercial poultry"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/ni-livestock-poultry-commercial-2019-vector.json"
+    },
+    {
+      "id": "ni-livestock-poultry-2019-vector",
+      "sourceMapId": "ni-livestock-poultry-2019",
+      "name": "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "group": "Physical Geography",
+      "provider": [
+        "DAERA"
+      ],
+      "date": "2019-04",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          54.030143,
+          -8.153338
+        ],
+        [
+          55.280794,
+          -5.439044
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "ni_livestock_poultry_2019",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+      "tiles": "/render/tiles/generated/ni-livestock-poultry-2019/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/ni-livestock-poultry-2019/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/ni-livestock-poultry-2019/metadata.json",
+      "style": {
+        "color": "#FFC107",
+        "fillColor": "#FFC107",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "labelProperty": null,
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#FFC107",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "id",
+      "idProperty": "id",
+      "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb",
+      "sourceDatasetLayer": "ni-livestock-poultry-2019",
+      "numericProperties": [
+        "flocks"
+      ],
+      "categoricalProperties": [
+        "type",
+        "date"
+      ],
+      "popupProperties": [
+        "type",
+        "date",
+        "flocks"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb",
+        "bytes": 2168270,
+        "files": 678,
+        "pbfFiles": 677,
+        "maxTileBytes": 156895
+      },
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "Environment",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles",
+        "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+        "non-commercial poultry"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/ni-livestock-poultry-2019-vector.json"
     },
     {
       "id": "ni-mineral-prospecting-licences-vector",
@@ -93167,7 +93480,7 @@
       ],
       "date": 2023,
       "dateAdded": null,
-      "dateEffective": "2024-07-04",
+      "dateEffective": "2023-11-29",
       "description": "",
       "notes": "Generated from render/source-cache/vector-intake/pc-2023.fgb with GDAL MVT output.",
       "sourceType": "pmtiles",
@@ -101718,7 +102031,7 @@
       "provider": [
         "NISRA"
       ],
-      "date": "2015",
+      "date": "2014-11",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -102332,7 +102645,7 @@
       "provider": [
         "Scott Moore"
       ],
-      "date": 1920,
+      "date": "1920-12-23",
       "dateAdded": null,
       "dateEffective": null,
       "description": "Same as the 1920 Parliamentary Constituencies map. Used in the 1921 and 1925 Parliament of Northern Ireland elections.",
@@ -102444,11 +102757,9 @@
       "category": "Devolved Constituencies",
       "group": "Elections and Government",
       "provider": [
-        "Paddy Matthews",
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Paddy Matthews"
       ],
-      "date": 1929,
+      "date": "1929-04-16",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -103688,6 +103999,123 @@
       "featureIdMode": "unique"
     },
     {
+      "id": "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "sourceMapId": "tailte-gaeltacht-boundaries-ungeneralised",
+      "name": "Gaeltacht Boundaries, ungeneralised",
+      "category": "Regional Divides",
+      "group": "Physical Geography",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": 1982,
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "tailte_gaeltacht_boundaries_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/tailte-gaeltacht-boundaries-ungeneralised/metadata.json",
+      "style": {
+        "color": "#118AB2",
+        "fillColor": "#118AB2",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "COUNTY",
+      "labelPropertyFallbacks": [
+        "COUNTY"
+      ],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#118AB2",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OBJECTID",
+      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb",
+      "sourceDatasetLayer": "tailte-gaeltacht-boundaries-ungeneralised",
+      "numericProperties": [
+        "OBJECTID"
+      ],
+      "categoricalProperties": [
+        "GT_ID",
+        "GT_ENGLISH",
+        "GT_GAEILGE",
+        "COUNTY",
+        "CONTAE",
+        "PROVINCE",
+        "CENTROID_X",
+        "CENTROID_Y",
+        "GUID"
+      ],
+      "popupProperties": [
+        "OBJECTID",
+        "GT_ID",
+        "GT_ENGLISH",
+        "GT_GAEILGE",
+        "COUNTY",
+        "CONTAE",
+        "PROVINCE",
+        "CENTROID_X",
+        "CENTROID_Y",
+        "GUID"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-boundaries-ungeneralised.fgb",
+        "bytes": 1770933,
+        "files": 572,
+        "pbfFiles": 571,
+        "maxTileBytes": 28419
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "boundaries",
+        "ungeneralised",
+        "Gaeltacht Boundaries, ungeneralised",
+        "Regional Divides",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-ungeneralised-vector.json"
+    },
+    {
       "id": "tailte-gaeltacht-boundaries-generalised-20m-vector",
       "sourceMapId": "tailte-gaeltacht-boundaries-generalised-20m",
       "name": "Gaeltacht Boundaries Generalised 20m",
@@ -103804,6 +104232,120 @@
         "vector tiles"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-boundaries-generalised-20m-vector.json"
+    },
+    {
+      "id": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "sourceMapId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "name": "Gaeltacht Language Planning Areas, ungeneralised",
+      "category": "Regional Divides",
+      "group": "Physical Geography",
+      "provider": [
+        "Tailte Éireann"
+      ],
+      "date": "2013-04-16",
+      "dateAdded": null,
+      "dateEffective": null,
+      "description": "",
+      "notes": "Generated from render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb with GDAL MVT output.",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "renderer": "maplibre",
+      "status": "converted",
+      "bounds": [
+        [
+          51.4198973,
+          -10.6629709
+        ],
+        [
+          55.2789564,
+          -6.7032196
+        ]
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "sourceLayer": "tailte_gaeltacht_language_planning_area_boundaries_ungeneralised",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "tiles": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/{z}/{x}/{y}.pbf",
+      "tilePackage": {
+        "serving": "cdn",
+        "localPath": "render/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles"
+      },
+      "metadataUrl": "/render/tiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised/metadata.json",
+      "style": {
+        "color": "#118AB2",
+        "fillColor": "#118AB2",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "labelProperty": "GPA_NAME_E",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#118AB2",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "promoteId": "OBJECTID",
+      "idProperty": "OBJECTID",
+      "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb",
+      "sourceDatasetLayer": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised",
+      "featureIndexUrl": "/render/metadata/feature-indexes/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "numericProperties": [
+        "OBJECTID"
+      ],
+      "categoricalProperties": [
+        "GPA_ID",
+        "GPA_NAME",
+        "GPA_NAME_E",
+        "Contae",
+        "County",
+        "GUID"
+      ],
+      "popupProperties": [
+        "GPA_NAME",
+        "OBJECTID",
+        "GPA_ID",
+        "GPA_NAME_E",
+        "Contae",
+        "County",
+        "GUID"
+      ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised.fgb",
+        "bytes": 1971082,
+        "files": 572,
+        "pbfFiles": 571,
+        "maxTileBytes": 29272
+      },
+      "keywords": [
+        "tailte éireann",
+        "osi",
+        "ireland",
+        "republic of ireland",
+        "gaeltacht",
+        "language",
+        "planning",
+        "area",
+        "Gaeltacht Language Planning Areas, ungeneralised",
+        "Regional Divides",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles"
+      ],
+      "detailUrl": "/render/metadata/layer-details-test2/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdsUrl": "/render/metadata/duplicate-feature-ids/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector.json",
+      "duplicateFeatureIdCount": 0,
+      "featureIdMode": "unique"
     },
     {
       "id": "tailte-gaeltacht-language-planning-area-boundaries-generalised-20m-vector",
@@ -116715,7 +117257,6 @@
       "category": "Regional Divides",
       "group": "Physical Geography",
       "provider": [
-        "Land & Property Services (OSNI)",
         "Scott Moore",
         "Global Watersheds"
       ],
@@ -121831,12 +122372,9 @@
       "category": "Devolved Constituencies",
       "group": "Elections and Government",
       "provider": [
-        "Interim Boundary Commission for Northern Ireland",
-        "Paddy Matthews",
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Paddy Matthews"
       ],
-      "date": 1969,
+      "date": "1968-11-28",
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
@@ -146284,8 +146822,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 934,
+  "publicMapCount": 941,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1357
+  "detailLayerCount": 1362
 }

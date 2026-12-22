@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T00:51:38.239Z",
+  "generatedAt": "2026-12-22T00:52:25.734Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 983,
-    "ok": 983,
+    "assets": 988,
+    "ok": 988,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
+      "baronies-all-ireland-ungeneralised-vector",
+      "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "ni-livestock-poultry-2019-vector",
+      "ni-livestock-poultry-commercial-2019-vector",
       "eds-munster-1911-vector",
       "eds-munster-1926-vector",
       "eds-munster-1955-vector",
@@ -22,7 +27,7 @@
       "nuts-2-2024-2027-vector",
       "nuts-3-2024-2027-vector"
     ],
-    "checked": 11
+    "checked": 16
   },
   "results": [
     {
@@ -6612,16 +6617,17 @@
     },
     {
       "layerId": "oda-map-00302-planning-register-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7953434",
+      "contentRange": "bytes 0-15/16830924",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.949Z"
     },
     {
       "layerId": "oda-map-00303-westmeath-planning-applications-vector",
@@ -12947,6 +12953,76 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-21T01:13:53.257Z"
+    },
+    {
+      "layerId": "ni-livestock-poultry-2019-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/708108",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:52:24.878Z"
+    },
+    {
+      "layerId": "ni-livestock-poultry-commercial-2019-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/209022",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:52:25.170Z"
+    },
+    {
+      "layerId": "baronies-all-ireland-ungeneralised-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/baronies-all-ireland-ungeneralised-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/8532175",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:52:25.340Z"
+    },
+    {
+      "layerId": "tailte-gaeltacht-boundaries-ungeneralised-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1165495",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:52:25.453Z"
+    },
+    {
+      "layerId": "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector-2026-12-21.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1302681",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T00:52:25.580Z"
     },
     {
       "layerId": "nuts-2-1999-vector",
