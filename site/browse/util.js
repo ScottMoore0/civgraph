@@ -206,6 +206,8 @@ const SOURCE_TYPE_LABELS = {
   'register-source-dataset': 'Register dataset',
   'register-source-collection': 'Register collection',
   'wikipedia-article': 'Wikipedia article',
+  'council-minute-book': 'Minute book',
+  'council-minute-book-list': 'List of minute books',
   'image-source': 'Image',
   'document-source': 'Document',
   'dataset-source': 'Dataset',

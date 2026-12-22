@@ -223,6 +223,13 @@ export const numberText = (/** @type {string | number | null | undefined} */ val
   return value !== null && value !== '' && Number.isFinite(number) ? siteNumber(number) : '';
 };
 
+/** A file's size, "115 MB", "4.2 MB" below ten or "0.1 MB" for anything smaller, or '' when it has none. */
+export const megabytesText = (/** @type {string | number | null | undefined} */ bytes) => {
+  const mb = Number(bytes) / 1e6;
+  if (!Number.isFinite(mb) || mb <= 0) return '';
+  return `${siteNumber(mb >= 10 ? Math.round(mb) : Math.max(0.1, Math.round(mb * 10) / 10))} MB`;
+};
+
 /** The English month names, January to December: the formatter's own table. */
 export const MONTH_NAMES = Object.freeze(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
 const MONTHS = MONTH_NAMES;

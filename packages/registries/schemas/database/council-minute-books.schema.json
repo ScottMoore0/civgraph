@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/database/council-minute-books.schema.json",
+  "title": "Council minute books (data/database/council-minute-books.json): one entry a volume, each with its Internet Archive item and the files checked there",
+  "type": "object",
+  "required": ["schemaVersion", "about", "volumes"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "partialDate": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$" }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "about": { "$ref": "#/$defs/text" },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "council", "body", "kind", "reference", "start", "end", "publisher", "publisherPage", "internetArchiveItem", "licence", "permission", "files"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "council": { "$ref": "#/$defs/text" },
+          "body": { "enum": ["county council", "corporation", "rural district council", "urban district council", "town commissioners", "town council", "committee"] },
+          "kind": { "$ref": "#/$defs/text" },
+          "reference": { "type": "string" },
+          "start": { "$ref": "#/$defs/partialDate" },
+          "end": { "$ref": "#/$defs/partialDate" },
+          "publisher": { "$ref": "#/$defs/text" },
+          "publisherPage": { "$ref": "#/$defs/url" },
+          "internetArchiveItem": { "type": "string", "pattern": "^civgraph-council-minutes-[a-z0-9-]+$" },
+          "licence": { "type": "string" },
+          "permission": { "type": "string" },
+          "rightsState": { "const": "awaiting-owner" },
+          "rightsAsked": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "pages", "bytes", "md5", "verified"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "pattern": "^[a-z0-9-]+[.]pdf$" },
+                "pages": { "type": "integer", "minimum": 1 },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "md5": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+                "verified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
