@@ -23,3 +23,13 @@ export function loadFailureText(name, part) {
     default: return `${name} could not be loaded: its results or map did not arrive.`;
   }
 }
+
+/**
+ * What the catalogue pane says when its list of maps did not arrive, after its retries
+ * (catalogue/fetch-retry.mjs); a "Try again" button follows it.
+ * @returns {string}
+ */
+export function catalogueLoadFailureText() {
+  if (offline()) return 'The catalogue could not be loaded: you appear to be offline.';
+  return 'The catalogue could not be loaded. Check the connection and try again.';
+}
