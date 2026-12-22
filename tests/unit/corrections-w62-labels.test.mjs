@@ -47,3 +47,11 @@ test('each restored label is what the sheet prints, and the contest read by the 
     'Independent Socialist': 1, 'Independent Conservative': 1, 'Independent Loyalist': 1,
   });
 });
+
+test('every source of a correction is of a kind the site knows', () => {
+  const read = (/** @type {string} */ file) => JSON.parse(readFileSync(path.join(ROOT, file), 'utf8'));
+  const known = new Set(read('data/registries/source-kinds.json').kinds.map((/** @type {{ id: string }} */ k) => k.id));
+  const unknown = read('data/elections/corrections/source-checked-fixes.json').records
+    .flatMap((/** @type {Fix} */ r) => [r.source, ...(r.additionalSources || [])].filter((s) => s?.kind && !known.has(s.kind)).map((s) => `${r.sourceFile}: ${s.kind}`));
+  assert.deepEqual(unknown, []);
+});
