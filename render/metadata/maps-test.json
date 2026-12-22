@@ -168454,7 +168454,7 @@
       "name": "Planning Register",
       "category": "Boundaries",
       "group": "Built Environment",
-      "date": "2026-07-08",
+      "date": "2026-12-20",
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
@@ -168469,11 +168469,11 @@
       "maxzoom": 12,
       "bounds": [
         [
-          53.209115,
-          -6.546245
+          53.2091149,
+          -6.5462455
         ],
         [
-          53.400052,
+          53.4000516,
           -6.191584
         ]
       ],
@@ -168493,7 +168493,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/oda-map-00302-planning-register.fgb"
+          "file": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb"
         }
       ],
       "sourceCredits": [
@@ -168523,21 +168523,22 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register.fgb",
+      "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb",
       "sourceDatasetLayer": "oda-map-00302-planning-register",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
-        "bytes": 7953434,
+        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
+        "url": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
+        "bytes": 19424945,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-07-08T00:00:00.000Z",
+        "generatedAt": "2026-12-22T19:29:10.000Z",
+        "fallback": "/render/tiles/generated/oda-map-00302-planning-register/{z}/{x}/{y}.pbf",
+        "sourceSha256": "f5a50a82112d37403058bcffeb12c5b18f391d574da77283ec9055e9a2f530fa",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
+        "localUrl": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles"
       },
       "popupProperties": [
         "REF",
@@ -168553,7 +168554,15 @@
       "categoricalProperties": [],
       "promoteId": "OBJECTID",
       "idProperty": "OBJECTID",
-      "tilesFallback": null
+      "tilesFallback": null,
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb",
+        "bytes": 46916265,
+        "files": 44,
+        "pbfFiles": 43,
+        "maxTileBytes": 4444318
+      }
     },
     {
       "id": "oda-map-00303-westmeath-planning-applications-vector",
