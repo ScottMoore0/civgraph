@@ -159699,6 +159699,276 @@
       }
     },
     {
+      "id": "ni-livestock-poultry-commercial-2019-vector",
+      "sourceMapId": "ni-livestock-poultry-commercial-2019",
+      "name": "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "group": "Physical Geography",
+      "date": "2019-04",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "DAERA"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "tiles": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/metadata.json",
+      "sourceLayer": "ni_livestock_poultry_commercial_2019",
+      "promoteId": "id",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.044715,
+          -7.89456
+        ],
+        [
+          55.235356,
+          -5.497471
+        ]
+      ],
+      "style": {
+        "color": "#FFC107",
+        "fillColor": "#FFC107",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Commercial Poultry Flocks - Apr 2018\" (poultry-commercial-flocks-gis-plotted-apr2019.geojson, 1,440 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out. The resource is titled \"Apr 2018\", but its file is named apr2019, it holds a different list from the resource of April 2018 (poultry-commercial-flocks.geojson, 1,429 flocks), and the dataset was updated on 25 April 2019; it is dated April 2019 here."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "DAERA"
+      ],
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "Environment",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles",
+        "Commercial Poultry Flocks (Northern Ireland, April 2019)"
+      ],
+      "labelProperty": null,
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#FFC107",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb",
+      "sourceDatasetLayer": "ni-livestock-poultry-commercial-2019",
+      "idProperty": "id",
+      "popupProperties": [
+        "type",
+        "date",
+        "flocks"
+      ],
+      "numericProperties": [
+        "flocks"
+      ],
+      "categoricalProperties": [
+        "type",
+        "date"
+      ],
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb",
+        "bytes": 489341,
+        "files": 522,
+        "pbfFiles": 521,
+        "maxTileBytes": 32837
+      },
+      "tilesFallback": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/{z}/{x}/{y}.pbf",
+      "categoricalValues": {
+        "type": [
+          "commercial"
+        ],
+        "date": [
+          "2019-04"
+        ]
+      },
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+        "url": "/render/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+        "bytes": 209022,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-22T00:50:56.000Z",
+        "fallback": "/render/tiles/generated/ni-livestock-poultry-commercial-2019/{z}/{x}/{y}.pbf",
+        "sourceSha256": "686fdcf8c5ab146edca785099350fcf0d7188141bd5c399e46483ad0433bd7e2",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles"
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-commercial-2019-vector-2026-12-22.pmtiles"
+    },
+    {
+      "id": "ni-livestock-poultry-2019-vector",
+      "sourceMapId": "ni-livestock-poultry-2019",
+      "name": "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "group": "Physical Geography",
+      "date": "2019-04",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "DAERA"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "point",
+      "tiles": "/render/tiles/generated/ni-livestock-poultry-2019/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/ni-livestock-poultry-2019/metadata.json",
+      "sourceLayer": "ni_livestock_poultry_2019",
+      "promoteId": "id",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          54.030143,
+          -8.153338
+        ],
+        [
+          55.280794,
+          -5.439044
+        ]
+      ],
+      "style": {
+        "color": "#FFC107",
+        "fillColor": "#FFC107",
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Non-Commercial Poultry Flocks - Apr 2019\" (poultry-non-commercial-gis-plotted-apr2019.geojson, 9,011 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb"
+        }
+      ],
+      "sourceCredits": [
+        "DAERA"
+      ],
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "Environment",
+        "Physical Geography",
+        "maplibre",
+        "vector tiles",
+        "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)"
+      ],
+      "labelProperty": null,
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#FFC107",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb",
+      "sourceDatasetLayer": "ni-livestock-poultry-2019",
+      "idProperty": "id",
+      "popupProperties": [
+        "type",
+        "date",
+        "flocks"
+      ],
+      "numericProperties": [
+        "flocks"
+      ],
+      "categoricalProperties": [
+        "type",
+        "date"
+      ],
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb with GDAL MVT output.",
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb",
+        "bytes": 2168270,
+        "files": 678,
+        "pbfFiles": 677,
+        "maxTileBytes": 156895
+      },
+      "tilesFallback": "/render/tiles/generated/ni-livestock-poultry-2019/{z}/{x}/{y}.pbf",
+      "categoricalValues": {
+        "type": [
+          "non-commercial"
+        ],
+        "date": [
+          "2019-04"
+        ]
+      },
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+        "url": "/render/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+        "bytes": 708108,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-22T00:51:06.000Z",
+        "fallback": "/render/tiles/generated/ni-livestock-poultry-2019/{z}/{x}/{y}.pbf",
+        "sourceSha256": "79af748d3ec47f6bd87a98273e2976706ad69b54c635e0ec1bbd0244a5eaafc7",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles",
+        "localUrl": "/render/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles"
+      },
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-livestock-poultry-2019-vector-2026-12-22.pmtiles"
+    },
+    {
       "id": "ni-mineral-prospecting-licences-vector",
       "sourceMapId": "ni-mineral-prospecting-licences",
       "name": "NI Mineral Prospecting Licences",

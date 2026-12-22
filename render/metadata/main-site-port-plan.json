@@ -57693,6 +57693,126 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "ni-livestock-poultry-commercial-2019",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "categoryId": "environment",
+      "group": "Physical Geography",
+      "date": "2019-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "DAERA"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "DAERA"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "ni-livestock-poultry-commercial-2019-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.044715,
+          -7.89456
+        ],
+        [
+          55.235356,
+          -5.497471
+        ]
+      ],
+      "style": {
+        "color": "#FFC107",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/agriculture/ni-livestock-poultry-commercial-2019-2019-04.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Commercial Poultry Flocks - Apr 2018\" (poultry-commercial-flocks-gis-plotted-apr2019.geojson, 1,440 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out. The resource is titled \"Apr 2018\", but its file is named apr2019, it holds a different list from the resource of April 2018 (poultry-commercial-flocks.geojson, 1,429 flocks), and the dataset was updated on 25 April 2019; it is dated April 2019 here."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/ni-livestock-poultry-commercial-2019.fgb"
+        }
+      ],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "ni-livestock-poultry-2019",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "category": "Environment",
+      "categoryId": "environment",
+      "group": "Physical Geography",
+      "date": "2019-04-01",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "DAERA"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "DAERA"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "ni-livestock-poultry-2019-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.030143,
+          -8.153338
+        ],
+        [
+          55.280794,
+          -5.439044
+        ]
+      ],
+      "style": {
+        "color": "#FFC107",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/agriculture/ni-livestock-poultry-2019-2019-04.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Non-Commercial Poultry Flocks - Apr 2019\" (poultry-non-commercial-gis-plotted-apr2019.geojson, 9,011 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out."
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/ni-livestock-poultry-2019.fgb"
+        }
+      ],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "translink-bus-stops-2024",
       "cloneOf": null,
       "parentId": null,

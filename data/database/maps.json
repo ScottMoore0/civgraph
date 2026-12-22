@@ -36725,6 +36725,80 @@
       "labelProperty": null
     },
     {
+      "id": "ni-livestock-poultry-commercial-2019",
+      "name": "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "slug": "ni-livestock-poultry-commercial-2019",
+      "category": "environment",
+      "provider": [
+        "DAERA"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/agriculture/ni-livestock-poultry-commercial-2019-2019-04.fgb"
+      },
+      "style": {
+        "color": "#FFC107",
+        "weight": 1,
+        "fillOpacity": 0.4
+      },
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "commercial poultry"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Commercial Poultry Flocks - Apr 2018\" (poultry-commercial-flocks-gis-plotted-apr2019.geojson, 1,440 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out. The resource is titled \"Apr 2018\", but its file is named apr2019, it holds a different list from the resource of April 2018 (poultry-commercial-flocks.geojson, 1,429 flocks), and the dataset was updated on 25 April 2019; it is dated April 2019 here."
+        }
+      ],
+      "date": "2019-04",
+      "labelProperty": null
+    },
+    {
+      "id": "ni-livestock-poultry-2019",
+      "name": "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+      "slug": "ni-livestock-poultry-2019",
+      "category": "environment",
+      "provider": [
+        "DAERA"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/agriculture/ni-livestock-poultry-2019-2019-04.fgb"
+      },
+      "style": {
+        "color": "#FFC107",
+        "weight": 1,
+        "fillOpacity": 0.4
+      },
+      "keywords": [
+        "DAERA",
+        "livestock",
+        "farming",
+        "agriculture",
+        "poultry",
+        "herd",
+        "flock",
+        "rural",
+        "non-commercial poultry"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — N.I. Herd/Flock Map References",
+          "url": "https://admin.opendatani.gov.uk/dataset/ni-herd-flock-map-references",
+          "note": "OpenDataNI resource \"Keepers of Operational Non-Commercial Poultry Flocks - Apr 2019\" (poultry-non-commercial-gis-plotted-apr2019.geojson, 9,011 flocks), the file this map was built from. One point for each 100 m grid square that holds a flock, with the number of flocks in it; the grid references are left out."
+        }
+      ],
+      "date": "2019-04",
+      "labelProperty": null
+    },
+    {
       "id": "translink-bus-stops-2024",
       "name": "Translink Bus Stops (January 2018)",
       "slug": "translink-bus-stops-2024",
