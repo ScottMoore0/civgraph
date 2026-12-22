@@ -134,6 +134,10 @@ export default {
    "#9fe2bf"
   ],
   [
+   "Community/Labour",
+   "#6b7280"
+  ],
+  [
    "Comrades of the Great War",
    "#4f6d7a"
   ],
@@ -194,6 +198,10 @@ export default {
    "#d46a4c"
   ],
   [
+   "East Belfast Labour",
+   "#6b7280"
+  ],
+  [
    "Efficiency Party",
    "#4682b4"
   ],
@@ -240,6 +248,10 @@ export default {
   [
    "Fís Nua",
    "#ff7f50"
+  ],
+  [
+   "Foyle Labour",
+   "#6b7280"
   ],
   [
    "Green",
@@ -328,6 +340,14 @@ export default {
   [
    "Independent Liberal Unionist",
    "#2061ff"
+  ],
+  [
+   "Independent Loyalist",
+   "#1e90ff"
+  ],
+  [
+   "Ind. Loyalist",
+   "#1e90ff"
   ],
   [
    "Independent Nationalist",
@@ -910,6 +930,10 @@ export default {
    "#a8e07a"
   ],
   [
+   "Upper Bann Labour",
+   "#6b7280"
+  ],
+  [
    "Ulster Unionist Party",
    "#6ca8c9"
   ],
@@ -1038,6 +1062,10 @@ export default {
    "#cdffab"
   ],
   [
+   "N'Abbey Labour Party",
+   "#ff0000"
+  ],
+  [
    "Offical Ulster Unionist",
    "#6ca8c9"
   ],
@@ -1084,6 +1112,10 @@ export default {
   [
    "Ind Lab",
    "#ffbbbb"
+  ],
+  [
+   "Labour Party '87",
+   "#dc241f"
   ],
   [
    "Natural Law Party",
@@ -1148,6 +1180,14 @@ export default {
   [
    "Irish Republican Socialist Party",
    "#004400"
+  ],
+  [
+   "N.I. Labour Party",
+   "#dc241f"
+  ],
+  [
+   "Newtownabbey Lab. P.",
+   "#ff0000"
   ],
   [
    "Off. Ulster Unionist",
@@ -1314,6 +1354,10 @@ export default {
    "#d46a4c"
   ],
   [
+   "Dr. The Labour Party",
+   "#dc241f"
+  ],
+  [
    "DUP Barrister",
    "#d46a4c"
   ],
@@ -1422,12 +1466,32 @@ export default {
    "#f6cb2f"
   ],
   [
+   "MS. The Labour Party 87",
+   "#dc241f"
+  ],
+  [
+   "N'Abbey Lab. Party",
+   "#ff0000"
+  ],
+  [
+   "N'Abby Labour Party",
+   "#ff0000"
+  ],
+  [
    "Neamh Pháirtí",
    "#dcdcdc"
   ],
   [
+   "Newtownabbey Labour Party N.I.L.P",
+   "#ff0000"
+  ],
+  [
    "Non-Party Fermanagh Disct. Council",
    "#dcdcdc"
+  ],
+  [
+   "Northern Ireland Labour Party Ards Branch",
+   "#dc241f"
   ],
   [
    "Nothern Ireland Unionist Party",
@@ -1794,6 +1858,10 @@ export default {
    "#ff0000"
   ],
   [
+   "labour",
+   "#cc0000"
+  ],
+  [
    "LPNI (1985)",
    "#dc241f"
   ],
@@ -1860,10 +1928,6 @@ export default {
   [
    "green party",
    "#22ac6f"
-  ],
-  [
-   "labour",
-   "#cc0000"
   ],
   [
    "yes",
@@ -2025,6 +2089,10 @@ export default {
   [
    "Communist Party of Ireland (Marxist-Leninist)",
    "#660000"
+  ],
+  [
+   "Labour (Foyle C.L.P.)",
+   "#6b7280"
   ],
   [
    "Labour Party (UK)",
@@ -2205,6 +2273,10 @@ export default {
    "#9fe2bf"
   ],
   [
+   "community-labour",
+   "#6b7280"
+  ],
+  [
    "comrades-of-the-great-war",
    "#4f6d7a"
   ],
@@ -2269,6 +2341,10 @@ export default {
    "#d46a4c"
   ],
   [
+   "east-belfast-labour",
+   "#6b7280"
+  ],
+  [
    "efficiency-party",
    "#4682b4"
   ],
@@ -2315,6 +2391,10 @@ export default {
   [
    "fis-nua",
    "#ff7f50"
+  ],
+  [
+   "foyle-labour",
+   "#6b7280"
   ],
   [
    "glor",
@@ -2427,6 +2507,10 @@ export default {
   [
    "independent-liberal-unionist",
    "#2061ff"
+  ],
+  [
+   "independent-loyalist",
+   "#1e90ff"
   ],
   [
    "independent-nationalist",
@@ -2559,6 +2643,10 @@ export default {
   [
    "labour-coalition",
    "#cd5c5c"
+  ],
+  [
+   "labour-foyle-c-l-p",
+   "#6b7280"
   ],
   [
    "labour-party-of-northern-ireland",
@@ -3035,6 +3123,10 @@ export default {
   [
    "unofficial-nationalist",
    "#a8e07a"
+  ],
+  [
+   "upper-bann-labour",
+   "#6b7280"
   ],
   [
    "uup",

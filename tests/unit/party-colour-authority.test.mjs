@@ -133,6 +133,12 @@ test('the four parties that had no row: Wikipedia\'s colour where it has one, el
   assert.equal(partyColourForId('militant-labour'), '#ed1941');
   assert.equal(partyColourForId('antrim-labour-leag'), '#6b7280');
   assert.equal(partyColourForId('fer-lab-league'), '#6b7280');
+  // The six ids of w61-facts: Independent Loyalist keeps the site's own blue (an independent's
+  // label, not a loyalist coalition of the early 1970s); the five Labour names of 1997 are grey.
+  assert.equal(partyColourForId('independent-loyalist'), '#1e90ff');
+  assert.equal(stamped('Independent Loyalist', 'northern-ireland-assembly', '1973-06-28').candidates[0].colour, '#1e90ff');
+  for (const id of ['community-labour', 'upper-bann-labour', 'foyle-labour', 'labour-foyle-c-l-p', 'east-belfast-labour']) assert.equal(partyColourForId(id), '#6b7280', id);
+  assert.equal(stamped('Labour (Foyle C.L.P.)', 'local-government', '1997-05-21', '#dc241f').candidates[0].colour, '#6b7280');
 });
 
 // A parallel stream (w61-facts) adds party labels: a label the registry does not know yet, or a
