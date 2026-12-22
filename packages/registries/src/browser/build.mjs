@@ -62,7 +62,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistry, REPO_ROOT } from '../index.mjs';
-import { electionColoursById, electionNameColours, paletteColours } from '../party-resolver.mjs';
+import { electionColoursById, electionNameColours, mapFillColours, paletteColours } from '../party-resolver.mjs';
 import { bodySlugsWithFlag, catalogueBodyAliases, catalogueCouncilNames, niLocalGroupSlugs } from '../councils.mjs';
 import { typesWithBehaviour } from '../layers.mjs';
 import { bodyShortLabels, browserElectionBodies, catalogueShelves } from '../election-bodies.mjs';
@@ -93,6 +93,7 @@ export function browserSlices(root = REPO_ROOT) {
   const parties = loadRegistry('parties', { root });
   const palettes = /** @type {Parameters<typeof electionNameColours>[0]} */ (/** @type {unknown} */ (parties));
   const nameColours = electionNameColours(palettes);
+  const fills = mapFillColours(palettes);
   const statuses = loadRegistry('statuses', { root });
   const layers = loadRegistry('layers', { root });
   const electionBodies = loadRegistry('election-bodies', { root });
@@ -139,7 +140,9 @@ export function browserSlices(root = REPO_ROOT) {
       electionsByIdVaries: palettes.palettes.electionsById.filter((row) => row.when).map((row) => row.party),
       mapLocal: paletteColours(palettes, 'mapLocal'),
       mapRoi: paletteColours(palettes, 'mapRoi'),
-      mapFill: paletteColours(palettes, 'mapFill'),
+      // Area fills: [name, fill] and [the party's own colour, fill] (party-resolver.mjs mapFillColours).
+      mapFill: fills.names,
+      mapFillByColour: fills.byColour,
       viewer: paletteColours(palettes, 'viewer'),
       neutral: parties.palettes.neutral,
       placeholders: [...parties.palettes.placeholders]

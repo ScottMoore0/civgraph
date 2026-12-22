@@ -15,6 +15,7 @@ const { mapFillColour, partyColour } = await import('@civgraph/core/election-dom
 const { rgbaOf, stripeImage, stripePatternSvg } = await import('@civgraph/core/seat-ties.mjs');
 const { voteLead } = await import('@civgraph/core/vote-lead.mjs');
 const { PARTY_STRIP_SAMPLE } = await import('@civgraph/map/views/specimens.mjs');
+const { stampCandidateParties } = await import('../../scripts/build/election-manifest/corrections.mjs');
 
 /** @typedef {import('@civgraph/core/election-view-model.mjs').ElectionResult} ElectionResult */
 /** @param {string} constituency @param {Array<[string, number | null, number?]>} rows party, votes, seats @param {object} [more] @returns {any} */
@@ -85,6 +86,24 @@ test('a council\'s row is the votes of all its contests together', () => {
   const council = { ...area('Belfast', []), winnerParty: 'SDLP', memberResults: [area('x', [['SDLP', 100, 3], ['DUP', 90, 2]]), area('y', [['DUP', 80, 3], ['SDLP', 20, 1]])] };
   assert.equal(modeParty('topVotes', council), 'DUP');
   assert.equal(colourForMode('topVotes', council, false), mapFillColour('DUP', partyColour('DUP')));
+});
+
+// B20 (owner, 22 Dec 2026): Independents stay added together as one group under "Most votes", as
+// the build stamps them (every Independent label to the one party id), in an area and a council.
+test('Independents are one group under Most votes, however their label is printed', () => {
+  const contest = area('x', [['Independent', 400, 1], ['Ind', 400, 1], ['DUP', 1000, 1], ['Independent Unionist', 300, 0], ['Independent', 400, 0]]);
+  stampCandidateParties([contest], { bodySlug: 'local-government', date: '2005-05-05' });
+  assert.deepEqual(contest.candidates.map((/** @type {any} */ c) => c.partyId), ['independent', 'independent', 'dup', 'independent-unionist', 'independent']);
+  assert.deepEqual(voteLead([contest]), { kind: 'one', parties: ['Independent'], votes: 1200, total: 2500 });
+  assert.equal(modeParty('topVotes', contest), 'Independent');
+  assert.equal(colourForMode('topVotes', contest, false), '#a1a09b');
+  // A council's row: Independents of two contests together.
+  const other = area('y', [['DUP', 500, 1], ['Independent', 450, 1]]);
+  stampCandidateParties([other], { bodySlug: 'local-government', date: '2005-05-05' });
+  const council = { ...area('Fermanagh', []), winnerParty: 'DUP', memberResults: [contest, other] };
+  assert.equal(modeParty('topVotes', council), 'Independent');
+  // Unstamped, two spellings of one label still count together.
+  assert.equal(voteLead([area('z', [['Independent', 10], ['independent', 10], ['DUP', 15]])]).votes, 20);
 });
 
 test('a clear stripe: no bytes on the map, no band in the SVG', () => {

@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { buildRepairedLabelValueExpression } from '../renderer/feature-property-repairs.js';
-import { resultMatchExpression } from './area-join.mjs';
+import { resultMatchExpression, resultPaintOptions } from './area-join.mjs';
 import { councilFeatureAliases, electionIdProperty } from './result-match.mjs';
 import { buildCouncilSummary } from './results-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -28,24 +28,6 @@ const MAIN_ELECTION_GEOGRAPHY_STYLE = Object.freeze({
   strokeOpacity: 0.8,
   strokeWidth: 1.5
 });
-
-// Some source geometries carry stray trailing whitespace in the label attribute
-// — e.g. the dail-2013 constituency tiles store "Cavan-Monaghan (4)\n", with a
-// newline baked into MAX_CON_NA. MapLibre `match` is exact-equality and the
-// vector tiles serve the value verbatim, but our result labels are trimmed, so
-// the polluted feature never matches and falls through to the pale unmatched
-// fill. MapLibre has no trim() to normalise the input, so instead we emit the
-// clean label plus a few trailing-whitespace variants as extra match keys. This
-// stays on the safe (key) side — an unmatched variant just leaves the status
-// quo, it can never break the whole expression the way a malformed input
-// transform could. The real data lives in the FGB/PMTiles and should be trimmed
-// at intake; this keeps the map correct until that regeneration happens.
-/** @param {unknown} label */
-function matchLabelWhitespaceVariants(label) {
-  const base = String(label ?? '');
-  if (!base) return [base];
-  return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
-}
 
 /**
  * A map's ties for most seats (or votes), for the stripes layer (tieStripes; the adapter's setElectionTieStripes).
@@ -232,12 +214,8 @@ export class MapStyleMethods {
     // Each result paints its own features: by their labels (never an alias, which is another
     // property's value), or by their ids where another area of the map has the same label
     // (area-join.mjs).
-    return resultMatchExpression(/** @type {BundleResult[]} */ (results || []), (result) => valueForResult(/** @type {ElectionResult} */ (result)), fallback, {
-      labelInput: this.buildElectionMatchInput(layer),
-      idProperty: electionIdProperty(layer),
-      labelVariants: matchLabelWhitespaceVariants,
-      include: (result) => councils || Boolean(/** @type {BundleResult} */ (result).matched)
-    });
+    return resultMatchExpression(/** @type {BundleResult[]} */ (results || []), (result) => valueForResult(/** @type {ElectionResult} */ (result)), fallback,
+      resultPaintOptions(this.buildElectionMatchInput(layer), electionIdProperty(layer), councils));
   }
 
   /**

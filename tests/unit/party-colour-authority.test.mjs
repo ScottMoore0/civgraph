@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { partyColour, partyColourForId, resolvePartyColour, summaryPartyColour } from '@civgraph/core/election-domain.mjs';
 import { knownPartyColour, mainPanePartyColour } from '@civgraph/map/election/palette.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { createPartyColours, createPartyResolver, electionNameColours, paletteColours } from '@civgraph/registries/party-resolver.mjs';
+import { createPartyColours, createPartyResolver, electionNameColours, mapFillColours, paletteColours } from '@civgraph/registries/party-resolver.mjs';
+import { mapFillColour } from '@civgraph/core/election-domain.mjs';
 import { stampCandidateParties } from '../../scripts/build/election-manifest/corrections.mjs';
 
 const registry = /** @type {any} */ (loadRegistry('parties'));
@@ -64,7 +65,7 @@ test('the owner\'s exceptions: the SDLP\'s green, the loyalist coalitions near t
   assert.equal(stamped('Loyalist', 'local-government', '1977-05-18').candidates[0].colour, '#ffd700');
   assert.equal(stamped('United Unionist Assembly Party', 'northern-ireland-assembly', '1998-06-25').candidates[0].colour, '#888888');
   assert.equal(partyColourForId('sinn-fein'), '#326760');
-  assert.deepEqual(paletteColours(registry, 'mapFill'), [['sinn fein', '#008c72']]);
+  assert.equal(mapFillColours(registry).names.find(([name]) => name === 'Sinn Féin')?.[1], '#008c72');
 });
 
 test('a candidacy and its contest take the registry\'s colour, whatever the result file says', () => {
@@ -96,4 +97,60 @@ test('a label only its brackets tell from another party\'s has its own colour', 
   assert.equal(partyColour('Communist Party of Ireland'), '#e3170d');
   assert.equal(partyColour('Communist Party of Ireland (Marxist-Leninist)'), '#660000');
   assert.equal(resolvePartyColour('Labour Party (UK)', '#123456'), '#e41c3e');
+});
+
+// C22 (owner, 22 Dec 2026): on map area fills only, a stronger UUP blue and a darker Independent
+// grey, as Sinn Féin's map fill is. Chosen by measurement (CIEDE2000 at the fill opacities over the
+// default base map, normal vision and three colour blindnesses):
+// research/w61-colours/fills.json in the wave's intake folder.
+test('the map fills: UUP and Independents darker on map areas only; dots, tables and labels keep Wikipedia\'s colour', () => {
+  const fills = new Map(/** @type {Array<{ party: string, colour: string }>} */ (palettes.mapFill).map((row) => [row.party, row.colour]));
+  assert.equal(fills.get('uup'), '#4987ab');
+  assert.equal(fills.get('independent'), '#a1a09b');
+  assert.equal(fills.get('sinn-fein'), '#008c72');
+  for (const id of fills.keys()) assert.ok(rows.some((row) => row.party === id), `${id} has a party colour row`);
+  // By name, and by the party's own colour where a label resolves only in context (a council's "Unionist").
+  assert.equal(mapFillColour('UUP', '#6ca8c9'), '#4987ab');
+  assert.equal(mapFillColour('Ulster Unionist Party', '#6ca8c9'), '#4987ab');
+  assert.equal(mapFillColour('Unionist', '#6ca8c9'), '#4987ab');
+  assert.equal(mapFillColour('Independent', '#dcdcdc'), '#a1a09b');
+  assert.equal(mapFillColour('Ind', '#dcdcdc'), '#a1a09b');
+  // Other parties keep their colour; a bracketed label is not read as the party it names.
+  assert.equal(mapFillColour('DUP', '#d46a4c'), '#d46a4c');
+  assert.equal(mapFillColour('Independent Unionist', '#aadfff'), '#aadfff');
+  assert.equal(mapFillColour('Pro-Treaty Sinn Féin', '#326760'), '#326760');
+  // Everywhere but the map's areas: Wikipedia's colour.
+  assert.equal(partyColourForId('uup'), '#6ca8c9');
+  assert.equal(partyColourForId('independent'), '#dcdcdc');
+  assert.equal(stamped('UUP', 'local-government', '2005-05-05').candidates[0].colour, '#6ca8c9');
+  assert.equal(stamped('Independent', 'local-government', '2005-05-05').candidates[0].colour, '#dcdcdc');
+  assert.equal(summaryPartyColour({ partyId: 'uup', party: 'UUP' }), '#6ca8c9');
+  assert.equal(mainPanePartyColour('Independent', '#123456'), '#dcdcdc');
+});
+
+test('the four parties that had no row: Wikipedia\'s colour where it has one, else grey', () => {
+  assert.equal(partyColourForId('labour-party-of-northern-ireland-1985'), '#dc241f');
+  assert.equal(partyColourForId('militant-labour'), '#ed1941');
+  assert.equal(partyColourForId('antrim-labour-leag'), '#6b7280');
+  assert.equal(partyColourForId('fer-lab-league'), '#6b7280');
+});
+
+// A parallel stream (w61-facts) adds party labels: a label the registry does not know yet, or a
+// party with no colour row, must fall back cleanly, never throw or take another party's colour.
+test('an unknown party falls back cleanly everywhere', () => {
+  const label = 'A Party Nobody Has Heard Of (1999)';
+  // The resolver makes it an id of its own, which has no colour.
+  assert.ok(!colourOf(resolve(label).id));
+  const result = stamped(label, 'local-government', '2005-05-05', '#abcdef');
+  assert.equal(result.candidates[0].colour, '#abcdef', 'the file\'s colour stays');
+  const bare = stamped(label, 'local-government', '2005-05-05', '');
+  assert.ok(!bare.candidates[0].colour || /^#[0-9a-f]{6}$/i.test(bare.candidates[0].colour));
+  assert.equal(resolvePartyColour(label, '#abcdef'), '#abcdef');
+  assert.equal(mapFillColour(label, '#abcdef'), '#abcdef');
+  assert.equal(mapFillColour(label, ''), '');
+  assert.equal(mapFillColour(undefined, undefined), undefined);
+  assert.match(String(summaryPartyColour({ party: label })), /^#[0-9a-f]{6}$/i);
+  assert.match(String(summaryPartyColour({ partyId: resolve(label).id, party: label })), /^#[0-9a-f]{6}$/i);
+  assert.match(String(mainPanePartyColour(label, '')), /^#[0-9a-f]{6}$/i);
+  assert.ok(!partyColourForId('no-such-party-id'));
 });

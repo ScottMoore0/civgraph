@@ -126,6 +126,10 @@ test('mapFillColour lightens only the parties the palette gives a map fill', () 
   assert.equal(mapFillColour('Sinn Féin', '#326760'), '#008c72');
   assert.equal(mapFillColour('sinn fein', '#326760'), '#008c72');
   assert.equal(mapFillColour('Fianna Fáil', '#66BB66'), '#66BB66');
+  // C22 (owner, 22 Dec 2026): the UUP and Independents too; their colour elsewhere is unchanged.
+  assert.equal(mapFillColour('UUP', '#6ca8c9'), '#4987ab');
+  assert.equal(mapFillColour('Independent', '#dcdcdc'), '#a1a09b');
+  assert.equal(partyColour('UUP'), '#6ca8c9');
   assert.equal(partyColour('Sinn Féin'), '#326760');
   const result = { winnerParty: 'Sinn Féin', leadingParty: 'Sinn Féin', candidates: [{ name: 'X', party: 'Sinn Féin', elected: true }] };
   assert.equal(colourForMode('winner', result, false), '#008c72');

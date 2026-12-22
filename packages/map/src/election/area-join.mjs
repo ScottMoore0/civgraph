@@ -234,9 +234,10 @@ export function resultOwnLabels(result) {
   ];
   const seen = new Set();
   return labels.map((label) => String(label ?? '').trim()).filter((label) => {
-    const key = label.toLowerCase().replace(/\s+/g, ' ');
-    if (!label || seen.has(key)) return false;
-    seen.add(key);
+    // Exactly as written: a map's match is exact, so a label that differs only in its spacing
+    // ("NEWRY and  MOURNE" on lgd-1984) or case is another key.
+    if (!label || seen.has(label)) return false;
+    seen.add(label);
     return true;
   });
 }
@@ -309,15 +310,55 @@ export function joinsResultById(result, idProperty) {
   return Boolean(result.featureNameShared && idProperty && resultFeatureIds(result).length);
 }
 
+// Some source geometries carry stray trailing whitespace in the label attribute
+// — e.g. the dail-2013 constituency tiles store "Cavan-Monaghan (4)\n", with a
+// newline baked into MAX_CON_NA. MapLibre `match` is exact-equality and the
+// vector tiles serve the value verbatim, but our result labels are trimmed, so
+// the polluted feature never matches and falls through to the pale unmatched
+// fill. MapLibre has no trim() to normalise the input, so instead we emit the
+// clean label plus a few trailing-whitespace variants as extra match keys. This
+// stays on the safe (key) side — an unmatched variant just leaves the status
+// quo, it can never break the whole expression the way a malformed input
+// transform could. The real data lives in the FGB/PMTiles and should be trimmed
+// at intake; this keeps the map correct until that regeneration happens.
+/** @param {unknown} label */
+export function matchLabelWhitespaceVariants(label) {
+  const base = String(label ?? '');
+  if (!base) return [base];
+  return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
+}
+
+/**
+ * The join options of one election's paint (resultMatchExpression): its features' label and id,
+ * the labels' whitespace variants, and on a council map (`councils`) every council row, matched
+ * whatever its case: the council maps before 2014 print their names in capitals ("DUNGANNON" on
+ * lgd-1972, lgd-1984 and lgd-1993) where the results name the council ("Dungannon"), so their
+ * District view drew no party colour (owner, 22 Dec 2026, B19).
+ * @param {unknown} labelInput
+ * @param {string | null | undefined} idProperty
+ * @param {boolean} councils
+ */
+export function resultPaintOptions(labelInput, idProperty, councils) {
+  return {
+    labelInput,
+    idProperty,
+    labelVariants: matchLabelWhitespaceVariants,
+    include: (/** @type {JoinResult} */ result) => councils || Boolean(/** @type {{ matched?: unknown }} */ (result).matched),
+    ignoreCase: councils
+  };
+}
+
 /**
  * The paint of one election's results: a value for each result, matched on its features' own
  * labels, or on their ids where a label is shared (with the map's id property); results whose
  * label is shared and whose ids are not known are left out rather than paint another area too.
+ * `ignoreCase` matches the labels whatever their case: a council map's tiles print its names in
+ * capitals ("DUNGANNON") where the results name the council ("Dungannon").
  * @template F
  * @param {JoinResult[]} results
  * @param {(result: JoinResult) => unknown} valueForResult
  * @param {F} fallback
- * @param {{ labelInput: unknown, idProperty?: string | null, labelVariants?: (label: string) => string[], include?: (result: JoinResult) => boolean }} options
+ * @param {{ labelInput: unknown, idProperty?: string | null, labelVariants?: (label: string) => string[], include?: (result: JoinResult) => boolean, ignoreCase?: boolean }} options
  * @returns {F | unknown[]}
  */
 export function resultMatchExpression(results, valueForResult, fallback, options) {
@@ -338,14 +379,16 @@ export function resultMatchExpression(results, valueForResult, fallback, options
     }
     if (result.featureNameShared) continue;
     for (const baseLabel of resultOwnLabels(result)) {
-      for (const label of variants(baseLabel)) {
+      for (const variant of variants(baseLabel)) {
+        const label = options.ignoreCase ? variant.toUpperCase() : variant;
         if (seenLabels.has(label)) continue;
         seenLabels.add(label);
         labels.push(label, valueForResult(result));
       }
     }
   }
-  const byLabel = labels.length ? ['match', ['to-string', options.labelInput], ...labels, fallback] : fallback;
+  const input = options.ignoreCase ? ['upcase', ['to-string', options.labelInput]] : ['to-string', options.labelInput];
+  const byLabel = labels.length ? ['match', input, ...labels, fallback] : fallback;
   if (!ids.length) return byLabel;
   return ['match', ['to-string', ['get', /** @type {string} */ (options.idProperty)]], ...ids, byLabel];
 }
