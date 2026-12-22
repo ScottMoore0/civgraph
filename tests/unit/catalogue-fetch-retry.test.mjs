@@ -2,7 +2,7 @@
 // another answer, with short growing waits (packages/map/src/catalogue/fetch-retry.mjs).
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { RETRY_DELAYS_MS, fetchWithRetry, retryableAnswer } from '../../packages/map/src/catalogue/fetch-retry.mjs';
+import { RETRY_DELAYS_MS, fetchWithRetry, retryableAnswer } from '@civgraph/map/catalogue/fetch-retry.mjs';
 
 /** @param {number} status */
 const answer = (status) => ({ ok: status >= 200 && status < 300, status });
