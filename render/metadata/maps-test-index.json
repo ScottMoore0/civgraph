@@ -102416,227 +102416,6 @@
       "detailUrl": "/render/metadata/layer-details-test2/soa-2011-vector.json"
     },
     {
-      "id": "stormont-1920-v1-vector",
-      "sourceMapId": "stormont-1920-v1",
-      "name": "1920 NI Parliament",
-      "category": "Devolved Constituencies",
-      "group": "Elections and Government",
-      "provider": [
-        "Scott Moore"
-      ],
-      "date": 1920,
-      "dateAdded": null,
-      "dateEffective": null,
-      "description": "First digitisation",
-      "notes": "Generated from render/source-cache/vector-intake/stormont-1920-v1.fgb with GDAL MVT output.",
-      "sourceType": "pmtiles",
-      "geometryType": "polygon",
-      "renderer": "maplibre",
-      "status": "converted",
-      "bounds": [
-        [
-          54.022719,
-          -8.177491
-        ],
-        [
-          55.252147,
-          -5.432773
-        ]
-      ],
-      "minzoom": 0,
-      "maxzoom": 12,
-      "sourceLayer": "stormont_1920_v1",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v1-vector-test.pmtiles",
-      "tiles": "/render/tiles/generated/stormont-1920-v1/{z}/{x}/{y}.pbf",
-      "tilesFallback": "/render/tiles/generated/stormont-1920-v1/{z}/{x}/{y}.pbf",
-      "tilePackage": {
-        "serving": "cdn",
-        "localPath": "render/pmtiles/generated/stormont-1920-v1-vector-test.pmtiles"
-      },
-      "metadataUrl": "/render/tiles/generated/stormont-1920-v1/metadata.json",
-      "style": {
-        "color": "#800080",
-        "fillColor": "#800080",
-        "fillOpacity": 0.18,
-        "weight": 2
-      },
-      "labelProperty": "Name",
-      "labelPropertyFallbacks": [],
-      "labelMinZoom": 0,
-      "labelMaxZoom": null,
-      "labelStyle": {
-        "color": "#800080",
-        "hoverColor": "#ff7a1a",
-        "selectedColor": "#111827",
-        "haloColor": "#ffffff",
-        "haloWidth": 1.2,
-        "haloBlur": 0,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "maxWidth": 14,
-        "lineHeight": 1.25
-      },
-      "promoteId": "id",
-      "idProperty": "id",
-      "sourceFile": "render/source-cache/vector-intake/stormont-1920-v1.fgb",
-      "sourceDatasetLayer": "stormont-1920-v1",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-v1-vector.labels.geojson",
-      "numericProperties": [
-        "id",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "categoricalProperties": [
-        "Name"
-      ],
-      "popupProperties": [
-        "Name",
-        "id",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/stormont-1920-v1.fgb",
-        "bytes": 955685,
-        "files": 749,
-        "pbfFiles": 748,
-        "maxTileBytes": 11554
-      },
-      "keywords": [
-        "stormont",
-        "constituency",
-        "1920",
-        "northern ireland",
-        "partition",
-        "1920 NI Parliament",
-        "Devolved Constituencies",
-        "Elections and Government",
-        "maplibre",
-        "vector tiles"
-      ],
-      "detailUrl": "/render/metadata/layer-details-test2/stormont-1920-v1-vector.json"
-    },
-    {
-      "id": "stormont-1920-v2-vector",
-      "sourceMapId": "stormont-1920-v2",
-      "name": "1920 NI Parliament",
-      "category": "Devolved Constituencies",
-      "group": "Elections and Government",
-      "provider": [
-        "Scott Moore"
-      ],
-      "date": 1920,
-      "dateAdded": null,
-      "dateEffective": null,
-      "description": "Alternative digitisation",
-      "notes": "Generated from render/source-cache/vector-intake/stormont-1920-v2.fgb with GDAL MVT output.",
-      "sourceType": "pmtiles",
-      "geometryType": "polygon",
-      "renderer": "maplibre",
-      "status": "converted",
-      "bounds": [
-        [
-          54.022719,
-          -8.177491
-        ],
-        [
-          55.3129843,
-          -5.432773
-        ]
-      ],
-      "minzoom": 0,
-      "maxzoom": 12,
-      "sourceLayer": "stormont_1920_v2",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles",
-      "tiles": "/render/tiles/generated/stormont-1920-v2/{z}/{x}/{y}.pbf",
-      "tilesFallback": "/render/tiles/generated/stormont-1920-v2/{z}/{x}/{y}.pbf",
-      "tilePackage": {
-        "serving": "cdn",
-        "localPath": "render/pmtiles/generated/stormont-1920-v2-vector-2026-12-15.pmtiles"
-      },
-      "metadataUrl": "/render/tiles/generated/stormont-1920-v2/metadata.json",
-      "style": {
-        "color": "#800080",
-        "fillColor": "#800080",
-        "fillOpacity": 0.18,
-        "weight": 2
-      },
-      "labelProperty": "Name",
-      "labelPropertyFallbacks": [],
-      "labelMinZoom": 0,
-      "labelMaxZoom": null,
-      "labelStyle": {
-        "color": "#800080",
-        "hoverColor": "#ff7a1a",
-        "selectedColor": "#111827",
-        "haloColor": "#ffffff",
-        "haloWidth": 1.2,
-        "haloBlur": 0,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "maxWidth": 14,
-        "lineHeight": 1.25
-      },
-      "promoteId": "area_id",
-      "idProperty": "area_id",
-      "spatialIdProperty": "id",
-      "sourceFile": "render/source-cache/vector-intake/stormont-1920-v2-area-ids-2026-12-15.fgb",
-      "sourceDatasetLayer": "stormont-1920-v2-area-ids-2026-12-15",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-v2-vector-area-ids-2026-12-15.labels.geojson",
-      "numericProperties": [
-        "id",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "categoricalProperties": [
-        "Name"
-      ],
-      "popupProperties": [
-        "Name",
-        "id",
-        "minElev_m",
-        "maxElev_m",
-        "minElev_ft",
-        "maxElev_ft",
-        "meanElev_m",
-        "meanElev_ft"
-      ],
-      "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/stormont-1920-v2.fgb",
-        "bytes": 984925,
-        "files": 753,
-        "pbfFiles": 752,
-        "maxTileBytes": 11554
-      },
-      "keywords": [
-        "stormont",
-        "constituency",
-        "1920",
-        "northern ireland",
-        "partition",
-        "1920 NI Parliament",
-        "Devolved Constituencies",
-        "Elections and Government",
-        "maplibre",
-        "vector tiles"
-      ],
-      "detailUrl": "/render/metadata/layer-details-test2/stormont-1920-v2-vector.json"
-    },
-    {
       "id": "stormont-1920-vector",
       "sourceMapId": "stormont-1920",
       "name": "1920 NI Parliament",
@@ -102660,19 +102439,19 @@
           -8.177491
         ],
         [
-          55.252147,
+          55.312984,
           -5.432773
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "stormont_1920",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles",
       "tiles": "/render/tiles/generated/stormont-1920/{z}/{x}/{y}.pbf",
       "tilesFallback": "/render/tiles/generated/stormont-1920/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/stormont-1920-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles"
       },
       "metadataUrl": "/render/tiles/generated/stormont-1920/metadata.json",
       "style": {
@@ -102699,10 +102478,13 @@
       },
       "promoteId": "id",
       "idProperty": "id",
-      "sourceFile": "render/source-cache/vector-intake/stormont-1920.fgb",
+      "featureIdRedirects": {
+        "6-antrim": "2100"
+      },
+      "sourceFile": "render/source-cache/vector-intake/stormont-1920-pc1920v2-2026-12-22.fgb",
       "sourceDatasetLayer": "stormont-1920",
       "featureIndexUrl": "/render/metadata/feature-indexes/stormont-1920-vector.json",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-vector.labels.geojson",
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-vector-pc1920v2-2026-12-22.labels.geojson",
       "numericProperties": [
         "id",
         "minElev_m",
@@ -102727,10 +102509,10 @@
       ],
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/stormont-1920.fgb",
-        "bytes": 953435,
-        "files": 749,
-        "pbfFiles": 748,
+        "sourceFile": "render/source-cache/vector-intake/stormont-1920-pc1920v2-2026-12-22.fgb",
+        "bytes": 983539,
+        "files": 753,
+        "pbfFiles": 752,
         "maxTileBytes": 11551
       },
       "keywords": [
@@ -146825,5 +146607,5 @@
   "publicMapCount": 941,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1362
+  "detailLayerCount": 1360
 }
