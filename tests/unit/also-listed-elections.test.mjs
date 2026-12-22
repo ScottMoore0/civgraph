@@ -22,15 +22,28 @@ test('every election the registry also lists is one the elections index holds, u
   const keys = new Set(index.bodies.flatMap((/** @type {{ slug: string, dates: { date: string }[] }} */ b) => b.dates.map((d) => `${b.slug}__${d.date}`)));
   const listed = registry.groups.alsoListed || [];
   assert.ok(listed.some((entry) => entry.election === KEY_1918 && entry.body === COMMONS));
-  for (const entry of listed) assert.ok(keys.has(entry.election), entry.election);
+  // A year of council rounds is one entry of the catalogue, made of the councils' own rounds, so the
+  // catalogue holds it, not the index (filedUnder: packages/map/src/ni-local-groups.mjs).
+  const catalogue = JSON.parse(readFileSync(path.join(REPO_ROOT, 'data/catalogue/catalogue.json'), 'utf8'));
+  /** @type {Map<string, string>} */
+  const filed = new Map(catalogue.elections.map((/** @type {{ key: string, bodySlug: string }} */ e) => [e.key, e.bodySlug]));
+  for (const entry of listed) {
+    if (entry.filedUnder) assert.equal(filed.get(entry.election), entry.filedUnder, entry.election);
+    else assert.ok(keys.has(entry.election), entry.election);
+  }
 });
 
 test('checkElectionBodies rejects an election listed under its own body, a shelfless body, or twice', () => {
-  /** @param {{ election: string, body: string, why: string }[]} alsoListed */
+  /** @param {{ election: string, body: string, why: string, filedUnder?: string }[]} alsoListed */
   const errorsWith = (alsoListed) => checkElectionBodies({ ...registry, groups: { ...registry.groups, alsoListed } });
   const why = 'test';
   assert.deepEqual(errorsWith([{ election: KEY_1918, body: COMMONS, why }]), []);
   assert.match(errorsWith([{ election: KEY_1918, body: 'dail-eireann', why }]).join('\n'), /filed under dail-eireann already/);
+  // A year of council rounds says the body it is filed under; that body has a shelf, and is not the second one.
+  const y1920 = { election: 'ireland-local__1920', filedUnder: 'irish-local-elections', body: 'ireland-local', why };
+  assert.deepEqual(errorsWith([y1920]), []);
+  assert.match(errorsWith([{ ...y1920, body: 'irish-local-elections' }]).join('\n'), /filed under irish-local-elections already/);
+  assert.match(errorsWith([{ ...y1920, filedUnder: 'no-such-body' }]).join('\n'), /no-such-body, which files ireland-local__1920, is on no catalogue shelf/);
   assert.match(errorsWith([{ election: KEY_1918, body: 'no-such-body', why }]).join('\n'), /no-such-body \(for dail-eireann__1918-12-14\) is on no catalogue shelf/);
   assert.match(errorsWith([{ election: KEY_1918, body: COMMONS, why }, { election: KEY_1918, body: COMMONS, why }]).join('\n'), /twice/);
 });
@@ -74,6 +87,11 @@ test('the catalogue lists the 1918 election on the Dáil and Westminster shelves
   assert.deepEqual(shelves.dail, ['dail-eireann__1921-05-24', KEY_1918]);
   // Newest first, as on its own shelf: the cross-listed election falls in date order.
   assert.deepEqual(shelves.westminster, ['house-of-commons-of-the-united-kingdom__1922-11-15', KEY_1918, 'house-of-commons-of-the-united-kingdom__1910-12-03']);
+});
+
+test('the 1920 council elections are on the Irish local shelf and the pre-partition one', () => {
+  const e1920 = /** @type {import('@civgraph/map/catalogue/catalogue-types.d.ts').CatalogueRowElection} */ (/** @type {unknown} */ ({ key: 'ireland-local__1920', bodySlug: 'irish-local-elections', date: '1920', title: '1920 Irish local elections' }));
+  assert.deepEqual(shelvesOf([e1920]).map(({ g }) => g.id), ['irish-local', 'pre-partition-local']);
 });
 
 test('the Elections app lists the 1918 election on the House of Commons page too, and counts it there', () => {

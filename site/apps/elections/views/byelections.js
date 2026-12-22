@@ -9,6 +9,7 @@ import { TEXT, fill } from '../lib/bodies-text.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct, personUrl } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
 import { byElectionsTable, downloadText } from '../lib/tables.js';
+import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
 
 const BASE = '/elections/byelections/';
 
@@ -104,7 +105,7 @@ export async function render(root, route, ctx) {
     filtered = sortRows(filterRows(table.rows, state), state);
     const c = summarise(filtered);
     const parts = [
-      fill(c.byElections === 1 ? TEXT.beSummaryOne : TEXT.beSummary, { n: fmtInt(c.byElections), m: fmtInt(c.changed) }),
+      fill(state.body ? spellByeElection(c.byElections === 1 ? TEXT.beSummaryOne : TEXT.beSummary, state.body) : c.byElections === 1 ? TEXT.beSummaryOne : TEXT.beSummary, { n: fmtInt(c.byElections), m: fmtInt(c.changed) }),
       fill(TEXT.beHeld, { n: fmtInt(c.held) }),
       c.unknown ? fill(TEXT.beUnknown, { n: fmtInt(c.unknown) }) : '',
       c.coOptions ? fill(c.coOptions === 1 ? TEXT.beCoOptionOne : TEXT.beCoOption, { n: fmtInt(c.coOptions) }) : '',

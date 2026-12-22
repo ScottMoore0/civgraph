@@ -14,6 +14,7 @@
  */
 import { escapeHtml } from '../../../core/src/html.js';
 import { siteNumber } from '../../../core/src/format.js';
+import { NO_VOTE_LEAD_TEXT } from '../../../core/src/vote-lead.mjs';
 
 /** A party as a card shows it: short label, full name, map colour. @typedef {{ label: string, name: string, colour: string }} CardParty */
 /** @typedef {(party: string) => CardParty} DescribeParty */
@@ -28,6 +29,7 @@ import { siteNumber } from '../../../core/src/format.js';
  * @property {{ votes: number, pct: number | null } | null} majority first past the post
  * @property {number | null} quota STV
  * @property {Array<{ party: CardParty, pct: number }>} shares the largest first-preference shares
+ * @property {{ parties: CardParty[], text: string } | null} [mostVotes] the party with the most votes (parties, on a tie), or why there is none: on a map coloured by it
  */
 /**
  * The seat-dot card.
@@ -67,11 +69,12 @@ const pct = (value) => `${siteNumber(value, { maximumFractionDigits: 1, minimumF
 /**
  * The constituency card's model.
  * @param {CardResult} result
- * @param {{ describe: DescribeParty, stv: boolean, winners?: ReadonlyArray<CardCandidate>, maxShares?: number }} options
+ * @param {{ describe: DescribeParty, stv: boolean, winners?: ReadonlyArray<CardCandidate>, maxShares?: number, lead?: import('../../../core/src/vote-lead.mjs').VoteLead | null }} options
  *   `winners`: the seats as the map's seat dots show them (seatCandidatesForResult), else the elected candidates
+ *   `lead`: the vote lead (core vote-lead.mjs) where the map is coloured by it
  * @returns {ConstituencyCard}
  */
-export function constituencyCardModel(result, { describe, stv, winners, maxShares = 4 }) {
+export function constituencyCardModel(result, { describe, stv, winners, maxShares = 4, lead = null }) {
   const candidates = result.candidates || [];
   const elected = (winners && winners.length ? winners : candidates.filter((c) => c.elected))
     .filter((c) => c.name || c.party);
@@ -99,7 +102,8 @@ export function constituencyCardModel(result, { describe, stv, winners, maxShare
     turnout: num(result.turnoutPct),
     majority: !stv && num(result.majority) !== null ? { votes: /** @type {number} */ (num(result.majority)), pct: num(result.majorityPct) } : null,
     quota: stv ? num(result.quota) : null,
-    shares
+    shares,
+    mostVotes: lead ? { parties: lead.parties.map(describe), text: lead.kind === 'one' || lead.kind === 'tie' ? '' : NO_VOTE_LEAD_TEXT[lead.kind] } : null
   };
 }
 
@@ -152,6 +156,7 @@ function partyName(party) {
 export function constituencyCardHtml(card) {
   /** @type {string[]} */
   const facts = [];
+  if (card.mostVotes) facts.push(`<div><dt>Most votes</dt><dd>${card.mostVotes.parties.map(partyName).join(', ') || esc(card.mostVotes.text)}</dd></div>`);
   if (card.turnout !== null) facts.push(`<div><dt>Turnout</dt><dd>${pct(card.turnout)}</dd></div>`);
   if (card.majority) facts.push(`<div><dt>Majority</dt><dd>${siteNumber(card.majority.votes)}${card.majority.pct !== null ? ` (${pct(card.majority.pct)})` : ''}</dd></div>`);
   if (card.quota !== null) facts.push(`<div><dt>Quota</dt><dd>${siteNumber(card.quota)}</dd></div>`);

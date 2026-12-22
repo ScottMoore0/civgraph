@@ -8,6 +8,7 @@ import path from 'node:path';
 import { parseCsv, statisticUnit } from '@civgraph/map/census-overlay.mjs';
 import { statisticRanks } from '@civgraph/map/statistic-ranks.mjs';
 import { REPO_PATHS, REPO_ROOT } from '@civgraph/config/node';
+import { topicsOf } from '../helpers/statistic-topics.mjs';
 
 const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
 const entries = JSON.parse(read('data/database/data-entries/one-room-dwellings.json')).dataEntries;
@@ -78,7 +79,7 @@ test('1911: the homes of CNA06 are the one-room tenements of HCA13, county by co
   assert.equal(once.size, 26);
   for (const [county, count] of once) assert.equal(homes.get(county), count, county);
   const catalogue = JSON.parse(read('data/catalogue/catalogue.json'));
-  const row = catalogue.series.find((s) => s.id === 'census-statistics-one-room-homes');
+  const row = topicsOf(catalogue).find((t) => t.id === 'census-statistics-one-room-homes');
   assert.deepEqual(row.measures, ['People living in one-room homes', 'One room dwellings in permanent private households']);
   assert.deepEqual(row.members.filter((m) => m.measure === 0).map((m) => m.id), ['ireland-1911-one-room-homes-ded']);
   assert.equal(row.members.filter((m) => m.measure === 1).length, entries.length);

@@ -51,7 +51,7 @@ export const METHODS = Object.freeze([
     link: 'How change is worked out',
     paragraphs: [
       "The seat change (±) is a party's seats at this election minus its seats at the body's previous general election. The share change (± pts) is the difference between its two vote shares, in percentage points. A vote change is given only when both elections have recorded votes.",
-      'Change is shown between general elections only: a by-election is not compared, since the election before it filled every seat. Parties are matched by their names as the party table gives them (see party labels); a party that won seats last time and did not stand this time is listed with its losses.',
+      'Change is shown between general elections only: a bye-election is not compared, since the election before it filled every seat. Parties are matched by their names as the party table gives them (see party labels); a party that won seats last time and did not stand this time is listed with its losses.',
       'Compare sets any two elections side by side the same way. Between two bodies, parties are matched by their labels only. Contest by contest, contests are matched by name, and a contest is marked changed when its winning party differs, or, where it elects several members, the party with most seats.',
     ],
   },
@@ -97,7 +97,7 @@ export const METHODS = Object.freeze([
     title: 'Incumbency',
     link: 'How incumbency is worked out',
     paragraphs: [
-      "Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a by-election since. Someone elected then who left the body before this election still counts.",
+      "Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a bye-election since. Someone elected then who left the body before this election still counts.",
       'Incumbency is unknown for a candidacy with no person link, and for every candidacy at the first election of a body that Civgraph holds.',
     ],
   },

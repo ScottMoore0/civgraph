@@ -1,18 +1,37 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T09:40:16.176Z",
+  "generatedAt": "2026-12-21T01:13:53.453Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 978,
-    "ok": 978,
+    "assets": 979,
+    "ok": 979,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "eds-munster-1955-vector"
+      "community-scale-flood-model-nodes-current-scenario-vector",
+      "dcc-dcc-public-bin-locations-vector",
+      "dcc-enterprise-centres-vector",
+      "dfi-pedestrian-crossings-vector",
+      "glpr-2021-12-vector",
+      "historic-ringfort-cashel-vector",
+      "oda-map-00115-planning-application-boundaries-roscommon-vector",
+      "oda-map-00152-galway-county-council-polling-stations-vector",
+      "oda-map-00205-4dublin-pipeline-all-vector",
+      "oda-map-00224-gzt-current-plan-vector",
+      "oda-map-00300-planning-application-points-roscommon-vector",
+      "oda-map-00302-planning-register-vector",
+      "translink-rail-stations-vector",
+      "wq-rwq-biochemical-oxygen-demand-vector",
+      "wq-rwq-dissolved-iron-vector",
+      "wq-rwq-dissolved-oxygen-vector",
+      "wq-rwq-nitrate-vector",
+      "wq-rwq-nitrite-vector",
+      "wq-rwq-ph-vector",
+      "wq-rwq-suspended-solids-vector"
     ],
-    "checked": 1
+    "checked": 20
   },
   "results": [
     {
@@ -507,16 +526,17 @@
     },
     {
       "layerId": "community-scale-flood-model-nodes-current-scenario-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/community-scale-flood-model-nodes-current-scenario-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/community-scale-flood-model-nodes-current-scenario-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/21799115",
+      "contentRange": "bytes 0-15/21842468",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:50.116Z"
     },
     {
       "layerId": "corine-land-cover-2018-vector",
@@ -1003,16 +1023,17 @@
     },
     {
       "layerId": "dcc-dcc-public-bin-locations-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-dcc-public-bin-locations-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-dcc-public-bin-locations-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1328561",
+      "contentRange": "bytes 0-15/1331246",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:50.463Z"
     },
     {
       "layerId": "dcc-dcc-public-cycle-parking-stands-vector",
@@ -1173,16 +1194,17 @@
     },
     {
       "layerId": "dcc-enterprise-centres-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-enterprise-centres-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dcc-enterprise-centres-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/82940",
+      "contentRange": "bytes 0-15/127296",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:50.674Z"
     },
     {
       "layerId": "dcc-fire-stations-vector",
@@ -1750,16 +1772,17 @@
     },
     {
       "layerId": "dfi-pedestrian-crossings-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dfi-pedestrian-crossings-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/dfi-pedestrian-crossings-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/743996",
+      "contentRange": "bytes 0-15/741271",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:50.786Z"
     },
     {
       "layerId": "dfi-pothole-enquiries-2014-vector",
@@ -5276,16 +5299,17 @@
     },
     {
       "layerId": "historic-ringfort-cashel-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/historic-ringfort-cashel-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/historic-ringfort-cashel-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3725689",
+      "contentRange": "bytes 0-15/2562338",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:50.936Z"
     },
     {
       "layerId": "historic-ringfort-rath-vector",
@@ -6332,16 +6356,17 @@
     },
     {
       "layerId": "oda-map-00115-planning-application-boundaries-roscommon-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00115-planning-application-boundaries-roscommon-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00115-planning-application-boundaries-roscommon-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/8107523",
+      "contentRange": "bytes 0-15/10631145",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.098Z"
     },
     {
       "layerId": "oda-map-00118-planning-exemptions-local-authorities-vector",
@@ -6436,16 +6461,17 @@
     },
     {
       "layerId": "oda-map-00152-galway-county-council-polling-stations-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00152-galway-county-council-polling-stations-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00152-galway-county-council-polling-stations-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/416079",
+      "contentRange": "bytes 0-15/403282",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.401Z"
     },
     {
       "layerId": "oda-map-00153-local-election-areas-vector",
@@ -6540,16 +6566,17 @@
     },
     {
       "layerId": "oda-map-00205-4dublin-pipeline-all-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00205-4dublin-pipeline-all-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00205-4dublin-pipeline-all-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7966599",
+      "contentRange": "bytes 0-15/9557427",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.565Z"
     },
     {
       "layerId": "oda-map-00221-eia-location-point-vector",
@@ -6566,42 +6593,45 @@
     },
     {
       "layerId": "oda-map-00224-gzt-current-plan-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00224-gzt-current-plan-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00224-gzt-current-plan-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/32179493",
+      "contentRange": "bytes 0-15/41757748",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.686Z"
     },
     {
       "layerId": "oda-map-00300-planning-application-points-roscommon-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00300-planning-application-points-roscommon-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00300-planning-application-points-roscommon-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/12057380",
+      "contentRange": "bytes 0-15/20000098",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.824Z"
     },
     {
       "layerId": "oda-map-00302-planning-register-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/7953434",
+      "contentRange": "bytes 0-15/16830924",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:51.949Z"
     },
     {
       "layerId": "oda-map-00303-westmeath-planning-applications-vector",
@@ -10046,16 +10076,17 @@
     },
     {
       "layerId": "translink-rail-stations-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-rail-stations-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-rail-stations-vector-2026-12-21.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/55882",
+      "contentRange": "bytes 0-15/40851",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.049Z"
     },
     {
       "layerId": "translink-ulsterbus-goldliner-routes-vector",
@@ -10488,16 +10519,17 @@
     },
     {
       "layerId": "wq-rwq-biochemical-oxygen-demand-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-biochemical-oxygen-demand-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-biochemical-oxygen-demand-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/353346",
+      "contentRange": "bytes 0-15/585842",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.201Z"
     },
     {
       "layerId": "wq-rwq-conductivity-vector",
@@ -10527,29 +10559,31 @@
     },
     {
       "layerId": "wq-rwq-dissolved-iron-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-dissolved-iron-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-dissolved-iron-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/435638",
+      "contentRange": "bytes 0-15/655208",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.340Z"
     },
     {
       "layerId": "wq-rwq-dissolved-oxygen-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-dissolved-oxygen-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-dissolved-oxygen-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/370854",
+      "contentRange": "bytes 0-15/601369",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.468Z"
     },
     {
       "layerId": "wq-rwq-dissolved-zinc-vector",
@@ -10566,42 +10600,45 @@
     },
     {
       "layerId": "wq-rwq-nitrate-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-nitrate-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-nitrate-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/396026",
+      "contentRange": "bytes 0-15/634267",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.743Z"
     },
     {
       "layerId": "wq-rwq-nitrite-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-nitrite-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-nitrite-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/338723",
+      "contentRange": "bytes 0-15/583822",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.883Z"
     },
     {
       "layerId": "wq-rwq-ph-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-ph-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-ph-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/341907",
+      "contentRange": "bytes 0-15/558958",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:52.997Z"
     },
     {
       "layerId": "wq-rwq-soluble-phosphorus-vector",
@@ -10618,16 +10655,17 @@
     },
     {
       "layerId": "wq-rwq-suspended-solids-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-suspended-solids-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/wq-rwq-suspended-solids-vector-2026-12-20.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/319288",
+      "contentRange": "bytes 0-15/525244",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:53.134Z"
     },
     {
       "layerId": "wq-surface-dwpa-vector",
@@ -12905,6 +12943,20 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-10T00:24:13.666Z"
+    },
+    {
+      "layerId": "glpr-2021-12-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/glpr-2021-12-vector-2026-12-20.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/1342268",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-21T01:13:53.257Z"
     }
   ]
 }

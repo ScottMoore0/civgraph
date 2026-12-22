@@ -1,34 +1,40 @@
 /**
- * The statistics in the catalogue's arrangement: one card (a row of the catalogue) a subject, with
- * its places, years and area types inside.
+ * The statistics in the catalogue's arrangement: one row a series (Population, Housing ...), as
+ * Counties is one row, with its topics, their measures, places, years and area types inside (Phelim
+ * Birch, 21 Dec 2026).
  *
- * The subject "census-statistics" of catalogue.source.json holds what is curated: its `cards` (a
- * topic, its name, the topics of other censuses `with` it, the everyday `words` a reader may search
- * for), its `areas` (each area type's plain and official names, largest areas first), its
+ * The subject "census-statistics" of catalogue.source.json holds what is curated: its `cards` (an
+ * entries' topic, its name, the topics of other censuses `with` it, the everyday `words` a reader may
+ * search for), its `areas` (each area type's plain and official names, largest areas first), its
  * `categories` (Census, Other) and its `themes`: the series of each category, each with its
- * `statistics` in order (Phelim Birch's arrangement of 13 and 14 Dec 2026). A statistic names the
- * rows it holds; two or more rows make one row, each of them a measure chosen in the strip, and
- * their old ids redirect to it. A statistic no row lists joins its topic's card, or starts one named
- * after the topic, under the series whose `themes` hold its entry's theme. A topic's change maps,
- * and the same question put to other ages or worded anew, share its card. So a new year or area
- * needs only its entry in data/database/data-entries/.
+ * `statistics` in order (Phelim Birch's arrangement of 13, 14 and 21 Dec 2026). It is read in two steps:
+ *   1. withTopics: one card a topic. A statistic names the cards it holds; two or more make one topic,
+ *      each of them a measure of it, and their old ids redirect to it. An entry no card lists joins its
+ *      own topic's card, or starts one named after it, under the series whose `themes` hold its theme.
+ *      Its change maps, and the same question put to other ages or worded anew, share its card. So a
+ *      new year or area needs only its entry in data/database/data-entries/.
+ *   2. withSeriesRows: the topics of a series become one row (`topics`), whose id is
+ *      statistics-<series id>, and each topic's id redirects to it. A series of one topic keeps that
+ *      topic's id. A row of maps (Road Traffic Collisions) stays the row it is.
  *
  * Shared by build-catalogue.mjs and scripts/check/rules/catalogue.mjs. Pure, but for the jurisdictions
  * registry it reads once.
  */
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { countSourceTables } from './source-tables.mjs';
 
 export const STATISTICS_SUBJECT = 'census-statistics';
 
-/** @typedef {{ id: string, hidden?: boolean, topic: string, topicLabel: string, theme: string, year?: number, period?: string, areaType: string, jurisdiction: string, estimate?: boolean }} Statistic */
+/** @typedef {{ id: string, hidden?: boolean, table?: string, source?: { title?: string }, topic: string, topicLabel: string, theme: string, year?: number, period?: string, areaType: string, jurisdiction: string, estimate?: boolean }} Statistic */
 /** Where a statistic sits among its card's choices. @typedef {import('@civgraph/map/views/statistic-choices.mjs').StatisticAt} StatisticAt */
-/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number> }} Row */
+/** @typedef {{ id: string, name: string, subject: string, scope?: string, scopes?: string[], arrangement: string, members: string[], toBeAdded?: string[], labels?: Record<string, string>, moreYears?: Record<string, number[]>, aliases?: string[], at?: Record<string, StatisticAt>, pick?: string, measure?: Record<string, number>, measures?: string[], formerly?: Record<string, number>, topics?: Topic[] }} Row */
+/** A topic of a series' row: its measures start at `from` in the row's. @typedef {{ id: string, name: string, from: number, scope: string, aliases?: string[], pick?: string }} Topic */
 /** One statistic of a series: the rows it holds, in order; an id of its own where it holds two or more. @typedef {{ id?: string, name: string, rows: string[] }} StatisticPlan */
 /** A heading (a series of a category): the themes (of the entries) whose unplaced rows fall under it, and its statistics in order. @typedef {{ id: string, name: string, category?: string, themes: string[], statistics?: StatisticPlan[] }} Theme */
 /** @typedef {{ id: string, name: string }} Category */
 /** @typedef {{ topic: string, name?: string, with?: string[], words?: string[], pick?: string }} Card */
 /** @typedef {{ type: string, name: string, official: string, size: number }} Area */
-/** @typedef {{ id: string, series?: string[], themes?: Theme[], categories?: Category[], cards?: Card[], areas?: Area[] }} Subject */
+/** @typedef {{ id: string, series?: string[], themes?: Theme[], categories?: (Category & { series?: string[] })[], cards?: Card[], areas?: Area[], tables?: number }} Subject */
 
 /** The places, in the order the card lists them, with their names (data/registries/jurisdictions.json). */
 const { jurisdictions } = loadRegistry('jurisdictions');
@@ -88,14 +94,99 @@ function labelOf(e, area, country) {
   return `${country ? `${SHORT.get(e.jurisdiction)} ` : ''}${change}${when(e)}${e.estimate ? ' (estimate)' : ''}, by ${area.charAt(0).toLowerCase()}${area.slice(1)}`;
 }
 
+/** @typedef {{ subjects: Subject[], series: Row[], hidden?: { id: string }[], seriesRedirects?: Record<string, string>, statisticProblems?: string[], statisticsUnplanned?: string[] }} Arrangement */
+
 /**
- * The arrangement with every statistic on a card, and every card under a heading.
- * @template {{ subjects: Subject[], series: Row[], hidden?: { id: string }[], seriesRedirects?: Record<string, string>, statisticProblems?: string[], statisticsUnplanned?: string[] }} S
+ * The arrangement with every statistic in its series' row, and the count of the tables they come from.
+ * @template {Arrangement} S
  * @param {S} source
  * @param {Statistic[]} entries
  * @returns {S}
  */
 export function withStatistics(source, entries) {
+  const out = withSeriesRows(withTopics(source, entries));
+  const shown = new Set(out.series.filter((s) => s.topics).flatMap((s) => s.members));
+  const { count, problems } = countSourceTables(entries.filter((e) => shown.has(e.id)));
+  return {
+    ...out,
+    subjects: out.subjects.map((sub) => (sub.id === STATISTICS_SUBJECT && count ? { ...sub, tables: count } : sub)),
+    ...(problems.length ? { statisticProblems: [...(out.statisticProblems || []), ...problems] } : {}),
+  };
+}
+
+/**
+ * Each series' topics as one row: its measures are the topics' one after the other, and `formerly`
+ * gives the measure each old measure row's links open on. The categories list their rows.
+ * @template {Arrangement} S
+ * @param {S} source  withTopics' arrangement
+ * @returns {S}
+ */
+export function withSeriesRows(source) {
+  const subject = source.subjects.find((sub) => sub.id === STATISTICS_SUBJECT);
+  if (!subject?.themes) return source;
+  const byId = new Map(source.series.map((s) => [s.id, s]));
+  /** @type {Map<string, Row>} a topic's id -> its series' row */
+  const into = new Map();
+  /** @type {Record<string, string>} */
+  const redirects = {};
+  /** @type {Record<string, string[]>} */
+  const listed = {};
+  for (const theme of /** @type {(Theme & { series: string[] })[]} */ (subject.themes)) {
+    const own = /** @type {Row[]} */ (theme.series.map((id) => byId.get(id)).filter(Boolean));
+    const topics = own.filter((r) => r.at);
+    const [first] = topics;
+    if (first) {
+      const id = topics.length > 1 ? `statistics-${theme.id}` : first.id;
+      const row = seriesRow(id, theme.name, topics);
+      for (const t of topics) {
+        into.set(t.id, row);
+        if (t.id !== id) redirects[t.id] = id;
+      }
+    }
+    (listed[theme.category || ''] ||= []).push(...new Set(own.map((r) => (into.get(r.id) || r).id)));
+  }
+  const { themes: _themes, ...rest } = subject;
+  const categories = [...(subject.categories || []), ...(listed[''] ? [{ id: '', name: '' }] : [])].map((c) => ({ ...c, series: listed[c.id] || [] })).filter((c) => c.series.length);
+  return {
+    ...source,
+    series: [...new Set(source.series.map((s) => into.get(s.id) || s))],
+    subjects: source.subjects.map((sub) => (sub === subject ? { ...rest, series: categories.flatMap((c) => c.series), categories } : sub)),
+    ...(Object.keys(redirects).length ? { seriesRedirects: { ...source.seriesRedirects, ...redirects } } : {}),
+  };
+}
+
+/** One row of several topics. @param {string} id @param {string} name @param {Row[]} parts its topics' cards @returns {Row} */
+function seriesRow(id, name, parts) {
+  /** @type {Row & { labels: Record<string, string>, at: Record<string, StatisticAt>, measure: Record<string, number>, measures: string[], formerly: Record<string, number>, topics: Topic[] }} */
+  const row = { id, name, subject: STATISTICS_SUBJECT, arrangement: 'set', members: [], labels: {}, at: {}, measure: {}, measures: [], formerly: {}, topics: [] };
+  const scopes = new Set(parts.flatMap((p) => p.scopes || [p.scope || '']));
+  row.scope = scopes.size > 1 ? 'Ireland' : [...scopes][0] || '';
+  if (scopes.size > 1) row.scopes = [...SCOPES.values()].filter((s) => scopes.has(s));
+  for (const part of parts) {
+    const from = row.measures.length;
+    row.topics.push({ id: part.id, name: part.name, from, scope: part.scope || '', ...(part.aliases?.length ? { aliases: part.aliases } : {}), ...(part.pick ? { pick: part.pick } : {}) });
+    row.measures.push(...(part.measures || [part.name]));
+    for (const [old, i] of Object.entries(part.formerly || {})) row.formerly[old] = from + i;
+    for (const m of part.members) {
+      row.members.push(m);
+      row.measure[m] = from + (part.measure?.[m] ?? 0);
+    }
+    Object.assign(row.at, part.at);
+    Object.assign(row.labels, part.labels);
+    if (part.moreYears) row.moreYears = { ...row.moreYears, ...part.moreYears };
+    if (part.toBeAdded?.length) row.toBeAdded = [...(row.toBeAdded || []), ...part.toBeAdded];
+  }
+  return row;
+}
+
+/**
+ * The arrangement with every statistic on its topic's card, and every card under its series.
+ * @template {Arrangement} S
+ * @param {S} source
+ * @param {Statistic[]} entries
+ * @returns {S}
+ */
+export function withTopics(source, entries) {
   const byId = new Map(entries.map((e) => [e.id, e]));
   const topics = new Set(entries.map((e) => e.topic));
   const off = new Set((source.hidden || []).map((h) => h.id));
@@ -222,7 +313,8 @@ export function withStatistics(source, entries) {
           row.measure[id] = i;
           const at = part.at?.[id];
           if (at) row.at[id] = at;
-          row.labels[id] = e ? `${label}, ${labelOf(e, areas.get(e.areaType)?.name || e.areaType, countries.length > 1)}` : `${label}, ${part.labels?.[id] || id}`;
+          // The map's title puts the measure before it (row-model.mjs mapTitle).
+          row.labels[id] = e ? labelOf(e, areas.get(e.areaType)?.name || e.areaType, countries.length > 1) : part.labels?.[id] || id;
         }
         if (part.moreYears) row.moreYears = { ...row.moreYears, ...part.moreYears };
         if (part.toBeAdded?.length) row.toBeAdded = [...(row.toBeAdded || []), ...part.toBeAdded];

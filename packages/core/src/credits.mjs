@@ -215,3 +215,17 @@ export function compactRowCreditLine(row, { name = (p) => p, people = [] } = {})
     .filter(Boolean);
   return [...new Set(lines)].join(' · ');
 }
+
+/**
+ * A row's credit as its collapsed row shows it: the curator's short credit where the row has one
+ * (catalogue.source.json `credit`: "Moore, XrysD, Matthews" on Rural and Urban Districts, the
+ * owner's decision of 21 Dec 2026 on Phelim Birch's question C-O19), else compactRowCreditLine.
+ * The opened row, the Details page and the citation keep the full credit (rowCreditLine).
+ * @param {{ credit?: string | undefined, provider?: readonly string[] | undefined, derivedFrom?: readonly string[] | undefined, credits?: readonly RowCreditGroup[] | undefined }} row
+ * @param {{ name?: (provider: string) => string | null | undefined, people?: readonly string[] }} [options]
+ * @returns {string}
+ */
+export function shortRowCredit(row, options = {}) {
+  const own = typeof row.credit === 'string' ? row.credit.trim() : '';
+  return own || compactRowCreditLine(row, options);
+}

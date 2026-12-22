@@ -14,13 +14,14 @@
   "providers": [
     {
       "id": "osni",
-      "name": "OSNI",
+      "name": "Land & Property Services (OSNI)",
       "jurisdiction": "NI",
       "parent": "lps",
       "aliases": [
+        "OSNI",
         "OSNI Open Data"
       ],
-      "note": "Ordnance Survey of Northern Ireland, the mapping brand within Land & Property Services."
+      "note": "Ordnance Survey of Northern Ireland, the mapping brand within Land & Property Services. One name for it on every OSNI map (owner's decision, 21 Dec 2026)."
     },
     {
       "id": "lps",
@@ -28,14 +29,6 @@
       "jurisdiction": "NI",
       "pendingReview": true,
       "note": "TIER B: appears both alone and as 'Land & Property Services (OSNI)'. Parent agency of OSNI. Decide whether to credit the agency, the brand, or both."
-    },
-    {
-      "id": "lps-osni",
-      "name": "Land & Property Services (OSNI)",
-      "jurisdiction": "NI",
-      "parent": "lps",
-      "pendingReview": true,
-      "note": "TIER B: the same body as 'osni' credited under its parent's name."
     },
     {
       "id": "nisra",

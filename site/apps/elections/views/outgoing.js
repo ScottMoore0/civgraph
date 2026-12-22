@@ -8,6 +8,7 @@ import { appUrl, esc, fmtDate, fmtInt } from '../lib/format.js';
 import { OUTGOING_TEXT as T, outgoingFor } from '../lib/outgoing.js';
 import { partyChip } from '../lib/party.js';
 import { personAppUrl } from '../lib/place-urls.js';
+import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
 import { sittingMembers } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 
 /**
@@ -32,7 +33,7 @@ function memberHtml(key, m) {
     : `<a href="${esc(appUrl.contest(key, at.slug))}">${esc(at.contest)}</a>`;
   const more = [
     at && at.contest !== m.contest ? fill(T.stoodIn, { seat: m.contest, contest: at.contest }) : '',
-    m.byElection ? fill(T.byElection, { date: fmtDate(m.byElection) }) : '',
+    m.byElection ? fill(spellByeElection(T.byElection, key), { date: fmtDate(m.byElection) }) : '',
     m.replacement ? T.replacement : '',
   ].filter(Boolean).join('; ');
   return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour)}, ${seat}${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
@@ -56,11 +57,11 @@ export async function mountOutgoing(root, detail, ctx) {
   // "Every sitting member stood" is said only where every seat is followed.
   const whole = !data.unknown.length && !data.unsure.length;
   const notes = [
-    T.meaning, ...what.notes,
+    T.meaning, ...what.notes.map((note) => spellByeElection(note, detail.key)),
     data.unknown.length ? fill(T.unknown, { names: data.unknown.map((u) => u.contest).join(', ') }) : '',
     data.unsure.length ? fill(T.unsure, { names: data.unsure.join(', ') }) : '',
   ].filter(Boolean);
-  body.innerHTML = `<p class="el-muted">${esc(fill(data.membershipOn ? T.leadOfficial : T.lead, { date: fmtDate(String(data.previous || '').split('__')[1]), on: fmtDate(data.membershipOn || '') }))}</p>`
+  body.innerHTML = `<p class="el-muted">${esc(fill(spellByeElection(data.membershipOn ? T.leadOfficial : T.lead, detail.key), { date: fmtDate(String(data.previous || '').split('__')[1]), on: fmtDate(data.membershipOn || '') }))}</p>`
     + list('lost', T.lost, whole ? T.lostNone : '', data.lost) + list('not-standing', T.notStanding, whole ? T.notStandingNone : '', data.notStanding)
     + notes.map((n) => `<p class="el-muted">${esc(n)}</p>`).join('');
 }

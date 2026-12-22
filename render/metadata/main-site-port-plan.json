@@ -17418,6 +17418,104 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "nuts-2-2024-2027",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 2024-27 Level 2",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "2024",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-2-2024-2027-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6909319
+        ],
+        [
+          55.4469232,
+          -5.9962778
+        ]
+      ],
+      "style": {
+        "color": "#8E6C00",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS2_Ireland_2024-2027.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-3-2024-2027",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 2024-27 Level 3",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "2024",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-3-2024-2027-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198973,
+          -10.6909319
+        ],
+        [
+          55.4469232,
+          -5.9962778
+        ]
+      ],
+      "style": {
+        "color": "#A38841",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS3_Ireland_2024-2027.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "nuts-1-2003-2021",
       "cloneOf": null,
       "parentId": null,
@@ -17508,6 +17606,104 @@
         {
           "kind": "fgb",
           "file": "https://data.civgraph.net/data/maps/census-areas/NUTS1_Ireland_1999.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-2-1999",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1999 Level 2",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1999",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-2-1999-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#8E6C00",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS2_Ireland_1999.fgb"
+        }
+      ],
+      "references": [],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "nuts-3-1999",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "NUTS 1999 Level 3",
+      "category": "Census Statistical Areas",
+      "categoryId": "census",
+      "group": "Public Services",
+      "date": "1999",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Phelim Birch"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Phelim Birch"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "nuts-3-1999-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6628504
+        ],
+        [
+          55.4465759,
+          -5.4327894
+        ]
+      ],
+      "style": {
+        "color": "#A38841",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/census-areas/NUTS3_Ireland_1999.fgb"
         }
       ],
       "references": [],
@@ -18803,7 +18999,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/MunsterElectoralDivisions1911.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/MunsterElectoralDivisions1911_2026-12-21.fgb"
         }
       ],
       "references": [
@@ -23197,7 +23393,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs_2026-12-21.fgb"
         }
       ],
       "references": [],
@@ -26085,7 +26281,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs_2026-12-21.fgb"
         }
       ],
       "references": [],
@@ -43057,7 +43253,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/MunsterElectoralDivisions1911.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/MunsterElectoralDivisions1911_2026-12-21.fgb"
         }
       ],
       "references": [],
@@ -43288,7 +43484,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs.fgb"
+          "file": "https://data.civgraph.net/data/maps/electoral-divisions/Munster1926EDs_2026-12-21.fgb"
         }
       ],
       "references": [],
@@ -56612,6 +56808,64 @@
         {
           "kind": "geojson",
           "file": "https://data.civgraph.net/data/maps/land-property/glpr-2021-08.geojson"
+        }
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Government Land and Property Register",
+          "url": "https://admin.opendatani.gov.uk/dataset/government-land-and-property-assets"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
+      "sourceMapId": "glpr-2021-12",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "December 2021",
+      "category": "Government Land and Property Register",
+      "categoryId": "land-property",
+      "group": "Public Services",
+      "date": "2021-12",
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Land & Property Services"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Land & Property Services"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "glpr-2021-12-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.0601271,
+          -8.095533
+        ],
+        [
+          55.2047499,
+          -5.6583988
+        ]
+      ],
+      "style": {
+        "color": "#7B68EE",
+        "fillColor": null,
+        "fillOpacity": 0.4,
+        "weight": 1
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/land-property/glpr-2021-12.fgb"
+        },
+        {
+          "kind": "geojson",
+          "file": "https://data.civgraph.net/data/maps/land-property/glpr-2021-12.geojson"
         }
       ],
       "references": [
@@ -73521,7 +73775,7 @@
       "sourceMapId": "electoral-divisions-fcc2",
       "cloneOf": null,
       "parentId": null,
-      "name": "Electoral Divisions — Fingal",
+      "name": "Electoral Divisions — County Dublin",
       "category": "Electoral Divisions",
       "categoryId": "electoral-divisions",
       "group": "Built Environment",
@@ -89591,7 +89845,7 @@
       "sourceFiles": [
         {
           "kind": "fgb",
-          "file": "https://data.civgraph.net/data/maps/health/Dispensary_Districts_1926.fgb"
+          "file": "https://data.civgraph.net/data/maps/health/Dispensary_Districts_1926_2026-12-21.fgb"
         }
       ],
       "references": [

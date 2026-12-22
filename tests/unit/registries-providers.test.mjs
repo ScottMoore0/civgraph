@@ -36,8 +36,8 @@ test('distinct bodies stay apart; only spellings of one body are merged', () => 
   const { idOf } = PROVIDERS;
   assert.equal(idOf.get('LPS'), idOf.get('Land & Property Services'));
   assert.equal(idOf.get('DfI Roads'), idOf.get('Department for Infrastructure - Roads'));
-  for (const [a, b] of [['OSNI', 'Land & Property Services (OSNI)'], ['Land & Property Services', 'Land & Property Services (OSNI)'], ['Database of British and Irish Hills', 'Hill Bagging'],
-    ['Copernicus', 'Copernicus DEM'], ['GSNI', 'Tellus'], ['Department for Communities', 'Department for Communities - Historic Environment Division'], ['Ordnance Survey', 'OSNI']]) {
+  for (const [a, b] of [['Land & Property Services', 'Land & Property Services (OSNI)'], ['Database of British and Irish Hills', 'Hill Bagging'],
+    ['Copernicus', 'Copernicus DEM'], ['GSNI', 'Tellus'], ['Department for Communities', 'Department for Communities - Historic Environment Division'], ['Ordnance Survey', 'Land & Property Services (OSNI)']]) {
     assert.notEqual(idOf.get(a), idOf.get(b), `${a} / ${b}`);
   }
 });
@@ -45,7 +45,7 @@ test('distinct bodies stay apart; only spellings of one body are merged', () => 
 test('the registry refuses an id given twice and a string naming two entries', () => {
   const twice = { ...registry, providers: [...registry.providers, { ...registry.providers[0], name: 'Something else' }] };
   assert.ok(registryErrors('providers', twice).some((e) => /given twice/.test(e)));
-  const clash = { ...registry, providers: [...registry.providers, { id: 'clash', name: 'OSNI', full: 'x', short: 'x' }] };
+  const clash = { ...registry, providers: [...registry.providers, { id: 'clash', name: 'Land & Property Services (OSNI)', full: 'x', short: 'x' }] };
   assert.ok(registryErrors('providers', clash).some((e) => /names both/.test(e)));
 });
 
@@ -83,7 +83,7 @@ test("jurisdiction chips follow the attribution registry: NI and IE bodies carry
     assert.ok(/Northern Ireland/.test(p.full) && !/Northern Ireland/.test(p.filterName), `${p.id}: ${p.filterName}`);
   }
   const { byId } = PROVIDERS;
-  assert.deepEqual(byId.get('osni'), { id: 'osni', full: 'Ordnance Survey of Northern Ireland', short: 'OSNI', jurisdiction: 'NI', listed: 'Ordnance Survey' });
+  assert.deepEqual(byId.get('osni'), { id: 'osni', full: 'Land & Property Services (OSNI)', short: 'LPS (OSNI)', jurisdiction: 'NI', listed: 'Land & Property Services (OSNI)' });
   assert.equal(byId.get('tailte')?.jurisdiction, 'IE');
   assert.equal(byId.get('osm')?.jurisdiction, '');
   assert.equal(byId.get('nio')?.listed, 'Northern Ireland Office');

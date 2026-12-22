@@ -10,6 +10,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { readSourceExtent, sourceSrsOptions } from './source-srs.mjs';
 import { getTileProfile } from './tile-profiles.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -19,21 +20,6 @@ const OUTPUT_ROOT = resolve(ROOT, 'render/tiles/generated');
 const SOURCE_CACHE_MANIFEST_PATH = resolve(ROOT, 'render/source-cache/vector-intake/manifest.json');
 const DECIDUOUS_LOD0_SOURCE = 'data/maps/biodiversity/habitat-deciduous-woodland-lod0.fgb';
 const DECIDUOUS_LOD1_SOURCE = 'data/maps/biodiversity/habitat-deciduous-woodland-lod1.fgb';
-const WGS84_UNKNOWN_SRS_IDS = new Set([
-  'ireland-island',
-  'ni-1921',
-  'roi-1938',
-  'historic-bullaun-stones',
-  'historic-crannog',
-  'historic-ringfort-cashel',
-  'historic-ringfort-rath',
-  'historic-ringfort-unclassified',
-  'historic-rock-scribing',
-  'historic-standing-stones',
-  'historic-wedge-tomb',
-  'transport-lines-road-rail',
-  'dcc-dcc-public-cycle-parking-stands'
-]);
 const EXECUTE = process.argv.includes('--execute');
 const LIMIT = readNumberArg('--limit', Infinity);
 const MAX_SOURCE_MB = readNumberArg('--max-source-mb', Infinity);
@@ -108,7 +94,7 @@ if (EXECUTE) {
     mkdirSync(dirname(outputPath), { recursive: true });
     const layerName = slugify(candidate.sourceMapId).replace(/-/g, '_');
     const profile = getTileProfile(candidate.sourceMapId);
-    const srsOptions = getSourceSrsOptions(candidate.sourceMapId);
+    const srsOptions = sourceSrsOptions(candidate.sourceMapId, () => readSourceExtent(sourcePath));
     const result = buildMvtOutput(candidate, sourcePath, outputPath, layerName, profile, srsOptions);
     if (result.status === 0) {
       const verification = verifyMvtDirectory(outputPath);
@@ -464,18 +450,6 @@ function normalizeMergedMvtMetadata(outputPath, minzoom, maxzoom) {
 /** @param {string} value */
 function slugify(value) {
   return String(value || 'layer').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-/** @param {string} sourceMapId */
-function getSourceSrsOptions(sourceMapId) {
-  const id = String(sourceMapId || '').toLowerCase();
-  if (id === 'pc-1995' || id === 'ni-townlands-1844' || WGS84_UNKNOWN_SRS_IDS.has(id)) {
-    return ['-a_srs', 'EPSG:4326'];
-  }
-  if (id.startsWith('wq-rwq-')) {
-    return ['-a_srs', 'EPSG:29903'];
-  }
-  return [];
 }
 
 /** @param {string} sourceMapId */

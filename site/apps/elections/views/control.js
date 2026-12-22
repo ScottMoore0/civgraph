@@ -14,6 +14,7 @@ import {
 import { appUrl, esc, fmtDate, fmtInt } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
 import { controlTable, downloadText } from '../lib/tables.js';
+import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
 import { mountPartyStrength, partyStrengthFrame } from './party-strength.js';
 
 const BASE = '/elections/control/';
@@ -130,7 +131,7 @@ function timelineTable(council, table) {
       change = esc(seatsText(e.seats, table.parties));
     } else {
       const area = e.area ? (e.election && e.contest ? ` <a href="${appUrl.contest(e.election, e.contest)}">${esc(e.area)}</a>` : ` ${esc(e.area)}`) : '';
-      event = `${esc(e.type === 'co-option' ? TEXT.coOption : TEXT.byElection)}${area}`;
+      event = `${esc(e.type === 'co-option' ? TEXT.coOption : spellByeElection(TEXT.byElection, council.name))}${area}`;
       change = e.departingKnown
         ? `${chip(e.loss)} → ${chip(e.gain)}${e.departing ? ` <span class="el-muted">(${esc(e.departing)})</span>` : ''}`
         : `${chip(e.gain)} <span class="el-muted">${esc(TEXT.departingUnknown)}</span>`;

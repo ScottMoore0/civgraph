@@ -95,16 +95,14 @@ test('W59C-05 Belfast council 1927 electorates: St George\'s 6,883, Shankill 14,
   }
 });
 
-test('W59C-06 rough birth dates: O\'Rourke c. 1967, Connick c. 1963-64, Ferris 1952 only', () => {
+test('W59C-06 rough birth dates: O\'Rourke c. 1967, Ferris 1952 only (Connick settled since: W60D-05)', () => {
   const doc = json('data/elections/persons/reference-dates.json');
   const people = doc.people;
   assert.equal(people['103280'].born, '1967');
   assert.equal(people['103280'].approx.born, true);
-  assert.equal(people['103681'].born, '1963');
-  assert.equal(people['103681'].approx.born, '1964');
   assert.equal(people['100734'].born, '1952');
   assert.equal(people['100734'].approx, undefined);
-  for (const id of ['103280', '103681', '100734']) {
+  for (const id of ['103280', '100734']) {
     assert.ok(doc.sources[people[id].source], `${id} cites a listed work`);
     assert.ok(people[id].preferOver?.born, `${id} is shown in place of Wikidata's date`);
     assert.ok(people[id].checkedAgainst?.born?.length, `${id} names the sources checked`);

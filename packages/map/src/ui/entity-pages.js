@@ -486,7 +486,7 @@ export class EntityPageMethods {
             card('Years', years || null);
         } else if (isArea) {
             const m = entry.metrics || {};
-            card('Elections', fmt(m.elections), m.byElections ? `incl. ${m.byElections} by-election${m.byElections === 1 ? '' : 's'}` : '');
+            card('Elections', fmt(m.elections), m.byElections ? `incl. ${m.byElections} bye-election${m.byElections === 1 ? '' : 's'}` : '');
             card('Contested', years || null);
             if (entry.kind === 'lgd') card('DEAs', fmt(m.deas), 'at the latest election');
             if (entry.kind === 'dea') card('Councils', fmt(m.districts));
@@ -676,7 +676,7 @@ export class EntityPageMethods {
             sectionsHtml += tableSection(`Election history (${rows.length})`, tableId);
             // The same shorter election names as a person's history.
             const columns = this._areaHistoryColumns(entry.kind).map((column) => (column.key === 'electionDisplayName' ? shortElectionColumn(rows, entry.kind !== 'lgd') : column));
-            tables.push({ tableId, columns, rows, caption: `${entry.name}: elections`, rowClassNameFn: byElectionRow, groupBy: (row) => (row.isByElection ? 'By-elections' : 'General elections'), cards: true });
+            tables.push({ tableId, columns, rows, caption: `${entry.name}: elections`, rowClassNameFn: byElectionRow, groupBy: (row) => (row.isByElection ? 'Bye-elections' : 'General elections'), cards: true });
         }
 
         // On a phone the history comes straight after the heading, and the summary list after it

@@ -5,7 +5,7 @@
  * map id, and the source lists under a row heading as its row's `sources` (owner, 10 Dec 2026:
  * "Yes, please proceed").
  *
- *   node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]
+ *   node scripts/ingest/idb-phelim/import-map-descriptions.mjs --docx <file.docx> [--write [--rows-only]] [--report <dir>]
  *
  * Without --write it only reports. --report writes the import's account into <dir>: what was taken,
  * what was left out and why (map-descriptions-import.json, and unmatched.tsv for the owner).
@@ -18,9 +18,15 @@
  * cannot place may be resolved by hand, with how, in data/intake/phelim-description-heading-matches.json.
  * That list is used only while its `apply` is true: until then (owner, 18 Dec 2026: the hand matches
  * wait for Phelim's confirmation by email) the headings it resolves are left out and listed as
- * awaiting confirmation. To switch them on, set `apply` to true and run the import again.
+ * awaiting confirmation, even where a map has since taken the heading's words as its name and the
+ * rules would now place it. To switch them on, set `apply` to true and run the import again.
  * The import replaces what an earlier run wrote (`maps`, rows' `sources`), so a later export of the
- * document re-imports cleanly.
+ * document re-imports cleanly. With --rows-only it writes the rows' texts and sources alone and
+ * leaves every map's text as it stands.
+ *
+ * A source number his document leaves empty and one of his comments answers is filled from
+ * data/intake/phelim-source-credits.json (source-credits.mjs). The links he asked for in his comments
+ * come from data/intake/phelim-description-links.json (source-links.mjs).
  *
  * A row's own text (rows[id].text) is his text under the row heading, less the lines that only give a
  * link, word for word (w59, 18 Dec 2026: his edits since 8 Dec). Where his document says the row needs
@@ -34,6 +40,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRedundantNote, plain } from './descriptions-docx.mjs';
+import { withCredits } from './source-credits.mjs';
+import { withLinks } from './source-links.mjs';
 import { closestMap, keepParagraph, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowMaps, rowNameIndex } from './map-description-match.mjs';
 
 /** @typedef {import('./descriptions-docx.mjs').DocRow} DocRow */
@@ -50,11 +58,15 @@ const opt = (/** @type {string} */ name) => { const i = args.indexOf(name); retu
 const DOCX = opt('--docx');
 const REPORT = opt('--report');
 const WRITE = args.includes('--write');
-if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx> [--write] [--report <dir>]'); process.exit(2); }
+const ROWS_ONLY = args.includes('--rows-only');
+if (!DOCX) { console.error('usage: import-map-descriptions.mjs --docx <file.docx> [--write [--rows-only]] [--report <dir>]'); process.exit(2); }
 
 const ROOT = process.cwd();
 const DESCRIPTIONS = path.join(ROOT, 'data/catalogue/descriptions.json');
 const HAND = path.join(ROOT, 'data/intake/phelim-description-heading-matches.json');
+const CREDITS = path.join(ROOT, 'data/intake/phelim-source-credits.json');
+/** The links he asked for in his comments (source-links.mjs). */
+const LINKS = path.join(ROOT, 'data/intake/phelim-description-links.json');
 
 /**
  * The named files of a .docx (a zip), inflated.
@@ -106,12 +118,14 @@ const descriptionsText = readFileSync(DESCRIPTIONS, 'utf8');
 /** @type {{ author?: string, rows: Record<string, { text: string[], by?: string, sources?: KeptGroup[] }>, maps?: Record<string, MapDescription>, elections?: unknown, [k: string]: unknown }} */
 const descriptions = JSON.parse(descriptionsText);
 const author = String(descriptions.author || '').trim();
-/** @type {{ apply?: boolean, matches: { row: string, heading: string, id: string, how: string }[] }} */
+/** @type {{ apply?: boolean, matches: { row: string, heading: string, nth?: number, id: string, how: string }[], rows?: { row: string, id: string, how: string }[], rowTextsHeld?: { rows: string[], why: string } }} */
 const hand = JSON.parse(readFileSync(HAND, 'utf8'));
 /** Whether the hand list's matches are imported, or wait for Phelim's confirmation (its `apply`). */
 const handApplied = hand.apply === true;
 
-const rowMatches = matchRows(rows, catalogue, descriptions);
+const rowMatches = matchRows(rows, catalogue, descriptions, handApplied ? hand.rows : []);
+/** Rows of his document whose own text waits (the hand list's `rowTextsHeld`): their maps' texts do not. */
+const heldText = new Set(hand.rowTextsHeld?.rows || []);
 const names = rowNameIndex(rowMatches, catalogue);
 const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue);
 
@@ -183,6 +197,7 @@ for (const row of rows) {
     const removed = (/** @type {string} */ why) => { if (!before) return kept(why); rowTextsRemoved.add(rowId); account.rowTextsRemoved.push({ row: row.heading, rowId, why, removed: before }); };
     if (heldRow(rm.id)) kept(`row described by ${descriptions.rows[rm.id]?.by}`);
     else if (row.red.length) kept(`red (${row.red.join(', ')})`);
+    else if (heldText.has(row.heading)) kept(String(hand.rowTextsHeld?.why));
     else if (!words.length) removed('no text under the heading in his document');
     else if (words.every(isRedundantNote)) removed(`his note: ${words.join(' ')}`);
     else if (words.some(isNote)) kept(`his note: ${words.filter(isNote).join(' ')}`);
@@ -190,7 +205,9 @@ for (const row of rows) {
   }
   // The row's own source lists (its text is on the site already, rows).
   if (row.sources.some((g) => g.items.length)) {
-    if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
+    const sole = !rm.id && !row.maps.length && handApplied ? matchByHand(row.heading, '', hand.matches, catalogue) : null;
+    if (sole?.id) soleMapSources.push({ row, id: sole.id, rowId: sole.rowId || '' });
+    else if (!rm.id) account.rowSourcesLeft.push({ row: row.heading, rowId: '', why: rm.why || 'row not matched' });
     else if (row.red.length) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `red (${row.red.join(', ')})` });
     else if (heldRow(rm.id)) account.rowSourcesLeft.push({ row: row.heading, rowId: rm.id, why: `row described by ${descriptions.rows[rm.id]?.by}: credit to be settled` });
     else if (!descriptions.rows[rm.id]) {
@@ -206,7 +223,11 @@ for (const row of rows) {
       for (const u of kept.unlinked) account.unlinked.push({ row: row.heading, heading: '', text: u });
     }
   }
+  /** How often each heading has stood in the row so far. @type {Map<string, number>} */
+  const seen = new Map();
   for (const dm of row.maps) {
+    const nth = (seen.get(dm.heading) || 0) + 1;
+    seen.set(dm.heading, nth);
     const where = { row: row.heading, heading: dm.heading };
     for (const g of dm.sources) if (g.empty.length) account.emptyNumbers.push({ ...where, empty: g.empty.map((n) => `${g.label ? `(${g.label}) ` : ''}[${n}]`) });
     for (const t of dm.trailing) account.trailing.push({ ...where, text: plain(t) });
@@ -219,8 +240,8 @@ for (const row of rows) {
     let rowId = series ? series.id : '';
     /** A match by hand while the hand list is not applied. @type {{ id: string, rowId: string, how: string } | null} */
     let awaiting = null;
-    if (!mm.id) {
-      const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue);
+    const byHand = matchByHand(row.heading, dm.heading, hand.matches, catalogue, nth);
+    if (!mm.id || !handApplied || byHand.nth) {
       if (byHand.id && handApplied) { mm = byHand; rowId = byHand.rowId || rowId; }
       else if (byHand.id) awaiting = { id: byHand.id, rowId: byHand.rowId || rowId, how: byHand.how };
     }
@@ -305,6 +326,9 @@ if (REPORT) {
 }
 
 if (WRITE) {
+  const { credits } = JSON.parse(readFileSync(CREDITS, 'utf8'));
+  /** @type {import('./source-links.mjs').DescriptionLinks} */
+  const links = JSON.parse(readFileSync(LINKS, 'utf8'));
   // `maps` after `rows`, in the document's order; the rows' sources replaced by this run's.
   /** @type {Record<string, unknown>} */
   const next = {};
@@ -327,8 +351,8 @@ if (WRITE) {
       }
       // Rows his document describes that had no text on the site, in the document's order.
       for (const [id, text] of Object.entries(rowTexts)) if (!descriptions.rows[id]) r[id] = rowSources[id] ? { text, sources: rowSources[id] } : { text };
-      next[k] = r;
-      next['maps'] = maps;
+      next[k] = withLinks(/** @type {Record<string, import('./source-links.mjs').Described>} */ (r), links.rows, links);
+      next['maps'] = withLinks(withCredits(ROWS_ONLY ? descriptions.maps || {} : maps, credits), links.maps, links);
       continue;
     }
     next[k] = v;

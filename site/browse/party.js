@@ -1,6 +1,7 @@
 // Browse's party pages: profile, history, leaders, bodies, charts, members, officers and sources; moved
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { byeElectionWord } from '../pkg/core/src/bye-election.mjs';
 import { slugify } from '../pkg/core/src/format.js';
 import { partyDateQualifier, partyDateValue, partyPeriodText, partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
 import { partyProfileUrl } from './browse-api.js';
@@ -222,7 +223,7 @@ function renderPartyBodiesPanel(item, profile) {
     <section class="browse-detail__panel browse-party-bodies">
       <h2>Seats and votes by body</h2>
       <div class="browse-detail__body">
-      <p class="browse-panel-note">General elections are charted; by-elections are listed in the tables. Share is of the valid poll (first preferences under PR) in the elections Civgraph holds.</p>
+      <p class="browse-panel-note">General elections are charted; bye-elections are listed in the tables. Share is of the valid poll (first preferences under PR) in the elections Civgraph holds.</p>
       ${bodies.map((body) => renderPartyBody(body, colour, profile['title'] || item['title'])).join('')}
       </div>
     </section>
@@ -245,7 +246,7 @@ function renderPartyBody(body, colour, partyTitle) {
   const headers = ['Date', 'Election', ...(anyContests ? ['Contests'] : []), 'Candidates', 'Seats', 'Votes', ...(anyShare ? ['Share'] : [])];
   const rows = [...elections].reverse().map((row) => [
     escapeHtml(formatDate(row.date)),
-    `${electionRecordLink(row.key, row.title)}${row.kind === 'by-election' && !/by-election/i.test(row.title || '') ? ' <small>(by-election)</small>' : ''}`,
+    `${electionRecordLink(row.key, row.title)}${row.kind === 'by-election' && !/bye?-election/i.test(row.title || '') ? ` <small>(${byeElectionWord(row.key)})</small>` : ''}`,
     ...(anyContests ? [knownCount(row.contests, false)] : []),
     knownCount(row.candidates, Number(row.seats) > 0),
     `${knownCount(row.seats, false)}${row.seatsTotal && row.kind !== 'by-election' ? ` <small class="browse-muted">of ${formatNumber(row.seatsTotal)}</small>` : ''}`,

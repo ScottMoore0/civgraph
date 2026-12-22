@@ -37,6 +37,7 @@ test('the fixed addresses are those the call sites spelled out', () => {
   assert.equal(client.CATALOGUE_URL, '/_api/catalogue');
   assert.equal(client.CATALOGUE_PANE_CORE_URL, '/_api/catalogue?view=pane-core');
   assert.equal(client.CATALOGUE_CONTESTS_URL, '/_api/catalogue?view=contests');
+  assert.equal(client.CATALOGUE_MAP_NOTES_URL, '/_api/catalogue?view=map-notes');
   assert.equal(client.CATALOGUE_MAP_ABOUT_URL, '/_api/catalogue?view=map-about');
   assert.equal(client.CATALOGUE_PLACES_URL, '/_api/catalogue?view=places');
   assert.equal(client.CATALOGUE_PEOPLE_URL, '/_api/catalogue?view=people');
@@ -121,6 +122,7 @@ test('the modules that moved onto the client still export their old names, with 
   const flag = await import('@civgraph/map/catalogue/flag.js');
   assert.equal(flag.CATALOGUE_DATA_URL, '/_api/catalogue?view=pane-core');
   assert.equal(flag.CATALOGUE_CONTESTS_URL, '/_api/catalogue?view=contests');
+  assert.equal(flag.CATALOGUE_MAP_NOTES_URL, '/_api/catalogue?view=map-notes');
   assert.equal(flag.CATALOGUE_MAP_ABOUT_URL, '/_api/catalogue?view=map-about');
   const config = await import('@civgraph/map/renderer/config.js');
   assert.equal(config.METADATA_URL, '/_api/layers');

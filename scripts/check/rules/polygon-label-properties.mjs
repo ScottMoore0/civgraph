@@ -53,12 +53,16 @@ for (const layer of render.layers || []) {
 
 const offenders = [];
 let checked = 0;
+let unlabelled = 0;
 for (const map of catalogue.maps || []) {
   if (map.hidden || map.placeholder) continue;
   const layer = layerByMapId.get(map.id);
   if (!layer) continue;
   checked += 1;
   if (layer.labelProperty) continue;
+  // `labelProperty: null` in maps.json is a decision that the map shows no labels (Phelim Birch's
+  // comments, approved by the owner on 20 Dec 2026), not an omission.
+  if (map.labelProperty === null) { unlabelled += 1; continue; }
   if (allowed.has(map.id)) continue;
   offenders.push(map.id);
 }
@@ -84,4 +88,4 @@ if (offenders.length || stale.length) {
   process.exit(1);
 }
 
-console.log(`PASS: ${checked} published polygon layer(s); ${checked - allowed.size} labelled, ${allowed.size} allowlisted as nameless.`);
+console.log(`PASS: ${checked} published polygon layer(s); ${checked - allowed.size - unlabelled} labelled, ${allowed.size} allowlisted as nameless, ${unlabelled} without labels by decision.`);

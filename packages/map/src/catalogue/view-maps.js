@@ -5,17 +5,17 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
-import { cardHtml, isCard, picksHtml } from './statistics.js';
-import { icon, SHELF_ICON_IN, FLAT_SECTIONS, STATISTICS_CATEGORY_ICONS, shelfLook } from './icons.js';
+import { askedLabel, isCard, panelOf, picksHtml, topicChipsHtml, topicsLeft } from './statistics.js';
+import { icon, SHELF_ICON_IN, FLAT_SECTIONS, STATISTICS_ICONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast, whereChips } from './util.js';
-import { SECTIONS, unitWord } from './index.js';
+import { unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
 import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
-import { compactRowCreditLine, rowCreditLine } from '../../../core/src/credits.mjs';
-import { rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours } from './row-model.mjs';
+import { rowCreditLine, shortRowCredit } from '../../../core/src/credits.mjs';
+import { alternateDatesText, rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours, statisticName, topicCount } from './row-model.mjs';
 import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { setHidden } from '../state-helpers.mjs';
@@ -160,20 +160,21 @@ export function reorderProviders(bar, choices, order, step) {
  * @param {CatalogueNext} c @param {{ series: number, maps: number }} shown
  */
 function countLine(c, shown) {
-  const sectionLabel = SECTIONS.find(([id]) => id === c.section)?.[2] || '';
   const filtered = c.activeFilterCount('maps');
   if (c.query) {
     if (!shown.series) return '';
     const series = plural(shown.series, 'series', 'series');
     return filtered ? `${series} match “${esc(c.query)}” with these filters.` : `${series} match “${esc(c.query)}”.`;
   }
-  const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
-  // Phelim Birch's line for the map sections ("(no.) series with (no.) total maps"; owner approval,
-  // 18 Dec 2026). Statistics keeps its own: his ("series ... topics ... tables") counts three things
-  // the catalogue does not yet tell apart.
-  const base = c.section === 'statistics'
-    ? `${plural(all.series, 'subject')}, ${plural(all.maps, 'statistic')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`
-    : `${siteNumber(all.series)} series with ${siteNumber(all.maps)} total maps`;
+  // Phelim Birch's lines: "(no.) series with (no.) total maps" for the map sections (owner approval,
+  // 18 Dec 2026), and "(no.) series with (no.) total topics and (no.) total tables" for Statistics
+  // (21 Dec 2026), whose tables are the source tables its statistics are made from.
+  const statistics = c.section === 'statistics';
+  const everything = filtered ? c.visibleShelves({ ignoreFilters: true }) : c.visibleShelves();
+  const all = shelfTotals(everything);
+  const topics = everything.flatMap((x) => x.subjects.flatMap((y) => y.series)).reduce((n, s) => n + topicCount(s), 0);
+  const tables = c.data.subjects.reduce((n, sub) => n + (sub.tables || 0), 0);
+  const base = `${siteNumber(all.series)} series with ${statistics ? `${siteNumber(topics)} total topics and ${siteNumber(tables)} total tables` : `${siteNumber(all.maps)} total maps`}`;
   if (!filtered) return base;
   const f = c.filters;
   const { from, to } = c.yearRange('maps');
@@ -181,7 +182,8 @@ function countLine(c, shown) {
   const providers = c.providerChoices().filter((p) => p.chosen).map((p) => p.short);
   // The maps in the chosen years only (a row with one edition in them shows all its editions).
   const left = from !== null || to !== null ? shelfTotals(c.visibleShelves(), (id) => c.editionInYears(id)) : shown;
-  return `${base}${c.section === 'statistics' ? ' ' : '<br>'}<span class="cn-summary__filtered" data-cn-filtered>${esc(filteredLine(left, { scope, providers, from, to }))}</span>`;
+  const topicsShown = c.visibleShelves().flatMap((x) => x.subjects.flatMap((y) => y.series)).reduce((n, s) => n + (isCard(s) ? topicsLeft(c, s) : rowEditions(s).filter((m) => c.editionInYears(m.id)).length), 0);
+  return `${base}<br><span class="cn-summary__filtered" data-cn-filtered>${esc(filteredLine(statistics ? { series: left.series, topics: topicsShown } : left, { scope, providers, from, to }))}</span>`;
 }
 
 /** @param {CatalogueNext} c */
@@ -210,29 +212,7 @@ export function resultsHtml(c) {
     ${head}
     ${c.query ? '' : sectionNotesHtml(c.section)}
     ${empty}
-    ${shelves.map((x) => categoryHtml(c, shelves, x.sh) + shelfHtml(c, x, shelves.length === 1)).join('')}`;
-}
-
-/** The id a category's heading has, for the contents drawer. @param {string} id */
-export const categoryAnchor = (id) => `cn-category-${id}`;
-
-/**
- * The category (Census, Other) a heading of the Statistics section starts, when it is the first of
- * its category in the list; none while searching, as a search orders the headings by their hits.
- * @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh
- */
-export function categoryStarting(c, shelves, sh) {
-  if (c.query || !sh.category) return undefined;
-  const at = shelves.findIndex((x) => x.sh === sh);
-  return at > 0 && shelves[at - 1]?.sh.category?.id === sh.category.id ? undefined : sh.category;
-}
-
-/** A category's heading, above its first series, with its icon (Alessio Coci, 17 Dec 2026). @param {CatalogueNext} c @param {VisibleShelf[]} shelves @param {VisibleShelf['sh']} sh */
-function categoryHtml(c, shelves, sh) {
-  const category = categoryStarting(c, shelves, sh);
-  if (!category) return '';
-  const ic = STATISTICS_CATEGORY_ICONS[category.id];
-  return `<h3 class="cn-category" id="${esc(categoryAnchor(category.id))}">${ic ? `<span class="cn-category__icon">${icon(ic)}</span>` : ''}<span>${esc(category.name)}</span></h3>`;
+    ${shelves.map((x) => shelfHtml(c, x, shelves.length === 1)).join('')}`;
 }
 
 /**
@@ -265,9 +245,6 @@ function keyHtml() {
 const SHELF_NAME_IN = { boundaries: { 'people-and-places': 'Census & Statistical Areas' } };
 /** @param {string} section @param {{ id: string, name: string }} sh */
 export const shelfName = (section, sh) => SHELF_NAME_IN[section]?.[sh.id] || sh.name;
-/** A heading's name with its category, where a search shows it apart from it ("Census: Housing"). @param {CatalogueNext} c @param {{ id: string, name: string, category?: { name: string } }} sh */
-const nameInList = (c, sh) => (c.query && sh.category ? `${sh.category.name}: ${shelfName(c.section, sh)}` : shelfName(c.section, sh));
-
 /** @param {CatalogueNext} c @param {VisibleShelf} shelf @param {boolean} [alone] */
 function shelfHtml(c, { sh, subjects, count }, alone = false) {
   const [look, col] = shelfLook(sh.id) || ['map', FALLBACK];
@@ -275,16 +252,19 @@ function shelfHtml(c, { sh, subjects, count }, alone = false) {
   if (FLAT_SECTIONS.has(c.section)) {
     return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}">${flatHtml(c, subjects, sh)}</section>`;
   }
-  sh = { ...sh, name: nameInList(c, sh) };
+  // A category of the Statistics section (Census, Other), with its icon (Alessio Coci, 17 Dec 2026):
+  // its series are listed under it, as Boundaries lists Counties (Phelim Birch, 21 Dec 2026).
+  if (sh.category) {
+    return `<section class="cn-shelf cn-shelf--bare" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" aria-labelledby="cn-shelf-h-${esc(sh.id)}"><h3 class="cn-category" id="cn-shelf-h-${esc(sh.id)}" tabindex="-1"><span class="cn-category__icon">${icon(ic)}</span><span>${esc(sh.name)}</span></h3>${flatHtml(c, subjects, sh)}</section>`;
+  }
   // Shelves start closed (Phelim Birch's review, 2026-10-11); a search, or a section with one
   // shelf, opens them.
   const open = c.opened.has(sh.id) || Boolean(c.query) || alone;
-  // The statistics are many, so a closed theme's rows are drawn when it is opened (toggleShelf).
   return `<section class="cn-shelf" id="cn-shelf-${esc(sh.id)}" data-cn-section="${esc(sh.id)}" style="--shelf:${col}" aria-labelledby="cn-shelf-h-${esc(sh.id)}">
     <h3 class="cn-shelf__head" id="cn-shelf-h-${esc(sh.id)}"><button type="button" class="cn-shelf__toggle" data-cn-shelf="${esc(sh.id)}" aria-expanded="${open}">
-      <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh.name)}</span><span class="cn-count">${c.section === 'statistics' ? siteNumber(count) : plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
+      <span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(shelfName(c.section, sh))}</span><span class="cn-count">${plural(count, 'series', 'series')}</span>${icon('chevron-down', 'cn-icon cn-shelf__chev')}</button></h3>
     <div class="cn-shelf__body"${open ? '' : ' hidden'}>
-      ${!open && c.section === 'statistics' ? '' : sh.flat ? flatHtml(c, subjects, sh) : subjects.map((x) => subjectHtml(c, x, subjects.length > 1)).join('')}
+      ${sh.flat ? flatHtml(c, subjects, sh) : subjects.map((x) => subjectHtml(c, x, subjects.length > 1)).join('')}
     </div>
   </section>`;
 }
@@ -317,7 +297,6 @@ function subjectHtml(c, { sub, series }, heading = true) {
  * @param {RowHit} [hit]
  */
 export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
-  if (isCard(s)) return cardHtml(c, s, (id) => mapToolsHtml(c, id, s.name, { zoom: false }));
   const editions = rowEditions(s);
   const todo = s.todo || [];
   const local = s.local || [];
@@ -329,12 +308,12 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const single = actsOn === 'map';
   const open = drawable && c.expanded.has(s.id);
   // A row with no scope finds no short name.
-  const meta = [(s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', '), span(s.years)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
+  const meta = [(s.scopes || [String(s.scope || '')]).map((x) => SCOPE_SHORT[x] || x).join(', '), span(s.years, s.present)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`);
   // Dated editions of one map count "32 Counties · 6 editions" from the latest complete edition.
-  const counted = rowCount(s, (id) => c.rec(id));
+  const counted = isCard(s) ? null : rowCount(s, (id) => c.rec(id));
   const tally = [
     counted ? [counted.features ? `${siteNumber(counted.features)} ${unitWord(counted.unit, counted.features)}` : '', plural(counted.editions, 'edition')].filter(Boolean).join(' · ') : '',
-    !counted && editions.length > 1 ? plural(editions.length, s.arrangement === 'editions' ? 'edition' : 'map') : '',
+    isCard(s) ? plural(s.topics.length, 'topic') : !counted && editions.length > 1 ? plural(editions.length, s.arrangement === 'editions' ? 'edition' : 'map') : '',
     local.length ? plural(local.length, 'council map') : '',
   ].filter(Boolean);
   const allTodo = !drawable || s.members.every((m) => c.rec(m.id).status === 'placeholder');
@@ -342,10 +321,11 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
   // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
-  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026).
+  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026). A row with a
+  // curator's short credit shows that while collapsed (credits.mjs shortRowCredit; owner, 21 Dec 2026).
   const first = /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
   const fullWho = single ? c.mapSummary(first.id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
-  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : compactRowCreditLine(s, { name: shortProvider, people: PEOPLE });
+  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : shortRowCredit(s, { name: shortProvider, people: PEOPLE });
   const second = [who, ...tally].filter(Boolean);
   // A shortened or long line, clamped to two lines while the row is closed, keeps its full text
   // for hovering; a row of one map has its summary on the title already.
@@ -354,7 +334,10 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   // The line wraps word by word (Phelim Birch, 20 Nov 2026); a no-break space keeps each dot on
   // the line of the fact before it.
   const credit = second.length ? `<span class="cn-row__credit"${hover}>${second.map((t, k) => `<span class="cn-row__item">${esc(t)}${k < second.length - 1 ? '<span class="cn-row__dot" aria-hidden="true">&nbsp;·</span>' : ''}</span>`).join(' ')}</span>` : '';
-  const text = `<span class="cn-row__text"><span class="cn-row__name">${esc(s.name)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span></span>`;
+  // A series of statistics has its icon, and says which statistic a search found in it.
+  const own = STATISTICS_ICONS[s.id];
+  const asked = isCard(s) ? askedLabel(c, s) : '';
+  const text = `<span class="cn-row__text"><span class="cn-row__name">${own ? icon(own, 'cn-icon cn-row__icon') : ''}${esc(s.name)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span>${asked ? `<span class="cn-row__asked">${esc(asked)}</span>` : ''}</span>`;
   // A series with nothing to draw yet is a heading and its list of maps to come: nothing to open.
   const tip = single ? c.mapSummary(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id) : '';
   const title = drawable
@@ -367,12 +350,12 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   // row had from 20 Nov. The maps to be added and a search's council maps are on it too.
   const chips = !single || todo.length || localHits.length;
   const ends = actsOn === 'row' ? rowActionsHtml(c, s) : single ? mapActionsHtml(c, s, /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0])) : '';
-  return `<li class="cn-row${open ? ' cn-row--open' : ''}${drawable ? '' : ' cn-row--todo'}" data-cn-series="${esc(s.id)}" style="--c:${s.color || FALLBACK}">
+  return `<li class="cn-row${open ? ' cn-row--open' : ''}${drawable ? '' : ' cn-row--todo'}" id="cn-row-${esc(s.id)}" data-cn-series="${esc(s.id)}" style="--c:${s.color || FALLBACK}">
     <span class="cn-row__stripe" aria-hidden="true"></span>
     <span class="cn-row__thumb">${s.thumb ? c.thumb(s.thumb) : `<span class="cn-thumb-none" aria-hidden="true">${icon('map')}</span>`}</span>
     ${title}
     ${ends ? `<span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions">${ends}</span>` : ''}
-    ${chips ? `<div class="cn-chips" role="group" aria-label="${esc(s.name)}: ${s.arrangement === 'editions' ? 'editions' : 'maps'}">${chipsHtml(c, s, single ? [] : editions, hit)}</div>` : ''}
+    ${chips ? `<div class="cn-chips" role="group" aria-label="${esc(s.name)}: ${isCard(s) ? 'topics' : s.arrangement === 'editions' ? 'editions' : 'maps'}">${chipsHtml(c, s, single ? [] : editions, hit)}</div>` : ''}
     ${open ? `<div class="cn-panel" id="cn-panel-${esc(s.id)}" data-cn-panel="${esc(s.id)}">${panelHtml(c, s)}</div>` : ''}
   </li>`;
 }
@@ -383,7 +366,8 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
  * @param {CatalogueNext} c @param {CatalogueRow} s
  */
 function rowActionsHtml(c, s) {
-  const pair = comparable(s, (id) => c.rec(id)).length >= 2;
+  // Two statistics are compared from the one shown (its More menu).
+  const pair = !isCard(s) && comparable(s, (id) => c.rec(id)).length >= 2;
   return `<button type="button" class="cn-iconbtn" data-cn-act="row-link" data-series="${esc(s.id)}" aria-label="Copy a link to ${esc(s.name)}" title="Copy link">${icon('link')}</button>
       <button type="button" class="cn-iconbtn" data-cn-act="row-cite" data-series="${esc(s.id)}" aria-label="Cite ${esc(s.name)}" title="Cite">${icon('quote')}</button>
       ${pair ? `<button type="button" class="cn-iconbtn" data-cn-act="row-compare" data-series="${esc(s.id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Compare two editions of ${esc(s.name)}" title="Compare two editions">${icon('columns')}</button>` : ''}`;
@@ -412,10 +396,9 @@ export function mapToolsHtml(c, id, label, { small = false, details = true, zoom
   return `${zoom && c.boundsOf(id) ? `<button type="button" class="${cls}" data-cn-act="zoom" data-map="${esc(id)}" aria-label="Zoom to ${esc(label)}" title="Zoom to">${icon('maximize')}</button>` : ''}${statistic || c.downloadsFor(id).length ? `<button type="button" class="${cls}" data-cn-act="downloads" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="Download ${esc(label)}" title="Download">${icon('download')}</button>` : ''}${details && (statistic || c.full(id)) ? `<button type="button" class="${cls}" data-cn-act="details" data-map="${esc(id)}" aria-label="Details of ${esc(label)}" title="Details">${icon('info')}</button>` : ''}`;
 }
 
-/** @param {CatalogueRow} s @param {CatalogueRowMember} m */
-function addButtonHtml(s, m) {
+/** @param {CatalogueRow} s @param {CatalogueRowMember} m @param {string} [name] */
+function addButtonHtml(s, m, name = s.members.length > 1 ? `${s.name}, ${m.label}` : s.name) {
   const col = rowColour(s);
-  const name = s.members.length > 1 ? `${s.name}, ${m.label}` : s.name;
   return `<button type="button" class="cn-add" data-cn-toggle="${esc(m.id)}" data-series="${esc(s.id)}" aria-pressed="false" aria-label="${esc(name)}: on the map" style="--c:${col};--on:${inkOn(col)}">${icon('plus', 'cn-icon cn-when-off')}${icon('check', 'cn-icon cn-when-on')}<span class="cn-when-off">Add</span><span class="cn-when-on">On map</span></button>`;
 }
 
@@ -454,7 +437,7 @@ function chipsHtml(c, s, editions, hit) {
   // The chips a search matched come first. Every chip is drawn; the controller then keeps the
   // row to one line by measuring it (fitChips), hiding the chips that would wrap behind
   // "+N more", which turns into "Hide" once the full set is showing.
-  const items = stripOf(c, s, editions, hit);
+  const items = isCard(s) ? [] : stripOf(c, s, editions, hit);
   const expandedChips = c.moreChips.has(s.id);
   const dimByPeriod = Boolean(c.searchPeriod && hits.size);
   /** @param {CatalogueRowMember} m */
@@ -462,7 +445,7 @@ function chipsHtml(c, s, editions, hit) {
     const html = chipHtml(c, s, m, { hit: hits.has(m.id) && (c.query || c.here), out: !c.editionInYears(m.id) || (dimByPeriod && !hits.has(m.id)) });
     return c.rec(m.id).status === 'placeholder' ? html : itemHtml(c, html, m.id, `${s.name}, ${m.label}`, { part: true });
   };
-  return items.map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
+  return (isCard(s) ? topicChipsHtml(c, s) : '') + items.map(({ m, todo: isTodo }) => (isTodo ? todoChipHtml(c, m) : chip(m))).join('')
     + localHitsOf(c, s, hit).map(chip).join('')
     // With the maps to be added showing, every chip shows: nothing to fold away.
     + (showTodo ? ''
@@ -491,7 +474,8 @@ export function chipHtml(c, s, m, { hit = false, out = false, label = m.label, v
   const r = c.rec(m.id);
   const col = rowColour(s);
   const versions = countVersions ? s.members.filter((x) => x.of === m.id).length : 0;
-  const tip = [[c.mapSummary(m.id), r.status === 'incomplete' ? 'incomplete' : ''].filter(Boolean).join(' · '), r.note].filter(Boolean).join('\n');
+  // A map's note is on its Details page, not in the hover text (Phelim Birch, 27 Nov 2026).
+  const tip = [c.mapSummary(m.id), r.status === 'incomplete' ? 'incomplete' : ''].filter(Boolean).join(' · ');
   if (r.status === 'placeholder') {
     return `<span class="cn-chip cn-chip--todo" title="${esc(tip)}: to be added, not yet on the map"><span class="cn-chip__dot" aria-hidden="true"></span><span class="cn-chip__label">${esc(label)}</span></span>`;
   }
@@ -509,16 +493,26 @@ export function aboutHtml(about, { heading = '', sources = false } = {}) {
   if (!about?.text?.length) return '';
   const links = (about.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`);
   const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
+  return `<div class="cn-about">${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${about.text.map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${links.length ? `<p class="cn-about__links">${links.join('<span aria-hidden="true"> · </span>')}</p>` : ''}${sources ? sourcesHtml(about.sources) : ''}${by}</div>`;
 }
 
 /**
  * A description's words as written: plain text, or text with its links (each opening in a new tab).
+ * Words that name another row of the catalogue (`refs`) link to that row (Phelim Birch, 19-27 Nov
+ * 2026): data-cn-goto opens it in the pane, and from a Details page (map-details.js).
  * @param {import('./catalogue-types.d.ts').CatalogueWords} words
+ * @param {import('./catalogue-types.d.ts').CatalogueRef[]} [refs]
  */
-export function wordsHtml(words) {
-  if (typeof words === 'string') return esc(words);
-  return words.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : esc(s.text))).join('');
+export function wordsHtml(words, refs = []) {
+  const plainHtml = (/** @type {string} */ text) => {
+    const ref = refs.find((r) => text.includes(r.text));
+    if (!ref) return esc(text);
+    const at = text.indexOf(ref.text);
+    const link = `<a href="#cat=series/${esc([ref.row, ref.map].filter(Boolean).join('/'))}" data-cn-goto="${esc(ref.row)}"${ref.map ? ` data-map="${esc(ref.map)}"` : ''}>${esc(ref.text)}</a>`;
+    return `${esc(text.slice(0, at))}${link}${esc(text.slice(at + ref.text.length))}`;
+  };
+  if (typeof words === 'string') return plainHtml(words);
+  return words.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : plainHtml(s.text))).join('');
 }
 
 /**
@@ -547,7 +541,7 @@ export function sourcesHtml(groups) {
 export function mapAboutHtml(about, { heading = '' } = {}) {
   if (!about?.text?.length && !about?.sources?.length) return '';
   const by = about.by ? `<p class="cn-about__by">Description: ${esc(about.by)}</p>` : '';
-  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
+  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
 }
 
 /**
@@ -559,6 +553,7 @@ export function mapAboutHtml(about, { heading = '' } = {}) {
  * @param {CatalogueRow} s
  */
 export function panelHtml(c, s) {
+  if (isCard(s)) return seriesPanelHtml(c, s);
   const sel = c.selectedMember(s);
   if (rowEditions(s).length > 1) return `${aboutHtml(s.about)}${pickerHtml(c, s, sel)}`;
   // A single map with no facts, versions, parts or council maps draws no empty block (its grid gap
@@ -603,38 +598,71 @@ function mapDescriptionHtml(c, id) {
 function pickerHtml(c, s, sel) {
   const list = stripOf(c, s, rowEditions(s), c.rowHit?.(s)).filter((x) => !x.todo).map((x) => x.m);
   const chosen = sel.of || sel.id;
-  const current = list.find((m) => m.id === chosen) || sel;
-  const open = !c.closedMaps?.has(s.id);
+  const label = (list.find((m) => m.id === chosen) || sel).label;
+  const tools = c.rec(chosen).status === 'placeholder' ? '<span class="cn-badge cn-badge--todo">To be added</span>' : mapToolsHtml(c, chosen, `${s.name}, ${label}`, { small: true });
+  return `${pickerBarHtml(c, s, { list, chosen, noun: 'map', name: label, tools })}
+    ${c.closedMaps?.has(s.id) ? '' : `<div class="cn-ed">${editionHtml(c, s, sel)}</div>`}`;
+}
+
+/**
+ * The bar of an opened row: "Details for", its menu between the buttons to the lines either side of
+ * the chosen one, the chosen map's tools, and the button that opens or closes what is beneath. A
+ * row's maps and a series' topics both use it.
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ * @param {{ list: { id: string, label: string }[], chosen: string, noun: 'map' | 'topic', name: string, tools: string }} bar  name: the chosen map's, for the closing button
+ */
+function pickerBarHtml(c, s, { list, chosen, noun, name, tools }) {
   const { prev, next } = neighbours(list, chosen);
-  const label = `${s.name}, ${current.label}`;
-  /** @param {CatalogueRowMember | null} m @param {'prev' | 'next'} dir */
+  /** @param {{ id: string, label: string } | null} m @param {'prev' | 'next'} dir */
   const step = (m, dir) => {
-    const word = dir === 'prev' ? 'Previous map' : 'Next map';
+    const word = `${dir === 'prev' ? 'Previous' : 'Next'} ${noun}`;
     const glyph = icon(dir === 'prev' ? 'chevron-left' : 'chevron-right');
     return m
       ? `<button type="button" class="cn-iconbtn cn-iconbtn--sm" data-cn-step="${dir}" data-cn-select="${esc(s.id)}|${esc(m.id)}" aria-label="${word}: ${esc(m.label)}" title="${word}: ${esc(m.label)}">${glyph}</button>`
       : `<button type="button" class="cn-iconbtn cn-iconbtn--sm" data-cn-step="${dir}" disabled aria-label="${word}" title="${word}">${glyph}</button>`;
   };
   const options = list.map((m) => `<option value="${esc(m.id)}"${m.id === chosen ? ' selected' : ''}>${esc(m.label)}</option>`).join('');
-  const tools = c.rec(chosen).status === 'placeholder' ? '<span class="cn-badge cn-badge--todo">To be added</span>' : mapToolsHtml(c, chosen, label, { small: true });
   // A long name shrinks to the space beside its buttons and ends in an ellipsis (styles.js); its
   // title gives it whole, and a screen reader reads the chosen option whole (Phelim Birch, 29 Nov 2026).
   return `<div class="cn-picker">
       <label class="cn-label cn-picker__for" for="cn-pick-${esc(s.id)}">Details for</label>
-      <span class="cn-picker__nav">${step(prev, 'prev')}<select class="cn-picker__select" id="cn-pick-${esc(s.id)}" data-cn-pick-edition="${esc(s.id)}" title="${esc(current.label)}">${options}</select>${step(next, 'next')}</span>
-      <span class="cn-picker__acts">${tools}<button type="button" class="cn-iconbtn cn-iconbtn--sm cn-picker__more" data-cn-select="${esc(s.id)}|${esc(chosen)}" aria-expanded="${open}" aria-label="${esc(current.label)}: facts, versions and parts" title="Facts, versions and parts">${icon('chevron-down')}</button></span>
-    </div>
-    ${open ? `<div class="cn-ed">${editionHtml(c, s, sel)}</div>` : ''}`;
+      <span class="cn-picker__nav">${step(prev, 'prev')}<select class="cn-picker__select" id="cn-pick-${esc(s.id)}" data-cn-pick-edition="${esc(s.id)}" title="${esc(list.find((m) => m.id === chosen)?.label || name)}">${options}</select>${step(next, 'next')}</span>
+      <span class="cn-picker__acts">${tools}<button type="button" class="cn-iconbtn cn-iconbtn--sm cn-picker__more" data-cn-select="${esc(s.id)}|${esc(chosen)}" aria-expanded="${!c.closedMaps?.has(s.id)}" aria-label="${esc(name)}: facts, versions and parts" title="Facts, versions and parts">${icon('chevron-down')}</button></span>
+    </div>`;
 }
 
-/** @param {CatalogueNext} _c @param {CatalogueRowMember} _sel @param {CatalogueMapRec} r */
-function factsHtml(_c, _sel, r) {
+/**
+ * An opened series of statistics, as Counties opens: what the topic is, "Details for" and the menu of
+ * the topics, then the menus of its measure, place, year and area, its Add button, and the chosen
+ * statistic's description and facts.
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ */
+function seriesPanelHtml(c, s) {
+  const { id, topic, list, menus } = panelOf(c, s);
+  const m = /** @type {CatalogueRowMember} the statistic chosen is one of the row's */ (s.members.find((x) => x.id === id));
+  const name = statisticName(s, m);
+  const more = `<button type="button" class="cn-iconbtn cn-iconbtn--sm" data-cn-act="statistic-more" data-map="${esc(id)}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${esc(name)}" title="More">${icon('ellipsis')}</button>`;
+  return `<div class="cn-statistic" data-statistic="${esc(id)}">${aboutHtml(topic.about)}${pickerBarHtml(c, s, { list, chosen: id, noun: 'topic', name, tools: mapToolsHtml(c, id, name, { small: true }) + more })}
+    <div class="cn-statistic__choices">${menus}${addButtonHtml(s, m, name)}</div>
+    ${c.closedMaps?.has(s.id) ? '' : `<div class="cn-ed">${mapDescriptionHtml(c, id)}${factsHtml(c, m, c.rec(id))}</div>`}</div>`;
+}
+
+/** A map's note as the last of its facts, '' for none. @param {string | null | undefined} note */
+export const noteHtml = (note) => (note ? `<dt>Note</dt><dd>${esc(note)}</dd>` : '');
+
+/**
+ * A map's facts. The maps' notes come after the first load (CatalogueNext.fillNotes): facts drawn
+ * before them name their map, and the note is added there when it comes.
+ * @param {CatalogueNext} c @param {CatalogueRowMember} sel @param {CatalogueMapRec} r
+ */
+function factsHtml(c, sel, r) {
   // Each fact the record has, as [label, text].
   const rows = /** @type {Array<[string, string]>} */ ([
-    r.date && ['Date', r.dateNote ? `${mapDate(r)} (${r.dateNote})` : mapDate(r)],
+    // Days, months and years only, "as at" where the date is a snapshot's (Phelim Birch, 1 Dec 2026).
+    r.date && ['Date', mapDate(r)],
+    r.alternateDates?.length && ['Alternate dates', alternateDatesText(r.alternateDates)],
     r.licence && ['Licence', r.licence],
     r.status && r.status !== 'ready' && ['Status', r.status === 'placeholder' ? 'To be added: listed, not yet drawn' : 'Incomplete'],
-    r.note && ['Note', r.note],
   ].filter(Boolean)).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`);
   if (r.orders?.length) {
     // Orders that took effect on the same terms are listed together, once.
@@ -647,7 +675,9 @@ function factsHtml(_c, _sel, r) {
     }
     rows.splice(1, 0, `<dt>${r.orders.length > 1 ? 'Orders' : 'Order'}</dt><dd><ul class="cn-orders">${[...groups.values()].map((g) => `<li>${g.made.join('; ')}<ul>${g.purposes.map(([what, when]) => `<li>${esc(what)}: ${esc(when)}</li>`).join('')}</ul></li>`).join('')}</ul>${r.ordersSource ? `<span class="cn-orders__src">${esc(r.ordersSource)}</span>` : ''}</dd>`);
   }
-  return rows.length ? `<dl class="cn-facts">${rows.join('')}</dl>` : '';
+  const note = c.noteOf ? c.noteOf(sel.id) : r.note;
+  if (note) rows.push(noteHtml(note));
+  return rows.length ? `<dl class="cn-facts"${note === null ? ` data-cn-note-of="${esc(sel.id)}"` : ''}>${rows.join('')}</dl>` : '';
 }
 
 /** @param {CatalogueNext} c @param {CatalogueRow} s @param {CatalogueRowMember} sel */
@@ -886,7 +916,7 @@ function hereHtml(c) {
   /** @type {Map<string, Array<{ s: CatalogueRow, members: string[] }>>} */
   const shelves = new Map();
   for (const { s, members } of hit.series) {
-    const on = c.themeOf(s)?.id || s.shelf;
+    const on = c.categoryOf(s)?.id || s.shelf;
     if (!shelves.has(on)) shelves.set(on, []);
     /** @type {Array<{ s: CatalogueRow, members: string[] }>} */ (shelves.get(on)).push({ s, members });
   }
@@ -898,7 +928,7 @@ function hereHtml(c) {
       ${hit.places.length > places.length ? `<button type="button" class="cn-link" data-cn-act="show-all" data-what="here">Show all ${hit.places.length}</button>` : ''}</section>` : '')
       : '<p class="cn-summary" role="status">Looking up the places at this point…</p>'}
     ${hit.series.length ? [...shelves.entries()].map(([shelfId, rows]) => {
-      const sh = c.shelfById.get(shelfId) || c.themeOf(/** @type {{ s: CatalogueRow }} */ (rows[0]).s);
+      const sh = c.shelfById.get(shelfId) || c.categoryOf(/** @type {{ s: CatalogueRow }} */ (rows[0]).s);
       const [ic, col] = shelfLook(shelfId) || ['map', FALLBACK];
       return `<section class="cn-shelf" style="--shelf:${col}"><h3 class="cn-shelf__head"><span class="cn-shelf__toggle" style="cursor:default"><span class="cn-shelf__icon">${icon(ic)}</span><span class="cn-shelf__name">${esc(sh?.name || shelfId)}</span><span class="cn-count">${rows.length}</span></span></h3>
         <ul class="cn-list" role="list">${rows.map(({ s, members }) => seriesRowHtml(c, s, { members })).join('')}</ul></section>`;

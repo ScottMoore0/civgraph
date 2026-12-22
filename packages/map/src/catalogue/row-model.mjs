@@ -13,10 +13,37 @@
  */
 
 import { rowCreditLine } from '../../../core/src/credits.mjs';
+import { yearSpan } from '../../../core/src/format.js';
+import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRow} CatalogueRow */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRowMember} CatalogueRowMember */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueMapRec} CatalogueMapRec */
+
+/** One of a map's other dates (maps.json `alternateDates`): a year or a day, and what it is the date of. */
+/** @typedef {{ date: string, note?: string }} AlternateDate */
+
+/** Whether a value is an alternate date as maps.json may give one: YYYY or YYYY-MM-DD, with a note or none. */
+/** @param {unknown} d @returns {d is AlternateDate} */
+export function isAlternateDate(d) {
+  const { date, note } = /** @type {{ date?: unknown, note?: unknown }} */ (d && typeof d === 'object' ? d : {});
+  const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
+  return (day || (typeof date === 'string' && /^\d{4}$/.test(date))) && (note === undefined || (typeof note === 'string' && Boolean(note.trim())));
+}
+
+/**
+ * A map's other dates as its Details list them, in date order: "01 Apr 1919 (local elections); 1920".
+ * Filled in by hand, for a map that more than one date belongs to (Phelim Birch's question C-O74;
+ * owner's decision, 21 Dec 2026).
+ * @param {readonly unknown[] | undefined} dates
+ * @returns {string}
+ */
+export function alternateDatesText(dates) {
+  return (dates || []).filter(isAlternateDate)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((d) => `${formatDisplayDate(d.date)}${d.note ? ` (${d.note.trim()})` : ''}`)
+    .join('; ');
+}
 /** @typedef {(id: string) => CatalogueMapRec} RecordOf */
 
 /** A row's actions, by the shape of the row. @typedef {'row' | 'map' | 'none'} RowActionKind */
@@ -99,10 +126,32 @@ export function rowCount(s, rec) {
   if (s.arrangement !== 'editions' || editions.length < 2) return null;
   const from = countEdition(s, rec);
   const r = from ? rec(from.id) : undefined;
-  const n = r?.features;
-  const features = Number.isFinite(n) && /** @type {number} */ (n) > 0 ? /** @type {number} */ (n) : null;
+  const features = shownCount(r?.features, r);
   return { features, unit: features ? (r?.unit || s.unit || '') : '', editions: editions.length, from: features && from ? from.id : null };
 }
+
+/** A topic of a series of statistics. @typedef {import('./catalogue-types.d.ts').CatalogueTopic} CatalogueTopic */
+
+/** The topic a statistic is in: the last whose measures start at or before its own. Undefined for a map. @param {CatalogueRow} s @param {CatalogueRowMember} m @returns {CatalogueTopic | undefined} */
+export const topicOf = (s, m) => s.topics?.findLast((t) => t.from <= (m.measure ?? 0));
+
+/** A topic's measures, in its order. @param {CatalogueRow} s @param {CatalogueTopic} t @returns {string[]} */
+export function topicMeasures(s, t) {
+  const next = s.topics?.[s.topics.indexOf(t) + 1];
+  return (s.measures || []).slice(t.from, next?.from);
+}
+
+/** A statistic's label within its topic: "Catholic, NI 2021, by council", or "NI 2021, by ward" where the topic has one measure. @param {CatalogueRow} s @param {CatalogueRowMember} m */
+export function statisticLabel(s, m) {
+  const topic = topicOf(s, m);
+  return topic && topicMeasures(s, topic).length > 1 ? `${s.measures?.[m.measure ?? 0]}, ${m.label}` : m.label;
+}
+
+/** A statistic's name with its topic: "Religion, Catholic, NI 2021, by council"; '' for a map. @param {CatalogueRow} s @param {CatalogueRowMember | undefined} m */
+export const statisticName = (s, m) => { const topic = m && topicOf(s, m); return topic ? `${topic.name}, ${statisticLabel(s, m)}` : ''; };
+
+/** How many topics a series of statistics lists: its own, or the maps of a row of maps (Road Traffic Collisions). @param {CatalogueRow} s */
+export const topicCount = (s) => s.topics?.length || rowEditions(s).length;
 
 /**
  * The pairs a row's Compare offers: every drawable edition (or version) of the row, the first
@@ -116,6 +165,22 @@ export function comparable(s, rec) {
 }
 
 /**
+ * A span of years as the catalogue writes it: "1977", "1915–1977", or "1915–present" for a row with
+ * a map still in force (Phelim Birch, 20 Nov 2026).
+ * @param {number[] | null | undefined} years @param {boolean} [present]
+ * @returns {string}
+ */
+export const rowSpan = (years, present = false) => (!years ? '' : present ? `${years[0]}–present` : yearSpan(years[0] ?? 0, years[1] ?? 0));
+
+/**
+ * A map's feature count where it is worth giving: not for a map of one feature (Phelim Birch, 3 Dec
+ * 2026), nor where the row says its features are not things to count. Null when there is none to show.
+ * @param {number | null | undefined} n @param {{ noCount?: boolean | undefined } | null | undefined} r  the map's record
+ * @returns {number | null}
+ */
+export const shownCount = (n, r) => (!r?.noCount && typeof n === 'number' && Number.isFinite(n) && n > 1 ? n : null);
+
+/**
  * A row's citation, as Cite copies it: whom to credit (packages/core/src/credits.mjs), the row's
  * name and years, what it is, and where.
  * @param {CatalogueRow} s
@@ -125,7 +190,7 @@ export function comparable(s, rec) {
  */
 export function rowCitation(s, url, accessed) {
   const who = rowCreditLine(s) || 'Civgraph';
-  const years = s.years ? (s.years[0] === s.years[1] ? String(s.years[0]) : `${s.years[0]}–${s.years[1]}`) : '';
+  const years = rowSpan(s.years, s.present);
   return `${who}. ${s.name}${years && !s.name.includes(years) ? ` (${years})` : ''} [map series]. Civgraph, ${url} (accessed ${accessed}).`;
 }
 
@@ -200,9 +265,14 @@ export const passesProviders = (ids, chosen) => !chosen?.length || chosen.some((
 export function mapTitle(s, id) {
   if (!s) return '';
   const member = [...(s.members || []), ...(s.local || [])].find((m) => m.id === id);
-  // A measure of a statistic leads its label: "Religion: Catholic, NI 2021, by council".
-  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return `${s.name}${'measure' in member ? ': ' : ', '}${member.label}`;
-  return s.name;
+  // A statistic goes by its topic, not by the series the topic is in: "Religion: Catholic, NI 2021, by council".
+  const topic = member && topicOf(s, member);
+  if (topic) return `${topic.fullName || topic.name}${topicMeasures(s, topic).length > 1 ? ': ' : ', '}${statisticLabel(s, member)}`;
+  // A row that shares its name with another goes by its full one; some maps go by another name than
+  // their row's ("District Electoral Divisions/Wards, 1994"), or by their own alone ("Garda Regions").
+  const name = member?.rowName || s.fullName || s.name;
+  if (member && (s.members.length > 1 || s.local?.some((m) => m.id === id))) return s.ownNames ? member.label : `${name}, ${member.label}`;
+  return name;
 }
 
 /**

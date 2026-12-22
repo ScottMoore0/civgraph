@@ -4,7 +4,7 @@
  * colour freed by a map taken off is the first one reused, so an edition swapped in by the timeline
  * takes the colour of the one it replaced. Maps whose colour means something keep their own:
  * rasters and terrain, census and other statistics, anything with a data-driven style, and the
- * categories whose colours stand for classes (geology, flood risk, water quality...). Election
+ * categories whose colours stand for classes (geology, referendums...). Election
  * results restyle their geography themselves (maplibre-main-adapter.js applyElectionStyle).
  *
  * The palette is registry data (data/registries/colours.json map.loadOrder; a placeholder until the
@@ -17,11 +17,12 @@ export const LOAD_ORDER_PALETTE = Object.freeze([.../** @type {string[]} */ (/**
 
 /**
  * Layer categories (the layer metadata's `category`) whose maps keep the colours they were given,
- * because a colour there stands for a class: a rock type, a flood return period, a water-quality
- * status, a referendum's side.
+ * because a colour there stands for a class: a rock type, a share of the population,
+ * a referendum's side. Flood and water quality maps are drawn in one colour each, so they take the
+ * load-order colours as every other map does (Phelim Birch, 2-3 Dec 2026).
  */
 export const OWN_COLOUR_CATEGORIES = Object.freeze(new Set([
-  'Geology and Geophysics', 'geology', 'flood', 'Water Quality', 'Population data', 'Referendums', 'Polling & Voting',
+  'Geology and Geophysics', 'geology', 'Population data', 'Referendums', 'Polling & Voting',
 ]));
 
 /** The geometries a load-order colour is for: boundaries (polygons and lines) and points. */

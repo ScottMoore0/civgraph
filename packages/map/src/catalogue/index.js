@@ -24,12 +24,12 @@ import { AddressGeocoder, parsePostcode } from './geocoder.js';
 import { CATALOGUE_CSS } from './styles.js';
 import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
-import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
+import { CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_MAP_NOTES_URL, CATALOGUE_PEOPLE_URL, CATALOGUE_PLACES_URL } from '../api-client.mjs';
 import { initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
-import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_CATEGORY_ICONS, themeShelfId, shelfLook } from './icons.js';
+import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_ICONS, categoryShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
-import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
+import { esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
 import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
@@ -47,7 +47,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds } from './row-model.mjs';
+import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -280,11 +280,21 @@ export class CatalogueNext {
     this.mapAbout = null;
     /** @type {Promise<void> | undefined} */
     this.mapAboutPromise = undefined;
+    // The maps' notes (?view=map-notes), not in the first load either: fillNotes asks for them when
+    // a row is first opened.
+    /** @type {Record<string, string> | null} */
+    this.mapNotes = null;
+    /** @type {Promise<void> | undefined} */
+    this.mapNotesPromise = undefined;
     /** @type {CatalogueCompare | null} */
     this.compare = null;
     this.picking = false;
     /** @type {Set<string>} maps and elections loading */
     this.busy = new Set();
+    /** When a letter was last typed on a row's menu, and the choice waiting for the typing to stop (onYearTyped). */
+    this.pickTyped = -Infinity;
+    /** @type {number | undefined} */
+    this.pickTimer = undefined;
     /** How many choices were made from each statistic on the map (statistics.js changeStatistic). @type {Map<string, number>} */
     this.statisticTurns = new Map();
     /** @type {Set<string>} */
@@ -621,6 +631,7 @@ export class CatalogueNext {
     this.ui.syncCatalogueSearchActionButtons?.(scope);
     this.ui.syncDownloadButtons?.(scope);
     this.rovingChips(scope);
+    this.fillNotes(scope);
     this.syncState();
     if (this.scrollTarget) requestAnimationFrame(() => this.scrollToTarget());
   }
@@ -663,11 +674,10 @@ export class CatalogueNext {
     /** @type {Record<string, number>} */
     const out = { elections: this.visibleElections().length, books: searching ? this.bookHits?.size || 0 : this.books?.books?.length || 0 };
     // Each section counts its maps (every map a row can add: editions, versions, council maps), not its rows;
-    // Statistics counts its subjects, the rows its list shows (owner, 9 Dec 2026), as each has a map for
-    // every place, year and area.
+    // Statistics counts its topics (owner, 9 Dec 2026), as each has a map for every place, year and area.
     /** @param {CatalogueRow} s */
     const mapsIn = (s) => (searching ? (this.searchHits?.get(s.id)?.members?.length || s.members.length) : s.members.length + (s.local?.length || 0));
-    for (const [id, kind] of /** @type {Array<[string, string]>} */ (SECTIONS)) out[id] = this.data.series.filter((s) => s.kind === kind && (!searching || this.searchHits?.has(s.id))).reduce((n, s) => n + (id === 'statistics' ? 1 : mapsIn(s)), 0);
+    for (const [id, kind] of /** @type {Array<[string, string]>} */ (SECTIONS)) out[id] = this.data.series.filter((s) => s.kind === kind && (!searching || this.searchHits?.has(s.id))).reduce((n, s) => n + (Cards.isCard(s) ? (searching && this.searchHits?.get(s.id)?.topics || s.topics).length : id === 'statistics' && !searching ? topicCount(s) : mapsIn(s)), 0);
     return out;
   }
 
@@ -808,6 +818,9 @@ export class CatalogueNext {
     const r = this.rec(id);
     if (r.years?.length) return r.years.some((y) => this.inYears('maps', y));
     const y = yearOf(r.date);
+    // A map of a span of years is in a chosen range that any of its years is in.
+    const last = yearOf(r.dateEnd);
+    if (y && last) { const { lo, hi, narrowed } = this.yearRange('maps'); return !narrowed || (y <= Number(hi) && last >= Number(lo)); }
     if (Number.isFinite(y)) return this.inYears('maps', y);
     return !this.yearRange('maps').narrowed || Boolean(this.filters.undated);
   }
@@ -825,9 +838,8 @@ export class CatalogueNext {
     const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
     const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : creditLine(raw.map(shown), derived);
     let count = '';
-    const n = r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null);
-    // Number.isFinite has passed the count used.
-    if (Number.isFinite(n) && /** @type {number} */ (n) > 0) count = `${siteNumber(/** @type {number} */ (n))} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, /** @type {number} */ (n)) : 'features'), /** @type {number} */ (n))}`;
+    const n = shownCount(r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null), r);
+    if (n) count = `${siteNumber(n)} ${unitWord(r.unit || (m && this.ui.getMapFeatureUnitLabel ? this.ui.getMapFeatureUnitLabel(m, n) : 'features'), n)}`;
     const constituencies = /^constituencies-/.test(this.seriesOfMap?.get(id) || '');
     return [date && r.date && !constituencies ? mapDate(r) : '', providers, count].filter(Boolean).join(' · ');
   }
@@ -856,10 +868,13 @@ export class CatalogueNext {
   rowAboutHtml(mapId) {
     // A map in no row finds no row.
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(mapId)));
-    if (!s?.about) return '';
+    // A statistic's is its topic's.
+    const m = s?.members.find((x) => x.id === mapId);
+    const of = (s && m && topicOf(s, m)) || s;
+    if (!of?.about) return '';
     // The row's source lists come with the maps' descriptions (ensureMapAbout), on Details only.
-    const sources = this.mapAbout?.rows[s.id];
-    return MapsView.aboutHtml(sources ? { ...s.about, sources } : s.about, { heading: s.name, sources: true });
+    const sources = this.mapAbout?.rows[of.id];
+    return MapsView.aboutHtml(sources ? { ...of.about, sources } : of.about, { heading: of.name, sources: true });
   }
 
   /** Whether the maps' descriptions have come (or a Details page need not wait for them). */
@@ -881,6 +896,31 @@ export class CatalogueNext {
       })
       .catch(() => { this.mapAboutPromise = undefined; });
     return this.mapAboutPromise;
+  }
+
+  /** A map's note, '' when it has none, null when the notes have not come. @param {string} id @returns {string | null} */
+  noteOf(id) {
+    return this.rec(id).note || (this.mapNotes ? this.mapNotes[id] || '' : null);
+  }
+
+  /**
+   * The notes of the opened rows just drawn before the maps' notes came (view-maps.js factsHtml marks
+   * them): asked for with the first opened row and kept, then written into the facts on the page.
+   * Never rejects: a failed answer leaves a row without its note, and the next opened row asks again.
+   * @param {ParentNode} scope
+   */
+  fillNotes(scope) {
+    if (!scope.querySelector('[data-cn-note-of]')) return;
+    this.mapNotesPromise ||= fetch(CATALOGUE_MAP_NOTES_URL).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`map-notes: ${r.status}`))))
+      .then((/** @type {import('../../../types/index.js').ApiV1.CatalogueMapNotesAnswer} */ doc) => {
+        this.mapNotes = doc.notes || {};
+        this.root?.querySelectorAll('[data-cn-note-of]').forEach((facts) => {
+          const id = facts.getAttribute('data-cn-note-of') || '';
+          facts.removeAttribute('data-cn-note-of');
+          facts.insertAdjacentHTML('beforeend', MapsView.noteHtml(this.noteOf(id)));
+        });
+      })
+      .catch(() => { this.mapNotesPromise = undefined; });
   }
 
   /** The map's own description and sources (descriptions.json `maps`), for its Details page under
@@ -951,18 +991,18 @@ export class CatalogueNext {
     return true;
   }
 
-  /** The theme a statistic's row sits under, as a shelf of the Statistics section. */
-  /** @param {CatalogueRow} s @returns {{ id: string, name: string, flat: true } | undefined} */
-  themeOf(s) {
-    const theme = this.subjectById?.get(s.subject)?.themes?.find((t) => t.series.includes(s.id));
-    return theme && { id: themeShelfId(theme.id), name: theme.name, flat: true };
+  /** The category a series of statistics is in (Census, Other), as a shelf of the Statistics section. */
+  /** @param {CatalogueRow} s @returns {{ id: string, name: string, flat: true, category: true } | undefined} */
+  categoryOf(s) {
+    const category = this.subjectById?.get(s.subject)?.categories?.find((x) => x.series.includes(s.id));
+    return category && { id: categoryShelfId(category.id), name: category.name, flat: true, category: true };
   }
 
   /** The shelf a series sits on in the open section (Boundaries merges four into Environment). */
   /** @param {CatalogueRow} s */
   shelfIn(s) {
     for (const [id, m] of Object.entries(MERGED_SHELVES[this.section] || {})) if (m.shelves.includes(s.shelf)) return id;
-    return this.themeOf(s)?.id || s.shelf;
+    return this.categoryOf(s)?.id || s.shelf;
   }
 
   /** @returns {VisibleShelf[]} */
@@ -996,17 +1036,15 @@ export class CatalogueNext {
       shelves = shelves.filter((x) => !parts.includes(x));
       shelves.splice(at, 0, merged);
     }
-    // The Statistics section has a shelf for each theme (a series of a category: Census, Other); a
-    // statistic of another subject keeps its own shelf.
+    // The Statistics section has a shelf for each category; a statistic of another subject keeps its own.
     if (this.section === 'statistics') {
       shelves = shelves.flatMap((x) => {
-        const themed = x.subjects.flatMap(({ sub, series }) => (sub.themes || []).map((t) => {
-          const own = series.filter((s) => t.series.includes(s.id));
+        const parts = x.subjects.flatMap(({ sub, series }) => (sub.categories || []).flatMap((category) => {
+          const own = series.filter((s) => category.series.includes(s.id));
           const best = Math.max(0, ...own.map(score));
-          const category = sub.categories?.find((cat) => cat.id === t.category);
-          return { sh: { id: themeShelfId(t.id), name: t.name, subjects: [sub.id], flat: true, ...(category ? { category } : {}) }, subjects: [{ sub, series: own, best }], count: own.length, best };
-        })).filter((t) => t.count);
-        return themed.length ? themed : [x];
+          return own[0] ? [{ sh: { .../** @type {CatalogueShelf} its rows are in it */ (this.categoryOf(own[0])), subjects: [sub.id] }, subjects: [{ sub, series: own, best }], count: own.length, best }] : [];
+        }));
+        return parts.length ? parts : [x];
       });
     }
     if (this.query) shelves = shelves.filter((x) => x.count).sort((a, b) => b.best - a.best);
@@ -1390,7 +1428,7 @@ export class CatalogueNext {
     }
     if (view === 'series' && !this.seriesById?.has(id)) {
       // A row merged into another (seriesRedirects) opens that row, at the same map if it has it; a
-      // row joined into a statistic as one of its measures, at that measure.
+      // row that is now a topic of a series of statistics, or a measure of one, at that topic.
       const to = followSeriesRedirect(this.data?.seriesRedirects, id, (x) => Boolean(this.seriesById?.has(x)));
       const row = to ? this.seriesById?.get(to) : undefined;
       const start = row && !rest[0] ? Cards.formerStatistic(this, row, id) : '';
@@ -1571,7 +1609,7 @@ export class CatalogueNext {
     el.scrollIntoView({ block: 'start' });
     // The section tabs stick to the top of the pane: start the row just below them, not under them.
     const s = this.scroller || this.findScroller();
-    // So does the heading a statistic is under.
+    // So does a sticky heading.
     const head = el.closest('.cn-block')?.querySelector('.cn-block__head--sticky') || el.closest('.cn-shelf')?.querySelector('.cn-shelf__head');
     const stuck = head && !head.contains(el) && el !== head.parentElement ? head.getBoundingClientRect().bottom : 0;
     const under = Math.max(this.tabsEl?.getBoundingClientRect().bottom || 0, stuck) + 8 - el.getBoundingClientRect().top;
@@ -1656,6 +1694,7 @@ export class CatalogueNext {
 
   /** @param {KeyboardEvent} e */
   onKeyDown(e) {
+    if (e.key.length === 1 && /** @type {Element} */ (e.target).matches?.('[data-cn-pick-edition]')) this.pickTyped = performance.now();
     // Escape in the Provider list closes it, back to its button.
     if (e.key === 'Escape' && this.providerListOpen && /** @type {Element} */ (e.target).closest?.('[data-cn-providers]')) {
       e.preventDefault();
@@ -1705,7 +1744,19 @@ export class CatalogueNext {
   onYearTyped(e) {
     // An opened row's "Details for" menu chooses the map whose details show (view-maps.js pickerHtml).
     const pick = /** @type {HTMLSelectElement | null} */ (/** @type {Element} */ (e.target).closest?.('[data-cn-pick-edition]'));
-    if (pick) { this.select(/** @type {string} */ (pick.dataset['cnPickEdition']), pick.value, '[data-cn-pick-edition]'); return; }
+    if (pick) {
+      // A statistic's place, year, area or measure keeps the focus on its own menu.
+      const choice = pick.dataset['cnChoice'];
+      const choose = () => {
+        if (choice === 'place') Cards.choosePlace(this, pick.value);
+        this.select(/** @type {string} */ (pick.dataset['cnPickEdition']), pick.value, choice ? `[data-cn-choice="${choice}"], [data-cn-pick-edition]` : '[data-cn-pick-edition]');
+      };
+      // A name typed on a closed menu ("reli") chooses at each letter: the row is drawn again, with a
+      // new menu, once the typing has stopped.
+      clearTimeout(this.pickTimer);
+      if (performance.now() - this.pickTyped < 100) this.pickTimer = window.setTimeout(choose, 500); else choose();
+      return;
+    }
     const provider = /** @type {HTMLInputElement | null} */ (/** @type {Element} */ (e.target).closest?.('[data-cn-provider]'));
     if (provider) {
       const id = /** @type {string} */ (provider.dataset['cnProvider']);
@@ -1876,12 +1927,7 @@ export class CatalogueNext {
     btn.setAttribute('aria-expanded', String(open));
     const body = /** @type {HTMLElement | null | undefined} */ (btn.closest('.cn-shelf')?.querySelector('.cn-shelf__body'));
     if (body) setHidden(body, !open);
-    // A closed theme of the Statistics section has no rows drawn (view-maps.js shelfHtml).
-    if (open && body && !body.firstElementChild) {
-      const shelf = this.visibleShelves().find((x) => x.sh.id === id);
-      if (shelf) body.innerHTML = MapsView.flatHtml(this, shelf.subjects, shelf.sh);
-      this.afterDraw(body);
-    } else if (open && body) this.fitChips(body);
+    if (open && body) this.fitChips(body);
     this.saveStore();
   }
 
@@ -1933,10 +1979,9 @@ export class CatalogueNext {
     for (const { sh, subjects, count } of shelves) {
       const [look, col] = shelfLook(sh.id) || ['map', MAP_COLOURS.catalogueFallback];
       const ic = SHELF_ICON_IN[this.section]?.[sh.id] || look;
-      // The statistics' categories (Census, Other), each above its series.
-      const category = MapsView.categoryStarting(this, shelves, sh);
-      if (category) out.push({ id: MapsView.categoryAnchor(category.id), label: category.name, count: shelves.filter((x) => x.sh.category?.id === category.id).reduce((n, x) => n + x.count, 0), level: 1, ...(STATISTICS_CATEGORY_ICONS[category.id] ? { icon: STATISTICS_CATEGORY_ICONS[category.id] } : {}) });
-      out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: sh.category && !this.query ? 2 : 1, icon: ic, colour: col });
+      out.push({ id: `cn-shelf-${sh.id}`, label: MapsView.shelfName(this.section, sh), count, level: 1, icon: ic, colour: col });
+      // A category of the statistics (Census, Other) lists its series, each with its topics counted.
+      if (sh.category) for (const s of subjects.flatMap((x) => x.series)) out.push({ id: `cn-row-${s.id}`, label: s.name, count: topicCount(s), level: 2, ...(STATISTICS_ICONS[s.id] ? { icon: STATISTICS_ICONS[s.id], colour: col } : {}) });
       if (!sh.flat && subjects.length > 1 && !FLAT_SECTIONS.has(this.section)) for (const { sub, series } of subjects) out.push({ id: `cn-subject-${sub.id}`, label: sub.name, count: series.length, level: 2 });
     }
     return out;
@@ -2048,7 +2093,7 @@ export class CatalogueNext {
     const toggle = /** @type {HTMLElement | null | undefined} */ (shelf?.querySelector('[data-cn-shelf][aria-expanded="false"]'));
     if (toggle) this.toggleShelf(toggle);
     el.scrollIntoView({ block: 'start' });
-    const focusTarget = /** @type {HTMLElement | null} */ (el.querySelector('[data-cn-shelf], .cn-subject__head, .category-section__title'));
+    const focusTarget = /** @type {HTMLElement | null} */ (el.querySelector('[data-cn-shelf], .cn-subject__head, .category-section__title, .cn-category, [data-cn-expand]'));
     if (focusTarget) {
       if (!focusTarget.matches('button')) focusTarget.tabIndex = -1;
       focusTarget.focus({ preventScroll: true });
@@ -2058,7 +2103,7 @@ export class CatalogueNext {
   /* ================================================================ actions on the map */
 
   /** @param {string} id */
-  isLoaded(id) { try { return Boolean(this.ui?.onCheckMapLoaded?.(id)); } catch { return false; } }
+  isLoaded(id) { try { return Boolean(this.ui?.onCheckMapLoaded?.(id, { single: this.data?.maps[id]?.kind === 'statistic' })); } catch { return false; } }
   /** @param {string} id */
   isVisible(id) { try { return this.ui?.onCheckMapVisible ? Boolean(this.ui.onCheckMapVisible(id)) : true; } catch { return true; } }
   /** @param {CatalogueRowElection} e */
@@ -2165,6 +2210,9 @@ export class CatalogueNext {
   /** @param {string} id */
   details(id) { this.ui.showCatalogueDetailView?.(id, true); }
 
+  /** A map's own data file, or the file of the map it draws (`cloneOf`). @param {string} id @returns {string | null} */
+  fileUrlOf(id) { return resolveMapDownloadUrl(this.full(id), (other) => this.full(other)); }
+
   /**
    * What a map can be downloaded as: its data files (FlatGeobuf, GeoJSON, the source's own files,
    * statistics), then, unless `images` is false, a picture of the current view.
@@ -2175,14 +2223,14 @@ export class CatalogueNext {
     /** @type {MenuItem[]} */
     const out = [];
     if (!full) return out;
-    if (resolveMapDownloadUrl(full)) out.push({ label: 'FlatGeobuf (.fgb)', icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(id) });
+    if (this.fileUrlOf(id)) out.push({ label: 'FlatGeobuf (.fgb)', icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(id) });
     // A map made of several layers with no file of its own (the electoral divisions: one layer per
     // province) offers each layer's own file, named by its part. It offered only a picture of the
     // view (Phelim Birch, 17 Dec 2026: "the ED download issue").
     else {
       const variants = /** @type {Array<string | { id?: string, label?: string }>} */ ((/** @type {{ variants?: unknown[] }} */ (full)).variants || []);
       for (const cid of compositeChildIds(full)) {
-        if (!resolveMapDownloadUrl(this.full(cid))) continue;
+        if (!this.fileUrlOf(cid)) continue;
         const v = variants.find((x) => typeof x === 'object' && x?.id === cid);
         const part = (typeof v === 'object' && v?.label) || this.labelOf(cid);
         out.push({ label: `${part}: FlatGeobuf (.fgb)`, icon: 'download', onSelect: () => this.ui.onDownloadFgb?.(cid) });
@@ -2203,7 +2251,7 @@ export class CatalogueNext {
   mapImagesFor(id) {
     const full = this.full(id);
     if (!full || !this.ui.onExportMapImage) return [];
-    const vector = resolveMapDownloadUrl(full) || compositeChildIds(full).some((cid) => resolveMapDownloadUrl(this.full(cid)));
+    const vector = this.fileUrlOf(id) || compositeChildIds(full).some((cid) => this.fileUrlOf(cid));
     if (!vector) return [];
     const exportImage = /** @type {(mapId: string, format: string) => unknown} */ (this.ui.onExportMapImage);
     return [
@@ -2303,7 +2351,7 @@ export class CatalogueNext {
     const m = s?.members.find((x) => x.id === id) || local;
     const year = yearOf(r.date);
     const who = creditLine(r.provider || [], r.derivedFrom || []) || 'Civgraph';
-    const title = s && (s.members.length > 1 || local) ? `${s.name}, ${m?.label || ''}` : (s?.name || r.name || id);
+    const title = (s && statisticName(s, m)) || (s && (s.members.length > 1 || local) ? `${s.name}, ${m?.label || ''}` : (s?.name || r.name || id));
     this.citeMenu(btn, { who, title, year: year || undefined, kind: 'map layer', url: this.shareUrl(id), accessed: accessedOn(new Date()) }, () => this.flash(btn, 'Citation copied'));
   }
 
@@ -2348,7 +2396,7 @@ export class CatalogueNext {
   citeRow(sid, btn) {
     const s = this.seriesById.get(/** @type {string} */ (sid));
     if (!s) return;
-    const years = s.years ? (s.years[0] === s.years[1] ? String(s.years[0]) : `${s.years[0]}–${s.years[1]}`) : '';
+    const years = span(s.years, s.present);
     this.citeMenu(btn, { who: rowCreditLine(s) || 'Civgraph', title: s.name, year: years || undefined, kind: 'map series', url: this.rowShareUrl(s), accessed: accessedOn(new Date()) }, () => this.flashTitle(btn, 'Citation copied'));
   }
 
@@ -2394,16 +2442,18 @@ export class CatalogueNext {
    * keeps the map's own record. Phelim Birch's review, owner-approved 20 Nov 2026: the Details page
    * had the old layer list's names.
    * @param {string} id
-   * @returns {{ title: string, trail: string[], colour: string, partLabel: (partId: string) => string } | null}
+   * @returns {{ title: string, date: string, trail: string[], colour: string, partLabel: (partId: string) => string } | null}
    */
   detailNames(id) {
     const s = this.seriesById?.get(/** @type {string} */ (this.seriesOfMap?.get(id)));
     if (!s) return null;
     const section = sectionOfKind(s.kind);
-    const shelf = this.themeOf(s) || this.shelfById?.get(s.shelf);
+    const shelf = this.categoryOf(s) || this.shelfById?.get(s.shelf);
     const r = this.rec(id);
     return {
       title: mapTitle(s, id),
+      // The date the row shows for it, so a date derived from its name or its row is on the page too.
+      date: r.date ? mapDate(r) : '',
       trail: catalogueTrail({
         section: /** @type {string} */ (SECTIONS.find(([sid]) => sid === section)?.[2] || ''),
         flatSection: FLAT_SECTIONS.has(section),
@@ -2426,6 +2476,8 @@ export class CatalogueNext {
     const local = s?.local?.find((x) => x.id === id);
     // A member or council map found is the row's.
     if (local) return `${/** @type {CatalogueRow} */ (s).name}: ${local.label}`;
+    const statistic = s && statisticName(s, m);
+    if (statistic) return statistic;
     return m ? (/** @type {CatalogueRow} */ (s).members.length > 1 ? m.label : /** @type {CatalogueRow} */ (s).name) : (this.rec(id).name || id);
   }
 

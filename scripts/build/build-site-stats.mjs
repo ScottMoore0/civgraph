@@ -180,6 +180,14 @@ const graphManifest = optionalJson(path.join(GRAPH_DIR, 'manifest.json'));
 const catalogue = readJson('data/database/maps.json');
 const persons = readJson(path.join(BROWSE_DIR, 'persons.json'));
 const sources = readJson(path.join(BROWSE_DIR, 'sources.json'));
+// The people who stood at least once (owner, 21 Dec 2026: Home's "election candidates"): the
+// persons index less the registered people who never stood (office-holders, nonCandidate), counted
+// from the index's own shards, so the figure is whatever Browse lists.
+let candidatePeople = 0;
+for (const shard of persons.shards || []) {
+  const doc = readJson(path.join(BROWSE_DIR, String(persons.indexShardDir || '').replace(/^\/data\/browse\/?/, ''), shard.name));
+  for (const person of doc.items || doc) if (Number(person.totals?.stood) > 0) candidatePeople += 1;
+}
 const books = readJson('data/database/books.json');
 
 // numbers once the loop below has deleted the optional figures whose source is absent
@@ -189,6 +197,7 @@ const stats = {
   electionContests: contests,
   candidacies,
   people: persons.total,
+  candidates: candidatePeople,
   scannedBooks: (books.books || []).length,
   cataloguedSources: sources.total,
   // Opt-in figures: stated on some pages, not all. See CORE_KEYS.
@@ -229,6 +238,7 @@ const LABELS = {
   electionContests: 'election contests',
   candidacies: 'candidacies',
   people: 'people',
+  candidates: 'election candidates',
   scannedBooks: 'scanned books',
   cataloguedSources: 'catalogued sources',
   elections: 'elections',
@@ -252,6 +262,7 @@ const PROVENANCE = {
   electionContests: `${ELECTION_DIR}/*.json :: count of results[] across ${electionFiles} election files`,
   candidacies: `${ELECTION_DIR}/*.json :: total results[].candidates[] entries`,
   people: 'data/browse/persons.json :: total',
+  candidates: 'data/browse/person-shards/*.json :: items with totals.stood > 0 (the people with a candidacy; not the registered office-holders)',
   scannedBooks: 'data/database/books.json :: books[]',
   cataloguedSources: 'data/browse/sources.json :: total',
   elections: `${ELECTION_DIR}/*.json :: ${electionFiles} files, each calendar year's pre-1973 council polls counted once, as their round (countedElections, packages/map/src/ni-local-groups.mjs); by type: ${electionTypes.generalElections} general, ${electionTypes.byElections} by-elections, ${electionTypes.recallPetitions} recall petitions, ${Object.entries(electionTypes.others).map(([type, n]) => `${n} ${type}`).join(', ') || 'nothing else'}`,
@@ -331,7 +342,7 @@ function stampInto(/** @type {string} */ html) {
 const PARTIAL = args.includes('--partial');
 // --require k1,k2: the page states exactly these figures, each of which must be there (the Home page,
 // since 18 Dec 2026: Phelim Birch's four, maps, statistical tables, elections & referendums and
-// election candidates, are publicMaps, statistics, elections and people). Stricter than --partial.
+// election candidates, are publicMaps, statistics, elections and candidates: the people who stood, owner 21 Dec 2026). Stricter than --partial.
 const REQUIRED = argVal('--require')?.split(',').map((k) => k.trim()).filter(Boolean) || null;
 if (REQUIRED) {
   const unknown = REQUIRED.filter((k) => !(k in LABELS));

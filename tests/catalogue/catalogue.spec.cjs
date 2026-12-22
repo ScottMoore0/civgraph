@@ -19,7 +19,7 @@ const LGD_NEWEST = lgd.members[0].id;
 
 const ofKind = (kind) => catalogue.series.filter((s) => s.kind === kind);
 /** The rows of Surfaces & Scans, merged into the Scanned section (owner, 18 Dec 2026). */
-const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'geophysics-and-geochemical-survey-tellus-magnetic', 'geophysics-and-geochemical-survey-tellus-electromagnetic', 'water-quality-pollution-risk'];
+const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'water-quality-pollution-risk'];
 const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Scanned']];
 const mapsOf = (kind) => ofKind(kind).reduce((n, s) => n + s.members.length + (s.local?.length || 0), 0);
 const pane = (page) => page.locator('#catalogueFlatView [data-cn-root]');
@@ -50,8 +50,10 @@ const loaded = (page) => page.evaluate(() => window.__civgraphTest2.app.getLoade
 // (as a reader who had opened them this session) unless a test asks for the default.
 const ELECTION_SHELVES = ['dail', 'westminster', 'ni-devolved', 'ni-local', 'irish-local', 'pre-partition-local', 'european', 'referendum', 'presidential'];
 // Every shelf's id, and every theme's: the Statistics section has a shelf for each (icons.js themeShelfId).
-const STATISTIC_THEMES = catalogue.subjects.find((s) => s.id === 'census-statistics').themes;
-const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_THEMES.map((t) => `statistics-${t.id}`)];
+const STATISTIC_CATEGORIES = catalogue.subjects.find((s) => s.id === 'census-statistics').categories;
+/** The rows of the Statistics section, in its order: each series is one (Phelim Birch, 21 Dec 2026). */
+const STATISTIC_ROWS = STATISTIC_CATEGORIES.flatMap((c) => c.series.map((id) => catalogue.series.find((s) => s.id === id)));
+const SHELF_IDS = [...catalogue.shelves.map((s) => s.id), 'environment', ...ELECTION_SHELVES.map((g) => `e-${g}`), ...STATISTIC_CATEGORIES.map((c) => `statistics-${c.id}`)];
 const generals = catalogue.elections.filter((e) => e.kind !== 'by-election');
 // An election the election-bodies registry also lists under a second body has a row on that body's
 // shelf too (groups.alsoListed: the 1918 election on the Dáil and Westminster shelves).
@@ -103,7 +105,7 @@ test('C01 every series is listed, with thumbnail, years and jurisdiction', async
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
   await expect(row(page, LGD).locator('.catalogue-flat__toc-thumbwrap')).toHaveCount(1);
   await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('NI');
-  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1972–2022');
+  await expect(row(page, LGD).locator('.cn-row__meta')).toContainText('1973–present');
   expect(errors).toEqual([]);
 });
 
@@ -278,7 +280,7 @@ test('C07 other versions of an edition and a map\'s parts are reachable', async 
   await row(page, LGD).locator('[data-cn-expand]').click();
   await openPick(row(page, LGD), '1993');
   const versions = row(page, LGD).locator('.cn-sub', { hasText: 'Versions' });
-  await expect(versions).toContainText('OSNI 1:50,000');
+  await expect(versions).toContainText('1:50,000');
   // Each version has its own chip, Zoom, Download and Details.
   await expect(versions.locator('.cn-chip[data-cn-toggle]')).toHaveCount(await versions.locator('.cn-vlist__item').count());
   await expect(versions.locator('[data-cn-act="details"]')).toHaveCount(await versions.locator('.cn-vlist__item').count());
@@ -341,7 +343,7 @@ test('C09 provider and feature count are shown', async ({ page }) => {
   await expect(row(page, LGD).locator('.cn-facts')).not.toContainText('Local Government Boundary Commission');
   // The opened row keeps its strip of chips (N54); a chip's hover names the provider.
   await expect(row(page, LGD).locator(`:scope > .cn-chips [data-cn-toggle="${LGD_NEWEST}"]`)).toHaveAttribute('title', /Local Government Boundary Commission/);
-  await expect(row(page, 'census-census-grid').locator('.cn-row__credit')).toContainText(/\d,\d{3} /);
+  await expect(row(page, 'electoral-divisions-wards').locator('.cn-row__credit')).toContainText(/462 Wards/);
 });
 
 test('C10 each chip takes the colour of its row (the loaded-layers panel shows the colour a map is drawn in: N56)', async ({ page }) => {
@@ -414,7 +416,7 @@ test('C15 by-elections are one filter away', async ({ page }) => {
   await pane(page).locator('[data-cn-filter="ekind"][data-value="by-election"]').click();
   const expected = catalogue.elections.filter((e) => e.kind === 'by-election').length;
   await expect(pane(page).locator('.cn-erow')).toHaveCount(expected);
-  await expect(pane(page).locator('.cn-erow').first()).toContainText(/Bye?-election/);
+  await expect(pane(page).locator('.cn-erow').first()).toContainText(/bye?-election/i);
 });
 
 test('C16 books keep their covers, View, Markdown and Archive.org, readable in both themes', async ({ page }) => {
@@ -463,7 +465,7 @@ test('N69 places group by name and kind: a point shows a pin, a district lists i
   // Named as searched, they lead the list: the district (more editions) first.
   await expect(pane(page).locator('.cn-place').first()).toHaveAttribute('data-cn-place-kind', 'Local Government District');
   await expect(lgd.locator('summary .cn-place__kind')).toHaveText('Local Government District · 3 editions');
-  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name');
+  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name · 2015');
   // The district's closed row shows a shape; the town's its pin, an icon's size in the gazetteer's colour.
   await expect(lgd.locator('summary .cn-place__thumb--pin')).toHaveCount(0);
   const pin = town.locator('summary .cn-place__thumb--pin svg');
@@ -473,7 +475,7 @@ test('N69 places group by name and kind: a point shows a pin, a district lists i
   expect(look.fill).toBe('rgb(255, 102, 0)');
   // Opened, the district lists its editions oldest first, each with its shape and its own buttons.
   await lgd.locator('summary').click();
-  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1972', 'Local Government Districts 1984', 'Local Government Districts 1993']);
+  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1973', 'Local Government Districts 1984', 'Local Government Districts 1993']);
   await expect(lgd.locator('.cn-place__item .cn-place__thumb--pin')).toHaveCount(0);
   await expect(lgd.locator('.cn-place__item .catalogue-search__action-strip')).toHaveCount(3);
 });
@@ -568,9 +570,10 @@ test('C23 the sections are what a map draws, then Elections; Boundaries first', 
   await expect(tabs).toHaveCount(5);
   await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Scanned', 'Elections']);
   await expect(tabs.first()).toHaveAttribute('aria-current', 'true');
-  // Each section counts its maps, not its rows (Phelim Birch, 2026-10-10); Statistics its subjects,
-  // the rows it shows (owner, 9 Dec 2026), as each has a map for every place, year and area.
-  for (const [id, kind] of SECTION_TABS) await expect(pane(page).locator(`[data-cn-tab="${id}"] .cn-tab__count`)).toHaveText((id === 'statistics' ? ofKind(kind).length : mapsOf(kind)).toLocaleString('en-GB'));
+  // Each section counts its maps, not its rows (Phelim Birch, 2026-10-10); Statistics its
+  // topics (owner, 9 Dec 2026), which are inside its series' rows since 21 Dec 2026: a series
+  // without topics of its own lists its maps.
+  for (const [id, kind] of SECTION_TABS) await expect(pane(page).locator(`[data-cn-tab="${id}"] .cn-tab__count`)).toHaveText((id === 'statistics' ? ofKind(kind).reduce((n, s) => n + (s.topics?.length || s.members.length), 0) : mapsOf(kind)).toLocaleString('en-GB'));
   // The line under the tabs gives the same map count as the tab (QA 2026-11-11, M3: it said
   // "324 maps" beside "Boundaries 343"), in Phelim Birch's words since 18 Dec 2026.
   await expect(pane(page).locator('.cn-summary--count')).toContainText(`series with ${mapsOf('Boundary').toLocaleString('en-GB')} total maps`);
@@ -676,8 +679,8 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   // The 2019 ED council maps show with the 2019 edition only.
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
-  await openPick(ed, '31 May 2019');
-  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('Fingal (2019)');
+  await openPick(ed, '31 May 2019 (current)');
+  await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('County Dublin');
   await openPick(ed, '15 Feb 1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
   // Parts have their own download.
@@ -712,16 +715,18 @@ test('N18 shelves start closed; a link to a set opens its section, shelf and row
   await pane(page).locator('[data-cn-tab="places"]').click();
   for (const id of SURFACES_AND_SCANS) await expect(row(page, id)).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="historic"]').click();
-  // OSNI Orthophoto Coverage is listed here, and Road Traffic Collisions under Statistics (Phelim Birch, 15 Nov 2026).
-  await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(1);
+  // Coastline from OSNI Orthophotos, line maps and not scans, is under Places (Phelim Birch, Dec 2026); Road Traffic
+  // Collisions are under Statistics (15 Nov 2026).
+  await expect(row(page, 'aerial-imagery-and-elevation-osni-orthophoto-coverage')).toHaveCount(0);
   await pane(page).locator('[data-cn-tab="statistics"]').click();
-  // Statistics has a heading for each theme, its rows drawn when it is opened; the collisions are
-  // the last, under Other (Phelim Birch, 13 and 14 Dec 2026).
-  await expect(pane(page).locator('.cn-shelf__name')).toHaveText(STATISTIC_THEMES.map((t) => t.name));
+  // Statistics has a row for each series under its two categories, the collisions among Other's
+  // (Phelim Birch, 13, 14 and 21 Dec 2026).
+  await expect(pane(page).locator('.cn-shelf__head')).toHaveCount(0);
+  await expect(pane(page).locator('.cn-category')).toHaveText(STATISTIC_CATEGORIES.map((c) => c.name));
+  await expect(pane(page).locator('.cn-row__name')).toHaveText(STATISTIC_ROWS.map((s) => s.name));
   const collisions = row(page, 'roads-and-traffic-psni-road-traffic-collisions');
-  await expect(collisions).toHaveCount(0);
-  await pane(page).locator('[data-cn-shelf="statistics-other-road-traffic-collisions"]').click();
   await expect(collisions).toBeVisible();
+  await expect(collisions.locator('.cn-chip__label')).toHaveText(['2018 (Northern Ireland)', '2017 (Northern Ireland)', '2016 (Northern Ireland)', '2015 (Northern Ireland)', '2014 (Northern Ireland)', 'Rates 2014–2016 (Republic of Ireland)', '2013 (Northern Ireland)', 'Rates 2011–2013 (Republic of Ireland)']);
   // From there, a link to Provinces goes to Boundaries with its shelf and row open.
   await page.evaluate(() => { location.hash = 'cat=series/counties-provinces'; });
   await expect(pane(page).locator('[data-cn-tab="boundaries"]')).toHaveAttribute('aria-current', 'true');
@@ -745,14 +750,14 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   await pane(page).locator('[data-cn-tab="statistics"]').click();
   const stats = ofKind('Statistics').filter((s) => s.members.every((m) => catalogue.maps[m.id].status === 'placeholder'));
   for (const s of stats.slice(0, 5)) await expect(row(page, s.id).locator('.cn-badge--todo')).toHaveCount(1);
-  // Transport: routes and networks first, then collisions and road defects, and Way Points and
-  // GDF2s last (Phelim Birch's review, 11 Nov 2026).
+  // Transport: routes and networks first, and road defects last (Phelim Birch's reviews, 11 Nov and
+  // Dec 2026).
   await pane(page).locator('[data-cn-tab="places"]').click();
   const names = await pane(page).locator('#cn-shelf-transport .cn-row__name').allTextContents();
   expect(names[0]).toBe('Roads');
   // The collision rows are one since Phelim Birch's review of 12 Nov 2026 (#46/#47), listed under
   // Statistics since his comment of 15 Nov 2026; and "NI" left the defects row (#49).
-  expect(names.slice(-4)).toEqual(['Pothole Enquiries', 'Road Surface Defects', 'Way Points', 'GDF2s']);
+  expect(names.slice(-4)).toEqual(['Harbours, Ferries & Piers', 'Parking', 'Potholes', 'Surface Defects']);
   expect(names).not.toContain('Road Traffic Collisions');
   // Water opens with the coast (#70: the shelf's `first` list).
   expect((await pane(page).locator('#cn-shelf-water .cn-row__name').allTextContents())[0]).toBe('Coast');
@@ -775,13 +780,9 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   // Pre-partition Westminster maps are one all-island map each, with no parts.
   expect(catalogue.maps['pc-1885-ireland'].parts).toBeUndefined();
   expect(catalogue.maps['pc-1918-ireland'].parts).toBeUndefined();
-  // 2001 Wards keep their place among the census areas, with a note saying why.
-  const ward01 = row(page, 'census-super-output-area').locator('.cn-chips [data-cn-toggle="wards-2001"]');
-  await pane(page).locator('[data-cn-tab="boundaries"]').click();
-  const more = row(page, 'census-super-output-area').locator('[data-cn-more]:visible');
-  if (await more.count()) await more.click();
-  await expect(ward01).toHaveText(/2001/);
-  expect(await ward01.getAttribute('title')).toContain('Same map as Wards 1993');
+  // The 2001 copy of the 1993 wards is off the list (Phelim Birch, 30 Nov 2026); its address leads to them.
+  await expect(pane(page).locator('[data-cn-toggle="wards-2001"]')).toHaveCount(0);
+  expect(catalogue.mapLinks['wards-2001'] ?? catalogue.redirects['wards-2001']).toBeTruthy();
 });
 
 test('N28 live planning maps are dated as at their snapshot (owner, 11 Nov 2026)', async ({ page }) => {
@@ -789,8 +790,8 @@ test('N28 live planning maps are dated as at their snapshot (owner, 11 Nov 2026)
   const national = catalogue.maps['roi-national-planning-applications'];
   const roscommon = catalogue.maps['oda-map-00115-planning-application-boundaries-roscommon'];
   expect([national.date, national.dateAsAt]).toEqual(['2026-04-20', true]);
-  expect([roscommon.date, roscommon.dateAsAt]).toEqual(['2026-07-08', true]);
-  expect(roscommon.dateNote).toMatch(/8 Jul 2026/);
+  expect([roscommon.date, roscommon.dateAsAt]).toEqual(['2026-12-20', true]);
+  expect(roscommon.dateNote).toMatch(/20 Dec 2026/);
   // Maps not dated that way read as before.
   expect(catalogue.maps['pc-2023'].dateAsAt).toBeUndefined();
   await open(page);
@@ -876,6 +877,33 @@ test('N06 opening a row keeps its strip of chips; "Details for" chooses a map, b
   await expect.poll(() => route(page)).toMatch(new RegExp(`^series/${LGD}/`));
 });
 
+test("N06b a map's note is not in the first load: the first opened row asks for the notes, once, and shows them with the facts", async ({ page }) => {
+  const noted = catalogue.series.flatMap((s) => (s.members.length === 1 ? [] : s.members.filter((m) => !m.of && catalogue.maps[m.id]?.note).map((m) => ({ s, m }))));
+  const [first, second] = [noted.find(({ s }) => s.id === LGD), noted.filter(({ s }) => s.id === LGD)[1]];
+  const asked = [];
+  page.on('request', (r) => { if (r.url().includes('view=map-notes')) asked.push(r.url()); });
+  /** @type {() => void} */
+  let release = () => {};
+  const held = new Promise((resolve) => { release = () => resolve(undefined); });
+  await page.route('**/_api/catalogue?view=map-notes*', async (r) => { await held; await r.continue(); });
+  await open(page);
+  expect(asked).toEqual([]);
+  await row(page, LGD).locator('[data-cn-expand]').click();
+  await openPick(row(page, LGD), first.m.label);
+  const facts = row(page, LGD).locator('.cn-panel .cn-facts');
+  await expect(facts).toBeVisible();
+  await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(0);
+  release();
+  // The note comes last, whole, and once.
+  await expect(facts.locator('dt').last()).toHaveText('Note');
+  await expect(facts.locator('dt', { hasText: 'Note' })).toHaveCount(1);
+  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[first.m.id].note.replace(/\s+/g, ' ').trim());
+  // Kept: another map's note is drawn with its facts, with no second request.
+  await openPick(row(page, LGD), second.m.label);
+  await expect(facts.locator('dd').last()).toHaveText(catalogue.maps[second.m.id].note.replace(/\s+/g, ' ').trim());
+  expect(asked).toHaveLength(1);
+});
+
 test('N07 the archived classic catalogue (/maps/classic/) is unchanged', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'CIVGRAPH_CATALOGUE', { value: 'classic', writable: false }); });
   await page.goto('/maps/');
@@ -907,8 +935,8 @@ test('W16 an election also listed under a second body is on both shelves, one re
   await expect(pane(page).locator(`#cn-shelf-e-dail [data-cn-election="${key}"]`)).toHaveCount(1);
   const westminster = pane(page).locator(`#cn-shelf-e-westminster [data-cn-election="${key}"]`);
   await expect(westminster).toHaveCount(1);
-  // Filed under the Dáil, it says so on the Westminster shelf; its shelf count includes it.
-  await expect(westminster.locator('.cn-badge').first()).toHaveText('Dáil');
+  // No tag names its body (Phelim Birch, Dec 2026); the Westminster shelf's count includes it.
+  await expect(westminster.locator('.cn-badge')).toHaveCount(0);
   const onShelf = catalogue.elections.filter((e) => e.kind !== 'by-election' && e.bodySlug === 'house-of-commons-of-the-united-kingdom').length + 1;
   await expect(pane(page).locator('#cn-shelf-e-westminster .cn-erow')).toHaveCount(onShelf);
   // Turned on from one shelf, both rows show it on the map.
@@ -927,7 +955,7 @@ test('W19 the European shelf lists each year 1979-2019 as one entry for both ele
   await expect(shelf.locator('[data-cn-election="european-parliament__2019-05-23"], [data-cn-election="ireland-european__2019-05-24"]')).toHaveCount(0);
   const y2019 = shelf.locator('[data-cn-election="european-parliament-2019"]');
   await expect(y2019.locator('.cn-erow__title')).toHaveText('2019 European Parliament election');
-  await expect(y2019.locator('.cn-badge').first()).toHaveText('European');
+  await expect(y2019.locator('.cn-badge')).toHaveCount(0);
   // Each election keeps its own results page.
   await expect(y2019.locator('.cn-erow__members a')).toHaveText(['Republic of Ireland', 'Northern Ireland']);
   await expect(y2019.locator('.cn-erow__members a').first()).toHaveAttribute('href', '/browse/elections/ireland-european-2019-05-24');
@@ -1017,7 +1045,7 @@ test('W19 a member\'s own address still opens that election alone', async ({ pag
 
 test('N09 rows put their details beside the name; no blurbs, no histogram', async ({ page }) => {
   await open(page);
-  const r = row(page, 'counties-counties');
+  const r = row(page, 'electoral-divisions-wards');
   const [name, meta] = await Promise.all([r.locator('.cn-row__name').boundingBox(), r.locator('.cn-row__meta').boundingBox()]);
   expect(Math.abs(name.y - meta.y)).toBeLessThan(8);
   expect(meta.x).toBeGreaterThan(name.x + name.width - 1);
@@ -1102,7 +1130,7 @@ test('N22 a copied map link opens its row, even one that named only the section'
   await open(page, 'layers=eds-2019&lng=-8.05000&lat=53.50197&zoom=5.86&cat=boundaries', { shelves: 'closed' });
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
-  await expectPicked(ed, '31 May 2019');
+  await expectPicked(ed, '31 May 2019 (current)');
   await expect(ed).toBeInViewport();
   // The row's title starts below the sticky section tabs, not under them.
   const [tabsBottom, titleTop] = await page.evaluate(() => [document.querySelector('[data-cn-tabs]').getBoundingClientRect().bottom, document.querySelector('[data-cn-series="electoral-divisions-electoral-divisions"] .cn-row__name').getBoundingClientRect().top]);
@@ -1371,7 +1399,7 @@ test('N44 the Provider filter: several providers, with counts, combined with Whe
   expect(count).toBeGreaterThan(5);
   await osni.check();
   await expect(pane(page).locator('.cn-row')).toHaveCount(count);
-  await expect(box.locator('[data-cn-provider-summary]')).toHaveText('OSNI');
+  await expect(box.locator('[data-cn-provider-summary]')).toHaveText('LPS (OSNI)');
   // A second provider widens the list; Where narrows it.
   await box.locator('[data-cn-provider="cso"]').check();
   await expect.poll(() => pane(page).locator('.cn-row').count()).toBeGreaterThan(count);
@@ -1467,7 +1495,7 @@ test('N67 the Provider list: beside its button, most credited first, reorderable
   expect(await counts()).toEqual(desc);
   // A body of one jurisdiction carries its chip instead of saying it in its name; others carry none.
   const osni = prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="osni"]') });
-  await expect(osni.locator('.cn-prov__name')).toContainText('Ordnance Survey');
+  await expect(osni.locator('.cn-prov__name')).toContainText('Land & Property Services (OSNI)');
   await expect(osni.locator('.cn-prov__name')).not.toContainText('Northern Ireland');
   await expect(osni.locator('.cn-prov__juris')).toHaveText('NI');
   await expect(prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="tailte"]') }).locator('.cn-prov__juris')).toHaveText('ROI');
@@ -1537,15 +1565,15 @@ test('W59b at 375px: the tab reads Scanned and the Statistics icons are still 22
   await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-tab="historic"] .cn-tab__label')).toHaveText('Scanned');
-  const sizes = await pane(page).locator('.cn-shelf__icon svg, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
-  expect(sizes.length).toBe(STATISTIC_THEMES.length + 2);
+  const sizes = await pane(page).locator('.cn-row__icon, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  expect(sizes.length).toBe(17 + 2);
   for (const b of sizes) expect(b).toEqual([22, 22]);
 });
 
-test('W59 the Statistics headings and their two categories carry Alessio Coci\'s icons at 22px, in the heading\'s colour', async ({ page }) => {
+test('W59 the 17 series of Phelim Birch\'s list and their two categories carry Alessio Coci\'s icons at 22px, in the colour of the words', async ({ page }) => {
   await open(page, 'cat=statistics');
-  const heads = pane(page).locator('.cn-shelf__icon svg');
-  await expect(heads).toHaveCount(STATISTIC_THEMES.length);
+  const heads = pane(page).locator('.cn-row__icon');
+  await expect(heads).toHaveCount(17);
   const looks = await heads.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), box: el.getAttribute('viewBox'), stroke: el.getAttribute('stroke') }; }));
   for (const l of looks) expect(l).toEqual({ w: 22, h: 22, box: '0 0 24 24', stroke: 'currentColor' });
   const cats = pane(page).locator('.cn-category .cn-category__icon svg');
@@ -1680,7 +1708,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText(`Statistics › ${STATISTIC_THEMES.find((t) => t.series.includes(single.id)).name}`);
+  await expect(trail).toHaveText(`Statistics › ${STATISTIC_CATEGORIES.find((c) => c.series.includes(single.id)).name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {
@@ -1746,11 +1774,13 @@ test('N55 a map\'s own description shows in its row, as on its Details page; a m
   const description = (id) => page.evaluate((x) => window.uiController._catalogueNext.mapDescription(x), id);
   // The census statistics' own texts were AI-written and are gone (the 16 longer ones on 24 Nov, the
   // 69 template ones on 27 Nov 2026, owner-approved): none is left to show.
-  const census = catalogue.series.filter((x) => /^census-statistics-/.test(x.id));
+  const census = catalogue.series.filter((x) => x.topics);
   expect(census.length).toBeGreaterThan(0);
   for (const s of census.slice(0, 20)) expect(await description(s.members[0].id)).toBe('');
-  const one = row(page, census.find((x) => x.members.length === 1).id);
+  const one = row(page, census[0].id);
   await one.scrollIntoViewIfNeeded();
+  await one.locator('[data-cn-expand]').click();
+  await expect(one.locator('.cn-picker')).toBeVisible();
   await expect(one.locator('.cn-mapdesc')).toHaveCount(0);
   // The mechanism, with a description given to two maps of a row: the chosen map's shows under
   // "Details for", and only that one; choosing the other shows its own.
@@ -2000,17 +2030,18 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['pho
     const nuts = row(page, 'census-nuts-2-regions');
     await nuts.scrollIntoViewIfNeeded();
     const credit = nuts.locator('.cn-row__credit');
-    await expect(credit).toContainText('TÉ, OSNI, CSO');
+    await expect(credit).toContainText('TÉ, LPS (OSNI), CSO');
     await expect(credit).not.toContainText('derived from');
     expect((await credit.textContent()).length).toBeLessThan(40);
     expect(await lines(nuts)).toBeLessThanOrEqual(2);
     await expect(credit).toHaveAttribute('title', /Eurostat's NUTS codes and names/);
     await nuts.locator('[data-cn-expand]').click();
-    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, OSNI; derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
+    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, LPS (OSNI); derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
     // A row of maps derived from a person's maps keeps that person, and XrysD's own edition.
     const admin = row(page, 'local-government-administrative-areas');
     await admin.scrollIntoViewIfNeeded();
-    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
+    // Its own short credit while collapsed (owner, 21 Dec 2026: Phelim Birch's question C-O19).
+    await expect(admin.locator('.cn-row__credit')).toContainText('Moore, XrysD, Matthews');
     expect(await lines(admin)).toBeLessThanOrEqual(2);
     await admin.locator('[data-cn-expand]').click();
     await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");

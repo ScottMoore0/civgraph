@@ -33,7 +33,7 @@ export default definePlugin({
     phelim1921: { description: "Phelim's '1921 10 01 ROI.fgb' (Drive, 24 Oct 2026)" },
     reviewDir: { description: 'folder outside the repo for the Drogheda review candidates' },
   },
-  helpers: ['descriptions-docx.mjs', 'map-description-match.mjs'],
+  helpers: ['descriptions-docx.mjs', 'map-description-match.mjs', 'source-credits.mjs', 'source-links.mjs'],
   steps: {
     'lods-20260525': {
       title: 'Write the -lod0 and -lod1 FGBs of the 25 May 2026 delivery\'s eight layers',

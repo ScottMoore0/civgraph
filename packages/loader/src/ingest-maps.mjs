@@ -8,7 +8,8 @@
  *   render/metadata/feature-indexes/    -> layers.duplicates (the duplicate-feature-id sidecars)
  *   data/catalogue/{catalogue,places,people,map-about}.json, agent/maps-index.json -> document_parts (verbatim)
  *   data/catalogue/catalogue.json, split (core/src/catalogue-pane.mjs) -> document_parts
- *                                       'catalogue/catalogue-core.json', 'catalogue/contests.json'
+ *                                       'catalogue/catalogue-core.json', 'catalogue/contests.json',
+ *                                       'catalogue/map-notes.json'
  *   <browse>/maps.json, details/maps/, features.json (the Browse build) -> map_cards, feature_groups
  *
  * Records are stored as JSON.stringify of the parsed value: the documents are written by
@@ -18,7 +19,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { duplicateSidecar } from '@civgraph/core/layer-index.js';
-import { PANE_CONTESTS_DOCUMENT, PANE_CORE_DOCUMENT, splitCataloguePane } from '@civgraph/core/catalogue-pane.mjs';
+import { PANE_CONTESTS_DOCUMENT, PANE_CORE_DOCUMENT, PANE_NOTES_DOCUMENT, splitCataloguePane } from '@civgraph/core/catalogue-pane.mjs';
 import { legacyLayerId, renameLayerId } from '@civgraph/core/layer-renames.mjs';
 import { LEGACY_LAYER_ID_PREFIXES } from '@civgraph/core/layer-renames.mjs';
 import { TableWriter, bool, readJson, transaction, txt } from './db.mjs';
@@ -33,7 +34,7 @@ import { PART_CHARS } from '@civgraph/schema';
  * @typedef {{ slug?: string, id?: string, title?: string, [key: string]: unknown }} BrowseCard
  */
 
-/** The catalogue pane's whole document, which the load also stores split in two. */
+/** The catalogue pane's whole document, which the load also stores split in parts. */
 const PANE_DOCUMENT = 'catalogue/catalogue.json';
 
 export const MAP_SOURCES = {
@@ -179,11 +180,13 @@ export function ingestMaps(db, { root = REPO_ROOT, browseDir = null } = {}) {
       if (!existsSync(file)) continue;
       const text = readFileSync(file, 'utf8');
       splitParts(text).forEach((body, part) => dp.add({ name, part, body }));
-      // The pane's first-load core and its contest index, which /maps/ reads only on a search.
+      // The pane's first-load core, its contest index, which /maps/ reads only on a search, and its
+      // maps' notes, which it reads when a row is opened.
       if (name === PANE_DOCUMENT) {
-        const { core, contests } = splitCataloguePane(text);
+        const { core, contests, notes } = splitCataloguePane(text);
         splitParts(core).forEach((body, part) => dp.add({ name: PANE_CORE_DOCUMENT, part, body }));
         splitParts(contests).forEach((body, part) => dp.add({ name: PANE_CONTESTS_DOCUMENT, part, body }));
+        splitParts(notes).forEach((body, part) => dp.add({ name: PANE_NOTES_DOCUMENT, part, body }));
       }
     }
     counts['document_parts'] = dp.finish();

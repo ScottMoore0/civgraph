@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceholder, isRed, isRedundantNote, plain } from '../../scripts/ingest/idb-phelim/descriptions-docx.mjs';
 import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
+import { withCredits } from '../../scripts/ingest/idb-phelim/source-credits.mjs';
+import { withLinks } from '../../scripts/ingest/idb-phelim/source-links.mjs';
 import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
 const rels = '<Relationships><Relationship Id="rId9" Type="hyperlink" Target="https://example.org/a?x=1&amp;y=2" TargetMode="External"/></Relationships>';
@@ -114,6 +116,8 @@ test('a source that is wholly another map\'s name links to it; anything else sta
   assert.equal(named('Harbours, Ferries & Piers, Ferries'), 'ferries', 'a row name with a comma');
   assert.equal(named('Administrative Counties, 1994'), null, 'two rows share the name');
   assert.equal(named('Counties, 1977, page 4'), null);
+  const his = rowNameIndex(new Map([[/** @type {any} */ ({ heading: 'Electoral Divisions [2019] / Administrative Counties [other maps]' }), /** @type {any} */ ({ id: 'counties' })]]), /** @type {any} */ (catalogue));
+  assert.equal(his.get('Administrative Counties'), 'counties', 'a name in his own heading is his row, whatever other row has it');
   const kept = keepSources([{ label: '', empty: ['3'], items: [{ n: '1', segments: [{ text: 'Counties, 1957' }] }, { n: '2', segments: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }], named);
   assert.deepEqual(kept.groups, [{ items: [{ n: '1', text: 'Counties, 1957', map: 'c1957' }, { n: '2', text: [{ text: 'Act', url: 'https://x.ie' }, { text: ', page 9' }] }] }]);
 });
@@ -188,13 +192,20 @@ test('a heading resolved by hand: only as listed, row and heading as written, an
   assert.equal(matchByHand('Harbours', 'Gone', matches, /** @type {any} */ (catalogue)).id, null, 'a map no longer in the catalogue is not taken');
 });
 
+test('the hand list tells two headings of the same words apart by their place in his row', () => {
+  const same = [{ row: 'Harbours', heading: 'Views', nth: 1, id: 'ferries', how: 'the first' }, { row: 'Harbours', heading: 'Views', nth: 2, id: 'c1977', how: 'the second' }];
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue)).id, 'ferries');
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue), 2).id, 'c1977');
+  assert.equal(matchByHand('Harbours', 'Views', same, /** @type {any} */ (catalogue), 3).id, null);
+});
+
 test('the hand list: each heading once, each map in the catalogue, each with how; no map taken by a heading of a row described by another author', () => {
   const hand = JSON.parse(readFileSync('data/intake/phelim-description-heading-matches.json', 'utf8'));
   const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
   const desc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
   const keys = new Set();
   for (const m of hand.matches) {
-    const key = `${m.row}|${m.heading}`;
+    const key = `${m.row}|${m.heading}${m.nth ? `|${m.nth}` : ''}`;
     assert.ok(!keys.has(key), `${key} listed once`);
     keys.add(key);
     assert.ok(built.maps[m.id], `${key}: ${m.id} is a map of the catalogue`);
@@ -223,4 +234,43 @@ test('his note that a row needs no description is told from his other notes', ()
   assert.ok(isRedundantNote(' (Redundant category) '));
   assert.ok(!isRedundantNote('(To be written by Scott)'));
   assert.ok(!isRedundantNote('A redundant category of maps (see below).'));
+});
+
+test('a source number his document leaves empty takes the credit of his comment; one he has filled keeps his words', () => {
+  const credits = [{ map: 'a', n: '2', text: 'Paddy Matthews: Waterford wards', to: 'b' }, { map: 'gone', n: '1', text: 'x' }];
+  const maps = { a: { text: ['t'], sources: [{ items: [{ n: '1', text: 'one' }, { n: '3', text: 'three' }] }] } };
+  const out = withCredits(maps, credits);
+  assert.deepEqual(out.a.sources[0]?.items.map((i) => i.n), ['1', '2', '3']);
+  assert.deepEqual(out.a.sources[0]?.items[1], { n: '2', text: 'Paddy Matthews: Waterford wards', map: 'b' });
+  assert.equal(maps.a.sources[0]?.items.length, 2, 'the input is not changed');
+  assert.deepEqual(withCredits(out, [{ map: 'a', n: '2', text: 'other' }]), out);
+  assert.deepEqual(Object.keys(out), ['a']);
+});
+
+test('the words of a description that name another row link to it, and the text stays as written', () => {
+  const refs = [{ text: 'Places -> A & B', row: 'a-b', map: 'm1' }];
+  assert.equal(wordsHtml('See Places -> A & B.', refs), 'See <a href="#cat=series/a-b/m1" data-cn-goto="a-b" data-map="m1">Places -&gt; A &amp; B</a>.');
+  assert.equal(wordsHtml('See elsewhere.', refs), 'See elsewhere.');
+  assert.match(aboutHtml({ text: ['See Places -> A & B.'], refs }), /data-cn-goto="a-b"/);
+  assert.match(mapAboutHtml({ text: ['See Places -> A & B.'], refs }), /data-cn-goto="a-b"/);
+});
+
+test('every "(Transcript)" of a Local Government Board Order links to the order, and a source that is a Civgraph map to its page', () => {
+  const { maps } = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  /** @type {{ text: string | { text: string, url?: string }[], map?: string }[]} */
+  const items = Object.values(maps).flatMap((m) => /** @type {{ sources?: { items: [] }[] }} */ (m).sources || []).flatMap((g) => g.items);
+  const orders = items.filter((i) => /Local Government Board Order/.test(typeof i.text === 'string' ? i.text : i.text.map((s) => s.text).join('')));
+  assert.equal(orders.length, 6);
+  for (const o of orders) assert.ok(Array.isArray(o.text) && o.text.some((s) => s.text === '(Transcript)' && /local-government-board-order-[\d-]+\.pdf$/.test(s.url || '')), JSON.stringify(o));
+  for (const i of items) if (i.text === 'Townlands') assert.equal(i.map, 'all-ireland-townlands');
+});
+
+test('a re-import puts the links back, and they change nothing a second time', () => {
+  const doc = JSON.parse(readFileSync('data/catalogue/descriptions.json', 'utf8'));
+  const links = JSON.parse(readFileSync('data/intake/phelim-description-links.json', 'utf8'));
+  assert.deepEqual(withLinks(doc.rows, links.rows, links), doc.rows);
+  assert.deepEqual(withLinks(doc.maps, links.maps, links), doc.maps);
+  const bare = { m: { text: ['See Row.'], sources: [{ items: [{ n: '1', text: 'Townlands' }] }] } };
+  const linked = withLinks(bare, { m: [{ text: 'Row', row: 'r' }] }, { rows: {}, maps: {}, sources: { Townlands: 't' }, transcripts: {} });
+  assert.deepEqual(linked, { m: { text: ['See Row.'], refs: [{ text: 'Row', row: 'r' }], sources: [{ items: [{ n: '1', text: 'Townlands', map: 't' }] }] } });
 });

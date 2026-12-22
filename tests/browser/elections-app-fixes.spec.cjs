@@ -97,7 +97,7 @@ test.describe('Civgraph Elections: el-fixes', () => {
     await page.locator('#el-tools a[data-tab="byelections"]').click();
     await expect(page.locator('h1')).toBeVisible();
     await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(button).toContainText('By-elections');
+    await expect(button).toContainText('Bye-elections');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
     // On a wide screen the bar shows as before and the button does not.
     await page.setViewportSize({ width: 1200, height: 800 });

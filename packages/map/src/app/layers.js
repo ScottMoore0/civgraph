@@ -372,8 +372,14 @@ export class LayerMethods {
     return outcome;
   }
 
-  /** @this {LayerApp} @param {string} mapId */
-  isMapLoaded(mapId) {
+  /**
+   * Whether a map is on the map; a group is when one of its layers is.
+   * @this {LayerApp} @param {string} mapId
+   * @param {{ single?: boolean }} [how] single: the caller knows it is one layer, not a group, so its
+   *   record is not looked up (a row of statistics asks for 500 maps at each choice)
+   */
+  isMapLoaded(mapId, { single = false } = {}) {
+    if (single) return this.mapController.isLayerLoaded(mapId);
     const mapConfig = /** @type {LayerMapConfig | undefined} */ (dataService.getMapById(mapId));
     if (mapConfig?.isGroup && compositeChildIds(mapConfig).length) {
       return compositeChildIds(mapConfig).some((memberId) => this.mapController.isLayerLoaded(memberId));

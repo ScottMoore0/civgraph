@@ -10,7 +10,7 @@
   "renderedAssetPublicBase": "assets/thumbnails/features",
   "renderedAssetRegistry": "data/database/feature-thumbnails/rendered-assets.json",
   "note": "Search uses rendered feature thumbnail URLs only when listed in this manifest. Otherwise it falls back to deterministic bbox locator SVGs, avoiding missing-thumbnail request churn and map-layer loads during typing.",
-  "totalFeatureRecords": 63569,
+  "totalFeatureRecords": 63571,
   "totalMaps": 120,
   "totalRenderedAssetCount": 47217,
   "maps": {
@@ -19593,7 +19593,7 @@
     "eds-munster-1911": {
       "name": "Munster Electoral Divisions 1911",
       "colour": "#8B4513",
-      "featureCount": 999,
+      "featureCount": 1000,
       "renderedAssetBasePath": "https://data.civgraph.net/data/thumbnails/features/eds-munster-1911/",
       "renderedAssetCount": 999,
       "renderedAssetExtension": "png",
@@ -20603,7 +20603,7 @@
     "eds-munster-1926": {
       "name": "Munster Electoral Divisions 1926",
       "colour": "#CD853F",
-      "featureCount": 999,
+      "featureCount": 1000,
       "renderedAssetBasePath": "https://data.civgraph.net/data/thumbnails/features/eds-munster-1926/",
       "renderedAssetCount": 999,
       "renderedAssetExtension": "png",
@@ -31928,7 +31928,7 @@
       "fallback": "bbox-locator"
     },
     "lgd-1972": {
-      "name": "Local Government Districts 1972",
+      "name": "Local Government Districts 1973",
       "colour": "#00409B",
       "featureCount": 26,
       "renderedAssetBasePath": "https://data.civgraph.net/data/thumbnails/features/lgd-1972/",

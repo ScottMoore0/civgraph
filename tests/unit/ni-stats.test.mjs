@@ -117,13 +117,15 @@ test('the CSVs on this machine are the recorded ones, and have every column thei
   for (const e of entries) for (const column of [...e.tableColumns, e.csvKeyColumn, e.valueColumn]) assert.ok(headers.get(e.csv).has(column), `${e.id}: ${column}`);
 });
 
-test('the commissioned 2011 Data Zone maps say why 92 Data Zones have no figure, and the topics with no place yet are hidden', () => {
+test('the commissioned 2011 Data Zone maps say why 92 Data Zones have no figure, and no topic waits for a place', () => {
   const dz = entries.filter((e) => e.csv.includes('-2026-12-16-dz') && (e.year === 2011 || e.period));
   assert.ok(dz.length >= 10);
   for (const e of dz) assert.match(e.noFigureNote, /fewer than 200 usual residents in 2011/, e.id);
   // The overall measure and housing were not defined alike in the two censuses.
   for (const topic of ['deprived-any', 'deprived-housing']) assert.equal(entries.some((e) => e.topic === `${topic}-change`), false, topic);
-  for (const e of entries) assert.equal(e.hidden === true, /^(deprived-|low-paying|married|never-married|crowded-)/.test(e.topic), e.id);
+  // The 28 maps that waited hidden for a place have one (Phelim Birch's list of 21 Dec 2026).
+  assert.equal(entries.filter((e) => /^(deprived-|low-paying|married|never-married|crowded-)/.test(e.topic)).length, 28);
+  assert.deepEqual(entries.filter((e) => e.hidden).map((e) => e.id), []);
 });
 
 test('a Neighbourhood Renewal Area map is joined by name and marked as an estimate', () => {

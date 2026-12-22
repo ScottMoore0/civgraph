@@ -7,7 +7,7 @@
   "parties": 220,
   "matched": 103,
   "uncertain": 27,
-  "unmatched": 90,
+  "unmatched": 91,
   "requests": 474
  },
  "matches": {
@@ -2950,9 +2950,9 @@
    "offices": [],
    "leaders": []
   },
-  "labour-party-of-northern-ireland": {
+  "labour-party-of-northern-ireland-1985": {
    "qid": "Q6467508",
-   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "matchBasis": "owner override",
    "label": "Labour Party of Northern Ireland",
    "description": "UK political party",
    "enwiki": "Labour Party of Northern Ireland",
@@ -3841,7 +3841,7 @@
     {
      "qid": "Q6467508",
      "label": "Labour Party of Northern Ireland",
-     "civgraphSlug": "labour-party-of-northern-ireland"
+     "civgraphSlug": "labour-party-of-northern-ireland-1985"
     },
     {
      "qid": "Q7058511",
@@ -6366,6 +6366,11 @@
    ],
    "reason": "no political-party candidate found",
    "candidates": []
+  },
+  {
+   "slug": "labour-party-of-northern-ireland",
+   "title": "Labour Party of Northern Ireland",
+   "reason": "refused by override"
   }
  ],
  "droppedLeaderTerms": [

@@ -42,10 +42,10 @@ ACRE = 4046.8564224
 LAYERS = {
     1911: {'connacht': ('ConnachtElectoralDivisions1911.fgb', 'ED_NAME'),
            'leinster': ('Wards_DEDs_Leinster_1910_April_29_2026-11-23.fgb', 'ENGLISH'),
-           'munster': ('MunsterElectoralDivisions1911.fgb', 'ED_NAME'),
+           'munster': ('MunsterElectoralDivisions1911_2026-12-21.fgb', 'ED_NAME'),
            'ulster': ('Wards_DEDs_Ulster_1911_census_v3.fgb', 'name')},
     1926: {'connacht': ('Connacht1926EDs.fgb', 'ED_NAME'), 'leinster': ('Leinster1926EDs_2026-12-09.fgb', 'ED_NAME'),
-           'munster': ('Munster1926EDs.fgb', 'ED_NAME'), 'ulster': ('Ulster1926EDs.fgb', 'ED_NAME')}}
+           'munster': ('Munster1926EDs_2026-12-21.fgb', 'ED_NAME'), 'ulster': ('Ulster1926EDs.fgb', 'ED_NAME')}}
 TABLE = {1911: 'HCA04', 1926: 'HCA25'}
 COUNTY = {"KING'S": 'OFFALY', 'KINGS COUNTY': 'OFFALY', "KING'S COUNTY": 'OFFALY', "QUEEN'S": 'LAOIS', 'QUEENS COUNTY': 'LAOIS',
           "QUEEN'S COUNTY": 'LAOIS', 'LAOIGHISE': 'LAOIS', 'TIPPERARY NORTH': 'TIPPERARY', 'TIPPERARY SOUTH': 'TIPPERARY',
@@ -73,8 +73,6 @@ STATED = {1911: {
     ('DONEGAL', 'BUNDORAN URBAN'): ('DL02001', 'The one DED of Bundoran Urban District, printed as Bundoran.'),
     ('CAVAN', 'ESKEY'): ('CN08005', 'Printed as Esky. Its boundary had changed since 1911, so no 1911 population to match; every other Cavan DED is joined on both sides.'),
 }}
-# Printed as two DEDs that the map names alike: Bealanagarry (Dunmanway) and Bealanageary (Macroom), both BEALANAGEARY.
-NAMED_ALIKE = {('CORK', 'BEALANAGARRY'): 'BEALANAGEARY'}
 # Islands, and Donnybrook, which the city and Pembroke surrounded.
 ALONE = {'Clare Island', 'Inishbofin', 'Inishmore', 'Gorumna', 'Donnybrook', 'Valencia', 'Whiddy', 'Bear', 'Rathlin', 'Aran'}
 
@@ -122,7 +120,7 @@ def table_rows(year):
         name = re.sub(r'\s+', ' ', name).strip()
         county = county_of(county)
         ward = re.search(r'\((.+) Ward\)', name) if code[:4] in CITIES else None
-        called = NAMED_ALIKE.get((county, plain(name))) or (ward[1] if ward else re.sub(r'\(.*?\)', '', name))
+        called = ward[1] if ward else re.sub(r'\(.*?\)', '', name)
         rows.append({'code': code, 'name': name, 'called': called, 'district': district, 'county': county, 'rd': code[:4],
                      'acres': figures.get('Area, rounded Acres') or figures.get('Area, Acres'), 'pop': whole(figures['Population in 1911'])})
     return pandas.DataFrame(rows)

@@ -5874,6 +5874,29 @@
           ]
         }
       },
+      "map-notes": {
+        "when": {
+          "view": "map-notes"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number"
+            },
+            "notes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "notes"
+          ]
+        }
+      },
       "map-about": {
         "when": {
           "view": "map-about"
@@ -6792,6 +6815,12 @@
                     "type": "number"
                   },
                   "url": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "corrected": {
                     "type": "string"
                   }
                 },

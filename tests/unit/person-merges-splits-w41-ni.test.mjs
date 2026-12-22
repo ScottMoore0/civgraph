@@ -33,7 +33,7 @@ test('W41NI-01 George Allen: the elder George W. Allen of Creggan (1942, 1945) i
   assert.equal(e.firstYear, 1942);
   assert.equal(e.lastYear, 1945);
   const fardrum = byId.get(109306);
-  assert.equal(fardrum.candidacies, 7, 'Fardrum: 1950 (G. W. Allen, Fine Gael, stays), 1957 Dail, 1967-1991');
+  assert.equal(fardrum.candidacies, 8, 'Fardrum: 1950 (G. W. Allen, Fine Gael, stays), 1955, 1957 Dail, 1967-1991');
   assert.equal(fardrum.firstYear, 1950);
   assert.ok(!redirect.has(109306) && !redirect.has(elder), 'a split retires no id');
 });

@@ -202,6 +202,8 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo { cursor: default; border-style: dashed; color: var(--cn-amber-ink); background: var(--cn-amber-bg); border-color: transparent; }
 .cn-chip--todo .cn-chip__dot, .cn-chip__dot--todo { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 .cn-chip--part .cn-chip__dot, .cn-chip__dot--part { background: linear-gradient(90deg, var(--c, #7a8699) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--c, #7a8699); }
+/* An incomplete map stands out as one to be added does, but stays a button (Phelim Birch, 27 Nov 2026). */
+.cn-chip--part:not([aria-pressed="true"]) { color: var(--cn-amber-ink); background: var(--cn-amber-bg); border-style: dashed; border-color: var(--cn-amber-ink); }
 .cn-edit { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--cn-line); border-radius: 14px; padding: 0; background: var(--cn-surface); color: var(--cn-text); box-shadow: 0 18px 48px rgba(0,0,0,.25); }
 .cn-edit::backdrop { background: rgba(10, 20, 30, .45); }
 .cn-edit__form { display: grid; gap: 10px; padding: 18px 20px; font-family: var(--font-sans, system-ui, sans-serif); font-size: 14px; }
@@ -280,7 +282,8 @@ export const CATALOGUE_CSS = `
 .cn-chip--todo-toggle[aria-pressed="true"] { background: var(--cn-amber-bg); color: var(--cn-amber-ink); border-color: transparent; }
 .cn-chips[role="group"] .cn-chip[aria-busy="true"] { opacity: .6; }
 
-/* A statistic's row is a map's row; this is the one a link or a search chose, when it is not the first. */
+/* A series of statistics: its icon before its name, and the statistic a search found in it. */
+.cn-row__icon { width: 22px; height: 22px; margin: -6px 6px -4px 0; vertical-align: -3px; color: var(--cn-muted); }
 .cn-row__asked { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
 .cn-row__asked:empty { display: none; }
 .cn-picks { display: flex; gap: 6px; margin: 4px 4px 6px; overflow-x: auto; scrollbar-width: none; }
@@ -372,6 +375,16 @@ export const CATALOGUE_CSS = `
    line, the menu and its buttons under them with the pane's whole width for the name. */
 @container (max-width: 520px) { .cn-picker { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "for acts" "nav nav"; } }
 .cn-picker .cn-iconbtn:disabled { opacity: .4; cursor: default; background: none; }
+/* An opened series of statistics: under "Details for", the menu of its measure, the longest names, on a
+   line of its own, then its place and year, then its area, and its Add button. */
+.cn-statistic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cn-choices { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px 10px; margin-bottom: 10px; }
+.cn-choice:has([data-cn-choice="measure"]) { grid-column: 1 / -1; }
+.cn-choice { display: grid; gap: 2px; min-width: 0; justify-items: start; }
+.cn-picks .cn-chip__dot { display: none; }
+@media (max-width: 768px), (pointer: coarse) {
+  .cn-statistic .cn-picker__select, .cn-statistic__choices .cn-add { min-height: 44px; font-size: 16px; }
+}
 .cn-picker__more .cn-icon { transition: transform .15s ease; }
 .cn-picker__more[aria-expanded="true"] .cn-icon { transform: rotate(180deg); }
 /* The Details page's actions: the catalogue's buttons, outside the catalogue's own root. */

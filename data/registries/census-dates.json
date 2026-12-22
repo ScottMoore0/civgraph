@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "description": "The day each census was taken (census day), by jurisdiction. A census statistic is dated by it, not by its year alone (Phelim Birch, 8 Dec 2026; owner yes, 20 Dec 2026). A census not here keeps its year.",
+ "censuses": [
+  { "jurisdiction": "ni", "date": "2001-04-29", "source": "nisra" },
+  { "jurisdiction": "ni", "date": "2011-03-27", "source": "nisra" },
+  { "jurisdiction": "ni", "date": "2021-03-21", "source": "nisra" },
+  { "jurisdiction": "roi", "date": "1926-04-18", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1936-04-26", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1946-05-12", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1951-04-08", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1956-04-08", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1961-04-09", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1966-04-17", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1971-04-18", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1979-04-01", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1981-04-05", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1986-04-13", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1991-04-21", "source": "cso" },
+  { "jurisdiction": "roi", "date": "1996-04-28", "source": "cso" },
+  { "jurisdiction": "roi", "date": "2002-04-28", "source": "cso" },
+  { "jurisdiction": "roi", "date": "2006-04-23", "source": "cso" },
+  { "jurisdiction": "roi", "date": "2011-04-10", "source": "cso" },
+  { "jurisdiction": "roi", "date": "2016-04-24", "source": "cso" },
+  { "jurisdiction": "roi", "date": "2022-04-03", "source": "cso" }
+ ],
+ "sources": {
+  "nisra": { "label": "NISRA census statistics, as data/elections-app's census context dates them", "url": "https://www.nisra.gov.uk/statistics/census" },
+  "cso": { "label": "Central Statistics Office, Census Through History: Census Day, 1926 to 2022", "url": "https://www.cso.ie/en/census/censusthroughhistory/" }
+ }
+}

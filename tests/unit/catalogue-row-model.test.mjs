@@ -9,7 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalogueTrail, comparable, countEdition, datedList, detailHolders, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
+import { alternateDatesText, catalogueTrail, comparable, countEdition, datedList, detailHolders, isAlternateDate, mapTitle, neighbours, ownDescription, partLabel, rowActionKind, rowCitation, rowCount, rowEditions, rowMapCount, stripItems } from '@civgraph/map/catalogue/row-model.mjs';
 import { otherSubject } from '../../scripts/build/catalogue/records.mjs';
 
 /** @type {Record<string, any>} */
@@ -168,10 +168,10 @@ test('on the catalogue: a hidden copy, version or part opens the map it links to
     ['roi-lea-cso-2022', 'roi-lea-2019'],
   ];
   for (const [id, to] of kept) assert.equal(h.get(id), to, id);
-  // Every map in no row that a link sends elsewhere: 24 followed, the 5 referendums not.
+  // Every map in no row that a link sends elsewhere: 38 followed (14 of them retired on 20 Dec 2026, w60-catalogue), the 5 referendums not.
   const linked = Object.entries(doc.mapLinks || {}).filter(([id, l]) => l.map && l.map !== id && !doc.series.some((s) => [...s.members, ...(s.local || [])].some((m) => m.id === id)));
-  assert.equal(linked.length, 29);
-  assert.equal(linked.filter(([id]) => h.has(id)).length, 24);
+  assert.equal(linked.length, 43);
+  assert.equal(linked.filter(([id]) => h.has(id)).length, 38);
 });
 
 test("a map's own description: a census statistic's, as its record has it; none for other maps", () => {
@@ -220,4 +220,13 @@ test('neighbours: the maps either side on the strip; none past either end or for
   assert.deepEqual(neighbours(list, 'c'), { prev: { id: 'b' }, next: null });
   assert.deepEqual(neighbours(list, 'z'), { prev: null, next: null });
   assert.deepEqual(neighbours([{ id: 'a' }], 'a'), { prev: null, next: null });
+});
+
+test("a map's alternate dates read in date order, each with its note; anything else is left out", () => {
+  assert.equal(alternateDatesText([{ date: '1920' }, { date: '1919-04-01', note: 'local elections' }]), '01 Apr 1919 (local elections); 1920');
+  assert.equal(alternateDatesText([{ date: 'April 1919' }, null, { date: '1919-13-40' }]), '');
+  assert.equal(alternateDatesText(undefined), '');
+  assert.ok(isAlternateDate({ date: '1919' }));
+  assert.ok(!isAlternateDate({ date: '1919', note: ' ' }));
+  assert.ok(!isAlternateDate('1919'));
 });

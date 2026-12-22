@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 223, prose 99, code 103, part 0, later 0.
+# Counts: interface 0, data 222, prose 99, code 103, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -198,7 +198,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Gaeltacht Areas (Republic of Ir
 data	app	packages/map/src/ui/flat-view-render.js	Geological Survey Ireland - Bedrock & Karst
 data	app	packages/map/src/ui/catalogue-filters.js	Global Watersheds
 data	app	packages/map/src/ui/flat-view-render.js	GSNI Bedrock and Surface Geology
-data	app	packages/map/src/ui/flat-view-render.js	Habitat Networks
 data	app	packages/map/src/ui/flat-view-render.js	Habitat Networks (Ulster Wildlife)
 code	app	packages/map/src/app/url-sync.mjs	hash listen
 data	app	packages/map/src/ui/flat-view-render.js	Health and Social Care Trusts (Northern Ireland) (2007)

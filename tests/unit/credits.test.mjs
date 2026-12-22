@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine, shortRowCredit } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -105,7 +105,7 @@ test('the catalogue rows whose maps have different makers carry their groups', (
 // sentences that name only bodies; the opened row, the citation and Details keep rowCreditLine
 // (owner's report, 28 Nov 2026, on the NUTS Regions row).
 const PEOPLE = ['Phelim Birch', 'Paddy Matthews', 'Scott Moore', 'XrysD'];
-const SHORT = /** @type {Record<string, string>} */ ({ 'Tailte Éireann': 'TÉ', 'Scott Moore': 'Moore', 'Paddy Matthews': 'Matthews', 'Phelim Birch': 'Birch' });
+const SHORT = /** @type {Record<string, string>} */ ({ 'Tailte Éireann': 'TÉ', 'Land & Property Services (OSNI)': 'LPS (OSNI)', 'Scott Moore': 'Moore', 'Paddy Matthews': 'Matthews', 'Phelim Birch': 'Birch' });
 const short = (/** @type {string} */ p) => SHORT[p] || p;
 
 test('the people a derived-from line names, each once, in its order, as whole names', () => {
@@ -157,6 +157,19 @@ test('every catalogue row and map keeps, collapsed, each person its full credit 
   for (const s of catalogue.series) check(s, s.id);
   for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
   const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
-  assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'TÉ, OSNI, CSO, Birch');
+  assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'Birch, TÉ, LPS (OSNI), CSO');
   assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
+});
+
+test("a row's own short credit is its collapsed line; without one the compact credit stands", () => {
+  const row = { provider: ['Scott Moore', 'XrysD'], derivedFrom: ["Derived from Paddy Matthews' maps"] };
+  assert.equal(shortRowCredit({ ...row, credit: ' Moore, XrysD, Matthews ' }), 'Moore, XrysD, Matthews');
+  assert.equal(shortRowCredit({ ...row, credit: '  ' }, { people: ['Paddy Matthews'] }), compactRowCreditLine(row, { people: ['Paddy Matthews'] }));
+  assert.equal(shortRowCredit(row, { people: ['Paddy Matthews'] }), compactRowCreditLine(row, { people: ['Paddy Matthews'] }));
+  // Rural and Urban Districts carries the owner's credit (21 Dec 2026); its full credit is unchanged.
+  const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const admin = catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === 'local-government-administrative-areas');
+  assert.equal(admin.name, 'Rural and Urban Districts');
+  assert.equal(shortRowCredit(admin), 'Moore, XrysD, Matthews');
+  assert.match(rowCreditLine(admin), /^Scott Moore; derived from Paddy Matthews' /);
 });

@@ -1,6 +1,6 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
-// The catalogue pane's sticky shell: basemap, blurb placement, and dark-mode legibility.
+// The catalogue pane's sticky shell: basemap, and the search row at its top.
 // All three regressed together and none had a test.
 
 test('the basemap is OpenStreetMap in both themes', async ({ page }) => {
@@ -31,76 +31,32 @@ test('no basemap option points at a source that needs a key or is gone', async (
   }
 });
 
-test('the blurb closes with its x, the search moves up, and it stays closed', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/maps/');
-  await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
-  const searchTop = () => page.evaluate(() => document.querySelector('.search-input').getBoundingClientRect().top);
-  const before = await searchTop();
-  await page.click('.catalogue-intro__close');
-  await expect(page.locator('.catalogue-intro')).toBeHidden();
-  expect(await searchTop(), 'the search row takes the place of the box').toBeLessThan(before - 30);
-  await page.reload();
-  await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
-  await expect(page.locator('.catalogue-intro')).toBeHidden();
-});
-
-test('the blurb sits on its own row above the search bar', async ({ page }) => {
+// The introduction box (heading, sentence and x) went on 21 Dec 2026: the owner's decision on
+// Phelim Birch's question C-O90. A heading and a line stay for screen readers, in his words.
+test('the page opens at its search row, its heading and line kept for screen readers only', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/maps/');
   await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
   await page.waitForTimeout(2000);
 
+  // In the accessibility tree, one pixel in size to the eye.
+  const heading = page.getByRole('heading', { level: 1, name: 'Maps', exact: true });
+  await expect(heading).toHaveCount(1);
+  const size = await heading.boundingBox();
+  expect(size.width).toBeLessThanOrEqual(1);
+  expect(size.height).toBeLessThanOrEqual(1);
+  const line = page.locator('p.catalogue-heading');
+  await expect(line).toHaveText("Civgraph's collection of maps.");
+  const lineSize = await line.boundingBox();
+  expect(lineSize.width).toBeLessThanOrEqual(1);
+  expect(lineSize.height).toBeLessThanOrEqual(1);
+
   const box = await page.evaluate(() => {
-    const rect = (sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      const b = el.getBoundingClientRect();
-      return { top: b.top, bottom: b.bottom, left: b.left, right: b.right, width: b.width };
-    };
-    return { intro: rect('.catalogue-intro'), search: rect('.search-input'), nav: rect('#catalogueNav') };
+    const rect = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
+    return { shell: rect('.catalogue-sticky-shell'), search: rect('.search-input'), nav: rect('#catalogueNav') };
   });
-
-  expect(box.intro).toBeTruthy();
-  expect(box.search).toBeTruthy();
-  // The shell is a two-column grid and has three children. Without an explicit span the
-  // intro took column 1 and the search box sat BESIDE it in column 2, pushing the nav
-  // buttons on to a row of their own -- which is how this broke when the blurb was added.
-  expect(box.intro.bottom, 'the blurb must end above the search bar').toBeLessThanOrEqual(box.search.top);
-  expect(box.intro.left, 'the blurb must start at the pane edge, not beside the search').toBeLessThanOrEqual(box.search.left);
-  // Search and nav share the row below.
+  // The search row is the first row of the shell; search and nav share it (a two-column grid,
+  // in which the heading, placed absolutely, takes no cell).
+  expect(box.search.top - box.shell.top, 'the search row starts the shell').toBeLessThan(40);
   expect(Math.abs(box.search.top - box.nav.top)).toBeLessThan(40);
-});
-
-test('the blurb is legible in dark mode', async ({ page }) => {
-  await page.goto('/maps/');
-  await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
-  await page.waitForTimeout(1500);
-  await page.locator('#themeToggle').click();
-  await page.waitForTimeout(1500);
-
-  const contrast = await page.evaluate(() => {
-    const parse = (value) => (value.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
-    const channel = (c) => {
-      const v = c / 255;
-      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    };
-    const lum = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-    const ratio = (fg, bg) => {
-      const [a, b] = [lum(parse(fg)), lum(parse(bg))].sort((x, y) => y - x);
-      return (a + 0.05) / (b + 0.05);
-    };
-    // The shell's own background is translucent, so measure against the pane behind it.
-    const bg = getComputedStyle(document.querySelector('.pane--info')).backgroundColor;
-    return {
-      heading: ratio(getComputedStyle(document.querySelector('.catalogue-intro__heading')).color, bg),
-      lede: ratio(getComputedStyle(document.querySelector('.catalogue-intro__lede')).color, bg),
-    };
-  });
-
-  // --color-primary is #1a365d and is NOT overridden in dark mode, so the heading used to
-  // render dark navy on a #0f1419 panel: present, and effectively unreadable. WCAG AA for
-  // normal text is 4.5:1.
-  expect(contrast.heading).toBeGreaterThan(4.5);
-  expect(contrast.lede).toBeGreaterThan(4.5);
 });

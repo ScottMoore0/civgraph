@@ -681,3 +681,163 @@ test.describe('the owner\'s requests of 18 Dec 2026 (w59-elections-ui)', () => {
     expect(labels.some((label) => /Right to Ch|Wexford Ind/.test(label))).toBe(false);
   });
 });
+
+/**
+ * The switch between Most votes and Most seats at the start of the party strip (owner, 20 Dec
+ * 2026, w60-e23). Most seats is the colouring the map had, and still the one it opens in.
+ */
+test.describe('the Most votes / Most seats switch', () => {
+  const NIA_2022 = '#layers=election-northern-ireland-assembly-2022-05-05&lng=-6.6&lat=54.65&zoom=7.4&electionBody=Northern+Ireland+Assembly&electionDate=2022-05-05';
+  const UK_1892 = '#lng=-7.9&lat=53.4&zoom=6.2&electionBody=House+of+Commons+of+the+United+Kingdom&electionDate=1892-07-04';
+  const button = (page, mode) => page.locator(`#electionPartyStrip [data-election-colouring="${mode}"]`);
+  /** What the map draws now: its fill, its stripes, and the address. */
+  const drawn = (page) => page.evaluate(() => {
+    const em = window.__civgraphTest2.app.elections;
+    const parts = em.activeStyleParts();
+    return { mode: em.activeMode, fill: JSON.stringify(parts.style.fillColorExpression), tied: (parts.tieStripes?.tied || []).map((t) => t.result.constituency), hash: window.location.hash };
+  });
+
+  test('desktop: opens on Most seats as before; Most votes recolours the map, the address and the Style picker, and back', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, NIA_2022);
+    const group = page.getByRole('group', { name: 'Colour the map by' });
+    await expect(group.getByRole('button')).toHaveText([/Most votes/, /Most seats/]);
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'true');
+    await expect(button(page, 'topVotes')).toHaveAttribute('aria-pressed', 'false');
+    const seats = await drawn(page);
+    expect(seats.mode).toBe('winner');
+    expect(seats.tied).toContain('North Antrim');
+
+    await button(page, 'topVotes').click();
+    await expect(button(page, 'topVotes')).toHaveAttribute('aria-pressed', 'true');
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'false');
+    const votes = await drawn(page);
+    expect(votes.mode).toBe('topVotes');
+    expect(votes.fill).not.toBe(seats.fill);
+    // North Antrim elected five parties one seat each: a tie for seats, but the DUP had most votes.
+    expect(votes.tied).toEqual([]);
+    expect(votes.hash).toContain('electionMode=topVotes');
+    expect(await page.locator('#test2ElectionMode').inputValue()).toBe('topVotes');
+    // The chips are the seats still, as the results table has them.
+    await expect(page.locator('#electionPartyStrip .test2-party-strip__heading')).toContainText('Seats won');
+
+    await button(page, 'winner').click();
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'true');
+    const again = await drawn(page);
+    expect([again.fill, again.tied]).toEqual([seats.fill, seats.tied]);
+  });
+
+  test('an address with the mode opens in it; the Style picker moves the switch, and neither button is pressed in a third colouring', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, `${NIA_2022}&electionMode=topVotes`);
+    await expect(button(page, 'topVotes')).toHaveAttribute('aria-pressed', 'true');
+    const pick = (mode) => page.locator('#test2ElectionMode').evaluate((select, value) => { select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); }, mode);
+    await pick('turnout');
+    await expect(button(page, 'topVotes')).toHaveAttribute('aria-pressed', 'false');
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'false');
+    await pick('winner');
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('keyboard: Tab reaches both buttons, Enter and Space press them, and the focus stays on the one pressed', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, NIA_2022);
+    const focused = () => page.evaluate(() => document.activeElement?.getAttribute('data-election-colouring'));
+    await button(page, 'topVotes').focus();
+    await page.keyboard.press('Enter');
+    await expect(button(page, 'topVotes')).toHaveAttribute('aria-pressed', 'true');
+    expect(await focused()).toBe('topVotes');
+    await page.keyboard.press('Tab');
+    expect(await focused()).toBe('winner');
+    expect(await button(page, 'winner').evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
+    await page.keyboard.press('Space');
+    await expect(button(page, 'winner')).toHaveAttribute('aria-pressed', 'true');
+    expect(await focused()).toBe('winner');
+    await page.keyboard.press('Shift+Tab');
+    expect(await focused()).toBe('topVotes');
+  });
+
+  test('phone: one word a button, the full name kept, nothing wider than the screen, and the chips still scroll', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page, NIA_2022);
+    const votes = page.getByRole('button', { name: 'Most votes' });
+    await expect(votes).toBeVisible();
+    expect(await votes.evaluate((el) => /** @type {HTMLElement} */ (el).innerText.trim())).toBe('Votes');
+    const box = await votes.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(24);
+    expect(box.width).toBeGreaterThanOrEqual(24);
+    await votes.click();
+    await expect(votes).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const strip = await page.locator('#electionPartyStrip').boundingBox();
+    expect(strip.height).toBeLessThanOrEqual(36);
+    const list = page.locator('#electionPartyStrip .test2-party-strip__list');
+    expect((await list.boundingBox()).width).toBeGreaterThan(90);
+    await page.locator('#electionPartyStrip [data-strip-scroll="forward"]').click();
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  });
+
+  test('both themes: each button\'s words stand out from its ground, pressed or not', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const colorScheme of /** @type {Array<'light' | 'dark'>} */ (['light', 'dark'])) {
+      await page.emulateMedia({ colorScheme });
+      await boot(page, NIA_2022);
+      const ratios = await page.locator('[data-election-colouring]').evaluateAll((buttons) => buttons.map((el) => {
+        // The page's colours as bytes, whatever notation the browser gives them in.
+        const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const lum = (colour) => {
+          ctx.fillStyle = colour;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const own = getComputedStyle(el).backgroundColor;
+        const ground = /, 0\)$|transparent/.test(own) ? getComputedStyle(el.parentElement).backgroundColor : own;
+        const [a, b] = [lum(getComputedStyle(el).color), lum(ground)].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05);
+      }));
+      expect(ratios).toHaveLength(2);
+      for (const ratio of ratios) expect(ratio, colorScheme).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  test('areas returned unopposed keep their seats colour and the key says so; a tie and missing votes are striped apart', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, UK_1892);
+    await button(page, 'topVotes').click();
+    const key = await page.evaluate(() => {
+      const em = window.__civgraphTest2.app.elections;
+      const unopposed = em.currentResults().filter((r) => r.matched && (r.candidates || []).length && r.candidates.every((c) => /unopposed/i.test(c.status))).length;
+      return { unopposed, notes: em.legendModel().keyNotes };
+    });
+    expect(key.unopposed).toBeGreaterThan(0);
+    expect(key.notes).toContainEqual({ kind: 'note', text: 'Returned unopposed: no votes, so coloured by seats won', count: key.unopposed });
+    // No election with a map has an exact tie on votes, or votes missing for one candidate, so two
+    // contests are changed here to show both.
+    const striped = await page.evaluate(() => {
+      const app = window.__civgraphTest2.app;
+      const em = app.elections;
+      const polled = em.activeBundle.results.filter((r) => r.matched && (r.candidates || []).length === 2 && r.candidates.every((c) => c.firstPrefs > 0) && r.candidates[0].party !== r.candidates[1].party);
+      const [tie, missing] = polled;
+      tie.candidates.forEach((c) => { c.firstPrefs = 1000; });
+      missing.candidates[1].firstPrefs = null;
+      missing.candidates[1].votes = null;
+      em.applyActiveStyle();
+      const parts = em.activeStyleParts();
+      const id = app.mapController.mainToTest?.get(parts.sourceMapId) || parts.sourceMapId;
+      const map = app.mapController.map;
+      return { names: [tie.constituency, missing.constituency], tied: parts.tieStripes.tied.map((t) => [t.result.constituency, t.lead.kind]), layer: Boolean(map.getLayer(`${id}-election-ties`)), images: [...parts.tieStripes.images.keys()].every((name) => map.hasImage(name)) };
+    });
+    expect(striped.tied).toContainEqual([striped.names[0], 'votes']);
+    expect(striped.tied).toContainEqual([striped.names[1], 'no-votes']);
+    expect([striped.layer, striped.images]).toEqual([true, true]);
+  });
+
+  test('not in a presidential election shown by area, nor a referendum', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#lng=-7.9&lat=53.4&zoom=6.2&electionBody=President+of+Ireland&electionDate=2025-10-24');
+    await expect(page.locator('#electionPartyStrip')).toBeVisible();
+    await expect(page.locator('[data-election-colouring]')).toHaveCount(0);
+    expect(await page.locator('#test2ElectionMode option[value="topVotes"]').count()).toBe(0);
+  });
+});

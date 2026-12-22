@@ -1863,6 +1863,10 @@ export default {
    "election": "parliament-of-northern-ireland__1921-05-24",
    "body": "dail-eireann",
    "title": "1921 Parliament of Northern Ireland election (Second Dáil)"
+  },
+  {
+   "election": "ireland-local__1920",
+   "body": "ireland-local"
   }
  ],
  "groupedElections": [

@@ -7,6 +7,8 @@
 // DED editions are the 3 May 1921 map unchanged (the 1922 ward orders moved no DED line). Newry North and
 // South Urban, which the 1930 map draws as before the transfer of 22 Aug 1929, are left out of every DED
 // edition from that date, 1 Apr 1930 included (22 Nov 2026); the 1925-29 editions keep the full 1930 map.
+// That map (ded-1930-04-01, its id and address kept) is dated 22 Aug 1929, its last change, since 21 Dec 2026
+// (Phelim Birch's C-O102): the Warrenpoint order of 1 Apr 1930 moved no DED line.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -49,14 +51,14 @@ test('an edition that shares another edition\'s file says which', () => {
   }
 });
 
-test('the 1925-29 DED editions say they are the 1930 map unchanged, and keep its full file', () => {
-  const pre30 = drawn.filter((m) => m.id.startsWith('ded-') && m.date < '1930-04-01' && m.date > '1925-04-01');
+test('the 1925-29 DED editions say they are the 1929 map unchanged, and keep its full file', () => {
+  const pre30 = drawn.filter((m) => m.id.startsWith('ded-') && m.date < '1929-08-22' && m.date > '1925-04-01');
   assert.equal(pre30.length, 6);
   for (const m of pre30) {
     assert.equal(fileOf(m), 'NI_DEDs_1930_v2.fgb', m.id);
     assert.equal(m.incomplete, undefined, `${m.id} incomplete`);
     if (m.id !== 'ded-1925-06-24') assert.equal(m.cloneOf, 'ded-1925-06-24', m.id);
-    assert.match(m.changeNote, /Not drawn for this date: this edition shows the 1 Apr 1930 DED map/, m.id);
+    assert.match(m.changeNote, /Not drawn for this date: this edition shows the 22 Aug 1929 DED map/, m.id);
     assert.doesNotMatch(m.changeNote, /same file as ded-1930-04-01/, m.id);
   }
   // ded-1925-06-24 draws the full map on the archive the 1930 layer served before; the others alias it
@@ -68,8 +70,8 @@ test('the 1925-29 DED editions say they are the 1930 map unchanged, and keep its
 
 test('Newry North and South Urban are left out of every DED edition from 22 Aug 1929, and Newry county division stays', () => {
   const NEWRY = "Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban";
-  const from1930 = drawn.filter((m) => m.id.startsWith('ded-') && m.date >= '1930-04-01');
-  assert.ok(from1930.length >= 41, `DED editions from 1 Apr 1930: ${from1930.length}`);
+  const from1930 = drawn.filter((m) => m.id.startsWith('ded-') && m.date >= '1929-08-22');
+  assert.ok(from1930.length >= 41, `DED editions from 22 Aug 1929: ${from1930.length}`);
   for (const m of from1930) {
     assert.ok(m.changeNote.includes(`Not in this edition's file: ${NEWRY}`), m.id);
     assert.match(fileOf(m), /_v2_partial\.fgb$/, m.id);

@@ -9,7 +9,7 @@ import { normalizeName, resultKeys } from './result-match.mjs';
 import { fetchCitations } from './transport.mjs';
 import { sourceListCount, sourceListHtml } from './source-list.mjs';
 import { contestAsideSummary, contestSourceCount } from './contest-aside.mjs';
-import { LOCAL_MODE, normalizePanelView as modelNormalizePanelView, OVERLAY_MODE, PANE_SIZE, paneSizeAfter, selectedResultKey, storedPaneSize } from './panel-model.mjs';
+import { LOCAL_MODE, normalizePanelView as modelNormalizePanelView, offeredModes, OVERLAY_MODE, PANE_SIZE, paneSizeAfter, selectedResultKey, storedPaneSize } from './panel-model.mjs';
 import { withMethods } from './manager-this.mjs';
 import { escapeHtml, formatElectionDate, formatFixedPercent, formatNumber, formatPercent, shortElectionBody } from './pane-format.mjs';
 import { MODE_HINTS, MODE_LABELS } from './palette.mjs';
@@ -109,13 +109,7 @@ export class PaneMethods {
     this.fillSourceList(content, selectedResult);
     pane.querySelector('#electionCloseBtn, #test2ElectionClose')?.addEventListener('click', () => this.unloadElection({ label: 'Closed the election' }));
     pane.querySelector('#test2ElectionMode')?.addEventListener('change', (event) => {
-      const select = /** @type {HTMLSelectElement} */ (event.target);
-      this.activeMode = select.value;
-      // What the chosen mode is based on: its hover and its screen-reader description.
-      select.title = MODE_HINTS[select.value] || '';
-      const hint = pane.querySelector('#test2ElectionModeHint');
-      if (hint) hint.textContent = MODE_HINTS[select.value] || '';
-      this.applyActiveStyle();
+      this.setStylingMode(/** @type {HTMLSelectElement} */ (event.target).value);
     });
     pane.querySelector('#test2ElectionGeography')?.addEventListener('change', (event) => {
       this.switchGeographyMode(/** @type {HTMLSelectElement} */ (event.target).value);
@@ -266,7 +260,7 @@ export class PaneMethods {
   /** @this {ElectionManager} */
   renderMapDisplayControls() {
     const geographyMode = this.activeGeographyMode();
-    const modes = geographyMode?.stylingModes || this.activeEntry?.stylingModes || [];
+    const modes = geographyMode?.stylingModes || offeredModes(this.activeEntry);
     const geographyOptions = this.geographyModes();
     const geographyControl = geographyOptions.length > 1 ? `
       <label class="test2-election-panel__mode">

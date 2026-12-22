@@ -24,7 +24,7 @@
  *     (catalogue.source.json `signedOff`). Re-pin with --update-baseline only deliberately.
  * Reports (without failing) the maps placed in a series but still placeholders, so that placeholders
  * are shown on purpose rather than by accident, and the statistics rows no statistic names (they are
- * listed under the series whose themes hold theirs).
+ * topics of the series whose themes hold theirs).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -36,6 +36,7 @@ import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { catalogueKindIds } from '@civgraph/registries/catalogue-kinds.mjs';
 import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs';
+import { isAlternateDate } from '@civgraph/map/catalogue/row-model.mjs';
 import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 
 /** @typedef {import('../../build/catalogue/records.mjs').CatalogueRecord} CatalogueRecord */
@@ -45,10 +46,11 @@ import { groupNiLocalRounds, niLocalGroupKey } from '@civgraph/map/ni-local-grou
  *   id: string, name: string, subject?: string, scope?: string, kind?: string, arrangement: string, members: string[],
  *   toBeAdded?: string[], local?: string[], variantOf?: Record<string, string>, moreYears?: Record<string, unknown>,
  *   localOf?: Record<string, string>, countiesFrom?: Record<string, string>, labels?: Record<string, string>,
- *   versionLabels?: Record<string, string>, notes?: Record<string, string>
+ *   versionLabels?: Record<string, string>, notes?: Record<string, string>,
+ *   current?: string[], undated?: boolean | string[], noOrders?: string[], rowNames?: Record<string, string>, range?: [number, number | 'present'], credit?: unknown, topics?: { id: string, name: string }[]
  * }} SourceSeries
  */
-/** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[] }} SourceSubject */
+/** @typedef {{ id: string, kind?: string, seriesKind?: string, series?: string[], toBeAdded?: string[], categories?: { id: string, series: string[] }[] }} SourceSubject */
 /**
  * @typedef {{
  *   shelves: { id: string, subjects?: string[], first?: string[], last?: string[] }[], subjects: SourceSubject[], series: SourceSeries[],
@@ -188,15 +190,22 @@ for (const problem of seriesRedirectProblems(source.seriesRedirects, new Set(ser
 // 1 Nov 2026): "Administrative Counties" is three series, one per scope.
 // A section shows one kind, so a plan's boundaries (Boundaries) and its points and routes (Places
 // & routes) may share the plan's name (Phelim Birch's review, 11 Nov 2026); the built addresses
-// still differ.
+// still differ. The Statistics section lists its series under Census and Other, always shown, and
+// Phelim Birch's list has a Housing, a Health and an Education in each (21 Dec 2026): one name in one
+// category is still a mistake, as is one topic's name twice in a series.
+const categoryOfSeries = new Map(source.subjects.flatMap((sub) => (sub.categories || []).flatMap((c) => c.series.map((id) => /** @type {[string, string]} */ ([id, c.id])))));
 const kindOfSeries = (/** @type {SourceSeries} */ s) => s.kind || subjectById.get(s.subject)?.seriesKind || (subjectById.get(s.subject)?.kind === 'Boundary' ? 'Boundary' : 'other');
 /** @type {Map<string, string[]>} */
 const byName = new Map();
 for (const s of source.series) {
-  const key = `${s.name.toLowerCase()}|${s.scope || ''}|${kindOfSeries(s)}`;
+  const key = `${s.name.toLowerCase()}|${s.scope || ''}|${kindOfSeries(s)}|${categoryOfSeries.get(s.id) || ''}`;
   byName.set(key, [...(byName.get(key) || []), s.id]);
 }
 for (const [key, ids] of byName) if (ids.length > 1) fail(`${ids.length} series in one scope are called "${key.split('|')[0]}" (${ids.join(', ')}): give each its years or subject`);
+for (const s of source.series) {
+  const names = (s.topics || []).map((t) => t.name.toLowerCase());
+  for (const name of new Set(names.filter((n, i) => names.indexOf(n) !== i))) fail(`series ${s.id} has two topics called "${name}"`);
+}
 for (const sub of source.subjects) for (const m of sub.toBeAdded || []) place(m, `subject ${sub.id} (to be added)`);
 
 let unplaced = 0;
@@ -209,6 +218,12 @@ for (const m of placeable(mapById)) {
 if (unplaced > 25) fail(`… and ${unplaced - 25} more maps in no series`);
 const placedHidden = [...placed.keys()].filter((id) => mapById.get(id)?.hidden);
 if (placedHidden.length) fail(`${placedHidden.length} hidden maps are placed in the catalogue: ${placedHidden.slice(0, 8).join(', ')}`);
+
+// A map's other dates, typed in by hand: each a year or a day, with a note or none.
+for (const m of mapById.values()) {
+  const dates = /** @type {{ alternateDates?: unknown }} */ (m).alternateDates;
+  if (dates !== undefined && !(Array.isArray(dates) && dates.length && dates.every(isAlternateDate))) fail(`map ${m.id}: alternateDates must be a list of { date: YYYY or YYYY-MM-DD, note? }`);
+}
 
 // ---- the built output
 /** @type {Map<string, string>} */
@@ -248,7 +263,8 @@ if (existsSync(peoplePath)) {
 {
   /** @type {{ rows?: Record<string, Description>, maps?: Record<string, unknown>, elections?: Record<string, Description> }} */
   const desc = read('data/catalogue/descriptions.json');
-  const seriesIds = new Set(source.series.map((s) => s.id));
+  // A topic of a series of statistics is described as a row is.
+  const seriesIds = new Set(source.series.flatMap((s) => [s.id, ...(s.topics || []).map((t) => t.id)]));
   // The election manifest is built into tmp/records by the records build (packages/loader/src/paths.mjs).
   const manifestElections = JSON.parse(readFileSync(path.resolve(ROOT, ELECTION_MANIFEST), 'utf8')).elections || [];
   const electionKeys = new Set(manifestElections.map((/** @type {{ key: string }} */ e) => e.key));
@@ -276,6 +292,16 @@ if (existsSync(peoplePath)) {
       }
     }
   };
+  // The words of a description that link to another row: they are in its text, and the row (and map) exist.
+  const checkRefs = (/** @type {string} */ where, /** @type {{ text?: unknown[], refs?: { text?: string, row?: string, map?: string }[] }} */ d) => {
+    const words = (d.text || []).map((p) => (Array.isArray(p) ? p.map((s) => s?.text || '').join('') : String(p)));
+    for (const r of d.refs || []) {
+      if (!r.text || !words.some((w) => w.includes(String(r.text)))) fail(`descriptions: ${where} links words that are not in its text: ${r.text}`);
+      if (!r.row || !seriesIds.has(r.row)) fail(`descriptions: ${where} links to row ${r.row}, which the catalogue does not have`);
+      if (r.map && !built.maps[r.map]) fail(`descriptions: ${where} links to map ${r.map}, which the catalogue does not have`);
+    }
+  };
+  for (const [id, d] of Object.entries({ ...desc.rows, ...desc.maps })) checkRefs(`${desc.rows?.[id] ? 'row' : 'map'} ${id}`, /** @type {Parameters<typeof checkRefs>[1]} */ (d));
   for (const [id, d] of Object.entries(desc.rows || {})) { if (!seriesIds.has(id)) fail(`descriptions: row ${id} is not a catalogue series`); checkOne(`row ${id}`, d); checkSources(`row ${id}`, /** @type {{ sources?: unknown }} */ (d).sources); }
   // A map's own description (descriptions.json `maps`): a map of the catalogue, its paragraphs, its
   // sources, at least one of the two; built into map-about.json, which a Details page loads when
@@ -316,6 +342,13 @@ for (const s of source.series) {
   for (const main of new Set(Object.values(s.variantOf || {}))) {
     if (!s.versionLabels?.[main]) fail(`series ${s.id}: ${main} has other versions but no versionLabels entry saying how it differs from them`);
   }
+  // What the curator says of single maps (row-years.mjs, build-catalogue.mjs) names the row's own.
+  const own = new Set([...s.members, ...(s.local || []), ...(s.toBeAdded || [])]);
+  for (const [field, ids] of Object.entries({ current: s.current, undated: Array.isArray(s.undated) ? s.undated : [], noOrders: s.noOrders, rowNames: Object.keys(s.rowNames || {}) })) {
+    for (const id of ids || []) if (!own.has(id)) fail(`series ${s.id} lists ${id} in ${field}, which is not one of its maps`);
+  }
+  if (s.credit !== undefined && !(typeof s.credit === 'string' && s.credit.trim())) fail(`series ${s.id}: credit must be a non-empty string`);
+  if (s.range && !(Number.isInteger(s.range[0]) && (s.range[1] === 'present' || (Number.isInteger(s.range[1]) && s.range[1] >= s.range[0])))) fail(`series ${s.id}: range must be a first year and a last year, or "present"`);
   for (const id of Object.keys(s.notes || {})) {
     if (!s.members.includes(id) && !(s.local || []).includes(id)) fail(`series ${s.id} has a note on ${id}, which is not one of its maps`);
   }
