@@ -3417,11 +3417,11 @@ export default {
   ],
   [
    "Ulster Unionist Party",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Independent",
@@ -3433,39 +3433,39 @@ export default {
   ],
   [
    "UUP U.U.P.",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Farmer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP - UUP",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Farmer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Offical Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Official Unionist Party",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "U.U.P. UUP",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unioinst",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Retired Civil Servant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Businessman",
@@ -3477,7 +3477,7 @@ export default {
   ],
   [
    "Housewife Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Independent Businessman",
@@ -3489,31 +3489,31 @@ export default {
   ],
   [
    "Off. Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Offical Unionist Party",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist - Charge Nurse",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Lecturer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Solicitor",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionust",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Business Man",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Businessman Independent",
@@ -3521,19 +3521,19 @@ export default {
   ],
   [
    "Businssman Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "College Lecturer Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "College Vice Principal Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Company Director Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Contractor",
@@ -3549,15 +3549,15 @@ export default {
   ],
   [
    "Farmer and Businessman Ulster Unioinst",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Farmer Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Former Stormont Minister Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Funeral Director & Contracts Manager",
@@ -3569,7 +3569,7 @@ export default {
   ],
   [
    "Garage Proprietor Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Housewife",
@@ -3617,11 +3617,11 @@ export default {
   ],
   [
    "Mayor U.U.P",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Mill worker",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Neamh Pháirtí",
@@ -3633,23 +3633,23 @@ export default {
   ],
   [
    "O.U.U. Company Directory",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Offical Ulster",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Offical Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Official Ulster Unionist and Alderman",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Official Ulster Unionist Privy Counsellor",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Pensioner",
@@ -3673,11 +3673,11 @@ export default {
   ],
   [
    "Retired Engineer Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Retired Executive Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Retired Local Government Officer",
@@ -3685,7 +3685,7 @@ export default {
   ],
   [
    "Retired Local Government Ulster Unionist Officer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Retired Postman Independent",
@@ -3697,127 +3697,127 @@ export default {
   ],
   [
    "School Teacher Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Shopkeeper, Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Small Farmer Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster llninni.qt",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionis Retired Civil Servant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist - Retired Consultant Surgeon",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Accounts Clerk",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Business Training Consultant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Civil Servant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Dairy Farmer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Housewife/Civil Servant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Parly",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Partv",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Political Science Student",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Postal Worker",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Retired Farmer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Retired Surgeon",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Self-Employed Pig Specialist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Shop Keeper/ Bus Driver",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Unionist Teacher",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Ulster Uniontst",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UU Company Director",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UU Deputy Lord Mayor",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Company Director",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Doctor of Medicine",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Garage Proprietor",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Housewife",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Retired Farmer",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Retired Headmaster",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP Retired Principle",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "UUP, Merchant",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Veterinary Surgeon Independent",
@@ -3825,7 +3825,7 @@ export default {
   ],
   [
    "Vice President Councillor Ulster Unionist",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "Vol. Comm. Worker",
@@ -3835,7 +3835,7 @@ export default {
  "mapFillByColour": [
   [
    "#6ca8c9",
-   "#4987ab"
+   "#48a5ee"
   ],
   [
    "#dcdcdc",

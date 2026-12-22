@@ -99,20 +99,20 @@ test('a label only its brackets tell from another party\'s has its own colour', 
   assert.equal(resolvePartyColour('Labour Party (UK)', '#123456'), '#e41c3e');
 });
 
-// C22 (owner, 22 Dec 2026): on map area fills only, a stronger UUP blue and a darker Independent
+// C22 (owner, 22 Dec 2026): on map area fills only, a stronger UUP blue (his choice A) and a darker Independent
 // grey, as Sinn Féin's map fill is. Chosen by measurement (CIEDE2000 at the fill opacities over the
 // default base map, normal vision and three colour blindnesses):
 // research/w61-colours/fills.json in the wave's intake folder.
 test('the map fills: UUP and Independents darker on map areas only; dots, tables and labels keep Wikipedia\'s colour', () => {
   const fills = new Map(/** @type {Array<{ party: string, colour: string }>} */ (palettes.mapFill).map((row) => [row.party, row.colour]));
-  assert.equal(fills.get('uup'), '#4987ab');
+  assert.equal(fills.get('uup'), '#48a5ee');
   assert.equal(fills.get('independent'), '#a1a09b');
   assert.equal(fills.get('sinn-fein'), '#008c72');
   for (const id of fills.keys()) assert.ok(rows.some((row) => row.party === id), `${id} has a party colour row`);
   // By name, and by the party's own colour where a label resolves only in context (a council's "Unionist").
-  assert.equal(mapFillColour('UUP', '#6ca8c9'), '#4987ab');
-  assert.equal(mapFillColour('Ulster Unionist Party', '#6ca8c9'), '#4987ab');
-  assert.equal(mapFillColour('Unionist', '#6ca8c9'), '#4987ab');
+  assert.equal(mapFillColour('UUP', '#6ca8c9'), '#48a5ee');
+  assert.equal(mapFillColour('Ulster Unionist Party', '#6ca8c9'), '#48a5ee');
+  assert.equal(mapFillColour('Unionist', '#6ca8c9'), '#48a5ee');
   assert.equal(mapFillColour('Independent', '#dcdcdc'), '#a1a09b');
   assert.equal(mapFillColour('Ind', '#dcdcdc'), '#a1a09b');
   // Other parties keep their colour; a bracketed label is not read as the party it names.
