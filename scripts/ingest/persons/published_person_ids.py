@@ -37,6 +37,14 @@ And every id a confirmed merge retired (person_id_confirmed_merges.csv) that is 
 its merge-log row and be in its survivor's mergedFrom (confirmed_merge_log.unlogged): until 5 Dec
 2026 4,185 of them had neither, lost by earlier re-stamps, and nothing said so.
 
+A published id must also not pass to another man of the same name (passed_on). failures() takes a shared
+name for identity, so on 22 Dec 2026 it let published 106529 (Patrick Reilly, Sinn Fein candidate for Erne
+West in 1985) go to a Cavan councillor of that name, and the candidate take a new id: the two had been
+joined by name in a local build, a kept-apart row split them, and the registry before the re-stamp held
+both. passed_on() compares the ids a source or register gives a person, never names, and check_files()
+runs it twice: on the registry before the re-stamp, and on the published registry (PUBLISHED_REFS), which
+a join made and undone between two publishes cannot hide from.
+
 Last, a published id that was a person before the re-stamp and is none after it (retired): until 6 Dec
 2026 none of the above looked at it. failures() skips ids that are no person after; lost_redirects()
 only ids that already redirected before. In wave 43's first pass the new "Joseph Lynn|" rows grouped
@@ -76,6 +84,7 @@ import csv
 import json
 import os
 import shutil
+import subprocess
 
 import confirmed_merge_log
 import kept_apart
@@ -85,6 +94,10 @@ NONCANDIDATE_FIRST = person_id_issued.NONCANDIDATE_FIRST
 # tmp/persons/<PENDING>: a re-stamp's snapshot the gate has not passed yet (snapshot_before, gate_passed).
 PENDING = 'gate-pending'
 EVIDENCE = ('matchKeys', 'sourceIds', 'sourcePersonIds', 'officialPersonIds', 'nameKeyedRows')
+# The evidence that is an id, not a name: what passed_on() knows a person by.
+STRONG = ('sourceIds', 'sourcePersonIds', 'officialPersonIds')
+# The registry the live site was published from (passed_on in check_files).
+PUBLISHED_REFS = ('origin/main', 'main')
 # Merge-log classes approved as a class in retired(), beside the pairs of person_id_confirmed_merges.csv.
 # IE-EI-CROSSWALK, the electionsireland id crosswalk (ie-ei-crosswalk.csv): owner decision of 6 Dec 2026,
 # "Do 1-5", item 3 ("the IE-EI-CROSSWALK merges count as approved in the person id safeguard"; the 935
@@ -162,6 +175,48 @@ def failures(before, after, published_ids, drops=None, published_as=None, merged
                      + (f', published at {", ".join(sorted(published_as.get(str(pid)) or []))}' if published_as and published_as.get(str(pid)) else ''))
         out.append(f'person {pid}: revived: {prior}; the re-stamp gives it to {describe(e)}')
     return out
+
+
+def passed_on(before, after, published_ids, when):
+    """One line per published id that belongs to another person after than it did before.
+
+    A person is known here by the ids a source or a register gives it (STRONG), never by its name. The id
+    has passed on when it shares none of them with the person it was, and somebody else holds one of them.
+    Not failures: a split that leaves the id one of its keys, keys that no person holds any more (a source
+    renumbered), and a person with no such id before, which only its name identifies.
+
+    when: how the message names `before` ("before the re-stamp", "as published at origin/main").
+    """
+    was, now = _persons(before), _persons(after)
+    strong = lambda e: {(f, str(v)) for f in STRONG for v in (e.get(f) or [])}
+    holder = {k: n for n, e in now.items() for k in strong(e)}
+    out = []
+    for raw in published_ids:
+        pid = person_id_issued._candidate_id(raw)
+        if not pid or pid not in was or pid not in now:
+            continue
+        had = strong(was[pid])
+        if had & strong(now[pid]):
+            continue
+        to = sorted({holder[k] for k in had if k in holder})
+        if to:
+            out.append(f'person {pid}: passed to another person: {when} {describe(was[pid])}, now {describe(now[pid])}; '
+                       f'its own ids are with {", ".join(f"{t} {describe(now[t])}" for t in to[:3])}')
+    return out
+
+
+def published_registry(repo):
+    """(registry document, ref) of the last publish this branch holds, or (None, why not).
+
+    main is pushed only by a publish. The commit read is where HEAD meets origin/main, as in
+    rebuild-changed.mjs: a branch behind it may use a number that another branch has published since."""
+    git = lambda *args: subprocess.run(['git', *args], cwd=repo, capture_output=True)
+    for ref in PUBLISHED_REFS:
+        base = git('merge-base', ref, 'HEAD')
+        res = git('show', f"{base.stdout.decode().strip()}:data/elections/persons/person_registry.json") if base.returncode == 0 else base
+        if res.returncode == 0:
+            return json.loads(res.stdout.decode('utf-8')), ref
+    return None, 'no git history shared with ' + ' or '.join(PUBLISHED_REFS)
 
 
 def _absorbed(doc):
@@ -388,6 +443,13 @@ def check_files(repo):
     curated = json.load(open(curated_file, encoding='utf-8')).get('persons') if os.path.exists(curated_file) else {}
     ids = ledger.get('ids') or []
     fails = failures(before, after, ids, drops, published_as, merged, curated)
+    fails += passed_on(before, after, ids, 'before the re-stamp')
+    live, ref = published_registry(repo)
+    if live is None:
+        print(f'  published person ids: not compared with the published registry ({ref})')
+    else:
+        seen = {f.split(':')[0] for f in fails}
+        fails += [f for f in passed_on(live, after, ids, f'as published at {ref}') if f.split(':')[0] not in seen]
     fails += lost_redirects(before, after, ids, _rows(os.path.join(snap, 'person_id_merges.before.csv')),
                             _rows(os.path.join(pers, 'person_id_merges.csv')), kept_apart.load())
     fails += retired(before, after, ids, _rows(os.path.join(pers, 'person_id_confirmed_merges.csv')),

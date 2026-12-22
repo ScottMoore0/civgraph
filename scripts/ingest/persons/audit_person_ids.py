@@ -167,7 +167,8 @@ def main():
 
 
 def gate_published_ids():
-    """Fail the persons step when a published id is handed to another identity, a published id that
+    """Fail the persons step when a published id is handed to another identity (or to another man of the
+    same name: published_person_ids.passed_on), a published id that
     redirected stops redirecting, or a published person is retired with no redirect or merged on no
     approved route: a confirmed pair, or an IE-EI-CROSSWALK step (approved as a class by the owner,
     6 Dec 2026, "Do 1-5", item 3; published_person_ids.APPROVED_LOG_CLASSES)."""
