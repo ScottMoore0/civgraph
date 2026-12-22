@@ -38,7 +38,8 @@ test('seven more live layers are dated as at their snapshot (owner, 13 Nov 2026,
   const expected = {
     'oda-map-00300-planning-application-points-roscommon': '2026-12-20',
     'oda-map-00303-westmeath-planning-applications': '2026-07-08',
-    'oda-map-00302-planning-register': '2026-12-20',
+    // The South Dublin register stays the live 8 Jul 2026 file: its new file is not approved (owner, 22 Dec 2026, A9).
+    'oda-map-00302-planning-register': '2026-07-08',
     'oda-map-00221-eia-location-point': '2026-07-08',
     'dlr-public-ev-charging-points': '2026-04-26',
     'roads-pothole-enquiries': '2018-03-31',
