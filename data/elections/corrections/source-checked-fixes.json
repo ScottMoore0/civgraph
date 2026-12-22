@@ -93,6 +93,7 @@
     "w61-councils-1973-2026-12-22": "Labels of the district council election of 30 May 1973 read on the page images of the Electoral Office's declaration sheets (owner approval of 22 Dec 2026, B14: correct the labels the sheets clearly settle). Eight independent unionists, an independent nationalist and two independent republicans the import had cut to Independent; one United Unionist, one Vanguard; and a Dungannon Unity man read as a unionist from an abbreviation.",
     "w61-labour-2026-12-22": "Labour candidacies the first Labour batch left open (stream w60-labour's second report; owner approval of 22 Dec 2026, B15): Grimes 1977 and Greer 1981 Northern Ireland Labour Party, Hampton 1989 Labour with no party named, and the 20 council candidates of 1997 held under the Forum's Labour Coalition moved to the names on their ballot papers. The council candidacies before 1973 are rules in party-label-interpretations.json.",
     "w61-records-2026-12-22": "Two records put right (stream w60-data's research; owner approval of 22 Dec 2026, B16): J. S. Kelly's vote at Dublin St James's in December 1918, 1,368, in the Dail and Westminster copies, with the other printed figures in the contest's note; and Barbara Trotter, Lurgan 2011, UKIP.",
+    "w61-electorates-1974-2026-12-22": "Electorates of 26 local electoral areas on 18 June 1974 (owner approval of 22 Dec 2026, B21: find a third source). The Minister's answer in Dáil Éireann of 14 May 1974 differed from the figure shown; the Department of Local Government's results book of February 1975, made from the returning officers' returns, agrees with the answer in 25 of them, and with The Irish Press for Rathkeale. It agrees with the figure shown for Kilmallock and Newcastle, which stay, and with neither for Bruff, Sligo, Gorey, New Ross and Wexford, which also stay.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -5029,7 +5030,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=193&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 5476, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 5476, and 5 elected for 5 seats. The electorate was 7,381, not 7,385: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -5047,7 +5048,7 @@
             },
             {
               "name": "Nicholas McCabe",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 740,
               "counts": [
                 740
@@ -5077,7 +5078,7 @@
             },
             {
               "name": "James Malone",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 499,
               "counts": [
                 499
@@ -5097,7 +5098,7 @@
             },
             {
               "name": "Patrick Hughes",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 437,
               "counts": [
                 437
@@ -5127,7 +5128,7 @@
             },
             {
               "name": "Paddy Sharkey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 335,
               "counts": [
                 335
@@ -5161,6 +5162,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5554
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7381
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 39 (electorate 7,381)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -5538,15 +5563,15 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=234&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 21 candidates with first preferences summing to the valid poll of 8817, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 21 candidates with first preferences summing to the valid poll of 8817, and 7 elected for 7 seats. The electorate was 12,154, not 12,168: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
           "op": "replaceCandidates",
           "candidates": [
             {
-              "name": "Se\u00e1n Fallon",
-              "party": "Fianna F\u00e1il",
+              "name": "Seán Fallon",
+              "party": "Fianna Fáil",
               "first_pref": 1138,
               "counts": [
                 1138
@@ -5576,7 +5601,7 @@
             },
             {
               "name": "P J Coghill",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 600,
               "counts": [
                 600
@@ -5606,7 +5631,7 @@
             },
             {
               "name": "Patrick Russell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 451,
               "counts": [
                 451
@@ -5616,7 +5641,7 @@
             },
             {
               "name": "Stephen Price",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 383,
               "counts": [
                 383
@@ -5626,7 +5651,7 @@
             },
             {
               "name": "Mary O'Rourke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 365,
               "counts": [
                 365
@@ -5665,7 +5690,7 @@
               "sourcePersonId": "ie:16124"
             },
             {
-              "name": "Se\u00e1n Smith",
+              "name": "Seán Smith",
               "party": "Independent",
               "first_pref": 329,
               "counts": [
@@ -5676,7 +5701,7 @@
             },
             {
               "name": "Kieran Temple",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 321,
               "counts": [
                 321
@@ -5696,7 +5721,7 @@
             },
             {
               "name": "Victor Fagg",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 238,
               "counts": [
                 238
@@ -5706,7 +5731,7 @@
             },
             {
               "name": "Seamus McCormack",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 203,
               "counts": [
                 203
@@ -5780,6 +5805,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 9015
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12154
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 62 (electorate 12,154)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -6150,7 +6199,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=197&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9646, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 9646, and 6 elected for 6 seats. The electorate was 13,459, not 13,494: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -6168,7 +6217,7 @@
             },
             {
               "name": "Sean Calleary",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1570,
               "counts": [
                 1570
@@ -6188,7 +6237,7 @@
             },
             {
               "name": "Jack Garrett",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 945,
               "counts": [
                 945
@@ -6198,7 +6247,7 @@
             },
             {
               "name": "Vincent James",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 859,
               "counts": [
                 859
@@ -6238,7 +6287,7 @@
             },
             {
               "name": "Noel Mullen",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 353,
               "counts": [
                 353
@@ -6247,7 +6296,7 @@
               "sourcePersonId": "ie:12898"
             },
             {
-              "name": "S\u00e9amus Browne",
+              "name": "Séamus Browne",
               "party": "Fine Gael",
               "first_pref": 253,
               "counts": [
@@ -6277,6 +6326,30 @@
           "op": "set",
           "path": "meta.electorate",
           "value": 13494
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13459
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 41 (electorate 13,459)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -6671,7 +6744,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=336&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 13134, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 13134, and 5 elected for 5 seats. The electorate was 30,487, not 30,555: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -6699,7 +6772,7 @@
             },
             {
               "name": "Jim Murphy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1329,
               "counts": [
                 1329
@@ -6719,7 +6792,7 @@
             },
             {
               "name": "Edward McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1017,
               "counts": [
                 1017
@@ -6729,7 +6802,7 @@
             },
             {
               "name": "T. Bates",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 890,
               "counts": [
                 890
@@ -6739,7 +6812,7 @@
             },
             {
               "name": "J. Murray",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 883,
               "counts": [
                 883
@@ -6843,6 +6916,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 13248
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 30487
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 18 (electorate 30,487)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -7645,7 +7742,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=210&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4762, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4762, and 5 elected for 5 seats. The electorate was 6,416, not 6,431: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -7663,7 +7760,7 @@
             },
             {
               "name": "Daniel Hogan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 841,
               "counts": [
                 841
@@ -7673,7 +7770,7 @@
             },
             {
               "name": "Patrick Grogan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 659,
               "counts": [
                 659
@@ -7703,7 +7800,7 @@
             },
             {
               "name": "Patrick Garahy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 361,
               "counts": [
                 361
@@ -7733,7 +7830,7 @@
             },
             {
               "name": "John Carroll",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 240,
               "counts": [
                 240
@@ -7743,7 +7840,7 @@
             },
             {
               "name": "Gerard Carroll",
-              "party": "Aontacht \u00c9ireann",
+              "party": "Aontacht Éireann",
               "first_pref": 86,
               "counts": [
                 86
@@ -7777,6 +7874,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 4857
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 6416
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 49 (electorate 6,416)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -8844,7 +8965,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=401&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 6 candidates with first preferences summing to the valid poll of 3346, and 3 elected for 3 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 6 candidates with first preferences summing to the valid poll of 3346, and 3 elected for 3 seats. The electorate was 4,456, not 4,433: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -8862,7 +8983,7 @@
             },
             {
               "name": "Peter Savage",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 593,
               "counts": [
                 593
@@ -8892,7 +9013,7 @@
             },
             {
               "name": "Dick Rice",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 346,
               "counts": [
                 346
@@ -8902,7 +9023,7 @@
             },
             {
               "name": "Sean McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 324,
               "counts": [
                 324
@@ -8936,6 +9057,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 3383
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 4456
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 39 (electorate 4,456)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -9152,7 +9297,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=182&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4820, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4820, and 6 elected for 6 seats. The electorate was 5,878, not 5,785: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -9180,7 +9325,7 @@
             },
             {
               "name": "Michael Guckian",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 573,
               "counts": [
                 573
@@ -9190,7 +9335,7 @@
             },
             {
               "name": "Farrell McElgunn",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 545,
               "counts": [
                 545
@@ -9210,7 +9355,7 @@
             },
             {
               "name": "John Diffley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 379,
               "counts": [
                 379
@@ -9220,7 +9365,7 @@
             },
             {
               "name": "Michael Kilraine",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 373,
               "counts": [
                 373
@@ -9230,7 +9375,7 @@
             },
             {
               "name": "John Reynolds",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 329,
               "counts": [
                 329
@@ -9284,6 +9429,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 4871
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 5878
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 32 (electorate 5,878)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -9609,7 +9778,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=418&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5875, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5875, and 5 elected for 5 seats. The electorate was 7,051, not 7,794: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -9627,7 +9796,7 @@
             },
             {
               "name": "Patrick McNally",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1117,
               "counts": [
                 1117
@@ -9657,7 +9826,7 @@
             },
             {
               "name": "Macartan McCormack",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 628,
               "counts": [
                 628
@@ -9667,7 +9836,7 @@
             },
             {
               "name": "Hugh McCabe",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 550,
               "counts": [
                 550
@@ -9686,8 +9855,8 @@
               "sourcePersonId": "ie:13781"
             },
             {
-              "name": "P. \u00d3 Maolagain",
-              "party": "Sinn F\u00e9in (Official)",
+              "name": "P. Ó Maolagain",
+              "party": "Sinn Féin (Official)",
               "first_pref": 98,
               "counts": [
                 98
@@ -9731,6 +9900,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5966
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7051
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 47 (electorate 7,051)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -10655,7 +10848,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=416&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 4636, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 4636, and 4 elected for 4 seats. The electorate was 6,021, not 6,034: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -10663,7 +10856,7 @@
           "candidates": [
             {
               "name": "Jim Leonard",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1045,
               "counts": [
                 1045
@@ -10703,7 +10896,7 @@
             },
             {
               "name": "Thomas Conlon",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 467,
               "counts": [
                 467
@@ -10713,7 +10906,7 @@
             },
             {
               "name": "Frank McCaughey",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 341,
               "counts": [
                 341
@@ -10723,7 +10916,7 @@
             },
             {
               "name": "Michael Duffy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 233,
               "counts": [
                 233
@@ -10757,6 +10950,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 4704
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 6021
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 48 (electorate 6,021)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -11709,7 +11926,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=265&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 6754, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 6754, and 5 elected for 5 seats. The electorate was 12,374, not 12,372: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -11717,7 +11934,7 @@
           "candidates": [
             {
               "name": "Pearse Wyse",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2048,
               "counts": [
                 2048
@@ -11727,7 +11944,7 @@
             },
             {
               "name": "John O'Mahony",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 714,
               "counts": [
                 714
@@ -11787,7 +12004,7 @@
             },
             {
               "name": "Michael Lombard",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 330,
               "counts": [
                 330
@@ -11807,7 +12024,7 @@
             },
             {
               "name": "Dan Cronin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 271,
               "counts": [
                 271
@@ -11817,7 +12034,7 @@
             },
             {
               "name": "John Madden",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 252,
               "counts": [
                 252
@@ -11837,7 +12054,7 @@
             },
             {
               "name": "Paul Phillips",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 140,
               "counts": [
                 140
@@ -11847,7 +12064,7 @@
             },
             {
               "name": "John Paul Bradley",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 139,
               "counts": [
                 139
@@ -11857,7 +12074,7 @@
             },
             {
               "name": "Tom McCarthy",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 113,
               "counts": [
                 113
@@ -11911,6 +12128,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 6832
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12374
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 69 (electorate 12,374)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -12107,14 +12348,14 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=267&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 7358, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 7358, and 5 elected for 5 seats. The electorate was 13,834, not 13,833: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
           "op": "replaceCandidates",
           "candidates": [
             {
-              "name": "Se\u00e1n O'Leary",
+              "name": "Seán O'Leary",
               "party": "Fine Gael",
               "first_pref": 1372,
               "counts": [
@@ -12125,7 +12366,7 @@
             },
             {
               "name": "John Dennehy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 658,
               "counts": [
                 658
@@ -12135,7 +12376,7 @@
             },
             {
               "name": "Michael Finn",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 589,
               "counts": [
                 589
@@ -12165,7 +12406,7 @@
             },
             {
               "name": "John McCarthy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 558,
               "counts": [
                 558
@@ -12175,7 +12416,7 @@
             },
             {
               "name": "Barty Madden",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 525,
               "counts": [
                 525
@@ -12185,7 +12426,7 @@
             },
             {
               "name": "Charles Donnelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 509,
               "counts": [
                 509
@@ -12279,6 +12520,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7447
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13834
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 70 (electorate 13,834)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -12523,7 +12788,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=337&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 5 candidates with first preferences summing to the valid poll of 17457, and 3 elected for 3 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 5 candidates with first preferences summing to the valid poll of 17457, and 3 elected for 3 seats. The electorate was 37,119, not 37,131: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -12551,7 +12816,7 @@
             },
             {
               "name": "William Harvey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2440,
               "counts": [
                 2440
@@ -12571,7 +12836,7 @@
             },
             {
               "name": "T. Macken",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1824,
               "counts": [
                 1824
@@ -12605,6 +12870,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 18446
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 37119
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 19 (electorate 37,119)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -12617,7 +12906,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=459&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 6534, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 17 candidates with first preferences summing to the valid poll of 6534, and 7 elected for 7 seats. The electorate was 9,327, not 8,429: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -12635,7 +12924,7 @@
             },
             {
               "name": "Charles Curran",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 816,
               "counts": [
                 816
@@ -12645,7 +12934,7 @@
             },
             {
               "name": "Patrick Kenneally",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 653,
               "counts": [
                 653
@@ -12655,7 +12944,7 @@
             },
             {
               "name": "Sean Whelan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 588,
               "counts": [
                 588
@@ -12675,7 +12964,7 @@
             },
             {
               "name": "Declan Goode",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 453,
               "counts": [
                 453
@@ -12715,7 +13004,7 @@
             },
             {
               "name": "R. Keane",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 258,
               "counts": [
                 258
@@ -12745,7 +13034,7 @@
             },
             {
               "name": "P. Walsh",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 162,
               "counts": [
                 162
@@ -12814,6 +13103,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 6598
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9327
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 60 (electorate 9,327)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -12826,7 +13139,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=211&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 5905, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 5905, and 5 elected for 5 seats. The electorate was 8,349, not 8,394: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -12834,7 +13147,7 @@
           "candidates": [
             {
               "name": "Ger Connolly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1509,
               "counts": [
                 1509
@@ -12874,7 +13187,7 @@
             },
             {
               "name": "Paddy Scully",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 486,
               "counts": [
                 486
@@ -12894,7 +13207,7 @@
             },
             {
               "name": "Brendan Coughlan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 260,
               "counts": [
                 260
@@ -12944,7 +13257,7 @@
             },
             {
               "name": "Thomas O'Connell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 187,
               "counts": [
                 187
@@ -12988,6 +13301,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 6021
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8349
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 49 (electorate 8,349)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -13000,7 +13337,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=114&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 19 candidates with first preferences summing to the valid poll of 11444, and 8 elected for 8 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 19 candidates with first preferences summing to the valid poll of 11444, and 8 elected for 8 seats. The electorate was 18,428, not 18,438: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -13008,7 +13345,7 @@
           "candidates": [
             {
               "name": "Jack Daly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1272,
               "counts": [
                 1272
@@ -13018,7 +13355,7 @@
             },
             {
               "name": "Tadhg MacConmara",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1204,
               "counts": [
                 1204
@@ -13028,7 +13365,7 @@
             },
             {
               "name": "Michael Daly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 912,
               "counts": [
                 912
@@ -13038,7 +13375,7 @@
             },
             {
               "name": "Andy McMahon",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 909,
               "counts": [
                 909
@@ -13048,7 +13385,7 @@
             },
             {
               "name": "Joe O'Gorman",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 905,
               "counts": [
                 905
@@ -13078,7 +13415,7 @@
             },
             {
               "name": "Peter Considine",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 630,
               "counts": [
                 630
@@ -13098,7 +13435,7 @@
             },
             {
               "name": "Paddy Monahan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 527,
               "counts": [
                 527
@@ -13108,7 +13445,7 @@
             },
             {
               "name": "Dermot Honan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 502,
               "counts": [
                 502
@@ -13148,7 +13485,7 @@
             },
             {
               "name": "Mattie Finucane",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 347,
               "counts": [
                 347
@@ -13178,7 +13515,7 @@
             },
             {
               "name": "Siobhan Thomas",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 137,
               "counts": [
                 137
@@ -13222,6 +13559,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 11648
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 18428
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 9 (electorate 18,428)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -13820,7 +14181,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=191&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 5 candidates with first preferences summing to the valid poll of 2000, and 3 elected for 3 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 5 candidates with first preferences summing to the valid poll of 2000, and 3 elected for 3 seats. The electorate was 2,509, not 2,500: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -13838,7 +14199,7 @@
             },
             {
               "name": "Michael McCarthy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 527,
               "counts": [
                 527
@@ -13848,7 +14209,7 @@
             },
             {
               "name": "Brian Lynch",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 283,
               "counts": [
                 283
@@ -13902,6 +14263,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 2022
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 2509
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 38 (electorate 2,509)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -14805,7 +15190,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=457&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5129, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5129, and 5 elected for 5 seats. The electorate was 7,051, not 6,321: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -14813,7 +15198,7 @@
           "candidates": [
             {
               "name": "Jackie Fahey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1117,
               "counts": [
                 1117
@@ -14823,7 +15208,7 @@
             },
             {
               "name": "Kieran O'Ryan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 734,
               "counts": [
                 734
@@ -14843,7 +15228,7 @@
             },
             {
               "name": "T. Foley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 559,
               "counts": [
                 559
@@ -14853,7 +15238,7 @@
             },
             {
               "name": "Michael Hennebry",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 536,
               "counts": [
                 536
@@ -14927,6 +15312,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5196
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7051
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 60 (electorate 7,051)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -16544,7 +16953,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=333&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 12258, and 3 elected for 3 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 12258, and 3 elected for 3 seats. The electorate was 22,628, not 22,627: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -16562,7 +16971,7 @@
             },
             {
               "name": "Brian Lenihan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2385,
               "counts": [
                 2385
@@ -16592,7 +17001,7 @@
             },
             {
               "name": "Liam Lawlor",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1029,
               "counts": [
                 1029
@@ -16622,7 +17031,7 @@
             },
             {
               "name": "M. Gaffney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 515,
               "counts": [
                 515
@@ -16642,7 +17051,7 @@
             },
             {
               "name": "K. Harrington",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 304,
               "counts": [
                 304
@@ -16652,7 +17061,7 @@
             },
             {
               "name": "A. Connor",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 222,
               "counts": [
                 222
@@ -16662,7 +17071,7 @@
             },
             {
               "name": "C. Cullen",
-              "party": "Aontacht \u00c9ireann",
+              "party": "Aontacht Éireann",
               "first_pref": 98,
               "counts": [
                 98
@@ -16671,8 +17080,8 @@
               "sourcePersonId": "ie:8763"
             },
             {
-              "name": "S. \u00d3 Ceallaigh",
-              "party": "Aontacht \u00c9ireann",
+              "name": "S. Ó Ceallaigh",
+              "party": "Aontacht Éireann",
               "first_pref": 73,
               "counts": [
                 73
@@ -16682,7 +17091,7 @@
             },
             {
               "name": "C. Reeves",
-              "party": "Aontacht \u00c9ireann",
+              "party": "Aontacht Éireann",
               "first_pref": 65,
               "counts": [
                 65
@@ -16716,6 +17125,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 12400
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 22628
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 19 (electorate 22,628)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -17160,7 +17593,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=209&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 7712, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 7712, and 6 elected for 6 seats. The electorate was 10,191, not 9,661: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -17188,7 +17621,7 @@
             },
             {
               "name": "Willie McKenna",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 654,
               "counts": [
                 654
@@ -17198,7 +17631,7 @@
             },
             {
               "name": "Patsy Treanor",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 615,
               "counts": [
                 615
@@ -17238,7 +17671,7 @@
             },
             {
               "name": "James McElwain",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 537,
               "counts": [
                 537
@@ -17248,7 +17681,7 @@
             },
             {
               "name": "Matt Caulfield",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 522,
               "counts": [
                 522
@@ -17268,7 +17701,7 @@
             },
             {
               "name": "Felix McKenna",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 379,
               "counts": [
                 379
@@ -17278,7 +17711,7 @@
             },
             {
               "name": "Vincent Conlon",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 324,
               "counts": [
                 324
@@ -17288,7 +17721,7 @@
             },
             {
               "name": "Patrick Colton",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 206,
               "counts": [
                 206
@@ -17308,7 +17741,7 @@
             },
             {
               "name": "Pat John McKenna",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 194,
               "counts": [
                 194
@@ -17342,6 +17775,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7841
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10191
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 48 (electorate 10,191)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -18134,7 +18591,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=177&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 22 candidates with first preferences summing to the valid poll of 7583, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 22 candidates with first preferences summing to the valid poll of 7583, and 7 elected for 7 seats. The electorate was 10,351, not 10,387: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -18142,7 +18599,7 @@
           "candidates": [
             {
               "name": "Robert Aylward",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1022,
               "counts": [
                 1022
@@ -18161,8 +18618,8 @@
               "sourcePersonId": "ie:43"
             },
             {
-              "name": "Se\u00e1n Walsh",
-              "party": "Sinn F\u00e9in (Official)",
+              "name": "Seán Walsh",
+              "party": "Sinn Féin (Official)",
               "first_pref": 649,
               "counts": [
                 649
@@ -18192,7 +18649,7 @@
             },
             {
               "name": "Tom Walsh",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 421,
               "counts": [
                 421
@@ -18202,7 +18659,7 @@
             },
             {
               "name": "Gerry O'Donoghue",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 393,
               "counts": [
                 393
@@ -18212,7 +18669,7 @@
             },
             {
               "name": "Dick Dunphy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 382,
               "counts": [
                 382
@@ -18252,7 +18709,7 @@
             },
             {
               "name": "Leslie Rothwell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 302,
               "counts": [
                 302
@@ -18262,7 +18719,7 @@
             },
             {
               "name": "James Kelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 252,
               "counts": [
                 252
@@ -18322,7 +18779,7 @@
             },
             {
               "name": "Patrick Murphy",
-              "party": "Sinn F\u00e9in (Official)",
+              "party": "Sinn Féin (Official)",
               "first_pref": 160,
               "counts": [
                 160
@@ -18332,7 +18789,7 @@
             },
             {
               "name": "Patrick Cullen",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 143,
               "counts": [
                 143
@@ -18352,7 +18809,7 @@
             },
             {
               "name": "Patrick O'Keeffe",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 58,
               "counts": [
                 58
@@ -18386,6 +18843,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7729
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10351
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 29 (electorate 10,351)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -18672,7 +19153,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=396&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 8443, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 8443, and 5 elected for 5 seats. The electorate was 10,928, not 10,930: the Department of Local Government's results book (1975) and The Irish Press of 20 June 1974 agree; the Minister's answer of 14 May 1974 gives 10,926.",
       "category": "gap-fill",
       "operations": [
         {
@@ -18690,7 +19171,7 @@
             },
             {
               "name": "Paddy Sheehy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1650,
               "counts": [
                 1650
@@ -18700,7 +19181,7 @@
             },
             {
               "name": "James C. Barrett",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1645,
               "counts": [
                 1645
@@ -18709,8 +19190,8 @@
               "sourcePersonId": "ie:11923"
             },
             {
-              "name": "Se\u00e1n Hayes",
-              "party": "Fianna F\u00e1il",
+              "name": "Seán Hayes",
+              "party": "Fianna Fáil",
               "first_pref": 937,
               "counts": [
                 937
@@ -18730,7 +19211,7 @@
             },
             {
               "name": "Michael Kennelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 526,
               "counts": [
                 526
@@ -18760,7 +19241,7 @@
             },
             {
               "name": "Mortimer McElligott",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 129,
               "counts": [
                 129
@@ -18770,7 +19251,7 @@
             },
             {
               "name": "Michael Ryan",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 91,
               "counts": [
                 91
@@ -18804,6 +19285,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 8521
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10928
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 36 (electorate 10,928)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "The Irish Press, 20 June 1974, p. 7 (Rathkeale: electorate 10,928; poll 8,521; valid poll 8,443)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19740620.1.7",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -19294,7 +19799,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=409&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 6816, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 6816, and 4 elected for 4 seats. The electorate was 9,547, not 9,507: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -19311,7 +19816,7 @@
               "sourcePersonId": "ie:13886"
             },
             {
-              "name": "Se\u00e1n McEvoy",
+              "name": "Seán McEvoy",
               "party": "Fine Gael",
               "first_pref": 1102,
               "counts": [
@@ -19322,7 +19827,7 @@
             },
             {
               "name": "Patsy Dunne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1020,
               "counts": [
                 1020
@@ -19332,7 +19837,7 @@
             },
             {
               "name": "John Bolingbrook",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 957,
               "counts": [
                 957
@@ -19342,7 +19847,7 @@
             },
             {
               "name": "Padraic Gannon",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 812,
               "counts": [
                 812
@@ -19401,6 +19906,30 @@
           "op": "set",
           "path": "meta.electorate",
           "value": 9507
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9547
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 43 (electorate 9,547)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -19413,7 +19942,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=332&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 16235, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 16235, and 5 elected for 5 seats. The electorate was 35,307, not 35,306: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -19421,7 +19950,7 @@
           "candidates": [
             {
               "name": "Ray Burke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 3296,
               "counts": [
                 3296
@@ -19481,7 +20010,7 @@
             },
             {
               "name": "Joe Fox",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1083,
               "counts": [
                 1083
@@ -19490,7 +20019,7 @@
               "sourcePersonId": "ie:8746"
             },
             {
-              "name": "Se\u00e1n Ryan",
+              "name": "Seán Ryan",
               "party": "Irish Labour",
               "first_pref": 897,
               "counts": [
@@ -19511,7 +20040,7 @@
             },
             {
               "name": "Patrick Doherty",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 680,
               "counts": [
                 680
@@ -19541,7 +20070,7 @@
             },
             {
               "name": "Sean O'Donnell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 442,
               "counts": [
                 442
@@ -19585,6 +20114,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 16464
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 35307
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 20 (electorate 35,307)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -20709,7 +21262,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=164&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 14610, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 14610, and 7 elected for 7 seats. The electorate was 19,717, not 19,719: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "gap-fill",
       "operations": [
         {
@@ -20717,7 +21270,7 @@
           "candidates": [
             {
               "name": "Thomas Hussey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2481,
               "counts": [
                 2481
@@ -20737,7 +21290,7 @@
             },
             {
               "name": "Mark Killilea",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1796,
               "counts": [
                 1796
@@ -20756,7 +21309,7 @@
             },
             {
               "name": "Peter Raftery",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1251,
               "counts": [
                 1251
@@ -20766,7 +21319,7 @@
             },
             {
               "name": "Frank Glynn",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 1054,
               "counts": [
                 1054
@@ -20826,7 +21379,7 @@
             },
             {
               "name": "James O'Mara",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 344,
               "counts": [
                 344
@@ -20870,6 +21423,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 14782
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 19717
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 23 (electorate 19,717)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -84239,7 +84816,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=427&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "The quota was 682; IrelandElection.com gives 818, which is the Droop quota for its valid poll of 4088 and 4 seats.",
+      "reason": "The quota was 682; IrelandElection.com gives 818, which is the Droop quota for its valid poll of 4088 and 4 seats. The electorate was 4,973, not 4,964: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "quota",
       "operations": [
         {
@@ -84256,6 +84833,30 @@
           "op": "set",
           "path": "seats",
           "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 4973
+        }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 55 (electorate 4,973)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -278718,9 +279319,23 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=RCH19740628.1.4",
           "accessed": "2026-11-01"
+        },
+        {
+          "title": "Local Elections, 1974: Results and Statistics (February 1975), p. 53 (electorate 9,144)",
+          "publisher": "Department of Local Government",
+          "url": "https://opendata.housing.gov.ie",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Dáil Éireann, 14 May 1974, oral answers: Local Election Statistics",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/1974-05-14/debate/mul@/dbsect_20.xml",
+          "kind": "official",
+          "accessed": "2026-12-21"
         }
       ],
-      "reason": "The electorate was 9,167; the Sligo Champion prints 9,518, with a total poll of 7,585, 53 spoilt and a valid poll of 7,532 (the sum of the first preferences).",
+      "reason": "The import gave an electorate of 9,167; the Sligo Champion prints 9,518, with a total poll of 7,585, 53 spoilt and a valid poll of 7,532 (the sum of the first preferences). The electorate was 9,144, not 9,518: the Department of Local Government's results book (1975) and the Minister's answer in Dáil Éireann of 14 May 1974 agree.",
       "category": "electorate",
       "operations": [
         {
@@ -278742,7 +279357,15 @@
           "op": "set",
           "path": "meta.valid_poll",
           "value": 7532
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 9144
         }
+      ],
+      "alsoBatches": [
+        "w61-electorates-1974-2026-12-22"
       ]
     },
     {

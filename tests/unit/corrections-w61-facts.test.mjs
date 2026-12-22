@@ -127,3 +127,19 @@ test('the thirteen Labour addresses that are the same party open that party', ()
   }
   for (const kept of ['community-labour', 'upper-bann-labour', 'foyle-labour', 'labour-foyle-c-l-p', 'east-belfast-labour']) assert.equal(resolver.resolve(kept.replaceAll('-', ' ')).id === 'labour-coalition', false, kept);
 });
+
+test('the 1974 electorates take the figure two official sources give, and stay where they do not agree', () => {
+  /** @type {Record<string, number>} */
+  const want = {
+    ennis: 18428, tuam: 19717, 'carrick-on-shannon': 5878, castleblaney: 7051, monaghan: 10191, dungarvan: 9327, kilmacthomas: 7051, ballymote: 9144, rathkeale: 10928, // changed
+    kilmallock: 10227, newcastle: 12777, // the book agrees with the figure held
+    bruff: 11340, sligo: 15371, gorey: 13252, 'new-ross': 13680, wexford: 15964, // three sources, three figures
+  };
+  const dir = path.join(ROOT, ELECTIONS, 'ireland-local', '1974-06-18');
+  for (const [slug, electorate] of Object.entries(want)) {
+    const full = path.join(dir, `${slug}.json`);
+    assert.equal(Number(applySourceCheckedFixes(full, JSON.parse(readFileSync(full, 'utf8'))).meta.electorate), electorate, slug);
+  }
+  const batch = json('data/elections/corrections/source-checked-fixes.json').records.filter((/** @type {any} */ r) => [r.batch, ...(r.alsoBatches || [])].includes('w61-electorates-1974-2026-12-22'));
+  assert.equal(batch.length, 26);
+});
