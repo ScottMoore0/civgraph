@@ -12,10 +12,10 @@ import { fill } from './chart-data.js';
 /** The page's fixed words. */
 export const PARTY_TOTALS_TEXT = Object.freeze({
   notice: 'Only the party totals are on file for this election: the seats each party won, its candidates and its first preferences. Civgraph holds no candidates\' names or contests for it.',
-  labelsAsPrinted: 'Party labels are as the source prints them. A group shown in dark grey is not matched to a party.',
+  labelsAsPrinted: "Where our name for a party differs from the source's, the printed label is beside it. Groups in dark grey are not matched to a party.",
   sums: 'The parties\' first preferences add to {sum}; the source prints a valid poll of {printed}.',
-  dateProbable: 'The polling day is from one newspaper house only.',
-  dateInSource: 'The source of the figures dates it {date}.',
+  dateProbable: 'The polling day comes from one newspaper group only.',
+  dateInSource: 'The source gives the date as {date}.',
   sameDay: 'Held on the polling day of the {round}, and counted with it in the site\'s elections figure.',
   electorate: 'Electorate',
   validPoll: 'Valid poll',

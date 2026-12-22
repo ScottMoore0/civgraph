@@ -61,6 +61,8 @@ import { roundTo, statisticClasses } from './statistic-classes.mjs';
  *   breaks?: number[],
  *   legendNote?: string,
  *   noFigureNote?: string,
+ *   columnLabels?: Record<string, string>,
+ *   cellText?: Record<string, Record<string, string>>,
  *   topic?: string,
  *   topicLabel?: string,
  *   theme?: string,
@@ -200,6 +202,20 @@ export function formatCell(column, raw) {
   const n = toNumber(raw);
   if (!Number.isFinite(n) || !/^-?\d/.test(String(raw).trim())) return String(raw);
   return formatNumber(n, { percent: isPercentColumn(column) });
+}
+
+/**
+ * A coded cell as readers see it (entry.cellText; w62-1901-cork): {Column} is another cell of the
+ * row, and a part in [ ... ] is left out when a cell it names is blank.
+ * @param {string} template
+ * @param {Record<string, unknown>} row
+ * @returns {string}
+ */
+export function fillCellText(template, row) {
+  const cell = (/** @type {string} */ name) => String(row[name] ?? '').trim();
+  return template
+    .replace(/\[([^\]]*)\]/g, (_, part) => ([...String(part).matchAll(/\{(\w+)\}/g)].every((m) => cell(String(m[1]))) ? part : ''))
+    .replace(/\{(\w+)\}/g, (_, name) => cell(name));
 }
 
 /** @type {Record<string, string>} */
@@ -515,7 +531,10 @@ export function statisticFor(entry, row) {
   const skip = new Set(['Geography', 'GeographyCode', entry.csvKeyColumn || entry.joinKey, entry.joinKey, valueColumn, numeratorColumn, denominator?.column].filter(Boolean));
   const other = (entry.tableColumns || [])
     .filter((c) => !skip.has(c) && row[c] !== undefined && row[c] !== '')
-    .map((c) => ({ column: c, label: columnLabel(c), text: formatCell(c, row[c]) }));
+    .map((c) => {
+      const coded = entry.cellText?.[c]?.[String(row[c]).trim()];
+      return { column: c, label: entry.columnLabels?.[c] || columnLabel(c), text: coded === undefined ? formatCell(c, row[c]) : fillCellText(coded, row) };
+    });
   let summary = '';
   if (Number.isFinite(numeratorValue) && Number.isFinite(denominatorValue)) {
     // A finite denominatorValue means denominator.column was read.

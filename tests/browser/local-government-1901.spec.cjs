@@ -72,7 +72,10 @@ test('a division shown as printed (Thurles rural district), and a 1901 division 
   await page.emulateMedia({ colorScheme: 'light' });
   await openStatistic(page, 'ireland-1901-electors-per-100-people-ded');
   await clickPlace(page, [-7.875, 52.683], 10.5); // Ballycahill, Thurles rural district
-  await expect(page.locator('#featureInfoContent')).toContainText('as printed');
+  await expect(page.locator('#featureInfoContent')).toContainText('Figure as printed; unusually low');
+  await expect(page.locator('#featureInfoContent')).toContainText('Division in 1901');
+  await expect(page.locator('#featureInfoContent')).toContainText('Valuation (£)');
+  await expect(page.locator('#featureInfoContent')).not.toContainText(/\bJoin\b|\bFlag\b|Valuation pounds/);
   await shot(page, '1901-electors-per-100-thurles-desktop-light.png');
   // The key and its notes, the warning among them.
   await page.locator('#featureInfoClose').click();
@@ -81,6 +84,6 @@ test('a division shown as printed (Thurles rural district), and a 1901 division 
   await shot(page, '1901-electors-per-100-key-and-notes-desktop-light.png');
   await page.keyboard.press('Escape');
   await clickPlace(page, [-6.284, 53.296], 12); // Rathfarnham, joined with Terenure (probable)
-  await expect(page.locator('#featureInfoContent')).toContainText('union-probable');
+  await expect(page.locator('#featureInfoContent')).toContainText('This division and Terenure, joined (probable)');
   await shot(page, '1901-electors-per-100-rathfarnham-probable-desktop-light.png');
 });

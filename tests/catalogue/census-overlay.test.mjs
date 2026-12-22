@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  classCounts, classIndexFor, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
+  classCounts, classIndexFor, fillCellText, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
   overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
 } from '@civgraph/map/census-overlay.mjs';
 
@@ -74,6 +74,15 @@ test('the details give the value, the count and the total it is a share of', () 
   assert.equal(s.areaName, 'Abbey');
   const households = statisticFor(byId('data-2021-no-car-lgd'), { Geography: 'X', GeographyCode: 'N1', Total: '59460', NoCar: '9966', NoCar_pct: '16.76' });
   assert.equal(households.summary, '9,966 of 59,460 households');
+});
+
+test('a coded cell reads as its entry says, its column under the entry\'s label (the 1901 return, w62-1901-cork)', () => {
+  const entry = byId('ireland-1901-electors-per-100-people-ded');
+  const s = statisticFor(entry, { Geography: 'Rathfarnham', civ_fid: '338', Divisions_1901: 'Rathfarnham', Join: 'union-probable', Joined_with: 'Terenure', Valuation_pounds: '24398', Electors_per_100: '18.3', Flag: '' });
+  assert.deepEqual(s.other.map((o) => [o.label, o.text]), [['Division in 1901', 'Rathfarnham'], ['1901 area', 'This division and Terenure, joined (probable)'], ['Valuation (£)', '24,398']]);
+  const alone = statisticFor(entry, { Geography: 'Dungannon', civ_fid: '1', Join: 'together', Joined_with: '', Flag: 'as printed' });
+  assert.deepEqual(alone.other.map((o) => o.text), ['Several 1901 divisions, joined', 'Figure as printed; unusually low']);
+  assert.equal(fillCellText('A[ and {B}]', { B: 'x' }), 'A and x');
 });
 
 test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures joined with CSO figures and Phelim Birch’s are CC BY 4.0; the 1901 return is public domain', () => {

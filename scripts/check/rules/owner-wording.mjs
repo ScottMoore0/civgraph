@@ -38,8 +38,11 @@ function textAt(place) {
   const [kind, ...rest] = place.split(':');
   if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
   if (kind === 'data-entry') {
+    // data-entry:<id>:<field>, the field a path into the entry (cellText.Join.same).
     const [id, field] = rest;
-    const value = entries.get(String(id))?.[String(field)];
+    /** @type {unknown} */
+    let value = entries.get(String(id));
+    for (const step of String(field).split('.')) value = value && typeof value === 'object' ? /** @type {Record<string, unknown>} */ (value)[step] : undefined;
     return typeof value === 'string' ? value : null;
   }
   return null;

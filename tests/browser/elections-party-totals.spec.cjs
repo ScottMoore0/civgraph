@@ -28,8 +28,8 @@ test.describe('Elections: the Cork Corporation, party totals only', () => {
       const table = page.locator('[data-party-totals-table]');
       await expect(table.locator('tbody tr')).toHaveCount(6);
       await expect(table.locator('tbody tr').first()).toContainText('Independents');
-      await expect(page.locator('[data-party-totals-labels]')).toContainText('A group shown in dark grey is not matched to a party.');
-      await expect(page.locator('main')).toContainText('Journal of the Cork Historical and Archaeological Society');
+      await expect(page.locator('[data-party-totals-labels]')).toContainText('Where our name for a party differs from the source\'s, the printed label is beside it.');
+      await expect(page.locator('main')).toContainText('John Moran, "Local Elections in Cork City (1929-1967)", Journal of the Cork Historical and Archaeological Society');
       await expect(page.locator('#el-contests, .el-contests')).toHaveCount(0);
       await expect(page.locator('[data-party-totals-note]')).toHaveCount(0);
       if (SHOTS) {
@@ -42,8 +42,8 @@ test.describe('Elections: the Cork Corporation, party totals only', () => {
 
   test('1930: a polling day from one house, and the date the source gives', async ({ page }) => {
     await page.goto('/elections/cork-corporation-1930-06-26/');
-    await expect(page.locator('[data-party-totals-note="date-probable"]')).toHaveText('The polling day is from one newspaper house only.');
-    await expect(page.locator('[data-party-totals-note="date-in-source"]')).toContainText('The source of the figures dates it');
+    await expect(page.locator('[data-party-totals-note="date-probable"]')).toHaveText('The polling day comes from one newspaper group only.');
+    await expect(page.locator('[data-party-totals-note="date-in-source"]')).toContainText('The source gives the date as');
   });
 
   test('1967: the same day as the Irish local elections, linked; the sums that do not add up; the Department\'s figures', async ({ page }) => {
