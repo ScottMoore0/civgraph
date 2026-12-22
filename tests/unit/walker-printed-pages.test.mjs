@@ -1,6 +1,6 @@
 // The Walker page a contest's note cites is the page number printed in the book, not the page of
 // the private scan (owner, 20 Dec 2026): the import of 3 Oct 2026 wrote the scan's number, 16 too
-// high, into 151 contests of 1832-1885. Each page's printed number was read by eye.
+// high, into 151 contests of 1832-1885 and 10 by-elections of 1895-1918 (owner, 22 Dec 2026). Each page's printed number was read by eye.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,13 +19,13 @@ test('the review keeps the scan page and the printed page apart, 16 pages betwee
   assert.ok(review.every((r) => !('walkerPage' in r)), 'no field that says neither');
 });
 
-test('every 1832-1885 contest read against Walker cites the printed page of its review', () => {
+test('every 1832-1918 contest read against Walker cites the printed page of its review', () => {
   let cited = 0;
-  for (const date of fs.readdirSync(BODY).filter((d) => d >= '1832-12' && d < '1885-11-24')) {
+  for (const date of fs.readdirSync(BODY).filter((d) => d >= '1832-12' && d < '1918-12-14')) {
     for (const file of fs.readdirSync(path.join(BODY, date)).filter((f) => f.endsWith('.json'))) {
       const doc = JSON.parse(fs.readFileSync(path.join(BODY, date, file), 'utf8'));
-      const page = /read against Walker's printed page, p\. (\d+)/.exec(String(doc.checked || ''))?.[1];
-      if (!page) continue;
+      const page = /(?:read against|built from) Walker's printed page, p\. (\d+)/.exec(String(doc.checked || ''))?.[1];
+      if (!page || (date === '1907-04-17' && file === 'belfast-north.json')) continue; // added on 18 Dec 2026 from the page itself, not by the import
       cited += 1;
       const seat = fold(doc.Constituency.countInfo.Constituency_Name);
       const year = Number(date.slice(0, 4));
@@ -33,5 +33,5 @@ test('every 1832-1885 contest read against Walker cites the printed page of its 
       assert.ok(pages.includes(Number(page)), `${date}/${file} cites p. ${page}; its review has p. ${pages.join(', ') || 'none'}`);
     }
   }
-  assert.equal(cited, 151);
+  assert.equal(cited, 161);
 });
