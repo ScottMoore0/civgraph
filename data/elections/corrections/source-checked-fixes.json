@@ -96,6 +96,7 @@
     "w61-electorates-1974-2026-12-22": "Electorates of 26 local electoral areas on 18 June 1974 (owner approval of 22 Dec 2026, B21: find a third source). The Minister's answer in Dáil Éireann of 14 May 1974 differed from the figure shown; the Department of Local Government's results book of February 1975, made from the returning officers' returns, agrees with the answer in 25 of them, and with The Irish Press for Rathkeale. It agrees with the figure shown for Kilmallock and Newcastle, which stay, and with neither for Bruff, Sligo, Gorey, New Ross and Wexford, which also stay.",
     "w61-council-areas-2026-12-22": "Sixteen council electoral areas of 1934, 1955 and 1960 that were held because IrelandElection.com's figures did not add up, settled from newspapers of the time (owner approval of 22 Dec 2026). The contest files keep IrelandElection.com's figures; each correction here names its papers, and with it the first preferences equal the valid poll and the winners the seats.",
     "w62-facts-2026-12-22": "The owner's answers of 22 Dec 2026 (third message): five unionists of the 1973 council elections under the label Unionist Unity, each printed wording kept; and five electorates of June 1974 from the Department of Local Government's results book.",
+    "w62-labels-2026-12-22": "Council elections of 1973 to 1997: 70 candidates whose fuller label had been cut to Independent. The official declaration sheet prints it, and ARK, a newspaper or Wikipedia gives the same. Each printed wording is kept.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -119192,9 +119193,18 @@
             "Party_As_Printed": "WPRC",
             "Party_Name": "Workers Party Republican Clubs"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Frederick Crowe",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "The valid poll was 9,150, not 9,250, and the quota 1,308, not 1,306, as Wikipedia gives and as the candidates' first preferences and the quota confirm. ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen.",
+      "reason": "The valid poll was 9,150, not 9,250, and the quota 1,308, not 1,306, as Wikipedia gives and as the candidates' first preferences and the quota confirm. ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Frederick Crowe stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
       "additionalSources": [
         {
           "title": "ARK Northern Ireland Elections: Craigavon 1981, Area C (result spreadsheet)",
@@ -119207,7 +119217,31 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/flg81.htm",
           "accessed": "2026-11-02"
+        },
+        {
+          "title": "Local Government Election Results 1981 (PDF p. 73: Frederick Crowe printed \"Indp. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 20 May 1981: Frederick Crowe \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcraigavon.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 22 May 1981, p. 35 (Frederick Crowe, \"Ind. U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19810522.1.35",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -148424,6 +148458,20 @@
           "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
           "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
           "accessed": "2026-11-12"
+        },
+        {
+          "title": "Local Government Election Results 1981 (PDF p. 116: George Herron printed \"Indp. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 20 May 1981: George Herron \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgnewtownabbey.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -149308,11 +149356,21 @@
           "set": {
             "Total_Votes": "991.52"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "George Herron",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "2 candidates the import had left out restored (Thomas Davidson, Newtownabbey Labour, 147; Lindsay Prior, Newtownabbey Labour, 94); every count rebuilt from ARK's result spreadsheet (7 stages, quota 1308). The first preferences now add up to the valid poll of 7,846, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area D (20 May 1981): 8,109 votes were polled (7,846 valid and 263 invalid; the sheet's 54.8% of 14,796 electors), not 5,109, and William McKee had 991.52 after stage 6 (962.68 + 28.84), not 991.58, as the Electoral Office's declaration sheet gives them.",
+      "reason": "2 candidates the import had left out restored (Thomas Davidson, Newtownabbey Labour, 147; Lindsay Prior, Newtownabbey Labour, 94); every count rebuilt from ARK's result spreadsheet (7 stages, quota 1308). The first preferences now add up to the valid poll of 7,846, and Wikipedia shows the same candidates, first preferences and winners. Newtownabbey Area D (20 May 1981): 8,109 votes were polled (7,846 valid and 263 invalid; the sheet's 54.8% of 14,796 electors), not 5,109, and William McKee had 991.52 after stage 6 (962.68 + 28.84), not 991.58, as the Electoral Office's declaration sheet gives them. George Herron stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -149330,6 +149388,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1316642190",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1985 (PDF p. 141: Joseph Coggle printed \"IND. U\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 15 May 1985: Joseph Coggle \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -150439,9 +150511,9 @@
               "Candidate_Id": "T2590163534",
               "Firstname": "Harry",
               "Surname": "Fitzsimmons",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Harry Fitzsimmons",
               "Count_Number": "1",
@@ -150457,9 +150529,9 @@
               "Candidate_Id": "T2590163534",
               "Firstname": "Harry",
               "Surname": "Fitzsimmons",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Harry Fitzsimmons",
               "Count_Number": "2",
@@ -150475,9 +150547,9 @@
               "Candidate_Id": "T2590163534",
               "Firstname": "Harry",
               "Surname": "Fitzsimmons",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Harry Fitzsimmons",
               "Count_Number": "3",
@@ -150493,9 +150565,9 @@
               "Candidate_Id": "T2590163534",
               "Firstname": "Harry",
               "Surname": "Fitzsimmons",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Harry Fitzsimmons",
               "Count_Number": "4",
@@ -150511,9 +150583,9 @@
               "Candidate_Id": "T2590163534",
               "Firstname": "Harry",
               "Surname": "Fitzsimmons",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Harry Fitzsimmons",
               "Count_Number": "5",
@@ -150741,9 +150813,21 @@
               "id": 77
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Coggle",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IND. U",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (George Seawright, Protestant Unionist, 2,970, elected); Samuel Doyle was not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 1740). The first preferences now add up to the valid poll of 12,175, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (George Seawright, Protestant Unionist, 2,970, elected); Samuel Doyle was not elected; every count rebuilt from ARK's result spreadsheet (9 stages, quota 1740). The first preferences now add up to the valid poll of 12,175, and Wikipedia shows the same candidates, first preferences and winners. Joseph Coggle stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND. U\". Civgraph had plain Independent.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -152619,6 +152703,27 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1316642340",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1989 (PDF p. 125: Joseph Coggle printed \"Ind.U.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 17 May 1989: Joseph Coggle \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 19 May 1989, p. 16 (Joseph Coggle, \"IndU\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890519.1.16",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -152756,9 +152861,9 @@
               "Candidate_Id": "T404633099",
               "Firstname": "Joe",
               "Surname": "Austin",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Joe Austin",
               "Count_Number": "1",
@@ -152774,9 +152879,9 @@
               "Candidate_Id": "T404633099",
               "Firstname": "Joe",
               "Surname": "Austin",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Joe Austin",
               "Count_Number": "2",
@@ -152792,9 +152897,9 @@
               "Candidate_Id": "T404633099",
               "Firstname": "Joe",
               "Surname": "Austin",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Joe Austin",
               "Count_Number": "3",
@@ -152810,9 +152915,9 @@
               "Candidate_Id": "T404633099",
               "Firstname": "Joe",
               "Surname": "Austin",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Joe Austin",
               "Count_Number": "4",
@@ -153713,10 +153818,22 @@
           "set": {
             "Candidate_Id": "T3045008941-belfast"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Coggle",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Ind.U.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Elizabeth Seawright, Protestant Unionist, 1,408, elected); William Smith was not elected; every count rebuilt from ARK's result spreadsheet (7 stages, quota 1493). The first preferences now add up to the valid poll of 10,444, and Wikipedia shows the same candidates, first preferences and winners.",
-      "internalNote": "William Smith: candidate id T3045008941 was shared with candidates of the same name in other councils (kept by Craigavon); given T3045008941-belfast."
+      "reason": "1 candidate the import had left out restored (Elizabeth Seawright, Protestant Unionist, 1,408, elected); William Smith was not elected; every count rebuilt from ARK's result spreadsheet (7 stages, quota 1493). The first preferences now add up to the valid poll of 10,444, and Wikipedia shows the same candidates, first preferences and winners. Joseph Coggle stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Ind.U.\". Civgraph had plain Independent.",
+      "internalNote": "William Smith: candidate id T3045008941 was shared with candidates of the same name in other councils (kept by Craigavon); given T3045008941-belfast.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -154623,6 +154740,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1164907406",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1989 (PDF p. 102: Mary Ardill printed \"Independent Unionist Housewife\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 17 May 1989: Mary Ardill \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcarrick.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -155206,9 +155337,21 @@
               "id": 31
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Ardill",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist Housewife",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (John Everitt, Protestant Unionist, 169); every count rebuilt from ARK's result spreadsheet (6 stages, quota 580). The first preferences now add up to the valid poll of 3,476, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (John Everitt, Protestant Unionist, 169); every count rebuilt from ARK's result spreadsheet (6 stages, quota 580). The first preferences now add up to the valid poll of 3,476, and Wikipedia shows the same candidates, first preferences and winners. Mary Ardill stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist Housewife\". Civgraph had plain Independent.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -158649,6 +158792,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1302116337",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 111: Arthur Templeton printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Arthur Templeton \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnewtownabbey.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -159484,9 +159641,21 @@
               "id": 45
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Arthur Templeton",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (John Blair, Newtownabbey Ratepayers, 462, elected); Tommy Frazer was not elected; every count rebuilt from ARK's result spreadsheet (8 stages, quota 860). The first preferences now add up to the valid poll of 6,875, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (John Blair, Newtownabbey Ratepayers, 462, elected); Tommy Frazer was not elected; every count rebuilt from ARK's result spreadsheet (8 stages, quota 860). The first preferences now add up to the valid poll of 6,875, and Wikipedia shows the same candidates, first preferences and winners. Arthur Templeton stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -159503,6 +159672,20 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?oldid=1302116337",
           "accessed": "2026-10-27"
+        },
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 113: Samuel Cameron printed \"Independent Unionist\", Leslie Porter printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Samuel Cameron \"Ind U\", Leslie Porter \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnewtownabbey.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
       "operations": [
@@ -160518,9 +160701,30 @@
               "id": 55
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Cameron",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Leslie Porter",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "1 candidate the import had left out restored (Etta Mann, Newtownabbey Ratepayers, 259); every count rebuilt from ARK's result spreadsheet (7 stages, quota 718). The first preferences now add up to the valid poll of 4,303, and Wikipedia shows the same candidates, first preferences and winners."
+      "reason": "1 candidate the import had left out restored (Etta Mann, Newtownabbey Ratepayers, 259); every count rebuilt from ARK's result spreadsheet (7 stages, quota 718). The first preferences now add up to the valid poll of 4,303, and Wikipedia shows the same candidates, first preferences and winners. Samuel Cameron and Leslie Porter stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\" and \"Independent Unionist\". Civgraph had plain Independent.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ]
     },
     {
       "batch": "ni-council-xref-2026-10-27",
@@ -184152,6 +184356,24 @@
             "Party_Name": "UUUP",
             "Party_As_Printed": "United Un. UUUC"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh Anderson",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "James Crozier",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-banbridge.",
@@ -184164,7 +184386,8 @@
       },
       "category": "party-labels",
       "alsoBatches": [
-        "w60-data-2026-12-20"
+        "w60-data-2026-12-20",
+        "w62-labels-2026-12-22"
       ],
       "additionalSources": [
         {
@@ -184173,9 +184396,37 @@
           "url": "https://www.ark.ac.uk/elections/73-81lgbanbridge.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1977 (PDF p. 93: Hugh Anderson printed \"Indp. Un.\", James Crozier printed \"Indp. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 18 May 1977: Hugh Anderson \"Ind U\", James Crozier \"Inu\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbanbridge.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 19 May 1977, p. 1 (Hugh Anderson, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770519.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 19 May 1977, p. 1 (James Crozier, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770519.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "John Porter (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP."
+      "reason": "John Porter (18 May 1977) stood for the United Ulster Unionist Party, not the Ulster Unionist Party: the Electoral Office's declaration sheet prints \"United Un. UUUC\" and ARK UUUP/UUUC. The import had read \"United Ulster Unionist Party\" in Wikipedia's tables and filed it as UUP. Hugh Anderson and James Crozier stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\" and \"Indp. Un.\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -184239,14 +184490,46 @@
             "Transfers": "69.62",
             "Total_Votes": "958.72"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh Kidd",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "Cecil Walker: candidate id T3469117454 was shared with candidates of the same name in other councils (kept by Omagh); given T3469117454-belfast.",
       "alsoBatches": [
-        "withheld-ni39-2026-12-04"
+        "withheld-ni39-2026-12-04",
+        "w62-labels-2026-12-22"
       ],
-      "reason": "Corrected to the Electoral Office's official result sheet (pp. 155-156; owner approval, 4 Dec 2026): George Haffey's stage 7 transfer is +69.62 (958.72), not +79.62 (968.72).",
-      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 155-156; owner approval, 4 Dec 2026): George Haffey's stage 7 transfer is +69.62 (958.72), not +79.62 (968.72). Hugh Kidd stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977 (PDF p. 155: Hugh Kidd printed \"Indp. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 18 May 1977: Hugh Kidd \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1977, p. 12 (Hugh Kidd, \"Ind. U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770520.1.12",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
       "source": {
         "title": "Local Government Election Results 1977 (EONI), pp. 155-156: Belfast Area G",
         "publisher": "Electoral Office for Northern Ireland",
@@ -184352,9 +184635,39 @@
           "set": {
             "Candidate_Id": "T3703045753-coleraine"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Watt",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp Un",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Robert Campbell: candidate id T3703045753 was shared with candidates of the same name in other councils (kept by North Down); given T3703045753-coleraine."
+      "internalNote": "Robert Campbell: candidate id T3703045753 was shared with candidates of the same name in other councils (kept by North Down); given T3703045753-coleraine.",
+      "source": {
+        "title": "Local Government Election Results 1977 (PDF p. 16: William Watt printed \"Indp Un\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 18 May 1977: William Watt \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcoleraine.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Watt stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp Un\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -186420,9 +186733,39 @@
           "set": {
             "Candidate_Id": "T1356421885-carrickfergus"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Murphy",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "John Haslett: candidate id T1356421885 was shared with candidates of the same name in other councils (kept by Fermanagh); given T1356421885-carrickfergus."
+      "internalNote": "John Haslett: candidate id T1356421885 was shared with candidates of the same name in other councils (kept by Fermanagh); given T1356421885-carrickfergus.",
+      "source": {
+        "title": "Local Government Election Results 1981 (PDF p. 122: Samuel Murphy printed \"Indp. Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 20 May 1981: Samuel Murphy \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcarrick.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Samuel Murphy stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -187426,9 +187769,39 @@
           "set": {
             "Candidate_Id": "T3754798771-limavady"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Norris",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Samuel Millar: candidate id T3754798771 was shared with candidates of the same name in other councils (kept by Belfast); given T3754798771-limavady."
+      "internalNote": "Samuel Millar: candidate id T3754798771 was shared with candidates of the same name in other councils (kept by Belfast); given T3754798771-limavady.",
+      "source": {
+        "title": "Local Government Election Results 1985 (PDF p. 15: William Norris printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 15 May 1985: William Norris \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lglimavady.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Norris stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -187709,9 +188082,46 @@
           "set": {
             "Candidate_Id": "T519163123-newtownabbey"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Arthur Templeton",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Unionist Independent",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Samuel Gardiner: candidate id T519163123 was shared with candidates of the same name in other councils (kept by Craigavon); given T519163123-newtownabbey."
+      "internalNote": "Samuel Gardiner: candidate id T519163123 was shared with candidates of the same name in other councils (kept by Craigavon); given T519163123-newtownabbey.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 95: Arthur Templeton printed \"Unionist Independent\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Arthur Templeton \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgnewtownabbey.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 18 May 1989, p. 41 (Arthur Templeton, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890518.1.41",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Arthur Templeton stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Unionist Independent\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188000,9 +188410,39 @@
           "set": {
             "Candidate_Id": "T2966745542-lisburn"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "David Greene",
+          "set": {
+            "Party_Name": "Independent Conservative",
+            "Party_As_Printed": "Independent Conservative Solicitor",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "David Campbell: candidate id T2966745542 was shared with candidates of the same name in other councils (kept by Magherafelt); given T2966745542-lisburn."
+      "internalNote": "David Campbell: candidate id T2966745542 was shared with candidates of the same name in other councils (kept by Magherafelt); given T2966745542-lisburn.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 85: David Greene printed \"Independent Conservative Solicitor\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: David Greene \"Ind C\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lglisburn.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "David Greene stood on 17 May 1989 as Independent Conservative: the Electoral Office's declaration sheet prints \"Independent Conservative Solicitor\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188071,9 +188511,46 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Ballyholme and Groomsport"
+        },
+        {
+          "op": "candidate",
+          "name": "Edmund Mills",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "William Johnston: candidate id T3252451493 was shared with candidates of the same name in other councils (kept by Ballymoney); given T3252451493-north-down."
+      "internalNote": "William Johnston: candidate id T3252451493 was shared with candidates of the same name in other councils (kept by Ballymoney); given T3252451493-north-down.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 105: Edmund Mills printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Edmund Mills \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgnorthdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 18 May 1989, p. 45 (Edmund Mills, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890518.1.45",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Edmund Mills stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188209,9 +188686,46 @@
           "set": {
             "Candidate_Id": "T3697887310-ards"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Hannigan",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Ulster Unionist Independent",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Thomas Benson: candidate id T3697887310 was shared with candidates of the same name in other councils (kept by Larne); given T3697887310-ards."
+      "internalNote": "Thomas Benson: candidate id T3697887310 was shared with candidates of the same name in other councils (kept by Larne); given T3697887310-ards.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 113: William Hannigan printed \"Ulster Unionist Independent\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: William Hannigan \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgards.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 18 May 1989, p. 49 (William Hannigan, \"IndU\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890518.1.49",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Hannigan stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Ulster Unionist Independent\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188223,9 +188737,39 @@
           "set": {
             "Candidate_Id": "T2426291746-derry"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "David Davis",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IND. U.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Jack Allen: candidate id T2426291746 was shared with candidates of the same name in other councils (kept by Antrim); given T2426291746-derry."
+      "internalNote": "Jack Allen: candidate id T2426291746 was shared with candidates of the same name in other councils (kept by Antrim); given T2426291746-derry.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 4: David Davis printed \"IND. U.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: David Davis \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "David Davis stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND. U.\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188265,9 +188809,39 @@
           "set": {
             "Candidate_Id": "T3192037014-down"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "William Walker",
+          "set": {
+            "Party_Name": "Independent Loyalist",
+            "Party_As_Printed": "Independent Loyalist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "William Greer: candidate id T3192037014 was shared with candidates of the same name in other councils (kept by Newtownabbey); given T3192037014-down."
+      "internalNote": "William Greer: candidate id T3192037014 was shared with candidates of the same name in other councils (kept by Newtownabbey); given T3192037014-down.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 81: William Walker printed \"Independent Loyalist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: William Walker \"Ind Loy\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Walker stood on 17 May 1989 as Independent Loyalist: the Electoral Office's declaration sheet prints \"Independent Loyalist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188279,9 +188853,46 @@
           "set": {
             "Candidate_Id": "T2596794127-derry"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Thomas Mullan",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Ind. Nat.",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Thomas Mullan: candidate id T2596794127 was shared with candidates of the same name in other councils (kept by Limavady); given T2596794127-derry."
+      "internalNote": "Thomas Mullan: candidate id T2596794127 was shared with candidates of the same name in other councils (kept by Limavady); given T2596794127-derry.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 7: Thomas Mullan printed \"Ind. Nat.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Thomas Mullan \"N\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 19 May 1989, p. 42 (Thomas Mullan, \"Ind Nat\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890519.1.42",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Thomas Mullan stood on 17 May 1989 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Ind. Nat.\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188307,9 +188918,39 @@
           "set": {
             "Candidate_Id": "T1560822328-derry"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "James Guy",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Ind. Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "George Duddy: candidate id T1560822328 was shared with candidates of the same name in other councils (kept by Causeway Coast and Glens/Coleraine); given T1560822328-derry."
+      "internalNote": "George Duddy: candidate id T1560822328 was shared with candidates of the same name in other councils (kept by Causeway Coast and Glens/Coleraine); given T1560822328-derry.",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 8: James Guy printed \"Ind. Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: James Guy \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "James Guy stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Ind. Unionist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188966,6 +189607,15 @@
             "Party_Name": "Local Labour",
             "Party_As_Printed": "Labour"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "James Guy",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "James Millar: candidate id T801010737 was shared with candidates of the same name in other councils (kept by Ballymena); given T801010737-derry.",
@@ -188978,7 +189628,8 @@
       },
       "category": "party-labels",
       "alsoBatches": [
-        "w60-labour-2026-12-20"
+        "w60-labour-2026-12-20",
+        "w62-labels-2026-12-22"
       ],
       "additionalSources": [
         {
@@ -188987,9 +189638,23 @@
           "url": "https://www.ark.ac.uk/elections/lgderry.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 11: James Guy printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 19 May 1993: James Guy \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "William Anderson (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it."
+      "reason": "William Anderson (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. James Guy stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -189020,17 +189685,44 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
           "value": "12239"
+        },
+        {
+          "op": "candidate",
+          "name": "Herbert Park",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist (Architect & Planning Consult.)",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "John Stewart: candidate id T3453967817 was shared with candidates of the same name in other councils (kept by Carrickfergus/Mid and East Antrim); given T3453967817-ballymena.",
-      "reason": "Ballymena North had 12,239 electors, as the Electoral Office's result sheet gives; it had been imported as 12.24.",
+      "reason": "Ballymena North had 12,239 electors, as the Electoral Office's result sheet gives; it had been imported as 12.24. Herbert Park stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist (Architect & Planning Consult.)\". Civgraph had plain Independent.",
       "additionalSources": [
         {
           "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1997 (official result sheets), page 36",
           "publisher": "The Electoral Office for Northern Ireland",
           "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997.pdf",
           "accessed": "2026-10-29"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Herbert Park \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgballymena.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
+      ],
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 36: Herbert Park printed \"Independent Unionist (Architect & Planning Consult.)\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -189100,9 +189792,39 @@
           "set": {
             "Candidate_Id": "T2882472463-castlereagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Ernest Harper",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Thomas Scott: candidate id T2692576660 was shared with candidates of the same name in other councils (kept by Fermanagh); given T2692576660-castlereagh. Samuel Johnston: candidate id T2882472463 was shared with candidates of the same name in other councils (kept by Lisburn); given T2882472463-castlereagh."
+      "internalNote": "Thomas Scott: candidate id T2692576660 was shared with candidates of the same name in other councils (kept by Fermanagh); given T2692576660-castlereagh. Samuel Johnston: candidate id T2882472463 was shared with candidates of the same name in other councils (kept by Lisburn); given T2882472463-castlereagh.",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 137: Ernest Harper printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Ernest Harper \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgcastlereagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Ernest Harper stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -189365,9 +190087,39 @@
           "set": {
             "Candidate_Id": "T1435123797-omagh"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Brian McGrath",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "internalNote": "Paul Gallagher: candidate id T1435123797 was shared with candidates of the same name in other councils (kept by Strabane); given T1435123797-omagh."
+      "internalNote": "Paul Gallagher: candidate id T1435123797 was shared with candidates of the same name in other councils (kept by Strabane); given T1435123797-omagh.",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 52: Brian McGrath printed \"Independent Nationalist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "category": "party-labels",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Brian McGrath \"Ind Nat\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgomagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Brian McGrath stood on 21 May 1997 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Independent Nationalist\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -189474,6 +190226,24 @@
             "Party_As_Printed": "Community/Labour",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Breandán Mac Cionnaith",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist Community Candidate",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Duffy",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist Community Candidate",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "internalNote": "Joe Duffy: candidate id T1305630876 was shared with candidates of the same name in other councils (kept by Belfast/Lisburn and Castlereagh); given T1305630876-craigavon.",
@@ -189486,7 +190256,8 @@
       },
       "category": "party-labels",
       "alsoBatches": [
-        "w61-labour-2026-12-22"
+        "w61-labour-2026-12-22",
+        "w62-labels-2026-12-22"
       ],
       "additionalSources": [
         {
@@ -189495,9 +190266,23 @@
           "url": "https://www.ark.ac.uk/elections/lgcraigavon.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 77: Breandán Mac Cionnaith printed \"Independent Nationalist Community Candidate\", Joe Duffy printed \"Independent Nationalist Community Candidate\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Breandán Mac Cionnaith \"Ind Nat Community Candidate\", Joe Duffy \"Ind Nat Community Candidate\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgcraigavon.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "Carol Lindsay stood on 21 May 1997 for Community/Labour: the Electoral Office's sheet prints \"Community/Labour\" and ARK Community Labour. Neither source uses Labour Coalition, the name of the list at the Forum election of 1996."
+      "reason": "Carol Lindsay stood on 21 May 1997 for Community/Labour: the Electoral Office's sheet prints \"Community/Labour\" and ARK Community Labour. Neither source uses Labour Coalition, the name of the list at the Forum election of 1996. Breandán Mac Cionnaith and Joe Duffy stood on 21 May 1997 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Independent Nationalist Community Candidate\" and \"Independent Nationalist Community Candidate\". Civgraph had plain Independent."
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -230375,13 +231160,41 @@
         "url": "https://www.ark.ac.uk/elections/85-89lgnandm.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NaM-Slieve-Gullion\"); it is the Slieve Gullion electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg85-NaM-Slieve-Gullion\"); it is the Slieve Gullion electoral area of Newry and Mourne council, as ARK Northern Ireland Elections names it. Brian Woods stood on 15 May 1985 as Independent Republican: the Electoral Office's declaration sheet prints \"Independent Republican\". Civgraph had plain Independent.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Slieve Gullion"
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Woods",
+          "set": {
+            "Party_Name": "Independent Republican",
+            "Party_As_Printed": "Independent Republican",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985 (PDF p. 82: Brian Woods printed \"Independent Republican\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 15 May 1985: Brian Woods \"Ind Rep\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgnandm.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -230733,13 +231546,41 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg93-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg93-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it. Ian Sinclair stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Bangor West"
+        },
+        {
+          "op": "candidate",
+          "name": "Ian Sinclair",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 117: Ian Sinclair printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 19 May 1993: Ian Sinclair \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -230809,13 +231650,41 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Abbey\"); it is the Abbey electoral area of North Down council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Abbey\"); it is the Abbey electoral area of North Down council, as ARK Northern Ireland Elections names it. Cecil Braniff stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Abbey"
+        },
+        {
+          "op": "candidate",
+          "name": "Cecil Braniff",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 123: Cecil Braniff printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Cecil Braniff \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -230828,7 +231697,7 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it. Corrected to the Electoral Office's official result sheet (p. 125; owner approval, 4 Dec 2026): Gavin Walker's stage 5 transfer is +11.30 (542.13), not +1.30 (532.13), and his stage 6 transfer +4.31, not +14.31; stage 6 reaches 546.44 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it. Corrected to the Electoral Office's official result sheet (p. 125; owner approval, 4 Dec 2026): Gavin Walker's stage 5 transfer is +11.30 (542.13), not +1.30 (532.13), and his stage 6 transfer +4.31, not +14.31; stage 6 reaches 546.44 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give. Alan Chambers stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "names",
       "operations": [
         {
@@ -230853,10 +231722,20 @@
             "Transfers": "4.31",
             "Total_Votes": "546.44"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Alan Chambers",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "alsoBatches": [
-        "withheld-ni39-2026-12-04"
+        "withheld-ni39-2026-12-04",
+        "w62-labels-2026-12-22"
       ],
       "additionalSources": [
         {
@@ -230871,6 +231750,20 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-NoD-Ballyholme-and-Groomsport.xls",
           "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 125: Alan Chambers printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Alan Chambers \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -230883,13 +231776,41 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Bangor-West\"); it is the Bangor West electoral area of North Down council, as ARK Northern Ireland Elections names it. Ian Sinclair stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Bangor West"
+        },
+        {
+          "op": "candidate",
+          "name": "Ian Sinclair",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 127: Ian Sinclair printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Ian Sinclair \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -233542,11 +234463,39 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "4675"
+        },
+        {
+          "op": "candidate",
+          "name": "Melvyn McKendry",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Unionist (Independent)",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "Kells Water had 4,675 votes polled and a valid poll of 4,537, as the Electoral Office's result sheet gives and the first preferences add up to; they had been imported as 4.67 and 4.54.",
+      "reason": "Kells Water had 4,675 votes polled and a valid poll of 4,537, as the Electoral Office's result sheet gives and the first preferences add up to; they had been imported as 4.67 and 4.54. Melvyn McKendry stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Unionist (Independent)\". Civgraph had plain Independent.",
       "category": "figures",
-      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29."
+      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1989 (PDF p. 30: Melvyn McKendry printed \"Unionist (Independent)\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 17 May 1989: Melvyn McKendry \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgballymena.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ]
     },
     {
       "batch": "ark-crosscheck-2026-10-29",
@@ -233754,11 +234703,39 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
           "value": "8536"
+        },
+        {
+          "op": "candidate",
+          "name": "Francis Rocks",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "IND. Nationalist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
-      "reason": "Ballinderry had 8,536 electors, as the Electoral Office's result sheet gives; it had been imported as 85.36.",
+      "reason": "Ballinderry had 8,536 electors, as the Electoral Office's result sheet gives; it had been imported as 85.36. Francis Rocks stood on 21 May 1997 as Independent Nationalist: the Electoral Office's declaration sheet prints \"IND. Nationalist\". Civgraph had plain Independent.",
       "category": "figures",
-      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29."
+      "internalNote": "Verification: official. Found by the ARK cross-check of 2026-10-29.",
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 45: Francis Rocks printed \"IND. Nationalist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Francis Rocks \"Ind Nat\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgcookstown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ]
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -336880,13 +337857,41 @@
         "url": "https://web.archive.org/web/20190806055120id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-11-12"
       },
-      "reason": "The electorate was 17,089, as the Electoral Office's booklet prints it; the 1,708 shown had lost its last digit.",
+      "reason": "The electorate was 17,089, as the Electoral Office's booklet prints it; the 1,708 shown had lost its last digit. Joseph Coggle stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "arithmetic",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
           "value": "17089"
+        },
+        {
+          "op": "candidate",
+          "name": "Joseph Coggle",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 143: Joseph Coggle printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: Joseph Coggle \"Ind Unionist\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -336899,7 +337904,7 @@
         "url": "https://web.archive.org/web/20190806055120id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
         "accessed": "2026-11-12"
       },
-      "reason": "There were 186 invalid votes, as the Electoral Office's booklet prints them (9,152 valid + 186 = 9,338 polled); the 185 shown was a slip. Kenneth Adams stood on 21 May 1997 for the Foyle Community Labour Party: the Electoral Office's sheet prints \"Labour (Foyle C.L.P.)\", which its key spells out as Foyle Community Labour Party; ARK has Independent. Neither source uses Labour Coalition, the name of the list at the Forum election of 1996.",
+      "reason": "There were 186 invalid votes, as the Electoral Office's booklet prints them (9,152 valid + 186 = 9,338 polled); the 185 shown was a slip. Kenneth Adams stood on 21 May 1997 for the Foyle Community Labour Party: the Electoral Office's sheet prints \"Labour (Foyle C.L.P.)\", which its key spells out as Foyle Community Labour Party; ARK has Independent. Neither source uses Labour Coalition, the name of the list at the Forum election of 1996. James Guy stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND Unionist\". Gerald Toland stood on 21 May 1997 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Independent Nationalist\". Civgraph had plain Independent.",
       "category": "arithmetic",
       "operations": [
         {
@@ -336915,10 +337920,29 @@
             "Party_As_Printed": "Labour (Foyle C.L.P.)",
             "Party_Colour": "#888888"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "James Guy",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IND Unionist",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerald Toland",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist",
+            "Party_Colour": "#888888"
+          }
         }
       ],
       "alsoBatches": [
-        "w61-labour-2026-12-22"
+        "w61-labour-2026-12-22",
+        "w62-labels-2026-12-22"
       ],
       "additionalSources": [
         {
@@ -336933,6 +337957,20 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/lgderry.htm",
           "kind": "results-compilation",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Election Results 1997 (PDF p. 10: James Guy printed \"IND Unionist\", Gerald Toland printed \"Independent Nationalist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 21 May 1997: James Guy \"Ind U\", Gerald Toland \"Ind\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "reference",
           "accessed": "2026-12-22"
         }
       ]
@@ -337953,7 +338991,7 @@
         "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
         "accessed": "2026-11-12"
       },
-      "reason": "Erne East (19 May 1993): Jean McVitty's later stages, which the import dropped, are restored from the Electoral Office's declaration sheet: she received 133 from Paul Robinson's exclusion at stage 4 and was elected then with 1,265.94 (not at stage 2, where she had 1,132.94, below the quota of 1,175), and her surplus of 90.94 was transferred at stage 6 (Cecil Noble 51.68, Albert Liddle 38.08, 1.18 non-transferable).",
+      "reason": "Erne East (19 May 1993): Jean McVitty's later stages, which the import dropped, are restored from the Electoral Office's declaration sheet: she received 133 from Paul Robinson's exclusion at stage 4 and was elected then with 1,265.94 (not at stage 2, where she had 1,132.94, below the quota of 1,175), and her surplus of 90.94 was transferred at stage 6 (Cecil Noble 51.68, Albert Liddle 38.08, 1.18 non-transferable). Tony McPhillips stood on 19 May 1993 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Independent Nationalist\". Civgraph had plain Independent.",
       "category": "arithmetic",
       "operations": [
         {
@@ -338186,9 +339224,9 @@
               "Total_Votes": "784.00",
               "Status": "Elected",
               "Occurred_On_Count": "5",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Gerry McHugh",
               "id": 8
@@ -338204,9 +339242,9 @@
               "Total_Votes": "794.08",
               "Status": "Elected",
               "Occurred_On_Count": "5",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Gerry McHugh",
               "id": 9
@@ -338222,9 +339260,9 @@
               "Total_Votes": "1085.60",
               "Status": "Elected",
               "Occurred_On_Count": "5",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Gerry McHugh",
               "id": 10
@@ -338240,9 +339278,9 @@
               "Total_Votes": "1085.78",
               "Status": "Elected",
               "Occurred_On_Count": "5",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Gerry McHugh",
               "id": 11
@@ -338258,9 +339296,9 @@
               "Total_Votes": "1188.78",
               "Status": "Elected",
               "Occurred_On_Count": "5",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Gerry McHugh",
               "id": 12
@@ -338528,9 +339566,9 @@
               "Total_Votes": "834.00",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 27
@@ -338546,9 +339584,9 @@
               "Total_Votes": "844.44",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 28
@@ -338564,9 +339602,9 @@
               "Total_Votes": "922.34",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 29
@@ -338582,9 +339620,9 @@
               "Total_Votes": "923.34",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 30
@@ -338600,9 +339638,9 @@
               "Total_Votes": "1009.50",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 31
@@ -338618,9 +339656,9 @@
               "Total_Votes": "1009.50",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 32
@@ -338636,9 +339674,9 @@
               "Total_Votes": "1039.38",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 33
@@ -338654,9 +339692,9 @@
               "Total_Votes": "1039.38",
               "Status": "Excluded",
               "Occurred_On_Count": "8",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Brian McCaffrey",
               "id": 34
@@ -338834,9 +339872,9 @@
               "Total_Votes": "431.00",
               "Status": "Excluded",
               "Occurred_On_Count": "2",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Philip McDonald",
               "id": 44
@@ -338852,9 +339890,9 @@
               "Total_Votes": "439.46",
               "Status": "Excluded",
               "Occurred_On_Count": "2",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Philip McDonald",
               "id": 45
@@ -338870,14 +339908,42 @@
               "Total_Votes": "0.00",
               "Status": "Excluded",
               "Occurred_On_Count": "3",
-              "Party_Name": "Sinn F\u00e9in",
-              "Deduplicated Party Name": "Sinn F\u00e9in",
-              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Name": "Sinn Féin",
+              "Deduplicated Party Name": "Sinn Féin",
+              "Wikipedia Party Name": "Sinn Féin",
               "Party_Colour": "#326760",
               "candidateName": "Philip McDonald",
               "id": 46
             }
           ]
+        },
+        {
+          "op": "candidate",
+          "name": "Tony McPhillips",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 61: Tony McPhillips printed \"Independent Nationalist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 19 May 1993: Tony McPhillips \"Ind. Nat\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgfermanagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -340102,7 +341168,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1977/lg77-BT-Area-E.xls",
         "accessed": "2026-11-12"
       },
-      "reason": "Belfast Area E (18 May 1977): James Sands at stage 3: a transfer of 12.1 (not 12.1) and a total of 589.58 (not 589.58); James Sands at stage 4: a transfer of 0.98 (not 0.98); Alfie Ferguson at stage 5: a transfer of 200.3 (not 200.3) and a total of 1,323.34 (not 1,323.34); Alfie Ferguson at stage 6: a transfer of 43.42 (not 43.42), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage.",
+      "reason": "Belfast Area E (18 May 1977): James Sands at stage 3: a transfer of 12.1 (not 12.1) and a total of 589.58 (not 589.58); James Sands at stage 4: a transfer of 0.98 (not 0.98); Alfie Ferguson at stage 5: a transfer of 200.3 (not 200.3) and a total of 1,323.34 (not 1,323.34); Alfie Ferguson at stage 6: a transfer of 43.42 (not 43.42), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage. Hugh Smyth stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
       "category": "arithmetic",
       "operations": [
         {
@@ -340138,6 +341204,34 @@
           "set": {
             "Transfers": "43.42"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Hugh Smyth",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977 (PDF p. 151: Hugh Smyth printed \"Indp. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 18 May 1977: Hugh Smyth \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -340173,7 +341267,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1989/lg89-BT-Laganbank.xls",
         "accessed": "2026-11-12"
       },
-      "reason": "Laganbank (17 May 1989): Dixie Gilmore at stage 7: a transfer of 448 (not 448) and a total of 2,028 (not 2,028), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage.",
+      "reason": "Laganbank (17 May 1989): Dixie Gilmore at stage 7: a transfer of 448 (not 448) and a total of 2,028 (not 2,028), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage. Margaret Dickson stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"IU\". Civgraph had plain Independent.",
       "category": "arithmetic",
       "operations": [
         {
@@ -340184,6 +341278,34 @@
             "Transfers": "448.00",
             "Total_Votes": "2028.00"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Margaret Dickson",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IU",
+            "Party_Colour": "#888888"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1989 (PDF p. 127: Margaret Dickson printed \"IU\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 17 May 1989: Margaret Dickson \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -364257,8 +365379,30 @@
         "kind": "official",
         "accessed": "2026-12-04"
       },
-      "additionalSources": [],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 25; owner approval, 4 Dec 2026): Mary Holmes's stage 2 transfer is +221.00 (586.00), not +161.00 (526.00): her stage 3 surplus of 140.00 takes 586.00 down to the quota of 446.",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977 (PDF p. 25: Frederick Holland printed \"Indp Un\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 18 May 1977: Frederick Holland \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgballymoney.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1977, p. 12 (Frederick Holland, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770520.1.12",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 25; owner approval, 4 Dec 2026): Mary Holmes's stage 2 transfer is +221.00 (586.00), not +161.00 (526.00): her stage 3 surplus of 140.00 takes 586.00 down to the quota of 446. Frederick Holland stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp Un\". Civgraph had plain Independent.",
       "category": "stages",
       "operations": [
         {
@@ -364269,7 +365413,19 @@
             "Transfers": "221.00",
             "Total_Votes": "586.00"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Frederick Holland",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp Un",
+            "Party_Colour": "#888888"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -364282,8 +365438,30 @@
         "kind": "official",
         "accessed": "2026-12-04"
       },
-      "additionalSources": [],
-      "reason": "Corrected to the Electoral Office's official result sheet (p. 149; owner approval, 4 Dec 2026): Dan McGuinness's stage 5 transfer is +43.50 (1,871.30), not +63.50 (1,891.30), and his stage 6 transfer +43.89, not +23.89; stage 6 reaches 1,915.19 either way, and only 43.50 balances Gerard Campbell's 235.44 transferred at stage 5.",
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977 (PDF p. 149: Gerard Campbell printed \"Indp. Soc.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 18 May 1977: Gerard Campbell \"Ind Soc\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1977, p. 12 (Gerard Campbell, \"Ind Soc\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770520.1.12",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 149; owner approval, 4 Dec 2026): Dan McGuinness's stage 5 transfer is +43.50 (1,871.30), not +63.50 (1,891.30), and his stage 6 transfer +43.89, not +23.89; stage 6 reaches 1,915.19 either way, and only 43.50 balances Gerard Campbell's 235.44 transferred at stage 5. Gerard Campbell stood on 18 May 1977 as Independent Socialist: the Electoral Office's declaration sheet prints \"Indp. Soc.\". Civgraph had plain Independent.",
       "category": "stages",
       "operations": [
         {
@@ -364303,7 +365481,19 @@
             "Transfers": "43.89",
             "Total_Votes": "1915.19"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerard Campbell",
+          "set": {
+            "Party_Name": "Independent Socialist",
+            "Party_As_Printed": "Indp. Soc.",
+            "Party_Colour": "#888888"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -458096,9 +459286,30 @@
           "url": null,
           "kind": "book",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1985 (PDF p. 146: Nelson McCausland printed \"IND. U.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 15 May 1985: Nelson McCausland \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 17 May 1985, p. 38 (Nelson McCausland, \"Ind. U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19850517.1.38",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "Paddy Devlin (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P. (N.I.)\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998.",
+      "reason": "Paddy Devlin (15 May 1985) stood for the Labour Party of Northern Ireland of 1985: the Electoral Office's declaration sheet prints \"L.P. (N.I.)\" and ARK LPNI. This is the party Paddy Devlin and Billy Blease launched in January 1985, not Malachi Curran's of 1998. Nelson McCausland stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"IND. U.\". Civgraph had plain Independent.",
       "category": "party-labels",
       "operations": [
         {
@@ -458108,7 +459319,19 @@
             "Party_Name": "Labour Party of Northern Ireland (1985)",
             "Party_As_Printed": "L.P. (N.I.)"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Nelson McCausland",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IND. U.",
+            "Party_Colour": "#888888"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -458294,9 +459517,30 @@
           "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 141: Samuel Walker printed \"Ind. Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 19 May 1993: Samuel Walker \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1993, p. 6 (Samuel Walker, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19930520.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "Colin Ballentine (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "reason": "Colin Ballentine (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"Labour\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. Samuel Walker stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Ind. Unionist\". Civgraph had plain Independent.",
       "category": "party-labels",
       "operations": [
         {
@@ -458306,7 +459550,19 @@
             "Party_Name": "Local Labour",
             "Party_As_Printed": "Labour"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "Samuel Walker",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Ind. Unionist",
+            "Party_Colour": "#888888"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -458372,9 +459628,30 @@
           "url": "https://www.ark.ac.uk/elections/lgderry.htm",
           "kind": "results-compilation",
           "accessed": "2026-12-20"
+        },
+        {
+          "title": "Local Government Election Results 1993 (PDF p. 8: David Davis printed \"Independent Unionist\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Local Government Elections, 19 May 1993: David Davis \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1993, p. 6 (David Davis, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19930520.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ],
-      "reason": "Patrick Muldowney (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. Richard Foster (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it.",
+      "reason": "Patrick Muldowney (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. Richard Foster (19 May 1993) stood as Labour, with no party named: the Electoral Office's declaration sheet prints \"LABOUR\" and ARK Lab. The sheet is the primary record; ARK may have worked from it. David Davis stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
       "category": "party-labels",
       "operations": [
         {
@@ -458392,7 +459669,19 @@
             "Party_Name": "Local Labour",
             "Party_As_Printed": "LABOUR"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "David Davis",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
+      ],
+      "alsoBatches": [
+        "w62-labels-2026-12-22"
       ]
     },
     {
@@ -459837,6 +461126,809 @@
           "op": "set",
           "path": "meta.valid_poll",
           "value": 5697
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/ballymena-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1977 (PDF p. 36: George Sloane printed \"Indp. Un\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 18 May 1977: George Sloane \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgballymena.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "George Sloane stood on 18 May 1977 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "George Sloane",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/derry-area-d.json",
+      "source": {
+        "title": "Local Government Election Results 1977 (PDF p. 9: James Hegarty printed \"Indp. Nat.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 18 May 1977: James Hegarty \"Ind N\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "James Hegarty stood on 18 May 1977 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Indp. Nat.\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Hegarty",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Indp. Nat.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/antrim-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1981 (PDF p. 108: Stewart Dunlop printed \"Indp. Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 20 May 1981: Stewart Dunlop \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgantrim.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 22 May 1981, p. 12 (Stewart Dunlop, \"Ind. U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19810522.1.12",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Stewart Dunlop stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Stewart Dunlop",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/banbridge-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1981 (PDF p. 91: Hugh Anderson printed \"Indp. Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 20 May 1981: Hugh Anderson \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgbanbridge.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Hugh Anderson stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Hugh Anderson",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/coleraine-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1981 (PDF p. 17: William Watt printed \"Indp. Un\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 20 May 1981: William Watt \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgcoleraine.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 22 May 1981, p. 40 (William Watt, \"Ind ' ;;U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19810522.1.40",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Watt stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Watt",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/omagh-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1981 (PDF p. 56: Edward Sayers printed \"Indp. Un.\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112530id_/http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 20 May 1981: Edward Sayers \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/73-81lgomagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 22 May 1981, p. 36 (Edward Sayers, \"Ind. U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19810522.1.36",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Edward Sayers stood on 20 May 1981 as Independent Unionist: the Electoral Office's declaration sheet prints \"Indp. Un.\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Edward Sayers",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Indp. Un.",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/ballymena-town.json",
+      "source": {
+        "title": "Local Government Election Results 1985 (PDF p. 33: James Alexander printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 15 May 1985: James Alexander \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgballymena.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "James Alexander stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Alexander",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/castlereagh-east.json",
+      "source": {
+        "title": "Local Government Election Results 1985 (PDF p. 133: Michael Brooks printed \"Independent Unionist Dundonald's Royalist Loyalist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 15 May 1985: Michael Brooks \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcastlereagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Michael Brooks stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist Dundonald's Royalist Loyalist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Brooks",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist Dundonald's Royalist Loyalist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/kilroot.json",
+      "source": {
+        "title": "Local Government Election Results 1985 (PDF p. 116: Robert Hunter printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 15 May 1985: Robert Hunter \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcarrick.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Robert Hunter stood on 15 May 1985 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Hunter",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/balmoral.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 121: William Dickson printed \"IU\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: William Dickson \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Dickson stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"IU\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Dickson",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "IU",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/craigavon-central.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 59: Barrie Bradbury printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Barrie Bradbury \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcraigavon.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 18 May 1989, p. 51 (Barrie Bradbury, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19890518.1.51",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Barrie Bradbury stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Barrie Bradbury",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/derg.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 39: Derek Hussey printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Derek Hussey \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgstrabane.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Derek Hussey stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Derek Hussey",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/giant-s-causeway.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 22: Ronnie McIlvar printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Ronnie McIlvar \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgmoyle.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Ronnie McIlvar stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Ronnie McIlvar",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/kilroot.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (PDF p. 101: Robert Patton printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112245id_/http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 17 May 1989: Robert Patton \"U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/85-89lgcarrick.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Robert Patton stood on 17 May 1989 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Robert Patton",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/antrim-line.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (PDF p. 105: Arthur Templeton printed \"Unionist Independent\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 19 May 1993: Arthur Templeton \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgnewtownabbey.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Arthur Templeton stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Unionist Independent\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Arthur Templeton",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Unionist Independent",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/court.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (PDF p. 134: Joseph Coggle printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 19 May 1993: Joseph Coggle \"Ind Unionist\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgbelfast.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Joseph Coggle stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Joseph Coggle",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/derg.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (PDF p. 48: Derek Hussey printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 19 May 1993: Derek Hussey \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgstrabane.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "Belfast Telegraph, 21 May 1993, p. 18 (Derek Hussey, \"Ind U\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19930521.1.18",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Derek Hussey stood on 19 May 1993 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Derek Hussey",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/mid-tyrone.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (PDF p. 52: Brian McGrath printed \"Independent Nationalist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112156id_/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 19 May 1993: Brian McGrath \"Ind Nat\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgomagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Brian McGrath stood on 19 May 1993 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Independent Nationalist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Brian McGrath",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Independent Nationalist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/drum-manor.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 48: Samuel Parke printed \"Ind. Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Samuel Parke \"Ind Unionist\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgcookstown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Samuel Parke stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Ind. Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel Parke",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Ind. Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/erne-east.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 62: Tony McPhillips printed \"Ind. Nationalist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Tony McPhillips \"Ind Nat\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgfermanagh.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Tony McPhillips stood on 21 May 1997 as Independent Nationalist: the Electoral Office's declaration sheet prints \"Ind. Nationalist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tony McPhillips",
+          "set": {
+            "Party_Name": "Independent Nationalist",
+            "Party_As_Printed": "Ind. Nationalist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/kilroot.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 120: Samuel Crowe printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Samuel Crowe \"Ind\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgcarrick.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Samuel Crowe stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Samuel Crowe",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/newtownards.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 133: Wilbert Magill printed \"Unionist Independent\", Bobby McBride printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: Wilbert Magill \"Ind U\", Bobby McBride \"Ind U\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgards.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Wilbert Magill and Bobby McBride stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Unionist Independent\" and \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Wilbert Magill",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Unionist Independent",
+            "Party_Colour": "#888888"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Bobby McBride",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w62-labels-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/rowallane.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (PDF p. 98: William Walker printed \"Independent Unionist\")",
+        "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+        "url": "https://web.archive.org/web/20170401112018id_/http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Local Government Elections, 21 May 1997: William Walker \"Ind Unionist\"",
+          "publisher": "ARK (Nicholas Whyte), Northern Ireland Elections",
+          "url": "https://www.ark.ac.uk/elections/lgdown.htm",
+          "kind": "reference",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "William Walker stood on 21 May 1997 as Independent Unionist: the Electoral Office's declaration sheet prints \"Independent Unionist\". Civgraph had plain Independent.",
+      "category": "party-labels",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "William Walker",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_As_Printed": "Independent Unionist",
+            "Party_Colour": "#888888"
+          }
         }
       ]
     },
