@@ -9,6 +9,16 @@ passes. That reads as a product failure and is not one -- it is the server's bac
 Observed 2026-08-23: the redirect spec's page.request.get('/test2/sw.js') failed in the
 full suite and passed on its own, reproducibly, once the suite grew to 90 tests.
 
+It answers HTTP/1.1 and keeps connections open (22 Dec 2026). The library's default is HTTP/1.0,
+which closes the connection after every answer. Windows keeps each closed one in TIME_WAIT for
+minutes, so a long run, which asks for hundreds of thousands of files, used up the machine's
+connection ports: new connections failed (WinError 10048) and files were dropped at random, each
+time in a different test. With HTTP/1.1 the browser sends its requests over a few connections.
+That needs every answer to say where it ends. Each does: files, folder redirects, listings and
+errors carry the library's Content-Length, the records API's answers carry ours (_records_api),
+and a 304 or 204 has no body. A new kind of answer must send its Content-Length too, or the
+browser waits for the rest until the connection times out.
+
 The record documents (the election manifest, bundles, summaries and provenance shards, the
 Browse and graph trees) are not files in the tree since the records cutover: production
 answers them from D1 through the compatibility Functions, byte for byte the records build's
@@ -166,8 +176,30 @@ class Server(ThreadingHTTPServer):
 
 
 class Handler(SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'  # keep connections open: see the top of this file
+    # An idle connection holds a thread, so it is dropped after two minutes: longer than any test
+    # waits between two requests, and the browser opens another when it needs one.
+    timeout = 120
+    # Headers and body go out in two writes. On a connection that stays open, waiting for the
+    # first to be acknowledged before sending the second would add a delay to every answer.
+    disable_nagle_algorithm = True
+
     def log_message(self, *args):
         pass  # the suite's own reporter is the signal; per-request lines drown it
+
+    def send_error(self, code, message=None, explain=None):
+        # The library closes the connection after any error. A missing file is an ordinary answer
+        # here (tiles and thumbnails a checkout does not hold), so a 404 keeps it open.
+        if code != 404 or self.command not in ('GET', 'HEAD'):
+            super().send_error(code, message, explain)
+            return
+        body = (self.error_message_format % {'code': 404, 'message': message or 'Not Found', 'explain': explain or 'Nothing matches the given URI'}).encode('utf-8')
+        self.send_response(404, message)
+        self.send_header('Content-Type', self.error_content_type)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
 
     def _records_api(self, head, post=False):
         path = self.path.split('?', 1)[0]
@@ -204,7 +236,8 @@ class Handler(SimpleHTTPRequestHandler):
             for name, value in upstream.getheaders():
                 if name.lower() not in ('content-length', 'connection', 'transfer-encoding', 'date', 'keep-alive'):
                     self.send_header(name, value)
-            self.send_header('Content-Length', str(len(body)))
+            if upstream.status not in (204, 304):  # these have no body, so no length
+                self.send_header('Content-Length', str(len(body)))
             self.end_headers()
             if not head:
                 self.wfile.write(body)
