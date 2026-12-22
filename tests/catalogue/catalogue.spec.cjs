@@ -767,7 +767,8 @@ test('N20 placeholders, transport order, constituency hovers and dates', async (
   await expect(pane(page).locator('#cn-shelf-water')).toHaveCount(1);
   await expect(pane(page).locator('#cn-shelf-water [data-cn-series="water-quality-water-bodies"]').first()).toHaveCount(1);
   const wm = row(page, 'constituencies-parliamentary-constituencies').locator('.cn-chips [data-cn-toggle="pc-2023"]');
-  await expect(wm).toHaveText(/2024/);
+  // In force 29 Nov 2023 (S.I. 2023/1230, art. 1(2); B17 C-O101, owner 22 Dec 2026), not an election day.
+  await expect(wm).toHaveText(/2023/);
   expect(await wm.getAttribute('title')).not.toMatch(/July/);
   // Exact dates; Fingal's polling stations count in both their years; Gaeltacht's generalised map is a version.
   expect(catalogue.maps['dublin-electoral-counties-1985'].date).toBe('1985-04-03');
@@ -1698,7 +1699,9 @@ const mapsIn = (s) => s.members.length + (s.local?.length || 0);
 test('N52 the Details page\'s Section line ends with the row\'s name when the row holds several maps, and only then', async ({ page }) => {
   const counties = catalogue.series.find((s) => s.id === 'counties-counties');
   const shelf = catalogue.shelves.find((s) => s.id === counties.shelf);
-  const single = catalogue.series.find((s) => s.subject === 'census-statistics' && mapsIn(s) === 1);
+  // Statistics has no row of one map since Agricultural Critical Risk Areas moved to Water (w60-combined, 21 Dec 2026).
+  const single = catalogue.series.find((s) => s.id === 'water-quality-pollution-risk--boundaries');
+  const singleShelf = catalogue.shelves.find((s) => s.id === single.shelf);
   expect(mapsIn(counties)).toBeGreaterThan(1);
   expect(mapsIn(single)).toBe(1);
   await open(page);
@@ -1708,7 +1711,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText(`Statistics › ${STATISTIC_CATEGORIES.find((c) => c.series.includes(single.id)).name}`);
+  await expect(trail).toHaveText(`Boundaries › ${singleShelf.name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {

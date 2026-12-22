@@ -32,6 +32,11 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // the maps that were already under it had a publisher page of their own. Redirect approved by the
   // owner on 22 Dec 2026 (A10).
   ['publishers', 'lps-osni', 'osni'],
+  // Their only maps changed hands under Phelim Birch's notes (owner's approval of B17, 22 Dec 2026): the
+  // seas map is now credited to the Flanders Marine Institute, which published it (C-O60), and Stormont
+  // 1969 to Paddy Matthews, who drew it (C-O10; the Commission stays in its credits).
+  ['publishers', 'iho', 'vliz'],
+  ['publishers', 'ibc-ni-1967', 'paddy-matthews'],
 ]);
 
 /**

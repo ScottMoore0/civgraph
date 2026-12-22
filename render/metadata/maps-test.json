@@ -1049,9 +1049,15 @@
           "name": "County Electoral Divisions 2 Apr 1969"
         },
         {
+          "id": "deas-1972-vector",
+          "mapId": "deas-1972",
+          "date": "1973-03-27",
+          "name": "District Electoral Areas 1972"
+        },
+        {
           "id": "deas-1984-vector",
           "mapId": "deas-1984",
-          "date": "1984",
+          "date": "1985-05-15",
           "name": "District Electoral Areas 1984"
         },
         {
@@ -1063,7 +1069,7 @@
         {
           "id": "deas-2012-vector",
           "mapId": "deas-2012",
-          "date": "2012",
+          "date": "2014-05-22",
           "name": "District Electoral Areas 2012"
         }
       ]
@@ -1453,7 +1459,7 @@
         {
           "id": "elb-1984-vector",
           "mapId": "elb-1984",
-          "date": "1984",
+          "date": "1985-05-15",
           "name": "Education and Library Boards 1984"
         },
         {
@@ -1675,19 +1681,19 @@
         {
           "id": "stormont-1920-vector",
           "mapId": "stormont-1920",
-          "date": "1920",
+          "date": "1920-12-23",
           "name": "1920 NI Parliament"
         },
         {
           "id": "stormont-1929-vector",
           "mapId": "stormont-1929",
-          "date": "1929",
+          "date": "1929-04-16",
           "name": "1929 NI Parliament"
         },
         {
           "id": "stormont-1969-vector",
           "mapId": "stormont-1969",
-          "date": "1969",
+          "date": "1968-11-28",
           "name": "1969 NI Parliament"
         },
         {
@@ -1813,7 +1819,7 @@
         {
           "id": "settlements-2015-vector",
           "mapId": "settlements-2015",
-          "date": "2015",
+          "date": "2014-11",
           "name": "Settlements 2015"
         },
         {
@@ -2075,16 +2081,16 @@
           "name": "1998 Belfast Agreement Referendum Turnout Areas"
         },
         {
-          "id": "av-referendum-2011-vector",
-          "mapId": "av-referendum-2011",
-          "date": "2011",
-          "name": "AV Referendum Counting Areas 2011"
-        },
-        {
           "id": "av-turnout-2011-alias",
           "mapId": "av-turnout-2011",
           "date": "2011",
           "name": "2011 AV Referendum Turnout Areas"
+        },
+        {
+          "id": "av-referendum-2011-vector",
+          "mapId": "av-referendum-2011",
+          "date": "2011-05-05",
+          "name": "AV Referendum Counting Areas 2011"
         },
         {
           "id": "eu-referendum-2016-alias",
@@ -11965,12 +11971,12 @@
     {
       "id": "bcn-final-recommendations-vector",
       "sourceMapId": "bcn-final-recommendations",
-      "name": "Parliamentary Constituencies 2023",
+      "name": "Boundary Commission for Northern Ireland, Final Recommendations (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
       "date": 2018,
       "dateAdded": null,
-      "dateEffective": "2024-07-04",
+      "dateEffective": null,
       "provider": [
         "Boundary Commission for Northern Ireland"
       ],
@@ -12109,7 +12115,10 @@
         "Parliamentary Constituencies",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "boundary commission",
+        "2018",
+        "unused"
       ],
       "labelProperty": "PC_Name",
       "labelPropertyFallbacks": [],
@@ -12202,12 +12211,12 @@
     {
       "id": "bcn-revised-proposals-vector",
       "sourceMapId": "bcn-revised-proposals",
-      "name": "Parliamentary Constituencies 2023",
+      "name": "Boundary Commission for Northern Ireland, Revised Proposals (2018)",
       "category": "Parliamentary Constituencies",
       "group": "Elections and Government",
       "date": 2018,
       "dateAdded": null,
-      "dateEffective": "2024-07-04",
+      "dateEffective": null,
       "provider": [
         "Boundary Commission for Northern Ireland"
       ],
@@ -12347,7 +12356,10 @@
         "Parliamentary Constituencies",
         "Elections and Government",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "boundary commission",
+        "2018",
+        "unused"
       ],
       "labelProperty": "DIST_NAME",
       "labelPropertyFallbacks": [],
@@ -159885,7 +159897,8 @@
         "Physical Geography",
         "maplibre",
         "vector tiles",
-        "Commercial Poultry Flocks (Northern Ireland, April 2019)"
+        "Commercial Poultry Flocks (Northern Ireland, April 2019)",
+        "commercial poultry"
       ],
       "labelProperty": null,
       "labelPropertyFallbacks": [],
@@ -160021,7 +160034,8 @@
         "Physical Geography",
         "maplibre",
         "vector tiles",
-        "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)"
+        "Non-Commercial Poultry Flocks (Northern Ireland, April 2019)",
+        "non-commercial poultry"
       ],
       "labelProperty": null,
       "labelPropertyFallbacks": [],
@@ -206633,7 +206647,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Parlconst.org"
+        "Scott Moore"
       ],
       "description": "Same as the 1920 Parliamentary Constituencies map. Used in the 1921 and 1925 Parliament of Northern Ireland elections.",
       "renderer": "maplibre",
@@ -206702,7 +206716,8 @@
         }
       ],
       "sourceCredits": [
-        "Scott Moore"
+        "Scott Moore",
+        "Boundaries derived from Parlconst.org"
       ],
       "keywords": [
         "stormont",
@@ -300868,5 +300883,5 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/nuts-3-1981-1992-vector.labels.geojson"
     }
   ],
-  "publicMapCount": 934
+  "publicMapCount": 941
 }
