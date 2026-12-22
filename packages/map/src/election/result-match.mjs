@@ -44,7 +44,7 @@ export function councilFeatureAliases(name = '') {
     aliases.add('Derry');
     aliases.add('Londonderry');
   }
-  return [...aliases].map((value) => String(value || '').trim()).filter(Boolean);
+  return [...new Set([...aliases].map((value) => String(value || '').trim()))].filter(Boolean);
 }
 
 /**

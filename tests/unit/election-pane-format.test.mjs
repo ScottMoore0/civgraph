@@ -72,7 +72,9 @@ test('a result\'s keys, a council\'s aliases and a layer\'s id property', () => 
   const keys = resultKeys({ matchName: 'Belfast North', featureName: '', constituency: 'Belfast North', featureAliases: ['B. North'], featureMatches: [{ name: 'North Belfast', aliases: ['N Belfast'] }] });
   assert.deepEqual(keys, ['belfast north', 'belfast north', 'b north', 'north belfast', 'n belfast']);
   assert.equal(councilFeatureAliases('Armagh City, Banbridge and Craigavon').length, 4);
-  assert.deepEqual(councilFeatureAliases(' Derry '), ['Derry']);
+  // Derry City Council is Londonderry on the 1972 council map (B19, owner 22 Dec 2026).
+  assert.deepEqual(councilFeatureAliases(' Derry '), ['Derry', 'Londonderry']);
+  assert.deepEqual(councilFeatureAliases('Ards'), ['Ards']);
   assert.equal(electionIdProperty({ promoteId: 'civ_fid' }), 'civ_fid');
   assert.equal(electionIdProperty(null), null);
 });
