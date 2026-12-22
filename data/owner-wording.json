@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) or data-entry:<id>:<field>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md.",
+ "items": [
+  {
+   "id": "cork-party-totals-notice",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.notice"
+   ]
+  },
+  {
+   "id": "cork-party-totals-description",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.description"
+   ]
+  },
+  {
+   "id": "cork-party-totals-subtitle",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.subtitle"
+   ]
+  },
+  {
+   "id": "cork-party-totals-labels-as-printed",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.labels_as_printed"
+   ]
+  },
+  {
+   "id": "cork-party-totals-sums",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.sums"
+   ]
+  },
+  {
+   "id": "cork-party-totals-date-probable",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.date_probable"
+   ]
+  },
+  {
+   "id": "cork-party-totals-date-in-source",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.date_in_source"
+   ]
+  },
+  {
+   "id": "cork-party-totals-same-day",
+   "status": "draft",
+   "at": [
+    "i18n:elections.party_totals.same_day"
+   ]
+  },
+  {
+   "id": "1901-ded-legend-note",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1901-local-government-electors-ded:legendNote",
+    "data-entry:ireland-1901-rateable-valuation-ded:legendNote",
+    "data-entry:ireland-1901-valuation-per-elector-ded:legendNote",
+    "data-entry:ireland-1901-district-councillors-ded:legendNote",
+    "data-entry:ireland-1901-poor-law-guardians-ded:legendNote"
+   ]
+  },
+  {
+   "id": "1901-ded-electors-per-100-legend-note",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1901-electors-per-100-people-ded:legendNote"
+   ]
+  },
+  {
+   "id": "1901-ced-legend-note",
+   "status": "draft",
+   "at": [
+    "data-entry:ireland-1901-local-government-electors-ced:legendNote",
+    "data-entry:ireland-1901-rateable-valuation-ced:legendNote",
+    "data-entry:ireland-1901-valuation-per-elector-ced:legendNote",
+    "data-entry:ireland-1901-county-councillors-ced:legendNote",
+    "data-entry:ireland-1901-electors-per-county-councillor-ced:legendNote"
+   ]
+  }
+ ]
+}

@@ -103,6 +103,14 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   else echo "ABORT: uncommitted changes to tracked files; commit first"; aborted refused; exit 1; fi
 fi
 
+# Wording written for the owner (data/owner-wording.json): nothing goes out while any of it is a
+# draft he has not approved, or has changed since he approved it (scripts/check/rules/owner-wording.mjs;
+# owner's rule: no AI prose on the site; w62-1901-cork, 22 Dec 2026).
+if ! node scripts/check/rules/owner-wording.mjs > "$WORK/owner-wording.log" 2>&1; then
+  if [ -n "$DRY" ]; then echo "(dry run) WARNING: wording the owner has not approved; a real publish would abort:"; sed 's/^/  /' "$WORK/owner-wording.log" | head -20
+  else echo "ABORT: wording the owner has not approved (data/owner-wording.json):"; sed 's/^/  /' "$WORK/owner-wording.log" | head -20; aborted refused; exit 1; fi
+fi
+
 # Full or code-only (scripts/publish/publish-path.mjs). Anything but a last line of exactly
 # "PATH code-only" on its standard output is the full path (its warnings go to a log of their own,
 # so a warning printed after the decision cannot hide it, or fake it).

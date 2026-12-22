@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+// @ts-check
+/**
+ * Refuse while any wording written for the owner is a draft (packages/core/src/owner-wording.mjs;
+ * data/owner-wording.json). The publish runs it before anything else (scripts/publish/publish.sh)
+ * and stops on a refusal; npm run check:owner-wording runs it alone.
+ *
+ *   node scripts/check/rules/owner-wording.mjs           exit 1 while any item is a draft or changed
+ *   node scripts/check/rules/owner-wording.mjs --list    print every item and its text; exit 0
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { wordingList, wordingRefusals } from '../../../packages/core/src/owner-wording.mjs';
+import { parseStringFile } from '../../i18n/string-files.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const REGISTER = 'data/owner-wording.json';
+const register = /** @type {import('../../../packages/core/src/owner-wording.mjs').WordingRegister} */ (JSON.parse(readFileSync(path.join(ROOT, REGISTER), 'utf8')));
+
+/** @type {Map<string, string>} every keyed line's English, across the string files */
+const keyed = new Map();
+const stringsDir = path.join(ROOT, 'data/i18n/strings');
+for (const file of readdirSync(stringsDir).filter((f) => f.endsWith('.txt'))) {
+  const { rows } = parseStringFile(readFileSync(path.join(stringsDir, file), 'utf8'), { where: file, languages: ['en', 'ga', 'sco'], source: 'en' });
+  for (const row of rows) if (row.key) keyed.set(row.key, row.text['en'] || '');
+}
+/** @type {Map<string, Record<string, unknown>>} every statistic by id */
+const entries = new Map();
+const partsDir = path.join(ROOT, 'data/database/data-entries');
+for (const file of readdirSync(partsDir).filter((f) => f.endsWith('.json'))) {
+  const doc = /** @type {{ dataEntries: Record<string, unknown>[] }} */ (JSON.parse(readFileSync(path.join(partsDir, file), 'utf8')));
+  for (const entry of doc.dataEntries) entries.set(String(entry['id']), entry);
+}
+
+/** @param {string} place */
+function textAt(place) {
+  const [kind, ...rest] = place.split(':');
+  if (kind === 'i18n') return keyed.get(rest.join(':')) ?? null;
+  if (kind === 'data-entry') {
+    const [id, field] = rest;
+    const value = entries.get(String(id))?.[String(field)];
+    return typeof value === 'string' ? value : null;
+  }
+  return null;
+}
+
+if (process.argv.includes('--list')) {
+  for (const item of wordingList(register, textAt)) console.log(`${item.status.padEnd(8)} ${item.id}\n         ${item.text}\n         at ${item.at.join(', ')}\n`);
+  process.exit(0);
+}
+const refusals = wordingRefusals(register, textAt);
+if (refusals.length) {
+  console.error(`owner-wording: ${refusals.length} item(s) of ${REGISTER} stop the publish:`);
+  for (const line of refusals) console.error(`  - ${line}`);
+  process.exit(1);
+}
+console.log(`owner-wording: all ${register.items.length} item(s) approved as they stand`);

@@ -1,0 +1,1244 @@
+{
+ "schemaVersion": 1,
+ "about": "Elections Civgraph holds as party totals only: who won the seats by party, with no candidates or contests (owner, 22 Dec 2026, w62-1901-cork). One round a poll: its date (dateStatus settled by two sources that agree, or probable), the seats, electorate and valid poll as the source prints them, and each party's candidates, first preferences and seats won, with the label as printed. partyId is the party resolver's id for a label the party registry names (resolveAs: the name it is looked up by, where the label is a plural of it); localGroup marks a label kept as printed. exceptions lists each poll whose party first preferences do not add to its printed valid poll, with both figures. department is the Department of Housing's figure for the county borough where it has one (data/elections/roi-local-department-statistics.json). sameDayRound is the Irish local elections round of the same day, which the poll is counted with. Checked by packages/core/src/party-totals.mjs (partyTotalsErrors) in tests/unit/party-totals.test.mjs.",
+ "body": {
+  "slug": "cork-county-borough-council",
+  "name": "Cork Corporation",
+  "jurisdiction": "ireland",
+  "votingSystem": "stv-hare"
+ },
+ "sources": [
+  {
+   "id": "moran-1973",
+   "cite": "\"Local Elections in Cork City (1929-1967)\", Journal of the Cork Historical and Archaeological Society, vol. 78, no. 228 (1973), pp. 124-133",
+   "url": "https://corkhist.ie/wp-content/uploads/jfiles/1973/b1973-018.pdf",
+   "use": "facts and citation only (copyright article)"
+  },
+  {
+   "id": "iex-1929-03-20",
+   "cite": "Irish Examiner, 20 March 1929, p. 9",
+   "says": "polling in the Cork municipal election from 9 a.m. today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1930-06-27",
+   "cite": "Irish Examiner, 27 June 1930, p. 6",
+   "says": "a small poll for the vacancies in the Cork Corporation (published the next morning)",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1930-06-28",
+   "cite": "Irish Examiner, 28 June 1930, p. 9",
+   "says": "the votes cast on Thursday (26 June)",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1931-06-24",
+   "cite": "Irish Examiner, 24 June 1931, p. 9",
+   "says": "polling for seven members opened yesterday morning",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1932-06-29",
+   "cite": "Irish Examiner, 29 June 1932, p. 8",
+   "says": "polling today for seven seats",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1932-06-30",
+   "cite": "Irish Examiner, 30 June 1932, p. 8",
+   "says": "8,764 votes cast",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1933-06-27",
+   "cite": "Irish Examiner, 27 June 1933, p. 9",
+   "says": "the election of seven new members takes place today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1934-06-28",
+   "cite": "Irish Examiner, 28 June 1934, p. 9",
+   "says": "Cork municipal election: nineteen candidates for seven seats",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "eec-1934-06-28",
+   "cite": "Evening Echo (Cork), 28 June 1934",
+   "says": "as cited in data/elections/roi-local-poll-dates.json"
+  },
+  {
+   "id": "iex-1935-06-26",
+   "cite": "Irish Examiner, 26 June 1935, p. 14",
+   "says": "polling today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "eec-1936-06-23",
+   "cite": "Evening Echo (Cork), 23 June 1936, p. 5",
+   "says": "polling in the Cork municipal elections tomorrow",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "eec-1936-06-24",
+   "cite": "Evening Echo (Cork), 24 June 1936, p. 1",
+   "says": "polling took place today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1942-08-17",
+   "cite": "Irish Examiner, 17 August 1942, p. 2",
+   "says": "local elections polling on Wednesday, the Cork Corporation among them",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1942-08-22",
+   "cite": "Irish Examiner, 22 August 1942, p. 5",
+   "says": "the aldermen of the new Corporation",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1945-06-09",
+   "cite": "Irish Examiner, 9 June 1945, p. 3",
+   "says": "Cork Corporation candidates before polling day",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1945-06-12",
+   "cite": "Irish Examiner, 12 June 1945, p. 2",
+   "says": "the Cork municipal election on Thursday next (14 June)",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1945-06-18",
+   "cite": "Irish Examiner, 18 June 1945, p. 3",
+   "says": "the Cork Corporation count continued",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1950-09-20",
+   "cite": "Irish Examiner, 20 September 1950, p. 4",
+   "says": "65 candidates nominated for the Cork Corporation; polling today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "ind-1950-09-21",
+   "cite": "Irish Independent, 21 September 1950, p. 7",
+   "says": "of the electorate of 45,000 in Cork about 23,000 polled",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "ipr-1950-09-20",
+   "cite": "Irish Press, 20 September 1950, p. 1",
+   "says": "polling throughout the 26 counties today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "ipr-1955-06-21",
+   "cite": "Irish Press, 21 June 1955, p. 7",
+   "says": "Cork City and County on June 30 (as cited in data/elections/roi-local-poll-dates.json)",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "eec-1955-06-23",
+   "cite": "Evening Echo (Cork), 23 June 1955, p. 1",
+   "says": "Cork City polls Thursday next (as cited in data/elections/roi-local-poll-dates.json)",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1960-06-29",
+   "cite": "Irish Examiner, 29 June 1960",
+   "says": "as cited in data/elections/roi-local-poll-dates.json"
+  },
+  {
+   "id": "iex-1967-06-28",
+   "cite": "Irish Examiner, 28 June 1967, p. 16",
+   "says": "31 seats on the Corporation; polling today",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "iex-1967-07-01",
+   "cite": "Irish Examiner, 1 July 1967, p. 1",
+   "says": "the count concluded last evening",
+   "via": "Irish Newspaper Archives, search extract (facts and citation only)"
+  },
+  {
+   "id": "same-day-round",
+   "cite": "the Irish local elections of the same day, as Civgraph holds them (sameDayRound)"
+  }
+ ],
+ "rounds": [
+  {
+   "key": "cork-county-borough-council__1929-03-20",
+   "date": "1929-03-20",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1929-03-20"
+   ],
+   "kind": "general",
+   "seats": 21,
+   "electorate": 27307,
+   "validPoll": 13981,
+   "page": 125,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 9,
+     "firstPreferences": 2393,
+     "elected": 3
+    },
+    {
+     "label": "Cumann na nGaedheal",
+     "partyId": "cumann-na-ngaedheal",
+     "candidates": 11,
+     "firstPreferences": 2297,
+     "elected": 3
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 21,
+     "firstPreferences": 2329,
+     "elected": 2
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 10,
+     "firstPreferences": 3109,
+     "elected": 6
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 16,
+     "firstPreferences": 3667,
+     "elected": 7
+    },
+    {
+     "label": "Town Tenants",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 186,
+     "elected": 0
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1930-06-26",
+   "date": "1930-06-26",
+   "dateStatus": "probable",
+   "dateSources": [
+    "iex-1930-06-27",
+    "iex-1930-06-28"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1930-06-28"
+   },
+   "kind": "general",
+   "seats": 7,
+   "electorate": 27359,
+   "validPoll": 8930,
+   "page": 126,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 4,
+     "firstPreferences": 1328,
+     "elected": 1
+    },
+    {
+     "label": "Cumann na nGaedheal",
+     "partyId": "cumann-na-ngaedheal",
+     "candidates": 4,
+     "firstPreferences": 1321,
+     "elected": 0
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 3,
+     "firstPreferences": 1291,
+     "elected": 1
+    },
+    {
+     "label": "Independent Labour",
+     "partyId": "independent-labour",
+     "candidates": 1,
+     "firstPreferences": 1294,
+     "elected": 1
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 4,
+     "firstPreferences": 1724,
+     "elected": 2
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 3,
+     "firstPreferences": 1727,
+     "elected": 2
+    },
+    {
+     "label": "Ratepayers & Citizens",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 245,
+     "elected": 0
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1931-06-23",
+   "date": "1931-06-23",
+   "dateStatus": "probable",
+   "dateSources": [
+    "iex-1931-06-24"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1931-06-25"
+   },
+   "kind": "general",
+   "seats": 7,
+   "electorate": 27345,
+   "validPoll": 7602,
+   "page": 127,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 0,
+     "firstPreferences": 0,
+     "elected": 0
+    },
+    {
+     "label": "Cumann na nGaedheal",
+     "partyId": "cumann-na-ngaedheal",
+     "candidates": 0,
+     "firstPreferences": 0,
+     "elected": 0
+    },
+    {
+     "label": "Official Labour",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 2057,
+     "elected": 2
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 2,
+     "firstPreferences": 1386,
+     "elected": 2
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 7,
+     "firstPreferences": 4159,
+     "elected": 3
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1932-06-29",
+   "date": "1932-06-29",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1932-06-29",
+    "iex-1932-06-30"
+   ],
+   "kind": "general",
+   "seats": 7,
+   "electorate": 27431,
+   "validPoll": 8558,
+   "page": 127,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 0,
+     "firstPreferences": 0,
+     "elected": 0
+    },
+    {
+     "label": "Cumann na nGaedheal",
+     "partyId": "cumann-na-ngaedheal",
+     "candidates": 2,
+     "firstPreferences": 1257,
+     "elected": 1
+    },
+    {
+     "label": "Official Labour",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 1085,
+     "elected": 1
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 1553,
+     "elected": 1
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 10,
+     "firstPreferences": 4663,
+     "elected": 4
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1933-06-27",
+   "date": "1933-06-27",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1933-06-27"
+   ],
+   "kind": "general",
+   "seats": 7,
+   "electorate": 27482,
+   "validPoll": 12486,
+   "page": 127,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 4,
+     "firstPreferences": 1271,
+     "elected": 1
+    },
+    {
+     "label": "Cumann na nGaedheal",
+     "partyId": "cumann-na-ngaedheal",
+     "candidates": 4,
+     "firstPreferences": 1359,
+     "elected": 1
+    },
+    {
+     "label": "Official Labour",
+     "localGroup": true,
+     "candidates": 2,
+     "firstPreferences": 830,
+     "elected": 0
+    },
+    {
+     "label": "Independent Labour",
+     "partyId": "independent-labour",
+     "candidates": 1,
+     "firstPreferences": 1709,
+     "elected": 1
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 449,
+     "elected": 0
+    },
+    {
+     "label": "Republicans",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 1158,
+     "elected": 1
+    },
+    {
+     "label": "Ind. Republicans",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 256,
+     "elected": 0
+    },
+    {
+     "label": "Unemployed & Able-Bodied men",
+     "localGroup": true,
+     "candidates": 2,
+     "firstPreferences": 66,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 11,
+     "firstPreferences": 5388,
+     "elected": 3
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1934-06-27",
+   "date": "1934-06-27",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1934-06-28",
+    "eec-1934-06-28"
+   ],
+   "kind": "general",
+   "seats": 7,
+   "electorate": 28004,
+   "validPoll": 16185,
+   "page": 127,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 4,
+     "firstPreferences": 3402,
+     "elected": 2
+    },
+    {
+     "label": "U.I.P.",
+     "localGroup": true,
+     "candidates": 5,
+     "firstPreferences": 2962,
+     "elected": 2
+    },
+    {
+     "label": "O.L.",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 2945,
+     "elected": 2
+    },
+    {
+     "label": "Ind. Labour",
+     "partyId": "independent-labour",
+     "candidates": 1,
+     "firstPreferences": 3136,
+     "elected": 1
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 461,
+     "elected": 0
+    },
+    {
+     "label": "Republicans",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 946,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 4,
+     "firstPreferences": 2110,
+     "elected": 0
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 16185,
+     "partySum": 15962
+    }
+   ],
+   "department": {
+    "electorate": 28182,
+    "poll": 15962
+   }
+  },
+  {
+   "key": "cork-county-borough-council__1935-06-26",
+   "date": "1935-06-26",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1935-06-26"
+   ],
+   "kind": "general",
+   "seats": 7,
+   "electorate": 48000,
+   "validPoll": 21472,
+   "page": 128,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 4,
+     "firstPreferences": 3066,
+     "elected": 1
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 3,
+     "firstPreferences": 3583,
+     "elected": 2
+    },
+    {
+     "label": "O. Labour",
+     "localGroup": true,
+     "candidates": 2,
+     "firstPreferences": 2420,
+     "elected": 1
+    },
+    {
+     "label": "Ind. Labour",
+     "partyId": "independent-labour",
+     "candidates": 1,
+     "firstPreferences": 641,
+     "elected": 0
+    },
+    {
+     "label": "Business",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 3286,
+     "elected": 1
+    },
+    {
+     "label": "Republican",
+     "partyId": "republican",
+     "candidates": 2,
+     "firstPreferences": 1462,
+     "elected": 0
+    },
+    {
+     "label": "Unemployed",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 1477,
+     "elected": 1
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 4,
+     "firstPreferences": 5164,
+     "elected": 1
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 21472,
+     "partySum": 21099
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1936-06-24",
+   "date": "1936-06-24",
+   "dateStatus": "probable",
+   "dateSources": [
+    "eec-1936-06-23",
+    "eec-1936-06-24"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1936-06-26"
+   },
+   "kind": "general",
+   "seats": 7,
+   "electorate": 48175,
+   "validPoll": 21607,
+   "page": 128,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 3,
+     "firstPreferences": 2716,
+     "elected": 1
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 5,
+     "firstPreferences": 4701,
+     "elected": 2
+    },
+    {
+     "label": "Official Labour",
+     "localGroup": true,
+     "candidates": 2,
+     "firstPreferences": 3218,
+     "elected": 1
+    },
+    {
+     "label": "Ind. Labour",
+     "partyId": "independent-labour",
+     "candidates": 1,
+     "firstPreferences": 2963,
+     "elected": 1
+    },
+    {
+     "label": "Unemployed",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 689,
+     "elected": 0
+    },
+    {
+     "label": "Republican",
+     "partyId": "republican",
+     "candidates": 2,
+     "firstPreferences": 1678,
+     "elected": 1
+    },
+    {
+     "label": "Traders",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 789,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 4,
+     "firstPreferences": 4631,
+     "elected": 1
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 21607,
+     "partySum": 21385
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1942-08-19",
+   "date": "1942-08-19",
+   "dateStatus": "settled",
+   "dateSources": [
+    "iex-1942-08-17",
+    "iex-1942-08-22",
+    "same-day-round"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1942-06"
+   },
+   "sameDayRound": "ireland-local__1942-08-19",
+   "kind": "general",
+   "seats": 21,
+   "electorate": 48000,
+   "validPoll": 22638,
+   "page": 129,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 8,
+     "firstPreferences": 2614,
+     "elected": 3
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 8,
+     "firstPreferences": 3692,
+     "elected": 5
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 9,
+     "firstPreferences": 4359,
+     "elected": 4
+    },
+    {
+     "label": "Unemployed",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 778,
+     "elected": 1
+    },
+    {
+     "label": "Republicans",
+     "localGroup": true,
+     "candidates": 4,
+     "firstPreferences": 628,
+     "elected": 0
+    },
+    {
+     "label": "I.R.A.",
+     "localGroup": true,
+     "candidates": 6,
+     "firstPreferences": 1442,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 11,
+     "firstPreferences": 8704,
+     "elected": 8
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 22638,
+     "partySum": 22217
+    }
+   ],
+   "department": {
+    "electorate": 46620,
+    "poll": 22218
+   }
+  },
+  {
+   "key": "cork-county-borough-council__1945-06-14",
+   "date": "1945-06-14",
+   "dateStatus": "settled",
+   "dateSources": [
+    "iex-1945-06-09",
+    "iex-1945-06-12",
+    "same-day-round"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1945-06-18"
+   },
+   "sameDayRound": "ireland-local__1945-06-14",
+   "kind": "general",
+   "seats": 21,
+   "electorate": 46000,
+   "validPoll": 28262,
+   "page": 130,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 11,
+     "firstPreferences": 7907,
+     "elected": 7
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 6,
+     "firstPreferences": 2817,
+     "elected": 3
+    },
+    {
+     "label": "Labour (Irish)",
+     "localGroup": true,
+     "candidates": 6,
+     "firstPreferences": 1506,
+     "elected": 1
+    },
+    {
+     "label": "Labour (Nat.)",
+     "localGroup": true,
+     "candidates": 5,
+     "firstPreferences": 1060,
+     "elected": 1
+    },
+    {
+     "label": "Civic",
+     "localGroup": true,
+     "candidates": 9,
+     "firstPreferences": 3895,
+     "elected": 5
+    },
+    {
+     "label": "Aiseirí",
+     "localGroup": true,
+     "candidates": 4,
+     "firstPreferences": 936,
+     "elected": 1
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 16,
+     "firstPreferences": 7503,
+     "elected": 3
+    },
+    {
+     "label": "Tenants",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 590,
+     "elected": 0
+    },
+    {
+     "label": "Socialist",
+     "partyId": "socialist",
+     "candidates": 1,
+     "firstPreferences": 474,
+     "elected": 0
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 28262,
+     "partySum": 26688
+    }
+   ]
+  },
+  {
+   "key": "cork-county-borough-council__1950-09-20",
+   "date": "1950-09-20",
+   "dateStatus": "settled",
+   "dateSources": [
+    "iex-1950-09-20",
+    "ind-1950-09-21",
+    "ipr-1950-09-20"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1950-09-21"
+   },
+   "sameDayRound": "ireland-local__1950-09-20",
+   "kind": "general",
+   "seats": 21,
+   "electorate": 45000,
+   "validPoll": 24309,
+   "page": 131,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 15,
+     "firstPreferences": 9990,
+     "elected": 9
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 13,
+     "firstPreferences": 3800,
+     "elected": 3
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 6,
+     "firstPreferences": 2937,
+     "elected": 3
+    },
+    {
+     "label": "Civic Party",
+     "localGroup": true,
+     "candidates": 11,
+     "firstPreferences": 2719,
+     "elected": 3
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 12,
+     "firstPreferences": 2304,
+     "elected": 2
+    },
+    {
+     "label": "Clann na Poblachta",
+     "partyId": "clann-na-poblachta",
+     "candidates": 5,
+     "firstPreferences": 910,
+     "elected": 0
+    },
+    {
+     "label": "I.T.W.",
+     "localGroup": true,
+     "candidates": 1,
+     "firstPreferences": 789,
+     "elected": 1
+    },
+    {
+     "label": "Sinn Féin",
+     "partyId": "sinn-fein",
+     "candidates": 2,
+     "firstPreferences": 451,
+     "elected": 0
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 24309,
+     "partySum": 23900
+    }
+   ],
+   "department": {
+    "electorate": 44936,
+    "validPoll": 23909
+   }
+  },
+  {
+   "key": "cork-county-borough-council__1955-06-30",
+   "date": "1955-06-30",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "ipr-1955-06-21",
+    "eec-1955-06-23"
+   ],
+   "sameDayRound": "ireland-local__1955-06-30",
+   "kind": "general",
+   "seats": 21,
+   "electorate": 47000,
+   "validPoll": 24637,
+   "page": 131,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 14,
+     "firstPreferences": 9457,
+     "elected": 8
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 13,
+     "firstPreferences": 4867,
+     "elected": 3
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 10,
+     "firstPreferences": 4190,
+     "elected": 4
+    },
+    {
+     "label": "Civic Party",
+     "localGroup": true,
+     "candidates": 7,
+     "firstPreferences": 1697,
+     "elected": 2
+    },
+    {
+     "label": "Sinn Féin",
+     "partyId": "sinn-fein",
+     "candidates": 2,
+     "firstPreferences": 1484,
+     "elected": 2
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 10,
+     "firstPreferences": 3058,
+     "elected": 2
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 24637,
+     "partySum": 24753
+    }
+   ],
+   "department": {
+    "electorate": 47579,
+    "validPoll": 25011
+   }
+  },
+  {
+   "key": "cork-county-borough-council__1960-06-29",
+   "date": "1960-06-29",
+   "dateStatus": "settled",
+   "dateSources": [
+    "moran-1973",
+    "iex-1960-06-29"
+   ],
+   "sameDayRound": "ireland-local__1960-06-29",
+   "kind": "general",
+   "seats": 21,
+   "electorate": 45775,
+   "validPoll": 22024,
+   "page": 131,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 16,
+     "firstPreferences": 6730,
+     "elected": 7
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 9,
+     "firstPreferences": 3595,
+     "elected": 3
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 9,
+     "firstPreferences": 3495,
+     "elected": 3
+    },
+    {
+     "label": "Rates",
+     "localGroup": true,
+     "candidates": 7,
+     "firstPreferences": 1734,
+     "elected": 2
+    },
+    {
+     "label": "Corporation Tenants",
+     "localGroup": true,
+     "candidates": 6,
+     "firstPreferences": 1810,
+     "elected": 2
+    },
+    {
+     "label": "T.E.A.M.",
+     "localGroup": true,
+     "candidates": 8,
+     "firstPreferences": 1278,
+     "elected": 1
+    },
+    {
+     "label": "Civic Party",
+     "localGroup": true,
+     "candidates": 8,
+     "firstPreferences": 1259,
+     "elected": 1
+    },
+    {
+     "label": "Poblacht Chríostúil",
+     "localGroup": true,
+     "candidates": 3,
+     "firstPreferences": 209,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 6,
+     "firstPreferences": 1892,
+     "elected": 2
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 22024,
+     "partySum": 22002
+    }
+   ],
+   "department": {
+    "electorate": 45775,
+    "validPoll": 22024
+   }
+  },
+  {
+   "key": "cork-county-borough-council__1967-06-28",
+   "date": "1967-06-28",
+   "dateStatus": "settled",
+   "dateSources": [
+    "iex-1967-06-28",
+    "iex-1967-07-01",
+    "same-day-round"
+   ],
+   "dateInSource": {
+    "source": "moran-1973",
+    "date": "1967-06-30"
+   },
+   "sameDayRound": "ireland-local__1967-06-28",
+   "kind": "general",
+   "seats": 31,
+   "electorate": 69750,
+   "validPoll": 43391,
+   "page": 132,
+   "partyTotals": [
+    {
+     "label": "Fianna Fáil",
+     "partyId": "fianna-fail",
+     "candidates": 23,
+     "firstPreferences": 16961,
+     "elected": 14
+    },
+    {
+     "label": "Fine Gael",
+     "partyId": "fine-gael",
+     "candidates": 21,
+     "firstPreferences": 11193,
+     "elected": 9
+    },
+    {
+     "label": "Labour",
+     "partyId": "irish-labour",
+     "candidates": 19,
+     "firstPreferences": 7578,
+     "elected": 6
+    },
+    {
+     "label": "Corporation Tenants",
+     "localGroup": true,
+     "candidates": 10,
+     "firstPreferences": 2377,
+     "elected": 0
+    },
+    {
+     "label": "Ratepayers",
+     "localGroup": true,
+     "candidates": 7,
+     "firstPreferences": 1881,
+     "elected": 0
+    },
+    {
+     "label": "Sinn Féin",
+     "partyId": "sinn-fein",
+     "candidates": 5,
+     "firstPreferences": 1211,
+     "elected": 0
+    },
+    {
+     "label": "Independents",
+     "partyId": "independent",
+     "resolveAs": "Independent",
+     "candidates": 2,
+     "firstPreferences": 1994,
+     "elected": 2
+    }
+   ],
+   "exceptions": [
+    {
+     "check": "first-preferences",
+     "validPoll": 43391,
+     "partySum": 43195
+    }
+   ],
+   "department": {
+    "electorate": 69437,
+    "validPoll": 43391
+   }
+  }
+ ]
+}

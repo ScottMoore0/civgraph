@@ -205,6 +205,7 @@ export interface ElectionsDetailAnswer {
       unopposedSeats?: number;
       partyId?: string;
       labels?: string[];
+      localGroup?: boolean;
       [key: string]: unknown;
     }>;
     totals?: {
@@ -293,6 +294,25 @@ export interface ElectionsDetailAnswer {
       [key: string]: unknown;
     };
     statisticsOnly?: boolean;
+    partyTotalsOnly?: boolean;
+    partyTotals?: {
+      electorate: number;
+      validPoll: number;
+      partySum: number;
+      seats: number;
+      dateStatus: "settled" | "probable";
+      dateInSource?: string;
+      sameDayRound?: string;
+      page?: number;
+      department?: {
+        electorate?: number;
+        poll?: number;
+        validPoll?: number;
+        [key: string]: unknown;
+      };
+      [key: string]: unknown;
+    };
+    nextKey?: string;
     [key: string]: unknown;
   };
   [key: string]: unknown;

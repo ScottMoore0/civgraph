@@ -47,6 +47,7 @@ const SERVED = [
   'pkg/core/src/party-browse-slugs.mjs', // a party registry id's Browse page, for the Elections app's party-strength tables (w59-seats, owner 18 Dec 2026)
   'pkg/core/src/party-events.mjs',
   'pkg/core/src/party-names.mjs', // party abbreviations with the full name, for the Elections app and the place lookup (w53-display-fixes, owner 13 Dec 2026)
+  'pkg/core/src/party-totals.mjs', // which election keys are held as party totals only, for the Elections app (w62-1901-cork, owner 22 Dec 2026)
   'pkg/core/src/place-lookup.mjs', // the place lookup's matching and page, shared with the server (owner O-B, 29 Nov 2026)
   'pkg/core/src/poll-average.mjs',
   'pkg/core/src/portrait.mjs',

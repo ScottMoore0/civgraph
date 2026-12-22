@@ -187,6 +187,7 @@
     "verify:map-mirror": "node scripts/publish/verify-map-mirror.mjs",
     "build:notices": "node scripts/build/notices.mjs",
     "check:notices": "node scripts/build/notices.mjs --check",
+    "check:owner-wording": "node scripts/check/rules/owner-wording.mjs",
     "check:book-files": "node scripts/check/rules/book-files.mjs",
     "verify:proxies": "node scripts/publish/verify-proxies.mjs",
     "verify:map-tokens": "node scripts/build/stamp-map-cache-tokens.mjs --check",
