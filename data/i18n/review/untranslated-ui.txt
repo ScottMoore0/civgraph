@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 222, prose 99, code 103, part 0, later 0.
+# Counts: interface 0, data 223, prose 99, code 105, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -140,6 +140,8 @@ data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Usual resid
 data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Work mainly at or from home
 code	app	packages/map/src/election/results-model.mjs	deemed elected
 data	words	site/apps/lawmakers/words-view.js	Democratic Unionist Party
+data	app	packages/map/src/election/result-match.mjs	Derry
+code	app	packages/map/src/election/result-match.mjs	derry city
 prose	pages	site/pages/about.html	descriptions), make sure to use maps from the time period as a reference. University College Dublin Library has
 data	app	packages/map/src/ui/flat-view-render.js	Designated & Protected Sites (NIEA)
 code	app	packages/map/src/app/sources.js	Directory tile fallback
@@ -243,6 +245,7 @@ prose	pages	site/pages/about.html	Much of what Civgraph shows comes from other b
 data	app	packages/map/src/ui/flat-view-render.js	Municipal Districts (Republic of Ireland)
 code	app	packages/map/src/app/url-sync.mjs	navigation push
 data	app	packages/map/src/ui/flat-view-render.js	Neighbourhood Renewal Areas (Northern Ireland)
+code	app	packages/map/src/election/result-match.mjs	newry and mourne
 data	app	packages/map/src/ui/flat-view-render.js	NI Border Crossings & Pedestrian Crossings
 data	app	packages/map/src/ui/flat-view-render.js	NI Border Crossings & Pedestrian Crossings (DfI)
 data	catalogue	packages/map/src/catalogue/search.js	NI Convention Constitutional Convention
