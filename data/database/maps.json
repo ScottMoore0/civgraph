@@ -1807,7 +1807,6 @@
       "featured": true,
       "dateAdded": "2025-12-15",
       "provider": [
-        "Land & Property Services (OSNI)",
         "Scott Moore"
       ],
       "files": {
@@ -1824,6 +1823,18 @@
         "east",
         "west",
         "divide"
+      ],
+      "references": [
+        {
+          "label": "OpenStreetMap contributors, via Townlands.ie (ODbL)",
+          "url": "https://www.townlands.ie/page/download/",
+          "note": "Townlands.ie's boundaries are drawn in OpenStreetMap, © OpenStreetMap contributors, Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
+        },
+        {
+          "label": "Heberger, Matthew (2022), Global Watersheds (web application)",
+          "url": "https://mghydro.com/watersheds",
+          "note": "doi:10.5281/zenodo.7314287. Its basin data (MERIT-Basins) is licensed CC BY-NC-SA 4.0."
+        }
       ]
     },
     {
@@ -1833,7 +1844,6 @@
       "category": "regional-divides",
       "featured": true,
       "provider": [
-        "Land & Property Services (OSNI)",
         "Scott Moore",
         "Global Watersheds"
       ],
@@ -1925,7 +1935,7 @@
       "slug": "settlements-2015",
       "category": "settlements",
       "featured": true,
-      "date": "2015",
+      "date": "2014-11",
       "provider": [
         "NISRA"
       ],
@@ -2133,6 +2143,11 @@
           "label": "agendaNi, 'Minister confirms Executive decision pending on long-delayed Local Government Boundaries Review' (17 Apr 2025)",
           "url": "https://www.agendani.com/minister-confirms-executive-decision-pending-on-long-delayed-local-government-boundaries-review/",
           "note": "In April 2025 the recommendations were still under consideration and needed Executive approval."
+        },
+        {
+          "label": "LGBC-NI — Crown copyright",
+          "url": "https://www.lgbc-ni.org.uk/crown-copyright",
+          "note": "The Commissioner's site puts its content under the Open Government Licence v3.0."
         }
       ],
       "date": "2022-05-31"
@@ -3612,7 +3627,14 @@
         "243m"
       ],
       "featured": true,
-      "descriptionBy": "Scott Moore"
+      "descriptionBy": "Scott Moore",
+      "references": [
+        {
+          "label": "OSNI Open Data — 50m DTM",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50m-dtm",
+          "note": "Open Government Licence v3.0."
+        }
+      ]
     },
     {
       "id": "rivers-2016",
@@ -3649,7 +3671,7 @@
       "slug": "britain-ireland-seas",
       "category": "physical-geography",
       "provider": [
-        "IHO",
+        "Flanders Marine Institute",
         "Scott Moore"
       ],
       "files": {
@@ -3666,7 +3688,14 @@
         "maritime",
         "IHO"
       ],
-      "featured": true
+      "featured": true,
+      "references": [
+        {
+          "label": "Flanders Marine Institute (2024), The intersect of the Exclusive Economic Zones and IHO sea areas, version 5",
+          "url": "https://doi.org/10.14284/699",
+          "note": "Marine Regions. Creative Commons Attribution 4.0 (CC BY 4.0)."
+        }
+      ]
     },
     {
       "id": "ireland-island",
@@ -3692,6 +3721,17 @@
         "outline",
         "coast",
         "coastline"
+      ],
+      "references": [
+        {
+          "label": "Tailte Éireann — NUTS3 Boundaries, Ungeneralised",
+          "note": "The Republic of Ireland, with its lakes filled in."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
       ]
     },
     {
@@ -3740,7 +3780,14 @@
         "height",
         "hypsometric"
       ],
-      "date": 2026
+      "date": 2026,
+      "references": [
+        {
+          "label": "Copernicus DEM GLO-30",
+          "url": "https://doi.org/10.5270/ESA-c5d3d65",
+          "note": "doi:10.5270/ESA-c5d3d65. \"produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018\""
+        }
+      ]
     },
     {
       "id": "major-river-basins",
@@ -3835,7 +3882,14 @@
         "DAERA"
       ],
       "date": 2016,
-      "featured": true
+      "featured": true,
+      "references": [
+        {
+          "label": "DAERA Open Data — WFD River Water Bodies 2nd Cycle",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/DAERANI::wfd-river-water-bodies-2nd-cycle",
+          "note": "The same 450 water bodies and ids. Open Government Licence v3.0."
+        }
+      ]
     },
     {
       "id": "highlands-above-199m",
@@ -3864,7 +3918,14 @@
       ],
       "date": 2026,
       "featured": true,
-      "descriptionBy": "Scott Moore"
+      "descriptionBy": "Scott Moore",
+      "references": [
+        {
+          "label": "OSNI Open Data — 50m DTM",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-50m-dtm",
+          "note": "Open Government Licence v3.0."
+        }
+      ]
     },
     {
       "id": "ni-townlands-1844",
@@ -4558,6 +4619,11 @@
           "label": "agendaNi, 'Minister confirms Executive decision pending on long-delayed Local Government Boundaries Review' (17 Apr 2025)",
           "url": "https://www.agendani.com/minister-confirms-executive-decision-pending-on-long-delayed-local-government-boundaries-review/",
           "note": "In April 2025 the recommendations were still under consideration and needed Executive approval."
+        },
+        {
+          "label": "LGBC-NI — Crown copyright",
+          "url": "https://www.lgbc-ni.org.uk/crown-copyright",
+          "note": "The Commissioner's site puts its content under the Open Government Licence v3.0."
         }
       ],
       "date": "2022-05-31"
@@ -6570,6 +6636,36 @@
           "label": "Local Government (Boundaries) (Supplemental) Order (Northern Ireland) 1984 (S.R. 1984 No. 209)",
           "url": "https://www.legislation.gov.uk/nisr/1984/209",
           "note": "Made 18 Jun 1984 under section 52 of the Local Government Act (Northern Ireland) 1972, alongside the Local Government (Boundaries) Order (Northern Ireland) 1984; in operation 15 May 1985, when it revoked the Local Government (Boundaries) Order (Northern Ireland) 1972 that the 1984 Order replaced."
+        },
+        {
+          "label": "Internet Archive — 1985 electoral wards (scans)",
+          "url": "https://archive.org/details/1985-electoral-wards"
+        },
+        {
+          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
+          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
+        },
+        {
+          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+          "note": "Used where a ward was unchanged by 1993."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "OpenStreetMap contributors (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright",
+          "note": "Some lines drawn by hand over OpenStreetMap."
+        },
+        {
+          "label": "Parlconst.org",
+          "note": "Used in a few places."
         }
       ]
     },
@@ -6750,7 +6846,7 @@
         "electoral",
         "district"
       ],
-      "date": 2012,
+      "date": "2014-05-22",
       "references": [
         {
           "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - District Electoral Areas (2012) - Open Data NI",
@@ -7033,7 +7129,7 @@
         "district",
         "digitised"
       ],
-      "date": 1984,
+      "date": "1985-05-15",
       "references": [
         {
           "label": "District Electoral Areas Commissioner (Sir Frank Harrison): final recommendations, 1984",
@@ -7048,7 +7144,40 @@
           "label": "District Electoral Areas Commissioner (Northern Ireland) Order 1984 (S.I. 1984 No. 360)",
           "url": "https://www.legislation.gov.uk/uksi/1984/360",
           "note": "Made 14 Mar 1984, in operation 28 Mar 1984, under section 38(1)(a) of the Northern Ireland Constitution Act 1973. Provided for a District Electoral Areas Commissioner to recommend the grouping of each district's wards into electoral areas once the Local Government (Boundaries) Order had been made; the 1984 Commissioner's recommendations were given effect by the District Electoral Areas (Northern Ireland) Order 1985."
+        },
+        {
+          "label": "Internet Archive — 1985 electoral wards (scans)",
+          "url": "https://archive.org/details/1985-electoral-wards"
+        },
+        {
+          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
+          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
+        },
+        {
+          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+          "note": "Used where a ward was unchanged by 1993."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "OpenStreetMap contributors (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright",
+          "note": "Some lines drawn by hand over OpenStreetMap."
+        },
+        {
+          "label": "Parlconst.org",
+          "note": "Used in a few places."
         }
+      ],
+      "sourceCredits": [
+        "Derived from the Wards map of the same date"
       ]
     },
     {
@@ -7075,7 +7204,7 @@
         "district",
         "digitised"
       ],
-      "date": 1972,
+      "date": "1973-03-27",
       "references": [
         {
           "label": "Electoral Law (Northern Ireland) Order 1972 (S.I. 1972 No. 1264 (N.I. 13))",
@@ -7092,6 +7221,9 @@
           "url": "https://doi.org/10.1080/00750777809555732",
           "note": "Wards drawn by the Boundary Commissioner, 526 in all, grouped by the Chief Electoral Officer into district electoral areas (p. 184); in 1977 Belfast had 51 seats and Moyle 16 (p. 183). Agrees with the 526 seats of the 1977 elections held here and with their Belfast and Moyle totals."
         }
+      ],
+      "sourceCredits": [
+        "Derived from the Wards map of the same date"
       ]
     },
     {
@@ -7427,6 +7559,36 @@
           "label": "Michael Connolly and Colin Knox, 'The 1985 local government elections in Northern Ireland', Irish Political Studies 1(1) (1986), pp. 103-110",
           "url": "https://doi.org/10.1080/07907188608406429",
           "note": "The review of local government boundaries (HMSO 1984): councillors 526 to 566 at the 1985 elections, mostly in greater Belfast outside the city (p. 104). Agrees with the 1981 and 1985 results held here."
+        },
+        {
+          "label": "Internet Archive — 1985 electoral wards (scans)",
+          "url": "https://archive.org/details/1985-electoral-wards"
+        },
+        {
+          "label": "Internet Archive — local government boundaries 1974-1984 (scans)",
+          "url": "https://archive.org/details/local-government-boundaries-1974-1984"
+        },
+        {
+          "label": "Internet Archive — 117-adminlgd-74-colbmoneymoy (scan)",
+          "url": "https://archive.org/details/117-adminlgd-74-colbmoneymoy"
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Wards (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-wards-1993",
+          "note": "Used where a ward was unchanged by 1993."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — Townlands",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-townlands"
+        },
+        {
+          "label": "OpenStreetMap contributors (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright",
+          "note": "Some lines drawn by hand over OpenStreetMap."
+        },
+        {
+          "label": "Parlconst.org",
+          "note": "Used in a few places."
         }
       ]
     },
@@ -7537,10 +7699,6 @@
           "label": "Belfast Gazette issue 2305 (Ballyclare UD boundary extension)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2305/data.pdf",
           "note": "21 May 1965, pages 176-177. Ballyclare UD extended (Six Mile Water sewage works, from Antrim RD) from 1 Apr 1965; the source layer omitted it and Ballyclare UD / Antrim RD were corrected to the OSNI 1965 line."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file.",
@@ -7575,46 +7733,8 @@
         "2023",
         "2024"
       ],
-      "dateEffective": "2024-07-04",
+      "dateEffective": "2023-11-29",
       "date": 2023,
-      "variants": [
-        {
-          "id": "bcn-revised-proposals",
-          "label": "BCN Revised Proposals (2018)",
-          "slug": "bcn-revised-proposals",
-          "description": "Boundary Commission for Northern Ireland — Revised Proposals (January 2018) for the abandoned 2018 Westminster redistribution.",
-          "provider": [
-            "Boundary Commission for Northern Ireland"
-          ],
-          "files": {
-            "fgb": "https://data.civgraph.net/data/maps/parliamentary/bcn-revised-proposals.fgb"
-          },
-          "style": {
-            "color": "#7B5BA8",
-            "weight": 2
-          },
-          "labelProperty": "DIST_NAME",
-          "date": 2018
-        },
-        {
-          "id": "bcn-final-recommendations",
-          "label": "BCN Final Recommendations (2018)",
-          "slug": "bcn-final-recommendations",
-          "description": "Boundary Commission for Northern Ireland — Final Recommendations for the abandoned 2018 Westminster redistribution.",
-          "provider": [
-            "Boundary Commission for Northern Ireland"
-          ],
-          "files": {
-            "fgb": "https://data.civgraph.net/data/maps/parliamentary/bcn-final-recommendations.fgb"
-          },
-          "style": {
-            "color": "#5B3B8B",
-            "weight": 2
-          },
-          "labelProperty": "PC_Name",
-          "date": 2018
-        }
-      ],
       "references": [
         {
           "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Parliamentary Constituencies 2023 - Open Data NI",
@@ -8383,16 +8503,13 @@
       "slug": "stormont-1969",
       "category": "devolved",
       "provider": [
-        "Interim Boundary Commission for Northern Ireland",
-        "Paddy Matthews",
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Paddy Matthews"
       ],
       "incomplete": true,
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/parliamentary/stormont-1969_partial.fgb"
       },
-      "date": 1969,
+      "date": "1968-11-28",
       "style": {
         "color": "#0A4BAF",
         "weight": 2
@@ -8450,7 +8567,12 @@
           "note": "Certified copy (Town Clerk, 5 Jan 1967; Valuation Office stamp 6 Jan 1967) on OSNI six-inch Co. Down sheets 1 and 2, revision of 1939."
         }
       ],
-      "changeNote": "Four new territorial seats replaced the Queen's University seat on the Interim Boundary Commission's recommendations (report noticed 17 Jan 1968), enacted by the Electoral Law Act (NI) 1968. Not in this edition's file: the ten seats redrawn by the Electoral Law Act (Northern Ireland) 1968: South Antrim, Antrim, Bann Side, Carrick, Larkfield, Newtownabbey, Bangor, Lagan Valley, Mid Down and North Down. Belfast is drawn as in 1929, before it was extended at Sydenham into Belfast Lough (1958-59)."
+      "changeNote": "Four new territorial seats replaced the Queen's University seat on the Interim Boundary Commission's recommendations (report noticed 17 Jan 1968), enacted by the Electoral Law Act (NI) 1968. Not in this edition's file: the ten seats redrawn by the Electoral Law Act (Northern Ireland) 1968: South Antrim, Antrim, Bann Side, Carrick, Larkfield, Newtownabbey, Bangor, Lagan Valley, Mid Down and North Down. Belfast is drawn as in 1929, before it was extended at Sydenham into Belfast Lough (1958-59).",
+      "sourceCredits": [
+        "Interim Boundary Commission for Northern Ireland",
+        "Tailte Éireann",
+        "Land & Property Services (OSNI)"
+      ]
     },
     {
       "id": "stormont-1929",
@@ -8458,9 +8580,7 @@
       "slug": "stormont-1929",
       "category": "devolved",
       "provider": [
-        "Paddy Matthews",
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Paddy Matthews"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/parliamentary/StormontConstituencies1929_v2.fgb"
@@ -8476,7 +8596,7 @@
         "1929",
         "northern ireland parliament"
       ],
-      "date": 1929,
+      "date": "1929-04-16",
       "references": [
         {
           "label": "Interim Boundary Commission for Northern Ireland, Report (1967): figures for existing seats",
@@ -8539,7 +8659,11 @@
           "note": "48 single-member territorial seats from 1929, Queen's University keeping its 4: Antrim 7, Armagh 4, Belfast 16 (4 in each Westminster division), Down 8, Fermanagh 3, Londonderry 5, Tyrone 5 (pp. 44-6, 49, 51). Agrees with this edition and with the 1929 results held here."
         }
       ],
-      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Belfast Duncairn were outside it; the 834 acres north of it on the County Down side now drawn in Belfast Victoria (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 20 acres of lough north of the Inner Lighthouse now drawn in Belfast Pottinger were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. This map shows the seats as first drawn; whether a seat took in the 1958-59 additions with its ward is not settled here. At Larne harbour the shore is traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port, about 160 acres, is no longer drawn in the Larne constituency."
+      "changeNote": "Belfast is drawn as it was before 1958. Across Belfast Lough the boundary ran in a straight line from the Antrim shore south of Greencastle to the Inner Lighthouse at the tip of the East Twin, and from there in a straight line to the railway at Tillysburn, as shown (\"Co. Boro. Bdy.\") on the OSNI six-inch County Down sheet 4, Edition 5 (revised 1931), and County Antrim sheet 57, Edition 5 (revised 1931); the same line is on Down sheet 4 Edition 3 (1902) and Edition 4 (1920-21) and Antrim sheet 57 Editions 3-4 (1901-02). The county borough lay south and west of that line: the 679 acres of lough north of that line on the County Antrim side of the Victoria Channel now drawn in Belfast Duncairn were outside it; the 834 acres north of it on the County Down side now drawn in Belfast Victoria (the Sydenham intake, about 500 acres of it reclaimed land by the early 1960s, and the lough) were outside it; the 20 acres of lough north of the Inner Lighthouse now drawn in Belfast Pottinger were outside it. These areas were added to Belfast by Orders in Council under section 11 of the Boundary Survey (Ireland) Act 1854: S.R.&O. 1957 No. 189 (with No. 188 for County Down), made 29 Aug 1957, in force 1 Mar 1958 (Belfast Gazette issue 1889, 6 Sep 1957, pp. 243-244), and the Belfast order of 9 Feb 1959, in force 1 Apr 1959 (Belfast Gazette issue 1965, 20 Feb 1959, p. 66; issue 1979, 29 May 1959, p. 185), whose added area \"consists of reclaimed lands at Sydenham\" (issue 2070, 24 Feb 1961, p. 58). Census of Population 1961, County Borough of Belfast: 18,052 acres including 2,237 acres of tidal water, the land 458 acres more than in 1951, in Victoria Ward, from reclamation; 1951: 15,357 acres of land and 1,223 acres of tidal water. This map shows the seats as first drawn; whether a seat took in the 1958-59 additions with its ward is not settled here. At Larne harbour the shore is traced with AI tools from the OSNI six-inch County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930); Edition 3 (revised 1902-03) shows the same. The modern port, about 160 acres, is no longer drawn in the Larne constituency.",
+      "sourceCredits": [
+        "Tailte Éireann",
+        "Land & Property Services (OSNI)"
+      ]
     },
     {
       "id": "assembly-areas-2023",
@@ -9074,6 +9198,16 @@
         {
           "label": "Provinces of Ireland — Shapefile (ZIP) download",
           "url": "https://hub.arcgis.com/api/v3/datasets/559bc3300384413aa0fe93f0772cb7f1_0/downloads/data?format=shp&spatialRefId=2157&where=1%3D1"
+        },
+        {
+          "label": "Tailte Éireann — Counties - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019",
+          "note": "The provinces are made by joining the counties."
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+          "note": "Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [
@@ -9182,8 +9316,7 @@
       "references": [
         {
           "label": "data.gov.ie — Counties - National Statutory Boundaries - 2019",
-          "url": "https://data.gov.ie/dataset/counties-national-statutory-boundaries-2019",
-          "note": "NI counties derived from OSNI data."
+          "url": "https://data.gov.ie/dataset/counties-national-statutory-boundaries-2019"
         },
         {
           "label": "Counties of Ireland — HTML download",
@@ -9224,6 +9357,11 @@
         {
           "label": "Counties of Ireland — GDB download",
           "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/e6f6418eb62442c4adbe18d0a64135a2/sqlite?layers=0"
+        },
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — County Boundaries",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-county-boundaries",
+          "note": "Open Government Licence v3.0."
         }
       ],
       "sourceDownloads": [
@@ -9650,6 +9788,16 @@
         {
           "label": "Education and Library Boards 1993",
           "note": "Formed by combining 1993 Local Government Districts."
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1972 (S.I. 1972 No. 1263 (N.I. 12)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+          "note": "Lists the districts that make up each Board."
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1986 (S.I. 1986 No. 594 (N.I. 3)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1986/594/schedules/2009-04-01",
+          "note": "Lists the districts that make up each Board; the same lists as in 1972."
         }
       ]
     },
@@ -9659,7 +9807,7 @@
       "slug": "elb-1984",
       "category": "education",
       "provider": [
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/baronies-parishes/ELB1984.fgb"
@@ -9675,13 +9823,31 @@
         "1984",
         "ELB"
       ],
-      "date": 1984,
+      "date": "1985-05-15",
       "featured": true,
       "references": [
         {
           "label": "Education and Library Boards 1984",
           "note": "Formed by combining 1984 Local Government Districts."
+        },
+        {
+          "label": "Local Government (Boundaries) Order (Northern Ireland) 1984 (S.R. 1984 No. 208)",
+          "url": "https://www.legislation.gov.uk/nisr/1984/208",
+          "note": "The districts the Boards are made of, in force 15 May 1985."
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1972 (S.I. 1972 No. 1263 (N.I. 12)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1972/1263",
+          "note": "Lists the districts that make up each Board."
+        },
+        {
+          "label": "The Education and Libraries (Northern Ireland) Order 1986 (S.I. 1986 No. 594 (N.I. 3)), Schedule 1",
+          "url": "https://www.legislation.gov.uk/nisi/1986/594/schedules/2009-04-01",
+          "note": "Lists the districts that make up each Board; the same lists as in 1972."
         }
+      ],
+      "sourceCredits": [
+        "Derived from Local Government Districts 1984, Scott Moore"
       ]
     },
     {
@@ -14992,6 +15158,11 @@
         {
           "label": "Civil Parishes of Ireland -- OSNI provenance",
           "note": "OSNI Baronies and Parishes maps obtained via FOI request to Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
+        },
+        {
+          "label": "OpenStreetMap contributors, via Townlands.ie (ODbL)",
+          "url": "https://www.townlands.ie/page/download/",
+          "note": "Townlands.ie's boundaries are drawn in OpenStreetMap, © OpenStreetMap contributors, Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
         }
       ],
       "files": {
@@ -15024,8 +15195,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/1979MEPConstituencies.fgb"
@@ -15071,8 +15241,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/2004MEPConstituencies.fgb"
@@ -15113,8 +15282,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/2009MEPConstituencies.fgb"
@@ -15155,8 +15323,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/2014MEPConstituencies.fgb"
@@ -15197,8 +15364,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann",
-        "Land & Property Services (OSNI)"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/2019MEPConstituencies.fgb"
@@ -15240,7 +15406,7 @@
       "category": "european",
       "featured": true,
       "provider": [
-        "Tailte Éireann"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/2024MEPConstituencies.fgb"
@@ -15754,9 +15920,9 @@
       "slug": "stormont-1920",
       "category": "devolved",
       "note": "Same as the 1920 Parliamentary Constituencies map. Used in the 1921 and 1925 Parliament of Northern Ireland elections.",
-      "date": 1920,
+      "date": "1920-12-23",
       "provider": [
-        "Scott Moore"
+        "Parlconst.org"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/parliamentary/PC1920.fgb"
@@ -15898,8 +16064,7 @@
       "slug": "av-referendum-2011",
       "category": "referendums",
       "provider": [
-        "Land & Property Services (OSNI)",
-        "Electoral Commission"
+        "Scott Moore"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/electoral-divisions/AVReferendumCountingAreas.fgb"
@@ -15916,14 +16081,22 @@
         "counting area"
       ],
       "labelProperty": "PC_NAME",
-      "date": 2011,
+      "date": "2011-05-05",
       "featured": true,
       "references": [
         {
           "label": "ark.ac.uk — Northern Ireland referendum 2011",
           "url": "https://www.ark.ac.uk/elections/fr11.htm#:~:text=Frustratingly%2C%20the%20detail%20of%20the%20results%20has%20been%20published%20in%20two%20completely%20different%20geographical%20configurations",
           "note": "\"Frustratingly, the detail of the results has been published in two completely different geographical configurations. The turnout was published for each parliamentary constituency... The relative votes for \\\"Yes\\\" and \\\"No\\\", meanwhile, were given according to the count centres, which more or less combine parliamentary constituencies...\" Derived from Parliamentary Constituencies 2008 map."
+        },
+        {
+          "label": "Parliamentary Voting System and Constituencies Act 2011, section 1(2)",
+          "url": "https://www.legislation.gov.uk/ukpga/2011/1/section/1",
+          "note": "The referendum was held on 5 May 2011."
         }
+      ],
+      "sourceCredits": [
+        "Derived from OSNI Parliamentary Constituencies 2008"
       ]
     },
     {
@@ -15964,32 +16137,8 @@
           "note": "21 May 1965, pages 176-177. Ballyclare UD extended (Six Mile Water sewage works, from Antrim RD) from 1 Apr 1965; the source layer omitted it and Ballyclare UD / Antrim RD were corrected to the OSNI 1965 line."
         },
         {
-          "label": "Census of Population 1961: County Antrim",
-          "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-antrim-county-report.pdf",
-          "note": "Changes 1951-61: Larne RD to Larne MB 1 Apr 1956; Belfast RD abolished 1 Apr 1958 (Newtownabbey UD; rest to Antrim, Larne and Lisburn RDs). Areas: Larne MB 2,521 ac 2 r 18 p; Newtownabbey UD 6,006 ac 1 r 12 p; Ballyduff DED (Antrim RD) 4,112 ac; Ballygomartin DED (Lisburn RD) 10,558 ac."
-        },
-        {
-          "label": "Census of Population 1961: County Armagh",
-          "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-armagh-county-report.pdf",
-          "note": "Changes 1951-61: Lurgan RD to Lurgan MB 1 Apr 1957. Lurgan MB 2,024 ac 2 r 4 p."
-        },
-        {
-          "label": "Census of Population 1961: County Down",
-          "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-down-county-report.pdf",
-          "note": "Changes 1951-61: North Down RD to Bangor MB 1 Apr 1956. Bangor MB 2,404 ac 2 r 9 p."
-        },
-        {
-          "label": "Census of Population 1966: General Report",
-          "url": "https://www.nisra.gov.uk/files/nisra/publications/1966-census-general-report.pdf",
-          "note": "North Down RD (population 477 in 1961) to Bangor MB 1 Apr 1962; Bangor MB 2,664 ac 2 r 37 p."
-        },
-        {
           "label": "Census of Population 1966: Preliminary Report",
           "note": "Changes in administrative areas, Co. Down (3): the name of Kilkeel Rural District was changed to South Down Rural District (4 Jul 1966)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Kilkeel RD renamed South Down RD on 4 Jul 1966, the date of this edition (Census 1966). Lurgan, Armagh UD, Armagh RD, Bangor, Larne, Newtownabbey, Antrim RD, Larne RD, Lisburn RD, Lurgan RD and North Down RD are not in this edition's file.",
@@ -16055,7 +16204,14 @@
         "partition"
       ],
       "labelProperty": "Name",
-      "date": "1921-05-03"
+      "date": "1921-05-03",
+      "references": [
+        {
+          "label": "OSNI Open Data — Largescale Boundaries — NI Outline",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-ni-outline",
+          "note": "Open Government Licence v3.0."
+        }
+      ]
     },
     {
       "id": "ireland-before-1921",
@@ -16518,10 +16674,6 @@
           "label": "Urban Districts Boundaries (Procedure) Order (Northern Ireland) 1936 (S.R. & O. 1936 No. 170)",
           "url": "https://www.legislation.gov.uk/nisro/1936/170",
           "note": "Made 9 Dec 1936 by the Ministry of Home Affairs under section 24 of the Local Government Act (Northern Ireland) 1934: the local inquiry and public notices required before a county council could make an order altering or defining the boundary of an urban county district. The Antrim County Council order extending Ballyclare is made under it (Belfast Gazette, issue 2305, 21 May 1965)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "sourceCredits": [
@@ -16559,10 +16711,6 @@
         {
           "label": "Census of Population 1966: Preliminary Report",
           "note": "Changes in administrative areas, Co. Antrim (3) (2 Jun 1964)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "sourceCredits": [
@@ -16610,10 +16758,6 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "sourceCredits": [
@@ -16661,10 +16805,6 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "No district line changed on this date; Lisburn RD's Ballygomartin and Malone DEDs were replaced by seven new DEDs and County Antrim's Ballygomartin and Dunmurry CEDs were altered (13 Sep 1963; Census 1966). Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
@@ -16717,10 +16857,6 @@
           "label": "Belfast Gazette issue 2147 (Donaghadee Urban District (provisional order))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2147/page/306",
           "note": "17 Aug 1962, page 306. Made 9 Aug 1962. Provisional order (confirmation act): National Assistance Act (Northern Ireland), 1948; places named: Donaghadee Urban District, Bangor Borough, Belfast, County Down; by Ministry of Finance; made 9 August 1962."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Part of Cookstown RD (population 184 in 1961) transferred to Cookstown UD (1 Apr 1963; Census 1966). Cookstown is not in this edition's file. Tyrone County Council made the Cookstown order on 10 Dec 1962 and the Ministry of Health and Local Government confirmed it on 28 Feb 1963, to take effect on 1 Apr 1963 (Belfast Gazette, issue 2179, 15 Mar 1963, p. 93). Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
@@ -16777,10 +16913,6 @@
           "label": "Belfast Gazette, issue 2125, 16 March 1962, p. 97",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2125/page/97",
           "note": "as a separate change only: Orders in Council under s.11 Boundary Survey (Ireland) Act 1854 confirming alterations in boundaries in Co. Antrim and Belfast County Borough, effective 1 Apr 1962 (reports and Ordnance plans lodged with the Clerk of the Crown and Peace); not drawn."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Bangor borough extended (1962 Act). 1966 Census: Bangor MB 2,664 acres 2 roods 37 perches. Also 1 Apr 1962 (Census 1966): Coleraine MB extended into Coleraine RD, and Antrim ceased to be a Towns Improvement Act town, its functions passing to Antrim RD. Coleraine's extension took effect from 1 Apr 1962, as the draft order (Mid-Ulster Mail, 25 Nov 1961, p. 3) and the Ministry (Belfast News-Letter, 26 Feb 1962, p. 7) gave it, though the Act confirming it received Royal Assent only on 20 Dec 1962 (Belfast Gazette, issue 2166, p. 493); the registrars' districts were altered separately from 1 Nov 1963. Coleraine, Lurgan, Armagh UD, Armagh RD, Keady, Bangor, Larne and Newtownabbey are not in this edition's file.",
@@ -16847,10 +16979,6 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County Borough of Belfast",
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "cloneOf": "admin-areas-1958-04-01",
@@ -16924,10 +17052,6 @@
           "note": "Area 18,052 acres including 2,237 acres of tidal water; the land 458 acres more than in 1951, all in Victoria Ward, from the reclamation of land from Belfast Lough. 1951: 15,357 acres of land and 1,223 acres of tidal water."
         },
         {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
-        },
-        {
           "label": "Belfast Gazette issue 1848 (Newtownabbey Urban District Bill: parliamentary notice)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1848/page/311",
           "note": "23 Nov 1956, pages 311-312. Notice of the bill forming Newtownabbey Urban District and abolishing Belfast Rural District, listing the whole and divided townlands (Ballybought and Ballyhenry divided with Antrim Rural District; Ballyhowne, Jordanstown and Monkstown with Larne Rural District)."
@@ -16968,10 +17092,6 @@
           "label": "Census of Population 1961: County Armagh",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-armagh-county-report.pdf",
           "note": "Changes 1951-61: Lurgan RD to Lurgan MB 1 Apr 1957. Lurgan MB 2,024 ac 2 r 4 p."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Lurgan borough extended into Lurgan RD by the Lurgan Borough (Extension) Order (Northern Ireland) 1956, in force 1 Apr 1957 (Census of Population 1961); certified copies of the Order's map are at PRONI (LA/52/8/JA/4; OS/31/2/2, 1:2,500). Lurgan, Armagh UD, Armagh RD, Keady, Bangor and Larne are not in this edition's file.",
@@ -17025,10 +17145,6 @@
           "label": "Census of Population 1961: County Antrim",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/1961-census-antrim-county-report.pdf",
           "note": "Changes 1951-61: Larne RD to Larne MB 1 Apr 1956; Belfast RD abolished 1 Apr 1958 (Newtownabbey UD; rest to Antrim, Larne and Lisburn RDs). Areas: Larne MB 2,521 ac 2 r 18 p; Newtownabbey UD 6,006 ac 1 r 12 p; Ballyduff DED (Antrim RD) 4,112 ac; Ballygomartin DED (Lisburn RD) 10,558 ac."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "sourceCredits": [
@@ -17085,10 +17201,6 @@
           "label": "Belfast Gazette issue 1763 (Lisburn Urban District (boundary alteration))",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1763/page/114",
           "note": "8 Apr 1955, page 114. In force: 1 Apr 1955. District boundary altered: REGISTRATION OF BIRTHS, DEATHS AND MARRIAGES REGISTRARS' DISTRICTS OF DUNMURRY, KNOCKNADONA AND LlSBURN; places named: Lisburn Urban District, Belfast, Clogher; in force 1 April 1955."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Part of Lisburn RD (population 1,206 in 1951) transferred to Lisburn UD (1 Apr 1955; Census 1961). Lisburn is not in this edition's file. Antrim County Council made the order on 27 Jul 1954 and the Ministry of Health and Local Government confirmed it with modifications on 3 Dec 1954; it took effect for the Representation of the People Acts from 16 Feb 1955, for the Election and Franchise Acts from 15 Feb 1955 and for all other purposes from 1 Apr 1955 (Belfast Gazette, issue 1746, 10 Dec 1954, pp. 317-318). Lurgan, Armagh UD, Armagh RD, Keady and Bangor are not in this edition's file.",
@@ -17132,10 +17244,6 @@
         {
           "label": "Census of Population 1961: General Report",
           "note": "Changes in administrative areas, Co. Down (i) (1 Aug 1954)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "sourceCredits": [
@@ -17181,10 +17289,6 @@
         {
           "label": "Census of Population of Northern Ireland 1951: Preliminary Report",
           "note": "Changes in administrative areas since 1937, Co. Down items (12)-(14): Newtownards MB and Bangor MB extended into Newtownards RD (1 Apr 1950)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Bangor borough extended (1950 Act). 1951 Census: Bangor MB 2,392 acres 1 rood 16 perches. Newtownards borough also extended into Newtownards RD the same day (1950 Act; Census 1951). Newtownards, Lurgan, Armagh UD, Armagh RD, Keady and Bangor are not in this edition's file.",
@@ -19277,10 +19381,6 @@
           "label": "Belfast Gazette, issue 2198, 12 July 1963, pp. 246-247",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2198/page/246",
           "note": "Bangor Borough (Ward Boundaries) Order (NI) 1963, sealed 28 Jun 1963: the five wards described by streets, the railway, Bryans Burn and Belfast Road."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Lisburn RD: Ballygomartin and Malone DEDs abolished and seven new DEDs created (Ardmore, Andersonstown, Ballygammon, Finaghy, Ladybrook, Suffolk, Upper Malone), 13 Sep 1963 (Census 1966). Bangor borough's five wards re-bounded (Bangor Borough (Ward Boundaries) Order (NI) 1963, 28 Jun 1963). Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Ballymena UD made a municipal borough (23 May 1939), Newtownards RD renamed North Down RD (1 Aug 1954) and Downpatrick RD renamed East Down RD (1 Jan 1962). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban, Omagh West Urban and Omagh North Urban; Kilkeel (from 1 Apr 1937): Kilkeel North, Kilkeel South and Kilkeel East; Donaghadee (from 1 Apr 1938): Donaghadee Urban (whether its DED was divided with the wards is not recorded); Lurgan (from 1 Apr 1938): Lurgan Rural, Lurgan Urban and Cornakinnegar; Londonderry County Borough (from 15 May 1938): Waterside, East, West, North and South; Newtownards (from 1 Apr 1939): Castle (Newtownards), Central, Scrabo, Glen and Victoria; Armagh (from 1 Apr 1945): Armagh South, Corporation East, Armagh East, Armagh North and Corporation West; Enniskillen (from 1 Apr 1945): Enniskillen South Urban, Enniskillen North Urban, Enniskillen East Urban, Enniskillen Rural and Drummee (Drummee, which adjoins the town and lost land to it in 1947, is left out from the first stage too); Holywood (from 1 Apr 1946): Holywood Rural and Holywood Urban; Carrickfergus (from 1 Apr 1946): Templecorran, Carrickfergus Urban, Eden, Carrickfergus Rural and Middle Division; Armagh (from 11 Jun 1946): Grange; Portadown (from 1 Apr 1947): Kernan, Portadown North, Portadown South West, Portadown South East, Portadown Rural and Carrowbrack; Cookstown (from 1 Apr 1947): Grange, Cookstown Urban and Lissan Lower; Larne (from 1 Apr 1948): Glynn (which Larne RD division gave up the Curran Point land is not recorded; Glynn adjoins the town there); Keady (from 1 Apr 1948): Keady Urban and Crossmore; Dungannon (from 1 Apr 1949): Dungannon West, Dungannon Central, Dungannon East, Bernagh, Bush, Newmills and Granville; Bangor (from 1 Apr 1950): Crawfordsburn, Princetown, Clifton, Ballyholme, Castle (Bangor), Dufferin and Groomsport; Newtownards (from 1 Apr 1950): Newtownards North and Newtownards South (which rural divisions gave up land is not recorded; Newtownards North and Newtownards South are the two that adjoin the borough); Lisburn (from 1 Apr 1955): Island Kelly, Lisnagarvy, Lisburn North, Lisburn South, Lisburn Central and Lissue; Belfast Rural District (from 1 Apr 1958): Ballygomartin, Ballysillan, Ballygolan, Whitehouse, Monkstown, Jordanstown, White Abbey, Carnmoney and Ballyduff; Belfast (from 1 Apr 1958): Duncairn and Victoria; Coleraine (from 1 Apr 1962): Ballylagan, Portstewart Rural, Bannbrook, Somerset, Coleraine Urban and Knockantern (which rural divisions gave up land is not recorded; these five adjoin the borough); Belfast (from 1 Apr 1962): Falls and St. Anne's; Lisburn RD (from 13 Sep 1963): Malone and Derryaghy.",
@@ -19381,10 +19481,6 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Coleraine's extension took effect from 1 Apr 1962, as the draft order (Mid-Ulster Mail, 25 Nov 1961, p. 3) and the Ministry (Belfast News-Letter, 26 Feb 1962, p. 7) gave it, though the Act confirming it received Royal Assent only on 20 Dec 1962 (Belfast Gazette, issue 2166, p. 493); the registrars' districts were altered separately from 1 Nov 1963. Bangor borough extended, with the Crawfordsburn and Groomsport DEDs reduced (1 Apr 1962). Drawn on the 22 Aug 1929 DED map (Paddy Matthews), every division as drawn there, with Ballymena UD made a municipal borough (23 May 1939), Newtownards RD renamed North Down RD (1 Aug 1954) and Downpatrick RD renamed East Down RD (1 Jan 1962). Not in this edition's file: Newry (from 22 Aug 1929): Newry North Urban and Newry South Urban; Larne (from 25 Nov 1930): Inver, Central, Town Parks, Gardenmore, Curran, Carncastle and Kilwaughter; Omagh (from 26 Jun 1935): Omagh South Urban, Omagh West Urban and Omagh North Urban; Kilkeel (from 1 Apr 1937): Kilkeel North, Kilkeel South and Kilkeel East; Donaghadee (from 1 Apr 1938): Donaghadee Urban (whether its DED was divided with the wards is not recorded); Lurgan (from 1 Apr 1938): Lurgan Rural, Lurgan Urban and Cornakinnegar; Londonderry County Borough (from 15 May 1938): Waterside, East, West, North and South; Newtownards (from 1 Apr 1939): Castle (Newtownards), Central, Scrabo, Glen and Victoria; Armagh (from 1 Apr 1945): Armagh South, Corporation East, Armagh East, Armagh North and Corporation West; Enniskillen (from 1 Apr 1945): Enniskillen South Urban, Enniskillen North Urban, Enniskillen East Urban, Enniskillen Rural and Drummee (Drummee, which adjoins the town and lost land to it in 1947, is left out from the first stage too); Holywood (from 1 Apr 1946): Holywood Rural and Holywood Urban; Carrickfergus (from 1 Apr 1946): Templecorran, Carrickfergus Urban, Eden, Carrickfergus Rural and Middle Division; Armagh (from 11 Jun 1946): Grange; Portadown (from 1 Apr 1947): Kernan, Portadown North, Portadown South West, Portadown South East, Portadown Rural and Carrowbrack; Cookstown (from 1 Apr 1947): Grange, Cookstown Urban and Lissan Lower; Larne (from 1 Apr 1948): Glynn (which Larne RD division gave up the Curran Point land is not recorded; Glynn adjoins the town there); Keady (from 1 Apr 1948): Keady Urban and Crossmore; Dungannon (from 1 Apr 1949): Dungannon West, Dungannon Central, Dungannon East, Bernagh, Bush, Newmills and Granville; Bangor (from 1 Apr 1950): Crawfordsburn, Princetown, Clifton, Ballyholme, Castle (Bangor), Dufferin and Groomsport; Newtownards (from 1 Apr 1950): Newtownards North and Newtownards South (which rural divisions gave up land is not recorded; Newtownards North and Newtownards South are the two that adjoin the borough); Lisburn (from 1 Apr 1955): Island Kelly, Lisnagarvy, Lisburn North, Lisburn South, Lisburn Central and Lissue; Belfast Rural District (from 1 Apr 1958): Ballygomartin, Ballysillan, Ballygolan, Whitehouse, Monkstown, Jordanstown, White Abbey, Carnmoney and Ballyduff; Belfast (from 1 Apr 1958): Duncairn and Victoria; Coleraine (from 1 Apr 1962): Ballylagan, Portstewart Rural, Bannbrook, Somerset, Coleraine Urban and Knockantern (which rural divisions gave up land is not recorded; these five adjoin the borough); Belfast (from 1 Apr 1962): Falls and St. Anne's.",
@@ -19578,10 +19674,6 @@
         {
           "label": "District Electoral Divisions 1 Apr 1930 (ded-1930-04-01)",
           "note": "The DED map every division in this file is drawn from (Paddy Matthews)."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "incomplete": true,
@@ -19724,10 +19816,6 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County of Down",
           "note": "Table 4 ward acreages of Bangor MB (Princetown 633, Ballyholme 564, Castle 601, Dufferin 474, Clifton 151 acres): the 1950 and 1956 additions went to Princetown, Ballyholme and Castle; Dufferin is unchanged since 1926."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "incomplete": true,
@@ -22381,10 +22469,6 @@
           "label": "Belfast Gazette, issue 2198, 12 July 1963, pp. 246-247",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2198/page/246",
           "note": "Bangor Borough (Ward Boundaries) Order (NI) 1963, sealed 28 Jun 1963: the five wards described by streets, the railway, Bryans Burn and Belfast Road."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "changeNote": "Lisburn RD: Ballygomartin and Malone DEDs abolished and seven new DEDs created (Ardmore, Andersonstown, Ballygammon, Finaghy, Ladybrook, Suffolk, Upper Malone), with Derryaghy altered (13 Sep 1963). Bangor borough's five wards re-bounded (Bangor Borough (Ward Boundaries) Order (NI) 1963, 28 Jun 1963). The county electoral divisions of the December 1923 schemes, drawn by joining the 22 Aug 1929 DEDs (Paddy Matthews). A division is in this edition's file only where all its DEDs are in the DED edition of this date; Newry is drawn, as Newry North Urban and Newry South Urban, between which part of a division was transferred on 22 Aug 1929, both lie within it. Not in this edition's file: Antrim: Aghalee, Ballygomartin, Carrickfergus, Glenarm, Island Magee, Larne, Lisburn and Whiteabbey; Armagh: Armagh, Breagh, Crossmore, Hockley, Keady, Kernan, Lurgan, Portadown and Tynan; Down: Bangor, Comber, Donaghadee, Holywood, Kilkeel and Newtownards; Fermanagh: Enniskillen Rural, Enniskillen Urban and Laragh; Londonderry: Coleraine, Letterloan and Portstewart; Tyrone: Castlecaulfield, Cookstown, Dungannon, Moy, Omagh Urban and Stewartstown. Also not in this edition's file: Crumlin (Ballyduff DED added to Crumlin county electoral division (S.R.&O. 1957 No. 222)) and Dunmurry (Dunmurry county electoral division re-formed by the County Antrim (Electoral Areas) Order 1963).",
@@ -22478,10 +22562,6 @@
           "label": "Ministry of Health and Local Government Provisional Order Confirmation (Bangor Borough Extension) Act (Northern Ireland) 1962 (1962 c. i)",
           "url": "https://www.thegazette.co.uk/Belfast/issue/2121/page/59",
           "note": "Royal Assent 13 Feb 1962 (Belfast Gazette issue 2121, p. 59); appointed day 1 Apr 1962."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ],
       "incomplete": true,
@@ -22681,10 +22761,6 @@
           "label": "Ministry of Health and Local Government Provisional Order Confirmation (Bangor Borough Extension) Act (Northern Ireland) 1956",
           "url": "https://www.thegazette.co.uk/Belfast/issue/1819/page/121",
           "note": "Royal Assent 1 May 1956 (Belfast Gazette issue 1819, p. 121); appointed day 1 Apr 1956."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ]
     },
@@ -22828,10 +22904,6 @@
         {
           "label": "Census of Population of Northern Ireland 1961: County of Down",
           "note": "Table 4 ward acreages of Bangor MB (Princetown 633, Ballyholme 564, Castle 601, Dufferin 474, Clifton 151 acres): the 1950 and 1956 additions went to Princetown, Ballyholme and Castle; Dufferin is unchanged since 1926."
-        },
-        {
-          "label": "Bangor Borough Council, Proposed Boundary Extension, Map No. 2 (1965) (PRONI VAL/8/283)",
-          "note": "Existing boundary shown as the inner edge of the dark green line."
         }
       ]
     },
@@ -24644,10 +24716,6 @@
         ]
       ],
       "references": [
-        {
-          "label": "Source notes",
-          "note": "Digitised by Phelim Birch"
-        },
         {
           "label": "OSNI County Series six-inch (1:10,560), County Antrim sheet 40, Edition 4 (revised 1921, partially revised 1930)",
           "note": "Shows the railway along the north shore of Larne harbour with mud and iron oxide ponds seaward of it, and the station and quay at Larne Harbour; Edition 3 (revised 1902-03) shows the same shore. The shoreline at the harbour and the outline of the quay are traced from this sheet with AI tools. Viewed in PRONI's Historical Maps Viewer (OSNI)."
@@ -30322,6 +30390,11 @@
           "label": "Baronies - National Statutory Boundaries - 2019 - Generalised 20m (Tailte Éireann)",
           "url": "https://data-osi.opendata.arcgis.com/datasets/osi::baronies-national-statutory-boundaries-2019-generalised-20m/about",
           "note": "Republic of Ireland baronies. Creative Commons Attribution 4.0."
+        },
+        {
+          "label": "OpenStreetMap contributors, via Townlands.ie (ODbL)",
+          "url": "https://www.townlands.ie/page/download/",
+          "note": "Townlands.ie's boundaries are drawn in OpenStreetMap, © OpenStreetMap contributors, Open Database Licence (ODbL): https://www.openstreetmap.org/copyright."
         }
       ],
       "variants": [
@@ -33184,8 +33257,108 @@
       ],
       "references": [
         {
-          "label": "DAERA Open Data Hub — Network Contribution datasets",
-          "url": "https://opendata-daerani.hub.arcgis.com/search?q=network%20contribution"
+          "label": "DAERA Open Data — Ballinderry Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/ballinderry-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Belfast Lough Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/belfast-lough-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Braid And Main Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/braid-and-main-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Burn Dennet And Foyle Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/burn-dennet-and-foyle-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Bush Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/bush-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Carlingford And Newry Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/carlingford-and-newry-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Derg And Mourne Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/derg-and-mourne-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Faughan Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/faughan-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Glens Rathlin Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/glens-rathlin-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Lagan Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/lagan-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Larne Lough Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/larne-lough-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Lough Melvin And Arney Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/lough-melvin-and-arney-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Lough Neagh Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/lough-neagh-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Lower Bann Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/lower-bann-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Lower Lough Erne Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/lower-lough-erne-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Moyola Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/moyola-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Owenkillew Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/owenkillew-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Quoile Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/quoile-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — River Blackwater Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/river-blackwater-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Roe Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/roe-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Six Mile Water Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/six-mile-water-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — South Down Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/south-down-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Strangford Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/strangford-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Strule Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/strule-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Upper Bann Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/upper-bann-network-contribution"
+        },
+        {
+          "label": "DAERA Open Data — Upper Lough Erne Network Contribution",
+          "url": "https://opendata-daerani.hub.arcgis.com/datasets/upper-lough-erne-network-contribution"
         }
       ],
       "sourceDownloads": [
@@ -35727,8 +35900,7 @@
       "slug": "cso-urban-areas-2022",
       "category": "settlements",
       "provider": [
-        "Tailte Éireann",
-        "CSO"
+        "Tailte Éireann"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/settlements/cso-urban-areas-2022.fgb"
@@ -35737,7 +35909,7 @@
         "color": "#7C4D7C",
         "weight": 2
       },
-      "labelProperty": "COUNTY",
+      "labelProperty": "URBAN_AREA_NAME",
       "keywords": [
         "settlements",
         "cso urban areas 2022"
@@ -49303,7 +49475,13 @@
         "river basin",
         "stonyford"
       ],
-      "date": 2014
+      "date": 2014,
+      "references": [
+        {
+          "label": "OSNI Open Data — River Basin LiDAR (2014 DTMs and DSMs)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-river-basin-lidar-2014-dtms-and-dsms"
+        }
+      ]
     },
     {
       "id": "bcni2018",
@@ -49350,6 +49528,58 @@
         }
       ],
       "date": "2016-09-06"
+    },
+    {
+      "id": "bcn-final-recommendations",
+      "name": "Boundary Commission for Northern Ireland, Final Recommendations (2018)",
+      "slug": "bcn-final-recommendations",
+      "category": "parliamentary",
+      "provider": [
+        "Boundary Commission for Northern Ireland"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/parliamentary/bcn-final-recommendations.fgb"
+      },
+      "style": {
+        "color": "#5B3B8B",
+        "weight": 2
+      },
+      "labelProperty": "PC_Name",
+      "date": 2018,
+      "description": "Boundary Commission for Northern Ireland — Final Recommendations for the abandoned 2018 Westminster redistribution.",
+      "keywords": [
+        "constituency",
+        "westminster",
+        "boundary commission",
+        "2018",
+        "unused"
+      ]
+    },
+    {
+      "id": "bcn-revised-proposals",
+      "name": "Boundary Commission for Northern Ireland, Revised Proposals (2018)",
+      "slug": "bcn-revised-proposals",
+      "category": "parliamentary",
+      "provider": [
+        "Boundary Commission for Northern Ireland"
+      ],
+      "files": {
+        "fgb": "https://data.civgraph.net/data/maps/parliamentary/bcn-revised-proposals.fgb"
+      },
+      "style": {
+        "color": "#7B5BA8",
+        "weight": 2
+      },
+      "labelProperty": "DIST_NAME",
+      "date": 2018,
+      "description": "Boundary Commission for Northern Ireland — Revised Proposals (January 2018) for the abandoned 2018 Westminster redistribution.",
+      "keywords": [
+        "constituency",
+        "westminster",
+        "boundary commission",
+        "2018",
+        "unused"
+      ]
     },
     {
       "id": "mid-ulster-council-district-electoral-areas2",

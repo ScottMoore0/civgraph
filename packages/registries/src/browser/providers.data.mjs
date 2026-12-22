@@ -281,6 +281,14 @@ export default {
    ]
   ],
   [
+   "vliz",
+   "Flanders Marine Institute (VLIZ)",
+   "VLIZ",
+   [
+    "Flanders Marine Institute"
+   ]
+  ],
+  [
    "ibc-ni-1967",
    "Interim Boundary Commission for Northern Ireland",
    "Interim Boundary Commission",
