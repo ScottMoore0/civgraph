@@ -890,6 +890,10 @@ export default {
    "#ff3300"
   ],
   [
+   "Unionist Unity",
+   "#6b7280"
+  ],
+  [
    "United Loyalist",
    "#6858bc"
   ],
@@ -1124,6 +1128,10 @@ export default {
   [
    "SDLP Farmer",
    "#2aa82c"
+  ],
+  [
+   "Unity Un.",
+   "#6b7280"
   ],
   [
    "A School Master",
@@ -1788,6 +1796,10 @@ export default {
   [
    "United Unionist Coalition, Farmer",
    "#888888"
+  ],
+  [
+   "Unity Col.",
+   "#6b7280"
   ],
   [
    "UU Company Director",
@@ -3071,6 +3083,10 @@ export default {
   [
    "unionist-party-of-northern-ireland",
    "#ffa07a"
+  ],
+  [
+   "unionist-unity",
+   "#6b7280"
   ],
   [
    "united-irish-league",
