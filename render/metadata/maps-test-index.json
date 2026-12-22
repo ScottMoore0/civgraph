@@ -82081,7 +82081,7 @@
       "provider": [
         "South Dublin County Council"
       ],
-      "date": "2026-07-08",
+      "date": "2026-12-20",
       "dateAdded": null,
       "dateEffective": null,
       "description": "Planning Register — open-data layer from data.gov.ie (CC BY 4.0). Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
@@ -82090,22 +82090,22 @@
       "renderer": "maplibre",
       "bounds": [
         [
-          53.209115,
-          -6.546245
+          53.2091149,
+          -6.5462455
         ],
         [
-          53.400052,
+          53.4000516,
           -6.191584
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "oda_map_00302_planning_register",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
       "tilesFallback": null,
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles"
+        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles"
       },
       "style": {
         "color": "#2980B9",
@@ -82131,7 +82131,7 @@
       },
       "promoteId": "OBJECTID",
       "idProperty": "OBJECTID",
-      "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register.fgb",
+      "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb",
       "sourceDatasetLayer": "oda-map-00302-planning-register",
       "numericProperties": [
         "OBJECTID"
@@ -82145,6 +82145,14 @@
         "Location",
         "applicantname"
       ],
+      "generatedFrom": {
+        "pipeline": "build-test-vector-batch",
+        "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb",
+        "bytes": 46916265,
+        "files": 44,
+        "pbfFiles": 43,
+        "maxTileBytes": 4444318
+      },
       "keywords": [
         "open-data",
         "CC-BY-4.0",
