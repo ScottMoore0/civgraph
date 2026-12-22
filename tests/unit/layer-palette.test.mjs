@@ -45,6 +45,7 @@ test('boundary and point maps take a load-order colour; rasters, terrain, statis
   assert.equal(takesLoadOrderColour({ ...boundary, censusOverlay: {} }, null, VECTOR), false);
   assert.equal(takesLoadOrderColour({ ...boundary, style: { fillColorExpression: ['get', 'c'] } }, null, VECTOR), false);
   assert.equal(takesLoadOrderColour({ ...boundary, colorScale: {} }, null, VECTOR), false);
+  for (const category of ['flood', 'Water Quality']) assert.equal(takesLoadOrderColour({ ...boundary, category }, null, VECTOR), true, category);
   for (const category of OWN_COLOUR_CATEGORIES) assert.equal(takesLoadOrderColour({ ...boundary, category }, null, VECTOR), false, category);
 });
 

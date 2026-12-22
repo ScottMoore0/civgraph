@@ -227,7 +227,7 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'records-again', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: "the ledgers, the elections' results texts, the catalogue, the maps index and the NI council year files written above" });
     add({ id: 'local-artefacts', cmd: 'npm', args: ['run', '-s', 'build:local-artefacts'], after: 'the final records build (sitemaps, Browse cache tokens, site figures, status, licence)' });
     // --apply takes one page. About states no figures since 18 Dec 2026 (Phelim Birch's text).
-    add({ id: 'stats-home', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/index.html', '--require', 'publicMaps,statistics,elections,people'], after: 'the site figures' });
+    add({ id: 'stats-home', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/index.html', '--require', 'publicMaps,statistics,elections,candidates'], after: 'the site figures' });
     add(sitemapStep('the final records build and every page stamped above'));
     add({ id: 'elections-app', cmd: 'npm', args: ['run', '-s', 'build:elections-app'], after: 'the final records build' });
     add(orderCheck

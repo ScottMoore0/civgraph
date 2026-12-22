@@ -1,7 +1,59 @@
 {
  "about": "Phelim Birch's map headings in his descriptions document (the Google Doc \"Civgraph Descriptions & Sources\") that the importer's own rules (map-description-match.mjs) cannot place, each resolved by hand to the one map it certainly names, with how. Read by scripts/ingest/idb-phelim/import-map-descriptions.mjs; a heading listed here is matched to this map only if the map is in the catalogue. Headings not listed stay unmatched and are reported. w59-catalogue, 18 Dec 2026, against the document as last edited 17 Dec 2026.",
- "status": "AWAITING PHELIM BIRCH'S CONFIRMATION (owner, 18 Dec 2026): these matches were made by hand, so their texts stay off the site until Phelim confirms them by email. While apply is false the importer leaves every heading listed here out and lists it as awaiting confirmation. To switch them on once he confirms: set apply to true, run the map-descriptions import again (intake run idb-phelim --step map-descriptions, or import-map-descriptions.mjs --docx <export> --write) and rebuild the catalogue.",
- "apply": false,
+ "status": "CONFIRMED BY PHELIM BIRCH (email of 21 Dec 2026, answer 6: \"Sheets 1-3 have no mistakes\"; sheets 4 and 5 answered). apply is true: the importer uses the list.",
+ "apply": true,
+ "rowTextsHeld": {
+  "why": "his document had \"(To be written by Scott)\" here until 21 Dec 2026: whose text this is, and its credit, wait for the owner",
+  "rows": [
+   "ITL Regions",
+   "Travel To Work Areas",
+   "Settlement Development Limits",
+   "Highlands Without Settlements",
+   "Government Land & Property Register",
+   "Neighbourhood Renewal Areas",
+   "Scheduled Historic Monument Areas",
+   "Water Bodies",
+   "Drinking Water Protected Areas",
+   "Water Framework Directive Status",
+   "Agricultural Critical Risk Areas",
+   "River Basins",
+   "Urban Place Names",
+   "Street Names",
+   "Controlled Pedestrian Crossings",
+   "Border Crossings",
+   "Potholes",
+   "Surface Defects",
+   "Historical Land Use",
+   "Livestock",
+   "Airborne Survey Flight Lines",
+   "3D Scans",
+   "Tellus Regional Airborne Geophysical Survey",
+   "Water Pollution Risk",
+   "Orthophotography Coverage"
+  ]
+ },
+ "rows": [
+  {
+   "row": "Religious Upbringing",
+   "id": "census-statistics-religious-community-background",
+   "how": "the topic he names for every heading of the row in sheet 5 (21 Dec 2026)"
+  },
+  {
+   "row": "Ownership and Renting",
+   "id": "census-statistics-ownership",
+   "how": "the topic he names for every heading of the row in sheet 5 (21 Dec 2026)"
+  },
+  {
+   "row": "Qualifications and Apprenticeships",
+   "id": "census-statistics-highest-qualification",
+   "how": "the topic he names for every heading of the row in sheet 5 (21 Dec 2026)"
+  },
+  {
+   "row": "Methods of Travel to Work",
+   "id": "census-statistics-travel-method",
+   "how": "the topic he names for every heading of the row in sheet 5 (21 Dec 2026)"
+  }
+ ],
  "matches": [
   {
    "row": "1:1,000,000 Northern Ireland",
@@ -22,28 +74,28 @@
    "how": "the name \"OSNI Historical Six-Inch Maps — Edition 2 (1838–1862)\" (six inches to the mile is 1:10,560)"
   },
   {
-   "row": "3D Scans (LiDAR)",
+   "row": "3D Scans",
    "heading": "A26",
    "id": "ni-lidar-a26-pointcloud",
-   "how": "the only map of the row whose label or name carries every word of his heading"
+   "how": "the only map of the row whose label or name carries every word of his heading; his document calls the row and heading this since 21 Dec 2026 (before: 3D Scans (LiDAR), A26)"
   },
   {
-   "row": "3D Scans (LiDAR)",
+   "row": "3D Scans",
    "heading": "Newry City Centre",
    "id": "ni-lidar-newry-pointcloud",
-   "how": "the only map of the row whose label or name carries every word of his heading"
+   "how": "the only map of the row whose label or name carries every word of his heading; his document calls the row and heading this since 21 Dec 2026 (before: 3D Scans (LiDAR), Newry City Centre)"
   },
   {
-   "row": "3D Scans (LiDAR)",
+   "row": "3D Scans",
    "heading": "Northern Coast (Mar 2022)",
    "id": "ni-lidar-march2022-northcoast-pointcloud",
-   "how": "the label \"North Coast, Mar 2022\""
+   "how": "the label \"North Coast, Mar 2022\"; his document calls the row and heading this since 21 Dec 2026 (before: 3D Scans (LiDAR), Northern Coast (Mar 2022))"
   },
   {
-   "row": "3D Scans (LiDAR)",
+   "row": "3D Scans",
    "heading": "Northern Coast (Sep 2022)",
    "id": "ni-lidar-sept2022-northcoast-pointcloud",
-   "how": "the label \"North Coast, Sep 2022\""
+   "how": "the label \"North Coast, Sep 2022\"; his document calls the row and heading this since 21 Dec 2026 (before: 3D Scans (LiDAR), Northern Coast (Sep 2022))"
   },
   {
    "row": "3D Terrain",
@@ -290,12 +342,6 @@
    "heading": "Core Residential Opportunity Sites (2022-2028)",
    "id": "oda-map-00792-town-core-residential-opportunity-sites-roscommon-cdp-2022-2028",
    "how": "the only map of the row whose label or name carries every word of his heading"
-  },
-  {
-   "row": "County Development Plans (Roscommon)",
-   "heading": "Scenic Views (2022-2028)",
-   "id": "oda-map-00735-scenic-views-roscommon-cdp-2022-2028",
-   "how": "his heading is the map's label; the heading appears twice in his document"
   },
   {
    "row": "County Development Plans (Roscommon)",
@@ -712,18 +758,6 @@
    "how": "his heading is the map's label or name, up to letter case, dashes, \"&\"/\"and\", a council's short name (DLR, DCC, NI, ROI) and a provider in brackets"
   },
   {
-   "row": "ITL Regions",
-   "heading": "ITL 3 2021",
-   "id": "itl-3-2021-2025",
-   "how": "the only ITL 3 map, 2021-2025, which his \"ITL 3 2025\" heading also names"
-  },
-  {
-   "row": "ITL Regions",
-   "heading": "ITL 3 2025 (current)",
-   "id": "itl-3-2021-2025",
-   "how": "the only ITL 3 map, 2021-2025, which his \"ITL 3 2021\" heading also names"
-  },
-  {
    "row": "Land Cover",
    "heading": "CORINE Land Cover 2018",
    "id": "corine-land-cover-2018",
@@ -920,54 +954,6 @@
    "heading": "Census 2021 Super Data Zones",
    "id": "sdz-2021",
    "how": "the only map of the row whose label or name carries every word of his heading"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 1999 Level 2",
-   "id": "nuts-2-2003-2013",
-   "how": "the label lists 1999 (his 1999 level 2 areas are the 2003-13 areas, cef7252e5f); this map, which his 2003-13 heading also names"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 1999 Level 3",
-   "id": "nuts-3-2003-2013",
-   "how": "the label lists 1999 (his 1999 level 3 areas are the 2003-13 areas, cef7252e5f); this map, which his 2003-13 heading also names"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2003-13 Level 2",
-   "id": "nuts-2-2003-2013",
-   "how": "the map of NUTS level 2 for the years 2003-13 (its label lists those years)"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2003-13 Level 3",
-   "id": "nuts-3-2003-2013",
-   "how": "the map of NUTS level 3 for the years 2003-13 (its label lists those years)"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2016-21 Level 2",
-   "id": "nuts-2-2016-2021",
-   "how": "the map of NUTS level 2 for the years 2016-21 (its label lists those years)"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2016-21 Level 3",
-   "id": "nuts-3-2016-2021",
-   "how": "the map of NUTS level 3 for the years 2016-21 (its label lists those years)"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2024-27 Level 2 (current)",
-   "id": "nuts-2-2016-2021",
-   "how": "his 2024-27 level 2 areas are the 2016-21 areas, so they were not added twice (cef7252e5f); this map, which his 2016-21 heading also names"
-  },
-  {
-   "row": "NUTS Regions",
-   "heading": "NUTS 2024-27 Level 3 (current)",
-   "id": "nuts-3-2016-2021",
-   "how": "his 2024-27 level 3 areas are the 2016-21 areas, so they were not added twice (cef7252e5f); this map, which his 2016-21 heading also names"
   },
   {
    "row": "OSNI Mapping Products",
@@ -1186,10 +1172,10 @@
    "how": "the only map of the row whose label or name carries every word of his heading"
   },
   {
-   "row": "River Basins & Catchments",
-   "heading": "Catchment Boundaries",
+   "row": "River Basins",
+   "heading": "Republic of Ireland",
    "id": "opw-fsu-catchments-gauged",
-   "how": "the only map of the row whose label or name carries every word of his heading"
+   "how": "the only map of the row whose label or name carries every word of his heading; his document calls the row and heading this since 21 Dec 2026 (before: River Basins & Catchments, Catchment Boundaries)"
   },
   {
    "row": "River Water Quality Monitoring 1990 to 2018",
@@ -1325,9 +1311,9 @@
   },
   {
    "row": "Road Traffic Collisions",
-   "heading": "2011-2013 (Republic of Ireland)",
+   "heading": "Rates 2011-2013 (Republic of Ireland)",
    "id": "tii-collision-rates-2011-2013",
-   "how": "the label \"2011–2013 (TII collision rates)\""
+   "how": "the label \"2011–2013 (TII collision rates)\"; his document calls the heading this since 21 Dec 2026 (before: 2011-2013 (Republic of Ireland))"
   },
   {
    "row": "Road Traffic Collisions",
@@ -1760,6 +1746,338 @@
    "heading": "WiFi4EU (Dún Laoghaire-Rathdown)",
    "id": "dlr-wifi4eu-access-points",
    "how": "the only map of the row whose label or name carries every word of his heading"
+  },
+  {
+   "row": "Polities",
+   "heading": "Ireland (before 1921)",
+   "id": "ireland-before-1921",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Local Electoral Areas",
+   "heading": "2008",
+   "id": "roi-lea-2008",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Government Land & Property Register",
+   "heading": "Apr 2023",
+   "id": "glpr-2023-04",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Government Land & Property Register",
+   "heading": "Mar 2022",
+   "id": "glpr-2021-09",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Government Land & Property Register",
+   "heading": "Aug 2021",
+   "id": "glpr-2021-08",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Government Land & Property Register",
+   "heading": "Mar 2021",
+   "id": "glpr-2021-03",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Government Land & Property Register",
+   "heading": "Jan 2020",
+   "id": "glpr-2020-03",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "West Fermanagh Scarplands SAC",
+   "id": "west-fermanagh-scarplands-sac-habitat",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Vegetation Areas",
+   "id": "tailte-vegetation-areas",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Hedgerows & Wildlife Corridors (Roscommon)",
+   "heading": "Hedgerows",
+   "id": "oda-map-00589-hedgerows",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Hedgerows & Wildlife Corridors (Roscommon)",
+   "heading": "Wildlife Corridors",
+   "id": "oda-map-00859-wildlife-corridors",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Landscape Character Areas",
+   "heading": "Roscommon",
+   "id": "oda-map-00613-landscape-character-areas-roscommon-cdp-2022-2028",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Landscape Character Areas",
+   "heading": "Northern Ireland",
+   "id": "designated-lca",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Landscape Character Types",
+   "heading": "Roscommon",
+   "id": "oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Landscape Character Types",
+   "heading": "Monaghan",
+   "id": "landscape-character-types",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Minerals & Mining",
+   "heading": "Mineral Resources",
+   "id": "gsni-mineral-resources",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Minerals & Mining",
+   "heading": "Mineral Prospecting Licences",
+   "id": "ni-mineral-prospecting-licences",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Minerals & Mining",
+   "heading": "Mining Leases",
+   "id": "ni-mining-leases",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Hills & Highlands",
+   "heading": "Highlands Above 199m",
+   "id": "highlands-above-199m",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Hills & Highlands",
+   "heading": "Uninhabited Highlands",
+   "id": "uninhabited-highlands",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "River Basins",
+   "heading": "Districts",
+   "id": "river-basin-districts",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026); his document calls the row and heading this since 21 Dec 2026 (before: River Basins & Catchments, River Basin Districts)"
+  },
+  {
+   "row": "River Basins",
+   "heading": "Northern Ireland",
+   "id": "river-basins",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026); his document calls the row and heading this since 21 Dec 2026 (before: River Basins & Catchments, River Basins)"
+  },
+  {
+   "row": "River Basins",
+   "heading": "River and Coastal Basins",
+   "id": "major-river-basins",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026); his document calls the row and heading this since 21 Dec 2026 (before: River Basins & Catchments, Major River and Coastal Basins)"
+  },
+  {
+   "row": "Theoretical Flood Extents",
+   "heading": "Settlement Flood Zones (Roscommon)",
+   "id": "oda-map-00741-settlement-flood-zones-roscommon-cdp-2022-2028",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Polling Stations (Republic of Ireland)",
+   "heading": "Fingal (2011 and 2016 general elections)",
+   "id": "fingal-polling-station-data",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Average Wind Speeds (2014-2020)",
+   "id": "oda-map-00394-average-wind-speeds-roscommon-cdp-2014-2020-expired",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Airports",
+   "heading": "Airfield Area",
+   "id": "tailte-airfield-area",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Museums, Archives, Galleries & Arts",
+   "heading": "Tourism Attractions (Roscommon)",
+   "id": "oda-map-00791-tourism-attractions-roscommon",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Parks & Open Spaces",
+   "heading": "Parks and Open Spaces (Dublin City)",
+   "id": "dcc-parks-and-open-spaces",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Allotments & Community Gardens",
+   "heading": "Allotments & Community Gardens (Dublin City)",
+   "id": "dcc-allotments-and-community-gardens",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Enterprise Centres & Markets",
+   "heading": "Enterprise Centres (Dublin City)",
+   "id": "dcc-enterprise-centres",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "River Water Quality Monitoring 1990 to 2018",
+   "heading": "Monthly River Quality (South Dublin)",
+   "id": "sdcc-monthly-river-quality-data-sdcc1",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Stream Sediments & Water Geochemistry",
+   "heading": "Stream Waters",
+   "id": "gsni-tellus-stream-waters-icp",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Electromagnetic Survey",
+   "heading": "3 kHz Apparent Conductivity",
+   "id": "tellus-em-3khz",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "Electromagnetic Survey",
+   "heading": "14 kHz Apparent Conductivity",
+   "id": "tellus-em-14khz",
+   "how": "on the site already from this heading, matched by the map's name before the map or its row was renamed or moved (w60, 20 Dec 2026)"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Scenic Views (2022-2028)",
+   "nth": 1,
+   "id": "oda-map-00735-scenic-views-roscommon-cdp-2022-2028",
+   "how": "the source \"Scenic Views - Roscommon CDP 2022-2028\"; both maps stay (his answer 6, 21 Dec 2026)"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Scenic Views (2022-2028)",
+   "nth": 2,
+   "id": "oda-map-00736-scenic-views-extents-roscommon-cdp-2022-2028",
+   "how": "the text \"Extents of scenic views\" and the source \"Scenic Views Extents - Roscommon CDP 2022-2028\"; both maps stay (his answer 6, 21 Dec 2026)"
+  },
+  {
+   "row": "Settlement Development Limits",
+   "heading": "2015",
+   "id": "settlements-2015",
+   "how": "\"Settlements (NI), 2015\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "Settlement Development Limits",
+   "heading": "2005",
+   "id": "settlements-2005",
+   "how": "\"Settlements (NI), 2005\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "Habitat Networks",
+   "heading": "Peatlands",
+   "id": "ni-priority-habitats-peatland",
+   "how": "\"Priority Habitats — Peatland\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "Roads",
+   "heading": "Major Roads (Northern Ireland)",
+   "id": "osni-open-data-50k-transport-text-labelling",
+   "how": "\"Road Names (OSNI 1:50,000)\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "Geology",
+   "heading": "Bedrock Divisions",
+   "id": "gsni-bedrock-geology-lines-250k",
+   "how": "\"Bedrock Geology 1:250,000 (Lines)\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "Boreholes & Cores",
+   "heading": "Bedrock Boreholes",
+   "id": "gsi-bedrock-boreholes-50k",
+   "how": "\"Bedrock Boreholes 1:100,000 (unverified) and Bedrock Boreholes 1:50,000 (these two are versions of the same map)\" (his answer, sheet 5, 21 Dec 2026): the text is on the row's one map, the other is its version"
+  },
+  {
+   "row": "1:1,000,000 Northern Ireland",
+   "heading": "Transport, Cities & Towns",
+   "id": "osni-1m-infrastructure",
+   "how": "\"Infrastructure\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "1:1,000,000 Northern Ireland",
+   "heading": "Mountains, Cities & Towns",
+   "id": "osni-1m-locations",
+   "how": "\"Locations\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "1:1,000,000 Northern Ireland",
+   "heading": "Mountains & Rivers",
+   "id": "osni-1m-natural-environment",
+   "how": "\"Natural Environment\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "OSNI Mapping Products",
+   "heading": "Base Map (Northern Ireland)",
+   "id": "osni-mid-scale-raster",
+   "how": "\"Mid-Scale Raster — 1:10,000\" (his answer, sheet 5, 21 Dec 2026)"
+  },
+  {
+   "row": "County Development Plans (Roscommon)",
+   "heading": "Wind Development Areas (2014-2020)",
+   "id": "oda-map-00860-wind-energy-development-potential-roscommon-cdp-2014-2020-expire",
+   "how": "the map's label, and the source \"Wind Energy Development Potential - Roscommon CDP 2014-2020\"; sheet 5 named the 2022–2028 windfarm map, which has its own heading and text"
+  },
+  {
+   "row": "Birthplace",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-born-in-ni-lgd",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Birthplace",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-born-in-ni-ward",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Birthplace",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-born-in-ni-settlement",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Religion",
+   "heading": "Census 2021 (Local Government Districts)",
+   "id": "data-2021-religion-catholic-lgd",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Religion",
+   "heading": "Census 2021 (Wards)",
+   "id": "data-2021-religion-catholic-ward",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Religion",
+   "heading": "Census 2021 (Settlements)",
+   "id": "data-2021-religion-catholic-settlement",
+   "how": "the pair of sheet 3, confirmed (21 Dec 2026)"
+  },
+  {
+   "row": "Listed Buildings",
+   "heading": "",
+   "id": "ni-listed-buildings",
+   "how": "on the site already: the sources under his row, whose one map this is; the map has since joined Heritage Sites & Landmarks (w60, 20 Dec 2026)"
   }
  ]
 }

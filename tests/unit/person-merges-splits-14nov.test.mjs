@@ -37,9 +37,9 @@ test('PMS14-01 Warrenpoint East Ward 1964: Samuel Tate, the outgoing member, sto
   assert.equal(candidacies(139078), 4);
 });
 
-test('PMS14-02 James Reynolds of Esker is one man 1942-79; the Trean man of 1945 stays apart, Clann na Talmhan', () => {
+test('PMS14-02 James Reynolds of Esker is one man 1934-79; the Trean man of 1945 stays apart, Clann na Talmhan', () => {
   assert.equal(holder('ie:12319'), 131674);
-  assert.equal(candidacies(131674), 6);
+  assert.equal(candidacies(131674), 9); // with 1934, 1955 and 1960 (w60-roi-locals)
   assert.ok(!byId.has(138445));
   assert.equal(redirect.get(138445), 131674);
   assert.ok(byId.has(156570), 'the Trean James Reynolds keeps his own id');
@@ -110,7 +110,7 @@ test('PMS14-07 Patrick Collins of Menlough: the Ballinasloe councillor (ie:3410)
   assert.match(crosswalk, /^ie:3410,ei:2289,Patrick Collins,/m);
   assert.equal(holder('ei:2289'), 110326);
   assert.equal(holder('ie:3410'), 110326);
-  assert.equal(candidacies(110326), 6);
+  assert.equal(candidacies(110326), 8); // with 1955 (w60-roi-locals) and 1960 (w61-facts)
   assert.ok(!byId.has(132498));
   assert.match(mergeLog, /^IE-EI-CROSSWALK,110326,132498,/m);
 });

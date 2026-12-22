@@ -38,6 +38,7 @@
  *   node scripts/build/elections-app/census-context.mjs                 fetch from the data host, write
  *   node scripts/build/elections-app/census-context.mjs --from <dir>    read a local copy laid out as data/census/
  */
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -291,10 +292,12 @@ function byArea(figures, areaOf, layer) {
 /** The indicators, in display order (labels and definitions: site/apps/elections/lib/census-context.js). */
 export const INDICATOR_IDS = Object.freeze(['residents', 'age65', 'owner', 'social', 'nocar', 'level4', 'unemployed']);
 
+/** Census day in Northern Ireland (data/registries/census-dates.json). @param {number} year */
+const censusDay = (year) => /** @type {string} */ (loadRegistry('census-dates').censuses.find((c) => c.jurisdiction === 'ni' && c.date.startsWith(`${year}-`))?.date);
 const CENSUS = {
-  2001: { date: '2001-04-29', source: 'NISRA Census 2001 Key Statistics' },
-  2011: { date: '2011-03-27', source: 'NISRA Census 2011 Key Statistics' },
-  2021: { date: '2021-03-21', source: 'NISRA Census 2021 flexible table builder' },
+  2001: { date: censusDay(2001), source: 'NISRA Census 2001 Key Statistics' },
+  2011: { date: censusDay(2011), source: 'NISRA Census 2011 Key Statistics' },
+  2021: { date: censusDay(2021), source: 'NISRA Census 2021 flexible table builder' },
 };
 
 async function main() {

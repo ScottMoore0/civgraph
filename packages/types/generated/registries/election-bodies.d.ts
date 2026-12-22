@@ -28,8 +28,10 @@ export interface ElectionBodiesRegistry {
     }[];
     /** Elections listed under a second body besides the one they are filed under (the record stays one): shown on that body's catalogue shelf and its Elections app page. */
     alsoListed?: {
-      /** The election's key (<body>__<date>). */
+      /** The election's key (<body>__<date>), or a year of council rounds the catalogue lists as one entry (ireland-local__1920, packages/map/src/ni-local-groups.mjs). */
       election: string;
+      /** The body the entry is filed under, where its key does not begin with it: a year of council rounds before partition is under irish-local-elections. */
+      filedUnder?: Slug;
       /** The body it is also listed under: a body on a catalogue shelf, not its own. */
       body: Slug;
       /** Its title on that body's catalogue shelf, where its own does not fit there (the 1918 election without its First Dáil marker on Westminster's). */

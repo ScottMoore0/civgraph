@@ -26,7 +26,7 @@
       "when": {
         "view": "pane-core"
       },
-      "summary": "The catalogue pane without its contest index and election texts (the first load of /maps/)"
+      "summary": "The catalogue pane without its contest index, election texts and maps' notes (the first load of /maps/)"
     },
     {
       "name": "contests",
@@ -34,6 +34,13 @@
         "view": "contests"
       },
       "summary": "What the catalogue pane reads after its first load: the contest index (each constituency name and the elections it was contested in) and the results texts of elections, by key"
+    },
+    {
+      "name": "map-notes",
+      "when": {
+        "view": "map-notes"
+      },
+      "summary": "The notes of the catalogue pane's maps, by map id: what changed since the edition before"
     },
     {
       "name": "map-about",
@@ -101,6 +108,9 @@
       "$ref": "#/$defs/contests"
     },
     {
+      "$ref": "#/$defs/map-notes"
+    },
+    {
       "$ref": "#/$defs/map-about"
     },
     {
@@ -150,7 +160,7 @@
       ]
     },
     "pane-core": {
-      "description": "The catalogue pane without its contest index and election texts (the first load of /maps/)",
+      "description": "The catalogue pane without its contest index, election texts and maps' notes (the first load of /maps/)",
       "type": "object",
       "properties": {
         "schemaVersion": {
@@ -198,6 +208,25 @@
       "required": [
         "schemaVersion",
         "contestIndex"
+      ]
+    },
+    "map-notes": {
+      "description": "The notes of the catalogue pane's maps, by map id: what changed since the edition before",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "notes"
       ]
     },
     "map-about": {

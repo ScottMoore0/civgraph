@@ -145,7 +145,9 @@ test('a bare Labour in a Northern Ireland contest is read by place and date', ()
   // Belfast 1920: the NAUL's nominees, printed apart from the Belfast Labour Party.
   assert.equal(readAs('belfast-county-borough-council', '1920-01-15', { party: 'Labour', printed: 'N.A.U.L.' }), 'National Amalgamated Union of Labour');
   // From 1924: the NILP, unless the paper printed Irish Labour or the context shows it.
-  assert.equal(readAs('strabane-urban-district-council', '1946', { party: 'Labour', printed: 'Lab' }), 'NI Labour');
+  assert.equal(readAs('ballymena-borough-council', '1946', { party: 'Labour', printed: 'Lab' }), 'NI Labour');
+  // Strabane, 1929 to 1967: no source read names a party (owner, 22 Dec 2026).
+  assert.equal(readAs('strabane-urban-district-council', '1946', { party: 'Labour', printed: 'Lab' }), 'Local Labour');
   assert.equal(readAs('portadown-borough-council', '1967-05-17', { party: 'Labour', printed: 'L' }), 'NI Labour');
   assert.equal(readAs('armagh-urban-district-council', '1946-09-18', { party: 'Labour', printed: 'do.' }), 'NI Labour');
   assert.equal(readAs('armagh-county-council', '1949-06-02', { party: 'Labour', printed: 'Irish Labour' }), 'Irish Labour');

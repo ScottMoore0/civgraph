@@ -65,7 +65,7 @@ export function toolbarHtml(c) {
   return `<div class="cn-toolbar" id="cn-filterbox" data-cn-toolbar="elections" role="region" aria-label="Filters"${c.filtersOpen ? '' : ' hidden'}>
     <div class="cn-filters">
       <div class="cn-frow">
-        <span class="cn-fgroup" role="group" aria-label="Kind"><span class="cn-label">Kind</span>${chip('ekind', 'general', 'General elections')}${chip('ekind', 'by-election', 'By-elections')}${chip('ekind', '', 'All')}</span>
+        <span class="cn-fgroup" role="group" aria-label="Kind"><span class="cn-label">Kind</span>${chip('ekind', 'general', 'General elections')}${chip('ekind', 'by-election', 'Bye-elections')}${chip('ekind', '', 'All')}</span>
         <span class="cn-fgroup" role="group" aria-label="Where">${whereChips('escope', 'electionFilter', chip)}</span>
       </div>
       ${sliderHtml('elections', c.electionBins, i, j, c.yearState('elections'))}
@@ -90,7 +90,7 @@ export function resultsHtml(c) {
   // The default list (general elections, no search or filter) has Phelim Birch's line, "(no.)
   // elections (including referendums)", and his notes under it; any other keeps its own count.
   const plain = c.efilters.ekind === 'general' && !c.query && !c.activeFilterCount('elections');
-  const summary = c.person ? '' : plain ? `<p class="cn-summary" role="status">${siteNumber(list.length)} elections (including referendums)${showBy}</p>${sectionNotesHtml('elections')}` : `<p class="cn-summary" role="status">${plural(list.length, c.efilters.ekind === 'general' ? 'general election' : c.efilters.ekind === 'by-election' ? 'by-election' : 'election')}${c.query ? ` match “${esc(c.query)}”` : ''}${c.activeFilterCount('elections') ? ', filtered' : ''}. Open one to draw it on the map with its results.${showBy}</p>`;
+  const summary = c.person ? '' : plain ? `<p class="cn-summary" role="status">${siteNumber(list.length)} elections (including referendums)${showBy}</p>${sectionNotesHtml('elections')}` : `<p class="cn-summary" role="status">${plural(list.length, c.efilters.ekind === 'general' ? 'general election' : c.efilters.ekind === 'by-election' ? 'bye-election' : 'election')}${c.query ? ` match “${esc(c.query)}”` : ''}${c.activeFilterCount('elections') ? ', filtered' : ''}. Open one to draw it on the map with its results.${showBy}</p>`;
   const shelves = shelvesOf(list);
   const body = shelves.map(({ g, es }) => shelfHtml(c, g, es, shelves.length === 1)).join('');
   // A search that names a body or a year ("Dáil 2020") wants the election: parties and people
@@ -143,7 +143,7 @@ function personBannerHtml(c) {
   const who = `<strong>${esc(p.name)}</strong>`;
   const page = `<a href="${esc(PeopleSearch.url(p.row))}" data-cn-open-page="candidate:${esc(PeopleSearch.slug(p.row))}">Their page</a>`;
   const stood = plural(shown.length, c.efilters.ekind === 'general' ? 'general election' : 'election');
-  const hiddenCount = plural(hidden, hiddenBy === hidden ? 'by-election' : 'election');
+  const hiddenCount = plural(hidden, hiddenBy === hidden ? 'bye-election' : 'election');
   const summary = hidden
     ? `<span data-i18n-phrase>${who} stood in ${stood} here and won ${won} (${hiddenCount} hidden by the filters).
     ${page}</span>`
@@ -192,10 +192,8 @@ export function rowHtml(c, e) {
   const note = c.electionHits?.get(e.key);
   const stood = c.person?.contests.get(e.key);
   const meta = [
-    `<span class="cn-badge">${esc(bodyShort(e))}</span>`,
     seatsText(e) && `<span>${esc(seatsText(e))}</span>`,
-    // A recall petition is listed with the by-elections (its kind) but is not one: its title says what it is.
-    e.kind === 'by-election' && !e.contestType && '<span class="cn-badge">By-election</span>',
+    // No tags for the body or the kind: the shelf and the title say both (Phelim Birch, 20 Nov 2026).
     e.mapless && '<span class="cn-badge" title="No map of these constituencies yet: opens the results">Results only</span>',
     note && `<span>${esc(note)}</span>`,
     stood && `<span class="cn-person-note">${esc([stood.place, stood.party].filter(Boolean).join(' · '))}${stood.place || stood.party ? ' · ' : ''}<strong>${stood.won ? 'Elected' : 'Not elected'}</strong></span>`,

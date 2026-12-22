@@ -196,6 +196,7 @@ export default {
   },
   "electionShelves": {
    "dail": "#169b62",
+   "seanad": "#c0504d",
    "westminster": "#2f5da8",
    "ni-devolved": "#c84b8f",
    "ni-local": "#e07b2a",

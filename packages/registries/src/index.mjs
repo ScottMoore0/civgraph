@@ -20,6 +20,7 @@
  * | colours  | data/registries/colours.json                    | packages/registries/src/colours.mjs    |
  * | languages | data/registries/languages.json                 | packages/registries/src/languages.mjs  |
  * | catalogue-kinds | data/registries/catalogue-kinds.json     | packages/registries/src/catalogue-kinds.mjs |
+ * | census-dates    | data/registries/census-dates.json        | packages/registries/src/census-dates.mjs    |
  * | source-kinds | data/registries/source-kinds.json           | packages/registries/src/source-kinds.mjs |
  * | jurisdictions | data/registries/jurisdictions.json         | packages/registries/src/jurisdictions.mjs |
  * | providers | data/registries/providers.json                 | packages/registries/src/providers.mjs  |
@@ -45,6 +46,7 @@ import { checkColours } from './colours.mjs';
 import { checkLanguages } from './languages.mjs';
 import { checkProviders } from './providers.mjs';
 import { checkCatalogueKinds } from './catalogue-kinds.mjs';
+import { checkCensusDates } from './census-dates.mjs';
 import { checkSourceKinds } from './source-kinds.mjs';
 import { checkJurisdictions } from './jurisdictions.mjs';
 import { checkLegislatureTerms } from './legislature-terms.mjs';
@@ -64,6 +66,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** @typedef {import('@civgraph/types').ColoursRegistry} ColoursRegistry */
 /** @typedef {import('@civgraph/types').LanguagesRegistry} LanguagesRegistry */
 /** @typedef {import('@civgraph/types').CatalogueKindsRegistry} CatalogueKindsRegistry */
+/** @typedef {import('@civgraph/types').CensusDatesRegistry} CensusDatesRegistry */
 /** @typedef {import('@civgraph/types').LegislatureTermsRegistry} LegislatureTermsRegistry */
 /** @typedef {import('@civgraph/types').SourceKindsRegistry} SourceKindsRegistry */
 /** @typedef {import('@civgraph/types').JurisdictionsRegistry} JurisdictionsRegistry */
@@ -85,6 +88,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
  *   colours: ColoursRegistry,
  *   languages: LanguagesRegistry,
  *   'catalogue-kinds': CatalogueKindsRegistry,
+ *   'census-dates': CensusDatesRegistry,
  *   'source-kinds': SourceKindsRegistry,
  *   jurisdictions: JurisdictionsRegistry,
  *   providers: ProvidersRegistry,
@@ -159,6 +163,11 @@ export const REGISTRIES = {
     schema: 'packages/registries/schemas/catalogue-kinds.schema.json',
     load: (root) => readJson(root, 'data/registries/catalogue-kinds.json'),
     check: (data) => checkCatalogueKinds(/** @type {CatalogueKindsRegistry} */ (data))
+  },
+  'census-dates': {
+    schema: 'packages/registries/schemas/census-dates.schema.json',
+    load: (root) => readJson(root, 'data/registries/census-dates.json'),
+    check: (data) => checkCensusDates(/** @type {CensusDatesRegistry} */ (data))
   },
   'source-kinds': {
     schema: 'packages/registries/schemas/source-kinds.schema.json',

@@ -209,7 +209,7 @@ export async function render(root, route, ctx) {
     ${prevDetail && !referendum ? seatChangesFrame() : ''}
     ${outgoingFrame(detail)}
     ${electedGenderFrame(detail)}
-    ${councilStatisticsHtml(detail.councilStatistics, { esc, fmtInt, fmtPct })}
+    ${councilStatisticsHtml(detail.councilStatistics, { esc, fmtInt, fmtPct, fmtDate, electionUrl: appUrl.election })}
     <section aria-labelledby="el-contests"><h2 id="el-contests">Contests</h2>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-contests">
         <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Seats</th><th scope="col">Result</th><th scope="col" class="num">Valid poll</th><th scope="col" class="num">Turnout</th><th scope="col" class="num">${isStv(detail.votingSystem) ? 'Quota' : 'Majority'}</th></tr></thead>

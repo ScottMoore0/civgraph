@@ -1,7 +1,7 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
- * T1-05 (visible heading, lede, per-view title) and T1-03 (search live region).
+ * T1-05 (heading, per-view title) and T1-03 (search live region).
  *
  * Both were verified as broken on the live site before the fix: no rendered h1,
  * document.title === 'Civgraph' in every state, and aria-live on the whole result list.
@@ -9,25 +9,21 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
 test.use({ serviceWorkers: 'block' });
 const { BASE } = require('./helpers/base-url.cjs');
 
-test('T1-05 · the page has a visible heading, a lede, and a descriptive title', async ({ page }) => {
+// The heading was visible, over a lede, until 21 Dec 2026: the owner's decision on Phelim Birch's
+// question C-O90 hides it from view (it stays for screen readers).
+test('T1-05 · the page has one heading in the accessibility tree and a descriptive title', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto(`${BASE}/maps/`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__civgraphTest2?.app, null, { timeout: 60000 });
   await page.waitForTimeout(2000);
-  const r = await page.evaluate(() => {
-    const h1s = [...document.querySelectorAll('h1')].filter((h) => h.offsetParent);
-    return {
-      visibleH1Count: h1s.length,
-      h1Text: (h1s[0]?.innerText || '').trim(),
-      lede: (document.querySelector('.catalogue-intro__lede')?.innerText || '').trim(),
-      title: document.title,
-    };
-  });
-  expect(r.visibleH1Count).toBeGreaterThan(0);
-  expect(r.h1Text.length, `h1 text was empty`).toBeGreaterThan(10);
-  expect(r.lede.length).toBeGreaterThan(20);
-  expect(r.title).not.toBe('Civgraph');
-  expect(r.title).toContain('Civgraph');
+  const h1s = page.getByRole('heading', { level: 1 });
+  await expect(h1s).toHaveCount(1);
+  // "Maps", in his answer of 21 Dec 2026 (5b), and the one line for screen readers after it.
+  await expect(h1s.first()).toHaveText('Maps');
+  await expect(page.locator('p.catalogue-heading')).toHaveText("Civgraph's collection of maps.");
+  const title = await page.title();
+  expect(title).not.toBe('Civgraph');
+  expect(title).toContain('Civgraph');
 });
 
 test('T1-05 · the title reflects a loaded layer', async ({ page }) => {

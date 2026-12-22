@@ -46,12 +46,13 @@ export const initialCatalogueRoute = () => INITIAL;
  */
 // From D1 since data design phase 3 (the file URL /data/catalogue/catalogue.json still answers, from the same rows).
 // The first load is the pane without its contest index (a third of the whole, read only by
-// search); the index comes from CATALOGUE_CONTESTS_URL on the first search. ?view=pane still
+// search) and without its maps' notes; the index comes from CATALOGUE_CONTESTS_URL on the first
+// search, the notes from CATALOGUE_MAP_NOTES_URL when a row is first opened. ?view=pane still
 // answers the whole document.
 // The maps' own descriptions and the rows' source lists (CATALOGUE_MAP_ABOUT_URL): asked for when a
 // map's Details page first opens (CatalogueNext.ensureMapAbout), never by the first load.
 // The addresses are the API client's (packages/map/src/api-client.mjs), named here as before.
-export { CATALOGUE_PANE_CORE_URL as CATALOGUE_DATA_URL, CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL } from '../api-client.mjs';
+export { CATALOGUE_PANE_CORE_URL as CATALOGUE_DATA_URL, CATALOGUE_CONTESTS_URL, CATALOGUE_MAP_ABOUT_URL, CATALOGUE_MAP_NOTES_URL } from '../api-client.mjs';
 /** @type {Promise<Response> | null} */
 let prefetched = null;
 export function prefetchCatalogueData() {

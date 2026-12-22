@@ -302,16 +302,6 @@ export default {
    ""
   ],
   [
-   "lps-osni",
-   "Land & Property Services (OSNI)",
-   "LPS (OSNI)",
-   [
-    "Land & Property Services (OSNI)"
-   ],
-   "NI",
-   ""
-  ],
-  [
    "lgbc-ni",
    "Local Government Boundary Commission for Northern Ireland",
    "LGBC NI",
@@ -499,13 +489,13 @@ export default {
   ],
   [
    "osni",
-   "Ordnance Survey of Northern Ireland",
-   "OSNI",
+   "Land & Property Services (OSNI)",
+   "LPS (OSNI)",
    [
-    "OSNI"
+    "Land & Property Services (OSNI)"
    ],
    "NI",
-   "Ordnance Survey"
+   ""
   ],
   [
    "opw",

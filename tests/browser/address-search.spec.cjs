@@ -25,8 +25,6 @@ async function boot(page) {
   await page.goto('/maps/');
   await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
   await page.evaluate(() => window.__civgraphTest2.restorePromise);
-  const intro = page.locator('.catalogue-intro__close');
-  if (await intro.isVisible().catch(() => false)) await intro.click({ timeout: 3000 }).catch(() => {});
 }
 
 /** Record the outside requests a test makes; Photon and postcodes.io answer as given. */

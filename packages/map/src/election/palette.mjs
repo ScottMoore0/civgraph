@@ -19,6 +19,7 @@ import {
   partyColour as electionPartyColour
 } from '../../../core/src/election-domain.mjs';
 import partyPalettes from '../../../registries/src/browser/party-palettes.mjs';
+import { voteLead } from '../../../core/src/vote-lead.mjs';
 import { MAP_COLOURS, NUMERIC_SCALE } from '../views/colours.mjs';
 
 /** @typedef {import('../../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -28,6 +29,7 @@ import { MAP_COLOURS, NUMERIC_SCALE } from '../views/colours.mjs';
 /** @type {Record<string, string>} */
 export const MODE_LABELS = {
   winner: 'Winner',
+  topVotes: 'Most votes',
   leadingParty: 'Leading party',
   voteShare: 'Vote share',
   turnout: 'Turnout',
@@ -183,6 +185,42 @@ export function partyColourForResult(result = {}, party = '', explicit = '', opt
   return mainPanePartyColour(party, colourCandidate?.colour || explicit, Boolean(options.roi));
 }
 
+/** The modes that colour an area as a party. */
+export const PARTY_MODES = Object.freeze(['winner', 'topVotes', 'leadingParty']);
+
+/**
+ * The contests a council's row or aggregate stands for (`memberResults`), else null.
+ * @param {ElectionResult} result
+ * @returns {ElectionResult[] | null}
+ */
+const membersOf = (result) => (Array.isArray(result['memberResults']) ? result['memberResults'] : null);
+
+/**
+ * Who has the most votes in a result: a contest, or a council over all its contests.
+ * @param {ElectionResult} result
+ */
+export function voteLeadOf(result) {
+  return voteLead(/** @type {import('../../../core/src/vote-lead.mjs').LeadResult[]} */ (membersOf(result) || [result]));
+}
+
+/**
+ * The party an area is coloured as in a party mode, '' for none. Most votes: the one party with
+ * them; an area returned unopposed has no votes, so it is coloured by its seats, as in the Winner
+ * mode, and the key says so; a tie and an area with votes missing are drawn over in stripes
+ * (tie-stripes.mjs), so they are no party's.
+ * @param {string} mode
+ * @param {ElectionResult} result
+ * @returns {string}
+ */
+export function modeParty(mode, result) {
+  if (mode === 'topVotes') {
+    const lead = voteLeadOf(result);
+    if (lead.kind === 'one') return lead.parties[0] || '';
+    return lead.kind === 'unopposed' ? modeParty('winner', result) : '';
+  }
+  return String((mode === 'winner' ? result.winnerParty || result.leadingParty : result.leadingParty) || '');
+}
+
 /**
  * The map fill colour for a result in a style mode.
  * @param {string} mode
@@ -193,6 +231,14 @@ export function colourForMode(mode, result, roi = false) {
   // A party's area fill: its map colour where the registry gives one (mapFillColour), so the
   // legend, drawn from this too, matches the map.
   if (mode === 'winner') return mapFillColour(result.winnerParty, partyColourForResult(result, result.winnerParty, result.colour, { preferElected: true, roi }) || MAP_COLOURS.partyGrey);
+  if (mode === 'topVotes') {
+    const lead = voteLeadOf(result);
+    if (lead.kind === 'unopposed') return colourForMode('winner', result, roi);
+    const party = lead.parties[0];
+    const members = membersOf(result);
+    const from = members ? { ...result, candidates: members.flatMap((member) => member.candidates || []) } : result;
+    return party ? mapFillColour(party, partyColourForResult(from, party, '', { preferElected: true, roi })) : MAP_COLOURS.noFigure;
+  }
   if (mode === 'leadingParty') return mapFillColour(result.leadingParty, partyColourForResult(result, result.leadingParty, result.leadingColour, { roi }) || MAP_COLOURS.partyGrey);
   if (mode === 'turnout') return numericColour(result.turnoutPct, 35, 80);
   if (mode === 'voteShare') return numericColour(result.leadingPct, 10, 70);

@@ -108,7 +108,9 @@ export class MapDetailsMethods {
         const names = nextCatalogue ? this._catalogueNext?.detailNames?.(map.id) || null : null;
         const title = names?.title || map.name;
         const color = names?.colour || map.style?.color || MAP_COLOURS.swatch;
-        const formattedDate = this.formatMapDate(map.date, map) || '';
+        // The catalogue's date for the map, the same as on its row and in its hover text (Phelim
+        // Birch, 26 Nov-12 Dec 2026: the year was missing on many Details pages).
+        const formattedDate = names ? (names.date ? `<span class="date-mono">${this.escapeHtml(names.date)}</span>` : '') : this.formatMapDate(map.date, map) || '';
 
         // The classic pane's category; the catalogue at /maps has no categories (names.trail).
         const categories = nextCatalogue ? [] : dataService.getMapCategories() || [];
@@ -273,11 +275,6 @@ export class MapDetailsMethods {
                     <span class="catalogue-detail__meta-label">Label Property</span>
                     <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${labelProperty}</span>
                 </div>` : ''}
-                ${map.priorityProperty ? `
-                <div class="catalogue-detail__meta-row">
-                    <span class="catalogue-detail__meta-label">Priority Property</span>
-                    <span class="catalogue-detail__meta-value catalogue-detail__meta-value--mono">${this.escapeHtml(map.priorityProperty)}</span>
-                </div>` : ''}
             </div>
 
             ${referencesHtml ? `
@@ -322,6 +319,15 @@ export class MapDetailsMethods {
         // once the descriptions have come and been drawn in.
         const aboutBox = /** @type {HTMLElement | null} */ (detailView.querySelector('[data-catalogue-about]'));
         aboutBox?.addEventListener('click', (event) => {
+            // Words that name another row of the catalogue (view-maps.js wordsHtml) open that row in the list.
+            const row = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-cn-goto]'));
+            if (row) {
+                event.preventDefault();
+                this._returnMapId = null;
+                this.showCatalogueListView(true);
+                this._catalogueNext?.go?.(['series', row.dataset['cnGoto'], row.dataset['map']].filter(Boolean).join('/'));
+                return;
+            }
             const a = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest?.('[data-detail-map]'));
             if (!a) return;
             event.preventDefault();

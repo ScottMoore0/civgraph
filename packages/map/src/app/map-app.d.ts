@@ -203,6 +203,7 @@ export interface ElectionsView extends Unbound<Pick<ElectionManager,
   | 'isElectionLoaded'
   | 'lastSeatCircleRenderMs'
   | 'legendModel'
+  | 'setStylingMode'
   | 'partyStripModel'
   | 'load'
   | 'loadBundle'
@@ -304,7 +305,7 @@ export interface MapApp {
   /** layers.js */
   isMapVisible(mapId: string): boolean;
   /** layers.js */
-  isMapLoaded(mapId: string): boolean;
+  isMapLoaded(mapId: string, how?: { single?: boolean }): boolean;
   /** layers.js */
   loadMap(mapId: string, options?: { fit?: boolean }): Promise<unknown>;
   /** layers.js */

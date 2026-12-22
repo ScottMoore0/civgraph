@@ -297,7 +297,7 @@ export class TrendsMethods {
     const notes = [];
     notes.push(includeAllTypes
       ? 'All election types available for this geography. A line is dotted across elections where the party has no comparable result.'
-      : 'Current election family only; by-elections are excluded. A line is dotted across elections where the party has no comparable result.');
+      : 'Current election family only; bye-elections are excluded. A line is dotted across elections where the party has no comparable result.');
     if (model.totalSeries > model.series.length) {
       notes.push(`The ${model.series.length} largest parties at the most recent election are shown; ${model.totalSeries - model.series.length} others are not drawn.`);
     }

@@ -1015,10 +1015,14 @@ class DataService {
  * Only absolute http(s) URLs are treated as downloadable. Shared by the
  * download handler and by the catalogue renderer, which hides the download
  * control when this returns null.
- * @param {{ downloads?: unknown, files?: unknown, sourceFile?: unknown, [key: string]: unknown } | null | undefined} mapConfig  any catalogue record (a statistic has none of the three, so none)
+ * A clone (`cloneOf`) has no file of its own: it draws another map's, so given `getMapById` it
+ * downloads that map's. The Assembly, Forum and Convention maps drawn from the constituency maps
+ * could not be downloaded (Phelim Birch, 29 Nov 2026).
+ * @param {{ downloads?: unknown, files?: unknown, sourceFile?: unknown, cloneOf?: unknown, [key: string]: unknown } | null | undefined} mapConfig  any catalogue record (a statistic has none of the three, so none)
+ * @param {(id: string) => Record<string, unknown> | null | undefined} [getMapById]
  * @returns {string | null}
  */
-export function resolveMapDownloadUrl(mapConfig) {
+export function resolveMapDownloadUrl(mapConfig, getMapById) {
   if (!mapConfig) return null;
   const candidates = [
     /** @type {Record<string, unknown> | null | undefined} */ (mapConfig.downloads)?.['fgb'],
@@ -1027,7 +1031,10 @@ export function resolveMapDownloadUrl(mapConfig) {
     mapConfig.sourceFile
   ];
   // find() answers a candidate that passed the test, a string.
-  return /** @type {string | undefined} */ (candidates.find(value => typeof value === 'string' && /^https?:\/\//i.test(value))) || null;
+  const own = /** @type {string | undefined} */ (candidates.find(value => typeof value === 'string' && /^https?:\/\//i.test(value)));
+  if (own) return own;
+  const source = typeof mapConfig.cloneOf === 'string' && mapConfig.cloneOf !== mapConfig['id'] ? getMapById?.(mapConfig.cloneOf) : null;
+  return source ? resolveMapDownloadUrl(source) : null;
 }
 
 

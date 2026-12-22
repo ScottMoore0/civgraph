@@ -284,7 +284,7 @@ export class CatalogueSearchMethods {
     syncDownloadButtons(container = document) {
         container.querySelectorAll?.('.download-fgb-btn[data-map-id]').forEach(btn => {
             const map = /** @type {MapRecord | undefined} */ (dataService.getMapById(btn.dataset['mapId']));
-            const url = resolveMapDownloadUrl(map);
+            const url = resolveMapDownloadUrl(map, (id) => dataService.getMapById(id));
             if (url) {
                 setHidden(btn, false);
                 btn.dataset['downloadUrl'] = url;

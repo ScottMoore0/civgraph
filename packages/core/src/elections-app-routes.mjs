@@ -94,7 +94,7 @@ export const TOOL_TITLES = Object.freeze({
   swing: 'Swingometer',
   notional: 'Notional results',
   methods: 'How the figures are worked out',
-  byelections: 'By-elections and vacancies',
+  byelections: 'Bye-elections and vacancies',
   control: 'Council control',
   data: 'Data and API',
   lookup: 'Look up a place',

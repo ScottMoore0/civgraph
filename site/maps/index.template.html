@@ -113,9 +113,6 @@
      has never had that, and some of its catalogue buttons take the browser's default colours, so
      it is kept off on this page until the map app styles them itself; then delete this line. -->
 <style>:root[data-theme]{color-scheme:normal}</style>
-<!-- The catalogue intro can be closed with its x; once closed it stays closed (per browser), and
-     the flag is set here, before first paint, so the box never flashes in and then vanishes. -->
-<script>(function(){var r=document.documentElement;try{if(localStorage.getItem('civgraph.catalogueIntro.hidden')==='1')r.dataset.introHidden='1';}catch(e){}document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.catalogue-intro__close'))return;r.dataset.introHidden='1';try{localStorage.setItem('civgraph.catalogueIntro.hidden','1');}catch(e2){}var f=document.getElementById('searchInput');if(f&&window.matchMedia&&window.matchMedia('(hover: hover)').matches)f.focus();});})();</script>
   <!-- INLINE-CRITICAL-CSS:START - inlined by scripts/build/shell-assets.mjs. -->
   <!-- INLINE-CRITICAL-CSS:END -->
 
@@ -254,18 +251,11 @@
       <!-- Catalogue Tab Content -->
       <div class="pane__content pane-tab-content" data-tab-content="catalogue">
         <div class="catalogue-sticky-shell">
-          <!-- T1-05: the only <h1> was inside <noscript>, so with JavaScript enabled the
-               page had no visible heading at all and <title> read "Civgraph" in every
-               state. The wordmark stays a span inside the header link -- it is branding,
-               not the document heading. The lede reuses the <noscript> copy, which already
-               describes the project and was the only place it was written down. -->
-          <div class="catalogue-intro">
-            <button type="button" class="catalogue-intro__close" aria-label="Hide this introduction"
-              title="Hide">&times;</button>
-            <h1 class="catalogue-intro__heading">Maps of Irish administrative geography and history</h1>
-            <p class="catalogue-intro__lede">Interactive maps of the administrative geography and history of
-              Ireland - boundaries, elections, censuses and archives.</p>
-          </div>
+          <!-- T1-05: with JavaScript on, the page needs a heading of its own (the wordmark is
+               branding). Kept for screen readers only since the owner's decision of 21 Dec 2026
+               (Phelim Birch's question C-O90); the heading and its line are his words of the same day. -->
+          <h1 class="catalogue-heading">Maps</h1>
+          <p class="catalogue-heading">Civgraph's collection of maps.</p>
           <!-- Search -->
           <div class="search-input">
           <svg class="search-input__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -383,7 +373,7 @@
         </div>
         <label class="control-checkbox mb-2" style="font-size:0.78rem;">
           <input type="checkbox" id="electionHideByElections">
-          <span>Hide by-elections</span>
+          <span>Hide bye-elections</span>
         </label>
         <div id="electionList" class="election-list" role="list" aria-label="Available elections">
           <div class="election-loading">Loading elections...</div>

@@ -10,7 +10,7 @@ export default {
  },
  "electionKindLabels": {
   "general": "General elections",
-  "by-election": "By-elections",
+  "by-election": "Bye-elections",
   "union": "Members at the Union"
  },
  "votingSystemsWithTransfers": [

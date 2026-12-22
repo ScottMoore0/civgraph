@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { dirname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readSourceExtent, sourceSrsOptions } from './source-srs.mjs';
 import { getTileProfile } from './tile-profiles.mjs';
 import { isPrimaryKey } from '@civgraph/core/primary-feature-keys.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -45,21 +46,6 @@ const REPORT_PATH = resolve(ROOT, 'render/metadata/pmtiles-build-report.json');
 const OUTPUT_DIR = resolve(ROOT, 'render/pmtiles/generated');
 const DECIDUOUS_LOD0_SOURCE = 'data/maps/biodiversity/habitat-deciduous-woodland-lod0.fgb';
 const DECIDUOUS_LOD1_SOURCE = 'data/maps/biodiversity/habitat-deciduous-woodland-lod1.fgb';
-const WGS84_UNKNOWN_SRS_IDS = new Set([
-  'ireland-island',
-  'ni-1921',
-  'roi-1938',
-  'historic-bullaun-stones',
-  'historic-crannog',
-  'historic-ringfort-cashel',
-  'historic-ringfort-rath',
-  'historic-ringfort-unclassified',
-  'historic-rock-scribing',
-  'historic-standing-stones',
-  'historic-wedge-tomb',
-  'transport-lines-road-rail',
-  'dcc-dcc-public-cycle-parking-stands'
-]);
 const MAX_GITHUB_BYTES = readNumberArg('--max-github-mb', 95) * 1024 * 1024;
 const EXECUTE = !process.argv.includes('--report-only');
 const FORCE = process.argv.includes('--force');
@@ -132,7 +118,7 @@ for (const layer of layers) {
   rmSync(`${outputPath}.tmp.mbtiles`, { force: true });
   rmSync(`${outputPath}.tmp.mbtiles.temp.db`, { force: true });
   const profile = getTileProfile(layer.sourceMapId || layer.id);
-  const srsOptions = getSourceSrsOptions(layer.sourceMapId || layer.id);
+  const srsOptions = sourceSrsOptions(layer.sourceMapId || layer.id, () => readSourceExtent(sourcePath));
   const result = buildArchive(layer, sourcePath, outputPath, profile, srsOptions);
   if (result.status !== 0 || !existsSync(outputPath)) {
     failed.push(row(layer, 'ogr2ogr-failed', {
@@ -862,18 +848,6 @@ function safeLayerName(value) {
 /** @param {string[]} values */
 function unique(values) {
   return [...new Set(values.filter(Boolean))];
-}
-
-/** @param {string} sourceMapId */
-function getSourceSrsOptions(sourceMapId) {
-  const id = String(sourceMapId || '').toLowerCase();
-  if (id === 'pc-1995' || id === 'ni-townlands-1844' || WGS84_UNKNOWN_SRS_IDS.has(id)) {
-    return ['-a_srs', 'EPSG:4326'];
-  }
-  if (id.startsWith('wq-rwq-')) {
-    return ['-a_srs', 'EPSG:29903'];
-  }
-  return [];
 }
 
 /** @param {string} sourceMapId */

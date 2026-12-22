@@ -113,41 +113,38 @@ export const MERGED_SHELVES = {
 /** Sections that list their rows straight, with no shelf or subject headings. */
 export const FLAT_SECTIONS = new Set(['historic']);
 
-/** A heading of the Statistics section, as a shelf: its id, icon and colour. @param {string} theme */
-export const themeShelfId = (theme) => `statistics-${theme}`;
+/** A category of the Statistics section, as a shelf: its id. @param {string} category */
+export const categoryShelfId = (category) => `statistics-${category}`;
 
 /**
- * Each heading (theme) of the Statistics section: Alessio Coci's icon for it (17 Dec 2026, CUSTOM_ICONS_24).
- * A heading not listed here keeps the chart icon.
- * @type {Record<string, string>} icon name by theme id
+ * Each series of the Statistics section: Alessio Coci's icon for it (17 Dec 2026, CUSTOM_ICONS_24).
+ * @type {Record<string, string>} icon name by row id
  */
-export const STATISTICS_THEME_ICONS = {
-  'census-population': 'stat-population',
-  'census-housing': 'stat-housing',
-  'census-birthplace-identity': 'stat-birthplace-identity',
-  'census-language': 'stat-language',
-  'census-health': 'stat-health',
-  'census-education': 'stat-education',
-  'census-work': 'stat-work',
-  'other-mid-year-estimates': 'stat-mid-year-estimates',
-  'other-births-deaths': 'stat-births-deaths',
-  'other-life-expectancy': 'stat-life-expectancy',
-  'other-housing': 'stat-house-prices',
-  'other-health': 'stat-health-services',
-  'other-education': 'stat-schools',
-  'other-recorded-crimes': 'stat-recorded-crimes',
-  'other-benefits': 'stat-benefits',
-  'other-multiple-deprivation-measure': 'stat-deprivation',
-  'other-road-traffic-collisions': 'stat-road-collisions',
+export const STATISTICS_ICONS = {
+  'statistics-census-population': 'stat-population',
+  'statistics-census-housing': 'stat-housing',
+  'statistics-census-birthplace-identity': 'stat-birthplace-identity',
+  'statistics-census-language': 'stat-language',
+  'statistics-census-health': 'stat-health',
+  'statistics-census-education': 'stat-education',
+  'statistics-census-work': 'stat-work',
+  'statistics-other-mid-year-estimates': 'stat-mid-year-estimates',
+  'statistics-other-births-deaths': 'stat-births-deaths',
+  'census-statistics-life-expectancy': 'stat-life-expectancy',
+  'statistics-other-housing': 'stat-house-prices',
+  'statistics-other-health': 'stat-health-services',
+  'statistics-other-education': 'stat-schools',
+  'census-statistics-recorded-crimes': 'stat-recorded-crimes',
+  'statistics-other-benefits': 'stat-benefits',
+  'census-statistics-ni-multiple-deprivation-measure': 'stat-deprivation',
+  'roads-and-traffic-psni-road-traffic-collisions': 'stat-road-collisions',
 };
 
-/** Each category of the Statistics section (Census, Other): its icon. @type {Record<string, string>} */
-export const STATISTICS_CATEGORY_ICONS = { census: 'stat-section-census', other: 'stat-section-other' };
+/** Each category of the Statistics section (Census, Other), as a shelf: its icon. @type {Record<string, string>} */
+const STATISTICS_CATEGORY_ICONS = { 'statistics-census': 'stat-section-census', 'statistics-other': 'stat-section-other' };
 
 /** @param {string} id @returns {[string, string] | undefined} */
-export const shelfLook = (id) => (id.startsWith('statistics-')
-  ? [STATISTICS_THEME_ICONS[id.slice('statistics-'.length)] || 'chart-column', SHELF_COLOURS['people-and-places']]
-  : SHELF_LOOK[id]);
+export const shelfLook = (id) => (STATISTICS_CATEGORY_ICONS[id] ? [STATISTICS_CATEGORY_ICONS[id], SHELF_COLOURS['people-and-places']] : SHELF_LOOK[id]);
 
 /** Book category id -> icon, as in the current pane. */
 /** @type {Record<string, string>} */

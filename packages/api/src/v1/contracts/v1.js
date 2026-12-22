@@ -422,8 +422,10 @@ export const CONTRACTS = Object.freeze({
     errors: OK_FALSE_ERROR,
     variants: [
       v('pane', { view: 'pane' }, 'The catalogue pane', obj({ schemaVersion: num, shelves: arr(), maps: dict(object) })),
-      v('pane-core', { view: 'pane-core' }, 'The catalogue pane without its contest index and election texts (the first load of /maps/)', obj({ schemaVersion: num, shelves: arr(), maps: dict(object) })),
+      v('pane-core', { view: 'pane-core' }, 'The catalogue pane without its contest index, election texts and maps\' notes (the first load of /maps/)', obj({ schemaVersion: num, shelves: arr(), maps: dict(object) })),
       v('contests', { view: 'contests' }, 'What the catalogue pane reads after its first load: the contest index (each constituency name and the elections it was contested in) and the results texts of elections, by key', obj({ schemaVersion: num, contestIndex: dict(arr(str)), electionTexts: dict(object) }, ['schemaVersion', 'contestIndex'])),
+      // Added 21 Dec 2026 (w60-combined): the notes left the first load, which only an opened row shows.
+      v('map-notes', { view: 'map-notes' }, 'The notes of the catalogue pane\'s maps, by map id: what changed since the edition before', obj({ schemaVersion: num, notes: dict(str) })),
       v('map-about', { view: 'map-about' }, "The maps' own descriptions and sources and the rows' source lists (read when a map's Details page opens)", obj({ schemaVersion: num, maps: dict(object), rows: dict(arr()) })),
       v('places', { view: 'places' }, 'The catalogue\'s places', obj({ schemaVersion: num, maps: arr(), places: arr() })),
       v('people', { view: 'people' }, 'The catalogue\'s people', obj({ schemaVersion: num, parties: arr(), constituencies: arr(), people: arr() })),

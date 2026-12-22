@@ -11,6 +11,7 @@ import { normalizeName } from './result-match.mjs';
 import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../views/election-hover-card.mjs';
 import { isStvResult } from './results-model.mjs';
 import { HOVER_CARD } from './panel-model.mjs';
+import { voteLeadOf } from './palette.mjs';
 import { setHidden } from '../state-helpers.mjs';
 
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
@@ -101,7 +102,7 @@ export class HoverCardMethods {
     const card = this.ensureHoverCard();
     if (!card) return;
     if (this.hoverCardKey !== key) {
-      const model = constituencyCardModel(result, { describe: (party) => this.hoverCardParty(party), stv: isStvResult(result), winners: this.seatCandidatesForResult(result) });
+      const model = constituencyCardModel(result, { describe: (party) => this.hoverCardParty(party), stv: isStvResult(result), winners: this.seatCandidatesForResult(result), lead: this.activeMode === 'topVotes' ? voteLeadOf(result) : null });
       card.innerHTML = constituencyCardHtml(model);
       this.hoverCardKey = key;
     }

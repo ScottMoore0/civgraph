@@ -101,7 +101,7 @@ export function yearsPhrase(from, to) {
  * The line beside the section's count while filters are set: "12 series, 40 maps currently
  * filtered between 1900 and 1950" (the owner's wording); with Where or Provider set it names them,
  * "to NI, from OSNI", so a line with no years still says what it is filtered by.
- * @param {{ series: number, maps: number }} shown
+ * @param {{ series: number, maps: number } | { series: number, topics: number }} shown  topics: the Statistics section's
  * @param {{ scope?: string, providers?: string[], from: number | null, to: number | null }} by  scope: Where's short name; providers: the chosen providers' short names
  * @returns {string}
  */
@@ -111,5 +111,5 @@ export function filteredLine(shown, { scope = '', providers = [], from, to }) {
     providers.length === 1 ? `from ${providers[0]}` : providers.length === 2 ? `from ${providers[0]} or ${providers[1]}` : providers.length ? `from ${providers.length} providers` : '',
     yearsPhrase(from, to),
   ].filter(Boolean);
-  return `${plural(shown.series, 'series', 'series')}, ${plural(shown.maps, 'map')} currently filtered${parts.length ? ` ${parts.join(', ')}` : ''}.`;
+  return `${plural(shown.series, 'series', 'series')}, ${'topics' in shown ? plural(shown.topics, 'topic') : plural(shown.maps, 'map')} currently filtered${parts.length ? ` ${parts.join(', ')}` : ''}.`;
 }

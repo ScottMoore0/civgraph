@@ -11,8 +11,10 @@
  *   GET /_api/catalogue?category=<c>[&visible=1]    { maps: [...] } of one category
  *   GET /_api/catalogue?view=pane|places|people     the catalogue pane's documents
  *                                          (data/catalogue/catalogue.json, places.json, people.json)
- *   GET /_api/catalogue?view=pane-core     the pane document without contestIndex and electionTexts (/maps/'s first load)
+ *   GET /_api/catalogue?view=pane-core     the pane document without contestIndex, electionTexts and the maps'
+ *                                          notes (/maps/'s first load)
  *   GET /_api/catalogue?view=contests      { schemaVersion, contestIndex, electionTexts }, read when search or an opened election needs it
+ *   GET /_api/catalogue?view=map-notes     { schemaVersion, notes }: map id to its note, read when a row is opened
  *   GET /_api/catalogue?view=map-about     { schemaVersion, maps, rows }: the maps' own descriptions and
  *                                          the rows' source lists, read when a Details page opens
  *   GET /_api/catalogue?view=agent         the slim agent index (agent/maps-index.json)

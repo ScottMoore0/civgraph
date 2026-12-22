@@ -38,7 +38,7 @@ export const RECORDS_TEXT = Object.freeze({
   lowestTurnout: 'Lowest turnout',
   lowestTurnoutAbout: 'The turnout of one contest (%), as recorded or worked out.',
   longestCareers: 'Longest careers',
-  longestCareersAbout: 'Parliaments, assemblies and offices: the years from a person\'s first election won to their last (by-elections included).',
+  longestCareersAbout: 'Parliaments, assemblies and offices: the years from a person\'s first election won to their last (bye-elections included).',
 });
 
 /**

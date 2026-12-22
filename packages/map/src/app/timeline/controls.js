@@ -302,7 +302,7 @@ export class TimelineControlMethods {
     generals.className = 'timeline-chip';
     setHidden(generals, true);
     generals.innerHTML = 'Generals<span class="timeline-chip__more"> only</span>';
-    generals.title = 'Step through general elections only, skipping by-elections';
+    generals.title = 'Step through general elections only, skipping bye-elections';
     generals.setAttribute('aria-pressed', 'false');
     generals.addEventListener('click', () => {
       this.setTimelineGeneralsOnly(generals.getAttribute('aria-pressed') !== 'true');

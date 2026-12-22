@@ -49,11 +49,10 @@ Q_CARE = ('Question 22: "Do you look after, or give any help or support to, anyo
 Q_LIMITED = ('Question 20: "Are your day-to-day activities limited because of a health problem or disability which has lasted, or '
              'is expected to last, at least 12 months?"')
 
-# Topics with no natural place in the statistics list (Phelim Birch's arrangement). Their maps are built but
-# hidden until the owner says where each goes; then take the topic out of this set and give its row a place in
-# data/catalogue/catalogue.source.json.
-AWAITING_PLACE = {'deprived-any', 'deprived-education', 'deprived-employment', 'deprived-health', 'deprived-housing',
-                  'deprived-employment-25-64', 'married', 'never-married', 'crowded-persons-per-room', 'crowded-occupancy-rating', 'low-paying'}
+# Topics with no place yet in the statistics list (Phelim Birch's arrangement). Their maps are built but hidden
+# until the owner says where each goes; then take the topic out of this set and give its row a place in
+# data/catalogue/catalogue.source.json. None since his list of 21 Dec 2026.
+AWAITING_PLACE = frozenset()
 
 # One table behind several topics: the CSV file it goes in, its total's column, and what the total is.
 BASES = {

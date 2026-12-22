@@ -1922,102 +1922,24 @@ button.catalogue-flat__toc-toplink {
   margin-bottom: var(--space-2);
 }
 
-/* T1-05: the catalogue heading and lede. Sized to read as a page heading without
-   crowding the search field beneath it; the muted colour is the darkened value from
-   T1-04 so it still clears 4.5:1 on the pane background. */
-/* FULL WIDTH, ABOVE EVERYTHING ELSE.
-   .catalogue-sticky-shell is a two-column grid (minmax(0,1fr) auto) and it has THREE
-   children: this intro, the search box and the catalogue nav. Without an explicit span
-   the intro took column 1, the search box took column 2 beside it, and the nav wrapped
-   to a second row -- which is how the search bar ended up jammed against the blurb and
-   the buttons stranded underneath. Spanning every column puts the blurb on its own row
-   and lets the search and nav share the row below, as they did before the blurb existed. */
-.catalogue-intro {
-  grid-column: 1 / -1;
-  position: relative;
-  /* A closable box rather than loose text: the x hides it (remembered per browser, see the
-     bootstrap script in maps/index.html) and the search bar and buttons move up to the top. */
-  margin-top: 10px;
-  padding: 9px 38px 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface-elevated, var(--color-surface));
-}
-
-html[data-intro-hidden] .catalogue-intro {
-  display: none;
-}
-
-/* With the box gone the search row is the first thing in the shell; give it the same
-   clearance from the header that the box had. */
-html[data-intro-hidden] .catalogue-sticky-shell {
-  padding-top: 10px;
-}
-
-/* button + child selector: the site-wide `[title]:not(.search-clear)` tooltip rule sets
-   position: relative and would otherwise out-rank a bare class. */
-.catalogue-intro > button.catalogue-intro__close {
+/* The Maps page's heading and its line: kept for screen readers, hidden from view
+   (owner, 21 Dec 2026: Phelim Birch's question C-O90). Here in the critical part, so it does not
+   show for a moment before the rest of this sheet, and .visually-hidden with it, has loaded. */
+.catalogue-heading {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
+  width: 1px;
+  height: 1px;
   padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-text-muted, var(--map-ink-6));
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
 }
 
-.catalogue-intro__close:hover {
-  background: var(--color-surface-hover, var(--map-bg-50));
-  color: var(--color-text, inherit);
-}
-
-.catalogue-intro__close:focus-visible {
-  outline: 2px solid var(--color-primary, var(--map-line-1));
-  outline-offset: 1px;
-}
-
-.catalogue-intro__heading {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.25;
-  /* --color-primary is #1a365d and is NOT overridden in dark mode, so the heading kept
-     rendering dark navy on a #0f1419 panel -- present, and effectively unreadable. The
-     dark rule below restores the brand tint at a legible lightness rather than dropping
-     to plain white, so the heading still reads as a heading. */
-  color: var(--color-primary, var(--map-ink-2));
-}
-
-.catalogue-intro__lede {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  /* Was hardcoded #5A6678, which adapts to nothing. --color-text-muted is defined for
-     both themes (#5f6b7c light, #8b949e dark). */
-  color: var(--color-text-muted, var(--map-ink-6));
-}
-
-[data-theme="dark"] .catalogue-intro__heading {
-  color: var(--map-ink-dark-12);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .catalogue-intro__heading {
-    color: var(--map-ink-dark-12);
-  }
-}
-
-@media (max-width: 640px) {
-  .catalogue-intro__heading { font-size: 0.98rem; }
-  .catalogue-intro__lede { font-size: 0.78rem; }
+/* The search row is the first thing in view in the shell: clearance from the header. */
+.catalogue-sticky-shell {
+  padding-top: 10px;
 }
 
 /* ===CRITICAL-END=== marker for scripts/bundle.mjs critical-CSS split.

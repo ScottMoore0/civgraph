@@ -199,7 +199,7 @@ export class FlatViewRenderMethods {
             { id: 'flat-cso-eds', name: 'CSO Electoral Divisions (Republic of Ireland) (2006-)', years: '2006-2022', extent: 'Republic of Ireland', mapIds: ['eds-2006', 'eds-2022'] },
             { id: 'flat-small-census', name: 'Small Census Units (Northern Ireland) (2001-present)', years: '2001-2021', extent: 'Northern Ireland', classIds: ['ni-small-census'] },
             { id: 'flat-roi-small-census', name: 'Small Census Units (Republic of Ireland)', years: '2011-2022', extent: 'Republic of Ireland', classIds: ['roi-small-census'] },
-            { id: 'flat-super-census', name: 'Super Census Units (Northern Ireland) (2001-present)', years: '2001-2021', extent: 'Northern Ireland', classIds: ['ni-super-census'] },
+            { id: 'flat-super-census', name: 'Super Census Units (Northern Ireland) (2001-present)', years: '2001-2021', extent: 'Northern Ireland', classIds: ['ni-super-census'], mapIds: ['wards-2001'] },
             { id: 'flat-ttwa', name: 'Travel To Work Areas (Northern Ireland) (2007-present)', years: '2007-2011', extent: 'Northern Ireland', classIds: ['ni-ttwa'] },
             { id: 'flat-census-grid', name: 'Census Grid (2021) (Northern Ireland)', years: '2021', extent: 'Northern Ireland', mapIds: ['census-grid-2021'] },
             { id: 'flat-nuts2', name: 'NUTS 2 Regions (Ireland)', years: '2011', extent: 'Ireland', mapIds: ['nuts-2-all-ireland', 'nuts-2-roi', 'tailte-nuts2-boundaries-ungeneralised'] },
@@ -426,7 +426,7 @@ export class FlatViewRenderMethods {
             { id: 'flat-glpr', name: 'NI Government Land & Property Register (snapshots)', years: '2020-2023', extent: 'Northern Ireland',
               mapIds: [
                   'glpr-2020-03', 'glpr-2021-03', 'glpr-2021-08',
-                  'glpr-2021-09', 'glpr-2022-04', 'glpr-2023-04'
+                  'glpr-2021-09', 'glpr-2021-12', 'glpr-2022-04', 'glpr-2023-04'
               ] },
             { id: 'flat-peacelines', name: 'Peacelines (Northern Ireland)', years: '', extent: 'Northern Ireland', mapIds: ['peacelines'] },
             { id: 'flat-roi-planning', name: 'ROI National Planning Applications', years: '', extent: 'Republic of Ireland',
@@ -1644,8 +1644,8 @@ export class FlatViewRenderMethods {
                        </button>`
                     : '';
                 const elByElectionToggle = byElectionEntries.length > 0
-                    ? `<button type="button" class="class-card__placeholder-toggle flat-election-by-toggle" data-election-card-id="${esc(def.id)}" data-showing="${showByElections ? 'true' : 'false'}" title="${showByElections ? 'Hide by-elections' : 'Show by-elections'}">
-                           <span class="class-card__placeholder-toggle-label">${showByElections ? `Hide ${byElectionEntries.length} by-elections` : `Show ${byElectionEntries.length} more`}</span>
+                    ? `<button type="button" class="class-card__placeholder-toggle flat-election-by-toggle" data-election-card-id="${esc(def.id)}" data-showing="${showByElections ? 'true' : 'false'}" title="${showByElections ? 'Hide bye-elections' : 'Show bye-elections'}">
+                           <span class="class-card__placeholder-toggle-label">${showByElections ? `Hide ${byElectionEntries.length} bye-elections` : `Show ${byElectionEntries.length} more`}</span>
                        </button>`
                     : '';
 

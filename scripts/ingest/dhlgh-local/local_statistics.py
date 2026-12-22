@@ -26,11 +26,11 @@ STATS = os.path.join(REPO, 'data', 'elections', 'roi-local-department-statistics
 WEB_CHECKED = os.path.join(REPO, 'data', 'elections', 'web-checked-sources.json')
 ELECTIONS = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections')
 BATCH = 'w52-housing-local-stats-2026-12-10'
-BATCH_NOTE = ("Republic of Ireland local elections of 1942, 1950 and 1967: each council's electorate and poll from the "
+BATCH_NOTE = ("Republic of Ireland local elections of 1934 to 1967: each council's electorate and poll from the "
               "Department of Housing, Local Government and Heritage's statistics (open data portal, CC BY-SA 4.0; "
               "data/elections/roi-local-department-statistics.json), compared with the sum of the electoral areas held here "
               "(scripts/ingest/dhlgh-local/local_statistics.py). Council totals only, so no contest is marked checked. "
-              "Owner approval of 10 Dec 2026, stream w52-housing-elections.")
+              "Owner approval of 10 Dec 2026, stream w52-housing-elections; 1934, 1955 and 1960 added with their contests, w60-roi-locals.")
 PUBLISHER = 'Department of Housing, Local Government and Heritage (data.gov.ie / opendata.housing.gov.ie)'
 
 # (year, printed total, field) -> printed total less the sum of the rows, where the Department's
@@ -173,13 +173,24 @@ def compare(r, council, contests):
             compared, disagreements, False)
 
 
+def round_contests(r):
+    """The contests on file for a Department round, by council. In 1934, 1955 and 1960 the councils
+    polled on different days, so the round (no `election`) is every polling day held of its year."""
+    if r.get('election'):
+        return held(r['election'])
+    days = sorted(d for d in os.listdir(os.path.join(ELECTIONS, 'ireland-local')) if d.startswith(f"{r['year']}-"))
+    out = {}
+    for day in days:
+        for council, contests in held(f'ireland-local/{day}').items():
+            out.setdefault(council, []).extend(contests)
+    return out
+
+
 def records(rounds):
     out, summary = [], []
     for r in rounds:
-        if not r.get('election'):
-            continue
         src = r['source']
-        for council, contests in sorted(held(r['election']).items()):
+        for council, contests in sorted(round_contests(r).items()):
             text, compared, disagreements, partly = compare(r, council, contests)
             summary.append(f"{r['year']} {council} ({len(contests)} areas): {text}")
             for file, _, _ in contests:

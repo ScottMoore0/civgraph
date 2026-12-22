@@ -12,6 +12,7 @@ import { appUrl, esc, fmtDate, fmtInt, fmtPct, positive } from '../lib/format.js
 import { asPrintedHtml, partyChip } from '../lib/party.js';
 import { areaUrl, layerMapUrl, personAppUrl } from '../lib/place-urls.js';
 import { TEXT, fill } from '../lib/places-text.js';
+import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
 import { trendChart, trendTable } from '../lib/trend.js';
 import { chartData } from '../lib/chart-data.js';
 import { contestVerdict } from '../lib/verdict.js';
@@ -102,7 +103,7 @@ function gridHtml(grid, id) {
   return `<h3 id="${id}">${esc(TEXT.areaMembers)}</h3>
     <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="${id}"><table class="cg-table cg-table--compact cg-table--sticky-first el-members">
       <thead><tr><th scope="col">${esc(TEXT.colElection)}</th>${head}</tr></thead>
-      <tbody>${grid.rows.map((r) => `<tr${r.byElection ? ' class="el-members__by"' : ''}><th scope="row"><a href="${appUrl.contest(r.model.contest.electionKey, r.model.contest.contestSlug)}">${esc(yearRepeats(r.model.contest.year) ? fmtDate(r.model.contest.date) : String(r.model.contest.year))}</a>${r.byElection ? ` <span class="el-muted">${esc(TEXT.byElection)}</span>` : ''}</th>${
+      <tbody>${grid.rows.map((r) => `<tr${r.byElection ? ' class="el-members__by"' : ''}><th scope="row"><a href="${appUrl.contest(r.model.contest.electionKey, r.model.contest.contestSlug)}">${esc(yearRepeats(r.model.contest.year) ? fmtDate(r.model.contest.date) : String(r.model.contest.year))}</a>${r.byElection ? ` <span class="el-muted">${esc(spellByeElection(TEXT.byElection, r.model.contest.electionKey))}</span>` : ''}</th>${
         r.byElection ? `<td colspan="${grid.columns}" class="el-member">${inner(r.byElection)}</td>`
           : r.cells.length ? r.cells.map(cellHtml).join('') : `<td colspan="${grid.columns}" class="el-muted">${esc(TEXT.noneElected)}</td>`}</tr>`).join('')}</tbody>
     </table></div>`;
@@ -115,7 +116,7 @@ function contestsHtml(s, id) {
     <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="${id}"><table class="cg-table cg-table--compact el-area-contests">
       <thead><tr><th scope="col">${esc(TEXT.colElection)}</th><th scope="col">${esc(TEXT.colKind)}</th><th scope="col" class="num">${esc(TEXT.colSeats)}</th><th scope="col" class="num">${esc(TEXT.colTurnout)}</th><th scope="col">${esc(TEXT.colResult)}</th></tr></thead>
       <tbody>${rows.map((m) => `<tr><th scope="row"><a href="${appUrl.contest(m.contest.electionKey, m.contest.contestSlug)}">${esc(m.contest.displayTitle)}</a><br><span class="el-muted">${esc(fmtDate(m.contest.date))}</span></th>`
-        + `<td>${m.referendum ? '' : esc(m.byElection ? TEXT.byElection : TEXT.general)}</td><td class="num">${fmtInt(m.seats)}</td><td class="num">${fmtPct(positive(m.contest.turnoutPct))}</td>`
+        + `<td>${m.referendum ? '' : esc(m.byElection ? spellByeElection(TEXT.byElection, m.contest.electionKey) : TEXT.general)}</td><td class="num">${fmtInt(m.seats)}</td><td class="num">${fmtPct(positive(m.contest.turnoutPct))}</td>`
         + `<td>${esc(contestVerdict(m, fmtInt))}</td></tr>`).join('')}</tbody>
     </table></div>`;
 }

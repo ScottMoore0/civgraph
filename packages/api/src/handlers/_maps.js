@@ -9,7 +9,7 @@
  * in their stored order with the list spliced in at its own place.
  */
 import { API_URLS, indexDocument, indexEntry } from '@civgraph/core/layer-index.js';
-import { PANE_CONTESTS_DOCUMENT, PANE_CORE_DOCUMENT } from '@civgraph/core/catalogue-pane.mjs';
+import { PANE_CONTESTS_DOCUMENT, PANE_CORE_DOCUMENT, PANE_NOTES_DOCUMENT } from '@civgraph/core/catalogue-pane.mjs';
 import { parseJson } from './_records.js';
 import { asStore } from '@civgraph/storage/d1.js';
 import { LAYERS, MAPS, MAP_CARDS } from '../queries/maps.js';
@@ -227,10 +227,11 @@ export async function storedDocumentText(source, name) {
 export const CATALOGUE_VIEWS = {
   pane: 'catalogue/catalogue.json',
   // The pane split for /maps/'s first load (packages/core/src/catalogue-pane.mjs): the core
-  // without contestIndex and electionTexts, and the two of them, asked for when search or an opened
-  // election needs them.
+  // without contestIndex, electionTexts and the maps' notes; the contest index with the election
+  // texts, asked for when search or an opened election needs them; and the notes that an opened row shows.
   'pane-core': PANE_CORE_DOCUMENT,
   contests: PANE_CONTESTS_DOCUMENT,
+  'map-notes': PANE_NOTES_DOCUMENT,
   places: 'catalogue/places.json',
   // The maps' own descriptions and the rows' source lists, which a map's Details page asks for
   // when it opens (build-catalogue.mjs).

@@ -52,7 +52,7 @@ export const NOTE = Object.freeze({
   transfersModelled: "Seats are estimated by counting each contest again, with each party's transfers shared out as that party's transfers went in the counts on record: an estimate, not a forecast.",
   genderNeverInferred: 'The rest are shown as not recorded: gender is never inferred from a name.',
   genderBreakdownHidden: 'A table by gender is shown only where nearly every candidacy in the selection has a recorded gender.',
-  incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.',
+  incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a bye-election since.',
   partyAsPrinted: 'Party is the label on the ballot paper as recorded.',
   partyFolded: "Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed.",
   // Coverage (w46-elections-ready).

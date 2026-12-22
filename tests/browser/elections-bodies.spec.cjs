@@ -14,10 +14,10 @@ test.describe('Civgraph Elections: by-elections and council control', () => {
 
   test('by-elections: summary, filters kept in the address, CSV, keyboard-reachable table', async ({ page }) => {
     await page.goto('/elections/byelections/');
-    await expect(page.locator('h1')).toHaveText('By-elections and vacancies');
+    await expect(page.locator('h1')).toHaveText('Bye-elections and vacancies');
     await expect(page.locator('.cg-tabs__bar a[data-tab="byelections"]')).toHaveAttribute('aria-current', 'page');
     const summary = page.locator('#be-summary');
-    await expect(summary).toContainText(/by-elections, [\d,]+ changed hands\./);
+    await expect(summary).toContainText(/bye-elections, [\d,]+ changed hands\./);
     await expect(page.locator('.el-be-table tbody tr')).toHaveCount(100);
     await page.selectOption('#be-body', 'northern-ireland-assembly');
     await expect(page).toHaveURL(/body=northern-ireland-assembly/);

@@ -141,13 +141,17 @@ test('/_api/catalogue keeps its contract and adds the pane views', async () => {
   assert.equal((await get(catalogueApi, '/_api/catalogue?view=nope')).status, 400);
 });
 
-test('/_api/catalogue?view=pane-core and ?view=contests split the pane: the core without contestIndex and electionTexts, the two of them alone', async () => {
+test('/_api/catalogue?view=pane-core, ?view=contests and ?view=map-notes split the pane: the core without contestIndex, electionTexts and the notes; the index with the texts, and the notes, alone', async () => {
   const whole = file('data/catalogue/catalogue.json');
   const pane = JSON.parse(whole);
   const coreText = (await get(catalogueApi, '/_api/catalogue?view=pane-core')).text;
   const core = JSON.parse(coreText);
   assert.ok(!('contestIndex' in core) && !('electionTexts' in core));
-  const { contestIndex, electionTexts, ...rest } = pane;
+  const { contestIndex, electionTexts, ...rest } = structuredClone(pane);
+  const notes = json(await get(catalogueApi, '/_api/catalogue?view=map-notes'));
+  assert.equal(notes.schemaVersion, pane.schemaVersion);
+  assert.ok(Object.keys(notes.notes).length > 100, 'the notes are the real ones');
+  for (const [id, map] of Object.entries(rest.maps)) { assert.equal(notes.notes[id], map.note, id); delete map.note; }
   assert.deepEqual(core, rest);
   assert.deepEqual(Object.keys(core), Object.keys(rest), 'same key order as the whole');
   assert.ok(coreText.length < whole.length && coreText.endsWith('}\n'));
