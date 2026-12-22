@@ -149,5 +149,10 @@ export const LEGACY_LAYER_ID_PREFIXES = [
   // The NI DEDs of 1926 were the map of 24 Jun 1925 again, shape for shape, and went on 8 Dec 2026
   // (owner). The layer's row comes before the map's, which is a prefix of it.
   ['deds-ni-1926-vector', 'ded-1925-06-24-alias'],
-  ['deds-ni-1926', 'ded-1925-06-24']
+  ['deds-ni-1926', 'ded-1925-06-24'],
+  // The 1920 NI Parliament map's two versions went on 22 Dec 2026 (owner: "I approve the 1920
+  // Parliament map", w61-catalogue decision 4): the map is version 2 (PC_1920.fgb, which has
+  // Rathlin Island in Antrim), and links to either version open it.
+  ['stormont-1920-v1-vector', 'stormont-1920-vector'],
+  ['stormont-1920-v2-vector', 'stormont-1920-vector']
 ];

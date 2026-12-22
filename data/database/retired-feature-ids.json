@@ -28,6 +28,15 @@
       "retired": "2026-12-12",
       "reason": "Wicklow Urban's three ward polygons (one OBJECTID, 875, and one CSO_ID, 15007) joined into the one DED of the 1 Oct 1921 edition (Phelim Birch's note of 24 Oct 2026, point 9)",
       "approval": "owner, in chat, 12 Dec 2026 (\"Yeah that's fine\"), relayed by the wave 53 coordinator"
+    },
+    {
+      "layer": "stormont-1920-vector",
+      "maps": ["stormont-1920"],
+      "id": "6-antrim",
+      "to": "2100",
+      "retired": "2026-12-22",
+      "reason": "The 1920 NI Parliament map's version 2 layer (stormont-1920-v2-vector) numbered Antrim 6-antrim, as its file had no id for it; the map now shows version 2 under the map's own layer, where Antrim keeps the id 2100 it has in version 1, and links to the version 2 layer open this layer",
+      "approval": "owner, in chat, 22 Dec 2026 (\"I approve the 1920 Parliament map\"), relayed by the wave 61 coordinator"
     }
   ]
 }
