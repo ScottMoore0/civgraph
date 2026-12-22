@@ -35,7 +35,9 @@ test('every label fix that names only the import\'s field shows on its count row
   const cases = json('data/elections/corrections/source-checked-fixes.json').records
     .filter((/** @type {any} */ r) => r.sourceFile.includes('/ireland-local/'))
     .flatMap((/** @type {any} */ r) => r.operations.filter((/** @type {any} */ op) => op.op === 'candidate' && op.set.party && !op.set.Party_Name)
-      .map((/** @type {any} */ op) => ({ date: r.sourceFile.split('/').at(-2), area: path.basename(r.sourceFile, '.json'), name: op.name, party: op.set.party })));
+      .map((/** @type {any} */ op) => ({ date: r.sourceFile.split('/').at(-2), area: path.basename(r.sourceFile, '.json'), name: op.name, party: op.set.party })))
+    // The rounds before 1979 have no results book of counts and no count rows: corrections-w61-facts.test.mjs holds theirs.
+    .filter((/** @type {{ date: string }} */ c) => c.date >= '1979');
   assert.ok(cases.length >= 8);
   for (const c of cases) {
     const sidecar = json(`data/elections/roi-local-counts/${c.date}/${c.area}.json`);

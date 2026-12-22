@@ -1698,7 +1698,12 @@ const mapsIn = (s) => s.members.length + (s.local?.length || 0);
 test('N52 the Details page\'s Section line ends with the row\'s name when the row holds several maps, and only then', async ({ page }) => {
   const counties = catalogue.series.find((s) => s.id === 'counties-counties');
   const shelf = catalogue.shelves.find((s) => s.id === counties.shelf);
-  const single = catalogue.series.find((s) => s.subject === 'census-statistics' && mapsIn(s) === 1);
+  // A row of one map under Boundaries, on a shelf with no headings of its own. Statistics has no row of
+  // one map since the seven rows of maps outside Phelim Birch's list went back to their own shelves
+  // (owner, 22 Dec 2026: "keep all the maps and determine yourself where they belong").
+  const flatShelf = (s) => catalogue.shelves.find((x) => x.id === s.shelf)?.flat;
+  const single = catalogue.series.find((s) => s.kind === 'Boundary' && mapsIn(s) === 1 && flatShelf(s) && s.members[0].label === s.name);
+  const singleShelf = catalogue.shelves.find((s) => s.id === single.shelf);
   expect(mapsIn(counties)).toBeGreaterThan(1);
   expect(mapsIn(single)).toBe(1);
   await open(page);
@@ -1708,7 +1713,7 @@ test('N52 the Details page\'s Section line ends with the row\'s name when the ro
   // A row of one map: its name is the page's heading, not repeated on the line.
   await page.evaluate((id) => window.uiController.showCatalogueDetailView(id), single.members[0].id);
   await expect(page.locator('#catalogueDetailView .catalogue-detail__name')).toHaveText(single.name);
-  await expect(trail).toHaveText(`Statistics › ${STATISTIC_CATEGORIES.find((c) => c.series.includes(single.id)).name}`);
+  await expect(trail).toHaveText(`Boundaries › ${singleShelf.name}`);
 });
 
 test('N53 a row\'s second line wraps word by word, each dot kept with the fact before it', async ({ page }) => {

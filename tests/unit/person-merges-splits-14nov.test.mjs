@@ -110,7 +110,7 @@ test('PMS14-07 Patrick Collins of Menlough: the Ballinasloe councillor (ie:3410)
   assert.match(crosswalk, /^ie:3410,ei:2289,Patrick Collins,/m);
   assert.equal(holder('ei:2289'), 110326);
   assert.equal(holder('ie:3410'), 110326);
-  assert.equal(candidacies(110326), 7); // with 1955 (w60-roi-locals)
+  assert.equal(candidacies(110326), 8); // with 1955 (w60-roi-locals) and 1960 (w61-facts)
   assert.ok(!byId.has(132498));
   assert.match(mergeLog, /^IE-EI-CROSSWALK,110326,132498,/m);
 });

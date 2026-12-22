@@ -32,7 +32,7 @@ test.describe('Elections: polling days of 1934, 1955 and 1960', () => {
       await expect(section.locator('[data-poll-day-others] a')).toHaveCount(3);
       await expect(section.locator('[data-poll-day-others] a').first()).toHaveAttribute('href', '/elections/ireland-local-1960-06-28/');
       await expect(section.locator('[data-council-source]')).toContainText('CC BY-SA 4.0');
-      await expect(page.locator('.el-contests tbody tr')).toHaveCount(17);
+      await expect(page.locator('.el-contests tbody tr')).toHaveCount(18); // with Clane, settled from newspapers (w61-facts)
       if (SHOTS) {
         fs.mkdirSync(SHOTS, { recursive: true });
         await page.screenshot({ path: path.join(SHOTS, `1960-06-23-${name}-light.png`), fullPage: true });

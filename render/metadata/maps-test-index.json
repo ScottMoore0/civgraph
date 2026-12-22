@@ -70544,14 +70544,14 @@
     {
       "id": "ni-lidar-a26-pointcloud",
       "sourceMapId": "ni-lidar-a26-pointcloud",
-      "name": "A26 Dualling LiDAR Point Cloud — Glarryford to Ballymena (3D)",
+      "name": "A26 Dualling LiDAR Point Cloud — Glarryford to Drones Road (3D)",
       "category": "Physical Geography",
       "group": "Physical Geography",
       "provider": [
-        "Land & Property Services (OSNI)",
-        "DfI Roads"
+        "DfI Roads",
+        "Fugro-BKS"
       ],
-      "date": 2013,
+      "date": "2013-10",
       "description": "",
       "sourceType": "point-cloud",
       "geometryType": "point-cloud",
@@ -70590,10 +70590,12 @@
         "elevation",
         "A26",
         "Glarryford",
-        "Ballymena",
+        "Drones Road",
         "Physical Geography",
         "maplibre",
-        "DfI Roads"
+        "DfI Roads",
+        "TransportNI",
+        "Fugro-BKS"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/ni-lidar-a26-pointcloud.json"
     },
@@ -81766,7 +81768,7 @@
       "provider": [
         "South Dublin County Council"
       ],
-      "date": "2026-12-20",
+      "date": "2026-07-08",
       "dateAdded": null,
       "dateEffective": null,
       "description": "Planning Register — open-data layer from data.gov.ie (CC BY 4.0). Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
@@ -81775,22 +81777,22 @@
       "renderer": "maplibre",
       "bounds": [
         [
-          53.2091149,
-          -6.5462455
+          53.209115,
+          -6.546245
         ],
         [
-          53.4000516,
+          53.400052,
           -6.191584
         ]
       ],
       "minzoom": 0,
       "maxzoom": 12,
       "sourceLayer": "oda_map_00302_planning_register",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-20.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles",
       "tilesFallback": null,
       "tilePackage": {
         "serving": "cdn",
-        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-20.pmtiles"
+        "localPath": "render/pmtiles/generated/oda-map-00302-planning-register-vector-test.pmtiles"
       },
       "style": {
         "color": "#2980B9",
@@ -81798,7 +81800,7 @@
         "fillOpacity": 0.18,
         "weight": 2
       },
-      "labelProperty": "REF",
+      "labelProperty": "applicantname",
       "labelPropertyFallbacks": [],
       "labelMinZoom": 0,
       "labelMaxZoom": null,
@@ -81827,7 +81829,8 @@
         "GlobalID",
         "regref",
         "Link",
-        "Location"
+        "Location",
+        "applicantname"
       ],
       "keywords": [
         "open-data",

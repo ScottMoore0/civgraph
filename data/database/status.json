@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:19:29.451Z",
+  "generatedAt": "2026-12-22T04:04:35.702Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -642,18 +642,18 @@
         "unit": "contests",
         "about": null,
         "totals": {
-          "known": 2024,
-          "onSite": 2024,
-          "full": 2024,
-          "verified": 1905
+          "known": 2040,
+          "onSite": 2040,
+          "full": 2040,
+          "verified": 1921
         },
         "segments": [
           {
             "label": "1930s",
-            "known": 38,
-            "onSite": 38,
-            "full": 38,
-            "verified": 38,
+            "known": 42,
+            "onSite": 42,
+            "full": 42,
+            "verified": 42,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -666,18 +666,18 @@
           },
           {
             "label": "1950s",
-            "known": 96,
-            "onSite": 96,
-            "full": 96,
-            "verified": 96,
+            "known": 102,
+            "onSite": 102,
+            "full": 102,
+            "verified": 102,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
             "label": "1960s",
-            "known": 184,
-            "onSite": 184,
-            "full": 184,
-            "verified": 184,
+            "known": 190,
+            "onSite": 190,
+            "full": 190,
+            "verified": 190,
             "basis": "No independent list of these contests is held yet, so the total is the contests the site holds."
           },
           {
@@ -2771,8 +2771,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1891,
-          "complete": 1891,
+          "known": 1858,
+          "complete": 1858,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -2929,21 +2929,6 @@
             "versions": 0
           },
           {
-            "id": "water-quality-river-water-quality",
-            "name": "River Water Quality Monitoring 1990 to 2018",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1990,
-              2018
-            ],
-            "known": 13,
-            "complete": 13,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "statistics-other-births-deaths",
             "name": "Births and Deaths",
             "scope": "Ireland",
@@ -2982,18 +2967,6 @@
               2017,
               2025
             ],
-            "known": 10,
-            "complete": 10,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
-            "name": "Geochemistry",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": null,
             "known": 10,
             "complete": 10,
             "partial": 0,
@@ -3068,21 +3041,6 @@
             "years": null,
             "known": 6,
             "complete": 6,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "municipal-services-and-utilities-authorised-waste-sites",
-            "name": "Authorised Landfill Sites",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2013,
-              2017
-            ],
-            "known": 5,
-            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -3193,36 +3151,6 @@
             "versions": 0
           },
           {
-            "id": "water-quality-wfd-status--boundaries",
-            "name": "Water Framework Directive Status",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2015,
-              2018
-            ],
-            "known": 2,
-            "complete": 2,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "water-quality-pollution-risk--boundaries",
-            "name": "Agricultural Critical Risk Areas",
-            "scope": "Northern Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2015,
-              2015
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "settlements-built-up-areas--points",
             "name": "Built-Up Areas",
             "scope": "Republic of Ireland",
@@ -3268,21 +3196,6 @@
             "versions": 0
           },
           {
-            "id": "flooding-and-coastal-risk-extreme-sea-levels",
-            "name": "Extreme Sea Levels",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              2018,
-              2018
-            ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "settlements-geographical-names",
             "name": "Geographical Regions",
             "scope": "Republic of Ireland",
@@ -3303,18 +3216,6 @@
               2026,
               2026
             ],
-            "known": 1,
-            "complete": 1,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
-            "id": "water-quality-river-water-quality-south-dublin",
-            "name": "Monthly River Quality (South Dublin)",
-            "scope": "Republic of Ireland",
-            "shelf": "people-and-places",
-            "years": null,
             "known": 1,
             "complete": 1,
             "partial": 0,
@@ -4176,8 +4077,8 @@
         "id": "local-services-and-amenities",
         "name": "Local Services & Amenities",
         "totals": {
-          "known": 47,
-          "complete": 47,
+          "known": 52,
+          "complete": 52,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4221,6 +4122,21 @@
             ],
             "known": 7,
             "complete": 7,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "municipal-services-and-utilities-authorised-waste-sites",
+            "name": "Authorised Landfill Sites",
+            "scope": "Northern Ireland",
+            "shelf": "local-services-and-amenities",
+            "years": [
+              2013,
+              2017
+            ],
+            "known": 5,
+            "complete": 5,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4333,13 +4249,28 @@
         "id": "water",
         "name": "Water",
         "totals": {
-          "known": 39,
-          "complete": 39,
+          "known": 57,
+          "complete": 57,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
         },
         "series": [
+          {
+            "id": "water-quality-river-water-quality",
+            "name": "River Water Quality Monitoring 1990 to 2018",
+            "scope": "Northern Ireland",
+            "shelf": "water",
+            "years": [
+              1990,
+              2018
+            ],
+            "known": 13,
+            "complete": 13,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
           {
             "id": "rivers-lakes-and-catchments-rivers-and-lakes",
             "name": "Rivers, Lakes & Waterfalls",
@@ -4449,8 +4380,65 @@
             "versions": 0
           },
           {
+            "id": "water-quality-wfd-status--boundaries",
+            "name": "Water Framework Directive Status",
+            "scope": "Northern Ireland",
+            "shelf": "water",
+            "years": [
+              2015,
+              2018
+            ],
+            "known": 2,
+            "complete": 2,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "water-quality-pollution-risk--boundaries",
+            "name": "Agricultural Critical Risk Areas",
+            "scope": "Northern Ireland",
+            "shelf": "water",
+            "years": [
+              2015,
+              2015
+            ],
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "flooding-and-coastal-risk-extreme-sea-levels",
+            "name": "Extreme Sea Levels",
+            "scope": "Republic of Ireland",
+            "shelf": "water",
+            "years": [
+              2018,
+              2018
+            ],
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
             "id": "rivers-lakes-and-catchments-rivers-and-lakes--boundaries",
             "name": "Lakes & Reservoirs",
+            "scope": "Republic of Ireland",
+            "shelf": "water",
+            "years": null,
+            "known": 1,
+            "complete": 1,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "water-quality-river-water-quality-south-dublin",
+            "name": "Monthly River Quality (South Dublin)",
             "scope": "Republic of Ireland",
             "shelf": "water",
             "years": null,
@@ -4493,8 +4481,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 55,
-          "complete": 55,
+          "known": 56,
+          "complete": 56,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4545,8 +4533,8 @@
             "scope": "Ireland",
             "shelf": "environment-and-land-use",
             "years": null,
-            "known": 3,
-            "complete": 3,
+            "known": 4,
+            "complete": 4,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
@@ -4638,8 +4626,8 @@
         "id": "earth-and-terrain",
         "name": "Earth & Terrain",
         "totals": {
-          "known": 58,
-          "complete": 58,
+          "known": 68,
+          "complete": 68,
           "partial": 0,
           "notDrawn": 0,
           "versions": 2
@@ -4671,6 +4659,18 @@
             "partial": 0,
             "notDrawn": 0,
             "versions": 1
+          },
+          {
+            "id": "geophysics-and-geochemical-survey-tellus-rural-soil",
+            "name": "Geochemistry",
+            "scope": "Northern Ireland",
+            "shelf": "earth-and-terrain",
+            "years": null,
+            "known": 10,
+            "complete": 10,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
           },
           {
             "id": "geophysics-and-geochemical-survey-tellus-radiometric",
