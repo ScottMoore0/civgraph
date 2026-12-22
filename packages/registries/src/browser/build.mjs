@@ -62,7 +62,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistry, REPO_ROOT } from '../index.mjs';
-import { electionColoursById } from '../party-resolver.mjs';
+import { electionColoursById, electionNameColours, mapFillColours, paletteColours } from '../party-resolver.mjs';
 import { bodySlugsWithFlag, catalogueBodyAliases, catalogueCouncilNames, niLocalGroupSlugs } from '../councils.mjs';
 import { typesWithBehaviour } from '../layers.mjs';
 import { bodyShortLabels, browserElectionBodies, catalogueShelves } from '../election-bodies.mjs';
@@ -91,6 +91,9 @@ export const PALETTE_SLICES = Object.freeze(['party-palettes.json', 'colours.jso
 export function browserSlices(root = REPO_ROOT) {
   const councils = loadRegistry('councils', { root });
   const parties = loadRegistry('parties', { root });
+  const palettes = /** @type {Parameters<typeof electionNameColours>[0]} */ (/** @type {unknown} */ (parties));
+  const nameColours = electionNameColours(palettes);
+  const fills = mapFillColours(palettes);
   const statuses = loadRegistry('statuses', { root });
   const layers = loadRegistry('layers', { root });
   const electionBodies = loadRegistry('election-bodies', { root });
@@ -124,16 +127,23 @@ export function browserSlices(root = REPO_ROOT) {
       // [label, ...the records it occurs in]: the labels that stand for no party (packages/core/src/party-names.mjs notAPartyLabels).
       noPartyLabels: parties.noPartyLabels.map(({ label, in: corpora }) => [label, ...corpora])
     },
-    // Apart from parties.json: the colours, [party, colour] in the registry's order (a later row wins).
+    // Apart from parties.json: the colours, [name, colour] (a later row wins), each from the party's one
+    // row in the palettes' `electionsById` (party-resolver.mjs).
     'party-palettes.json': {
-      elections: parties.palettes.elections.map(({ party, colour }) => [party, colour]),
-      electionsRegistryWins: parties.palettes.elections.filter((row) => row.registryWins).map(({ party }) => party),
-      // [party id, colour]: the election palette by party id (party-resolver.mjs electionColoursById).
-      electionsById: electionColoursById(/** @type {Parameters<typeof electionColoursById>[0]} */ (/** @type {unknown} */ (parties))),
-      mapLocal: parties.palettes.mapLocal.map(({ party, colour }) => [party, colour]),
-      mapRoi: parties.palettes.mapRoi.map(({ party, colour }) => [party, colour]),
-      mapFill: (parties.palettes.mapFill || []).map(({ party, colour }) => [party, colour]),
-      viewer: parties.palettes.viewer.map(({ party, colour }) => [party, colour]),
+      elections: nameColours.colours,
+      // The names whose colour the build's stamp settles, not the name (resolvePartyColour).
+      electionsFileWins: nameColours.fileWins,
+      // [label as printed, colour]: the labels only their brackets tell from another party's.
+      electionsBracketed: nameColours.bracketed,
+      // [party id, colour], and the ids whose colour differs by body or date.
+      electionsById: electionColoursById(palettes),
+      electionsByIdVaries: palettes.palettes.electionsById.filter((row) => row.when).map((row) => row.party),
+      mapLocal: paletteColours(palettes, 'mapLocal'),
+      mapRoi: paletteColours(palettes, 'mapRoi'),
+      // Area fills: [name, fill] and [the party's own colour, fill] (party-resolver.mjs mapFillColours).
+      mapFill: fills.names,
+      mapFillByColour: fills.byColour,
+      viewer: paletteColours(palettes, 'viewer'),
       neutral: parties.palettes.neutral,
       placeholders: [...parties.palettes.placeholders]
     },

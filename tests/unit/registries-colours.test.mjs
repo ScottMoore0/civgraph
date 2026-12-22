@@ -92,9 +92,9 @@ test('colours: the STV viewer draws each party in its old colour from the colour
   vm.createContext(sandbox);
   vm.runInContext(source, sandbox);
   const getPartyColour = /** @type {(label: string) => string} */ (sandbox.getPartyColour);
-  assert.equal(getPartyColour('Alliance'), '#F6CB2F');
-  assert.equal(getPartyColour('Aontú'), '#44532A');
-  assert.equal(getPartyColour("Workers' Party of Ireland"), '#930C1A');
+  assert.equal(getPartyColour('Alliance'), '#f6cb2f');
+  assert.equal(getPartyColour('Aontú'), '#44532a');
+  assert.equal(getPartyColour("Workers' Party of Ireland"), '#930c1a');
   assert.equal(getPartyColour('No such party'), '#c0c0c0');
   // Every row of the table: a label takes the colour of the last row that folds as it does.
   const normalise = /** @type {(label: string) => string} */ (sandbox.normalisePartyKey);

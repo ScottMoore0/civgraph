@@ -53,34 +53,6 @@ const OFFICIAL_DAIL_NAME_ALIASES = new Map([
   ])]
 ]);
 
-const PARTY_COLOURS = new Map([
-  ['alliance', '#f6cb2f'],
-  ['aontu', '#44532a'],
-  ['conservative', '#0087dc'],
-  ['dup', '#d46a4c'],
-  ['fianna fail', '#66bb66'],
-  ['fianna fail', '#66bb66'],
-  ['fine gael', '#6699ff'],
-  ['green', '#22ac6f'],
-  ['green party', '#22ac6f'],
-  ['independent', '#b8b8b8'],
-  ['independent ireland', '#3bee56'],
-  ['irish labour', '#cc0000'],
-  ['labour', '#cc0000'],
-  ['pbp', '#ff0090'],
-  ['sdlp', '#2aa82c'],
-  ['sinn fein', '#326760'],
-  ['social democrats', '#752f8b'],
-  ['solidarity pbp', '#8e2420'],
-  ['solidarity-pbp', '#8e2420'],
-  ['tuv', '#0c3a6a'],
-  ['uup', '#48a5ee'],
-  ['yes', '#2aa82c'],
-  ['no', '#d46a4c'],
-  ['remain', '#2aa82c'],
-  ['leave', '#d46a4c']
-]);
-
 /**
  * @param {{ aliases?: DailCandidateAlias[] }} data
  * @returns {Map<string, IndexedDailCandidateAlias[]>}
@@ -422,7 +394,7 @@ function buildDailWikipediaCountPayload(rawResult, sidecar, fallbackConstituency
         Party_Abbreviation: localCandidate?.['partyAbbreviation'] || localCandidate?.['dailAbbreviation'] || '',
         Surname: nameParts.surname,
         Occurred_On_Count: String(occurrenceCount),
-        Party_Colour: partyColour(party),
+        Party_Colour: ElectionDomain.partyColour(party),
         Party_Name: party,
         // The label as printed, and an inferred label's flag and evidence, set on the imported
         // candidate by a source-checked fix: the count rows replace that candidate, so carry them.
@@ -474,7 +446,7 @@ function buildDailWikipediaCountPayload(rawResult, sidecar, fallbackConstituency
       Party_Abbreviation: candidate['partyAbbreviation'] || candidate['dailAbbreviation'] || '',
       Surname: nameParts.surname,
       Occurred_On_Count: '1',
-      Party_Colour: partyColour(party),
+      Party_Colour: ElectionDomain.partyColour(party),
       Party_Name: party,
       Status: 'Elected (auto returned)',
       Synthetic_Scraper_Row: '1',
@@ -634,9 +606,3 @@ function normalizeParty(value) {
     .replace(/^People Before Profit(?: Alliance)?$/i, 'PBP');
 }
 
-/** @param {unknown} value */
-function partyColour(value) {
-  const key = normalizeName(value);
-  // The shared registry (packages/core/src/election-domain.mjs) holds the historic and minor parties.
-  return PARTY_COLOURS.get(key) || ElectionDomain.partyColour(value);
-}

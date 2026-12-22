@@ -26,10 +26,13 @@ const NI_PARTIES_WITH_SEATS_SINCE_1973 = ['uup', 'dup', 'sdlp', 'sinn-fein', 'al
   'people-s-democracy', 'irsp', 'democratic-left', 'labour-coalition', 'independent-other',
   'united-loyalist-coalition', 'labour-87', 'ni21', 'aontu', 'cross-community-labour-alternative'];
 
+// Wikipedia's own colour for the party is a grey (owner, 20 Dec 2026: Wikipedia's colours, unadjusted).
+const WIKIPEDIA_GREYS = new Set(['united-unionist-coalition']);
+
 test('fix 1: every NI party with seats since 1973 has a colour of its own by party id', () => {
   const missing = NI_PARTIES_WITH_SEATS_SINCE_1973.filter((id) => {
     const colour = partyColourForId(id);
-    return !colour || colour === NEUTRAL_PARTY_COLOUR || (isPlaceholderPartyColour(colour) && !/^independent/.test(id));
+    return !colour || colour === NEUTRAL_PARTY_COLOUR || (isPlaceholderPartyColour(colour) && !/^independent/.test(id) && !WIKIPEDIA_GREYS.has(id));
   });
   assert.deepEqual(missing, []);
 });
@@ -37,10 +40,10 @@ test('fix 1: every NI party with seats since 1973 has a colour of its own by par
 test('fix 1: the big NI parties are drawn in their own colours, not grey', () => {
   const colours = Object.fromEntries(['dup', 'uup', 'sdlp', 'alliance', 'tuv', 'pbp', 'sinn-fein'].map((id) => [id, partyColourForId(id)]));
   assert.equal(colours['dup'], '#d46a4c');
-  assert.equal(colours['uup'], '#48a5ee');
+  assert.equal(colours['uup'], '#6ca8c9');
   assert.equal(colours['sdlp'], '#2aa82c');
   assert.equal(colours['alliance'], '#f6cb2f');
-  assert.equal(colours['tuv'], '#0c3a6a');
+  assert.equal(colours['tuv'], '#201863');
   assert.equal(colours['sinn-fein'], '#326760');
   assert.ok(colours['pbp'] && colours['pbp'] !== NEUTRAL_PARTY_COLOUR);
   assert.equal(new Set(Object.values(colours)).size, 7, 'seven parties, seven colours');

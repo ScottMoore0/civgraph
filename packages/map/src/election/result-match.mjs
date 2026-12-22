@@ -36,7 +36,15 @@ export function councilFeatureAliases(name = '') {
     aliases.add('Armagh City, Banbridge and Craigavon');
     aliases.add('Armagh City Banbridge Craigavon');
   }
-  return [...aliases].map((value) => String(value || '').trim()).filter(Boolean);
+  // lgd-1984's tiles print this council with two spaces ("NEWRY and  MOURNE").
+  if (normalized === 'newry and mourne') aliases.add('Newry and  Mourne');
+  // The council of Londonderry (1973-84) is Derry City Council from 1984 (the results name it Derry
+  // throughout); lgd-1972 prints LONDONDERRY, lgd-1984 and lgd-1993 DERRY.
+  if (normalized === 'derry' || normalized === 'londonderry' || normalized === 'derry city') {
+    aliases.add('Derry');
+    aliases.add('Londonderry');
+  }
+  return [...new Set([...aliases].map((value) => String(value || '').trim()))].filter(Boolean);
 }
 
 /**
