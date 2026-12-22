@@ -132,9 +132,9 @@ test('93 Labour candidacies, each under its own party', () => {
   assert.equal(n, 93);
 });
 
-test('what the batch leaves alone: Malcolm 1924, and the labels around the changed ones', () => {
+test('what the batch leaves alone: the labels around the changed ones', () => {
   const party = (/** @type {string} */ file, /** @type {string} */ name) => rowsOf(file).rows.find((/** @type {any} */ r) => nameOf(r) === name)?.Party_Name;
-  assert.equal(party('belfast-county-borough-council/1924-01-15/cromac', 'John Malcolm'), 'NI Labour');
+  assert.equal(party('belfast-county-borough-council/1924-01-15/cromac', 'John Malcolm'), 'Belfast Labour'); // settled on 22 Dec 2026 (w61-facts)
   assert.equal(party('newry-urban-district-council/1949-05-18/south-ward', "E. M'Ateer"), 'Independent Labour');
   assert.equal(party('belfast-county-borough-council/1958-05-21/falls', 'J. Macgougan'), 'Irish Labour');
 });
@@ -152,7 +152,7 @@ test('two sources each; where they are the sheet and ARK alone, the record says 
     assert.ok(publishers.size >= 2, r.sourceFile);
     if (r.batch === BATCH && [...publishers].every((p) => /^(Electoral Office|ARK)/.test(p))) assert.match(r.reason, /ARK may have worked from it/, r.sourceFile);
   }
-  const rules = json('data/elections/party-label-interpretations.json').rules.filter((/** @type {any} */ r) => /w60-labour/.test(r.evidence));
+  const rules = json('data/elections/party-label-interpretations.json').rules.filter((/** @type {any} */ r) => /w60-labour; owner approval of 20 Dec 2026/.test(r.evidence));
   assert.equal(rules.length, 9);
 });
 
