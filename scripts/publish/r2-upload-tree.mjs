@@ -77,6 +77,7 @@ function ctOf(name) {
     if (name.endsWith('.webp')) return 'image/webp';
     if (name.endsWith('.jpg') || name.endsWith('.jpeg')) return 'image/jpeg';
     if (name.endsWith('.pdf')) return 'application/pdf';
+    if (name.endsWith('.geojson')) return 'application/geo+json'; // as r2-upload-manifest.mjs sets it
     if (name.endsWith('.json')) return 'application/json';
     if (name.endsWith('.txt')) return 'text/plain; charset=utf-8';
     if (name.endsWith('.csv')) return 'text/csv; charset=utf-8';
