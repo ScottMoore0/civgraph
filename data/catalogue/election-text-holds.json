@@ -1,56 +1,20 @@
 {
  "schemaVersion": 1,
- "about": "Results texts of Northern Ireland elections that are switched off, and party totals they leave out, until the records are settled (owner, 20 December 2026). Read by scripts/build/build-election-texts.mjs, which prints both lists each time. elections: an election in this list shows no results text. recordsHave gives the party totals the records hold now and why they are doubted; when the records no longer hold those figures the build says the hold is out of date and npm run check:election-texts fails, so that a person reads the new text and deletes the entry here. partyTotals: the party is named in the text without its number of seats, and no gain or loss is worked out from it. Delete an entry here once research settles it.",
- "elections": [
-  {
-   "election": "northern-ireland-assembly__1973-06-28",
-   "since": "2026-12-20",
-   "reason": "The three members for West Belfast elected for the West Belfast Loyalist Coalition are filed under other labels: John Laird under the Ulster Unionist Party, Hugh Smyth under independent unionist and Jean Coulter under Vanguard.",
-   "sources": [
-    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 534",
-    "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), pp. 84-85",
-    "ARK, Northern Ireland Elections, 1973 Assembly election, West Belfast (www.ark.ac.uk/elections/awb.htm)"
-   ],
-   "recordsHave": {
-    "uup": 32,
-    "vanguard-unionist-progressive-party": 8,
-    "independent-unionist": 2
-   }
-  },
-  {
-   "election": "northern-ireland-constitutional-convention__1975-05-01",
-   "since": "2026-12-20",
-   "reason": "Jean Coulter (West Belfast) is filed under Vanguard; three sources have her as an Ulster Unionist Party member, which gives the Ulster Unionist Party 19 and Vanguard 14.",
-   "sources": [
-    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), pp. 542-543",
-    "B. M. Walker, Parliamentary Election Results in Ireland, 1918-92 (Dublin: Royal Irish Academy, 1992), p. 89",
-    "ARK, Northern Ireland Elections, 1975 Convention election, West Belfast (www.ark.ac.uk/elections/cwb.htm)"
-   ],
-   "recordsHave": {
-    "uup": 18,
-    "vanguard-unionist-progressive-party": 15
-   }
-  }
- ],
- "partyTotals": [
+ "about": "Results texts of Northern Ireland elections that are switched off, party totals they leave out, and party totals stated in words the owner approved (owner, 20 and 22 December 2026). Read by scripts/build/build-election-texts.mjs, which prints all three lists each time. elections: an election in this list shows no results text. recordsHave gives the party totals the records hold now and why they are doubted; when the records no longer hold those figures the build says the hold is out of date and npm run check:election-texts fails, so that a person reads the new text and deletes the entry here. partyTotals: the party is named in the text without its number of seats, and no gain or loss is worked out from it. wordings: the party's total is a sentence of its own, data/registries/election-text.json sentence `sentence`, kept while the records give recordsHave seats; if they give another number the check fails, for the owner approved the words for that figure. Delete an entry here once research settles it.",
+ "elections": [],
+ "partyTotals": [],
+ "wordings": [
   {
    "election": "local-government-local-government-districts__1973-05-30",
    "party": "uup",
-   "since": "2026-12-20",
-   "reason": "The records have 216: 211 members described as Official Unionist or Unionist on the official sheets, and five from Cookstown. Other counts are 233 (Elliott and Flackes) and 194 with 22 plain \"Unionists\" apart (ARK). How the text may state the total waits for the owner.",
+   "sentence": "district.parties-official-unionists",
+   "recordsHave": 216,
+   "approved": "owner, 22 December 2026 (item C23)",
+   "reason": "The 216 are the members described as Official Unionist or Unionist on the official result sheets (211), and five Cookstown members listed there as non-party whom the Belfast News-Letter and Elliott and Flackes call Unionists. Not all of them were members of the party, so the sentence says how they were elected.",
    "sources": [
-    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), p. 532",
-    "ARK, Northern Ireland Elections, Local government elections 1973"
-   ]
-  },
-  {
-   "election": "local-government-local-government-districts__1997-05-21",
-   "party": "uup",
-   "since": "2026-12-20",
-   "reason": "The records have 185, as ARK's 26 council rows add up to; CAIN's 188 gives the party three members too many at Newtownabbey. That the text may state the total waits for the owner.",
-   "sources": [
-    "ARK, Northern Ireland Elections, Local government elections 1997 (www.ark.ac.uk/elections/flg97.htm)",
-    "CAIN, Results of elections held in Northern Ireland: local government, 21 May 1997 (cain.ulster.ac.uk/issues/politics/election/rd1997.htm)"
+    "Official result sheets, local government elections, 30 May 1973, read on 20 December 2026 (Civgraph report w60-uup)",
+    "Belfast News-Letter, 1 and 2 June 1973",
+    "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999)"
    ]
   }
  ]

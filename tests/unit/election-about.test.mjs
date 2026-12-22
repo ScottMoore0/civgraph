@@ -44,6 +44,12 @@ test('a held election has no text, and a hold the records have passed is a probl
   assert.match(textsToShow([], { elections: [hold('z', { uup: 1 })], partyTotals: [] }, {}).problems.join(), /z is not an election/);
 });
 
+test('an approved wording stands while the records give its figure, and is a problem once they do not', () => {
+  const wording = { election: 'a', party: 'uup', sentence: 's', recordsHave: 216, approved: 'owner', sources: ['s'] };
+  assert.deepEqual(textsToShow([described('a', { uup: 216 })], { elections: [], partyTotals: [], wordings: [wording] }, {}).problems, []);
+  assert.match(textsToShow([described('a', { uup: 214 })], { elections: [], partyTotals: [], wordings: [wording] }, {}).problems.join(), /approved for 216 seats; the records now have 214/);
+});
+
 test('an election a person has described gets no text from the program, and a party without a name is a problem', () => {
   assert.deepEqual(textsToShow([described('a', {}), described('b', {})], { elections: [], partyTotals: [] }, { a: {} }).texts, { b: 'Text of b.' });
   const unnamed = textsToShow([{ ...described('a', {}, ''), unnamedParty: 'new-party' }], { elections: [], partyTotals: [] }, {});

@@ -15,6 +15,7 @@
  *   - a party that won seats and has no name in the sentences (that election's text is left out);
  *   - a hold that is out of date: the records no longer have the figures it was made for. Read the
  *     election's new text, then delete the hold;
+ *   - an approved wording of a party total whose figure the records no longer give;
  *   - a Context text with no author, or one not in the file's list, or for no election;
  *   - (--check) texts that are not what the records give now: run the build.
  */
@@ -28,7 +29,11 @@ import { readElectionFacts } from './election-text/facts.mjs';
 
 /** @typedef {{ election: string, since: string, reason: string, sources: string[], recordsHave: Record<string, number> }} Hold */
 /** @typedef {{ election: string, party: string, since: string, reason: string, sources: string[] }} WithheldTotal */
-/** @typedef {{ elections: Hold[], partyTotals: WithheldTotal[] }} Holds */
+/**
+ * A party total stated in words the owner approved, kept while the records give the figure it was approved for.
+ * @typedef {{ election: string, party: string, sentence: string, recordsHave: number, approved: string, sources: string[] }} Wording
+ */
+/** @typedef {{ elections: Hold[], partyTotals: WithheldTotal[], wordings?: Wording[] }} Holds */
 /** @typedef {ReturnType<typeof describeElections>[number]} Described */
 
 /**
@@ -47,6 +52,10 @@ export function textsToShow(described, holds, written) {
     if (!now) { problems.push(`${HOLDS_FILE}: ${hold.election} is not an election the program describes`); continue; }
     const moved = Object.entries(hold.recordsHave).filter(([party, n]) => (now.bySeats[party] || 0) !== n).map(([party, n]) => `${party} ${n}, now ${now.bySeats[party] || 0}`);
     if (moved.length) problems.push(`${now.title}: the hold of ${hold.since} is out of date (${moved.join('; ')}). Read its new text, then delete the hold in ${HOLDS_FILE}:\n    ${now.text}`);
+  }
+  for (const wording of holds.wordings || []) {
+    const now = byKey.get(wording.election)?.bySeats[wording.party] || 0;
+    if (now !== wording.recordsHave) problems.push(`${HOLDS_FILE}: the wording of ${wording.party} in ${wording.election} was approved for ${wording.recordsHave} seats; the records now have ${now}. Ask whether it still stands, then change or delete it`);
   }
   for (const total of holds.partyTotals) if (!byKey.get(total.election)?.bySeats[total.party]) problems.push(`${HOLDS_FILE}: ${total.party} has no seats in ${total.election}`);
   const held = new Set(holds.elections.map((h) => h.election));
@@ -99,7 +108,7 @@ function main(args) {
   const holds = read(HOLDS_FILE);
   /** @type {string[]} */
   const notes = [];
-  const described = describeElections(readElectionFacts(REPO_ROOT), words, { withheld: holds.partyTotals, notes });
+  const described = describeElections(readElectionFacts(REPO_ROOT), words, { withheld: holds.partyTotals, wordings: holds.wordings || [], notes });
   const { texts, problems, held, personal } = textsToShow(described, holds, read(DESCRIPTIONS_FILE).elections || {});
   problems.push(...contextProblems(read(CONTEXTS_FILE), new Set(described.map((d) => d.key))));
 
@@ -118,6 +127,7 @@ function main(args) {
   for (const note of new Set(notes)) console.log(`note: ${note}`);
   for (const title of held) console.log(`held: ${title} shows no text (${HOLDS_FILE})`);
   for (const t of holds.partyTotals) console.log(`held: ${t.election} does not state the total of ${t.party}`);
+  for (const t of holds.wordings || []) console.log(`worded: ${t.election} states the total of ${t.party} as the owner approved (${t.approved})`);
   for (const title of personal) console.log(`written by a person: ${title} keeps its own description`);
   for (const p of problems) console.log(`PROBLEM: ${p}`);
   console.log(`election texts: ${Object.keys(texts).length} of ${described.length} elections; ${changes.length} changed${check ? '' : `, written to ${RESULTS_TEXTS_FILE}`}; ${problems.length} problem(s)`);

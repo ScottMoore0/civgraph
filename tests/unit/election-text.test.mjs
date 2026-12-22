@@ -26,6 +26,8 @@ import { loadRegistry, registryErrors, REPO_ROOT } from '@civgraph/registries/in
 const fixture = (/** @type {string} */ name) => JSON.parse(readFileSync(new URL(`../fixtures/election-text/${name}`, import.meta.url), 'utf8'));
 /** @type {Words} */
 const WORDS = fixture('words.json');
+/** The words as they are now (the approved sentences only grow). */
+const WORDS_NOW = loadRegistry('election-text');
 /** @type {Record<string, string>} */
 const PYTHON = fixture('python-texts.json');
 
@@ -131,6 +133,16 @@ test('a total that sources disagree on is left out of the text, and out of any g
   assert.match(text(`${DISTRICT}1977-05-18`, now), /Compared with 1973, the Democratic Unionist Party gained 53 seats\./);
   assert.match(text(`${DISTRICT}2001-06-07`, now), /Compared with 1997, the Democratic Unionist Party gained 40 seats\./);
   for (const [key, t] of now) if (t !== TEXT.get(key)) assert.match(key, /districts__(1973|1977|1997|2001)/);
+});
+
+test('a total in words a person approved is a sentence of its own, before the other parties', () => {
+  const key = `${DISTRICT}1973-05-30`;
+  const wordings = [{ election: key, party: 'uup', sentence: 'district.parties-official-unionists' }];
+  const now = textsOf(facts(), WORDS_NOW, { wordings });
+  const uup = /** @type {number} */ (describeElections(facts(), WORDS_NOW).find((d) => d.key === key)?.bySeats['uup']);
+  assert.match(text(key, now), new RegExp(`first past the post at the previous council elections\\. Candidates elected as Official Unionists or Unionists won ${uup} of the 526 seats\\. The SDLP won 83 seats \\(15\\.8%\\) and Alliance won 63 \\(12\\.0%\\)\\.$`));
+  // The rounds after are compared with the same figure.
+  assert.equal(text(`${DISTRICT}1977-05-18`, now), text(`${DISTRICT}1977-05-18`));
 });
 
 test('a party without a name leaves out that election\'s text and says which party', () => {

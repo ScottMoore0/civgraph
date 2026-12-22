@@ -329,6 +329,10 @@
    "when": "The parties with the most seats, up to parties_named, with their share of the seats: the first.",
    "text": "{party} won {n} seats ({share})"
   },
+  "district.parties-official-unionists": {
+   "when": "The councils of 1973: the Ulster Unionist total, in the words the owner approved on 22 December 2026 (data/catalogue/election-text-holds.json wordings).",
+   "text": "Candidates elected as Official Unionists or Unionists won {n} of the {seats} seats"
+  },
   "district.others": {
    "when": "Each further party.",
    "text": "{party} won {n} ({share})"

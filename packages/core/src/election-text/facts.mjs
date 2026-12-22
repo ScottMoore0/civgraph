@@ -41,14 +41,16 @@ import { byText } from './words.mjs';
  *   wonBefore: by body, the parties that won a seat there before its series starts
  */
 /** @typedef {{ election: string, party: string }} WithheldFigure */
+/** @typedef {{ election: string, party: string, sentence: string }} Wording  a party total stated in words a person approved: the id of its sentence */
 /**
  * An election with its sums.
  * @typedef {ElectionFacts & {
  *   contests: Contest[], bySeats: Record<string, number>, votes: Record<string, number>, seats: number,
- *   allContested: boolean, validVotes: number, series: Tallied[], withheld: Set<string>
+ *   allContested: boolean, validVotes: number, series: Tallied[], withheld: Set<string>, wordings: Map<string, string>
  * }} Tallied
  *   series: the elections of the same body, oldest first (empty when it is not one of a series);
- *   withheld: parties whose totals are not stated, because sources disagree
+ *   withheld: parties whose totals are not stated, because sources disagree;
+ *   wordings: party -> the id of the sentence its total is stated in, where a person approved one
  */
 
 /** Parties the records give for "no party recorded". */
@@ -60,9 +62,10 @@ export const NOT_RECORDED = Object.freeze(['no-label', 'no-party-recorded']);
  * @param {ElectionFacts} election
  * @param {Words} words
  * @param {readonly WithheldFigure[]} withheld
+ * @param {readonly Wording[]} wordings
  * @returns {Tallied}
  */
-function tally(election, words, withheld) {
+function tally(election, words, withheld, wordings) {
   /** @type {Record<string, number>} */
   const bySeats = {};
   /** @type {Record<string, number>} */
@@ -83,7 +86,8 @@ function tally(election, words, withheld) {
     allContested: contests.length > 0 && !contests.some((c) => c.uncontested),
     validVotes: Object.values(votes).reduce((n, v) => n + v, 0),
     series: [],
-    withheld: new Set(withheld.filter((w) => w.election === election.key).map((w) => w.party))
+    withheld: new Set(withheld.filter((w) => w.election === election.key).map((w) => w.party)),
+    wordings: new Map(wordings.filter((w) => w.election === election.key).map((w) => [w.party, w.sentence]))
   };
 }
 
@@ -92,10 +96,11 @@ function tally(election, words, withheld) {
  * @param {ElectionFacts[]} elections
  * @param {Words} words
  * @param {readonly WithheldFigure[]} [withheld]
+ * @param {readonly Wording[]} [wordings]
  * @returns {Tallied[]}
  */
-export function talliedElections(elections, words, withheld = []) {
-  const all = elections.map((e) => tally(e, words, withheld));
+export function talliedElections(elections, words, withheld = [], wordings = []) {
+  const all = elections.map((e) => tally(e, words, withheld, wordings));
   /** @type {Map<string, Tallied[]>} */
   const series = new Map();
   for (const e of [...all].sort((a, b) => byText(a.date, b.date))) {

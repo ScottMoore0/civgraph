@@ -164,7 +164,10 @@ function district(w, e) {
     if (old && old !== systemOf(w, e)) out.push(w.say('district.system', { old }));
   }
   const rows = ranked(e, w.isParty).filter(([p]) => w.isParty(p)).slice(0, w.setting('parties_named'));
-  out.push(`${joined(rows.map(([p, n], i) => w.say(`district.${i ? 'others' : 'parties'}${e.withheld.has(p) ? '-no-figure' : ''}`, { party: w.party(p), n, share: shareText(n, e.seats) })))}.`);
+  // A total in words a person approved is a sentence of its own, before the other parties'.
+  for (const [p, n] of rows) if (e.wordings.has(p)) out.push(`${w.say(/** @type {string} */ (e.wordings.get(p)), { party: w.party(p), n, seats: e.seats, share: shareText(n, e.seats) })}.`);
+  const rest = rows.filter(([p]) => !e.wordings.has(p));
+  if (rest.length) out.push(`${joined(rest.map(([p, n], i) => w.say(`district.${i ? 'others' : 'parties'}${e.withheld.has(p) ? '-no-figure' : ''}`, { party: w.party(p), n, share: shareText(n, e.seats) })))}.`);
   out.push(...extraSentences(w, e, ['first-largest', 'first-seats', 'changes']));
   const without = e.contests.filter((c) => c.uncontested);
   if (without.length) {
@@ -277,12 +280,13 @@ function tidy(text) {
  * The results text of every election: its text, or the party the words have no name for.
  * @param {Facts} facts
  * @param {Words} words
- * @param {{ withheld?: readonly WithheldFigure[], notes?: string[] }} [options]  withheld: party totals left
- *   unstated because sources disagree; notes: filled with what a person should know
+ * @param {{ withheld?: readonly WithheldFigure[], wordings?: readonly Wording[], notes?: string[] }} [options]  withheld: party
+ *   totals left unstated because sources disagree; wordings: totals stated in words a person approved;
+ *   notes: filled with what a person should know
  * @returns {{ key: string, title: string, text: string, unnamedParty?: string, bySeats: Record<string, number> }[]}
  */
-export function describeElections(facts, words, { withheld = [], notes = [] } = {}) {
-  const elections = talliedElections(facts.elections, words, withheld);
+export function describeElections(facts, words, { withheld = [], wordings = [], notes = [] } = {}) {
+  const elections = talliedElections(facts.elections, words, withheld, wordings);
   const w = writer(facts, elections, words, notes);
   return elections.map((e) => {
     const { key, title, bySeats } = e;
