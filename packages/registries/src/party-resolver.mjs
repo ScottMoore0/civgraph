@@ -457,7 +457,7 @@ const unbracketedKey = (name) => partyNameKey(name.replace(/\([^)]*\)/g, ' '));
  * @returns {{ colours: Array<[string, string]>, fileWins: string[], bracketed: Array<[string, string]> }}
  */
 export function electionNameColours(registry) {
-  const { resolve, isContextual } = createPartyResolver(registry);
+  const { isContextual } = createPartyResolver(registry);
   const colourOf = createPartyColours(registry);
   const varies = new Set(registry.palettes.electionsById.filter((row) => row.when).map((row) => row.party));
   /** @type {Map<string, { name: string, colour: string, fileWins: boolean }>} the name as a reader folds it -> its colour */

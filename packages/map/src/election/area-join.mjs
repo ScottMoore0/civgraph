@@ -358,7 +358,7 @@ export function resultPaintOptions(labelInput, idProperty, councils) {
  * @param {JoinResult[]} results
  * @param {(result: JoinResult) => unknown} valueForResult
  * @param {F} fallback
- * @param {{ labelInput: unknown, idProperty?: string | null, labelVariants?: (label: string) => string[], include?: (result: JoinResult) => boolean, ignoreCase?: boolean }} options
+ * @param {{ labelInput: unknown, idProperty?: string | null | undefined, labelVariants?: (label: string) => string[], include?: (result: JoinResult) => boolean, ignoreCase?: boolean }} options
  * @returns {F | unknown[]}
  */
 export function resultMatchExpression(results, valueForResult, fallback, options) {
