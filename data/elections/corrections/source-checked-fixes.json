@@ -459622,6 +459622,76 @@
       ]
     },
     {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1934-06-26/sligo.json",
+      "source": {
+        "title": "Western People, 30 June 1934, p. 5 (Sligo: Mulligan 215)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=WTP19340630.1.5",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Press, 29 June 1934, p. 11 (Sligo: valid votes 5,707)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19340629.1.11",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        }
+      ],
+      "reason": "Martin Mulligan had 215 first preferences, as the Western People prints, not IrelandElection.com's 213, and the valid poll was 5,707, as the Irish Press prints, not 5,705. With them the council's four areas come to the poll the Department of Housing gives, and the quota is the 635 that IrelandElection.com and the Irish Press print.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Martin Mulligan",
+          "set": {
+            "first_pref": 215,
+            "counts": [
+              215
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5707
+        }
+      ]
+    },
+    {
+      "batch": "w61-council-areas-2026-12-22",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1960-06-23/carrickmacross.json",
+      "source": {
+        "title": "Irish Independent, 25 June 1960, p. 14 (Carrickmacross: valid poll 5,697; J. McArdle 485)",
+        "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19600625.1.14",
+        "kind": "newspaper",
+        "accessed": "2026-12-22"
+      },
+      "additionalSources": [],
+      "reason": "John McArdle had 485 first preferences and the valid poll was 5,697, as the Irish Independent prints, not IrelandElection.com's 484 and 5,696. With them the council's areas come to the valid poll the Department of Housing gives.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John McArdle",
+          "set": {
+            "first_pref": 485,
+            "counts": [
+              485
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5697
+        }
+      ]
+    },
+    {
       "batch": "w58-records-2026-12-17",
       "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/cork-city.json",
       "source": {
