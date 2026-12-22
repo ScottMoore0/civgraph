@@ -70544,14 +70544,14 @@
     {
       "id": "ni-lidar-a26-pointcloud",
       "sourceMapId": "ni-lidar-a26-pointcloud",
-      "name": "A26 Dualling LiDAR Point Cloud — Glarryford to Ballymena (3D)",
+      "name": "A26 Dualling LiDAR Point Cloud — Glarryford to Drones Road (3D)",
       "category": "Physical Geography",
       "group": "Physical Geography",
       "provider": [
-        "Land & Property Services (OSNI)",
-        "DfI Roads"
+        "DfI Roads",
+        "Fugro-BKS"
       ],
-      "date": 2013,
+      "date": "2013-10",
       "description": "",
       "sourceType": "point-cloud",
       "geometryType": "point-cloud",
@@ -70590,10 +70590,12 @@
         "elevation",
         "A26",
         "Glarryford",
-        "Ballymena",
+        "Drones Road",
         "Physical Geography",
         "maplibre",
-        "DfI Roads"
+        "DfI Roads",
+        "TransportNI",
+        "Fugro-BKS"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/ni-lidar-a26-pointcloud.json"
     },

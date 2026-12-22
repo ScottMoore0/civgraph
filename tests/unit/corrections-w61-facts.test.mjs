@@ -162,3 +162,10 @@ test('the council areas settled from newspapers (sixteen filed, two corrected) a
     }
   }
 });
+
+test('two party labels of 1960 are the newspapers\', not IrelandElection.com\'s', () => {
+  const party = (/** @type {string} */ slug, /** @type {string} */ name) => contestOf(`ireland-local/1960-06-29/${slug}`).candidates.find((/** @type {any} */ c) => c.name === name)?.party;
+  assert.equal(party('castlebar', 'Michael Fadden'), 'Clann na Talmhan');
+  assert.equal(party('ballyjamesduff', "Patrick O'Reilly"), 'Fine Gael');
+  assert.equal(party('ballyjamesduff', 'Patrick Reilly'), 'Clann na Poblachta');
+});
