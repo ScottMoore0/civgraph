@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T04:04:35.702Z",
+  "generatedAt": "2026-12-22T05:31:49.943Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -298,7 +298,7 @@
         "licence": "Crown copyright, Open Government Licence",
         "unit": "items",
         "known": {
-          "value": 194,
+          "value": 197,
           "approximate": false,
           "basis": "Acts, Orders and Statutory Rules for Northern Ireland on legislation.gov.uk whose titles name boundaries, electoral areas, constituencies, wards or elections (a title search, so it misses some), together with any further items the site cites."
         },
@@ -306,11 +306,11 @@
           {
             "key": "cited",
             "label": "Cited on the site",
-            "value": 117
+            "value": 120
           }
         ],
         "facts": [
-          "186 found by the title search, and 8 more that the site cites."
+          "186 found by the title search, and 11 more that the site cites."
         ],
         "note": "Many older boundary orders (extensions of towns, for example) are not on legislation.gov.uk at all; the site cites those from the Belfast Gazette instead.",
         "detail": null,
@@ -2166,7 +2166,7 @@
           "complete": 11,
           "partial": 0,
           "notDrawn": 0,
-          "versions": 6
+          "versions": 7
         },
         "series": [
           {
@@ -2209,7 +2209,7 @@
             "complete": 1,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 0
+            "versions": 1
           },
           {
             "id": "civil-parishes-civil-parishes",
@@ -2245,7 +2245,7 @@
           "complete": 49,
           "partial": 56,
           "notDrawn": 23,
-          "versions": 5
+          "versions": 7
         },
         "series": [
           {
@@ -2411,7 +2411,7 @@
             "complete": 2,
             "partial": 0,
             "notDrawn": 0,
-            "versions": 1
+            "versions": 3
           },
           {
             "id": "local-government-poor-law-unions",
@@ -2518,8 +2518,8 @@
         "id": "elections-and-representation",
         "name": "Elections & Representation",
         "totals": {
-          "known": 220,
-          "complete": 129,
+          "known": 222,
+          "complete": 131,
           "partial": 88,
           "notDrawn": 3,
           "versions": 14
@@ -2586,6 +2586,21 @@
             "versions": 1
           },
           {
+            "id": "constituencies-parliamentary-constituencies",
+            "name": "Westminster Constituencies",
+            "scope": "Ireland",
+            "shelf": "elections-and-representation",
+            "years": [
+              1885,
+              2023
+            ],
+            "known": 12,
+            "complete": 12,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 1
+          },
+          {
             "id": "constituencies-ni-parliament",
             "name": "Northern Ireland Constituencies",
             "scope": "Northern Ireland",
@@ -2599,21 +2614,6 @@
             "partial": 1,
             "notDrawn": 0,
             "versions": 0
-          },
-          {
-            "id": "constituencies-parliamentary-constituencies",
-            "name": "Westminster Constituencies",
-            "scope": "Ireland",
-            "shelf": "elections-and-representation",
-            "years": [
-              1885,
-              2024
-            ],
-            "known": 10,
-            "complete": 10,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 1
           },
           {
             "id": "electoral-divisions-district-electoral-divisions--ireland",
@@ -2666,8 +2666,8 @@
             "scope": "Northern Ireland",
             "shelf": "elections-and-representation",
             "years": [
-              1972,
-              2012
+              1973,
+              2014
             ],
             "known": 5,
             "complete": 5,
@@ -3112,7 +3112,7 @@
             "shelf": "people-and-places",
             "years": [
               2005,
-              2015
+              2014
             ],
             "known": 2,
             "complete": 2,
@@ -4481,8 +4481,8 @@
         "id": "environment-and-land-use",
         "name": "Environment & Land Use",
         "totals": {
-          "known": 56,
-          "complete": 56,
+          "known": 58,
+          "complete": 58,
           "partial": 0,
           "notDrawn": 0,
           "versions": 0
@@ -4521,8 +4521,8 @@
               2018,
               2019
             ],
-            "known": 5,
-            "complete": 5,
+            "known": 7,
+            "complete": 7,
             "partial": 0,
             "notDrawn": 0,
             "versions": 0
