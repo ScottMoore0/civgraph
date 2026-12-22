@@ -201,14 +201,6 @@ export default {
    ]
   ],
   [
-   "electoral-commission",
-   "Electoral Commission",
-   "Electoral Commission",
-   [
-    "Electoral Commission"
-   ]
-  ],
-  [
    "eoni",
    "Electoral Office for Northern Ireland",
    "EONI",
@@ -273,30 +265,12 @@ export default {
    ]
   ],
   [
-   "iho",
-   "International Hydrographic Organization",
-   "IHO",
-   [
-    "IHO"
-   ]
-  ],
-  [
    "vliz",
    "Flanders Marine Institute (VLIZ)",
    "VLIZ",
    [
     "Flanders Marine Institute"
    ]
-  ],
-  [
-   "ibc-ni-1967",
-   "Interim Boundary Commission for Northern Ireland",
-   "Interim Boundary Commission",
-   [
-    "Interim Boundary Commission for Northern Ireland"
-   ],
-   "NI",
-   "Interim Boundary Commission"
   ],
   [
    "lps",
