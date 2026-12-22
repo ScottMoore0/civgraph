@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T00:52:25.734Z",
+  "generatedAt": "2026-12-22T18:27:47.597Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,24 +10,13 @@
   },
   "scopedRun": {
     "ids": [
-      "baronies-all-ireland-ungeneralised-vector",
-      "tailte-gaeltacht-boundaries-ungeneralised-vector",
-      "tailte-gaeltacht-language-planning-area-boundaries-ungeneralised-vector",
-      "ni-livestock-poultry-2019-vector",
-      "ni-livestock-poultry-commercial-2019-vector",
-      "eds-munster-1911-vector",
-      "eds-munster-1926-vector",
-      "eds-munster-1955-vector",
-      "eds-munster-1965-vector",
-      "eds-munster-1966-vector",
-      "eds-munster-1970-vector",
-      "eds-roi-1921-munster-vector",
-      "nuts-2-1999-vector",
-      "nuts-3-1999-vector",
-      "nuts-2-2024-2027-vector",
-      "nuts-3-2024-2027-vector"
+      "hed-sites-and-monuments-vector",
+      "ni-listed-buildings-vector",
+      "ni-industrial-heritage-vector",
+      "ni-defence-heritage-vector",
+      "ni-scheduled-monument-areas-vector"
     ],
-    "checked": 16
+    "checked": 5
   },
   "results": [
     {
@@ -5230,16 +5219,17 @@
     },
     {
       "layerId": "hed-sites-and-monuments-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/hed-sites-and-monuments-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/hed-sites-and-monuments-vector-2026-12-22.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/8951024",
+      "contentRange": "bytes 0-15/8991741",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T18:27:46.526Z"
     },
     {
       "layerId": "highlands-above-199m-vector",
@@ -5870,16 +5860,17 @@
     },
     {
       "layerId": "ni-defence-heritage-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-defence-heritage-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-defence-heritage-vector-2026-12-22.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/5803743",
+      "contentRange": "bytes 0-15/7945013",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T18:27:46.793Z"
     },
     {
       "layerId": "ni-health-trust-boundaries-vector",
@@ -5909,16 +5900,17 @@
     },
     {
       "layerId": "ni-industrial-heritage-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-industrial-heritage-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-industrial-heritage-vector-2026-12-22.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/6459724",
+      "contentRange": "bytes 0-15/6478675",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T18:27:47.048Z"
     },
     {
       "layerId": "ni-land-classification-vector",
@@ -5948,16 +5940,17 @@
     },
     {
       "layerId": "ni-listed-buildings-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-listed-buildings-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-listed-buildings-vector-2026-12-22.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/6477226",
+      "contentRange": "bytes 0-15/10771927",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T18:27:47.292Z"
     },
     {
       "layerId": "ni-livestock-bovine-vector",
@@ -6065,16 +6058,17 @@
     },
     {
       "layerId": "ni-scheduled-monument-areas-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-scheduled-monument-areas-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/ni-scheduled-monument-areas-vector-2026-12-22.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/1534168",
+      "contentRange": "bytes 0-15/1502445",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-22T18:27:47.428Z"
     },
     {
       "layerId": "ni-townlands-1844-vector",
