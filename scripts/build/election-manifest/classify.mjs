@@ -82,7 +82,7 @@ function contestTypeForElection(entry) {
   const text = normalizeName(`${entry?.body || ''} ${entry?.displayTitle || canonicalElectionTitle(entry || {}) || ''} ${entry?.date || ''}`);
   if (bodySlug === 'ireland-referendum' || /\breferendum\b/.test(text)) return 'referendum';
   if (/\brecall petition\b/.test(text)) return 'recall-petition';
-  if (bodySlug === 'house-of-commons-of-the-united-kingdom' && String(entry?.date || '').slice(0, 10) === '2018-08-29') return 'recall-petition';
+  if (bodySlug === 'house-of-commons-of-the-united-kingdom' && String(entry?.date || '').slice(0, 10) === '2018-09-19') return 'recall-petition';
   return 'election';
 }
 

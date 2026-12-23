@@ -9,7 +9,7 @@ test('general elections, by-elections and recall petitions apart; the rest in th
     { key: 'dail-eireann__2024-11-29', contestType: 'election', kind: 'general' },
     { key: 'dail-eireann__1923-10-25', contestType: 'election', kind: 'by-election' },
     // North Antrim 2018: its kind is "by-election", but a petition is not a poll of candidates.
-    { key: 'house-of-commons-of-the-united-kingdom__2018-08-29', contestType: 'recall-petition', kind: 'by-election' },
+    { key: 'house-of-commons-of-the-united-kingdom__2018-09-19', contestType: 'recall-petition', kind: 'by-election' },
     { key: 'ireland-referendum__2018-05-25', contestType: 'referendum' },
     { key: 'fianna-fail-programme-for-government-ballot__2020-06-26', contestType: 'referendum' },
     { key: 'house-of-commons-of-the-united-kingdom__1801-01-01', contestType: 'union-roll', kind: 'union' },

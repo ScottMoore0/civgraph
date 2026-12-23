@@ -299,7 +299,7 @@ export class PaneMethods {
       .sort((a, b) => (Number(b.turnoutPct) || 0) - (Number(a.turnoutPct) || 0));
     const overall = Number(mode?.['overallTurnoutPct']);
     const source = mode?.['sourceUrl']
-      ? ` <a href="${escapeHtml(mode['sourceUrl'])}" target="_blank" rel="noopener">Source (ARK)</a>.`
+      ? ` <a href="${escapeHtml(mode['sourceUrl'])}" target="_blank" rel="noopener">Source (${escapeHtml(mode['sourceName'] || 'ARK')})</a>.`
       : '';
     const rows = results.map((result) => `
       <tr>

@@ -266,7 +266,7 @@ export async function buildReferendumGeographyModes(entry, bundle, layerBySource
   const dateDir = path.join(ELECTION_ROOT, entry.bodySlug, entry.date);
   const sidecarPath = path.join(dateDir, '_turnout_by_constituency.json');
   if (!existsSync(sidecarPath)) return null;
-  /** @type {{ rows?: Array<{ constituency: string, turnout_pct?: number | null }>, overall_turnout_pct?: number | null, source_url?: string }} */
+  /** @type {{ rows?: Array<{ constituency: string, turnout_pct?: number | null }>, overall_turnout_pct?: number | null, source_url?: string, source_name?: string }} */
   const sidecar = readJson(sidecarPath);
   const layer = layerBySource.get(config.sourceMapId);
   if (!layer) return null;
@@ -320,6 +320,7 @@ export async function buildReferendumGeographyModes(entry, bundle, layerBySource
     note: config.note,
     overallTurnoutPct: sidecar.overall_turnout_pct ?? null,
     sourceUrl: sidecar.source_url || null,
+    ...(sidecar.source_name ? { sourceName: sidecar.source_name } : {}),
     matchedCount: matched,
     totalConstituencies: turnoutResults.length,
     mainLikeTotals: { turnoutPct: sidecar.overall_turnout_pct ?? null },

@@ -120,3 +120,26 @@ test('the local government referendum of 1999 is filed under 11 June, and every 
     assert.ok(now.startsWith(slug) && (!area || area === 'overall-results' || areas.has(area)), old);
   }
 });
+
+test('the 2018 North Antrim recall petition is filed under 19 September, and every old address of it answers', () => {
+  const [oldKey, key] = ['house-of-commons-of-the-united-kingdom__2018-08-29', 'house-of-commons-of-the-united-kingdom__2018-09-19'];
+  const [oldSlug, slug] = [oldKey.replace('__', '-'), key.replace('__', '-')];
+  const root = path.join(SOURCE, 'house-of-commons-of-the-united-kingdom');
+  assert.deepEqual(readdirSync(root).filter((d) => /^2018-0[89]/.test(d)), ['2018-09-19']);
+  // The API, the election documents and the detail files.
+  for (const query of ['', '&contest=north-antrim', '&constituency=1', '&format=bundle&lite=1']) {
+    assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${oldKey}${query}`))?.headers.get('Location'), `https://civgraph.net/_api/elections?key=${key}${query}`);
+  }
+  assert.equal(retiredSlugRedirect(new URL(`https://civgraph.net/_api/elections?key=${key}`)), null);
+  for (const dir of ['elections-test2', 'election-provenance', 'elections-test2-summaries']) assert.equal(renamedElectionUrl([dir, `${oldKey}.json`]), `/render/metadata/${dir}/${key}.json`);
+  for (const dir of ['elections', 'election-contests']) assert.equal(movedPath(['details', dir, `${oldSlug}.json`]), `/data/browse/details/${dir}/${slug}.json`);
+  // The Elections app's page and contest, Browse's election, contest and source pages.
+  const contest = parseElectionsRoute(`/elections/${oldSlug}/north-antrim/`);
+  assert.deepEqual([contest.view, contest.election, contest.contest], ['contest', slug, 'north-antrim']);
+  assert.equal(parseElectionsRoute(`/elections/${oldSlug}/`).election, slug);
+  assert.equal(resolveElectionSourceSlugAlias(`election-source-${oldSlug}`), `election-source-${slug}`);
+  const ledger = JSON.parse(readFileSync(path.join(ROOT, 'data', 'elections', 'published-graph-ids.json'), 'utf8')).ids;
+  const slugs = Object.entries({ ...ledger.contest, ...ledger.election }).map(([id, s]) => String(s === '=' ? id : s)).filter((s) => s.startsWith(oldSlug));
+  assert.ok(slugs.length >= 3, `${slugs.length} published slugs`);
+  for (const old of slugs) assert.ok(['', '-north-antrim', '-overall-results'].includes(resolveElectionSlugAlias(old).slice(slug.length)) && resolveElectionSlugAlias(old).startsWith(slug), old);
+});

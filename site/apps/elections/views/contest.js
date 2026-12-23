@@ -26,6 +26,8 @@ import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
+import { recallPetitionHtml } from './recall-petition.js';
+import { contestBallotPapersHtml } from '../lib/ballot-papers.js';
 import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
@@ -144,9 +146,16 @@ export async function render(root, route, ctx) {
       ${linksOut}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
     </section>`;
+  // Rejected ballot papers by reason, and postal and proxy votes, where held (lib/ballot-papers.js).
+  const ballotPapers = contestBallotPapersHtml(/** @type {import('../lib/ballot-papers.js').ContestBallotPapers | null} */ (c['ballotPapers'] ?? null), detail.ballotPaperStatistics, { esc, fmtInt, fmtPct, fmtDate });
   // A referendum's area has options, not candidates or seats (views/referendum.js).
   if (detail.contestType === 'referendum') {
-    root.innerHTML = referendumContestHtml({ detail, contest: /** @type {Record<string, unknown>} */ (c), rows: sheet.rows, sources });
+    root.innerHTML = referendumContestHtml({ detail, contest: /** @type {Record<string, unknown>} */ (c), rows: sheet.rows, ballotPapers, sources });
+    return title;
+  }
+  // A recall petition is signed, not voted in (views/recall-petition.js).
+  if (c['recallPetition']) {
+    root.innerHTML = recallPetitionHtml({ detail, petition: /** @type {import('./recall-petition.js').RecallPetition} */ (c['recallPetition']), name: String(c['name'] || c['constituency'] || ''), onContest: true, sources });
     return title;
   }
 
@@ -173,6 +182,7 @@ export async function render(root, route, ctx) {
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
     ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
+    ${ballotPapers}
     ${contestChangeFrame()}
     ${areaContextSection()}
     ${embedOfferSection({ election: electionSlug(detail.key), contest: cslug, title })}

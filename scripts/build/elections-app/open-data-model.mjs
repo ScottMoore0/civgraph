@@ -13,6 +13,7 @@
  * covers the contest, or a footnote of a Wikipedia article, supports nothing. Every row carries
  * the citation of the source it rests on.
  */
+import { POSTAL_COLUMNS, REJECTED_REASONS } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { extractRow, num } from './model.mjs';
 
 /**
@@ -318,12 +319,26 @@ export const CANDIDACY_COLUMNS = Object.freeze([
   'party_as_printed',
 ]);
 
-/** The columns of the contests files (one row per contest). */
+/** @param {string} id */
+const snake = (id) => id.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+/**
+ * A contest's rejected ballot papers by reason, and its postal and proxy votes, where held
+ * (w63-figures): contests-file columns, each with the ballotPapers field it is read from.
+ */
+export const BALLOT_PAPER_COLUMNS = Object.freeze([
+  ...REJECTED_REASONS.map((r) => /** @type {const} */ ([`rejected_${snake(r)}`, 'rejected', r])),
+  /** @type {const} */ (['rejected_total', 'rejected', 'total']),
+  ...POSTAL_COLUMNS.map((c) => /** @type {const} */ ([`postal_${snake(c)}`, 'postal', c])),
+  /** @type {const} */ (['proxy_votes', 'postal', 'proxies']),
+]);
+
+/** The columns of the contests files (one row per contest). New columns go at the end (R13). */
 export const CONTEST_COLUMNS = Object.freeze([
   'election_key', 'election', 'body', 'body_slug', 'kind', 'voting_system', 'date', 'year',
   'contest_seq', 'contest', 'contest_slug', 'area_gss_code', 'democracyclub_ballot_id',
   'seats', 'candidates', 'electorate', 'turnout_pct', 'quota', 'valid_poll', 'unopposed',
   'source_status', 'source', 'source_url', 'credit', 'civgraph_url',
+  ...BALLOT_PAPER_COLUMNS.map(([column]) => column), 'ballot_papers_source',
 ]);
 
 /** The columns of the counts files (one row per candidacy per count). */
@@ -434,8 +449,21 @@ export function contestRows({ terms, el, contest, cands, reuse, status, withheld
     valid_poll: first ? first['valid_poll'] : num(contest.meta?.validPoll),
     unopposed: !!facts.unopposed,
     ...shared,
+    ...ballotPaperColumns(contest.meta?.ballotPapers),
   });
   return { candidacies, contest: row };
+}
+
+/**
+ * The ballot-paper columns of a contest row; every one null where the contest has none.
+ * @param {import('@civgraph/core/ballot-paper-statistics.mjs').ContestBallotPapers | null | undefined} papers
+ */
+export function ballotPaperColumns(papers) {
+  const from = /** @type {Record<string, Record<string, unknown> | null> | null} */ (/** @type {unknown} */ (papers ?? null));
+  /** @type {Record<string, unknown>} */
+  const out = Object.fromEntries(BALLOT_PAPER_COLUMNS.map(([column, table, field]) => [column, from?.[table]?.[field] ?? null]));
+  out['ballot_papers_source'] = papers ? citationText({ title: papers.source.title, publisher: papers.source.publisher, url: papers.source.archiveUrl || papers.source.url }) : null;
+  return out;
 }
 
 /**

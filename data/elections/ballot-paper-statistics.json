@@ -1,0 +1,779 @@
+{
+ "schemaVersion": 1,
+ "about": "Rejected ballot papers by reason, and postal and proxy votes, at Northern Ireland elections and referendums, as the Electoral Office's results booklets print them (stream w63-figures; owner approval of 23 Dec 2026). One entry an election, keyed as its folder under data/elections-source/data/elections/. Every column adds up to the booklet's printed total and every rejected total equals the contest's own (tests/unit/ballot-paper-statistics.test.mjs). Read by packages/core/src/ballot-paper-statistics.mjs. A null or absent figure is one the booklet does not print; nil is 0. seenAs 'search extract': the page was read only in the newspaper archive's free search extract. internalNote is for maintainers and is never shown.",
+ "licence": {
+  "name": "Open Government Licence v3.0",
+  "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+ },
+ "rounds": [
+  {
+   "election": "northern-ireland-referendum/1973-03-08-border-poll",
+   "electorateNote": "The electorate of 1,030,084 is as the CAIN archive gives it, from the Irish Times of 1973. Newspapers at the time gave about 1,030,000.",
+   "source": {
+    "title": "Border poll result as declared",
+    "publisher": "Derry Journal",
+    "date": "1973-03-13",
+    "page": "1",
+    "seenAs": "search extract"
+   },
+   "alsoIn": [
+    {
+     "title": "Border poll result as declared",
+     "publisher": "Irish Press",
+     "date": "1973-03-10",
+     "page": "1",
+     "seenAs": "search extract"
+    },
+    {
+     "title": "Written answer on the border poll, vol. 853, cc. 374-5W (the 140 papers without the official mark)",
+     "publisher": "Hansard, House of Commons",
+     "date": "1973-03-29",
+     "url": "https://api.parliament.uk/historic-hansard/written_answers/1973/mar/29/border-poll"
+    }
+   ],
+   "rejected": {
+    "of": "question",
+    "page": "1",
+    "areas": [
+     { "name": "Northern Ireland", "officialMark": 140, "moreThanOne": 3333, "identifiable": 568, "uncertain": 1932, "total": 5973 }
+    ],
+    "printedTotal": { "officialMark": 140, "moreThanOne": 3333, "identifiable": 568, "uncertain": 1932, "total": 5973 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1974-02-28",
+   "source": {
+    "title": "Parliamentary general election, 28 February 1974: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/96ffa764-eb92-4112-913f-3305ec0c11ef/parliamentary_election_results_feb_1974",
+    "archiveUrl": "https://web.archive.org/web/20170401112803/http://www.eoni.org.uk/getmedia/96ffa764-eb92-4112-913f-3305ec0c11ef/parliamentary_election_results_feb_1974"
+   },
+   "rejected": {
+    "page": "19",
+    "areas": [
+     { "name": "Armagh", "officialMark": 25, "moreThanOne": 176, "identifiable": 35, "uncertain": 119, "total": 355 },
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 57, "identifiable": 0, "uncertain": 54, "total": 111 },
+     { "name": "Belfast North", "officialMark": 2, "moreThanOne": 112, "identifiable": 0, "uncertain": 398, "total": 512 },
+     { "name": "Belfast South", "officialMark": 0, "moreThanOne": 58, "identifiable": 1, "uncertain": 76, "total": 135 },
+     { "name": "Belfast West", "officialMark": 15, "moreThanOne": 121, "identifiable": 66, "uncertain": 91, "total": 293 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 0, "moreThanOne": 149, "identifiable": 2, "uncertain": 22, "total": 173 },
+     { "name": "Londonderry", "officialMark": 0, "moreThanOne": 385, "identifiable": 0, "uncertain": 664, "total": 1049 },
+     { "name": "Mid Ulster", "officialMark": 10, "moreThanOne": 271, "identifiable": 3, "uncertain": 5, "total": 289 },
+     { "name": "North Antrim", "officialMark": 1, "moreThanOne": 133, "identifiable": 2, "uncertain": 177, "total": 313 },
+     { "name": "North Down", "officialMark": 6, "moreThanOne": 52, "identifiable": 26, "uncertain": 136, "total": 220 },
+     { "name": "South Antrim", "officialMark": 33, "moreThanOne": 158, "identifiable": 6, "uncertain": 272, "total": 469 },
+     { "name": "South Down", "officialMark": 0, "moreThanOne": 100, "identifiable": 205, "uncertain": 432, "total": 737 }
+    ],
+    "printedTotal": { "officialMark": 92, "moreThanOne": 1772, "identifiable": 346, "uncertain": 2446, "total": 4656 }
+   },
+   "postal": {
+    "page": "21-22",
+    "regulation": "51",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Armagh", "issued": 2313, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1692, "receivedLate": 4, "undelivered": 65, "notReceived": 552, "counted": 1640, "envelopesRejected": 52 },
+     { "name": "Belfast East", "issued": 1090, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 918, "receivedLate": 2, "undelivered": 3, "notReceived": 166, "counted": 899, "envelopesRejected": 19 },
+     { "name": "Belfast North", "issued": 1123, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 917, "receivedLate": 3, "undelivered": 7, "notReceived": 194, "counted": 896, "envelopesRejected": 21 },
+     { "name": "Belfast South", "issued": 1188, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 1006, "receivedLate": 2, "undelivered": 9, "notReceived": 170, "counted": 977, "envelopesRejected": 29 },
+     { "name": "Belfast West", "issued": 837, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 563, "receivedLate": 1, "undelivered": 8, "notReceived": 265, "counted": 545, "envelopesRejected": 18 },
+     { "name": "Fermanagh and South Tyrone", "issued": 7692, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 7306, "receivedLate": 13, "undelivered": 59, "notReceived": 314, "counted": 7281, "envelopesRejected": 25 },
+     { "name": "Londonderry", "issued": 3082, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1633, "receivedLate": 14, "undelivered": 37, "notReceived": 1398, "counted": 1633, "envelopesRejected": 0 },
+     { "name": "Mid Ulster", "issued": 6281, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 5812, "receivedLate": 29, "undelivered": 54, "notReceived": 386, "counted": 5785, "envelopesRejected": 27 },
+     { "name": "North Antrim", "issued": 1496, "replacements": 0, "returnedTooLateToReplace": 2, "receivedInTime": 1357, "receivedLate": 0, "undelivered": 5, "notReceived": 132, "counted": 1333, "envelopesRejected": 24 },
+     { "name": "North Down", "issued": 1410, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1224, "receivedLate": 0, "undelivered": 15, "notReceived": 171, "counted": 1190, "envelopesRejected": 34 },
+     { "name": "South Antrim", "issued": 1121, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 938, "receivedLate": 0, "undelivered": 2, "notReceived": 181, "counted": 916, "envelopesRejected": 22 },
+     { "name": "South Down", "issued": 2075, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1701, "receivedLate": 20, "undelivered": 0, "notReceived": 354, "counted": 1665, "envelopesRejected": 36 }
+    ],
+    "printedTotal": { "issued": 29708, "replacements": 4, "returnedTooLateToReplace": 2, "receivedInTime": 25067, "receivedLate": 88, "undelivered": 264, "notReceived": 4283, "counted": 24760, "envelopesRejected": 307 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1974-10-10",
+   "source": {
+    "title": "Parliamentary general election, 10 October 1974: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/f019be6c-e5ad-4ff4-83b1-dda86580b835/parliamentary_election_results_oct_1974",
+    "archiveUrl": "https://web.archive.org/web/20170401112741/http://www.eoni.org.uk/getmedia/f019be6c-e5ad-4ff4-83b1-dda86580b835/parliamentary_election_results_oct_1974"
+   },
+   "rejected": {
+    "page": "19",
+    "areas": [
+     { "name": "Armagh", "officialMark": 24, "moreThanOne": 420, "identifiable": 169, "uncertain": 171, "total": 784 },
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 129, "identifiable": 2, "uncertain": 134, "total": 265 },
+     { "name": "Belfast North", "officialMark": 0, "moreThanOne": 162, "identifiable": 0, "uncertain": 302, "total": 464 },
+     { "name": "Belfast South", "officialMark": 0, "moreThanOne": 148, "identifiable": 24, "uncertain": 47, "total": 219 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 310, "identifiable": 499, "uncertain": 354, "total": 1163 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 0, "moreThanOne": 219, "identifiable": 38, "uncertain": 123, "total": 380 },
+     { "name": "Londonderry", "officialMark": 1, "moreThanOne": 342, "identifiable": 0, "uncertain": 1477, "total": 1820 },
+     { "name": "Mid Ulster", "officialMark": 0, "moreThanOne": 353, "identifiable": 139, "uncertain": 533, "total": 1025 },
+     { "name": "North Antrim", "officialMark": 5, "moreThanOne": 203, "identifiable": 2, "uncertain": 142, "total": 352 },
+     { "name": "North Down", "officialMark": 6, "moreThanOne": 133, "identifiable": 42, "uncertain": 139, "total": 320 },
+     { "name": "South Antrim", "officialMark": 0, "moreThanOne": 162, "identifiable": 81, "uncertain": 84, "total": 327 },
+     { "name": "South Down", "officialMark": 0, "moreThanOne": 184, "identifiable": 4, "uncertain": 498, "total": 686 }
+    ],
+    "printedTotal": { "officialMark": 36, "moreThanOne": 2765, "identifiable": 1000, "uncertain": 4004, "total": 7805 }
+   },
+   "postal": {
+    "page": "21",
+    "columns": ["issued", "receivedInTime"],
+    "areas": [
+     { "name": "Armagh", "issued": 3173, "receivedInTime": 2565 },
+     { "name": "Belfast East", "issued": 1316, "receivedInTime": 1014 },
+     { "name": "Belfast North", "issued": 1440, "receivedInTime": 1106 },
+     { "name": "Belfast South", "issued": 1470, "receivedInTime": 1089 },
+     { "name": "Belfast West", "issued": 960, "receivedInTime": 614 },
+     { "name": "Fermanagh and South Tyrone", "issued": 9911, "receivedInTime": 9097 },
+     { "name": "Londonderry", "issued": 4650, "receivedInTime": 3628 },
+     { "name": "Mid Ulster", "issued": 9317, "receivedInTime": 7872 },
+     { "name": "North Antrim", "issued": 2013, "receivedInTime": 1603 },
+     { "name": "North Down", "issued": 1990, "receivedInTime": 1544 },
+     { "name": "South Antrim", "issued": 1736, "receivedInTime": 1348 },
+     { "name": "South Down", "issued": 4616, "receivedInTime": 3706 }
+    ],
+    "printedTotal": { "issued": 42592, "receivedInTime": 35186 },
+    "internalNote": "Pencil notes on the scanned copy stand over the typed 1,348 (South Antrim, 1342) and 3,628 (Londonderry, unreadable); the typed figures are kept, as they make the printed total."
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1979-05-03",
+   "source": {
+    "title": "Parliamentary general election, 3 May 1979: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979",
+    "archiveUrl": "https://web.archive.org/web/20170401112621/http://www.eoni.org.uk/getmedia/23c06d0b-e88b-40be-a44b-9965be02ed0a/parliamentary_election_results_1979"
+   },
+   "rejected": {
+    "page": "20",
+    "areas": [
+     { "name": "Armagh", "officialMark": 45, "moreThanOne": 201, "identifiable": 4, "uncertain": 589, "total": 839 },
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 134, "identifiable": 5, "uncertain": 104, "total": 243 },
+     { "name": "Belfast North", "officialMark": 0, "moreThanOne": 188, "identifiable": 0, "uncertain": 448, "total": 636 },
+     { "name": "Belfast South", "officialMark": 2, "moreThanOne": 164, "identifiable": 2, "uncertain": 145, "total": 313 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 370, "identifiable": 0, "uncertain": 1913, "total": 2283 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 3, "moreThanOne": 205, "identifiable": 0, "uncertain": 75, "total": 283 },
+     { "name": "Londonderry", "officialMark": 0, "moreThanOne": 306, "identifiable": 0, "uncertain": 208, "total": 514 },
+     { "name": "Mid Ulster", "officialMark": 0, "moreThanOne": 259, "identifiable": 59, "uncertain": 156, "total": 474 },
+     { "name": "North Antrim", "officialMark": 3, "moreThanOne": 254, "identifiable": 33, "uncertain": 32, "total": 322 },
+     { "name": "North Down", "officialMark": 11, "moreThanOne": 142, "identifiable": 8, "uncertain": 104, "total": 265 },
+     { "name": "South Antrim", "officialMark": 57, "moreThanOne": 219, "identifiable": 3, "uncertain": 486, "total": 765 },
+     { "name": "South Down", "officialMark": 30, "moreThanOne": 518, "identifiable": 0, "uncertain": 27, "total": 575 }
+    ],
+    "printedTotal": { "officialMark": 151, "moreThanOne": 2960, "identifiable": 114, "uncertain": 4287, "total": 7512 }
+   },
+   "postal": {
+    "page": "22-23",
+    "regulation": "51",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Armagh", "issued": 3147, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2727, "receivedLate": 6, "undelivered": 49, "notReceived": 365, "counted": 2612, "envelopesRejected": 115 },
+     { "name": "Belfast East", "issued": 606, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 497, "receivedLate": 0, "undelivered": 1, "notReceived": 108, "counted": 485, "envelopesRejected": 12 },
+     { "name": "Belfast North", "issued": 659, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 515, "receivedLate": 1, "undelivered": 5, "notReceived": 138, "counted": 501, "envelopesRejected": 14 },
+     { "name": "Belfast South", "issued": 964, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 802, "receivedLate": 1, "undelivered": 0, "notReceived": 161, "counted": 771, "envelopesRejected": 31 },
+     { "name": "Belfast West", "issued": 568, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 441, "receivedLate": 0, "undelivered": 0, "notReceived": 127, "counted": 402, "envelopesRejected": 39 },
+     { "name": "Fermanagh and South Tyrone", "issued": 7247, "replacements": 7, "returnedTooLateToReplace": 0, "receivedInTime": 6806, "receivedLate": 5, "undelivered": 33, "notReceived": 396, "counted": 6682, "envelopesRejected": 124 },
+     { "name": "Londonderry", "issued": 4434, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 3870, "receivedLate": 23, "undelivered": 30, "notReceived": 511, "counted": 3747, "envelopesRejected": 123 },
+     { "name": "Mid Ulster", "issued": 7138, "replacements": 5, "returnedTooLateToReplace": 0, "receivedInTime": 6551, "receivedLate": 8, "undelivered": 42, "notReceived": 532, "counted": 6295, "envelopesRejected": 256 },
+     { "name": "North Antrim", "issued": 1637, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1393, "receivedLate": 11, "undelivered": 23, "notReceived": 210, "counted": 1360, "envelopesRejected": 33 },
+     { "name": "North Down", "issued": 1067, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 805, "receivedLate": 10, "undelivered": 29, "notReceived": 223, "counted": 789, "envelopesRejected": 16 },
+     { "name": "South Antrim", "issued": 1445, "replacements": 0, "returnedTooLateToReplace": 1, "receivedInTime": 1171, "receivedLate": 8, "undelivered": 41, "notReceived": 224, "counted": 1114, "envelopesRejected": 57 },
+     { "name": "South Down", "issued": 3929, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 3302, "receivedLate": 0, "undelivered": 31, "notReceived": 596, "counted": 3222, "envelopesRejected": 80 }
+    ],
+    "printedTotal": { "issued": 32841, "replacements": 12, "returnedTooLateToReplace": 1, "receivedInTime": 28880, "receivedLate": 73, "undelivered": 284, "notReceived": 3591, "counted": 27980, "envelopesRejected": 900 }
+   }
+  },
+  {
+   "election": "northern-ireland-assembly/1982-10-20",
+   "source": {
+    "title": "Northern Ireland Assembly election, 20 October 1982: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
+    "archiveUrl": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982"
+   },
+   "postal": {
+    "page": "2",
+    "columns": ["issued", "receivedInTime", "counted"],
+    "areas": [
+     { "name": "Armagh", "issued": 2294, "receivedInTime": 2107, "counted": 2051 },
+     { "name": "Belfast East", "issued": 363, "receivedInTime": 313, "counted": 308 },
+     { "name": "Belfast North", "issued": 502, "receivedInTime": 384, "counted": 364 },
+     { "name": "Belfast South", "issued": 705, "receivedInTime": 593, "counted": 587 },
+     { "name": "Belfast West", "issued": 314, "receivedInTime": 270, "counted": 242 },
+     { "name": "Fermanagh and South Tyrone", "issued": 5490, "receivedInTime": 5264, "counted": 5210 },
+     { "name": "Londonderry", "issued": 2832, "receivedInTime": 2635, "counted": 2590 },
+     { "name": "Mid Ulster", "issued": 4388, "receivedInTime": 4189, "counted": 4105 },
+     { "name": "North Antrim", "issued": 1155, "receivedInTime": 1057, "counted": 1038 },
+     { "name": "North Down", "issued": 834, "receivedInTime": 729, "counted": 704 },
+     { "name": "South Antrim", "issued": 1257, "receivedInTime": 1053, "counted": 1027 },
+     { "name": "South Down", "issued": 2778, "receivedInTime": 2524, "counted": 2411 }
+    ],
+    "printedTotal": { "issued": 22912, "receivedInTime": 21118, "counted": 20637 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1983-06-09",
+   "source": {
+    "title": "Parliamentary general election, 9 June 1983: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/c525ec6e-37b5-4bd4-8fc7-5bc130572335/parliamentary_election_results_1983",
+    "archiveUrl": "https://web.archive.org/web/20170401112445/http://www.eoni.org.uk/getmedia/c525ec6e-37b5-4bd4-8fc7-5bc130572335/parliamentary_election_results_1983"
+   },
+   "rejected": {
+    "page": "26",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 93, "identifiable": 1, "uncertain": 42, "total": 136 },
+     { "name": "Belfast North", "officialMark": 0, "moreThanOne": 161, "identifiable": 5, "uncertain": 85, "total": 251 },
+     { "name": "Belfast South", "officialMark": 6, "moreThanOne": 81, "identifiable": 4, "uncertain": 43, "total": 134 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 202, "identifiable": 0, "uncertain": 165, "total": 367 },
+     { "name": "East Antrim", "officialMark": 8, "moreThanOne": 120, "identifiable": 0, "uncertain": 47, "total": 175 },
+     { "name": "East Londonderry", "officialMark": 30, "moreThanOne": 221, "identifiable": 13, "uncertain": 69, "total": 333 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 1, "moreThanOne": 169, "identifiable": 0, "uncertain": 287, "total": 457 },
+     { "name": "Foyle", "officialMark": 22, "moreThanOne": 148, "identifiable": 14, "uncertain": 87, "total": 271 },
+     { "name": "Lagan Valley", "officialMark": 36, "moreThanOne": 87, "identifiable": 0, "uncertain": 55, "total": 178 },
+     { "name": "Mid Ulster", "officialMark": 4, "moreThanOne": 291, "identifiable": 0, "uncertain": 131, "total": 426 },
+     { "name": "Newry and Armagh", "officialMark": 17, "moreThanOne": 268, "identifiable": 1, "uncertain": 75, "total": 361 },
+     { "name": "North Antrim", "officialMark": 31, "moreThanOne": 168, "identifiable": 22, "uncertain": 21, "total": 242 },
+     { "name": "North Down", "officialMark": 6, "moreThanOne": 79, "identifiable": 0, "uncertain": 32, "total": 117 },
+     { "name": "South Antrim", "officialMark": 12, "moreThanOne": 119, "identifiable": 0, "uncertain": 47, "total": 178 },
+     { "name": "South Down", "officialMark": 40, "moreThanOne": 232, "identifiable": 0, "uncertain": 51, "total": 323 },
+     { "name": "Strangford", "officialMark": 6, "moreThanOne": 83, "identifiable": 0, "uncertain": 39, "total": 128 },
+     { "name": "Upper Bann", "officialMark": 27, "moreThanOne": 184, "identifiable": 4, "uncertain": 61, "total": 276 }
+    ],
+    "printedTotal": { "officialMark": 246, "moreThanOne": 2706, "identifiable": 64, "uncertain": 1337, "total": 4353 }
+   },
+   "postal": {
+    "page": "28-29",
+    "regulation": "45",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 567, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 482, "receivedLate": 0, "undelivered": 7, "notReceived": 78, "counted": 464, "envelopesRejected": 18 },
+     { "name": "Belfast North", "issued": 601, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 474, "receivedLate": 1, "undelivered": 7, "notReceived": 119, "counted": 465, "envelopesRejected": 9 },
+     { "name": "Belfast South", "issued": 1092, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 812, "receivedLate": 0, "undelivered": 32, "notReceived": 247, "counted": 802, "envelopesRejected": 10 },
+     { "name": "Belfast West", "issued": 712, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 518, "receivedLate": 1, "undelivered": 14, "notReceived": 179, "counted": 505, "envelopesRejected": 13 },
+     { "name": "East Antrim", "issued": 589, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 462, "receivedLate": 0, "undelivered": 6, "notReceived": 121, "counted": 454, "envelopesRejected": 8 },
+     { "name": "East Londonderry", "issued": 3383, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 3010, "receivedLate": 11, "undelivered": 20, "notReceived": 340, "counted": 2974, "envelopesRejected": 36 },
+     { "name": "Fermanagh and South Tyrone", "issued": 7345, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 6967, "receivedLate": 6, "undelivered": 36, "notReceived": 336, "counted": 6777, "envelopesRejected": 190 },
+     { "name": "Foyle", "issued": 3279, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2879, "receivedLate": 0, "undelivered": 39, "notReceived": 361, "counted": 2781, "envelopesRejected": 98 },
+     { "name": "Lagan Valley", "issued": 905, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 693, "receivedLate": 5, "undelivered": 6, "notReceived": 201, "counted": 679, "envelopesRejected": 14 },
+     { "name": "Mid Ulster", "issued": 5030, "replacements": 4, "returnedTooLateToReplace": 0, "receivedInTime": 4692, "receivedLate": 3, "undelivered": 19, "notReceived": 312, "counted": 4589, "envelopesRejected": 103 },
+     { "name": "Newry and Armagh", "issued": 3145, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2803, "receivedLate": 0, "undelivered": 17, "notReceived": 325, "counted": 2710, "envelopesRejected": 93 },
+     { "name": "North Antrim", "issued": 1585, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1353, "receivedLate": 3, "undelivered": 12, "notReceived": 217, "counted": 1343, "envelopesRejected": 10 },
+     { "name": "North Down", "issued": 614, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 554, "receivedLate": 0, "undelivered": 9, "notReceived": 51, "counted": 553, "envelopesRejected": 1 },
+     { "name": "South Antrim", "issued": 781, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 659, "receivedLate": 0, "undelivered": 9, "notReceived": 113, "counted": 650, "envelopesRejected": 9 },
+     { "name": "South Down", "issued": 3068, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2657, "receivedLate": 9, "undelivered": 36, "notReceived": 366, "counted": 2606, "envelopesRejected": 51 },
+     { "name": "Strangford", "issued": 555, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 452, "receivedLate": 0, "undelivered": 18, "notReceived": 85, "counted": 442, "envelopesRejected": 10 },
+     { "name": "Upper Bann", "issued": 1461, "replacements": 3, "returnedTooLateToReplace": 0, "receivedInTime": 1330, "receivedLate": 4, "undelivered": 6, "notReceived": 118, "counted": 1293, "envelopesRejected": 37 }
+    ],
+    "printedTotal": { "issued": 34712, "replacements": 10, "returnedTooLateToReplace": 0, "receivedInTime": 30797, "receivedLate": 43, "undelivered": 293, "notReceived": 3569, "counted": 30087, "envelopesRejected": 710 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1987-06-11",
+   "source": {
+    "title": "Parliamentary general election, 11 June 1987: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987",
+    "archiveUrl": "https://web.archive.org/web/20170401112334/http://www.eoni.org.uk/getmedia/0731035c-d37c-4750-aa9c-0aea8cc8f9a2/parliamentary_election_results_1987"
+   },
+   "rejected": {
+    "page": "26",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 1, "moreThanOne": 58, "identifiable": 2, "uncertain": 164, "total": 225 },
+     { "name": "Belfast North", "officialMark": 1, "moreThanOne": 161, "identifiable": 2, "uncertain": 99, "total": 263 },
+     { "name": "Belfast South", "officialMark": 0, "moreThanOne": 73, "identifiable": 0, "uncertain": 101, "total": 174 },
+     { "name": "Belfast West", "officialMark": 4, "moreThanOne": 218, "identifiable": 23, "uncertain": 98, "total": 343 },
+     { "name": "East Antrim", "officialMark": 4, "moreThanOne": 58, "identifiable": 0, "uncertain": 127, "total": 189 },
+     { "name": "East Londonderry", "officialMark": 35, "moreThanOne": 168, "identifiable": 0, "uncertain": 97, "total": 300 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 0, "moreThanOne": 308, "identifiable": 149, "uncertain": 10, "total": 467 },
+     { "name": "Foyle", "officialMark": 41, "moreThanOne": 258, "identifiable": 1, "uncertain": 133, "total": 433 },
+     { "name": "Lagan Valley", "officialMark": 26, "moreThanOne": 146, "identifiable": 0, "uncertain": 73, "total": 245 },
+     { "name": "Mid Ulster", "officialMark": 8, "moreThanOne": 234, "identifiable": 1, "uncertain": 151, "total": 394 },
+     { "name": "Newry and Armagh", "officialMark": 15, "moreThanOne": 190, "identifiable": 0, "uncertain": 76, "total": 281 },
+     { "name": "North Antrim", "officialMark": 4, "moreThanOne": 196, "identifiable": 15, "uncertain": 104, "total": 319 },
+     { "name": "North Down", "officialMark": 6, "moreThanOne": 52, "identifiable": 0, "uncertain": 84, "total": 142 },
+     { "name": "South Antrim", "officialMark": 10, "moreThanOne": 124, "identifiable": 0, "uncertain": 110, "total": 244 },
+     { "name": "South Down", "officialMark": 86, "moreThanOne": 189, "identifiable": 5, "uncertain": 56, "total": 336 },
+     { "name": "Strangford", "officialMark": 12, "moreThanOne": 83, "identifiable": 0, "uncertain": 106, "total": 201 },
+     { "name": "Upper Bann", "officialMark": 17, "moreThanOne": 175, "identifiable": 42, "uncertain": 61, "total": 295 }
+    ],
+    "printedTotal": { "officialMark": 270, "moreThanOne": 2691, "identifiable": 240, "uncertain": 1650, "total": 4851 }
+   },
+   "postal": {
+    "page": "28-29",
+    "regulation": "88",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 524, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 453, "receivedLate": 0, "undelivered": 2, "notReceived": 69, "counted": 442, "envelopesRejected": 11 },
+     { "name": "Belfast North", "issued": 632, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 541, "receivedLate": 0, "undelivered": 3, "notReceived": 88, "counted": 515, "envelopesRejected": 26 },
+     { "name": "Belfast South", "issued": 773, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 652, "receivedLate": 0, "undelivered": 0, "notReceived": 120, "counted": 608, "envelopesRejected": 44 },
+     { "name": "Belfast West", "issued": 827, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 735, "receivedLate": 0, "undelivered": 11, "notReceived": 80, "counted": 661, "envelopesRejected": 74 },
+     { "name": "East Antrim", "issued": 537, "replacements": 0, "returnedTooLateToReplace": 1, "receivedInTime": 453, "receivedLate": 3, "undelivered": 2, "notReceived": 78, "counted": 441, "envelopesRejected": 12 },
+     { "name": "East Londonderry", "issued": 2466, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2256, "receivedLate": 7, "undelivered": 3, "notReceived": 200, "counted": 2193, "envelopesRejected": 63 },
+     { "name": "Fermanagh and South Tyrone", "issued": 7295, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 6875, "receivedLate": 8, "undelivered": 21, "notReceived": 391, "counted": 6715, "envelopesRejected": 160 },
+     { "name": "Foyle", "issued": 2049, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1873, "receivedLate": 3, "undelivered": 12, "notReceived": 161, "counted": 1827, "envelopesRejected": 46 },
+     { "name": "Lagan Valley", "issued": 960, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 803, "receivedLate": 6, "undelivered": 28, "notReceived": 123, "counted": 788, "envelopesRejected": 15 },
+     { "name": "Mid Ulster", "issued": 4730, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 4473, "receivedLate": 9, "undelivered": 12, "notReceived": 235, "counted": 4343, "envelopesRejected": 130 },
+     { "name": "Newry and Armagh", "issued": 4876, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 4452, "receivedLate": 0, "undelivered": 20, "notReceived": 403, "counted": 4325, "envelopesRejected": 127 },
+     { "name": "North Antrim", "issued": 1069, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 951, "receivedLate": 3, "undelivered": 0, "notReceived": 115, "counted": 928, "envelopesRejected": 23 },
+     { "name": "North Down", "issued": 809, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 717, "receivedLate": 0, "undelivered": 7, "notReceived": 85, "counted": 707, "envelopesRejected": 10 },
+     { "name": "South Antrim", "issued": 659, "replacements": 0, "returnedTooLateToReplace": 2, "receivedInTime": 596, "receivedLate": 4, "undelivered": 5, "notReceived": 52, "counted": 580, "envelopesRejected": 16 },
+     { "name": "South Down", "issued": 4759, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 4417, "receivedLate": 11, "undelivered": 11, "notReceived": 320, "counted": 4296, "envelopesRejected": 121 },
+     { "name": "Strangford", "issued": 660, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 559, "receivedLate": 0, "undelivered": 7, "notReceived": 94, "counted": 542, "envelopesRejected": 17 },
+     { "name": "Upper Bann", "issued": 1741, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1569, "receivedLate": 0, "undelivered": 2, "notReceived": 170, "counted": 1497, "envelopesRejected": 72 }
+    ],
+    "printedTotal": { "issued": 35366, "replacements": 4, "returnedTooLateToReplace": 3, "receivedInTime": 32375, "receivedLate": 54, "undelivered": 146, "notReceived": 2784, "counted": 31408, "envelopesRejected": 967 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1992-04-09",
+   "source": {
+    "title": "Parliamentary general election, 9 April 1992: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992",
+    "archiveUrl": "https://web.archive.org/web/20170401112224/http://www.eoni.org.uk/getmedia/1ec60f8d-0853-4efb-9f01-909d21086179/parliamentary_election_results_1992"
+   },
+   "rejected": {
+    "page": "27",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 84, "identifiable": 0, "uncertain": 33, "total": 117 },
+     { "name": "Belfast North", "officialMark": 0, "moreThanOne": 162, "identifiable": 0, "uncertain": 37, "total": 199 },
+     { "name": "Belfast South", "officialMark": 0, "moreThanOne": 122, "identifiable": 2, "uncertain": 11, "total": 135 },
+     { "name": "Belfast West", "officialMark": 11, "moreThanOne": 0, "identifiable": 0, "uncertain": 308, "total": 319 },
+     { "name": "East Antrim", "officialMark": 44, "moreThanOne": 113, "identifiable": 0, "uncertain": 45, "total": 202 },
+     { "name": "East Londonderry", "officialMark": 40, "moreThanOne": 188, "identifiable": 0, "uncertain": 88, "total": 316 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 0, "moreThanOne": 287, "identifiable": 0, "uncertain": 281, "total": 568 },
+     { "name": "Foyle", "officialMark": 38, "moreThanOne": 227, "identifiable": 9, "uncertain": 121, "total": 395 },
+     { "name": "Lagan Valley", "officialMark": 45, "moreThanOne": 169, "identifiable": 0, "uncertain": 63, "total": 277 },
+     { "name": "Mid Ulster", "officialMark": 9, "moreThanOne": 211, "identifiable": 0, "uncertain": 155, "total": 375 },
+     { "name": "Newry and Armagh", "officialMark": 54, "moreThanOne": 247, "identifiable": 4, "uncertain": 89, "total": 394 },
+     { "name": "North Antrim", "officialMark": 9, "moreThanOne": 191, "identifiable": 0, "uncertain": 50, "total": 250 },
+     { "name": "North Down", "officialMark": 0, "moreThanOne": 74, "identifiable": 4, "uncertain": 74, "total": 152 },
+     { "name": "South Antrim", "officialMark": 49, "moreThanOne": 75, "identifiable": 0, "uncertain": 45, "total": 169 },
+     { "name": "South Down", "officialMark": 80, "moreThanOne": 208, "identifiable": 0, "uncertain": 67, "total": 355 },
+     { "name": "Strangford", "officialMark": 3, "moreThanOne": 89, "identifiable": 0, "uncertain": 93, "total": 185 },
+     { "name": "Upper Bann", "officialMark": 47, "moreThanOne": 211, "identifiable": 1, "uncertain": 69, "total": 328 }
+    ],
+    "printedTotal": { "officialMark": 429, "moreThanOne": 2658, "identifiable": 20, "uncertain": 1629, "total": 4736 }
+   },
+   "postal": {
+    "page": "29-31",
+    "regulation": "88",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 486, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 412, "receivedLate": 0, "undelivered": 8, "notReceived": 66, "counted": 408, "envelopesRejected": 4 },
+     { "name": "Belfast North", "issued": 374, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 316, "receivedLate": 0, "undelivered": 8, "notReceived": 50, "counted": 302, "envelopesRejected": 14 },
+     { "name": "Belfast South", "issued": 675, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 573, "receivedLate": 0, "undelivered": 15, "notReceived": 87, "counted": 563, "envelopesRejected": 10 },
+     { "name": "Belfast West", "issued": 443, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 348, "receivedLate": 0, "undelivered": 12, "notReceived": 83, "counted": 313, "envelopesRejected": 35 },
+     { "name": "East Antrim", "issued": 706, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 600, "receivedLate": 2, "undelivered": 0, "notReceived": 104, "counted": 587, "envelopesRejected": 13 },
+     { "name": "East Londonderry", "issued": 2010, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1864, "receivedLate": 8, "undelivered": 6, "notReceived": 132, "counted": 1828, "envelopesRejected": 36 },
+     { "name": "Fermanagh and South Tyrone", "issued": 5417, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 4910, "receivedLate": 8, "undelivered": 13, "notReceived": 486, "counted": 4820, "envelopesRejected": 90 },
+     { "name": "Foyle", "issued": 1285, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1156, "receivedLate": 3, "undelivered": 9, "notReceived": 117, "counted": 1143, "envelopesRejected": 13 },
+     { "name": "Lagan Valley", "issued": 844, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 740, "receivedLate": 1, "undelivered": 8, "notReceived": 95, "counted": 718, "envelopesRejected": 22 },
+     { "name": "Mid Ulster", "issued": 3245, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 3057, "receivedLate": 8, "undelivered": 9, "notReceived": 171, "counted": 2969, "envelopesRejected": 88 },
+     { "name": "Newry and Armagh", "issued": 3385, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 3086, "receivedLate": 3, "undelivered": 2, "notReceived": 293, "counted": 3015, "envelopesRejected": 71 },
+     { "name": "North Antrim", "issued": 831, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 746, "receivedLate": 3, "undelivered": 4, "notReceived": 78, "counted": 727, "envelopesRejected": 19 },
+     { "name": "North Down", "issued": 755, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 659, "receivedLate": 4, "undelivered": 7, "notReceived": 85, "counted": 645, "envelopesRejected": 14 },
+     { "name": "South Antrim", "issued": 676, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 568, "receivedLate": 7, "undelivered": 2, "notReceived": 99, "counted": 552, "envelopesRejected": 16 },
+     { "name": "South Down", "issued": 4167, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 3872, "receivedLate": 1, "undelivered": 13, "notReceived": 280, "counted": 3791, "envelopesRejected": 81 },
+     { "name": "Strangford", "issued": 698, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 579, "receivedLate": 3, "undelivered": 1, "notReceived": 115, "counted": 568, "envelopesRejected": 11 },
+     { "name": "Upper Bann", "issued": 1588, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 1421, "receivedLate": 5, "undelivered": 0, "notReceived": 161, "counted": 1386, "envelopesRejected": 35 }
+    ],
+    "printedTotal": { "issued": 27585, "replacements": 3, "returnedTooLateToReplace": 0, "receivedInTime": 24907, "receivedLate": 56, "undelivered": 117, "notReceived": 2502, "counted": 24335, "envelopesRejected": 572 }
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/1997-05-01",
+   "source": {
+    "title": "Parliamentary general election, 1 May 1997: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/5bda9c23-3731-421c-9849-a05ec5656db7/parliamentary_election_results_1997",
+    "archiveUrl": "https://web.archive.org/web/20170401112047/http://www.eoni.org.uk/getmedia/5bda9c23-3731-421c-9849-a05ec5656db7/parliamentary_election_results_1997"
+   },
+   "rejected": {
+    "page": "30",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 37, "moreThanOne": 46, "identifiable": 0, "uncertain": 42, "total": 125 },
+     { "name": "Belfast North", "officialMark": 8, "moreThanOne": 62, "identifiable": 1, "uncertain": 57, "total": 128 },
+     { "name": "Belfast South", "officialMark": 96, "moreThanOne": 79, "identifiable": 0, "uncertain": 69, "total": 244 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 142, "identifiable": 0, "uncertain": 96, "total": 238 },
+     { "name": "East Antrim", "officialMark": 21, "moreThanOne": 0, "identifiable": 0, "uncertain": 69, "total": 90 },
+     { "name": "East Londonderry", "officialMark": 10, "moreThanOne": 102, "identifiable": 0, "uncertain": 0, "total": 112 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 0, "moreThanOne": 158, "identifiable": 0, "uncertain": 219, "total": 377 },
+     { "name": "Foyle", "officialMark": 0, "moreThanOne": 143, "identifiable": 0, "uncertain": 76, "total": 219 },
+     { "name": "Lagan Valley", "officialMark": 17, "moreThanOne": 75, "identifiable": 0, "uncertain": 41, "total": 133 },
+     { "name": "Mid Ulster", "officialMark": 14, "moreThanOne": 88, "identifiable": 0, "uncertain": 52, "total": 154 },
+     { "name": "Newry and Armagh", "officialMark": 33, "moreThanOne": 125, "identifiable": 0, "uncertain": 70, "total": 228 },
+     { "name": "North Antrim", "officialMark": 3, "moreThanOne": 112, "identifiable": 0, "uncertain": 0, "total": 115 },
+     { "name": "North Down", "officialMark": 0, "moreThanOne": 74, "identifiable": 0, "uncertain": 23, "total": 97 },
+     { "name": "South Antrim", "officialMark": 1, "moreThanOne": 0, "identifiable": 0, "uncertain": 147, "total": 148 },
+     { "name": "South Down", "officialMark": 39, "moreThanOne": 132, "identifiable": 0, "uncertain": 77, "total": 248 },
+     { "name": "Strangford", "officialMark": 0, "moreThanOne": 59, "identifiable": 0, "uncertain": 25, "total": 84 },
+     { "name": "Upper Bann", "officialMark": 7, "moreThanOne": 0, "identifiable": 0, "uncertain": 113, "total": 120 },
+     { "name": "West Tyrone", "officialMark": 39, "moreThanOne": 196, "identifiable": 0, "uncertain": 25, "total": 260 }
+    ],
+    "printedTotal": { "officialMark": 325, "moreThanOne": 1593, "identifiable": 1, "uncertain": 1201, "total": 3120 }
+   },
+   "postal": {
+    "page": "32-34",
+    "regulation": "88",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 748, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 640, "receivedLate": 10, "undelivered": 1, "notReceived": 97, "counted": 629, "envelopesRejected": 11 },
+     { "name": "Belfast North", "issued": 656, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 543, "receivedLate": 2, "undelivered": 6, "notReceived": 104, "counted": 524, "envelopesRejected": 19 },
+     { "name": "Belfast South", "issued": 694, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 577, "receivedLate": 6, "undelivered": 2, "notReceived": 108, "counted": 556, "envelopesRejected": 21 },
+     { "name": "Belfast West", "issued": 687, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 593, "receivedLate": 4, "undelivered": 3, "notReceived": 86, "counted": 571, "envelopesRejected": 22 },
+     { "name": "East Antrim", "issued": 559, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 468, "receivedLate": 0, "undelivered": 0, "notReceived": 91, "counted": 461, "envelopesRejected": 7 },
+     { "name": "East Londonderry", "issued": 1750, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1530, "receivedLate": 12, "undelivered": 7, "notReceived": 201, "counted": 1530, "envelopesRejected": 0 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4927, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 4535, "receivedLate": 29, "undelivered": 16, "notReceived": 347, "counted": 4441, "envelopesRejected": 94 },
+     { "name": "Foyle", "issued": 1102, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1041, "receivedLate": 6, "undelivered": 4, "notReceived": 51, "counted": 1020, "envelopesRejected": 21 },
+     { "name": "Lagan Valley", "issued": 1231, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1082, "receivedLate": 1, "undelivered": 8, "notReceived": 140, "counted": 1045, "envelopesRejected": 37 },
+     { "name": "Mid Ulster", "issued": 3609, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 3466, "receivedLate": 10, "undelivered": 10, "notReceived": 122, "counted": 3408, "envelopesRejected": 58 },
+     { "name": "Newry and Armagh", "issued": 3021, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2644, "receivedLate": 7, "undelivered": 23, "notReceived": 347, "counted": 2572, "envelopesRejected": 72 },
+     { "name": "North Antrim", "issued": 1260, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1073, "receivedLate": 11, "undelivered": 18, "notReceived": 158, "counted": 1073, "envelopesRejected": 0 },
+     { "name": "North Down", "issued": 819, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 668, "receivedLate": 8, "undelivered": 1, "notReceived": 142, "counted": 655, "envelopesRejected": 13 },
+     { "name": "South Antrim", "issued": 654, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 535, "receivedLate": 0, "undelivered": 3, "notReceived": 116, "counted": 524, "envelopesRejected": 11 },
+     { "name": "South Down", "issued": 2447, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2149, "receivedLate": 3, "undelivered": 25, "notReceived": 270, "counted": 2102, "envelopesRejected": 47 },
+     { "name": "Strangford", "issued": 1057, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 895, "receivedLate": 9, "undelivered": 4, "notReceived": 149, "counted": 888, "envelopesRejected": 7 },
+     { "name": "Upper Bann", "issued": 1561, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1354, "receivedLate": 4, "undelivered": 8, "notReceived": 195, "counted": 1326, "envelopesRejected": 28 },
+     { "name": "West Tyrone", "issued": 3062, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2855, "receivedLate": 10, "undelivered": 12, "notReceived": 185, "counted": 2795, "envelopesRejected": 60 }
+    ],
+    "printedTotal": { "issued": 29844, "replacements": 4, "returnedTooLateToReplace": 0, "receivedInTime": 26648, "receivedLate": 132, "undelivered": 151, "notReceived": 2909, "counted": 26120, "envelopesRejected": 528 },
+    "internalNote": "Page 33 prints 6689 in column 8 for North Down (envelopes received in time, repeated for the count): a misprint for 668, which column 4 and the printed total need. Column 8 is not kept."
+   }
+  },
+  {
+   "election": "northern-ireland-referendum/1998-05-22-belfast-agreement",
+   "electorateNote": "The Electoral Office's results booklet gives 1,175,741 electors, and its 18 constituencies add up to that. Some press reports after the count, and the CAIN archive, give 1,175,403.",
+   "source": {
+    "title": "Northern Ireland Referendum, 22 May 1998: Results and Statistics",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/d8b00103-b195-4611-9987-1d8740729cd9/ni_referendum_election_results_1998",
+    "archiveUrl": "https://web.archive.org/web/20170401111957/http://www.eoni.org.uk/getmedia/d8b00103-b195-4611-9987-1d8740729cd9/ni_referendum_election_results_1998"
+   },
+   "postal": {
+    "page": "8-10",
+    "regulation": "88",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 1253, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1120, "receivedLate": 0, "undelivered": 5, "notReceived": 128, "counted": 1112, "envelopesRejected": 8 },
+     { "name": "Belfast North", "issued": 990, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 797, "receivedLate": 3, "undelivered": 4, "notReceived": 186, "counted": 788, "envelopesRejected": 9 },
+     { "name": "Belfast South", "issued": 1359, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1238, "receivedLate": 7, "undelivered": 1, "notReceived": 113, "counted": 1221, "envelopesRejected": 17 },
+     { "name": "Belfast West", "issued": 590, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 513, "receivedLate": 0, "undelivered": 4, "notReceived": 73, "counted": 503, "envelopesRejected": 10 },
+     { "name": "East Antrim", "issued": 1224, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1079, "receivedLate": 0, "undelivered": 3, "notReceived": 142, "counted": 1074, "envelopesRejected": 5 },
+     { "name": "East Londonderry", "issued": 2213, "replacements": 0, "returnedTooLateToReplace": 1, "receivedInTime": 1917, "receivedLate": 26, "undelivered": 9, "notReceived": 260, "counted": 1883, "envelopesRejected": 34 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4714, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 4396, "receivedLate": 27, "undelivered": 7, "notReceived": 284, "counted": 4322, "envelopesRejected": 74 },
+     { "name": "Foyle", "issued": 1536, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1394, "receivedLate": 10, "undelivered": 4, "notReceived": 128, "counted": 1379, "envelopesRejected": 15 },
+     { "name": "Lagan Valley", "issued": 2027, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 1758, "receivedLate": 4, "undelivered": 10, "notReceived": 253, "counted": 1738, "envelopesRejected": 20 },
+     { "name": "Mid Ulster", "issued": 3148, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2902, "receivedLate": 38, "undelivered": 2, "notReceived": 206, "counted": 2844, "envelopesRejected": 58 },
+     { "name": "Newry and Armagh", "issued": 2322, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 2029, "receivedLate": 26, "undelivered": 9, "notReceived": 257, "counted": 1998, "envelopesRejected": 31 },
+     { "name": "North Antrim", "issued": 1560, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1356, "receivedLate": 31, "undelivered": 8, "notReceived": 165, "counted": 1344, "envelopesRejected": 12 },
+     { "name": "North Down", "issued": 1649, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1433, "receivedLate": 13, "undelivered": 2, "notReceived": 201, "counted": 1416, "envelopesRejected": 17 },
+     { "name": "South Antrim", "issued": 1256, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1139, "receivedLate": 0, "undelivered": 7, "notReceived": 110, "counted": 1131, "envelopesRejected": 8 },
+     { "name": "South Down", "issued": 2539, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 2231, "receivedLate": 18, "undelivered": 3, "notReceived": 286, "counted": 2190, "envelopesRejected": 41 },
+     { "name": "Strangford", "issued": 1718, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 1521, "receivedLate": 14, "undelivered": 1, "notReceived": 181, "counted": 1514, "envelopesRejected": 7 },
+     { "name": "Upper Bann", "issued": 2053, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1821, "receivedLate": 5, "undelivered": 15, "notReceived": 212, "counted": 1798, "envelopesRejected": 23 },
+     { "name": "West Tyrone", "issued": 2706, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2488, "receivedLate": 12, "undelivered": 6, "notReceived": 200, "counted": 2451, "envelopesRejected": 37 }
+    ],
+    "printedTotal": { "issued": 34857, "replacements": 5, "returnedTooLateToReplace": 1, "receivedInTime": 31132, "receivedLate": 234, "undelivered": 100, "notReceived": 3385, "counted": 30706, "envelopesRejected": 426 },
+    "internalNote": "Page 8 heads a column \"received before close of poll\" but prints the papers counted (30,706); page 9 gives 31,132 received, which is kept."
+   },
+   "proxy": {
+    "page": "11",
+    "areas": [
+     { "name": "Belfast East", "proxies": 430 },
+     { "name": "Belfast North", "proxies": 289 },
+     { "name": "Belfast South", "proxies": 485 },
+     { "name": "Belfast West", "proxies": 185 },
+     { "name": "East Antrim", "proxies": 491 },
+     { "name": "East Londonderry", "proxies": 470 },
+     { "name": "Fermanagh and South Tyrone", "proxies": 941 },
+     { "name": "Foyle", "proxies": 391 },
+     { "name": "Lagan Valley", "proxies": 512 },
+     { "name": "Mid Ulster", "proxies": 722 },
+     { "name": "Newry and Armagh", "proxies": 482 },
+     { "name": "North Antrim", "proxies": 397 },
+     { "name": "North Down", "proxies": 610 },
+     { "name": "South Antrim", "proxies": 486 },
+     { "name": "South Down", "proxies": 775 },
+     { "name": "Strangford", "proxies": 455 },
+     { "name": "Upper Bann", "proxies": 391 },
+     { "name": "West Tyrone", "proxies": 524 }
+    ],
+    "printedTotal": 9036
+   },
+   "turnout": {
+    "page": "7",
+    "file": "data/elections-source/data/elections/northern-ireland-referendum/1998-05-22-belfast-agreement/_turnout_by_constituency.json"
+   }
+  },
+  {
+   "election": "northern-ireland-assembly/1998-06-25",
+   "source": {
+    "title": "The New Northern Ireland Assembly Election, 25 June 1998: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998",
+    "archiveUrl": "https://web.archive.org/web/20170401111934/http://www.eoni.org.uk/getmedia/ec1fa344-4198-40cf-bf58-eadf3c70190d/ni_assembly_election_results_1998"
+   },
+   "postal": {
+    "page": "3",
+    "columns": ["issued", "receivedInTime", "counted"],
+    "areas": [
+     { "name": "Belfast East", "issued": 1298, "receivedInTime": 1094, "counted": 1078 },
+     { "name": "Belfast North", "issued": 1060, "receivedInTime": 848, "counted": 837 },
+     { "name": "Belfast South", "issued": 1455, "receivedInTime": 1254, "counted": 1249 },
+     { "name": "Belfast West", "issued": 824, "receivedInTime": 690, "counted": 678 },
+     { "name": "East Antrim", "issued": 999, "receivedInTime": 812, "counted": 803 },
+     { "name": "East Londonderry", "issued": 2147, "receivedInTime": 1849, "counted": 1813 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4979, "receivedInTime": 4543, "counted": 4471 },
+     { "name": "Foyle", "issued": 1591, "receivedInTime": 1435, "counted": 1405 },
+     { "name": "Lagan Valley", "issued": 1827, "receivedInTime": 1451, "counted": 1432 },
+     { "name": "Mid Ulster", "issued": 3688, "receivedInTime": 3469, "counted": 3431 },
+     { "name": "Newry and Armagh", "issued": 3100, "receivedInTime": 2659, "counted": 2617 },
+     { "name": "North Antrim", "issued": 1639, "receivedInTime": 1388, "counted": 1372 },
+     { "name": "North Down", "issued": 1487, "receivedInTime": 1206, "counted": 1199 },
+     { "name": "South Antrim", "issued": 1191, "receivedInTime": 1007, "counted": 999 },
+     { "name": "South Down", "issued": 2688, "receivedInTime": 2368, "counted": 2332 },
+     { "name": "Strangford", "issued": 1734, "receivedInTime": 1427, "counted": 1420 },
+     { "name": "Upper Bann", "issued": 2177, "receivedInTime": 1866, "counted": 1815 },
+     { "name": "West Tyrone", "issued": 3186, "receivedInTime": 2919, "counted": 2865 }
+    ],
+    "printedTotal": { "issued": 37070, "receivedInTime": 32285, "counted": 31816 }
+   }
+  },
+  {
+   "election": "european-parliament/1999-06-10",
+   "source": {
+    "title": "European Parliamentary Election, 10 June 1999: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/7632ea3d-d26b-4d5e-b09d-d8d19f2480ed/european_election_results_1999",
+    "archiveUrl": "https://web.archive.org/web/20170401111914/http://www.eoni.org.uk/getmedia/7632ea3d-d26b-4d5e-b09d-d8d19f2480ed/european_election_results_1999"
+   },
+   "postal": {
+    "page": "6",
+    "columns": ["issued", "receivedInTime"],
+    "areas": [
+     { "name": "Belfast East", "issued": 771, "receivedInTime": 584 },
+     { "name": "Belfast North", "issued": 601, "receivedInTime": 460 },
+     { "name": "Belfast South", "issued": 806, "receivedInTime": 610 },
+     { "name": "Belfast West", "issued": 527, "receivedInTime": 456 },
+     { "name": "East Antrim", "issued": 529, "receivedInTime": 421 },
+     { "name": "East Londonderry", "issued": 1530, "receivedInTime": 1276 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4594, "receivedInTime": 4154 },
+     { "name": "Foyle", "issued": 1200, "receivedInTime": 1052 },
+     { "name": "Lagan Valley", "issued": 1184, "receivedInTime": 918 },
+     { "name": "Mid Ulster", "issued": 3190, "receivedInTime": 2922 },
+     { "name": "Newry and Armagh", "issued": 2103, "receivedInTime": 1833 },
+     { "name": "North Antrim", "issued": 1103, "receivedInTime": 897 },
+     { "name": "North Down", "issued": 854, "receivedInTime": 631 },
+     { "name": "South Antrim", "issued": 570, "receivedInTime": 460 },
+     { "name": "South Down", "issued": 1925, "receivedInTime": 1601 },
+     { "name": "Strangford", "issued": 975, "receivedInTime": 761 },
+     { "name": "Upper Bann", "issued": 1404, "receivedInTime": 1144 },
+     { "name": "West Tyrone", "issued": 2843, "receivedInTime": 2549 }
+    ],
+    "printedTotal": { "issued": 26709, "receivedInTime": 22729 },
+    "pageOf": "pdf"
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/2001-06-07",
+   "source": {
+    "title": "Parliamentary election, 7 June 2001: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/b735c0db-b510-4304-87e5-bf12a0d91164/parliamentary_election_results_2001",
+    "archiveUrl": "https://web.archive.org/web/20170401111823/http://www.eoni.org.uk/getmedia/b735c0db-b510-4304-87e5-bf12a0d91164/parliamentary_election_results_2001"
+   },
+   "rejected": {
+    "page": "30",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 136, "identifiable": 0, "uncertain": 66, "total": 202 },
+     { "name": "Belfast North", "officialMark": 7, "moreThanOne": 235, "identifiable": 35, "uncertain": 100, "total": 377 },
+     { "name": "Belfast South", "officialMark": 2, "moreThanOne": 142, "identifiable": 0, "uncertain": 89, "total": 233 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 308, "identifiable": 0, "uncertain": 408, "total": 716 },
+     { "name": "East Antrim", "officialMark": 40, "moreThanOne": 231, "identifiable": 0, "uncertain": 56, "total": 327 },
+     { "name": "East Londonderry", "officialMark": 7, "moreThanOne": 328, "identifiable": 0, "uncertain": 64, "total": 399 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 37, "moreThanOne": 386, "identifiable": 0, "uncertain": 270, "total": 693 },
+     { "name": "Foyle", "officialMark": 19, "moreThanOne": 246, "identifiable": 3, "uncertain": 227, "total": 495 },
+     { "name": "Lagan Valley", "officialMark": 6, "moreThanOne": 198, "identifiable": 0, "uncertain": 77, "total": 281 },
+     { "name": "Mid Ulster", "officialMark": 6, "moreThanOne": 20, "identifiable": 0, "uncertain": 426, "total": 452 },
+     { "name": "Newry and Armagh", "officialMark": 4, "moreThanOne": 435, "identifiable": 6, "uncertain": 142, "total": 587 },
+     { "name": "North Antrim", "officialMark": 0, "moreThanOne": 228, "identifiable": 0, "uncertain": 100, "total": 328 },
+     { "name": "North Down", "officialMark": 5, "moreThanOne": 105, "identifiable": 0, "uncertain": 78, "total": 188 },
+     { "name": "South Antrim", "officialMark": 5, "moreThanOne": 152, "identifiable": 0, "uncertain": 39, "total": 196 },
+     { "name": "South Down", "officialMark": 19, "moreThanOne": 415, "identifiable": 0, "uncertain": 140, "total": 574 },
+     { "name": "Strangford", "officialMark": 7, "moreThanOne": 151, "identifiable": 0, "uncertain": 59, "total": 217 },
+     { "name": "Upper Bann", "officialMark": 33, "moreThanOne": 210, "identifiable": 0, "uncertain": 96, "total": 339 },
+     { "name": "West Tyrone", "officialMark": 37, "moreThanOne": 312, "identifiable": 0, "uncertain": 85, "total": 434 }
+    ],
+    "printedTotal": { "officialMark": 234, "moreThanOne": 4238, "identifiable": 44, "uncertain": 2522, "total": 7038 }
+   },
+   "postal": {
+    "page": "33-35",
+    "regulation": "76",
+    "columns": ["issued", "replacements", "returnedTooLateToReplace", "receivedInTime", "receivedLate", "undelivered", "notReceived", "counted", "envelopesRejected"],
+    "areas": [
+     { "name": "Belfast East", "issued": 933, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 751, "receivedLate": 16, "undelivered": 9, "notReceived": 157, "counted": 731, "envelopesRejected": 20 },
+     { "name": "Belfast North", "issued": 738, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 590, "receivedLate": 13, "undelivered": 7, "notReceived": 128, "counted": 586, "envelopesRejected": 4 },
+     { "name": "Belfast South", "issued": 992, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 804, "receivedLate": 14, "undelivered": 4, "notReceived": 170, "counted": 799, "envelopesRejected": 5 },
+     { "name": "Belfast West", "issued": 609, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 498, "receivedLate": 11, "undelivered": 6, "notReceived": 94, "counted": 486, "envelopesRejected": 12 },
+     { "name": "East Antrim", "issued": 738, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 610, "receivedLate": 0, "undelivered": 1, "notReceived": 127, "counted": 603, "envelopesRejected": 7 },
+     { "name": "East Londonderry", "issued": 1954, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 1598, "receivedLate": 28, "undelivered": 6, "notReceived": 322, "counted": 1561, "envelopesRejected": 37 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4668, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 4188, "receivedLate": 77, "undelivered": 20, "notReceived": 383, "counted": 4111, "envelopesRejected": 77 },
+     { "name": "Foyle", "issued": 1461, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1242, "receivedLate": 20, "undelivered": 3, "notReceived": 196, "counted": 1231, "envelopesRejected": 11 },
+     { "name": "Lagan Valley", "issued": 1392, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1157, "receivedLate": 0, "undelivered": 11, "notReceived": 224, "counted": 1134, "envelopesRejected": 23 },
+     { "name": "Mid Ulster", "issued": 3114, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2770, "receivedLate": 78, "undelivered": 18, "notReceived": 248, "counted": 2750, "envelopesRejected": 20 },
+     { "name": "Newry and Armagh", "issued": 2604, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 2304, "receivedLate": 0, "undelivered": 10, "notReceived": 290, "counted": 2259, "envelopesRejected": 45 },
+     { "name": "North Antrim", "issued": 1499, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 1238, "receivedLate": 28, "undelivered": 7, "notReceived": 226, "counted": 1206, "envelopesRejected": 32 },
+     { "name": "North Down", "issued": 935, "replacements": 0, "returnedTooLateToReplace": 0, "receivedInTime": 738, "receivedLate": 23, "undelivered": 7, "notReceived": 167, "counted": 727, "envelopesRejected": 11 },
+     { "name": "South Antrim", "issued": 873, "replacements": 3, "returnedTooLateToReplace": 0, "receivedInTime": 710, "receivedLate": 0, "undelivered": 7, "notReceived": 156, "counted": 706, "envelopesRejected": 4 },
+     { "name": "South Down", "issued": 2222, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 1875, "receivedLate": 5, "undelivered": 0, "notReceived": 342, "counted": 1840, "envelopesRejected": 35 },
+     { "name": "Strangford", "issued": 1129, "replacements": 2, "returnedTooLateToReplace": 0, "receivedInTime": 907, "receivedLate": 19, "undelivered": 4, "notReceived": 199, "counted": 903, "envelopesRejected": 4 },
+     { "name": "Upper Bann", "issued": 1812, "replacements": 1, "returnedTooLateToReplace": 0, "receivedInTime": 1513, "receivedLate": 1, "undelivered": 6, "notReceived": 292, "counted": 1487, "envelopesRejected": 26 },
+     { "name": "West Tyrone", "issued": 3431, "replacements": 3, "returnedTooLateToReplace": 0, "receivedInTime": 3048, "receivedLate": 57, "undelivered": 12, "notReceived": 314, "counted": 3006, "envelopesRejected": 42 }
+    ],
+    "printedTotal": { "issued": 31104, "replacements": 13, "returnedTooLateToReplace": 0, "receivedInTime": 26541, "receivedLate": 390, "undelivered": 138, "notReceived": 4035, "counted": 26126, "envelopesRejected": 415 },
+    "internalNote": "Page 34 prints 411 as the total of column 10; its rows add up to 415, which is also columns 8 less 9."
+   },
+   "proxy": {
+    "page": "32",
+    "areas": [
+     { "name": "Belfast East", "proxies": 224 },
+     { "name": "Belfast North", "proxies": 395 },
+     { "name": "Belfast South", "proxies": 205 },
+     { "name": "Belfast West", "proxies": 385 },
+     { "name": "East Antrim", "proxies": 266 },
+     { "name": "East Londonderry", "proxies": 489 },
+     { "name": "Fermanagh and South Tyrone", "proxies": 1116 },
+     { "name": "Foyle", "proxies": 620 },
+     { "name": "Lagan Valley", "proxies": 145 },
+     { "name": "Mid Ulster", "proxies": 1008 },
+     { "name": "Newry and Armagh", "proxies": 1022 },
+     { "name": "North Antrim", "proxies": 278 },
+     { "name": "North Down", "proxies": 265 },
+     { "name": "South Antrim", "proxies": 329 },
+     { "name": "South Down", "proxies": 752 },
+     { "name": "Strangford", "proxies": 248 },
+     { "name": "Upper Bann", "proxies": 256 },
+     { "name": "West Tyrone", "proxies": 2012 }
+    ],
+    "printedTotal": 10015
+   }
+  },
+  {
+   "election": "northern-ireland-assembly/2003-11-26",
+   "source": {
+    "title": "NI Assembly Elections, 26 November 2003: results booklet",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "http://www.eoni.org.uk/getmedia/c03f6145-4d1d-4d93-b1fc-83a43bf11b78/NI-Assembly-Election-Results-2003",
+    "archiveUrl": "https://web.archive.org/web/20190806054849/http://www.eoni.org.uk/getmedia/c03f6145-4d1d-4d93-b1fc-83a43bf11b78/NI-Assembly-Election-Results-2003"
+   },
+   "postal": {
+    "page": "2",
+    "columns": ["issued", "receivedInTime", "counted"],
+    "areas": [
+     { "name": "Belfast East", "issued": 446, "receivedInTime": 367, "counted": 350 },
+     { "name": "Belfast North", "issued": 503, "receivedInTime": 412, "counted": 391 },
+     { "name": "Belfast South", "issued": 502, "receivedInTime": 427, "counted": 405 },
+     { "name": "Belfast West", "issued": 446, "receivedInTime": 388, "counted": 343 },
+     { "name": "East Antrim", "issued": 397, "receivedInTime": 333, "counted": 316 },
+     { "name": "East Londonderry", "issued": 1288, "receivedInTime": 1103, "counted": 1062 },
+     { "name": "Fermanagh and South Tyrone", "issued": 3600, "receivedInTime": 3238, "counted": 3108 },
+     { "name": "Foyle", "issued": 1091, "receivedInTime": 926, "counted": 878 },
+     { "name": "Lagan Valley", "issued": 798, "receivedInTime": 682, "counted": 606 },
+     { "name": "Mid Ulster", "issued": 2174, "receivedInTime": 2009, "counted": 1838 },
+     { "name": "Newry and Armagh", "issued": 1416, "receivedInTime": 1252, "counted": 1125 },
+     { "name": "North Antrim", "issued": 893, "receivedInTime": 780, "counted": 715 },
+     { "name": "North Down", "issued": 496, "receivedInTime": 366, "counted": 357 },
+     { "name": "South Antrim", "issued": 480, "receivedInTime": 422, "counted": 402 },
+     { "name": "South Down", "issued": 1462, "receivedInTime": 1275, "counted": 1137 },
+     { "name": "Strangford", "issued": 632, "receivedInTime": 540, "counted": 529 },
+     { "name": "Upper Bann", "issued": 1015, "receivedInTime": 899, "counted": 826 },
+     { "name": "West Tyrone", "issued": 2330, "receivedInTime": 2144, "counted": 2049 }
+    ],
+    "printedTotal": { "issued": 19969, "receivedInTime": 17563, "counted": 16437 },
+    "pageOf": "pdf"
+   }
+  },
+  {
+   "election": "house-of-commons-of-the-united-kingdom/2005-05-05",
+   "source": {
+    "title": "Westminster Parliamentary Election, 5 May 2005: Results and Statistics",
+    "publisher": "Electoral Office for Northern Ireland",
+    "url": "https://www.eoni.org.uk/getmedia/006a3e7a-3b3e-401e-8c5f-092b91004bb2/Parliamentary-Election-2005-Result-Booklet",
+    "archiveUrl": "https://web.archive.org/web/20221003093254/https://www.eoni.org.uk/getmedia/006a3e7a-3b3e-401e-8c5f-092b91004bb2/Parliamentary-Election-2005-Result-Booklet)"
+   },
+   "rejected": {
+    "page": "23",
+    "areas": [
+     { "name": "Belfast East", "officialMark": 0, "moreThanOne": 129, "identifiable": 24, "uncertain": 35, "total": 188 },
+     { "name": "Belfast North", "officialMark": 0, "moreThanOne": 142, "identifiable": 0, "uncertain": 108, "total": 250 },
+     { "name": "Belfast South", "officialMark": 0, "moreThanOne": 139, "identifiable": 1, "uncertain": 71, "total": 211 },
+     { "name": "Belfast West", "officialMark": 0, "moreThanOne": 249, "identifiable": 0, "uncertain": 134, "total": 383 },
+     { "name": "East Antrim", "officialMark": 12, "moreThanOne": 154, "identifiable": 0, "uncertain": 41, "total": 207 },
+     { "name": "East Londonderry", "officialMark": 47, "moreThanOne": 206, "identifiable": 0, "uncertain": 55, "total": 308 },
+     { "name": "Fermanagh and South Tyrone", "officialMark": 45, "moreThanOne": 491, "identifiable": 0, "uncertain": 22, "total": 558 },
+     { "name": "Foyle", "officialMark": 25, "moreThanOne": 318, "identifiable": 69, "uncertain": 51, "total": 463 },
+     { "name": "Lagan Valley", "officialMark": 65, "moreThanOne": 162, "identifiable": 0, "uncertain": 50, "total": 277 },
+     { "name": "Mid Ulster", "officialMark": 8, "moreThanOne": 349, "identifiable": 0, "uncertain": 111, "total": 468 },
+     { "name": "Newry and Armagh", "officialMark": 22, "moreThanOne": 322, "identifiable": 0, "uncertain": 286, "total": 630 },
+     { "name": "North Antrim", "officialMark": 0, "moreThanOne": 223, "identifiable": 0, "uncertain": 77, "total": 300 },
+     { "name": "North Down", "officialMark": 19, "moreThanOne": 104, "identifiable": 31, "uncertain": 17, "total": 171 },
+     { "name": "South Antrim", "officialMark": 43, "moreThanOne": 130, "identifiable": 0, "uncertain": 50, "total": 223 },
+     { "name": "South Down", "officialMark": 75, "moreThanOne": 286, "identifiable": 0, "uncertain": 128, "total": 489 },
+     { "name": "Strangford", "officialMark": 14, "moreThanOne": 150, "identifiable": 0, "uncertain": 26, "total": 190 },
+     { "name": "Upper Bann", "officialMark": 51, "moreThanOne": 190, "identifiable": 2, "uncertain": 84, "total": 327 },
+     { "name": "West Tyrone", "officialMark": 0, "moreThanOne": 377, "identifiable": 0, "uncertain": 146, "total": 523 }
+    ],
+    "printedTotal": { "officialMark": 426, "moreThanOne": 4121, "identifiable": 127, "uncertain": 1492, "total": 6166 }
+   },
+   "postal": {
+    "page": "25",
+    "columns": ["issued"],
+    "areas": [
+     { "name": "Belfast East", "issued": 584 },
+     { "name": "Belfast North", "issued": 570 },
+     { "name": "Belfast South", "issued": 681 },
+     { "name": "Belfast West", "issued": 743 },
+     { "name": "East Antrim", "issued": 622 },
+     { "name": "East Londonderry", "issued": 1647 },
+     { "name": "Fermanagh and South Tyrone", "issued": 4559 },
+     { "name": "Foyle", "issued": 2515 },
+     { "name": "Lagan Valley", "issued": 1087 },
+     { "name": "Mid Ulster", "issued": 2891 },
+     { "name": "Newry and Armagh", "issued": 1873 },
+     { "name": "North Antrim", "issued": 1444 },
+     { "name": "North Down", "issued": 727 },
+     { "name": "South Antrim", "issued": 711 },
+     { "name": "South Down", "issued": 2041 },
+     { "name": "Strangford", "issued": 861 },
+     { "name": "Upper Bann", "issued": 1162 },
+     { "name": "West Tyrone", "issued": 2962 }
+    ],
+    "printedTotal": { "issued": 27680 }
+   },
+   "proxy": {
+    "page": "25",
+    "areas": [
+     { "name": "Belfast East", "proxies": 71 },
+     { "name": "Belfast North", "proxies": 185 },
+     { "name": "Belfast South", "proxies": 113 },
+     { "name": "Belfast West", "proxies": 316 },
+     { "name": "East Antrim", "proxies": 89 },
+     { "name": "East Londonderry", "proxies": 193 },
+     { "name": "Fermanagh and South Tyrone", "proxies": 1052 },
+     { "name": "Foyle", "proxies": 554 },
+     { "name": "Lagan Valley", "proxies": 118 },
+     { "name": "Mid Ulster", "proxies": 745 },
+     { "name": "Newry and Armagh", "proxies": 779 },
+     { "name": "North Antrim", "proxies": 270 },
+     { "name": "North Down", "proxies": 91 },
+     { "name": "South Antrim", "proxies": 114 },
+     { "name": "South Down", "proxies": 502 },
+     { "name": "Strangford", "proxies": 103 },
+     { "name": "Upper Bann", "proxies": 155 },
+     { "name": "West Tyrone", "proxies": 1247 }
+    ],
+    "printedTotal": 6697
+   }
+  }
+ ]
+}

@@ -12,6 +12,7 @@ import {
   sumNumbers
 } from '../../../core/src/election-view-model.mjs';
 
+import { formatDisplayDate } from '../../../core/src/date-format.mjs';
 import { escapeHtml } from '../../../core/src/html.js';
 import { partyLabelHtml } from '../../../core/src/party-names.mjs';
 import { resultTiedParties, tieLabel, tieLabelHtml } from '../../../core/src/seat-ties.mjs';
@@ -396,7 +397,7 @@ export class SharedElectionRenderer {
     return `
       <section class="test2-election-panel shared-election-renderer" data-election-renderer="shared" aria-label="Recall petition overview">
         <div class="test2-election-panel__summary"><dl class="test2-election-panel__stats"><div><dt>Petitions</dt><dd>${formatNumber(results.length)}</dd></div><div><dt>Triggered</dt><dd>${formatNumber(results.filter((result) => recallTriggered(result)).length)}</dd></div><div><dt>Not triggered</dt><dd>${formatNumber(results.filter((result) => result.recallPetition && !recallTriggered(result)).length)}</dd></div></dl></div>
-        <div class="test2-election-table-wrap"><table class="test2-election-table catalogue-detail__entity-table election-party-table"><thead><tr><th>Constituency</th><th>Signed</th><th>Threshold</th><th>Shortfall/Surplus</th><th>Outcome</th></tr></thead><tbody>${results.map((result) => {
+        <div class="test2-election-table-wrap"><table class="test2-election-table catalogue-detail__entity-table election-party-table"><thead><tr><th>Constituency</th><th>Signatures</th><th>Threshold</th><th>Shortfall/Surplus</th><th>Outcome</th></tr></thead><tbody>${results.map((result) => {
           const petition = /** @type {RecallPetition} */ (result.recallPetition || {});
           const signed = petition['signed'] ?? petition['signatures'] ?? result['leadingVotes'] ?? null;
           const threshold = petition['threshold'] ?? petition['required'] ?? null;
@@ -464,9 +465,10 @@ export class SharedElectionRenderer {
     const signed = petition['signed'] ?? petition['signatures'] ?? result['leadingVotes'] ?? null;
     const threshold = petition['threshold'] ?? petition['required'] ?? null;
     const electorate = petition['electorate'] ?? result['electorate'] ?? null;
+    const rejectedSheets = /** @type {{ total?: number } | undefined} */ (petition['rejectedSheets'])?.total ?? null;
     const triggered = petition['triggered'] ?? (Number.isFinite(Number(signed)) && Number.isFinite(Number(threshold)) ? Number(signed) >= Number(threshold) : null);
     const shortfall = Number.isFinite(Number(signed)) && Number.isFinite(Number(threshold)) ? Number(threshold) - Number(signed) : null;
-    return `<section class="test2-election-panel shared-election-renderer" data-election-renderer="shared" aria-label="${escapeHtml(result['constituency'])} recall petition result"><dl class="test2-election-panel__stats"><div><dt>Constituency</dt><dd>${escapeHtml(result['constituency'] || '')}</dd></div>${electorate ? `<div><dt>Electorate</dt><dd>${formatNumber(electorate)}</dd></div>` : ''}${threshold ? `<div><dt>Threshold</dt><dd>${formatNumber(threshold)}</dd></div>` : ''}${signed ? `<div><dt>Signed</dt><dd>${formatNumber(signed)}</dd></div>` : ''}${shortfall !== null ? `<div><dt>${shortfall <= 0 ? 'Above threshold' : 'Shortfall'}</dt><dd>${formatNumber(Math.abs(shortfall))}</dd></div>` : ''}${triggered !== null ? `<div><dt>By-election triggered</dt><dd>${triggered ? 'Yes' : 'No'}</dd></div>` : ''}${petition['incumbent'] ? `<div><dt>Incumbent</dt><dd>${escapeHtml(petition['incumbent'])}</dd></div>` : ''}${petition['incumbentParty'] ? `<div><dt>Incumbent party</dt><dd>${escapeHtml(petition['incumbentParty'])}</dd></div>` : ''}</dl></section>`;
+    return `<section class="test2-election-panel shared-election-renderer" data-election-renderer="shared" aria-label="${escapeHtml(result['constituency'])} recall petition result"><dl class="test2-election-panel__stats"><div><dt>Constituency</dt><dd>${escapeHtml(result['constituency'] || '')}</dd></div>${electorate ? `<div><dt>Electorate</dt><dd>${formatNumber(electorate)}</dd></div>` : ''}${threshold ? `<div><dt>Threshold</dt><dd>${formatNumber(threshold)}</dd></div>` : ''}${signed ? `<div><dt>Signatures</dt><dd>${formatNumber(signed)}</dd></div>` : ''}${rejectedSheets ? `<div><dt>Rejected signing sheets</dt><dd>${formatNumber(rejectedSheets)}</dd></div>` : ''}${petition['opened'] && petition['closed'] ? `<div><dt>Signing period</dt><dd>${escapeHtml(`${formatDisplayDate(String(petition['opened']))} to ${formatDisplayDate(String(petition['closed']))}`)}</dd></div>` : ''}${petition['declared'] ? `<div><dt>Notice of outcome</dt><dd>${escapeHtml(formatDisplayDate(String(petition['declared'])))}</dd></div>` : ''}${shortfall !== null ? `<div><dt>${shortfall <= 0 ? 'Above threshold' : 'Shortfall'}</dt><dd>${formatNumber(Math.abs(shortfall))}</dd></div>` : ''}${triggered !== null ? `<div><dt>By-election triggered</dt><dd>${triggered ? 'Yes' : 'No'}</dd></div>` : ''}${petition['incumbent'] ? `<div><dt>Incumbent</dt><dd>${escapeHtml(petition['incumbent'])}</dd></div>` : ''}${petition['incumbentParty'] ? `<div><dt>Incumbent party</dt><dd>${escapeHtml(petition['incumbentParty'])}</dd></div>` : ''}</dl></section>`;
   }
 
   /** @param {RenderResult} result */
