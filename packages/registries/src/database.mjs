@@ -1,8 +1,8 @@
 /**
  * Schemas for the source and provider files of data/database/ (REG-6): the providers the
- * catalogue credits, the external sources, the raw source documents, the reference works and the
- * approved-publication sources (an index and its shards), and the part files of the statistics
- * (data-entries.mjs). Each file keeps its place and content;
+ * catalogue credits, the external sources, the raw source documents, the reference works, the
+ * council minute books, the approved-publication sources (an index and its shards), and the part
+ * files of the statistics (data-entries.mjs). Each file keeps its place and content;
  * this adds what it must look like (packages/registries/schemas/database/<name>.schema.json, in the
  * subset packages/registries/src/validate.mjs checks) and the rules a schema cannot state.
  *
@@ -101,6 +101,33 @@ function checkRawSourceDocuments(data) {
 }
 
 /**
+ * Council minute books: one id a volume, its Internet Archive item and files named after it, its dates
+ * in order. The licence and permission are both blank only while the volume says it awaits the
+ * owner's wording, with the day he was asked; once he gives it, both are filled and the state goes.
+ * @param {JsonObject} data
+ */
+function checkCouncilMinuteBooks(data) {
+  const errors = repeatedIds(data, 'volumes', 'council-minute-books');
+  for (const volume of itemsOf(data, 'volumes')) {
+    const id = String(volume['id']);
+    const at = `council-minute-books: ${id}`;
+    if (volume['internetArchiveItem'] !== `civgraph-council-minutes-${id}`) errors.push(`${at}: its Internet Archive item is not named after it`);
+    if (String(volume['start']) > String(volume['end'])) errors.push(`${at}: starts after it ends`);
+    const blank = [volume['licence'], volume['permission']].filter((value) => !String(value).trim()).length;
+    const awaiting = volume['rightsState'] === 'awaiting-owner';
+    if (awaiting !== ('rightsAsked' in volume)) errors.push(`${at}: rightsState and rightsAsked go together`);
+    if (awaiting && blank !== 2) errors.push(`${at}: awaits the owner's wording but has a licence or permission`);
+    if (!awaiting && blank) errors.push(`${at}: a blank licence or permission needs rightsState awaiting-owner`);
+    const files = itemsOf(volume, 'files');
+    files.forEach((file, i) => {
+      const name = files.length === 1 ? `${id}.pdf` : `${id}-part-${String(i + 1).padStart(2, '0')}.pdf`;
+      if (file['name'] !== name) errors.push(`${at}: file ${i + 1} is ${file['name']}, not ${name}`);
+    });
+  }
+  return errors;
+}
+
+/**
  * The approved-publication index: its shards are the ones on disk, each with the count it says.
  * @param {JsonObject} data
  * @param {string} file
@@ -145,6 +172,11 @@ export const DATABASE_FILES = {
     schema: 'packages/registries/schemas/database/reference-works.schema.json',
     files: () => ['data/database/reference-works.json'],
     check: (data) => repeatedIds(data, 'sources', 'reference-works')
+  },
+  'council-minute-books': {
+    schema: 'packages/registries/schemas/database/council-minute-books.schema.json',
+    files: () => ['data/database/council-minute-books.json'],
+    check: (data) => checkCouncilMinuteBooks(data)
   },
   'approved-publication-sources': {
     schema: 'packages/registries/schemas/database/approved-publication-sources.schema.json',

@@ -5,7 +5,7 @@
  * catalogue's, a description the pipeline wrote is not.
  */
 import { html, join } from '@civgraph/core/html.js';
-import { dateText, numberText, safeUrl } from '@civgraph/core/format.js';
+import { dateText, megabytesText, numberText, safeUrl } from '@civgraph/core/format.js';
 import { backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
@@ -14,7 +14,7 @@ import { publisherLinks } from './page-facts.js';
 /**
  * The browse_sources record fields this page reads (every one may be absent).
  * @typedef {string | { name?: string, status?: string, note?: string, url?: string } | null} SourceLicence
- * @typedef {{ kind?: string, slug?: string, id?: string, title?: string }} RelatedRecord
+ * @typedef {{ kind?: string, slug?: string, id?: string, title?: string, group?: string }} RelatedRecord  group: the heading it is listed under
  * @typedef {object} SourceRecord
  * @property {string} [title]
  * @property {string} [slug]
@@ -28,7 +28,13 @@ import { publisherLinks } from './page-facts.js';
  * @property {string} [category]
  * @property {string} [date]
  * @property {SourceLicence} [license]
+ * @property {string} [dateDisplay]   the dates a volume covers, in words, where one date would not say it
+ * @property {string} [temporalCoverage]   the same, as ISO 8601 (start/end)
+ * @property {string} [archiveItemUrl]   the record's item on the Internet Archive, where its files are
+ * @property {{ label: string, value: string }[]} [facts]   facts of its own kind of source (a minute book's council)
+ * @property {string} [permission]   whose permission it is shown by, when the record says
  * @property {string} [parentTitle]
+ * @property {string} [parentSlug]   the source page of parentTitle
  * @property {string | string[]} [sourceHierarchy]
  * @property {number} [referenceCount]
  * @property {number} [downloadCount]
@@ -36,7 +42,7 @@ import { publisherLinks } from './page-facts.js';
  * @property {string} [interactiveUrl]
  * @property {RelatedRecord[]} [relatedRecords]
  * @property {{ title?: string, slug?: string, id?: string }[]} [mergedFrom]
- * @property {{ label?: string, url?: string, name?: string, type?: string }[]} [downloads]
+ * @property {{ label?: string, url?: string, name?: string, type?: string, size?: number }[]} [downloads]
  * @property {{ label?: string, url?: string, note?: string }[]} [references]
  * @typedef {import('./links.js').RecordLinks} RecordLinks
  */
@@ -93,6 +99,17 @@ function relatedHref(item) {
 }
 
 /**
+ * The related records as a list, or as one list under each heading when they are grouped (the
+ * council minute books by council).
+ * @param {RelatedRecord[]} items
+ */
+function relatedLists(items) {
+  if (!items.length) return '';
+  const groups = [...new Set(items.map((item) => item.group || ''))];
+  return groups.map((group) => html`${group ? html`<h3>${group}</h3>` : ''}<ul>${items.filter((item) => (item.group || '') === group).map((item) => html`<li>${relatedHref(item) ? link(relatedHref(item), item.title || item.id) : item.title || item.id}</li>`)}</ul>`);
+}
+
+/**
  * @param {SourceRecord} record  a browse_sources record
  * @param {{ canonical?: string, links?: RecordLinks | null }} [options]
  */
@@ -103,10 +120,12 @@ export function sourceBody(record, { canonical, links } = {}) {
   const viewport = record.viewport || {};
   const description = catalogueDescription(record.description);
   const files = asList(record.downloads).filter((d) => safeUrl(d.url));
+  const sized = files.some((f) => megabytesText(f.size));
   const linkRows = [
     { label: 'At its publisher', url: record.originalUrl || record.url },
     record.originalUrl && record.url !== record.originalUrl ? { label: 'Archived copy', url: record.url } : null,
     viewport.canonicalDatasetUrl && viewport.canonicalDatasetUrl !== record.url ? { label: 'Dataset page', url: viewport.canonicalDatasetUrl } : null,
+    record.archiveItemUrl ? { label: 'Internet Archive', url: record.archiveItemUrl } : null,
     viewport.waybackUrl ? { label: 'Internet Archive', url: viewport.waybackUrl } : null,
   ].filter((item) => item && safeUrl(item.url));
   for (const r of asList(record.references)) refs.cite({ label: r.label, url: r.url, note: r.note });
@@ -121,10 +140,12 @@ export function sourceBody(record, { canonical, links } = {}) {
     label: 'Source',
     rows: [
       { label: 'Publisher', value: join(providers.map((p) => (p.href ? link(p.href, p.name) : html`${p.name}`)), ', ') },
-      { label: 'Date', value: record.date ? dateText(record.date) : '' },
+      ...asList(record.facts),
+      { label: record.dateDisplay ? 'Dates' : 'Date', value: record.dateDisplay || (record.date ? dateText(record.date) : '') },
       { label: 'Category', value: record.category || '' },
       { label: 'Licence', value: licenceText(record.license) },
-      { label: 'Part of', value: record.parentTitle || '' },
+      { label: 'Permission', value: record.permission || '' },
+      { label: 'Part of', value: record.parentTitle && record.parentSlug ? link(recordPagePath('sources', record.parentSlug), record.parentTitle) : record.parentTitle || '' },
       { label: 'Filed under', value: asList(record.sourceHierarchy).join(' › ') },
       { label: 'Downloads', value: record.downloadCount ? numberText(record.downloadCount) : files.length ? numberText(files.length) : '' },
       { label: 'Cited by', value: record.referenceCount ? numberText(record.referenceCount) : '' },
@@ -161,17 +182,15 @@ export function sourceBody(record, { canonical, links } = {}) {
       body: dataTable({
         label: 'Downloads',
         cards: true,
-        columns: [{ label: 'File', rowHeader: true }, { label: 'Format' }],
-        rows: files.map((f) => [link(f.url, f.label || f.name || f.url), f.type || '']),
+        columns: [{ label: 'File', rowHeader: true }, { label: 'Format' }, ...(sized ? [{ label: 'Size', num: true }] : [])],
+        rows: files.map((f) => [link(f.url, f.label || f.name || f.url), f.type || '', ...(sized ? [megabytesText(f.size)] : [])]),
       }),
     }),
     recordSection({
       id: 'related',
       title: 'Related records',
       count: record.relatedRecords?.length || null,
-      body: record.relatedRecords?.length
-        ? html`<ul>${record.relatedRecords.map((item) => html`<li>${relatedHref(item) ? link(relatedHref(item), item.title || item.id) : item.title || item.id}</li>`)}</ul>`
-        : '',
+      body: relatedLists(asList(record.relatedRecords)),
     }),
     recordSection({
       id: 'merged',
@@ -197,14 +216,15 @@ export function sourceBody(record, { canonical, links } = {}) {
 
   const licence = licenceText(record.license);
   const licenceUrl = typeof record.license === 'object' && record.license && safeUrl(record.license.url) ? record.license.url : '';
-  const dataset = Number(record.downloadCount) > 0 || files.length > 0;
+  // A minute book is a document with files, not a dataset.
+  const dataset = record.type !== 'council-minute-book' && (Number(record.downloadCount) > 0 || files.length > 0);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': dataset ? 'Dataset' : 'CreativeWork',
     name: title,
     ...(canonical ? { url: canonical } : {}),
     ...(providers.length ? { publisher: providers.map((p) => ({ '@type': 'Organization', name: p.name })) } : {}),
-    ...(/^\d{4}/.test(String(record.date || '')) ? { datePublished: String(record.date) } : {}),
+    ...(record.temporalCoverage ? { temporalCoverage: record.temporalCoverage } : /^\d{4}/.test(String(record.date || '')) ? { datePublished: String(record.date) } : {}),
     ...(licenceUrl || licence ? { license: licenceUrl || licence } : {}),
     ...(safeUrl(record.url) && /^https?:/i.test(String(record.url)) ? { sameAs: [record.url] } : {}),
     ...(dataset && files.length ? { distribution: files.map((f) => ({ '@type': 'DataDownload', contentUrl: f.url, ...(f.type || f.label ? { encodingFormat: f.type || f.label } : {}) })) } : {}),

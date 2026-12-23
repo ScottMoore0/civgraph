@@ -251,6 +251,12 @@ export function buildSources(booksData, dataEntriesData, maps, elections, thumbn
       variantOf: entry.variantOf || null,
       parentId: entry.parentId || null,
       parentTitle: entry.parentTitle || null,
+      parentSlug: entry.parentSlug || null,
+      dateDisplay: entry.dateDisplay || null,
+      temporalCoverage: entry.temporalCoverage || null,
+      archiveItemUrl: entry.archiveItemUrl || null,
+      facts: normalizeArray(entry.facts),
+      permission: entry.permission || null,
       relationship: entry.relationship || null,
       browseUrl: `/browse/sources/${encodeURIComponent(slug)}`
     }));

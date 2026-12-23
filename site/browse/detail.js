@@ -1,7 +1,7 @@
 // Browse's record page: the header, the reader summary, the related records and links panels; moved
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { circaText, genderLabel, slugify, yearSpan } from '../pkg/core/src/format.js';
+import { circaText, genderLabel, megabytesText, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll } from '../pkg/core/src/unopposed.mjs';
 import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
 import { PORTRAITS, SITE } from '../pkg/config/src/config.js';
@@ -309,8 +309,11 @@ function readerSummaryRows(type, item) {
       ['Type', sourceTypeLabel(item['type'])],
       ['Category', item['category']],
       ['Provider', joinList(item['provider'])],
-      ['Date', formatDate(item['date'])],
+      // Facts of its own kind of source: a minute book's council and archive reference.
+      ...normalizeArray(item['facts']).map((fact) => [fact.label, fact.value]),
+      [item['dateDisplay'] ? 'Dates' : 'Date', item['dateDisplay'] || formatDate(item['date'])],
       ['Licence', licenceText(item['license'])],
+      ['Permission', item['permission']],
       ['Publication status', publicationStatusLabel(item['publicationStatus'])]
     ];
   }
@@ -490,7 +493,8 @@ function renderLinksPanel(item, options = {}) {
   if (item['url']) pushRow('Source link', `${item['title'] || item['name'] || item['url']}${original ? ` (${CITATION_LINK_WORDS.archivedCopy})` : ''}`, item['url']);
   if (original) pushRow('Source link', CITATION_LINK_WORDS.deadOriginal, original);
   if (item['sourceUrl']) pushRow('Source link', item['sourceTitle'] || item['sourceUrl'], item['sourceUrl']);
-  for (const link of item['downloads'] || []) pushRow('Download', link.label, link.url);
+  if (item['archiveItemUrl']) pushRow('Source link', 'Internet Archive', item['archiveItemUrl']);
+  for (const link of item['downloads'] || []) pushRow('Download', [link.label, megabytesText(link.size)].filter(Boolean).join(', '), link.url);
   for (const link of item['sourceFiles'] || []) pushRow('Source file', link.label, link.url);
   if (!rows.length) return '';
   const body = `

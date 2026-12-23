@@ -7,7 +7,7 @@
  * object of label -> URL, so a map's Downloads panel listed rows "label | ESRI Shapefile (ZIP)"
  * and "bytes | 91098" whose links led to /browse/maps/ESRI%20Shapefile%20(ZIP) (site QA 12 Nov).
  *
- * @typedef {{ label: string, url: string, type?: string }} BrowseLink
+ * @typedef {{ label: string, url: string, type?: string, size?: number }} BrowseLink
  */
 
 /** @param {unknown} value */
@@ -88,6 +88,7 @@ export function normalizeLinks(value) {
         /** @type {BrowseLink} */
         const out = { label: cleanText(record['label'] || record['title'] || record['name'] || fileLabel(url)), url };
         if (typeof record['type'] === 'string' && record['type']) out.type = record['type'];
+        if (typeof record['size'] === 'number' && record['size'] > 0) out.size = record['size'];
         return [out];
       }
       return normalizeFiles(record);

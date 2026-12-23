@@ -171,7 +171,8 @@
  *   sourceHierarchy?: unknown, viewport?: Viewport | null, shortCitation?: string, fullCitation?: string, relatedRecords?: unknown,
  *   duplicateCount?: number, license?: unknown, approval?: Approval | null, publicationStatus?: string, proposedBrowsePath?: string,
  *   variantOf?: { id?: string } | null, parentId?: string, parentTitle?: string, relationship?: string,
- *   availability?: unknown
+ *   availability?: unknown, parentSlug?: string, dateDisplay?: string, temporalCoverage?: string, archiveItemUrl?: string,
+ *   facts?: { label: string, value: string }[], permission?: string | null
  * }} RawExternalSource
  * @typedef {{
  *   id?: string, slug?: string, key?: string, type?: string, title?: string, subtitle?: string, category?: string, date?: unknown,
@@ -181,7 +182,8 @@
  *   viewport?: Viewport | null, shortCitation?: string, fullCitation?: string, relatedRecords?: unknown[], duplicateCount?: number,
  *   license?: unknown, approval?: Approval | null, publicationStatus?: string, proposedBrowsePath?: string, variantOf?: { id?: string } | null,
  *   parentId?: string, parentTitle?: string, relationship?: string, sourceMapId?: string, interactiveUrl?: string, browseUrl?: string,
- *   previousSlugs?: unknown[], alreadyOnSiteEnrichments?: unknown[], mergedFrom?: object[]
+ *   previousSlugs?: unknown[], alreadyOnSiteEnrichments?: unknown[], mergedFrom?: object[], parentSlug?: string, dateDisplay?: string,
+ *   temporalCoverage?: string, archiveItemUrl?: string, facts?: unknown[], permission?: string
  * }} SourceRecord
  */
 /**

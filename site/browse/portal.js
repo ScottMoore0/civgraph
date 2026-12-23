@@ -213,7 +213,7 @@ function allPortalSections() {
       count: counts['sources'],
       summary: 'Books, tables, datasets, map source files, downloads, references, and provider records.',
       columns: [
-        { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.kind': 'books' })], ['Tables', portalLink('sources', { 'f.kind': 'tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })]] },
+        { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.kind': 'books' })], ['Tables', portalLink('sources', { 'f.kind': 'tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })], ['Council minute books', '/browse/sources/council-minute-books']] },
         // The catalogue's sections, once they are loaded (loadListTotals).
         { heading: 'Section', links: (state.sections?.sections || []).filter((s) => sectionCount(s, 'sources')).map((s) => [s.name, portalLink('sources', { 'f.section': s.path })]) },
         { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })], ['All publishers', '/browse/publishers/']] }

@@ -19,6 +19,7 @@ import { buildFeatureGroups } from './browse-indexes/features.mjs';
 import { buildParties, addListFacets } from './browse-indexes/parties.mjs';
 import { buildPersons } from './browse-indexes/persons.mjs';
 import { linkRegisterInterestsToPersons, buildRegisterInterests, browsePublisherIndex } from './browse-indexes/register-interests.mjs';
+import { councilMinuteBookSources } from './browse-indexes/council-minute-books.mjs';
 import { mergeSourceEnrichmentInputs, applySourceReaderLabels, buildSources, mergeDuplicateSources, referenceWorkSources, sourceRawMetadata } from './browse-indexes/sources.mjs';
 import { reportPartyLabelFolds, writeElectionContestShards, writeElectionListIndex, writeDetailFiles, buildSourceDetailShardAssignments, writeSourceDetailShards, writePersonIndexShards, writeRegisterInterestIndexShards, writeSourceIndexShards, compactSourceIndexRecord, compactRegisterInterestIndexRecord } from './browse-indexes/writers.mjs';
 /** @typedef {import('./browse-indexes/types.mjs').RawMapsFile} RawMapsFile */
@@ -60,6 +61,7 @@ function main() {
       ...normalizeArray(mediumPriorityPublicationSourcesData.sources || mediumPriorityPublicationSourcesData.items),
       ...normalizeArray(peatlandGeoportalSourcesData.sources || peatlandGeoportalSourcesData.items),
       ...normalizeArray(niRegisterSourcesData.sources || niRegisterSourcesData.items),
+      ...councilMinuteBookSources(readJson('data/database/council-minute-books.json', { volumes: [] })),
       ...referenceWorkSources()
     ]
   };
