@@ -47,7 +47,7 @@ test('source texts: the marks of the text', () => {
   const out = sourceTextHtml('### Registration\n\n(a) one\n\n### Registration\n\n| A | B |\n|---|---:|\n| x | 1 |');
   assert.deepEqual(out.headings.map((h) => h.id), ['registration', 'registration-2']);
   assert.match(out.html, /<p class="source-text__item">\(a\) one<\/p>/);
-  assert.match(out.html, /<th scope="row">x<\/th><td class="num">1<\/td>/);
+  assert.match(out.html, /<th scope="row">x<\/th><td class="cg-num">1<\/td>/);
   assert.throws(() => sourceTextHtml('two\nlines'), /several lines/);
 });
 

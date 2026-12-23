@@ -40,10 +40,10 @@ const cells = (line) => line.replace(/^\||\|$/g, '').split('|').map((c) => c.tri
  */
 function tableHtml(lines, label) {
   const [head = '', , ...rows] = lines;
-  const th = cells(head).map((c, i) => `<th scope="col"${i ? ' class="num"' : ''}>${inlineHtml(c)}</th>`).join('');
+  const th = cells(head).map((c, i) => `<th scope="col"${i ? ' class="cg-num"' : ''}>${inlineHtml(c)}</th>`).join('');
   const body = rows.map((r) => {
     const [first = '', ...rest] = cells(r);
-    return `<tr><th scope="row">${inlineHtml(first)}</th>${rest.map((c) => `<td class="num">${inlineHtml(c)}</td>`).join('')}</tr>`;
+    return `<tr><th scope="row">${inlineHtml(first)}</th>${rest.map((c) => `<td class="cg-num">${inlineHtml(c)}</td>`).join('')}</tr>`;
   }).join('\n');
   return `<div class="cg-table-wrap" tabindex="0" role="region" aria-label="${esc(label)}"><table class="cg-table cg-table--compact">\n<thead><tr>${th}</tr></thead>\n<tbody>\n${body}\n</tbody></table></div>`;
 }
