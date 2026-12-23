@@ -12,6 +12,7 @@ test('each table by its publisher\'s code, or its codes', () => {
   assert.deepEqual(tables('NIMDM2017').tables, ['NIMDM2017']);
   assert.deepEqual(tables('HC 1901 vol. LXIV p. 413').tables, ['HC 1901 vol. LXIV p. 413']); // a parliamentary return (w62-1901-cork)
   assert.deepEqual(tables('HC 1901 p. 413').unknown, ['HC 1901 p. 413']);
+  assert.deepEqual(tables('Ulster street directories').tables, ['Ulster street directories']); // the towns of the street directories (w64-directories)
 });
 
 test('a Small Area table once for each census, a Flexible Table Builder table by its variable', () => {

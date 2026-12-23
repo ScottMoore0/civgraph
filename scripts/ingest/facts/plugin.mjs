@@ -15,6 +15,7 @@ export default definePlugin({
     { id: 'journal-articles-offices', title: 'Journal articles on Irish offices and parties (the Irish political data yearbooks of Irish Political Studies, 1988-2020; Irish Historical Studies and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, offices, parties and dates only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 4 Dec 2026; the stage-5 articles on the go the owner gave on 12 Dec 2026).' },
     { id: 'journal-articles-persons', title: 'Journal articles on Irish elections, parliaments and offices (Irish Historical Studies, Parliamentary History, Irish Political Studies, the County Louth Archaeological Journal, Clogher Record and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; dates of birth and death, short occupations and office names, peerages and Privy Council swearings of persons Civgraph holds, each cited to its author, title, journal, volume, issue, year, page and DOI; no text is copied (the owner gave the go on 12 Dec 2026, re-using the journal extraction approved 3-5 Dec 2026).' },
     { id: 'academic-works-w58', title: 'Academic works on Irish elections, parties and offices read by stream w58-academic (How Ireland Voted 2002, 2007, 2011 and 2016; the Irish political data yearbooks of Irish Political Studies; journal articles)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, occupations as the work prints them, offices, dates and figures only, each cited to its work and page; no text is copied (owner decisions of 18 Dec 2026).' },
+    { id: 'ulster-street-directories', title: 'Belfast and Ulster street directories, 1843-1900 (Henderson; the Belfast and Province of Ulster Directory)', publisher: 'Public Record Office of Northern Ireland', url: 'https://www.nidirect.gov.uk/services/search-street-directories', rights: 'facts-with-citation', note: 'Names, offices and dates of office-holders only; no scan, no text, no address and no ordinary resident.' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -45,6 +46,7 @@ export default definePlugin({
     academicPre1801: { env: 'CIVGRAPH_ACADEMIC_PRE1801', description: 'the pre-1801 rows of the w58-academic ledger, ranks 28-31, as w59-academic prepared them (pre1801-rows.csv)' },
     academicPre1801Report: { env: 'CIVGRAPH_ACADEMIC_PRE1801_REPORT', description: 'where every pre-1801 row and what became of it is written (pre1801-import-report.csv)' },
     academicProtectorate: { env: 'CIVGRAPH_ACADEMIC_PROTECTORATE', description: 'the Irish members of the Protectorate Parliaments as w60-data prepared them (protectorate-import.csv: rank 19 of the w58-academic ledger with the 12 seats the page images put right)' },
+    ulsterDirectories: { env: 'CIVGRAPH_ULSTER_DIRECTORIES', description: 'the office-holders of the Belfast and Ulster street directories as w64-directories prepared them (import.json: people, tenures and councils, read by eye)' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -145,6 +147,13 @@ export default definePlugin({
     'academic-protectorate': {
       title: 'Load the Irish members of the Protectorate Parliaments (data/offices/tenures/academic-w60-protectorate.json, 20 offices, persons 908001-908054)',
       argv: ['python', 'scripts/ingest/facts/import_academic_protectorate.py', '--rows', '{input:academicProtectorate}', '--write'],
+    },
+    // The owner's approval of 23 Dec 2026 (w64-directories): Belfast's council 1843-1900, the lieutenants and high sheriffs of the
+    // nine Ulster counties and the district councils of 1899-1900, from PRONI's street directories. After every other step that writes
+    // the offices and the registered persons.
+    'ulster-directories': {
+      title: 'Load the office-holders of the Belfast and Ulster street directories (data/offices/tenures/ulster-directories.json, 96 offices, persons from 912001)',
+      argv: ['python', 'scripts/ingest/facts/import_ulster_directories.py', '--rows', '{input:ulsterDirectories}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

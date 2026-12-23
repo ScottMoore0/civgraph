@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Load the office-holders of the Belfast and Ulster street directories, 1843-1900.
+
+The owner's approval of 23 Dec 2026 (stream w64-directories): Belfast's council 1843-1900, the lieutenants and high
+sheriffs of the nine Ulster counties 1852-1900, and the district councils in the directories of 1899 and 1900, "once
+names are checked". Every name was read by eye on the page image of the Public Record Office of Northern Ireland's
+scans. Facts only, each cited to its directory, year and page: no scan, no text, no address and no ordinary resident.
+
+What a directory shows. It names who held an office when it was printed, not when he took it or left it. So a tenure
+has no start and no end: `startBy` is the first directory that names him ("in post by") and `stillInPostOn` the last
+of an unbroken run of the directories read. A directory between two that leaves him out ends the run, and he gets a
+second tenure. A high sheriff and a mayor have the year the directory prints for them.
+
+Who is joined to whom. A person Civgraph holds is used only where the name and two further facts agree (the area and
+the same office, title or seat; owner, 23 Dec 2026). Everyone else is registered from 912001. The likely pairs that
+rest on one fact are in the stream's report for the owner, not joined here.
+
+Input (outside the repository):
+  --rows   the people and tenures the w64-directories stream prepared (import.json)
+
+Writes (with --write):
+  data/offices/tenures/ulster-directories.json, data/offices/offices.json (its institutions and offices) and
+  data/elections/persons/non-candidate-persons.json (912001 to 912999). A second run writes the same files.
+
+  python scripts/ingest/facts/import_ulster_directories.py --rows <import.json> [--write]
+"""
+import argparse
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+TENURES_DIR = os.path.join(REPO, 'data', 'offices', 'tenures')
+OUT_FILE = os.path.join(TENURES_DIR, 'ulster-directories.json')
+OFFICES_FILE = os.path.join(REPO, 'data', 'offices', 'offices.json')
+NONCAND_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate-persons.json')
+REGISTER_FROM, REGISTER_TO = 912001, 912999
+TAG = '@w64-directories'
+PRONI = 'Public Record Office of Northern Ireland, street directories'
+PRONI_URL = 'https://www.nidirect.gov.uk/services/search-street-directories'
+DESCRIPTION = (
+    'Office-holders named in the Belfast and Ulster street directories of 1843 to 1900: the aldermen, councillors and mayors of Belfast, the '
+    'lieutenants and high sheriffs of the nine Ulster counties, and the district councils in the directories of 1899 and 1900. A directory shows who '
+    'was in post when it was printed: startBy is the first that names the person, stillInPostOn the last of an unbroken run; no start or end is known. '
+    'Written by scripts/ingest/facts/import_ulster_directories.py (w64-directories, owner approval of 23 Dec 2026).')
+# a directory as PRONI lists it -> its title
+TITLES = {'Henderson': "Henderson's Belfast Directory", 'Belfast And Ulster': 'Belfast and Province of Ulster Directory', 'Belfast': 'Belfast Directory'}
+
+BELFAST = {'id': 'belfast-corporation', 'name': 'Belfast Corporation (before 1921)', 'kind': 'council', 'jurisdiction': 'ireland'}
+COUNTIES = {'id': 'irish-county-offices', 'name': 'County offices in Ireland (before 1922)', 'kind': 'public-body', 'jurisdiction': 'ireland'}
+BELFAST_OFFICES = {
+    'alderman-belfast-corporation': ('Alderman of Belfast (before 1921)', 'councillor'),
+    'councillor-belfast-corporation': ('Councillor of Belfast (before 1921)', 'councillor'),
+    'member-belfast-corporation': ('Member of Belfast Town Council, 1846 (alderman or councillor not stated)', 'councillor'),
+    'mayor-belfast-corporation': ('Mayor of Belfast (before 1921; Lord Mayor from 1892)', 'mayor'),
+}
+COUNTY_OFFICES = {'lord-lieutenant': ('Lord Lieutenant', 'county-lieutenant'), 'vice-lieutenant': ('Vice-Lieutenant', 'county-lieutenant'), 'high-sheriff': ('High Sheriff', 'high-sheriff')}
+COUNCIL_OFFICES = {'chair': ('Chairman of', 'council-chair'), 'vice-chair': ('Vice-chairman of', 'council-vice-chair'),
+                   'deputy-vice-chair': ('Deputy vice-chairman of', 'council-vice-chair'), 'councillor': ('Member of', 'councillor')}
+
+
+def dump(path, doc):
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+
+
+def title_of(directory):
+    """The directory's title and year: "Belfast And Ulster 1884" is the Belfast and Province of Ulster Directory, 1884."""
+    name, year = directory.rsplit(' ', 1)
+    return f'{TITLES[name]}, {year}'
+
+
+def citation(c):
+    title = title_of(c['directory'])
+    return {'kind': 'book', 'title': f'{title} ({PRONI}), p. {c["page"]}', 'publisher': None, 'url': PRONI_URL, 'page': str(c['page']),
+            'citation': f'{title}, p. {c["page"]}', 'fact': f'proni-{c["asset"]}{TAG}'}
+
+
+def office_of(oid, councils):
+    """(name, institution, kind) of an office id"""
+    if oid in BELFAST_OFFICES:
+        name, kind = BELFAST_OFFICES[oid]
+        return name, BELFAST['id'], kind
+    for stem, (label, kind) in COUNTY_OFFICES.items():
+        if oid == f'{stem}-carrickfergus':
+            return f'{label} of Carrickfergus (county of the town)', COUNTIES['id'], kind
+        if oid.startswith(f'{stem}-county-'):
+            return f'{label} of County {oid[len(stem) + 8:].title()}', COUNTIES['id'], kind
+    for stem, (label, kind) in COUNCIL_OFFICES.items():
+        cid = oid[len(stem) + 1:]
+        if oid.startswith(stem + '-') and cid in councils:
+            return f'{label} {councils[cid]}', cid, kind
+    sys.exit(f'FAIL: no office {oid}')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    ap.add_argument('--rows', required=True)
+    ap.add_argument('--write', action='store_true')
+    a = ap.parse_args()
+    with open(a.rows, encoding='utf-8') as fh:
+        rows = json.load(fh)
+    from import_journal_offices import tenure_id   # noqa: E402
+
+    ids, n = {}, REGISTER_FROM
+    for p in rows['people']:
+        if p['id']:
+            ids[p['key']] = p['id']
+        else:
+            ids[p['key']] = str(n)
+            n += 1
+    if n > REGISTER_TO + 1:
+        sys.exit('FAIL: more people than the block holds')
+    people = {p['key']: p for p in rows['people']}
+
+    taken = set()
+    for f in sorted(os.listdir(TENURES_DIR)):
+        if f.endswith('.json') and f != os.path.basename(OUT_FILE):
+            taken |= {t['id'] for t in json.load(open(os.path.join(TENURES_DIR, f), encoding='utf-8'))['tenures']}
+    tenures = []
+    for r in rows['tenures']:
+        p = people[r['person']]
+        t = {'id': None, 'personId': ids[r['person']], 'officeId': r['office'], 'start': None, 'startPrecision': None, 'end': None, 'endPrecision': None,
+             'began': None, 'ended': None, 'startBy': r['startBy']}
+        if r['still']:
+            t['stillInPostOn'] = r['still']
+        if r['note']:
+            t['note'] = r['note']
+        t['matchedBy'] = f'the person Civgraph holds: {p["how"]}' if p['id'] else 'registered by this step: no person Civgraph holds agrees by name and two further facts'
+        t['citations'] = [citation(c) for c in r['cites']]
+        t['id'] = tenure_id(t, taken)
+        tenures.append(t)
+    tenures.sort(key=lambda t: (t['officeId'], t['startBy'], int(t['personId']), t['id']))
+
+    councils = rows['councils']
+    off = json.load(open(OFFICES_FILE, encoding='utf-8'))
+    mine = {BELFAST['id'], COUNTIES['id'], *councils}
+    off['institutions'] = [i for i in off['institutions'] if i['id'] not in mine] + [BELFAST, COUNTIES] + [
+        {'id': cid, 'name': name, 'kind': 'council', 'jurisdiction': 'ireland'} for cid, name in sorted(councils.items())]
+    off['offices'] = [o for o in off['offices'] if o['institution'] not in mine]
+    if {o['id'] for o in off['offices']} & {t['officeId'] for t in tenures}:
+        sys.exit('FAIL: an office id of this step is taken')
+    for oid in sorted({t['officeId'] for t in tenures}):
+        name, inst, kind = office_of(oid, councils)
+        off['offices'].append({'id': oid, 'name': name, 'institution': inst, 'jurisdiction': 'ireland', 'kind': kind, 'start': None, 'startPrecision': None,
+                               'end': None, 'endPrecision': None, 'nameHistory': [], 'citations': []})
+
+    persons = []
+    for p in rows['people']:
+        if p['id']:
+            continue
+        own = [t for t in tenures if t['personId'] == ids[p['key']]]
+        plain = p['name'][4:] if p['name'].startswith('Sir ') else p['name']
+        persons.append({'personId': ids[p['key']], 'key': plain.lower(), 'displayName': plain, 'aliases': list(dict.fromkeys([plain, *p['aliases']])), 'officialPersonIds': [],
+                        'basis': sorted({t['officeId'] for t in own}), 'citations': [min(own, key=lambda t: t['startBy'])['citations'][0]]})
+    print(f'{len(tenures)} tenures, {len({t["officeId"] for t in tenures})} offices, {len(councils) + 2} institutions, {len(persons)} persons registered, '
+          f'{len(people) - len(persons)} joined to persons held')
+    if not a.write:
+        return
+    dump(OUT_FILE, {'schemaVersion': 1, 'description': DESCRIPTION, 'tenures': tenures})
+    dump(OFFICES_FILE, off)
+    nc = json.load(open(NONCAND_FILE, encoding='utf-8'))
+    nc['persons'] = [p for p in nc['persons'] if not REGISTER_FROM <= int(p['personId']) <= REGISTER_TO] + persons
+    dump(NONCAND_FILE, nc)
+
+
+if __name__ == '__main__':
+    main()
