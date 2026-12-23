@@ -7,8 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { applyDeclarationSheetWording, applyPartyLabelInterpretations, applySourceCheckedFixes } from '../../scripts/build/election-manifest/corrections.mjs';
-import { summarizeCandidateRows } from '../../packages/core/src/election-domain.mjs';
-import { printedLabelBeside, printedPartyWording } from '../../packages/core/src/party-names.mjs';
+import { summarizeCandidateRows } from '@civgraph/core/election-domain.mjs';
+import { printedLabelBeside, printedPartyWording } from '@civgraph/core/party-names.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (/** @type {string} */ f) => JSON.parse(readFileSync(path.join(ROOT, f), 'utf8'));
