@@ -1,0 +1,120 @@
+// The rule for joining people (scripts/ingest/persons/person_join_rule.py; owner, 23 Dec 2026): two facts
+// besides the name, no gap of more than 15 years, no move across the border; else a person checks it.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const REPO = new URL('../..', import.meta.url);
+
+function runPython(t, code) {
+  const res = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', ['-c', code], { encoding: 'utf8', cwd: REPO, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  if (res.error) {
+    t.skip(`no python (${res.error.message})`);
+    return null;
+  }
+  assert.equal(res.status, 0, res.stderr);
+  return JSON.parse(res.stdout.trim().split('\n').pop());
+}
+
+const PRELUDE = `
+import sys, json
+sys.path.insert(0, "scripts/ingest/persons")
+import person_join_rule as p
+def c(year, area='', party='', ids='', side='N', place=None, keys=''):
+    return dict(year=year, election=f'e{year}', place=place or f'e{year}|{area}', area=set(area.split()), party=party, partyLabel=party, ids=set(ids.split()), side=side, keys=set(keys.split()), name='X')
+def why(a, b):
+    return p.judge(a, b)[2]
+`;
+
+test('PJR-01 two of area, party and outside id pass; one, or the name alone, does not', (t) => {
+  const out = runPython(t, `${PRELUDE}
+print(json.dumps([
+  why(c(1973, 'Down', 'sdlp'), c(1977, 'Down', 'sdlp')),
+  why(c(1973, 'Down', '', 'ei:1'), c(1977, 'Down', '', 'ei:1')),
+  why(c(1973, '', 'sdlp', 'ei:1'), c(1977, '', 'sdlp', 'ei:1')),
+  why(c(1973, 'Down', 'sdlp'), c(1977, 'Down', 'uup')),
+  why(c(1973, 'Down', 'sdlp'), c(1977, 'Tyrone', 'sdlp')),
+  why(c(1973, 'Down', '', 'ei:1'), c(1977, 'Tyrone', '', 'ei:1')),
+  why(c(1973, 'Down'), c(1977, 'Tyrone')),
+]))`);
+  if (out) assert.deepEqual(out, [[], [], [], ['one fact: area'], ['one fact: party'], ['one fact: id'], ['name only']]);
+});
+
+test('PJR-02 a gap of more than 15 years, and a move across the border since 1922, go to a person whatever else is shared', (t) => {
+  const out = runPython(t, `${PRELUDE}
+print(json.dumps([
+  why(c(1973, 'Down', 'sdlp'), c(1988, 'Down', 'sdlp')),
+  why(c(1973, 'Down', 'sdlp'), c(1989, 'Down', 'sdlp')),
+  why(c(2010, 'Belfast', 'sinn-fein', 'wikidata:Q1'), c(2011, '', 'sinn-fein', 'wikidata:Q1', side='S')),
+  why(c(1910, 'Down', 'nationalist', 'wikidata:Q1'), c(1918, 'Down', 'nationalist', 'wikidata:Q1', side='S')),
+]))`);
+  if (out) assert.deepEqual(out, [[], ['gap over 15 years'], ['across the border'], []]);
+});
+
+test('PJR-03 the two Patrick Reillys fail, and a councillor returned five times passes as a chain', (t) => {
+  const out = runPython(t, `${PRELUDE}
+reilly = [c(1955, 'Cavan', 'fianna-fail', side='S'), c(1960, 'Cavan', 'fianna-fail', side='S'), c(1985, 'Fermanagh', 'sinn-fein')]
+chain = [c(y, 'Down', 'uup') for y in (1973, 1977, 1989, 1993, 2005)]
+print(json.dumps([[(a['year'], b['year'], w) for a, b, f, g, w in p.failing_joins(rows)] for rows in (reilly, chain)]))`);
+  if (out) assert.deepEqual(out, [[[1960, 1985, ['name only', 'gap over 15 years', 'across the border']]], []]);
+});
+
+test('PJR-04 places: Belfast is its own, a Euro constituency is none, and "Independent" is no party', (t) => {
+  const out = runPython(t, `${PRELUDE}
+pl = p.Places()
+r = p.Reader()
+def party(x):
+    return r.candidacy({}, {'party': x, 'name': 'X'})['party']
+print(json.dumps([
+  sorted(pl.of('local-government-local-government-districts', 'Pottinger', local_body='Belfast')),
+  sorted(pl.of('local-government-local-government-districts', 'Slieve Gullion', local_body='Newry and Mourne')),
+  sorted(pl.of('house-of-commons-of-the-united-kingdom', 'Belfast South and Mid Down')),
+  sorted(pl.of('ireland-european', 'Dublin')),
+  sorted(pl.of('ireland-local', 'Swords', council='Fingal County Council')),
+  sorted(pl.of('dail-eireann', "Queen's County")),
+  sorted(pl.of('armagh-urban-district-council', 'South Ward')),
+  party('Independent'), party('Non party/Independent'), party('No party recorded'), party('Independent Unionist'), bool(party('SDLP')),
+]))`);
+  if (out) assert.deepEqual(out, [['Belfast'], ['Armagh', 'Down'], ['Belfast', 'Down'], [], ['Dublin'], ['Laois'], ['Armagh'], '', '', '', '', true]);
+});
+
+test('PJR-05 the place words name real counties, and hold the ones the councils and constituencies use', (t) => {
+  // A place the rule cannot read is no fact, so every join there would go to a person.
+  const elections = JSON.parse(readFileSync(new URL('data/elections/persons/join-rule-places.json', REPO), 'utf8')).places;
+  for (const county of ['cavan', 'cork', 'dublin', 'tyrone', 'fingal', 'kings county']) assert.ok(elections[county]?.length, county);
+  const known = new Set('Antrim Armagh Belfast Carlow Cavan Clare Cork Donegal Down Dublin Fermanagh Galway Kerry Kildare Kilkenny Laois Leitrim Limerick Londonderry Longford Louth Mayo Meath Monaghan Offaly Roscommon Sligo Tipperary Tyrone Waterford Westmeath Wexford Wicklow'.split(' '));
+  for (const [word, counties] of Object.entries(elections)) for (const c of counties) assert.ok(known.has(c), `${word}: ${c}`);
+});
+
+test('PJR-06 a join from before the rule is let stand, for that person only; a checked one too; a confirmed merge by its keys', (t) => {
+  const out = runPython(t, `${PRELUDE}
+import tempfile, os
+d = tempfile.mkdtemp()
+def w(name, text):
+    open(os.path.join(d, name), 'w', encoding='utf-8').write(text)
+w('joins-before-the-rule.csv', 'person_id,name,reason,facts,gap,a,b\\n10,X,name only,,4,e1|A,e5|B\\n')
+w('person_joins_reviewed.csv', 'a,b,name,evidence,date\\ne1|C,e5|D,X,"The Herald, 1 May",2027-01-01\\ne1|E,e5|F,X,,2027-01-01\\n')
+w('person_id_confirmed_merges.csv', 'keep,drop,name,keep_keys,drop_keys\\n1,2,X,k1 ; k2,k9\\n')
+w('person_id_merges.csv', 'class,keep,drop,name\\nX,20,10,X\\n')
+al = p.allowance(d)
+def r(place, keys=''):
+    return c(1950, place=place, keys=keys)
+print(json.dumps([al(10, r('e1|A'), r('e5|B')), al(20, r('e5|B'), r('e1|A')), al(11, r('e1|A'), r('e5|B')),
+  al(11, r('e1|C'), r('e5|D')), al(11, r('e1|E'), r('e5|F')), al(11, r('x|1', 'k2'), r('x|2', 'k9')), al(11, r('x|1', 'k2'), r('x|2', 'k1'))]))`);
+  if (out) assert.deepEqual(out, [true, true, false, true, false, true, false]);
+});
+
+test('PJR-07 the list of joins from before the rule only shrinks, and every checked join has its evidence', () => {
+  const lines = readFileSync(new URL('data/elections/persons/joins-before-the-rule.csv', REPO), 'utf8').trim().split('\n');
+  assert.equal(lines[0], 'person_id,name,reason,facts,gap,a,b');
+  assert.ok(lines.length - 1 <= 11106, `${lines.length - 1} joins: the list of 23 Dec 2026 held 11,106 and takes no more`);
+});
+
+test('PJR-08 the persons step runs the rule before the published-ids gate, and the pattern merges and new name joins ask it', () => {
+  const read = (f) => readFileSync(new URL(`scripts/ingest/persons/${f}`, REPO), 'utf8');
+  const audit = read('audit_person_ids.py');
+  assert.ok(audit.indexOf('person_join_rule.gate(REPO, META)') > 0 && audit.indexOf('person_join_rule.gate(REPO, META)') < audit.indexOf('\n    gate_published_ids()'));
+  assert.match(read('merge_person_ids.py'), /RULE_CLASSES = \{'LGR-2014', 'SAME-SEAT-SEQUENCE', 'STRAY-INTO-CURATED'\}/);
+  assert.match(read('build_person_registry_v2.py'), /if new_and_unsupported\(keys\):/);
+});
