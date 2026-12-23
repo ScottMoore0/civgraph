@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 1, data 222, prose 78, code 107, part 0, later 0.
+# Counts: interface 0, data 222, prose 78, code 107, part 0, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/pages/about.html	- digitised Republic of Ireland/pre-partition maps, collection organisation, most of the writing on this site (including this!)
 prose	pages	site/maps/index.html	- full catalogue
@@ -192,7 +192,6 @@ data	app	packages/map/src/ui/flat-view-render.js	Health and Social Care Trusts (
 code	app	packages/map/src/app/performance.js	Heap
 data	app	packages/map/src/ui/flat-view-render.js	Heritage & Built Environment
 data	app	packages/map/src/ui/flat-view-render.js	Heritage & Infrastructure (Republic of Ireland, Tailte Éireann)
-interface	pages	site/maps/index.html	Hide by-elections
 data	app	packages/map/src/ui/flat-view-render.js	High Value Datasets (Republic of Ireland, Tailte Éireann)
 prose	words	site/apps/lawmakers/words-view.js	Historic Hansard, from the UK Parliament Hansard archive (hansard-archive.parliament.uk). Contains Parliamentary information licensed under the
 data	app	packages/map/src/ui/flat-view-render.js	Historic Sites
