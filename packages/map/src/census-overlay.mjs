@@ -568,8 +568,8 @@ export function overlayRuntimeLayer(entry, geographyLayer, { id = entry.id, geog
     style: { ...(geographyLayer.style || {}), color: MAP_COLOURS.censusOutline, weight: 0.6, fillColor: MAP_COLOURS.censusFill, fillOpacity: 0.8, ...(entry.areaType === 'Townland' ? { outlineFrom: TOWNLANDS_OUTLINED_FROM } : {}) },
     // Districts, wards and towns keep their names. Thousands of Small Areas, Data Zones and
     // Super Data Zones are labelled by code ("N00001508") or by a zone name, which buries the
-    // colours a reader came for; their names are in the details on a click.
-    labelProperty: UNLABELLED_GEOGRAPHIES.has(geography) ? null : geographyLayer.labelProperty,
+    // colours a reader came for; their names are in the details on a click. So are townlands'.
+    labelProperty: UNLABELLED_GEOGRAPHIES.has(geography) || entry.areaType === 'Townland' ? null : geographyLayer.labelProperty,
     duplicateFeatureIds: geographyLayer['duplicateFeatureIds']
   };
 }

@@ -100,7 +100,7 @@ function detailHtml(people, data, county) {
       </table></div>` : ''}
     <div id="tl-returns"></div>
     <div class="tl-notes">
-      ${unclear ? html`<p>Figures marked “unclear” may be misread. The townlands around them do not add up to the printed total, and no later census book repeats the figure.</p>` : ''}
+      ${unclear ? html`<p>Figures marked “unclear” may be misread, or may cover only part of the townland. We could not confirm them from the printed totals or from another census book.</p>` : ''}
       <p>Towns and villages are often counted on a line of their own, and are then not included here.</p>
       <p>Source: ${raw(sourcePages(about, county).map(({ book, pages }) => toHtmlString(html`Census of Ireland ${book}, ${pages.map(({ page, url }, i) => html`${i ? ', ' : ''}${url ? html`<a href="${url}" rel="noopener">page ${page}</a>` : `page ${page}`}`)}`)).join('; '))}.</p>
     </div>`;
@@ -109,6 +109,18 @@ function detailHtml(people, data, county) {
 /** @param {Row[]} rows */
 function listHtml(rows) {
   return html`${rows.slice(0, SHOWN).map((row) => html`<li><a href="${stateSearch({ county: state.county, id: String(row['Id']), q: '' })}" data-id="${row['Id']}">${row['Geography']}</a>${row['Parish'] ? html` <span class="tl-parish">${row['Parish']}</span>` : ''}</li>`)}`;
+}
+
+/**
+ * Tell the page's other scripts which townland is shown (the 1901 and 1911 returns are drawn beside these tables).
+ * @param {{ key: string, county: string, id: string } | null} shown
+ */
+function show(shown) {
+  for (const name of /** @type {const} */ (['key', 'county', 'id'])) {
+    if (shown) root.dataset[name] = shown[name];
+    else delete root.dataset[name];
+  }
+  if (shown) root.dispatchEvent(new CustomEvent('townland', { detail: shown }));
 }
 
 async function draw({ focus = false } = {}) {
@@ -133,7 +145,7 @@ async function draw({ focus = false } = {}) {
     const chosen = state.id ? data.people.find((row) => String(row['Id']) === state.id) : undefined;
     detail.innerHTML = chosen ? toHtmlString(detailHtml(chosen, data, county)) : state.id ? toHtmlString(html`<p>We have no townland with this address.</p>`) : '';
     document.title = chosen ? `${chosen['Geography']}, County ${county.name}: census figures - Civgraph` : 'Townlands: census figures, 1841 to 1911 - Civgraph';
-    if (chosen) root.dispatchEvent(new CustomEvent('townland', { detail: { key: townlandKey(state.county, state.id), county: state.county, id: state.id } }));
+    show(chosen ? { key: townlandKey(state.county, state.id), county: state.county, id: state.id } : null);
     if (chosen && focus) byId('tl-title').focus();
   } catch {
     if (mine === run) detail.innerHTML = toHtmlString(html`<p role="alert">The figures for County ${county.name} could not be loaded. Please try again.</p>`);

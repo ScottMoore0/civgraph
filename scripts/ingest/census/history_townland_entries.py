@@ -27,6 +27,9 @@ TOWNS = 'A town or village counted on a line of its own is not in its townlandâ€
 UNCLEAR = 'Townlands whose figures we could not confirm have no colour.'
 
 
+UNCLEAR_LABEL = {'Unclear': 'Figures not confirmed'}
+
+
 def source(what, books):
     return {'title': f'Census of Ireland, {" and ".join(map(str, books))}, county books: {what} (Central Statistics Office copies)', 'url': ARCHIVE, 'licence': CC_BY}
 
@@ -34,7 +37,7 @@ def source(what, books):
 def townlands(table):
     file = lambda county: f'{FOLDER}/{county}-{table}.csv'
     return {'geography': 'ni-townlands-1844', 'csv': file(COUNTIES[0]), 'joinKey': 'OBJECTID', 'csvKeyColumn': 'Id', 'areaType': 'Townland',
-            'jurisdiction': 'ireland', 'provider': 'CSO',
+            'jurisdiction': 'ireland', 'provider': 'CSO', 'columnLabels': UNCLEAR_LABEL,
             'parts': [{'geography': f'{county}-townlands', 'csv': file(county), 'joinKey': 'TOWNLAND_ID' if county in NI else 'OBJECTID', 'csvKeyColumn': 'Id'} for county in COUNTIES]}
 
 
@@ -92,7 +95,7 @@ def parish_entries():
                 f'ireland-{year}-{column.lower()}-parish', f'{name} {year} (by civil parish)', value=f'{column}_pct', label=f'{name} (%)',
                 columns=['Barony', 'County', 'Persons', *(c for _, _, c, _ in PARISH_GROUPS), 'OtherReligion', 'Unclear', f'{column}_pct'],
                 keywords=['religion', name.lower(), 'civil parish', 'all-island', str(year)], source=source('religion in each parish', [year]),
-                geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider='CSO',
+                geography='civil-parishes-by-province', csv=csv, joinKey='id', areaType='Civil parish', jurisdiction='ireland', provider='CSO', columnLabels=UNCLEAR_LABEL,
                 parts=[{'geography': f'civil-parishes-{p}'} for p in ('connacht', 'leinster', 'munster', 'ulster')],
                 year=year, topic=topic, topicLabel=label, theme='religion', table='Table XXVIII' if year == 1891 else 'Table XXIX', unit='percent', ramp='viridis', domain=[0, 100], breaks=breaks,
                 numeratorColumn=column, denominator={'column': 'Persons', 'label': 'people'},
