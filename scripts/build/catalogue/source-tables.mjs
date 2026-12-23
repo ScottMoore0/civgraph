@@ -9,7 +9,8 @@
  *     same codes again (T1_1 of 2011, 2016 and 2022 are three tables);
  *   - a Census 2021 Flexible Table Builder table by the variable it was made for;
  *   - a deprivation measure's published results once for each measure (NIMDM2005, 2010 and 2017);
- *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413).
+ *   - a parliamentary return by its volume and page in the House of Commons Papers (HC 1901 vol. LXIV p. 413);
+ *   - a report's table by its author, year and first page (Harrison 1972 p. xvi).
  * A spreadsheet that is not a publisher's table (irish.xlsx, Phelim Birch's own from the census
  * reports) is not one. Anything else is a problem the catalogue check reports, never a guess. Pure.
  */
@@ -54,6 +55,8 @@ export function sourceTables(entry) {
     // A parliamentary return by its place in the House of Commons Papers (the 1901 return of local
     // government electors, HC 1901 vol. LXIV p. 413, whose sessional number is not known).
     else if (/^HC \d{4} vol\. [IVXLC]+ p\. \d+$/.test(code)) tables.push(code);
+    // The Local Government Boundaries Commissioner's report of 1972, by the page its table starts on.
+    else if (/^Harrison 1972 p\. [ivxlc]+$/.test(code)) tables.push(code);
     else if (/^(MS-)?[A-Z]+\d+[A-Z\d]*$|^COUNTY_NI$|^[A-Z]{5,}$/.test(code)) tables.push(code);
     else unknown.push(code);
   }
