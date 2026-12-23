@@ -26,5 +26,5 @@ Owner approvals of 23 December 2026: council heads, committee chairs and vice-ch
 - R8 cleanup beyond listeners (maps, workers, timers): none needed
 - R10 text keyed: yes (Irish and Ulster-Scots are not drafted)
 - R12 logic pure and tested: yes
-- New sources recorded in the holdings list: not yet (the six books)
+- New sources recorded in the holdings list: yes (three entries for the six books, 23 Dec 2026)
 - Prototype deferrals (R14): none
