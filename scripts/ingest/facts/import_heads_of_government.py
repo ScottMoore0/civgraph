@@ -135,7 +135,7 @@ TERMS = [
      [coakley(417), division('1982-12-14', 24, 3), debate('1987-03-10', 11, 'Appointment of Taoiseach and Nomination of Members of Government')]),
     # The Presidents
     (None, '109095', PRES, '1938-06-25', '1945-06-24', 'elected', 'term-ended', 'ireland-president__1938-05-04', None, [PRESIDENTS, paper('Irish Examiner', '1938-06-27', 3)]),
-    (None, '100032', PRES, '1945-06-25', '1959-06-24', 'elected', 'term-ended', 'ireland-president__1945-06-16', 'Re-elected in 1952.', [PRESIDENTS, paper('Irish Independent', '1945-06-26', 3)]),
+    (None, '100032', PRES, '1945-06-25', '1959-06-24', 'elected', 'term-ended', 'ireland-president__1945-06-16', 'Returned unopposed again in 1952.', [PRESIDENTS, paper('Irish Independent', '1945-06-26', 3)]),
     (None, '112666', PRES, '1959-06-25', '1973-06-24', 'elected', 'term-ended', 'ireland-president__1959-06-17', 'Re-elected in 1966.', [PRESIDENTS, paper('Evening Echo', '1959-06-25', 1)]),
     (None, '100292', PRES, '1973-06-25', '1974-11-17', 'elected', 'died', 'ireland-president__1973-05-30', None,
      [PRESIDENTS, paper('Irish Press', '1973-06-26', 1), paper('Sunday Independent', '1974-11-17', 1)]),
