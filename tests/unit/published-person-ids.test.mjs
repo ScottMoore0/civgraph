@@ -74,6 +74,62 @@ test('a published id carried to a group with no identity evidence in common fail
   assert.match(lines[0], /^person 110001: re-attached: published as "Mary Kelly" \(1985-1999; local-government; keyed by src; 1 candidacies\), now "Thomas Walsh" .*no match key, candidate id, source or official person id in common$/);
 });
 
+/** Run published_person_ids.passed_on on two registries (null when python is missing). */
+function passedOn(t, before, after, published) {
+  const code = [
+    'import json, sys',
+    "sys.path.insert(0, 'scripts/ingest/persons')",
+    'import published_person_ids as m',
+    'a = json.loads(sys.argv[1])',
+    "print(json.dumps(m.passed_on({'entities': a['before']}, {'entities': a['after']}, a['published'], 'as published')))",
+  ].join('\n');
+  const res = spawnSync(process.env.CIVGRAPH_PYTHON || 'python', ['-c', code, JSON.stringify({ before, after, published })], { encoding: 'utf8', cwd: REPO });
+  if (res.error) {
+    t.skip(`no python (${res.error.message})`);
+    return null;
+  }
+  assert.equal(res.status, 0, res.stderr);
+  return JSON.parse(res.stdout);
+}
+
+test('Reilly: a published id that passes to another man of the same name fails, naming both and who has its ids', (t) => {
+  // 106529: the Sinn Fein candidate for Erne West in 1985; the Cavan councillor of 1955 and 1960 took his id.
+  const candidate = (/** @type {number} */ id) => person(id, 'Patrick Reilly', { keyedBy: 'id', sourceIds: ['T1320088750'], firstYear: 1985, lastYear: 1985 });
+  const councillor = (/** @type {number} */ id) => person(id, 'Patrick Reilly', { keyedBy: 'id', sourceIds: ['Patrick Reilly||Ballyjamesduff 1955-1960'], bodies: ['ireland-local'], firstYear: 1955, lastYear: 1960 });
+  const live = [candidate(106529)];
+  const wrong = [councillor(106529), candidate(179980)];
+  const lines = passedOn(t, live, wrong, ['106529']);
+  if (lines === null) return;
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^person 106529: passed to another person: as published "Patrick Reilly" \(1985-1985; .*now "Patrick Reilly" \(1955-1960; ireland-local; .*its own ids are with 179980 "Patrick Reilly" \(1985-1985/);
+  // The name alone satisfies the older check, and so does a "before" in which the two were joined: hence the published registry.
+  assert.deepEqual(gate(t, { before: { entities: live }, after: { entities: wrong }, published: ['106529'] }), []);
+  const joined = [person(106529, 'Patrick Reilly', { keyedBy: 'id', sourceIds: ['Patrick Reilly||Ballyjamesduff 1955-1960', 'T1320088750'] })];
+  assert.deepEqual(passedOn(t, joined, wrong, ['106529']), []);
+  // Put right: the candidate keeps the id, the councillor has the new one.
+  assert.deepEqual(passedOn(t, live, [candidate(106529), councillor(179980)], ['106529']), []);
+  assert.deepEqual(passedOn(t, live, wrong, []), [], 'an id never published is not checked');
+});
+
+test('a published id passes nothing on when a split leaves it a key, a source renumbers, or only a name knew it', (t) => {
+  const two = person(1001, 'John Smith', { sourcePersonIds: ['ei:1', 'ei:2'] });
+  const split = passedOn(t, [two], [person(1001, 'John Smith', { sourcePersonIds: ['ei:1'] }), person(1002, 'John Smith', { sourcePersonIds: ['ei:2'] })], ['1001']);
+  if (split === null) return;
+  assert.deepEqual(split, []);
+  assert.deepEqual(passedOn(t, [person(1001, 'John Smith', { sourceIds: ['T1'] })], [person(1001, 'John Smith', { sourceIds: ['T9'] })], ['1001']), []);
+  assert.deepEqual(passedOn(t, [person(1001, 'John Smith')], [person(1001, 'John Smith', { sourceIds: ['T1'] })], ['1001']), []);
+  assert.equal(passedOn(t, [person(1001, 'John Smith', { sourcePersonIds: ['ei:1'] })], [person(1001, 'John Smith'), person(1002, 'Jack Smith', { sourcePersonIds: ['ei:1'] })], ['1001'])?.length, 1);
+});
+
+test('the persons step compares with the registry before the re-stamp and with the published one, and says when it cannot', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
+  const body = src.slice(src.indexOf('def check_files('));
+  assert.match(body, /passed_on\(before, after, ids, 'before the re-stamp'\)/);
+  assert.match(body, /passed_on\(live, after, ids, /);
+  assert.match(body, /not compared with the published registry/);
+  assert.match(src, /PUBLISHED_REFS = \('origin\/main', 'main'\)/);
+});
+
 test('merges, a declared label fill, a rename, new rows, registered persons and drop ids taken back pass', (t) => {
   const before = {
     entities: [

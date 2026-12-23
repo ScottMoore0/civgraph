@@ -890,6 +890,42 @@ export default {
    "#ff3300"
   ],
   [
+   "Coleraine Unionist",
+   "#6b7280"
+  ],
+  [
+   "D.T.U.C.",
+   "#6b7280"
+  ],
+  [
+   "Independent Democratic Unionist",
+   "#6b7280"
+  ],
+  [
+   "Independent SDLP",
+   "#6b7280"
+  ],
+  [
+   "Independent Workers' Party",
+   "#6b7280"
+  ],
+  [
+   "Progressive Socialist",
+   "#6b7280"
+  ],
+  [
+   "Socialist Alliance",
+   "#6b7280"
+  ],
+  [
+   "Ulster Party",
+   "#6b7280"
+  ],
+  [
+   "West Bank Unionist",
+   "#6b7280"
+  ],
+  [
    "Unionist Unity",
    "#6b7280"
   ],
@@ -1428,6 +1464,10 @@ export default {
   [
    "Indepedent",
    "#dcdcdc"
+  ],
+  [
+   "Independant Democratic Unionist",
+   "#6b7280"
   ],
   [
    "Independent - Retired",
@@ -2257,6 +2297,10 @@ export default {
    "#bdb76b"
   ],
   [
+   "coleraine-unionist",
+   "#6b7280"
+  ],
+  [
    "comhar-criostai-christian-solidarity",
    "#ffff99"
   ],
@@ -2311,6 +2355,10 @@ export default {
   [
    "cwlp",
    "#b22222"
+  ],
+  [
+   "d-t-u-c",
+   "#6b7280"
   ],
   [
    "democracy-first",
@@ -2485,6 +2533,10 @@ export default {
    "#7f8c8d"
   ],
   [
+   "independent-democratic-unionist",
+   "#6b7280"
+  ],
+  [
    "independent-farmer",
    "#66ff99"
   ],
@@ -2549,6 +2601,10 @@ export default {
    "#d1ffb2"
   ],
   [
+   "independent-sdlp",
+   "#6b7280"
+  ],
+  [
    "independent-socialist",
    "#ff0000"
   ],
@@ -2563,6 +2619,10 @@ export default {
   [
    "independent-whig",
    "#ccaf66"
+  ],
+  [
+   "independent-workers-party",
+   "#6b7280"
   ],
   [
    "independents-4-change",
@@ -2869,6 +2929,10 @@ export default {
    "#1251a2"
   ],
   [
+   "progressive-socialist",
+   "#6b7280"
+  ],
+  [
    "progressive-unionist",
    "#e0afaf"
   ],
@@ -2955,6 +3019,10 @@ export default {
   [
    "socialist",
    "#ff3300"
+  ],
+  [
+   "socialist-alliance",
+   "#6b7280"
   ],
   [
    "socialist-environmental-alliance",
@@ -3051,6 +3119,10 @@ export default {
   [
    "ulster-loyalist",
    "#f2c94c"
+  ],
+  [
+   "ulster-party",
+   "#6b7280"
   ],
   [
    "ulster-popular-unionist-party",
@@ -3163,6 +3235,10 @@ export default {
   [
    "waterford-peoples-party",
    "#9900cc"
+  ],
+  [
+   "west-bank-unionist",
+   "#6b7280"
   ],
   [
    "west-belfast-loyalist-coalition",

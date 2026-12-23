@@ -27,6 +27,8 @@ export interface PartiesRegistry {
     abbreviation: string;
     fullName: string;
     spellings?: string[];
+    /** The short ways result sheets write the party's own name; not repeated beside the party. */
+    printedForms?: string[];
   }[];
   notParties: string[];
   /** Labels that stand for no party, each with the records it occurs in. */

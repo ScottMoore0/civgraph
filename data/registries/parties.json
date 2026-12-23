@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The parties registry: one validated view over the party files named in `parts` (loadRegistry('parties') reads and joins them; packages/registries/src/parties.mjs holds the views), plus the abbreviations that results tables show, with every spelling of each party found in the election data (from packages/core/src/party-names.mjs). A party with no abbreviation is shown as spelled. `notParties` are labels found in the party column that are not parties. `noPartyLabels` are the labels that stand for no party at all, each with the records it occurs in (`in`: candidacies, a candidacy's or an election's party column; persons, a person record's party; words, Words in parliament's party labels), so that no party page, link or membership is made for one. Schema: packages/registries/schemas/parties.schema.json.",
+ "description": "The parties registry: one validated view over the party files named in `parts` (loadRegistry('parties') reads and joins them; packages/registries/src/parties.mjs holds the views), plus the abbreviations that results tables show, with every spelling of each party found in the election data (from packages/core/src/party-names.mjs). A party with no abbreviation is shown as spelled. `notParties` are labels found in the party column that are not parties. `noPartyLabels` are the labels that stand for no party at all, each with the records it occurs in (`in`: candidacies, a candidacy's or an election's party column; persons, a person record's party; words, Words in parliament's party labels), so that no party page, link or membership is made for one. Schema: packages/registries/schemas/parties.schema.json. `printedForms` are the short ways the election authorities' result sheets write the party's own name (\"O. Un.\", \"Off. Un.\" for the UUP): a printed wording that is one of them, case, stops and spaces aside, says no more than the party shown, so tables don't repeat it beside the party (packages/core/src/party-names.mjs printedPartyWording). \"Un.\" is not one of the UUP's, for it could be read of any unionist.",
  "parts": {
   "entities": "data/elections/parties/party_registry.json",
   "lifespans": "data/elections/parties/party_lifespans.json",
@@ -20,6 +20,18 @@
    "fullName": "Democratic Unionist Party",
    "spellings": [
     "DUP Civil Servant (Retired)"
+   ],
+   "printedForms": [
+    "D.U.",
+    "Democratic Un.",
+    "Dem Unionist Party",
+    "Democratic Unionist",
+    "Democratic Unionist D.U.P.",
+    "Democratic Unionist Party D.U.P.",
+    "U.D.U.P.",
+    "Ulster Democratic Unionist",
+    "Ulster Democratic Unionist DUP",
+    "Ulster Democratic Unionist Party"
    ]
   },
   {
@@ -31,6 +43,32 @@
     "Official Unionist",
     "Shopkeeper, Ulster Unionist",
     "Businssman Ulster Unionist"
+   ],
+   "printedForms": [
+    "O.U.P.",
+    "O. Un.",
+    "O.U.",
+    "O.U.U.",
+    "O. Ul. Un.",
+    "Of. Un.",
+    "Of. U.",
+    "Of. U. Un.",
+    "Of. Ul. Un.",
+    "Of. Ulster Un.",
+    "Off. Un.",
+    "Off. Ulster Unionist",
+    "U.U.",
+    "Ul. U.",
+    "Ul. Un.",
+    "Ulster Unionist",
+    "Ulster Unionist U.U.P.",
+    "Ulster Unionist Party U.U.P.",
+    "The Ulster Unionist Party",
+    "Official Unionist",
+    "Official Unionist Party",
+    "Official Ulster Unionist",
+    "Official Ulster Unionist Party",
+    "The Official Ulster Unionist Party"
    ]
   },
   {
@@ -38,6 +76,12 @@
    "fullName": "Alliance Party",
    "spellings": [
     "Alliance",
+    "Alliance Party of Northern Ireland"
+   ],
+   "printedForms": [
+    "A.",
+    "Alliance",
+    "Alliance Party of N.I.",
     "Alliance Party of Northern Ireland"
    ]
   },
@@ -59,6 +103,13 @@
     "Independent  Progressive Unionist",
     "Independent Liberal Unionist",
     "Unofficial Unionist"
+   ],
+   "printedForms": [
+    "Indp. Un.",
+    "Ind. Unionist",
+    "I.U.",
+    "Un. (Indp.)",
+    "Unionist Independent"
    ]
   },
   {
@@ -72,6 +123,11 @@
     "Ind Nat",
     "unofficial (non-party) Sinn Féin",
     "Irish Republican"
+   ],
+   "printedForms": [
+    "Indp. Nat.",
+    "Ind. Nat.",
+    "Ind. Nationalist"
    ]
   },
   {
@@ -86,6 +142,10 @@
     "Non party/An Chomhdhail Phobail | People's Convention",
     "Non party/Fathers Rights Responsibilities",
     "Independent Farmer"
+   ],
+   "printedForms": [
+    "Indp.",
+    "Indep."
    ]
   },
   {
@@ -98,6 +158,9 @@
     "Green/Comhaontas Glas",
     "Green Alliance/Comhaontas Glas",
     "G.P."
+   ],
+   "printedForms": [
+    "The Green Party"
    ]
   },
   {
@@ -131,6 +194,12 @@
     "Conservative",
     "Conservatives",
     "NI Conservatives"
+   ],
+   "printedForms": [
+    "The Conservative Party",
+    "Conservative & Unionist",
+    "Conservative and Unionist",
+    "Conservative and Unionist Party"
    ]
   },
   {
@@ -169,6 +238,16 @@
    "fullName": "Progressive Unionist Party",
    "spellings": [
     "Progressive Unionist"
+   ],
+   "printedForms": [
+    "Prog. Un.",
+    "Prog. Unionist",
+    "Prog. U.",
+    "Progressive Unionist",
+    "Progressive U.P.",
+    "Progressive U. Party",
+    "PUP Progressive Unionist Party",
+    "Progressive Unionist Party (PUP)"
    ]
   },
   {
@@ -182,6 +261,10 @@
     "Workers Party",
     "Workers'",
     "W.P."
+   ],
+   "printedForms": [
+    "The Workers' Party",
+    "T.W.P."
    ]
   },
   {
@@ -193,17 +276,26 @@
   },
   {
    "abbreviation": "RC",
-   "fullName": "Republican Clubs"
+   "fullName": "Republican Clubs",
+   "printedForms": [
+    "Rep. Clubs"
+   ]
   },
   {
    "abbreviation": "VUPP",
-   "fullName": "Vanguard Unionist Progressive Party"
+   "fullName": "Vanguard Unionist Progressive Party",
+   "printedForms": [
+    "Van. Un."
+   ]
   },
   {
    "abbreviation": "NILP",
    "fullName": "Northern Ireland Labour Party",
    "spellings": [
     "NI Labour"
+   ],
+   "printedForms": [
+    "N.I. Labour Party"
    ]
   },
   {
@@ -212,7 +304,13 @@
   },
   {
    "abbreviation": "NALAB",
-   "fullName": "Newtownabbey Labour"
+   "fullName": "Newtownabbey Labour",
+   "printedForms": [
+    "Newtownabbey Labour Party",
+    "Newtownabbey Lab. P.",
+    "N'abbey Lab. Party",
+    "N'abbey Labour Party"
+   ]
   },
   {
    "abbreviation": "NILRC",
@@ -231,7 +329,10 @@
   },
   {
    "abbreviation": "UPNI",
-   "fullName": "Unionist Party of Northern Ireland"
+   "fullName": "Unionist Party of Northern Ireland",
+   "printedForms": [
+    "Un. Party of N.I."
+   ]
   },
   {
    "abbreviation": "CnaG",
@@ -239,11 +340,20 @@
   },
   {
    "abbreviation": "UDP",
-   "fullName": "Ulster Democratic Party"
+   "fullName": "Ulster Democratic Party",
+   "printedForms": [
+    "U.D.P. Ulster Democratic Party",
+    "Ulster Democratic Party - (U.D.P.)"
+   ]
   },
   {
    "abbreviation": "UKUP",
-   "fullName": "UK Unionist Party"
+   "fullName": "UK Unionist Party",
+   "printedForms": [
+    "U.K. Unionist",
+    "United Kingdom Unionist",
+    "United Kingdom Unionist Party"
+   ]
   },
   {
    "abbreviation": "Nat",
@@ -279,6 +389,9 @@
    "fullName": "Northern Ireland Women's Coalition",
    "spellings": [
     "NI Women's Coalition"
+   ],
+   "printedForms": [
+    "N.I. Women's Coalition"
    ]
   },
   {
@@ -287,7 +400,11 @@
   },
   {
    "abbreviation": "IRSP",
-   "fullName": "Irish Republican Socialist Party"
+   "fullName": "Irish Republican Socialist Party",
+   "printedForms": [
+    "Irish Rep. Soc. P.",
+    "Irish Rep. Soc. Party"
+   ]
   },
   {
    "abbreviation": "NLP",
@@ -313,7 +430,15 @@
   },
   {
    "abbreviation": "CPI",
-   "fullName": "Communist Party of Ireland"
+   "fullName": "Communist Party of Ireland",
+   "printedForms": [
+    "Com. P.",
+    "Comm. Party of Ir.",
+    "Comm Party of Ireland",
+    "Communist P. of I.",
+    "Communist P. of Ire.",
+    "Communist Party of Ire."
+   ]
   },
   {
    "abbreviation": "RLP",
@@ -321,6 +446,9 @@
    "spellings": [
     "Republican Labour",
     "Rep Lab"
+   ],
+   "printedForms": [
+    "Rep. L.P."
    ]
   },
   {
@@ -344,7 +472,12 @@
   },
   {
    "abbreviation": "UUUP",
-   "fullName": "United Ulster Unionist Party"
+   "fullName": "United Ulster Unionist Party",
+   "printedForms": [
+    "United Un.",
+    "United Unionist",
+    "United Ul. Un."
+   ]
   },
   {
    "abbreviation": "CSP",
@@ -446,6 +579,10 @@
    "fullName": "Independent Labour",
    "spellings": [
     "Ind Lab"
+   ],
+   "printedForms": [
+    "Indp. Lab.",
+    "Indp. Labour"
    ]
   },
   {
@@ -517,6 +654,10 @@
    "fullName": "Independent Republican",
    "spellings": [
     "Ind Rep"
+   ],
+   "printedForms": [
+    "Indp. Rep.",
+    "Indp. Repub."
    ]
   },
   {
@@ -539,7 +680,10 @@
   },
   {
    "abbreviation": "Ind Soc",
-   "fullName": "Independent Socialist"
+   "fullName": "Independent Socialist",
+   "printedForms": [
+    "Indp. Soc."
+   ]
   },
   {
    "abbreviation": "IUP",
@@ -553,6 +697,9 @@
    "fullName": "Protestant Unionist Party",
    "spellings": [
     "Protestant Unionist"
+   ],
+   "printedForms": [
+    "P.U."
    ]
   },
   {
@@ -624,7 +771,10 @@
   },
   {
    "abbreviation": "LTUG",
-   "fullName": "Labour and Trade Union Group"
+   "fullName": "Labour and Trade Union Group",
+   "printedForms": [
+    "L & T.U."
+   ]
   },
   {
    "abbreviation": "3W",
@@ -755,9 +905,34 @@
   "Non-transferable"
  ],
  "noPartyLabels": [
-  { "label": "No party recorded", "in": ["candidacies", "words"], "meaning": "the source records no party: candidacies before 1832, and Words in parliament's members with none" },
-  { "label": "No label", "in": ["candidacies"], "meaning": "nothing printed on the ballot or inferred" },
-  { "label": "Unknown", "in": ["persons"], "meaning": "a person record's party when none is known" },
-  { "label": "(none)", "in": ["words"], "meaning": "Words in parliament's label for a member with no party" }
+  {
+   "label": "No party recorded",
+   "in": [
+    "candidacies",
+    "words"
+   ],
+   "meaning": "the source records no party: candidacies before 1832, and Words in parliament's members with none"
+  },
+  {
+   "label": "No label",
+   "in": [
+    "candidacies"
+   ],
+   "meaning": "nothing printed on the ballot or inferred"
+  },
+  {
+   "label": "Unknown",
+   "in": [
+    "persons"
+   ],
+   "meaning": "a person record's party when none is known"
+  },
+  {
+   "label": "(none)",
+   "in": [
+    "words"
+   ],
+   "meaning": "Words in parliament's label for a member with no party"
+  }
  ]
 }

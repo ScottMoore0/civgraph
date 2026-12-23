@@ -16,6 +16,7 @@ import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core
 import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
 import { nonTransferableNoteFor, paperValueFor, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
+import { printedLabelBeside } from '../../../pkg/core/src/party-names.mjs';
 import { num } from './format.js';
 
 /**
@@ -72,7 +73,7 @@ export function countSheet(candidates, contest = {}) {
       // The merged party (the records' party resolver, owner O3), else the label; the label as
       // printed stays beside it where it differs (lib/party.js asPrintedHtml).
       party: String(c['partyName'] || c['party'] || 'No party recorded'),
-      partyAsPrinted: c['partyName'] ? String(c['partyAsPrinted'] || c['party'] || '') || null : null,
+      partyAsPrinted: c['partyName'] || c['partyAsPrinted'] ? printedLabelBeside(c) || null : null,
       colour: String(c['colour'] || ''),
       personId: c['personId'] ? String(c['personId']) : null,
       personSlug: c['personSlug'] ? String(c['personSlug']) : null,

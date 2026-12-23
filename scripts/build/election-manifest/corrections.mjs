@@ -614,6 +614,42 @@ export function applyBallotDescriptions(resultPath, rawResult) {
   return rawResult;
 }
 
+// The results sheets' own wording, council elections of 1973 to 1997 (owner approval of 23 Dec 2026;
+// data/elections/ni-local/declaration-sheet-wording.json): what the Electoral Office's declaration
+// sheet prints beside each candidate. It is the sheet's wording, not the ballot paper's, so it is
+// Party_As_Printed and never Ballot_Description. Applied after the label interpretations, so it is
+// shown beside the party and never decides it; the sheet's full wording takes the place of an
+// abbreviated one an earlier fix recorded.
+const DECLARATION_SHEETS = path.join(ROOT, 'data', 'elections', 'ni-local', 'declaration-sheet-wording.json');
+/** @type {Map<string, Map<string, string>>} sourceFile -> name key (or "name #id") -> wording */
+const declarationSheetIndex = new Map(
+  Object.entries(existsSync(DECLARATION_SHEETS) ? readJson(DECLARATION_SHEETS).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile, new Map(Object.entries(/** @type {Record<string, string>} */ (contest.candidates || {}))
+      .map(([name, text]) => { const [plain = '', id] = name.split(' #'); return [id ? `${normalizeName(plain)} #${id}` : normalizeName(name), text]; }))])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyDeclarationSheetWording(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const wording = declarationSheetIndex.get(slash(path.relative(ROOT, resultPath)));
+  if (!wording) return rawResult;
+  const of = (/** @type {string} */ name, /** @type {unknown} */ id) => wording.get(`${name} #${id ?? ''}`) ?? wording.get(name);
+  for (const row of rawResult.Constituency?.countGroup || []) {
+    const text = of(fixCandidateName(row), row['Candidate_Id']);
+    if (text) row['Party_As_Printed'] = text;
+  }
+  for (const candidate of rawResult.candidates || []) {
+    const text = of(normalizeName(candidate.name || ''), candidate['id']);
+    if (text) candidate['partyAsPrinted'] = text;
+  }
+  return rawResult;
+}
+
 // The cleaned names of the pre-1973 Northern Ireland council candidates (owner approval of 28 Nov
 // 2026): the printer's conventions read by the table (data/elections/ni-local/name-abbreviations.json)
 // and the forenames the same person's other candidacies write out (forename-fills.json, written by

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "What each candidate's ballot paper said, kept apart from the party they stood for. Taken from the Electoral Office for Northern Ireland's result sheets (the 'Description' column, as given in the nomination paper); each contest names its sheet. Keyed by the candidate's name as the contest reads after source-checked fixes.",
+ "description": "What each candidate's ballot paper said, kept apart from the party they stood for. Taken from the Electoral Office for Northern Ireland's result sheets (the 'Description' column, as given in the nomination paper); each contest names its sheet. Keyed by the candidate's name as the contest reads after source-checked fixes. The declaration sheets of the council elections of 1973 to 1997 are not here: their wording is the results sheet's own, kept as Party_As_Printed (data/elections/ni-local/declaration-sheet-wording.json).",
  "sources": {
   "odni-lg-2014": {
    "title": "Northern Ireland Local Councils Election 22 May 2014: result sheets",
@@ -217,12 +217,6 @@
    "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
    "url": "https://web.archive.org/web/20230708144707id_/https://www.eoni.org.uk/getmedia/18a1a494-1c41-4e60-bafe-f2bc66a5d477/Local-Council-Elections-2023-Result-Sheets-Belfast",
    "original": "https://www.eoni.org.uk/getmedia/18a1a494-1c41-4e60-bafe-f2bc66a5d477/Local-Council-Elections-2023-Result-Sheets-Belfast"
-  },
-  "eoni-lg-1985-p108": {
-   "title": "Local Government Election Results 1985, Newtownabbey: Doagh Road (p. 108), read from the page image",
-   "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
-   "url": "https://web.archive.org/web/20170401112356id_/http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
-   "original": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985"
   },
   "bnl-1974-10-02-p9": {
    "title": "Statement of Persons Nominated, UK Parliamentary election of 10 October 1974, read from the page image",
@@ -636,38 +630,6 @@
     "Stephen Donnelly",
     "Susan-Anne White",
     "Tom Buchanan"
-   ]
-  },
-  "data/elections-source/data/elections/local-government/1985-05-15/doagh-road.json": {
-   "source": "eoni-lg-1985-p108",
-   "candidates": {
-    "Fraser Agnew": "Official Ulster Unionist",
-    "Jim Allister": "Democratic Unionist - DUP",
-    "Andrew Beattie": "Official Ulster Unionist",
-    "David Coburn": "Ereck Shun's All Night Party",
-    "Douglas Edwards": "Reverend Juan King All Night Party",
-    "John Elliott": "Alliance Party",
-    "David Hollis": "Democratic Unionist - DUP",
-    "Austin Kelly": "The Workers Party",
-    "Robert Kidd": "Newtownabbey Labour Party",
-    "Mark Langhammer": "Hagar the Horrible's All Night Party",
-    "David Lowrie": "Newtownabbey Labour Party",
-    "Letitia McCartney": "Official Ulster Unionist",
-    "William McClinton": "Anarchistic Syndicalistic Socialistic All Night Party",
-    "Charles South": "Democratic Unionist - DUP",
-    "Roy Wallace": "Captain Floccipaucin-Ihilipilification All Night Sensible Party"
-   },
-   "sameAsParty": [
-    "Andrew Beattie",
-    "Austin Kelly",
-    "Charles South",
-    "David Hollis",
-    "David Lowrie",
-    "Fraser Agnew",
-    "Jim Allister",
-    "John Elliott",
-    "Letitia McCartney",
-    "Robert Kidd"
    ]
   },
   "data/elections-source/data/elections/local-government/2014-05-22/airport.json": {

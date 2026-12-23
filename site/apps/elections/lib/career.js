@@ -5,6 +5,7 @@
  * the unit test elections-app-places.test.mjs.
  */
 import { candidateReturnWithoutPoll } from '../../../pkg/core/src/unopposed.mjs';
+import { printedLabelBeside } from '../../../pkg/core/src/party-names.mjs';
 import { foldText } from './search.js';
 
 /** @typedef {import('./api.js').PersonCandidaciesAnswer['candidacies'][number]} Candidacy */
@@ -51,7 +52,7 @@ export function careerRows(candidacies, recordElections = []) {
       nameAsPrinted: typeof c.nameAsPrinted === 'string' && c.nameAsPrinted.trim() ? c.nameAsPrinted.trim() : null,
       // The party, not the label as printed (Elections benchmark of 29 Nov 2026, fix 4).
       party: String((c.party && c.partyName) || c.party || ''),
-      printed: String(c.party || ''),
+      printed: printedLabelBeside(c),
       colour: typeof c.colour === 'string' ? c.colour : null,
       votes,
       share: shares.get(`${c.electionKey}|${foldText(c.contest)}`) ?? null,

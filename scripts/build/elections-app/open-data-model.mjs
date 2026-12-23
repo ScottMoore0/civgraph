@@ -314,6 +314,8 @@ export const CANDIDACY_COLUMNS = Object.freeze([
   'party', 'party_id', 'party_name', 'outcome', 'unopposed', 'votes', 'share', 'final_votes', 'stages',
   'seats', 'electorate', 'turnout_pct', 'quota', 'valid_poll',
   'source_status', 'source', 'source_url', 'credit', 'civgraph_url',
+  // Added last (23 Dec 2026), so the earlier columns keep their places.
+  'party_as_printed',
 ]);
 
 /** The columns of the contests files (one row per contest). */
@@ -408,6 +410,7 @@ export function contestRows({ terms, el, contest, cands, reuse, status, withheld
       quota: base.quota,
       valid_poll: base.valid_poll,
       ...shared,
+      party_as_printed: c.party_as_printed || c.meta?.partyAsPrinted || null,
     });
   });
   const first = candidacies[0];

@@ -124,6 +124,10 @@ export const TABLES = [
     name: 'candidacies', group: 'elections', hashed: true, pk: ['election_key', 'contest_seq', 'ord'], parents: ['contests'], order: 'election_key, contest_seq, ord',
     columns: [
       c('election_key', T, true), c('contest_seq', I, true), c('ord', I, true),
+      // party_as_printed: the wording of the results sheet or the report the row rests on, as printed
+      // (Northern Ireland councils 1973-1997: the Electoral Office's declaration sheets), never the
+      // party itself (party_label). ballot_description: only a ballot paper's or nomination
+      // statement's own wording; the two can differ, for officials shortened descriptions on the sheets.
       c('candidate_id'), c('person_id'), c('name'), c('name_as_printed'), c('party_as_printed'),
       c('party_label'), c('party_rule', I), c('party_id'), c('ballot_description'),
       c('first_prefs', R), c('final_votes', R), c('elected', I), c('elected_at', I),
