@@ -217,7 +217,7 @@ export const ELECTIONS_API = Object.freeze({
      LEFT JOIN contest_features f ON f.election_key = k.election_key AND f.contest_seq = k.seq
      ORDER BY e.date, e.key, k.seq`,
   /** [contestSlug] -> the candidacies of every contest with that slug, in contest then ballot order */
-  areaCandidates: `SELECT a.electionKey, a.seq, c.name, c.party_label AS party, c.party_id AS partyId,
+  areaCandidates: `SELECT a.electionKey, a.seq, c.name, c.party_label AS party, c.party_as_printed AS partyAsPrinted, c.party_id AS partyId,
        json_extract(c.meta, '$.partyName') AS partyName, c.person_id AS personId,
        (SELECT p.slug FROM person_cards p WHERE p.id = c.person_id ORDER BY p.ord LIMIT 1) AS personSlug,
        c.first_prefs AS firstPrefs, c.elected, c.unopposed, c.status, c.colour, json_extract(c.meta, '$.seats') AS seats

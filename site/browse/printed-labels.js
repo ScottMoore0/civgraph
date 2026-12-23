@@ -24,7 +24,7 @@ import { escapeAttr } from './util.js';
 const PRINTED_LABELS_STORAGE_KEY = 'civgraph.showPrintedLabels';
 const PRINTED_LABELS_ROOT_ATTRIBUTE = 'data-show-printed-labels';
 const PRINTED_LABELS_NOTE = 'Ballot papers carried no party descriptions before the late 1960s: '
-  + 'a historical label is as printed in the cited newspaper or report. Modern labels are the ballot paper description.';
+  + 'a historical label is as printed in the cited newspaper or report. Modern labels are the ballot paper description or, for Northern Ireland councils from 1973 to 1997, the wording of the official results sheet.';
 export const NO_LABEL = 'No label';
 
 function printedLabelsShown() {

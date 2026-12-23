@@ -15,6 +15,7 @@
 import { normalizeName } from '../../../pkg/core/src/election-domain.mjs';
 import { contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
 import { seatsWonBy } from '../../../pkg/core/src/election-seat-sums.mjs';
+import { printedLabelBeside } from '../../../pkg/core/src/party-names.mjs';
 import { foldText } from './search.js';
 
 /** @typedef {import('./api.js').AreaContest} AreaContest */
@@ -107,7 +108,7 @@ export function contestModel(contest, partyKey) {
     // One party under one name, however its label was printed (Elections benchmark of 29 Nov
     // 2026, fix 4: "Non party/Independent", "Non-party" and "Independent" for the same people).
     party: String((c.party && c.partyName) || c.party || ''),
-    printed: String(c.party || ''),
+    printed: printedLabelBeside(c),
     partyKey: c.party && c.partyId ? String(c.partyId) : partyKey(c.party),
     colour: String(c.colour || ''),
     votes: numOrNull(c.firstPrefs),

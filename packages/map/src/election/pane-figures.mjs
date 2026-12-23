@@ -8,7 +8,7 @@
  * Unknown is `null` here; the pane prints it as a dash with a "not recorded" title.
  */
 import { topOfSeats } from '../../../core/src/seat-ties.mjs';
-import { partyAbbreviation, partyFullName } from '../../../core/src/party-names.mjs';
+import { partyAbbreviation, partyFullName, printedLabelBeside } from '../../../core/src/party-names.mjs';
 
 /**
  * A finite, positive number, else null: a total of 0 from sums over missing fields is unknown.
@@ -159,7 +159,7 @@ export function candidateNameDisplay(candidate) {
 export function candidatePartyDisplay(candidate) {
   const label = String(candidate?.party ?? '').trim();
   const name = String(candidate?.partyName ?? '').trim() || label;
-  const printed = String(candidate?.partyAsPrinted ?? '').trim() || label;
+  const printed = printedLabelBeside({ partyAsPrinted: candidate?.partyAsPrinted, party: label, partyName: name });
   return { name, asPrinted: printed && printedLabelAddsSomething(printed, name) ? printed : null };
 }
 

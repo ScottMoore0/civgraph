@@ -12,7 +12,7 @@
  * and the references.
  */
 import { escapeHtml, html, join, raw } from '@civgraph/core/html.js';
-import { partyAbbrHtml } from '@civgraph/core/party-names.mjs';
+import { partyAbbrHtml, printedPartyWording } from '@civgraph/core/party-names.mjs';
 import bodyShortLabels from '@civgraph/registries/browser/body-short-labels.mjs';
 import { circaText, dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
@@ -386,8 +386,9 @@ export function personBody(record, { canonical, links } = {}) {
     const outcome = candidacyOutcome(row);
     // The party's abbreviation, its full name on hover and for screen readers (partyAbbrHtml).
     const partyName = row.party ? raw(partyAbbrHtml(row.party, escapeHtml)) : '';
-    const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
-      ? html`${partyName} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
+    const printedParty = printedPartyWording(row.partyAsPrinted, row.party);
+    const party = printedParty
+      ? html`${partyName} <span class="cg-muted">(printed: ${printedParty})</span>`
       : partyName;
     // The name as printed, where it differs from the name the page shows (the pre-1973 NI
     // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").

@@ -644,7 +644,8 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
       partyInferred: row['Party_Inferred'] === true || String(row['Party_Inferred'] || '') === 'true',
       partyBasis: fixText(row['Party_Basis'] || ''),
       // The label exactly as the source printed it ("HR (P)", "Rep Clubs"), where a source-checked
-      // fix records it (Party_As_Printed). Printed labels are shown as printed beside the party.
+      // fix or the declaration sheets' file records it (Party_As_Printed: the wording of the results
+      // sheet or the cited report; the ballot paper's own wording is ballotDescription). Printed labels are shown as printed beside the party.
       partyAsPrinted: fixText(row['Party_As_Printed'] || ''),
       // The PERSON, where the source names one. `id` above is a candidacy key and on
       // older contests it is a row index -- id '1' sits on 2,260 candidacies under

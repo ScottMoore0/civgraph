@@ -123,6 +123,8 @@ export function browserSlices(root = REPO_ROOT) {
     'parties.json': {
       // [abbreviation, full name, ...other spellings], as the table was written.
       abbreviations: parties.abbreviations.map(({ abbreviation, fullName, spellings = [] }) => [abbreviation, fullName, ...spellings]),
+      // [abbreviation, ...the short ways result sheets write the party's name] (party-names.mjs printedPartyWording).
+      printedForms: parties.abbreviations.flatMap(({ abbreviation, printedForms = [] }) => (printedForms.length ? [[abbreviation, ...printedForms]] : [])),
       notParties: [...parties.notParties],
       // [label, ...the records it occurs in]: the labels that stand for no party (packages/core/src/party-names.mjs notAPartyLabels).
       noPartyLabels: parties.noPartyLabels.map(({ label, in: corpora }) => [label, ...corpora])

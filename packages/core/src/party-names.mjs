@@ -108,6 +108,41 @@ export function partyFullName(value) {
   return partyInfo(value)?.fullName || String(value ?? '').trim();
 }
 
+/** A wording's letters and digits alone: accents, case, stops and spaces folded away. @param {unknown} value */
+const letters = (value) => String(value ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9%]+/g, '');
+
+/** @type {Map<string, Set<string>>} abbreviation -> the letters of the short ways result sheets write the party's name */
+const PRINTED_FORMS = new Map(/** @type {[string, ...string[]][]} */ (parties.printedForms).map(([abbreviation, ...forms]) => [abbreviation, new Set(forms.map(letters))]));
+
+/**
+ * The one rule for a printed wording beside a party (owner, 23 Dec 2026): it is given unless,
+ * case, stops and spaces aside, it is only the party's name, its abbreviation or one of the short
+ * ways the result sheets write that name ("O. Un.", "Off. Un." for the UUP: the parties registry's
+ * printedForms). "Un." beside the UUP, "Ulster Unionist" beside Independent Unionist and "Farmer
+ * Ulster Unionist" are given.
+ * @param {unknown} printed  the wording as printed
+ * @param {unknown} shown  the party the row is shown under
+ * @returns {string}  the wording to show, or ''
+ */
+export function printedPartyWording(printed, shown) {
+  const text = String(printed ?? '').trim();
+  const mine = letters(text);
+  if (!mine || [shown, partyAbbreviation(shown), partyFullName(shown)].some((same) => letters(same) === mine)) return '';
+  return PRINTED_FORMS.get(partyInfo(shown)?.abbreviation || '')?.has(mine) ? '' : text;
+}
+
+/**
+ * What a results table gives as printed beside a candidacy's party: the source's own wording, by
+ * the rule above, where the record holds one; else the label on file, as before (the caller
+ * compares it with the party shown).
+ * @param {{ partyAsPrinted?: unknown, party?: unknown, partyName?: unknown }} candidacy
+ * @returns {string}
+ */
+export function printedLabelBeside(candidacy) {
+  const label = String(candidacy.party ?? '').trim();
+  return String(candidacy.partyAsPrinted ?? '').trim() ? printedPartyWording(candidacy.partyAsPrinted, candidacy.partyName || label) : label;
+}
+
 /**
  * The party label as the source printed it ("HR (P)", "Rep Clubs"), when it says something the
  * party shown does not: not the party itself, its abbreviation or full name, or the ballot
@@ -120,7 +155,7 @@ export function partyAsPrintedLabel(candidate) {
   const party = String(candidate?.party || '').trim();
   if (!printed || printed === party || printed === String(candidate?.ballotDescription || '').trim()) return '';
   if (party && (printed === partyAbbreviation(party) || printed === partyFullName(party))) return '';
-  return printed;
+  return party ? printedPartyWording(printed, party) : printed;
 }
 
 /**

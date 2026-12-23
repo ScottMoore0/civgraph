@@ -9,7 +9,9 @@
  *
  * The column shows the ballot paper's description where the Electoral Office's sheet gives one
  * (modern elections), otherwise the label the cited newspaper or report printed beside the name
- * (Party_As_Printed). It is blank where nothing was printed. Ballot papers carried no party
+ * (Party_As_Printed): for the Northern Ireland councils of 1973 to 1997, the wording of the
+ * Electoral Office's declaration of result sheet, which is not necessarily the ballot paper's
+ * (data/elections/ni-local/declaration-sheet-wording.json). It is blank where nothing was printed. Ballot papers carried no party
  * descriptions before the late 1960s, so a historical label is the newspaper's or the report's,
  * not the ballot paper's.
  *
@@ -20,7 +22,7 @@
 export const PRINTED_LABELS_STORAGE_KEY = 'civgraph.showPrintedLabels';
 export const PRINTED_LABELS_ROOT_ATTRIBUTE = 'data-show-printed-labels';
 export const PRINTED_LABELS_NOTE = 'Ballot papers carried no party descriptions before the late 1960s: '
-  + 'a historical label is as printed in the cited newspaper or report. Modern labels are the ballot paper description.';
+  + 'a historical label is as printed in the cited newspaper or report. Modern labels are the ballot paper description or, for Northern Ireland councils from 1973 to 1997, the wording of the official results sheet.';
 
 /**
  * The verbatim label for a candidate: the ballot description, else the printed label, else ''.

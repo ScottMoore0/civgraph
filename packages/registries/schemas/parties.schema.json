@@ -30,7 +30,8 @@
         "properties": {
           "abbreviation": { "type": "string", "minLength": 1 },
           "fullName": { "type": "string", "minLength": 1 },
-          "spellings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          "spellings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "printedForms": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "The short ways result sheets write the party's own name; not repeated beside the party." }
         }
       }
     },

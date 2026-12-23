@@ -637,6 +637,185 @@ export default {
    "Ulster Third Way"
   ]
  ],
+ "printedForms": [
+  [
+   "DUP",
+   "D.U.",
+   "Democratic Un.",
+   "Dem Unionist Party",
+   "Democratic Unionist",
+   "Democratic Unionist D.U.P.",
+   "Democratic Unionist Party D.U.P.",
+   "U.D.U.P.",
+   "Ulster Democratic Unionist",
+   "Ulster Democratic Unionist DUP",
+   "Ulster Democratic Unionist Party"
+  ],
+  [
+   "UUP",
+   "O.U.P.",
+   "O. Un.",
+   "O.U.",
+   "O.U.U.",
+   "O. Ul. Un.",
+   "Of. Un.",
+   "Of. U.",
+   "Of. U. Un.",
+   "Of. Ul. Un.",
+   "Of. Ulster Un.",
+   "Off. Un.",
+   "Off. Ulster Unionist",
+   "U.U.",
+   "Ul. U.",
+   "Ul. Un.",
+   "Ulster Unionist",
+   "Ulster Unionist U.U.P.",
+   "Ulster Unionist Party U.U.P.",
+   "The Ulster Unionist Party",
+   "Official Unionist",
+   "Official Unionist Party",
+   "Official Ulster Unionist",
+   "Official Ulster Unionist Party",
+   "The Official Ulster Unionist Party"
+  ],
+  [
+   "AP",
+   "A.",
+   "Alliance",
+   "Alliance Party of N.I.",
+   "Alliance Party of Northern Ireland"
+  ],
+  [
+   "Ind U",
+   "Indp. Un.",
+   "Ind. Unionist",
+   "I.U.",
+   "Un. (Indp.)",
+   "Unionist Independent"
+  ],
+  [
+   "Ind N",
+   "Indp. Nat.",
+   "Ind. Nat.",
+   "Ind. Nationalist"
+  ],
+  [
+   "Ind",
+   "Indp.",
+   "Indep."
+  ],
+  [
+   "GP",
+   "The Green Party"
+  ],
+  [
+   "CON",
+   "The Conservative Party",
+   "Conservative & Unionist",
+   "Conservative and Unionist",
+   "Conservative and Unionist Party"
+  ],
+  [
+   "PUP",
+   "Prog. Un.",
+   "Prog. Unionist",
+   "Prog. U.",
+   "Progressive Unionist",
+   "Progressive U.P.",
+   "Progressive U. Party",
+   "PUP Progressive Unionist Party",
+   "Progressive Unionist Party (PUP)"
+  ],
+  [
+   "WP",
+   "The Workers' Party",
+   "T.W.P."
+  ],
+  [
+   "RC",
+   "Rep. Clubs"
+  ],
+  [
+   "VUPP",
+   "Van. Un."
+  ],
+  [
+   "NILP",
+   "N.I. Labour Party"
+  ],
+  [
+   "NALAB",
+   "Newtownabbey Labour Party",
+   "Newtownabbey Lab. P.",
+   "N'abbey Lab. Party",
+   "N'abbey Labour Party"
+  ],
+  [
+   "UPNI",
+   "Un. Party of N.I."
+  ],
+  [
+   "UDP",
+   "U.D.P. Ulster Democratic Party",
+   "Ulster Democratic Party - (U.D.P.)"
+  ],
+  [
+   "UKUP",
+   "U.K. Unionist",
+   "United Kingdom Unionist",
+   "United Kingdom Unionist Party"
+  ],
+  [
+   "NIWC",
+   "N.I. Women's Coalition"
+  ],
+  [
+   "IRSP",
+   "Irish Rep. Soc. P.",
+   "Irish Rep. Soc. Party"
+  ],
+  [
+   "CPI",
+   "Com. P.",
+   "Comm. Party of Ir.",
+   "Comm Party of Ireland",
+   "Communist P. of I.",
+   "Communist P. of Ire.",
+   "Communist Party of Ire."
+  ],
+  [
+   "RLP",
+   "Rep. L.P."
+  ],
+  [
+   "UUUP",
+   "United Un.",
+   "United Unionist",
+   "United Ul. Un."
+  ],
+  [
+   "Ind Lab",
+   "Indp. Lab.",
+   "Indp. Labour"
+  ],
+  [
+   "Ind Rep",
+   "Indp. Rep.",
+   "Indp. Repub."
+  ],
+  [
+   "Ind Soc",
+   "Indp. Soc."
+  ],
+  [
+   "Prot U",
+   "P.U."
+  ],
+  [
+   "LTUG",
+   "L & T.U."
+  ]
+ ],
  "notParties": [
   "Non-transferable"
  ],
