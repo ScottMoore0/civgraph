@@ -160,6 +160,10 @@ test('what a second copy takes: the single places on disks, never the off-limits
   const plan = copyPlan(source, master, nothing);
   assert.deepEqual(plan.jobs.map((j) => j.to), ['H:/civgraph-second-copies/x/data', 'H:/civgraph-second-copies/x/E__two__data']);
   assert.deepEqual(plan.refused, ['E:/keep-out/y', 'E:/RESTRICTED - no/z']);
+  const shared = ['C:/', 'C:/Users/me', 'C:/Users/me/Downloads/', 'C:/Users/me/OneDrive/Desktop'];
+  assert.deepEqual(copyPlan(row('y', { locations: shared.map((p) => at('C', p)) }), master, nothing).refused, ['C:/'], 'the widest one holds the rest');
+  for (const p of shared) assert.deepEqual(copyPlan(row('y', { locations: [at('C', p)] }), master, nothing).refused, [p]);
+  assert.equal(copyPlan(row('y', { locations: [at('C', 'C:/Users/me/Downloads/one.pdf')] }), master, nothing).jobs.length, 1);
   assert.deepEqual(plan.elsewhere, ['data/x/', 'H:/work/x']);
 });
 

@@ -25,6 +25,8 @@ import { DRIVE_STORES, norm } from './holdings.mjs';
 
 /** Where second copies go: a folder for each source, and the manifests. */
 export const COPY_ROOT = 'H:/civgraph-second-copies';
+/** A drive, a home folder or its Downloads, Desktop or Documents: far more than the source a row means. */
+const TOO_BROAD = /^[a-z]:(\/users\/[^/]+(\/onedrive[^/]*)?(\/(downloads|desktop|documents))?)?$/;
 /** A folder no tool enters. */
 export const isRestricted = (/** @type {string} */ name) => /restricted/i.test(name);
 
@@ -98,6 +100,7 @@ export function atRisk(master, exists) {
  * What a second copy of a row on H: takes: each place on a drive that has none, and where it goes,
  * which is `<root>/<id>/<its own name>`, with its drive and folder named when two would be the same.
  * `elsewhere`: single places this tool cannot copy (R2, the Internet Archive, Google Drive).
+ * `refused`: places off limits, and shared folders such as Downloads, whose files the row must name.
  * @param {Source} source @param {Master} master @param {(p: string) => boolean} exists
  * @param {string} [root]
  * @returns {{ jobs: { from: string, to: string, bytes: number | null, files: number | null }[], elsewhere: string[], refused: string[] }}
@@ -118,7 +121,7 @@ export function copyPlan(source, master, exists, root = COPY_ROOT) {
     const l = /** @type {Location} */ (source.locations.find((x) => x.path === from));
     if (!DRIVE_STORES.includes(l.store) || l.store === 'google-drive' || placeOf(l) === root.slice(0, 1).toUpperCase()) { elsewhere.push(from); continue; }
     const at = norm(from);
-    if (from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || at.includes('core-doi-downloads')) { refused.push(from); continue; }
+    if (TOO_BROAD.test(at) || from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || at.includes('core-doi-downloads')) { refused.push(from); continue; }
     const base = path.posix.basename(from.replace(/\\/g, '/').replace(/\/+$/, ''));
     const clash = names.has(base.toLowerCase());
     const name = clash ? from.replace(/\\/g, '/').replace(/\/+$/, '').replace(':', '').split('/').join('__') : base;

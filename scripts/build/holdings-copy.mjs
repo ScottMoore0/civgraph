@@ -90,7 +90,7 @@ const elsewhereAll = [];
 for (const s of chosen) {
   const { jobs, elsewhere, refused } = copyPlan(s, sound, existsSync, root);
   elsewhereAll.push(...elsewhere.map((p) => `${s.id}: ${p}`));
-  for (const p of refused) console.log(`${s.id}: ${p} is off limits; never copied`);
+  for (const p of refused) console.log(`${s.id}: ${p} is never copied: it is off limits, or a shared folder whose files the row should name`);
   if (!jobs.length) { if (ids.length) console.log(`${s.id}: nothing to copy to ${root}`); continue; }
   console.log(`${s.id} (${s.replaceable === 'yes' ? 'can be downloaded again' : `can be downloaded again: ${s.replaceable}`})`);
   let bytes = 0;
