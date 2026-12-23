@@ -79,7 +79,7 @@ These follow the conventions of `DESIGN.md` §2.2: a natural key, `ord` where so
 
 ```sql
 CREATE TABLE institutions (institution_id TEXT PRIMARY KEY, name TEXT NOT NULL,
-  kind TEXT NOT NULL,                      -- government|legislature|council|party|civil-service|public-body|head-of-state
+  kind TEXT NOT NULL,                      -- government|legislature|council|party|civil-service|public-body|head-of-state|church
   jurisdiction TEXT NOT NULL, party_id TEXT, body_slug TEXT, ord INTEGER, row_hash TEXT NOT NULL);
 
 CREATE TABLE offices (office_id TEXT PRIMARY KEY, name TEXT NOT NULL,

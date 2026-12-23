@@ -62,15 +62,30 @@ test.describe('council offices', () => {
     });
   }
 
-  test('a chief executive: a person registered with the post alone', async ({ page }) => {
-    test.skip(!RECORDS, 'needs the records build');
-    await page.goto('/browse/offices/chief-executive-council-belfast');
-    await expect(page.locator('#holders')).toContainText('Still in post in 2007');
-    await page.locator('#holders a', { hasText: 'Peter McNaney' }).click();
-    await expect(page.locator('h1')).toHaveText('Peter McNaney');
-    await expect(page.locator('#offices')).toContainText('Chief Executive of Belfast City Council');
-    await finish(page, 'chief-executive', 1280);
-  });
+  for (const [label, width, height] of WIDTHS) {
+    test(`a chief executive: a person registered with the post alone (${label})`, async ({ page }) => {
+      test.skip(!RECORDS, 'needs the records build');
+      await page.setViewportSize({ width, height });
+      await page.goto('/browse/offices/chief-executive-council-belfast');
+      await expect(page.locator('#holders')).toContainText('Still in post in 2007');
+      await page.locator('#holders a', { hasText: 'Peter McNaney' }).click();
+      await expect(page.locator('h1')).toHaveText('Peter McNaney');
+      await expect(page.locator('#offices')).toContainText('Chief Executive of Belfast City Council');
+      await finish(page, 'chief-executive', width);
+    });
+
+    test(`the reference books: a permanent secretary, a minister's year and how his end was found (${label})`, async ({ page }) => {
+      test.skip(!RECORDS, 'needs the records build');
+      await page.setViewportSize({ width, height });
+      await page.goto('/browse/offices/ni-permanent-secretary-department-of-finance-and-personnel');
+      await expect(page.locator('#holders tr', { hasText: 'Pat Carvill' })).toContainText('in post by');
+      await expect(page.locator('.cg-citations')).toContainText('The book does not date its lists.');
+      await finish(page, 'permanent-secretary', width);
+      await page.goto('/browse/offices/ie-minister-for-lands');
+      await expect(page.locator('#holders')).toContainText('The book gives only the year of appointment.');
+      await finish(page, 'minister-for-lands', width);
+    });
+  }
 
   test('the offices list keeps the committees behind a button, and the address follows', async ({ page }) => {
     test.skip(!RECORDS, 'needs the records build');
