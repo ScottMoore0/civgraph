@@ -559,25 +559,83 @@ export function wordsHtml(words, refs = []) {
  */
 export function sourcesHtml(groups) {
   if (!groups?.length) return '';
-  return groups.map((g) => `<div class="cn-about__sources"><span class="cn-about__sources-title">${esc(g.label ? `Sources (${g.label})` : 'Sources')}</span><ol class="cn-about__list">${g.items.map((it) => {
+  return groups.map((g) => `<div class="cn-about__sources"><span class="cn-about__sources-title">${esc(g.label ? `Sources (${g.label})` : 'Sources')}</span>${sourceListHtml(g)}</div>`).join('');
+}
+
+/** One numbered list. @param {import('./catalogue-types.d.ts').CatalogueSourceGroup} g */
+function sourceListHtml(g) {
+  return `<ol class="cn-about__list">${g.items.map((it) => {
     const words = it.map && typeof it.text === 'string'
       ? `<a href="#detail=${encodeURIComponent(it.map)}" data-detail-map="${esc(it.map)}">${esc(it.text)}</a>`
       : wordsHtml(it.text);
     return `<li value="${esc(it.n)}"><span class="cn-about__num">[${esc(it.n)}]</span> ${words}</li>`;
-  }).join('')}</ol></div>`).join('');
+  }).join('')}</ol>`;
 }
 
 /**
- * A map's own description on its Details page (descriptions.json `maps`): its paragraphs, its
- * sources and who wrote it, under the map's name in its row. '' when it has none. A map with sources
- * but no paragraphs shows its sources.
+ * Our own references, each with its note and the day it was read; numbered where they are the whole
+ * list, not where they follow Phelim Birch's numbered sources.
+ * @param {import('./catalogue-types.d.ts').CatalogueReference[]} refs @param {{ numbered?: boolean }} [options]
+ */
+function referencesHtml(refs, { numbered = true } = {}) {
+  return refs.map((ref, i) => {
+    const label = esc(ref.label || ref.url);
+    const link = ref.url ? `<a href="${esc(ref.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+    const note = ref.note ? ` <span class="catalogue-detail__ref-note">${esc(ref.note)}</span>` : '';
+    const accessed = ref.accessed ? ` <span class="catalogue-detail__ref-accessed">Accessed ${esc(ref.accessed)}</span>` : '';
+    return `<div class="catalogue-detail__ref">${numbered ? `<span class="catalogue-detail__ref-num">[${i + 1}]</span> ` : ''}${link}${note}${accessed}</div>`;
+  }).join('');
+}
+
+/**
+ * A map's one list of sources on its Details page (owner, 23 Dec 2026): Phelim Birch's, word for word,
+ * then "Further sources", ours that add something; a map with none of theirs has ours alone, as its
+ * sources. '' when it has none.
+ * @param {import('./catalogue-types.d.ts').CatalogueMapAbout | undefined} about
+ * @param {import('./catalogue-types.d.ts').CatalogueReference[]} references the map's own references
+ */
+export function mapSourcesHtml(about, references) {
+  const theirs = about?.sources || [];
+  const title = (/** @type {string} */ text) => `<h3 class="catalogue-detail__section-title">${esc(text)}</h3>`;
+  if (!theirs.length) return references.length ? `${title('Sources')}<div class="catalogue-detail__references">${referencesHtml(references)}</div>` : '';
+  const further = about?.further || [];
+  return `${title('Sources')}${theirs.map((g) => `<div class="cn-about__sources">${g.label ? `<span class="cn-about__sources-title">${esc(g.label)}</span>` : ''}${sourceListHtml(g)}</div>`).join('')}`
+    + (further.length ? `${title('Further sources')}<div class="catalogue-detail__references" data-further-sources>${referencesHtml(further, { numbered: false })}</div>` : '');
+}
+
+/**
+ * The rows a map's details list adds to the facts on its Details page (Phelim Birch's lists; owner,
+ * 23 Dec 2026): its extent, how many features, its id, its licence and further information.
+ * @param {import('./catalogue-types.d.ts').CatalogueMapDetails} details @param {string} id
+ */
+export function detailRowsHtml(details, id) {
+  const link = (/** @type {string} */ url, /** @type {string} */ text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  /** @type {Array<[string, string, string?]>} */
+  const rows = [
+    ['Geographical extent', esc(details.extent)],
+    ['Feature count', details.count ? `${siteNumber(details.count.n)} ${esc(details.count.unit)}` : ''],
+    ['ID', esc(id), 'mono'],
+    ['Further information', (details.further || []).map((u) => link(u, u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))).join(', ')],
+    ['Licence', (details.licence || []).map((l) => `${l.url ? link(l.url, l.name) : esc(l.name)}${l.credit?.length ? ` (${esc(l.credit.join(', '))})` : ''}`).join(', ')],
+  ];
+  return rows.filter(([, value]) => value).map(([label, value, look]) => `
+                <div class="catalogue-detail__meta-row" data-detail>
+                    <span class="catalogue-detail__meta-label">${label}</span>
+                    <span class="catalogue-detail__meta-value${look ? ` catalogue-detail__meta-value--${look}` : ''}">${value}</span>
+                </div>`).join('');
+}
+
+/**
+ * A map's own description on its Details page (descriptions.json `maps`): its paragraphs and who
+ * wrote it, under the map's name in its row. '' when it has none. Its sources are a section of the
+ * page (mapSourcesHtml).
  * @param {CatalogueAbout | undefined} about
  * @param {{ heading?: string }} [options]
  */
 export function mapAboutHtml(about, { heading = '' } = {}) {
-  if (!about?.text?.length && !about?.sources?.length) return '';
+  if (!about?.text?.length) return '';
   const by = about.by || about.credit ? `<p class="cn-about__by">${esc(about.by ? `Description: ${about.by}` : about.credit)}</p>` : '';
-  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${sourcesHtml(about.sources)}${by}</div>`;
+  return `<div class="cn-about cn-about--map" data-map-about>${heading ? `<span class="cn-label">${esc(heading)}</span>` : ''}${(about.text || []).map((p) => `<p>${wordsHtml(p, about.refs)}</p>`).join('')}${by}</div>`;
 }
 
 /**
@@ -591,11 +649,11 @@ export function mapAboutHtml(about, { heading = '' } = {}) {
 export function panelHtml(c, s) {
   if (isCard(s)) return seriesPanelHtml(c, s);
   const sel = c.selectedMember(s);
-  if (rowEditions(s).length > 1) return `${aboutHtml(s.about)}${pickerHtml(c, s, sel)}`;
+  if (rowEditions(s).length > 1) return `${aboutHtml(s.about)}${c.rowSourcesHtml(s)}${pickerHtml(c, s, sel)}`;
   // A single map with no facts, versions, parts or council maps draws no empty block (its grid gap
   // left a band of empty space under the description: Phelim Birch, 19 Nov 2026).
   const edition = editionHtml(c, s, sel).trim();
-  return `${aboutHtml(s.about)}${edition ? `<div class="cn-ed">${edition}</div>` : ''}`;
+  return `${aboutHtml(s.about)}${c.rowSourcesHtml(s)}${edition ? `<div class="cn-ed">${edition}</div>` : ''}`;
 }
 
 /**

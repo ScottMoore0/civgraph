@@ -11,7 +11,7 @@ import { catalogueRows, docxParagraphs, hasContent, isLinkLine, isNote, isPlaceh
 import { dateOnly, headingNames, keepSources, mapNamedBy, matchByHand, matchMap, matchRows, rowNameIndex, withoutCurrent } from '../../scripts/ingest/idb-phelim/map-description-match.mjs';
 import { withCredits } from '../../scripts/ingest/idb-phelim/source-credits.mjs';
 import { withLinks } from '../../scripts/ingest/idb-phelim/source-links.mjs';
-import { aboutHtml, mapAboutHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
+import { aboutHtml, detailRowsHtml, mapAboutHtml, mapSourcesHtml, sourcesHtml, wordsHtml } from '@civgraph/map/catalogue/view-maps.js';
 
 const rels = '<Relationships><Relationship Id="rId9" Type="hyperlink" Target="https://example.org/a?x=1&amp;y=2" TargetMode="External"/></Relationships>';
 const p = (/** @type {string} */ inner, style = '') => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}${inner}</w:p>`;
@@ -124,17 +124,43 @@ test('a source that is wholly another map\'s name links to it; anything else sta
 
 test('the Details page shows the words, links, numbers and credit, escaped', () => {
   assert.equal(wordsHtml([{ text: 'A <b>', url: 'https://x.ie/?a=1&b=2' }, { text: ' & more' }]), '<a href="https://x.ie/?a=1&amp;b=2" target="_blank" rel="noopener">A &lt;b&gt;</a> &amp; more');
-  const html = mapAboutHtml({ text: ['First.', [{ text: 'Wiki', url: 'https://en.wikipedia.org/' }]], sources: [{ label: 'Ungeneralised', items: [{ n: '2', text: 'Counties, 1957', map: 'c1957' }] }], by: 'Phelim Birch' }, { heading: '1977' });
+  const about = { text: ['First.', [{ text: 'Wiki', url: 'https://en.wikipedia.org/' }]], sources: [{ label: 'Ungeneralised', items: [{ n: '2', text: 'Counties, 1957', map: 'c1957' }] }], by: 'Phelim Birch' };
+  const html = mapAboutHtml(about, { heading: '1977' });
   assert.match(html, /<span class="cn-label">1977<\/span><p>First\.<\/p><p><a href="https:\/\/en\.wikipedia\.org\/"/);
-  assert.match(html, /Sources \(Ungeneralised\)/);
-  assert.match(html, /<li value="2"><span class="cn-about__num">\[2\]<\/span> <a href="#detail=c1957" data-detail-map="c1957">Counties, 1957<\/a><\/li>/);
+  assert.doesNotMatch(html, /Counties, 1957/, 'its sources are a section of their own');
+  const sources = sourcesHtml(about.sources);
+  assert.match(sources, /Sources \(Ungeneralised\)/);
+  assert.match(sources, /<li value="2"><span class="cn-about__num">\[2\]<\/span> <a href="#detail=c1957" data-detail-map="c1957">Counties, 1957<\/a><\/li>/);
   assert.match(html, /<p class="cn-about__by">Description: Phelim Birch<\/p><\/div>$/);
   assert.equal(mapAboutHtml({ text: [] }), '', 'nothing to show, nothing drawn');
-  assert.match(mapAboutHtml({ text: [], sources: [{ items: [{ n: '1', text: 'Only a source' }] }] }), /Only a source/);
+  assert.equal(mapAboutHtml({ text: [], sources: [{ items: [{ n: '1', text: 'Only a source' }] }] }), '');
   const row = { text: ['Row.'], sources: [{ items: [{ n: '1', text: 'S' }] }], by: 'Phelim Birch' };
   assert.doesNotMatch(aboutHtml(row), /cn-about__sources/, 'the opened row does not list its sources');
   assert.match(aboutHtml(row, { sources: true }), /cn-about__sources/);
   assert.equal(sourcesHtml(undefined), '');
+});
+
+test('one list of sources: theirs, then ours that add something; ours alone, numbered, where there are none of theirs', () => {
+  const ours = [{ label: 'Ours & more', url: 'https://x.ie/a', note: 'p. 3' }, { label: 'A book' }];
+  const alone = mapSourcesHtml(undefined, ours);
+  assert.match(alone, /^<h3 class="catalogue-detail__section-title">Sources<\/h3>/);
+  assert.match(alone, /\[1\]<\/span> <a href="https:\/\/x\.ie\/a" target="_blank" rel="noopener">Ours &amp; more<\/a> <span class="catalogue-detail__ref-note">p\. 3/);
+  assert.match(alone, /\[2\]<\/span> A book/);
+  assert.doesNotMatch(alone, /Further sources/);
+  const both = mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }], further: [{ label: 'A book' }] }, ours);
+  assert.ok(both.indexOf('Theirs') < both.indexOf('Further sources') && both.indexOf('Further sources') < both.indexOf('A book'));
+  assert.doesNotMatch(both, /Ours &amp; more/, 'only what the verdicts keep');
+  assert.doesNotMatch(mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }] }, ours), /Further sources/);
+  assert.equal(mapSourcesHtml(undefined, []), '');
+});
+
+test('the details list\'s facts: only those it settles, each escaped, the licence linked', () => {
+  const rows = detailRowsHtml({ extent: 'NI & ROI', count: { n: 1234, unit: 'Townlands' }, licence: [{ name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }] }, 'a-map');
+  assert.match(rows, /Geographical extent<\/span>\s*<span class="catalogue-detail__meta-value">NI &amp; ROI</);
+  assert.match(rows, />1,234 Townlands</);
+  assert.match(rows, /catalogue-detail__meta-value--mono">a-map</);
+  assert.match(rows, /<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/" target="_blank" rel="noopener">CC BY 4\.0<\/a>/);
+  assert.doesNotMatch(rows, /Further information/);
 });
 
 test('the imported descriptions: maps of the catalogue, built with the credit into map-about.json and not into the first load; the nine NUTS maps among them', () => {
@@ -144,7 +170,14 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
   // The pane's first load carries none of it: no map description, no row source list.
   assert.ok(Object.values(built.maps).every((/** @type {any} */ m) => !m.about), 'no map description in catalogue.json');
   assert.ok(built.series.every((/** @type {any} */ s) => !s.about?.sources), 'no row source list in catalogue.json');
-  for (const [id, d] of Object.entries(desc.rows)) if (/** @type {any} */ (d).sources && built.series.some((/** @type {any} */ s) => s.id === id)) assert.deepEqual(aboutDoc.rows[id], /** @type {any} */ (d).sources, `row ${id}'s sources`);
+  for (const [id, d] of Object.entries(desc.rows)) if (/** @type {any} */ (d).sources && built.series.some((/** @type {any} */ s) => s.id === id)) {
+    // A row's one list is its maps': each version its own. Whole in the row's only where it covers several.
+    const row = built.series.find((/** @type {any} */ s) => s.id === id);
+    const maps = [...row.members, ...(row.local || [])];
+    if (maps.length > 1) assert.deepEqual(aboutDoc.rows[id], /** @type {any} */ (d).sources, `row ${id}'s whole list`);
+    else assert.deepEqual(aboutDoc.maps[maps[0].id].sources.flatMap((/** @type {any} */ g) => g.items), /** @type {any} */ (d).sources.flatMap((/** @type {any} */ g) => g.items), `row ${id}'s sources are its map's`);
+    assert.equal(Boolean(row.wholeSources), maps.length > 1);
+  }
   const ids = Object.keys(desc.maps || {});
   assert.ok(ids.length > 200, `${ids.length} map descriptions`);
   for (const id of ids) {
@@ -156,11 +189,12 @@ test('the imported descriptions: maps of the catalogue, built with the credit in
     for (const g of about.sources || []) for (const it of g.items) if (it.map) assert.ok(built.maps[it.map], `${id}: source map ${it.map} exists`);
   }
   for (const id of ['nuts-1-2024-2027', 'nuts-1-2003-2021', 'nuts-1-1999', 'nuts-1-1995', 'nuts-2-1995', 'nuts-3-1995', 'nuts-1-1981-1992', 'nuts-2-1981-1992', 'nuts-3-1981-1992']) assert.ok(desc.maps[id], `${id} has its description`);
-  // The rows credited to Scott Moore: none of their maps' texts is imported until the owner says whose they are.
+  // The rows credited to Scott Moore: a map's text or a row's sources are imported only where the details
+  // list with them says whose the description is (Phelim Birch's document of 22 Dec 2026).
   const scottRows = Object.entries(desc.rows).filter(([, d]) => /** @type {any} */ (d).by === 'Scott Moore').map(([id]) => id);
   for (const s of built.series.filter((/** @type {any} */ x) => scottRows.includes(x.id))) {
-    for (const m of [...s.members, ...(s.local || []), ...(s.todo || [])]) assert.ok(!desc.maps[m.id], `${m.id} (row ${s.id}) waits for its credit`);
-    assert.ok(!desc.rows[s.id].sources, `row ${s.id}'s sources wait for its credit`);
+    for (const m of [...s.members, ...(s.local || []), ...(s.todo || [])]) if (desc.maps[m.id]) assert.ok(desc.maps[m.id].details?.some((/** @type {any} */ l) => l.fields.description === (desc.maps[m.id].text.length ? 'Phelim Birch' : 'N/A')), `${m.id} (row ${s.id}) says whose its description is`);
+    if (desc.rows[s.id].sources) assert.ok(desc.rows[s.id].details?.some((/** @type {any} */ l) => l.fields.description === 'Scott Moore'), `row ${s.id}'s sources: the list says whose its description is`);
   }
 });
 
@@ -211,7 +245,7 @@ test('the hand list: each heading once, each map in the catalogue, each with how
     assert.ok(built.maps[m.id], `${key}: ${m.id} is a map of the catalogue`);
     assert.ok(String(m.how || '').trim().length > 10, `${key} says how`);
     const row = built.series.find((/** @type {any} */ s) => [...s.members, ...(s.local || []), ...(s.todo || [])].some((x) => x.id === m.id));
-    if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author, `${key}: row ${row.id} is not another author's`);
+    if (row) assert.ok(!desc.rows[row.id]?.by || desc.rows[row.id].by === desc.author || desc.maps[m.id]?.details?.length, `${key}: row ${row.id} is not another author's, or their details list says whose the text is`);
   }
 });
 

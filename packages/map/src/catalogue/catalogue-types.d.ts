@@ -53,8 +53,40 @@ export interface CatalogueSource {
 }
 
 /** A "Sources:" list, or a labelled one ("Sources (Ungeneralised):" has the label "Ungeneralised"). */
+/** One of our own references to a map (maps.json `references`). */
+export interface CatalogueReference {
+  label?: string;
+  url?: string;
+  note?: string;
+  accessed?: string;
+}
+
+/**
+ * What a map's Details page shows of Phelim Birch's details list (map-about.json `details`), settled
+ * against our records when the catalogue is built (scripts/build/catalogue/map-details.mjs).
+ */
+export interface CatalogueMapDetails {
+  creator?: string;
+  extent?: string;
+  labels?: { english?: string; irish?: string; ulsterScots?: string };
+  count?: { n: number; unit: string };
+  licence?: Array<{ name: string; url?: string; credit?: string[] }>;
+  further?: string[];
+}
+
+/** A map's own part of map-about.json: its description, its one list of sources, its details. */
+export interface CatalogueMapAbout extends CatalogueAbout {
+  /** ours that add something to Phelim Birch's sources (scripts/lib/map-sources.mjs) */
+  further?: CatalogueReference[];
+  /** links of ours to files of the data: in the Download menu */
+  downloads?: CatalogueReference[];
+  details?: CatalogueMapDetails;
+}
+
 export interface CatalogueSourceGroup {
   label?: string;
+  /** the map a version's own list is for, in a row's whole list */
+  map?: string;
   items: CatalogueSource[];
 }
 
@@ -143,6 +175,8 @@ export interface CatalogueRow extends CatalogueSeries {
   local?: CatalogueRowMember[];
   todo?: CatalogueRowMember[];
   about?: CatalogueAbout;
+  /** its one source list covers several of its maps: the opened row shows it whole */
+  wholeSources?: boolean;
   arrangement?: string;
   color?: string;
   thumb?: string;
@@ -347,13 +381,13 @@ export interface CatalogueApp {
 }
 
 /**
- * The maps' own descriptions and the rows' source lists (data/catalogue/map-about.json,
+ * The maps' own descriptions, sources and details, and the rows' whole source lists (data/catalogue/map-about.json,
  * /_api/catalogue?view=map-about), which a map's Details page asks for when it opens.
  */
 export interface CatalogueMapAboutDocument {
   schemaVersion: number;
-  /** map id -> its own description and numbered sources (descriptions.json `maps`), credited */
-  maps: Record<string, CatalogueAbout>;
-  /** row (series) id -> the source lists under the row's heading */
+  /** map id -> its description, credited, its sources and its details */
+  maps: Record<string, CatalogueMapAbout>;
+  /** row (series) id -> the whole source list of a row whose list covers several maps, or a topic's */
   rows: Record<string, CatalogueSourceGroup[]>;
 }

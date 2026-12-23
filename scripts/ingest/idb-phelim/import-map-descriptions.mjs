@@ -29,14 +29,14 @@
  * data/intake/phelim-source-credits.json (source-credits.mjs). The links he asked for in his comments
  * come from data/intake/phelim-description-links.json (source-links.mjs).
  *
- * --from and --to import only the rows between two of his row headings (both included), so one section
- * can be taken when he has finished it and the rest later (owner, 23 Dec 2026: Historic Geographies and
+ * --from and --to import only the rows between two of their row headings (both included), so one section
+ * can be taken when they have finished it and the rest later (owner, 23 Dec 2026: Historic Geographies and
  * Government & Administration). Everything outside them stays as it is; the whole document is still
  * read, so that names and headings resolve as in a whole import. A map whose heading has gone from
  * those rows keeps its text and is reported (`gone`).
  *
- * His details lists ("Creator: ...", "Licence: ..."; Dec 2026) go with the map they describe
- * (`details`), and a category's own list with its row, each value as he wrote it. A source list or
+ * Their details lists ("Creator: ...", "Licence: ..."; Dec 2026) go with the map they describe
+ * (`details`), and a category's own list with its row, each value as they wrote it. A source list or
  * details list for one version of a map ("Sources (Fingal):") carries that version's map (`map`), from
  * the hand list's `groups`; one that names none belongs to its heading's map.
  *
@@ -148,15 +148,15 @@ const rowMatches = matchRows(rows, catalogue, descriptions, handApplied ? hand.r
 /** Rows of his document whose own text waits (the hand list's `rowTextsHeld`): their maps' texts do not. */
 const heldText = new Set(hand.rowTextsHeld?.rows || []);
 const names = rowNameIndex(rowMatches, catalogue);
-/** The maps by the name his details lists give each ("Administrative Counties (Éire), 1942"), which his sources use. @type {Map<string, string>} */
+/** The maps by the name their details lists give each ("Administrative Counties (Éire), 1942"), which their sources use. @type {Map<string, string>} */
 const listNames = new Map();
 const named = (/** @type {string} */ text) => mapNamedBy(text, names, catalogue) || listNames.get(squash(text)) || null;
 
 /** A row whose description another author wrote: its maps' texts wait for the owner's word, unless
- * his details list for the map says whose its description is ("Description: Phelim Birch"). */
+ * their details list for the map says whose its description is ("Description: Phelim Birch"). */
 const heldRow = (/** @type {string | null} */ id) => !!id && !!descriptions.rows[id]?.by && descriptions.rows[id]?.by !== author;
 
-/** Who his details lists say wrote the description above them. @param {{ details: import('./descriptions-docx.mjs').DetailList[] }} body */
+/** Who their details lists say wrote the description above them. @param {{ details: import('./descriptions-docx.mjs').DetailList[] }} body */
 const writerOf = (body) => body.details.map((d) => d.fields.find((f) => f.name === 'description')).map((f) => (f ? plain(f.segments).trim() : '')).find(Boolean) || '';
 
 /** @type {Record<string, MapDescription>} */

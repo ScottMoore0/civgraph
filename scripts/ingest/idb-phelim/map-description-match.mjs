@@ -380,13 +380,13 @@ export function keepSources(groups, named) {
 }
 
 /**
- * A details list as descriptions.json keeps it: its fields as he wrote them, with the version of the
+ * A details list as descriptions.json keeps it: its fields as they wrote them, with the version of the
  * map it stands under ("Fingal") and that version's map.
  * @typedef {{ label?: string, map?: string, fields: Partial<Record<import('./descriptions-docx.mjs').DetailField, string | Segment[]>> }} KeptDetails
  */
 
 /**
- * His details lists as descriptions.json keeps them. A field with nothing after it is left out.
+ * Their details lists as descriptions.json keeps them. A field with nothing after it is left out.
  * @param {import('./descriptions-docx.mjs').DetailList[]} lists
  * @returns {KeptDetails[]}
  */
@@ -398,8 +398,8 @@ export function keepDetails(lists) {
 }
 
 /**
- * A version of a map or of a row, by the label his list for it has: `in` is the map (or row) under
- * whose heading the list stands, `label` his words in brackets ('' for the list with none), `map` the
+ * A version of a map or of a row, by the label their list for it has: `in` is the map (or row) under
+ * whose heading the list stands, `label` their words in brackets ('' for the list with none), `map` the
  * version's own map, and `how` what makes that certain.
  * @typedef {{ in: string, label: string, map: string, how: string }} VersionGroup
  */

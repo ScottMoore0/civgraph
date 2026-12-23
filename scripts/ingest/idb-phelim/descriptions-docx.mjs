@@ -10,7 +10,7 @@
  *
  * His note at the head of the document: "Anything in red is AI-written and is to be rewritten
  * manually". A run's colour is kept, so that what is red can be left out (isRed). Red in a details
- * list is another thing: a value he does not know and asks for ("Creator: ?"), so it does not make
+ * list is another thing: a value they do not know and ask for ("Creator: ?"), so it does not make
  * the text above it red.
  */
 
@@ -37,7 +37,7 @@
  * @typedef {{ label: string, items: SourceItem[], empty: string[] }} SourceGroup
  */
 /**
- * A details list ("Creator: Phelim Birch", "Licence: CC BY 4.0" ...; Dec 2026): its fields in his
+ * A details list ("Creator: Phelim Birch", "Licence: CC BY 4.0" ...; Dec 2026): its fields in their
  * order, each value as written with its links. `label` is that of the source list it stands under
  * ("Fingal"), which names the version of the map it describes.
  * @typedef {{ label: string, fields: { name: DetailField, segments: Segment[] }[] }} DetailList
@@ -186,7 +186,7 @@ function splitNumber(segments) {
 }
 
 /**
- * The fields of his details lists, by his names for them: a map's, then a category's.
+ * The fields of their details lists, by their names for them: a map's, then a category's.
  * @typedef {'name' | 'date' | 'description' | 'creator' | 'section' | 'extent' | 'labelEnglish' | 'labelIrish' | 'labelUlsterScots' | 'featureCount' | 'id' | 'further' | 'licence' | 'dates' | 'countSource'} DetailField
  */
 /** @type {ReadonlyMap<string, DetailField>} */

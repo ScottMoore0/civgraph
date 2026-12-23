@@ -31,6 +31,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { loadRecords, placeable } from '../../build/catalogue/records.mjs';
 import { withStatistics } from '../../build/catalogue/statistics.mjs';
+import { mapSources } from '../../lib/map-sources.mjs';
 import { idsFingerprint, readSignOffs } from '../../lib/catalogue-signoffs.mjs';
 import { ELECTION_MANIFEST } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -310,7 +311,20 @@ if (existsSync(peoplePath)) {
   /** @type {{ maps?: Record<string, unknown>, rows?: Record<string, unknown> }} */
   const aboutDoc = existsSync(path.join(ROOT, aboutPath)) ? read(aboutPath) : {};
   if (!existsSync(path.join(ROOT, aboutPath)) && (Object.keys(desc.maps || {}).length || Object.values(desc.rows || {}).some((d) => /** @type {{ sources?: unknown }} */ (d).sources))) fail(`${aboutPath} is missing (run build-catalogue.mjs)`);
-  for (const [id, d] of Object.entries(desc.rows || {})) if (/** @type {{ sources?: unknown }} */ (d).sources && seriesIds.has(id) && !aboutDoc.rows?.[id]) fail(`descriptions: row ${id}'s sources are not built into ${aboutPath} (run build-catalogue.mjs)`);
+  // A row's sources are its maps' (each version's own list its map's), and whole in the row's where the
+  // list covers several maps; a topic's are the topic's.
+  for (const [id, d] of Object.entries(desc.rows || {})) {
+    const row = built.series.find((/** @type {{ id: string }} */ s) => s.id === id);
+    const maps = row ? [...row.members, ...(row.local || [])].map((/** @type {{ id: string }} */ m) => m.id) : [];
+    for (const g of /** @type {{ sources?: { map?: string, items: { n: string, text: unknown }[] }[] }} */ (d).sources || []) {
+      if (!row) { if (seriesIds.has(id) && !aboutDoc.rows?.[id]) fail(`descriptions: topic ${id}'s sources are not built into ${aboutPath} (run build-catalogue.mjs)`); continue; }
+      if (maps.length > 1 && !aboutDoc.rows?.[id]) fail(`descriptions: row ${id}'s whole source list is not built into ${aboutPath} (run build-catalogue.mjs)`);
+      for (const map of g.map ? [g.map] : maps) {
+        const shown = JSON.stringify(/** @type {{ sources?: unknown }} */ (aboutDoc.maps?.[map] || {}).sources || []);
+        for (const it of g.items) if (!shown.includes(JSON.stringify(it.text))) fail(`descriptions: source [${it.n}] of row ${id} is not built into ${aboutPath} for its map ${map} (run build-catalogue.mjs)`);
+      }
+    }
+  }
   for (const s of /** @type {{ id: string, about?: { sources?: unknown } }[]} */ (built.series || [])) if (s.about?.sources) fail(`catalogue.json: row ${s.id} carries its source lists, which belong in ${aboutPath}`);
   for (const [id, d] of Object.entries(/** @type {Record<string, { text?: unknown[], sources?: unknown }>} */ (desc.maps || {}))) {
     if (!built.maps[id]) fail(`descriptions: map ${id} is not a map of the catalogue`);
@@ -354,6 +368,25 @@ for (const s of source.series) {
   }
 }
 for (const sub of source.subjects) if (sub.seriesKind && !KINDS.has(sub.seriesKind)) fail(`subject ${sub.id} has seriesKind "${sub.seriesKind}"`);
+
+// ---- sources: every reference of ours on a map with sources of Phelim Birch's has a verdict and a
+// reason (data/catalogue/reference-verdicts.json; owner, 23 Dec 2026), so none is dropped unseen; and
+// every labelled source list for one version of a map names that map.
+{
+  const descriptions = read('data/catalogue/descriptions.json');
+  const { problems, shared } = mapSources({
+    rows: built.series.filter((/** @type {{ topics?: unknown }} */ s) => !s.topics), descriptions,
+    references: (/** @type {string} */ id) => /** @type {any} */ (mapById.get(id))?.references || [], verdicts: read('data/catalogue/reference-verdicts.json').verdicts,
+  });
+  for (const problem of problems) fail(`sources: ${problem}`);
+  for (const [id, d] of [...Object.entries(descriptions.rows), ...Object.entries(descriptions.maps)]) {
+    for (const g of /** @type {{ sources?: { label?: string, map?: string }[] }} */ (d).sources || []) {
+      if (g.label && !g.map) fail(`sources: ${id} has a list "${g.label}" and no map for it (data/intake/phelim-description-heading-matches.json groups)`);
+      if (g.map && !built.maps[g.map]) fail(`sources: ${id}'s list "${g.label || ''}" is for ${g.map}, which is not in the catalogue`);
+    }
+  }
+  if (shared.length) console.log(`sources under a row of several maps, not said which they are for, so shown on each: ${shared.map((s) => `${s.row} (${s.maps.length} maps)`).join(', ')}`);
+}
 
 // ---- quality: what every map in a series needs (Phelim Birch's review, 2026-10-06)
 //

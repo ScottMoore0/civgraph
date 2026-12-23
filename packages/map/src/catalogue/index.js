@@ -894,9 +894,36 @@ export class CatalogueNext {
     const m = s?.members.find((x) => x.id === mapId);
     const of = (s && m && topicOf(s, m)) || s;
     if (!of?.about) return '';
-    // The row's source lists come with the maps' descriptions (ensureMapAbout), on Details only.
-    const sources = this.mapAbout?.rows[of.id];
+    // A topic's own source list is its maps'; a row's are each map's own (mapSourcesHtml).
+    const sources = of !== s ? this.mapAbout?.rows[of.id] : undefined;
     return MapsView.aboutHtml(sources ? { ...of.about, sources } : of.about, { heading: of.name, sources: true });
+  }
+
+  /** A map's one list of sources for its Details page. @param {string} mapId @param {import('./catalogue-types.d.ts').CatalogueReference[]} references its own references */
+  mapSourcesHtml(mapId, references) { return MapsView.mapSourcesHtml(this.mapAbout?.maps[mapId], references); }
+
+  /** The facts a map's details list adds to its Details page. @param {string} mapId */
+  detailRowsHtml(mapId) {
+    const details = this.mapDetails(mapId);
+    return details ? MapsView.detailRowsHtml(details, mapId) : '';
+  }
+
+  /** What Phelim Birch's details list settles for a map, once the descriptions have come. @param {string} mapId */
+  mapDetails(mapId) { return this.mapAbout?.maps[mapId]?.details || null; }
+
+  /**
+   * The whole source list of an opened row whose one list covers several of its maps (Townlands), each
+   * part under the version it is for; '' for any other row. It comes with the maps' descriptions.
+   * @param {CatalogueRow} s
+   */
+  rowSourcesHtml(s) {
+    if (!s.wholeSources) return '';
+    if (this.mapAbout) return `<details class="cn-row-sources"><summary>Sources</summary>${MapsView.sourcesHtml(this.mapAbout.rows[s.id])}</details>`;
+    void this.ensureMapAbout().then(() => {
+      const box = this.root?.querySelector(`[data-cn-row-sources="${CSS.escape(s.id)}"]`);
+      if (box && this.mapAbout) box.outerHTML = this.rowSourcesHtml(s);
+    });
+    return `<div data-cn-row-sources="${s.id}"></div>`;
   }
 
   /** Whether the maps' descriptions have come (or a Details page need not wait for them). */
@@ -1885,7 +1912,7 @@ export class CatalogueNext {
       // The dialog opens in the catalogue element it was asked from (a row, or the Details page's
       // actions, outside the list), so it is shown and takes the catalogue's tokens.
       case 'edit': this.suggestEdit(id, /** @type {HTMLElement | null} */ (el.closest('.cn')) || undefined); break;
-      case 'downloads': dataService.ensureStatistics(id).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
+      case 'downloads': Promise.all([dataService.ensureStatistics(id), this.ensureMapAbout()]).then(() => openMenu(el, this.downloadsFor(id), { label: 'Download' })); break;
       case 'copy-link': this.copyLink(id, el); break;
       case 'cite': this.cite(id, this.seriesById.get(/** @type {string} */ (el.dataset['series'])), el); break;
       case 'row-link': this.copyRowLink(el.dataset['series'], el); break;
@@ -2302,6 +2329,8 @@ export class CatalogueNext {
     }
     if (/** @type {{ geojson?: string } | undefined} */ (full.files)?.geojson) out.push({ label: 'Original GeoJSON', icon: 'download', href: /** @type {{ geojson: string }} */ (full.files).geojson, download: true });
     for (const d of this.ui.getSourceDownloads?.(full) || []) if (d?.file) out.push({ label: d.label || 'Source file', icon: 'download', href: d.file, download: true });
+    // The publisher's own files of the data (reference-verdicts.json `download`): links, not sources.
+    for (const d of this.mapAbout?.maps[id]?.downloads || []) if (d.url) out.push({ label: d.label || d.url, icon: 'link', href: d.url, external: true });
     // The statistics CSVs are on the data bucket (data/census/ is not in the Pages build).
     if (full.isDataEntry) for (const file of statisticCsvs(/** @type {{ csv?: string, parts?: { csv?: string }[] }} */ (full))) out.push({ label: 'Statistics (CSV)', icon: 'download', href: cdnUrl(file), download: true });
     // The map drawn as a Wikipedia-style locator map of the current view (packages/map/app/map-image-export.js):
@@ -2367,7 +2396,7 @@ export class CatalogueNext {
       if (el.dataset['cnToggle']) { await this.toggleMap(el.dataset['cnToggle'], el); sync(); return; }
       const id = /** @type {string} */ (el.dataset['map']);
       switch (el.dataset['cnAct']) {
-        case 'downloads-data': openMenu(el, this.downloadsFor(id, { images: false }), { label: 'Download' }); break;
+        case 'downloads-data': void this.ensureMapAbout().then(() => openMenu(el, this.downloadsFor(id, { images: false }), { label: 'Download' })); break;
         case 'map-image': openMenu(el, this.mapImagesFor(id), { label: 'Map image' }); break;
         default: this.act(/** @type {string} */ (el.dataset['cnAct']), el);
       }
