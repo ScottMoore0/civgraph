@@ -17,9 +17,9 @@ district → ward → Output Area).
 
 ## 2. Cleaned (tidy, 2021-style)
 
-**2,606 tables**, one gzipped CSV per (table × geography), at
+**2,620 tables**, one gzipped CSV per (table × geography), at
 `https://data.civgraph.net/data/census/2001-cleaned/`, indexed by
-[`manifest.json`](https://data.civgraph.net/data/census/2001-cleaned/manifest.json)
+[`manifest-2026-12-23.json`](https://data.civgraph.net/data/census/2001-cleaned/manifest-2026-12-23.json)
 (authoritative — use it rather than guessing filenames). Same tidy schema as the
 2021 corpus:
 
