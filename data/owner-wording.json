@@ -138,7 +138,7 @@
    ],
    "approved": {
     "on": "2026-12-23",
-    "text": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+    "text": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table. In County Dublin, Castleknock, Lucan and Coolock held other divisions in 1901, and in County Antrim the 1901 line between Ballymena and Galgorm is uncertain; their details say so.",
     "words": "I approve"
    }
   },
@@ -212,7 +212,7 @@
   },
   {
    "id": "1901-details-join-together",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Join.together",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Join.together",
@@ -220,7 +220,12 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Join.together",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Join.together",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Join.together"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Several 1901 divisions, joined[; drawn on this division and {Joined_with}]",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-details-note-as-printed",
@@ -241,36 +246,51 @@
   },
   {
    "id": "1901-ced-details-area-same",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-local-government-electors-ced:cellText.Area_1901.same",
     "data-entry:ireland-1901-rateable-valuation-ced:cellText.Area_1901.same",
     "data-entry:ireland-1901-valuation-per-elector-ced:cellText.Area_1901.same",
     "data-entry:ireland-1901-county-councillors-ced:cellText.Area_1901.same",
     "data-entry:ireland-1901-electors-per-county-councillor-ced:cellText.Area_1901.same"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Same as this division",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-ced-details-area-changed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-local-government-electors-ced:cellText.Area_1901.changed",
     "data-entry:ireland-1901-rateable-valuation-ced:cellText.Area_1901.changed",
     "data-entry:ireland-1901-valuation-per-elector-ced:cellText.Area_1901.changed",
     "data-entry:ireland-1901-county-councillors-ced:cellText.Area_1901.changed",
     "data-entry:ireland-1901-electors-per-county-councillor-ced:cellText.Area_1901.changed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Not the same as this division: in 1901 it held {Divisions_in_1901}",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-ced-details-area-uncertain",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-local-government-electors-ced:cellText.Area_1901.uncertain",
     "data-entry:ireland-1901-rateable-valuation-ced:cellText.Area_1901.uncertain",
     "data-entry:ireland-1901-valuation-per-elector-ced:cellText.Area_1901.uncertain",
     "data-entry:ireland-1901-county-councillors-ced:cellText.Area_1901.uncertain",
     "data-entry:ireland-1901-electors-per-county-councillor-ced:cellText.Area_1901.uncertain"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Uncertain: in 1901 it held {Divisions_in_1901}",
+    "words": "I approve"
+   }
   }
  ]
 }
