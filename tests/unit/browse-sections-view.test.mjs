@@ -27,7 +27,8 @@ test('a section is found by its path, and a heading is named in full', () => {
   assert.equal(findSection(answer.sections, 'figures/other/housing')?.counts['sources'], 4);
   assert.equal(findSection(answer.sections, 'figures/none'), null);
   assert.equal(headingTrail(answer.sections, 'figures/census/housing'), 'Figures › Census › Housing');
-  assert.equal(headingTrail(answer.sections, 'figures'), '');
+  assert.equal(headingTrail(answer.sections, 'figures'), 'Figures');
+  assert.equal(headingTrail(answer.sections, ''), '');
   assert.equal(headingTrail(answer.sections, 'figures/none'), '');
 });
 

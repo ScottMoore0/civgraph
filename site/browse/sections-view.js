@@ -36,13 +36,13 @@ export function findSection(sections, path) {
 
 /**
  * A heading's name with the names it is under ("Statistics › Census › Housing"): two headings may
- * share a name. '' for a section itself, whose button says it, and for a path the catalogue lacks.
+ * share a name, and on a phone the buttons are folded away. '' for a path the catalogue lacks.
  * @param {BrowseSection[]} sections @param {string} path
  */
 export function headingTrail(sections, path) {
   const ids = path.split('/');
   const names = ids.map((_id, i) => findSection(sections, ids.slice(0, i + 1).join('/'))?.name);
-  return ids.length > 1 && names.every(Boolean) ? names.join(' › ') : '';
+  return names.every(Boolean) ? names.join(' › ') : '';
 }
 
 /**

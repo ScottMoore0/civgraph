@@ -293,7 +293,7 @@ export function renderSourceControls(status, facets, sections = null) {
     `;
   }).join('');
   return filterPanelHtml({
-    // The count names the heading in full, and an old address's category, which has no select of its own.
+    // The count names the section and heading in full, and an old address's category, which has no select of its own.
     label: 'Catalogue filters', fields: `${sourceSectionControls(sections, state.sourceFilters, formatNumber, state.query)}${selects}`,
     status: [headingTrail(sections?.sections || [], state.sourceFilters['section'] || ''), state.sourceFilters['category'], status].filter(Boolean).join(': '), active, clear: active ? 'data-source-clear-filters' : '', open: filterPanelOpen(),
   });
