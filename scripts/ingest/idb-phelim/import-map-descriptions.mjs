@@ -404,8 +404,9 @@ if (WRITE) {
       const mapsNow = ROWS_ONLY ? descriptions.maps || {} : partial ? { ...descriptions.maps, ...maps } : maps;
       // A map that is now a version under another's heading (the hand list's groups) has its text there.
       for (const g of hand.groups || []) if (partial && g.map !== g.in && maps[g.in] && !maps[g.map]) delete mapsNow[g.map];
-      next[k] = withVersions(withLinks(/** @type {Record<string, import('./source-links.mjs').Described>} */ (r), links.rows, links), (id, label) => versionOf(hand.groups || [], id, label));
-      next['maps'] = withVersions(withLinks(withCredits(mapsNow, credits), links.maps, links), (id, label) => versionOf(hand.groups || [], id, label));
+      /** @typedef {Record<string, { sources?: KeptGroup[], details?: import('./map-description-match.mjs').KeptDetails[] }>} Listed */
+      next[k] = withVersions(/** @type {Listed} */ (withLinks(/** @type {Record<string, import('./source-links.mjs').Described>} */ (r), links.rows, links)), (id, label) => versionOf(hand.groups || [], id, label));
+      next['maps'] = withVersions(/** @type {Listed} */ (withLinks(withCredits(mapsNow, credits), links.maps, links)), (id, label) => versionOf(hand.groups || [], id, label));
       continue;
     }
     next[k] = v;

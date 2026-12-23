@@ -45,7 +45,6 @@ import { currentLabel, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
 import { settleCategory, settleDetails } from './map-details.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
-import { labelFieldsForDetails, setIrishNameFields } from '@civgraph/map/renderer/labels.js';
 import { MONTH_NAMES } from '@civgraph/core/format.js';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
@@ -1006,12 +1005,20 @@ const texts = /** @type {{ rows: Record<string, Described>, maps: Record<string,
 const listed = mapSources({ rows: seriesOut.filter((s) => !s.topics), descriptions: texts, references: (id) => /** @type {{ references?: import('../../lib/map-sources.mjs').Reference[] } | undefined} */ (mapById.get(id))?.references || [], verdicts });
 /** Where their details lists and our records differ, for the owner (--details-report <file>). @type {import('./map-details.mjs').Difference[]} */
 const detailDifferences = [];
-if (existsSync(rel('site/assets/i18n/place-name-fields.json'))) setIrishNameFields(read('site/assets/i18n/place-name-fields.json'));
+/** The field of each layer that holds its Irish names (npm run i18n:build), which its labels' second line reads. @type {Record<string, string>} */
+const irishFields = existsSync(rel('site/assets/i18n/place-name-fields.json')) ? read('site/assets/i18n/place-name-fields.json').layers || {} : {};
 /** A provider by any name the registry has for it, the full one included. @type {Map<string, string>} */
 const providerIds = new Map(loadRegistry('providers').providers.flatMap((/** @type {{ id: string, name: string, full: string, aliases?: string[] }} */ p) => [p.name, p.full, ...(p.aliases || [])].map((n) => [n, p.id])));
 // The names Phelim Birch's document has for two of them.
 for (const b of read('data/intake/phelim-description-heading-matches.json').bodies) providerIds.set(b.name, b.provider);
 const providerKey = (/** @type {string} */ name) => providerIds.get(name) || name.toLowerCase();
+/** The fields a map is labelled by, from its layer. @param {string} id */
+const labelFieldsOf = (id) => {
+  const layer = /** @type {{ id?: string, labelProperty?: string } | undefined} */ (layerBySource.get(id));
+  const english = String(layer?.labelProperty || /** @type {{ labelProperty?: string } | undefined} */ (mapById.get(id))?.labelProperty || '');
+  const irish = (layer?.id && irishFields[layer.id]) || '';
+  return { english, irish: irish === english ? '' : irish };
+};
 for (const s of seriesOut) {
   if (s.topics) continue;
   const row = texts.rows[s.id];
@@ -1042,7 +1049,7 @@ for (const s of seriesOut) {
         provider: rec.provider || [],
         section: trail,
         extent: s.scope,
-        labels: labelFieldsForDetails(/** @type {Parameters<typeof labelFieldsForDetails>[0]} */ (/** @type {unknown} */ (layerBySource.get(m.id) || record))),
+        labels: labelFieldsOf(m.id),
         features: rec.noCount ? null : rec.features || null,
         unit: rec.unit || s.name,
         licences: rights.licence ? [{ name: rights.licence.name, ...(rights.licence.url ? { url: rights.licence.url } : {}) }] : rights.licences.map((l) => ({ name: l.name, ...(l.url ? { url: l.url } : {}), credit: l.credit })),
