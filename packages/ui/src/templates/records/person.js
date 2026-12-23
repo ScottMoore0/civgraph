@@ -453,7 +453,7 @@ export function personBody(record, { canonical, links } = {}) {
           o.institution || '',
           html`${heldText(o)}${o.note ? html`<br><span class="cg-muted">${o.note}</span>` : ''}`,
           [TENURE_BEGAN[o.began || ''] || o.began, TENURE_ENDED[o.ended || ''] || o.ended].filter(Boolean).join('; '),
-          refMarks(officeRefs[i]),
+          refMarks(officeRefs[i], { max: 8 }),
         ]),
         ...(record.officesHeld || []).map((o, i) => [[o.office, o.constituency].filter(Boolean).join(', '), '', heldText(o), '', refMarks(officeHeldRefs[i])]),
       ],

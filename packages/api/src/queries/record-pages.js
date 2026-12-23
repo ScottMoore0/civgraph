@@ -18,6 +18,8 @@ const neighbour = (/** @type {'<' | '>'} */ side) => {
 export const RECORD_PAGE_QUERIES = Object.freeze({
   /** [slug] -> { card }: an election's or a contest's Browse card (its party summary, totals, references) */
   electionCard: 'SELECT card FROM election_cards WHERE slug = ?1 LIMIT 1',
+  /** [slug] -> { articles }: the academic articles whose figures agree with the whole election's (its Browse detail's agreeingArticles, w64-papers) */
+  electionArticles: "SELECT json_extract(detail, '$.agreeingArticles') AS articles FROM election_details WHERE slug = ?1 LIMIT 1",
   /** [key] -> { slug, title, date }: the election of the same body and kind before this one */
   previousElection: neighbour('<'),
   /** [key] -> { slug, title, date }: the election of the same body and kind after this one */

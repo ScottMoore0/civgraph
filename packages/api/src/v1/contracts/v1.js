@@ -190,6 +190,9 @@ const ELECTION_DETAIL = obj({
   // Added 23 Dec 2026 (w63-figures): rejected ballot papers by reason, postal and proxy votes, and
   // the 1998 referendum's electorate and poll by constituency (packages/core/src/ballot-paper-statistics.mjs).
   ballotPaperStatistics: BALLOT_PAPER_STATISTICS,
+  // Added 23 Dec 2026 (w64-papers): the academic articles whose figures for the whole election
+  // agree with the sum of its contests (packages/core/src/article-agreements.mjs).
+  agreeingArticles: arr(obj({ label: str, url: str, note: str })),
   // Added 22 Dec 2026 (w62-1901-cork): an election held as party totals only (the Cork
   // Corporation's polls of 1929-1967; packages/core/src/party-totals.mjs): the party rows are its
   // partySummary; no contests or candidates are on file. partyTotals gives the figures as printed,

@@ -69,6 +69,9 @@ test('createRefs numbers from 1, dedupes by URL and by label + note, and skips i
 test('refMarks links each number once to its reference; refList gives each its id', () => {
   const marks = s(refMarks([2, 1, 2, null]));
   assert.equal(marks, '<sup class="cg-ref"><a href="#ref-2">[2]</a><a href="#ref-1">[1]</a></sup>');
+  // a cap for a narrow column: the rest behind a link to the list, but never a link for one mark
+  assert.equal(s(refMarks([1, 2, 3, 4], { max: 2 })), '<sup class="cg-ref"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a> <a href="#references">2 more</a></sup>');
+  assert.equal(s(refMarks([1, 2, 3], { max: 2 })), s(refMarks([1, 2, 3])));
   const refs = createRefs();
   refs.cite({ label: 'A <b>source</b>', url: 'https://example.org/a?x=1&y=2', licence: 'OGL v3.0' });
   refs.cite({ label: 'Printed', note: 'p. 12' });

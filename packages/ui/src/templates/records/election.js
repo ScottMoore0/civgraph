@@ -19,7 +19,7 @@ import {
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { cardReferences, countGrid, providerGroups } from './page-facts.js';
-import { contestLiteratureSection, electionLiteratureSection } from './literature.js';
+import { agreeingArticlesSection, contestLiteratureSection, electionLiteratureSection } from './literature.js';
 
 /**
  * @typedef {import('@civgraph/api/pages/election.js').ElectionPage} ElectionPage
@@ -459,7 +459,7 @@ export function electionBody(page, { canonical, links } = {}) {
     body = recordLayout({
       header,
       infobox: box,
-      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, electionLiteratureSection(page.literature || []), openDataSection(election)],
+      main: [reviewNote(page), description, context, result, constituencies, areaResults(election), sources.section, agreeingArticlesSection(page.articles), electionLiteratureSection(page.literature || []), openDataSection(election)],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {

@@ -109,7 +109,8 @@
     "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers).",
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
     "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
-    "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures)."
+    "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures).",
+    "w64-papers-2026-12-23": "Party labels the academic papers of stage 6 showed to be wrong, each corrected only on a second source: ten National League candidates of June and September 1927 (Gallagher), Noel Browne in 1977 (the official return), George Herron in 1982 and Chris McGimpsey in 2005 (the Electoral Office). Owner approval of 23 Dec 2026 (stream w64-papers)."
   },
   "records": [
     {
@@ -249843,7 +249844,7 @@
         "url": "https://electionsireland.org/result.cfm?election=1927sep&cons=226",
         "accessed": "2026-09-12"
       },
-      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 32,097, and 4 elected for 4 seats.",
+      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 6 candidates, first preferences adding up to the valid poll of 32,097, and 4 elected for 4 seats. William Redmond stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
       "category": "gap-fill",
       "operations": [
         {
@@ -249947,8 +249948,29 @@
           "op": "set",
           "path": "meta.quota",
           "value": 6420
+        },
+        {
+          "op": "candidate",
+          "name": "Captain William Redmond",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
         }
-      ]
+      ],
+      "additionalSources": [
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 110",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ],
+      "internalNote": "First preferences: William Redmond 6,623. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -251231,7 +251253,7 @@
         "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=226",
         "accessed": "2026-09-12"
       },
-      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 12 candidates, first preferences adding up to the valid poll of 31,583, and 4 elected for 4 seats.",
+      "reason": "Imported with no candidates; candidates and votes from ElectionsIreland's result page. All 12 candidates, first preferences adding up to the valid poll of 31,583, and 4 elected for 4 seats. William Redmond stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
       "category": "gap-fill",
       "operations": [
         {
@@ -251413,8 +251435,29 @@
           "op": "set",
           "path": "meta.quota",
           "value": 6317
+        },
+        {
+          "op": "candidate",
+          "name": "Captain William Redmond",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
         }
-      ]
+      ],
+      "additionalSources": [
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 74",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "alsoBatches": [
+        "w64-papers-2026-12-23"
+      ],
+      "internalNote": "First preferences: William Redmond 7,687. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
     },
     {
       "batch": "ie-crosscheck-fills-2026-10-30",
@@ -257361,7 +257404,7 @@
         "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=102",
         "accessed": "2026-10-30"
       },
-      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 15 candidates, first preferences adding up to the valid poll of 52,952, and 7 elected for 7 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: Se\u00e1n Lemass 8,547 (ElectionsIreland 8,522). With these the first preferences add up to Gallagher's valid poll of 52,952. Robert Briscoe (Fianna F\u00e1il) had 1,705 first preferences in June 1927, not 18,647, as Gallagher's Irish Elections 1922-44 gives; the corrected figure is the one behind the national totals (the count table shown already has it). The quota was 6,620 (52,952 valid votes for 7 seats), as Gallagher prints it; the 21,951 shown came from the import.",
+      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 15 candidates, first preferences adding up to the valid poll of 52,952, and 7 elected for 7 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: Se\u00e1n Lemass 8,547 (ElectionsIreland 8,522). With these the first preferences add up to Gallagher's valid poll of 52,952. Robert Briscoe (Fianna F\u00e1il) had 1,705 first preferences in June 1927, not 18,647, as Gallagher's Irish Elections 1922-44 gives; the corrected figure is the one behind the national totals (the count table shown already has it). The quota was 6,620 (52,952 valid votes for 7 seats), as Gallagher prints it; the 21,951 shown came from the import. Vincent Rice stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
       "category": "missing-candidates",
       "operations": [
         {
@@ -257607,6 +257650,15 @@
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "6620"
+        },
+        {
+          "op": "candidate",
+          "name": "Vincent Rice",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
         }
       ],
       "additionalSources": [
@@ -257620,11 +257672,18 @@
           "publisher": "Michael Gallagher (PSAI Press, 1993), p. 62",
           "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 62",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Vincent Rice 6,575. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
       "alsoBatches": [
-        "arith-audit-2026-11-11"
+        "arith-audit-2026-11-11",
+        "w64-papers-2026-12-23"
       ]
     },
     {
@@ -257636,7 +257695,7 @@
         "url": "https://electionsireland.org/result.cfm?election=1927jun&cons=88",
         "accessed": "2026-10-30"
       },
-      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 20 candidates, first preferences adding up to the valid poll of 70,090, and 8 elected for 8 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: James Morris 378 (ElectionsIreland 379). With these the first preferences add up to Gallagher's valid poll of 70,090. Robert Brennan (Fianna F\u00e1il) had 1,009 first preferences in June 1927, not 16,126, and Dr Kathleen Lynn (Sinn F\u00e9in) 1,937, not 1,332, as Gallagher's Irish Elections 1922-44 gives; the corrected figures are the ones behind the national totals (the count table shown already has them). The quota was 7,788 (70,090 valid votes for 8 seats), as Gallagher prints it; the 28,713 shown came from the import.",
+      "reason": "Imported with the by-election held later in the constituency in place of this general election (the file pointed at ElectionsIreland's by-election page); candidates and votes from ElectionsIreland's general election result page. All 20 candidates, first preferences adding up to the valid poll of 70,090, and 8 elected for 8 seats. First preferences as Gallagher's Irish Elections 1922-44 prints them: James Morris 378 (ElectionsIreland 379). With these the first preferences add up to Gallagher's valid poll of 70,090. Robert Brennan (Fianna F\u00e1il) had 1,009 first preferences in June 1927, not 16,126, and Dr Kathleen Lynn (Sinn F\u00e9in) 1,937, not 1,332, as Gallagher's Irish Elections 1922-44 gives; the corrected figures are the ones behind the national totals (the count table shown already has them). The quota was 7,788 (70,090 valid votes for 8 seats), as Gallagher prints it; the 28,713 shown came from the import. Henry Harrison, John McCabe and Gerald Tench stood for the National League, not as Independents: Gallagher prints them under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 83,598 votes and 8 seats at the election, the sum of Gallagher's figures.",
       "category": "missing-candidates",
       "operations": [
         {
@@ -257960,6 +258019,33 @@
           "op": "set",
           "path": "Constituency.countInfo.Quota",
           "value": "7788"
+        },
+        {
+          "op": "candidate",
+          "name": "Henry Harrison",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John McCabe",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerald Tench",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
         }
       ],
       "additionalSources": [
@@ -257973,11 +258059,18 @@
           "publisher": "Michael Gallagher (PSAI Press, 1993), p. 63",
           "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
           "accessed": "2026-11-11"
+        },
+        {
+          "title": "Irish Elections 1922-44: Results and Analysis, p. 63",
+          "publisher": "Michael Gallagher (PSAI Press, 1993)",
+          "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+          "accessed": "2026-12-23"
         }
       ],
-      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here.",
+      "internalNote": "Found by the irelandelection.com cross-check of 2026-10-29; the ElectionsIreland figures the file was imported from are wrong here. First preferences: Henry Harrison 1,919, John McCabe 1,610, Gerald Tench 315. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026.",
       "alsoBatches": [
-        "arith-audit-2026-11-11"
+        "arith-audit-2026-11-11",
+        "w64-papers-2026-12-23"
       ]
     },
     {
@@ -278202,13 +278295,23 @@
           "set": {
             "Candidate_Id": "89297-jr"
           }
+        },
+        {
+          "op": "candidate",
+          "name": "George Herron",
+          "set": {
+            "Party_Name": "Independent Unionist",
+            "Party_Colour": "",
+            "Party_As_Printed": "U.U."
+          }
         }
       ],
-      "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes.",
+      "reason": "Billy Bell, Seamus Close and Gordon Mawhinney were also elected for South Antrim at the 1982 Assembly election, as the Chief Electoral Officer's result sheet gives; the contest had marked only 7 of its 10 members elected. This Frank Millar is Frank Millar junior (born 1954), UUP candidate for South Antrim at the 1982 Assembly election and for Belfast West in 1987, not his father, who was elected for North Belfast as an Independent Unionist on the same day in 1982. Given the id 89297-jr, which the registry joins to his 1984 Belfast South Assembly by-election (Wikipedia: Frank Millar Jr). Nothing in the results changes. George Herron was not a candidate of the Ulster Unionist Party. The official sheet describes him as U.U. and the party's six candidates as O.U.P.; the Belfast News-Letter lists him twice as an Independent Unionist. Without his 1,797 votes the party has 188,277 votes, the 29.7% that articles on the election print for it.",
       "category": "figures",
-      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30.",
+      "internalNote": "Verification: official (Chief Electoral Officer result booklet, Internet Archive copy of eoni.org.uk, read from the page image; local copy D:/civgraph-intake/eoni-wayback-2026-10-26/). Header figures and first preferences agree with the sheet unless stated; the change is the members the sheet lists as elected (1973: \"Names of Candidates Elected\"; 1975/1982: the \"E\" column). Found by the booklet sweep of 2026-10-30. Sheet read on the page image; the News-Letter seen in search extracts of the Irish Newspaper Archives. Owner approval of 23 Dec 2026, on a second source.",
       "alsoBatches": [
-        "elliott-flackes-1999-2026-11-06"
+        "elliott-flackes-1999-2026-11-06",
+        "w64-papers-2026-12-23"
       ],
       "additionalSources": [
         {
@@ -278222,6 +278325,18 @@
           "publisher": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Frank_Millar_Jr",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "The Electoral Office for Northern Ireland: 1982 Northern Ireland Assembly Election results records, Constituency of South Antrim, page 5",
+          "publisher": "The Electoral Office for Northern Ireland",
+          "url": "https://web.archive.org/web/20170401112507/http://www.eoni.org.uk/getmedia/5e4fb91e-efd0-4f27-b6a5-92e88c2206b2/ni_assembly_election_results_1982",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast News-Letter, 28 September 1982, p. 6, and 14 October 1982, p. 5",
+          "publisher": "Belfast News-Letter",
+          "url": null,
+          "accessed": "2026-12-23"
         }
       ]
     },
@@ -475123,6 +475238,157 @@
           }
         }
       ]
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/cork-borough.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 97",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "John Horgan stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Horgan",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: John Horgan 2,452. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/louth.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 107",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "James Coburn stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Coburn",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: James Coburn 5,666. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/meath.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 108",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Richard McDonnell stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Richard McDonnell",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: Richard McDonnell 1,142. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1927-09-15/wexford.json",
+      "source": {
+        "title": "Irish Elections 1922-44: Results and Analysis, p. 111",
+        "publisher": "Michael Gallagher (PSAI Press, 1993)",
+        "url": "https://www.tcd.ie/Political_Science/about/people/michael_gallagher/IrishElections1922to1944WithCovers.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "John Keating stood for the National League, not as an Independent: Gallagher prints him under that party's heading for the constituency. With the ten corrections of 23 December 2026 the party has 18,990 votes and 2 seats at the election, the sum of Gallagher's figures.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "John Keating",
+          "set": {
+            "party": "National League",
+            "Party_Name": "National League",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "First preferences: John Keating 2,654. Found by stage 6 of the academic papers (core-pdfs-catalogue/stage6/STAGE6.md); owner approval of 23 Dec 2026."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1977-06-16/dublin-artane.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1977) for Twenty-First Dáil, pp. 21, 50 and 54",
+        "publisher": "Dáil Éireann (Stationery Office, Dublin, 1978)",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Nomination Strategies in the Irish STV System: The Dail Elections of 1969, 1973 and 1977, p. 367",
+          "publisher": "British Journal of Political Science",
+          "url": "https://doi.org/10.1017/s0007123400001836",
+          "accessed": "2026-12-23"
+        }
+      ],
+      "reason": "Noel Browne did not stand for Labour in 1977. The official return prints his name without a party, in the constituency's result and in the list of members, where it prints (Lab.) after Labour's own candidates. It gives Labour 186,410 votes, which is Civgraph's figure without him.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Noel C Browne",
+          "set": {
+            "party": "Independent",
+            "Party_Name": "Independent",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "Read on the page images of the official volume. The article counts him apart from the Fine Gael-Labour candidates of the constituency. Owner approval of 23 Dec 2026, on a second source."
+    },
+    {
+      "batch": "w64-papers-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/2005-05-05/belfast-west.json",
+      "source": {
+        "title": "The Electoral Office for Northern Ireland: Parliamentary Election results 2005, Constituency of Belfast West, page 8",
+        "publisher": "The Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/20111020162819/http://www.eoni.org.uk/parliamentary_election_results_2005.pdf",
+        "accessed": "2026-12-23"
+      },
+      "reason": "Chris McGimpsey stood for the Ulster Unionist Party, as the official result gives (Christopher David McGimpsey, UUP, 779 votes). The import had him as Alliance, which had no candidate in the constituency.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Chris McGimpsey",
+          "set": {
+            "Party_Name": "UUP",
+            "Party_Colour": ""
+          }
+        }
+      ],
+      "internalNote": "Read on the page image. Owner approval of 23 Dec 2026, on a second source."
     }
   ]
 }

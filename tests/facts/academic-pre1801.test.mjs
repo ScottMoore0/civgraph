@@ -16,8 +16,10 @@ const DOIS = ['10.2307/27729587', '10.2307/27729806', '10.2307/27729790', '10.10
 test('24 tenures, each cited to one of the four articles by page and tagged', () => {
   assert.equal(own.length, 24);
   for (const t of own) {
-    assert.ok(t.citations.length >= 1, t.id);
-    for (const c of t.citations) {
+    // the later papers that agree with a tenure are cited on it too (papers-agreements, 23 Dec 2026)
+    const mine = t.citations.filter((c) => !c.fact.endsWith('@w64-papers'));
+    assert.ok(mine.length >= 1, t.id);
+    for (const c of mine) {
       assert.ok(c.fact.endsWith(TAG), t.id);
       assert.ok(DOIS.some((d) => c.url === `https://doi.org/${d}`), t.id);
       assert.match(String(c.page), /^\d+$/, t.id);

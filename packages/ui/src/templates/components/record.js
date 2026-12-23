@@ -60,11 +60,15 @@ export function createRefs() {
 /**
  * The reference marks after a value: [1][3], each a link to its entry in refList().
  * @param {RefNumbers} numbers
+ * @param {{ max?: number }} [options]  max: in a narrow column, the first `max` marks and "{n} more", a link to the
+ *   references (a party leader is cited to 25 articles); the page's statements keep them all
  */
-export function refMarks(numbers) {
-  const shown = [...new Set((numbers || []).filter((n) => Number.isInteger(n) && Number(n) > 0))];
-  if (!shown.length) return '';
-  return html`<sup class="cg-ref">${shown.map((n) => html`<a href="#ref-${n}">[${n}]</a>`)}</sup>`;
+export function refMarks(numbers, { max = Infinity } = {}) {
+  const all = [...new Set((numbers || []).filter((n) => Number.isInteger(n) && Number(n) > 0))];
+  if (!all.length) return '';
+  const shown = all.length > max + 1 ? all.slice(0, max) : all;
+  const rest = all.length - shown.length;
+  return html`<sup class="cg-ref">${shown.map((n) => html`<a href="#ref-${n}">[${n}]</a>`)}${rest ? html` <a href="#references">${rest} more</a>` : ''}</sup>`;
 }
 
 /**
