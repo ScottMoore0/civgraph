@@ -55,6 +55,7 @@ const AS_PRINTED = {
   navan: { sum: 8318, votes: { ff: 3360, fg: 1733, labour: 1506 } },
   slane: { sum: 5379, votes: { fg: 1709 } },
   castlerea: { sum: 8390, votes: { fg: 3582 } },
+  tramore: { sum: 6341, votes: { ff: 2362, labour: 696 } },
 };
 const LABEL = { ff: 'Fianna Fáil', fg: 'Fine Gael', labour: 'Irish Labour' };
 

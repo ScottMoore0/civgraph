@@ -110,7 +110,7 @@
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
     "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
     "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures).",
-    "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In four areas (Kanturk, Navan, Slane, Castlerea) every source prints first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so."
+    "w64-council-areas-1974-2026-12-23": "The 32 electoral areas of the Republic's council elections of 18 June 1974 that Civgraph held without candidates, Dublin City's nine among them (owner approval of 23 Dec 2026, item 4). IrelandElection.com's lists, tested area by area against the Department of Local Government's results book of 1975 (valid poll, each party's candidates and first preferences, the members elected) and corrected from newspapers of the time where they do not agree. In five areas (Kanturk, Navan, Slane, Castlerea, Tramore) the papers print first preferences that miss the valid poll, by 1 to 34 votes; they are kept as printed and the record says so."
   },
   "records": [
     {
@@ -480210,14 +480210,14 @@
           "accessed": "2026-12-23"
         },
         {
-          "title": "Irish Examiner, 21 June 1974, p. 18 (Tramore area: M. Queally, F.G., 470)",
+          "title": "Irish Examiner, 21 June 1974, pp. 13 and 18 (Tramore area: total poll 6,352, spoiled 25; first count)",
           "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
-          "url": "https://irishnewsarchive.com/?a=d&d=IEX19740621.1.18",
+          "url": "https://irishnewsarchive.com/?a=d&d=IEX19740621.1.13",
           "kind": "newspaper",
           "accessed": "2026-12-23"
         }
       ],
-      "reason": "Civgraph held no candidates for this contest. IrelandElection.com's page lists the candidates, corrected here from newspapers of the time; the 18 candidates' first preferences add up to the valid poll of 6,327, and each party's to the total in the Department of Local Government's results book (1975, p. 61), which names the 7 members elected. IrelandElection.com leaves out W. Moran (Labour), W. Reynolds and P. Power (Fianna Fáil), gives F. Clarke 189 votes for 250 and files Michael Queally, elected for Fine Gael, under Fianna Fáil. Moran's 215, Power's 169 and P. Crotty's 497 are as the party totals of the results book require where the scanned paper is unclear.",
+      "reason": "Civgraph held no candidates for this contest. IrelandElection.com's page lists 15 of the 18 candidates; the Department of Local Government's results book (1975, p. 61) gives the valid poll of 6,327, the party totals and the 7 members elected. IrelandElection.com leaves out W. Moran (Labour), W. Reynolds and P. Power (Fianna Fáil), gives F. Clarke 189 votes for 250 and files Michael Queally, elected for Fine Gael, under Fianna Fáil. The papers' first count adds up to 6,341, 14 more than the valid poll: Fianna Fáil's to 2,362 where the results book has 2,342, Labour's to 696 where it has 692, and the others' to 1,320 where it has 1,330.",
       "category": "gap-fill",
       "operations": [
         {
@@ -480256,9 +480256,9 @@
             {
               "name": "P.T. Crotty",
               "party": "Independent",
-              "first_pref": 497,
+              "first_pref": 487,
               "counts": [
-                497
+                487
               ],
               "status": "Elected",
               "sourcePersonId": "ie:15807"
@@ -480346,9 +480346,9 @@
             {
               "name": "W. Moran",
               "party": "Irish Labour",
-              "first_pref": 215,
+              "first_pref": 219,
               "counts": [
-                215
+                219
               ],
               "status": ""
             },
@@ -480364,9 +480364,9 @@
             {
               "name": "P. Power",
               "party": "Fianna Fáil",
-              "first_pref": 169,
+              "first_pref": 189,
               "counts": [
-                169
+                189
               ],
               "status": ""
             },
