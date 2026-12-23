@@ -6316,17 +6316,19 @@
     "james brown"
    ],
    "sourceIds": [
+    "10518",
     "3793504592",
     "T2509660397"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1981,
    "lastYear": 2014,
    "bodies": [
-    "local-government"
+    "local-government",
+    "northern-ireland-assembly"
    ],
    "parties": [
     "Independent",
@@ -6337,7 +6339,10 @@
    "provenance": "curated (Full election tables.xlsx, carried forward)",
    "provisional": false,
    "nameVariants": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    103859
+   ]
   },
   {
    "id": "p10542",
@@ -167873,36 +167878,6 @@
     122786,
     173068
    ]
-  },
-  {
-   "id": "p103859",
-   "personId": 103859,
-   "displayName": "James Brown",
-   "aliases": [
-    "James Brown"
-   ],
-   "matchKeys": [
-    "james brown"
-   ],
-   "sourceIds": [
-    "10518"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1998,
-   "lastYear": 1998,
-   "bodies": [
-    "northern-ireland-assembly"
-   ],
-   "parties": [
-    "Independent Unionist"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p103860",
@@ -1178053,13 +1178028,13 @@
   }
  ],
  "corrections": {
-  "mergedIds": 336,
+  "mergedIds": 337,
   "classes": {
    "WIKIPEDIA-BIOGRAPHY": 234,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
-   "STRAY-INTO-CURATED": 4
+   "STRAY-INTO-CURATED": 5
   },
   "note": "Only the two mechanically-caused classes were merged; see scripts/ingest/persons/merge_person_ids.py for the tests applied."
  }
