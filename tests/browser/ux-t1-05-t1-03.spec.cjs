@@ -18,9 +18,9 @@ test('T1-05 · the page has one heading in the accessibility tree and a descript
   await page.waitForTimeout(2000);
   const h1s = page.getByRole('heading', { level: 1 });
   await expect(h1s).toHaveCount(1);
-  // "Maps", in his answer of 21 Dec 2026 (5b), and the one line for screen readers after it.
+  // "Maps", in his answer of 21 Dec 2026 (5b); under it his introduction (owner, 23 Dec 2026, item 1h).
   await expect(h1s.first()).toHaveText('Maps');
-  await expect(page.locator('p.catalogue-heading')).toHaveText("Civgraph's collection of maps.");
+  await expect(page.locator('#mapsIntro .maps-intro__text')).toHaveText(/^This is our collection of maps organised by format and category\./);
   const title = await page.title();
   expect(title).not.toBe('Civgraph');
   expect(title).toContain('Civgraph');

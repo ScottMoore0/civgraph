@@ -590,14 +590,16 @@ function referencesHtml(refs, { numbered = true } = {}) {
 /**
  * A map's one list of sources on its Details page (owner, 23 Dec 2026): Phelim Birch's, word for word,
  * then "Further sources", ours that add something; a map with none of theirs has ours alone, as its
- * sources. '' when it has none.
+ * sources, less the files in its Download menu. '' when it has none.
  * @param {import('./catalogue-types.d.ts').CatalogueMapAbout | undefined} about
  * @param {import('./catalogue-types.d.ts').CatalogueReference[]} references the map's own references
  */
 export function mapSourcesHtml(about, references) {
   const theirs = about?.sources || [];
   const title = (/** @type {string} */ text) => `<h3 class="catalogue-detail__section-title">${esc(text)}</h3>`;
-  if (!theirs.length) return references.length ? `${title('Sources')}<div class="catalogue-detail__references">${referencesHtml(references)}</div>` : '';
+  // None of theirs: ours, less any publisher's files, which are in the Download menu (`ours`).
+  const own = about?.ours || references;
+  if (!theirs.length) return own.length ? `${title('Sources')}<div class="catalogue-detail__references">${referencesHtml(own)}</div>` : '';
   const further = about?.further || [];
   return `${title('Sources')}${theirs.map((g) => `<div class="cn-about__sources">${g.label ? `<span class="cn-about__sources-title">${esc(g.label)}</span>` : ''}${sourceListHtml(g)}</div>`).join('')}`
     + (further.length ? `${title('Further sources')}<div class="catalogue-detail__references" data-further-sources>${referencesHtml(further, { numbered: false })}</div>` : '');
