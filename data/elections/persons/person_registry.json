@@ -62848,17 +62848,16 @@
     "oireachtas:Patrick-O'Reilly.D.1943-07-01",
     "wikidata:Q7147417"
    ],
-   "candidacies": 17,
-   "contests": 17,
+   "candidacies": 15,
+   "contests": 15,
    "firstYear": 1943,
-   "lastYear": 1979,
+   "lastYear": 1973,
    "bodies": [
     "dail-eireann",
     "ireland-local",
     "seanad-eireann"
    ],
    "parties": [
-    "Clann na Poblachta",
     "Farmers",
     "Fine Gael",
     "Independent"
@@ -1038903,27 +1038902,38 @@
    "personId": 156572,
    "displayName": "P. Reilly",
    "aliases": [
+    "Patrick Reilly",
     "P. Reilly"
    ],
    "matchKeys": [
-    "p reilly"
+    "p reilly",
+    "patrick reilly"
    ],
-   "sourceIds": [],
+   "sourceIds": [
+    "Patrick Reilly||Ballyjamesduff 1955-1960"
+   ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1967,
-   "lastYear": 1967,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1955,
+   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Clann na Poblachta"
+    "Clann na Poblachta",
+    "Independent"
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "nameKeyedRows": [
+    "p reilly"
+   ],
+   "mergedFrom": [
+    179980
+   ]
   },
   {
    "id": "p156574",
@@ -1138514,36 +1138524,6 @@
    "provisional": true
   },
   {
-   "id": "p179980",
-   "personId": 179980,
-   "displayName": "Patrick Reilly",
-   "aliases": [
-    "Patrick Reilly"
-   ],
-   "matchKeys": [
-    "patrick reilly"
-   ],
-   "sourceIds": [
-    "Patrick Reilly||Ballyjamesduff 1955-1960"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1955,
-   "lastYear": 1960,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Clann na Poblachta"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1178070,9 +1178050,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 335,
+  "mergedIds": 336,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 233,
+   "WIKIPEDIA-BIOGRAPHY": 234,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
