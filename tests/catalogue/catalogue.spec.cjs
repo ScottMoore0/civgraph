@@ -367,7 +367,7 @@ test('C12 each series shows its maps still to be added on request', async ({ pag
   await open(page);
   const ded = catalogue.series.find((s) => s.id === 'electoral-divisions-district-electoral-divisions');
   const toggles = pane(page).locator('[data-cn-todo]');
-  await expect(toggles).toHaveCount(ofKind('Boundary').filter((s) => s.todo?.length).length);
+  await expect(toggles).toHaveCount(ofKind('Boundary').filter((s) => s.todo?.length && !NO_MAPS.includes(s)).length);
   const r = row(page, ded.id);
   await expect(r.locator('.cn-chip--todo')).toHaveCount(0);
   await r.locator('[data-cn-todo]').click();
