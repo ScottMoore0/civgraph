@@ -18,6 +18,8 @@ const lgd = catalogue.series.find((s) => s.id === LGD);
 const LGD_NEWEST = lgd.members[0].id;
 
 const ofKind = (kind) => catalogue.series.filter((s) => s.kind === kind);
+/** The rows with no maps, by the rule the pane uses: every map still to be added. */
+const NO_MAPS = catalogue.series.filter((s) => !s.local?.length && s.members.every((m) => catalogue.maps[m.id].status === 'placeholder'));
 /** The rows of Surfaces & Scans, merged into the Scanned section (owner, 18 Dec 2026). */
 const SURFACES_AND_SCANS = ['aerial-imagery-and-elevation-elevation-models', 'ireland-3d-terrain', 'lidar-point-clouds', 'geophysics-and-geochemical-survey-tellus-radiometric', 'water-quality-pollution-risk'];
 const SECTION_TABS = [['boundaries', 'Boundary', 'Boundaries'], ['places', 'Places', 'Places'], ['statistics', 'Statistics', 'Statistics'], ['historic', 'Historic', 'Scanned']];
@@ -96,10 +98,11 @@ async function search(page, q) {
 
 test('C01 every series is listed, with thumbnail, years and jurisdiction', async ({ page }) => {
   const errors = await open(page);
-  // Each series in the section of what it draws; together the sections hold every one.
+  // Each series in the section of what it draws; together the sections hold every one, those with no
+  // maps left out until the reader asks for them (W63a).
   for (const [id, kind] of SECTION_TABS) {
     await pane(page).locator(`[data-cn-tab="${id}"]`).click();
-    await expect(pane(page).locator('.cn-row')).toHaveCount(ofKind(kind).length);
+    await expect(pane(page).locator('.cn-row')).toHaveCount(ofKind(kind).filter((s) => !NO_MAPS.includes(s)).length);
   }
   expect(SECTION_TABS.reduce((n, [, kind]) => n + ofKind(kind).length, 0)).toBe(catalogue.series.length);
   await pane(page).locator('[data-cn-tab="boundaries"]').click();
@@ -643,8 +646,11 @@ test('N15 the 1911 County Electoral Divisions (Paddy Matthews) are listed and dr
 
 test('N15b a row whose maps are all still to be added says so, lists them on request and offers nothing to load', async ({ page }) => {
   // The six rows of 21 Nov 2026 (Administrative Counties (Ireland), Superintendent Registrars' Districts, the three
-  // Poor Law Unions rows, Towns under the Towns Improvement Act): every edition is to be added.
+  // Poor Law Unions rows, Towns under the Towns Improvement Act): every edition is to be added. Hidden by default since
+  // 23 Dec 2026 (W63): the switch in the filter box shows them.
   await open(page);
+  await pane(page).locator('[data-cn-act="filters"]').click();
+  await pane(page).locator('[data-cn-without-maps]').check();
   for (const id of ['local-government-poor-law-unions--roi', 'local-government-poor-law-unions--ireland', 'local-government-towns-improvement-act-towns']) {
     const r = row(page, id);
     await expect(r.locator('.cn-badge--todo')).toHaveText('To be added');
@@ -655,6 +661,65 @@ test('N15b a row whose maps are all still to be added says so, lists them on req
   await plu.locator('[data-cn-todo]').click();
   await expect(plu.locator('.cn-chip--todo')).toHaveCount(8);
   await expect(plu.locator('.cn-chip--todo').first()).toContainText('1921');
+});
+
+test('W63a categories with no maps are left out until asked for; the choice is kept, and is not a filter', async ({ page }) => {
+  // Owner, 23 Dec 2026: "Can we make it so the visibility of categories with no maps can be toggled on and off, with
+  // these categories not visible by default?"
+  const bare = NO_MAPS.filter((s) => s.kind === 'Boundary');
+  test.skip(!bare.length, 'every category has a map');
+  const all = ofKind('Boundary').length;
+  await open(page);
+  for (const s of bare) await expect(row(page, s.id)).toHaveCount(0);
+  await expect(pane(page).locator('.cn-row')).toHaveCount(all - bare.length);
+  const line = pane(page).locator('.cn-summary--count');
+  await expect(line).toContainText(`${all - bare.length} series with`);
+  const maps = (await line.textContent()).match(/with ([\d,]+) total maps/)[1];
+  await pane(page).locator('[data-cn-act="filters"]').click();
+  const box = pane(page).getByRole('checkbox', { name: `Show categories with no maps ${bare.length}` });
+  await expect(box).not.toBeChecked();
+  // By the keyboard; the focus stays on it.
+  await box.focus();
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  await expect(box).toBeFocused();
+  for (const s of bare) await expect(row(page, s.id).locator('.cn-badge--todo')).toHaveText('To be added');
+  // They are series, and no maps.
+  await expect(line).toContainText(`${all} series with ${maps} total maps`);
+  await expect(pane(page).locator('[data-cn-act="filters"]')).toHaveAttribute('aria-label', 'Filters');
+  // Kept for the session, on a reload and in another section and back.
+  await page.reload();
+  await expect(pane(page).locator('.cn-row').first()).toBeVisible({ timeout: 45000 });
+  await expect(pane(page).locator('.cn-row')).toHaveCount(all);
+  // A section where every category has a map has nothing to switch.
+  await pane(page).locator('[data-cn-act="filters"]').click();
+  await pane(page).locator('[data-cn-tab="historic"]').click();
+  await expect(pane(page).locator('[data-cn-without-maps-wrap]')).toBeHidden();
+  await pane(page).locator('[data-cn-tab="boundaries"]').click();
+  await pane(page).locator('[data-cn-without-maps]').uncheck();
+  await expect(pane(page).locator('.cn-row')).toHaveCount(all - bare.length);
+});
+
+test('W63b a search finds a category with no maps and says it has none; a link opens it', async ({ page }) => {
+  test.skip(!NO_MAPS.some((s) => s.id === 'local-government-towns-improvement-act-towns'), 'it has a map now');
+  const id = 'local-government-towns-improvement-act-towns';
+  await open(page);
+  await page.locator('#searchInput').fill('towns improvement act');
+  await expect(row(page, id)).toBeVisible();
+  await expect(row(page, id).locator('.cn-badge--todo')).toHaveText('To be added');
+  await expect(pane(page).locator('.cn-summary--count')).toContainText('1 category found with no maps yet.');
+  await page.locator('#searchInput').fill('');
+  await expect(row(page, id)).toHaveCount(0);
+  // Its address, and one of its maps' (from Browse): the row, with the maps to come; the others stay out.
+  for (const hash of [`cat=series/${id}`, 'cat=map/tia-towns-ni-1937-04-01']) {
+    await page.goto('about:blank');
+    await page.evaluate(() => {});
+    await open(page, hash, { shelves: 'closed' });
+    await expect(row(page, id)).toBeInViewport();
+    await expect(row(page, id).locator('.cn-chip--todo')).toHaveCount(6);
+    await expect(row(page, 'local-government-poor-law-unions--roi')).toHaveCount(0);
+    await expect(pane(page).locator('[data-cn-without-maps]')).not.toBeChecked();
+  }
 });
 
 test('N16 a row keeps its chips to one line; "+N more" shows the rest and "Hide" puts them back', async ({ page }) => {
@@ -1568,30 +1633,54 @@ test('W59a the old address of the section, #cat=historic, opens Scanned; a Surfa
   await expect(row(page, 'lidar-point-clouds')).toBeVisible();
 });
 
-test('W59b at 375px: the tab reads Scanned and the Statistics icons are still 22px', async ({ page }) => {
+test('W59b at 375px: the tab reads Scanned and the Statistics icons are whole', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   // A phone opens on the map: the catalogue is a button away.
   await page.goto('/maps/#cat=statistics');
   await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
   await expect(pane(page).locator('[data-cn-tab="historic"] .cn-tab__label')).toHaveText('Scanned');
-  const sizes = await pane(page).locator('.cn-row__icon, .cn-category__icon svg').evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
-  expect(sizes.length).toBe(17 + 2);
-  for (const b of sizes) expect(b).toEqual([22, 22]);
+  const sizes = (sel) => pane(page).locator(sel).evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; }));
+  expect(await sizes('.cn-row__thumb svg')).toEqual(STATISTIC_ROWS.map(() => '28x28'));
+  expect(await sizes('.cn-category__icon svg')).toEqual(['22x22', '22x22']);
 });
 
-test('W59 the 17 series of Phelim Birch\'s list and their two categories carry Alessio Coci\'s icons at 22px, in the colour of the words', async ({ page }) => {
+test('W59, W63c each series of statistics has its subject\'s icon in place of a small map, and there are no shortcuts above', async ({ page }) => {
+  // Phelim Birch, Dec 2026; owner, 23 Dec 2026: the icons go where the small maps were, and the four shortcuts at the top go.
   await open(page, 'cat=statistics');
-  const heads = pane(page).locator('.cn-row__icon');
-  await expect(heads).toHaveCount(17);
+  const heads = pane(page).locator('.cn-row__thumb > .cn-thumb-none--subject > svg');
+  await expect(heads).toHaveCount(STATISTIC_ROWS.length);
+  await expect(pane(page).locator('.cn-row__thumb img, .cn-row__name svg, .cn-picks')).toHaveCount(0);
   const looks = await heads.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), box: el.getAttribute('viewBox'), stroke: el.getAttribute('stroke') }; }));
-  for (const l of looks) expect(l).toEqual({ w: 22, h: 22, box: '0 0 24 24', stroke: 'currentColor' });
+  for (const l of looks) expect(l).toEqual({ w: 28, h: 28, box: '0 0 24 24', stroke: 'currentColor' });
+  // No row falls back on the plain map icon.
+  const plain = await heads.evaluateAll((els) => els.filter((el) => el.innerHTML.includes('M14.106 5.553')).length);
+  expect(plain).toBe(0);
   const cats = pane(page).locator('.cn-category .cn-category__icon svg');
   await expect(cats).toHaveCount(2);
   for (const b of await cats.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }))) expect(b).toEqual([22, 22]);
 });
 
 /* ------------------------------------------------------------------ Phelim Birch's review, 20 Nov 2026 */
+
+test('W63d the seven rows Phelim Birch moved are under Statistics › Other, and nowhere else; their addresses open them', async ({ page }) => {
+  // Phelim Birch, Dec 2026: "They should all be moved to Statistics under Other"; owner, 23 Dec 2026.
+  const moved = ['water-quality-wfd-status--boundaries', 'water-quality-pollution-risk--boundaries', 'geophysics-and-geochemical-survey-tellus-rural-soil', 'municipal-services-and-utilities-authorised-waste-sites', 'water-quality-river-water-quality', 'water-quality-river-water-quality-south-dublin', 'flooding-and-coastal-risk-extreme-sea-levels'];
+  await open(page, 'cat=statistics');
+  const other = pane(page).locator('#cn-shelf-statistics-other');
+  for (const id of moved) await expect(other.locator(`[data-cn-series="${id}"]`)).toHaveCount(1);
+  const topics = STATISTIC_ROWS.reduce((n, s) => n + (s.topics?.length || s.members.length), 0);
+  await expect(pane(page).locator('.cn-summary--count')).toContainText(`${STATISTIC_ROWS.length} series with ${topics} total topics`);
+  for (const section of ['boundaries', 'places']) {
+    await pane(page).locator(`[data-cn-tab="${section}"]`).click();
+    for (const id of moved) await expect(row(page, id)).toHaveCount(0);
+  }
+  for (const hash of ['cat=series/water-quality-wfd-status--boundaries', 'cat=map/rivers-coastal-flood-2018']) {
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await expect(pane(page).locator('[data-cn-tab="statistics"]')).toHaveAttribute('aria-current', 'true');
+  }
+  await expect(row(page, 'flooding-and-coastal-risk-extreme-sea-levels')).toBeInViewport();
+});
 
 test('N47 "+N" (other versions) marks the collapsed row only, not the opened row\'s lists', async ({ page }) => {
   await open(page);
@@ -1708,9 +1797,7 @@ const mapsIn = (s) => s.members.length + (s.local?.length || 0);
 test('N52 the Details page\'s Section line ends with the row\'s name when the row holds several maps, and only then', async ({ page }) => {
   const counties = catalogue.series.find((s) => s.id === 'counties-counties');
   const shelf = catalogue.shelves.find((s) => s.id === counties.shelf);
-  // A row of one map under Boundaries, on a shelf with no headings of its own. Statistics has no row of
-  // one map since the seven rows of maps outside Phelim Birch's list went back to their own shelves
-  // (owner, 22 Dec 2026: "keep all the maps and determine yourself where they belong").
+  // A row of one map under Boundaries, on a shelf with no headings of its own.
   const flatShelf = (s) => catalogue.shelves.find((x) => x.id === s.shelf)?.flat;
   const single = catalogue.series.find((s) => s.kind === 'Boundary' && mapsIn(s) === 1 && flatShelf(s) && s.members[0].label === s.name);
   const singleShelf = catalogue.shelves.find((s) => s.id === single.shelf);

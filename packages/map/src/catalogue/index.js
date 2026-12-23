@@ -49,7 +49,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { statisticCsvs } from '../public-map.mjs';
-import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
+import { catalogueTrail, comparable, detailHolders, hasNoMaps, listsRow, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowMapCount, rowProviderIds, shownCount, statisticName, topicCount, topicOf } from './row-model.mjs';
 import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
@@ -119,7 +119,7 @@ const BLANK_EFILTERS = { body: '', ekind: 'general', escope: '', from: null, to:
 
 const app = () => (typeof window !== 'undefined' ? /** @type {CatalogueApp | undefined} */ (window.__civgraphTest2?.['app']) : null);
 // JSON.parse(null), nothing stored, is null, so the empty record.
-/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[], providerOrder?: unknown }} */
+/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[], providerOrder?: unknown, withoutMaps?: unknown }} */
 const readStore = () => { try { return JSON.parse(/** @type {string} */ (sessionStorage.getItem(STORE))) || {}; } catch { return {}; } };
 // The map sections, each the maps of one kind.
 // [section, kind, label, icon]: the catalogue-kinds registry's kinds (data/registries/catalogue-kinds.json), in order.
@@ -159,7 +159,7 @@ export class CatalogueNext {
     // dispose() takes them away.
     this.lifecycle = new AbortController();
     // Two-state fields as flags, and placesReady as a latch (MA-L): reads and writes unchanged.
-    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice', 'filtersOpen', 'providerListOpen']);
+    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice', 'filtersOpen', 'providerListOpen', 'showWithoutMaps']);
     defineFlagFields(this, ['placesReady', 'contestsReady'], { latch: true });
     this.ui = ui;
     // Made by load() and mount(); what reads them before then tests for them first.
@@ -222,6 +222,12 @@ export class CatalogueNext {
     this.providerListOpen = false;
     /** @type {ProviderOrder} */
     this.providerOrder = providerOrderOf(saved.providerOrder);
+    // Categories with no maps are left out until asked for (owner, 23 Dec 2026); the choice is kept
+    // with the others. It says what the list holds rather than narrowing it, so it is not counted
+    // among the filters set, and clearing the filters leaves it. A link to one shows that one.
+    this.showWithoutMaps = saved.withoutMaps === true;
+    /** @type {Set<string>} */
+    this.linkedWithoutMaps = new Set();
     /** @type {ResizeObserver | null} follows the filter box's height (measureFilterBox) */
     this.filterBoxObserver = null;
     /** @type {HTMLElement | null} */
@@ -573,7 +579,10 @@ export class CatalogueNext {
     updateSlider(bar.querySelector('[data-cn-slider]'), bins, i, j, this.yearState(key));
     const undated = /** @type {HTMLElement | null} */ (bar.querySelector('[data-cn-undated-wrap]'));
     if (undated) setHidden(undated, !narrowed);
-    if (key === 'maps') MapsView.updateProviderFilter(bar, this.providerChoices());
+    if (key === 'maps') {
+      MapsView.updateProviderFilter(bar, this.providerChoices());
+      MapsView.updateWithoutMaps(bar, this);
+    }
   }
 
   /** The toolbar of the open tab (the filter box), if it has one. @returns {HTMLElement | null} */
@@ -988,11 +997,28 @@ export class CatalogueNext {
     });
   }
 
+  /** Whether every map of a row is still to be added (row-model.mjs). @param {CatalogueRow} s */
+  withoutMaps(s) { return hasNoMaps(s, (id) => this.rec(id)); }
+
+  /** How many of the open section's rows have no maps, whether or not the list shows them. */
+  withoutMapsCount() {
+    return this.data.series.filter((s) => s.kind === KIND_OF_SECTION[this.section] && this.withoutMaps(s)).length;
+  }
+
+  /** Show the categories with no maps, or leave them out again. @param {boolean} on */
+  setShowWithoutMaps(on) {
+    this.showWithoutMaps = on;
+    if (!on) this.linkedWithoutMaps.clear();
+    this.saveStore();
+    this.refreshResults();
+  }
+
   /**
    * Whether a row shows. ignoreFilters leaves out every filter of the box (Where, Provider, Years,
    * On the map), so the section's own count can stand beside the filtered one; a search still counts.
    * @param {CatalogueRow} s @param {{ ignoreYears?: boolean, ignoreSection?: boolean, ignoreProviders?: boolean, ignoreFilters?: boolean }} [options] */
   seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
+    if (!listsRow(this.withoutMaps(s), { asked: this.showWithoutMaps, searching: this.searching, linked: this.linkedWithoutMaps.has(s.id) })) return false;
     if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
     if (f.scope && !(s.scopes || [s.scope]).includes(f.scope)) return false;
@@ -1121,7 +1147,7 @@ export class CatalogueNext {
 
   saveStore() {
     try {
-      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened], providerOrder: this.providerOrder }));
+      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened], providerOrder: this.providerOrder, withoutMaps: this.showWithoutMaps }));
     } catch { /* private mode */ }
   }
 
@@ -1539,6 +1565,8 @@ export class CatalogueNext {
   revealSeries(s) {
     if (!s) return;
     this.opened.add(this.shelfIn(s));
+    // A category with no maps is shown for its link, with the maps to come, whatever the switch says.
+    if (this.withoutMaps(s)) { this.linkedWithoutMaps.add(s.id); this.showTodo.add(s.id); }
     if (!this.query && !this.seriesShown(s)) {
       this.filters = { ...BLANK_FILTERS };
       this.saveStore();
@@ -1803,6 +1831,10 @@ export class CatalogueNext {
       this.filters.undated = /** @type {HTMLInputElement} */ (e.target).checked;
       this.saveStore();
       this.refreshResults();
+      return;
+    }
+    if (/** @type {Element} */ (e.target).matches?.('[data-cn-without-maps]')) {
+      this.setShowWithoutMaps(/** @type {HTMLInputElement} */ (e.target).checked);
       return;
     }
     const box = /** @type {HTMLInputElement | null} */ (/** @type {Element} */ (e.target).closest?.('[data-cn-year]'));

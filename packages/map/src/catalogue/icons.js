@@ -138,6 +138,15 @@ export const STATISTICS_ICONS = {
   'statistics-other-benefits': 'stat-benefits',
   'census-statistics-ni-multiple-deprivation-measure': 'stat-deprivation',
   'roads-and-traffic-psni-road-traffic-collisions': 'stat-road-collisions',
+  // The seven rows of maps Phelim Birch moved here from other shelves (Dec 2026) have no drawing of
+  // their own yet: each takes the icon of the shelf it came from.
+  'water-quality-wfd-status--boundaries': 'droplets',
+  'water-quality-pollution-risk--boundaries': 'droplets',
+  'water-quality-river-water-quality': 'droplets',
+  'water-quality-river-water-quality-south-dublin': 'droplets',
+  'flooding-and-coastal-risk-extreme-sea-levels': 'droplets',
+  'geophysics-and-geochemical-survey-tellus-rural-soil': 'mountain',
+  'municipal-services-and-utilities-authorised-waste-sites': 'building',
 };
 
 /** Each category of the Statistics section (Census, Other), as a shelf: its icon. @type {Record<string, string>} */

@@ -5,7 +5,7 @@
  * by row. Rendering only: the controller
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
-import { askedLabel, isCard, panelOf, picksHtml, topicChipsHtml, topicsLeft } from './statistics.js';
+import { askedLabel, isCard, panelOf, topicChipsHtml, topicsLeft } from './statistics.js';
 import { icon, SHELF_ICON_IN, FLAT_SECTIONS, STATISTICS_ICONS, shelfLook } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast, whereChips } from './util.js';
 import { unitWord } from './index.js';
@@ -64,8 +64,32 @@ export function toolbarHtml(c) {
       ${providerFilterHtml(c.providerChoices(), c.providerOrder, c.providerListOpen)}
       ${sliderHtml('maps', c.mapBins, i, j, c.yearState('maps'))}
       <label class="cn-check" data-cn-undated-wrap${c.yearRange('maps').narrowed ? '' : ' hidden'}><input type="checkbox" id="cn-undated" data-cn-undated${c.filters.undated ? ' checked' : ''}> Include undated maps</label>
+      ${withoutMapsHtml(c)}
     </div>
   </div>`;
+}
+
+/**
+ * The switch that shows the section's categories with no maps, off by default (owner, 23 Dec 2026):
+ * rows whose maps are all still to be added, with how many there are. A section with none has none
+ * to show, so the switch is hidden there.
+ * @param {CatalogueNext} c
+ */
+function withoutMapsHtml(c) {
+  const n = c.withoutMapsCount();
+  return `<label class="cn-check cn-check--empty" data-cn-without-maps-wrap${n ? '' : ' hidden'}><input type="checkbox" id="cn-without-maps" data-cn-without-maps${c.showWithoutMaps ? ' checked' : ''}> Show categories with no maps <span class="cn-count" data-cn-without-maps-count>${siteNumber(n)}</span></label>`;
+}
+
+/** The switch brought up to date in place. @param {ParentNode} bar @param {CatalogueNext} c */
+export function updateWithoutMaps(bar, c) {
+  const wrap = /** @type {HTMLElement | null} */ (bar.querySelector('[data-cn-without-maps-wrap]'));
+  if (!wrap) return;
+  const n = c.withoutMapsCount();
+  setHidden(wrap, !n);
+  const input = /** @type {HTMLInputElement | null} */ (wrap.querySelector('[data-cn-without-maps]'));
+  if (input) input.checked = c.showWithoutMaps;
+  const count = wrap.querySelector('[data-cn-without-maps-count]');
+  if (count) count.textContent = siteNumber(n);
 }
 
 /** What the Provider button says: "All", or the chosen providers' short names.
@@ -164,7 +188,10 @@ function countLine(c, shown) {
   if (c.query) {
     if (!shown.series) return '';
     const series = plural(shown.series, 'series', 'series');
-    return filtered ? `${series} match “${esc(c.query)}” with these filters.` : `${series} match “${esc(c.query)}”.`;
+    // A category with no maps is found whether or not the list shows them, and the line says so.
+    const bare = c.visibleShelves().flatMap((x) => x.subjects.flatMap((y) => y.series)).filter((s) => c.withoutMaps(s)).length;
+    const none = bare ? ` ${plural(bare, 'category', 'categories')} found with no maps yet.` : '';
+    return `${filtered ? `${series} match “${esc(c.query)}” with these filters.` : `${series} match “${esc(c.query)}”.`}${none}`;
   }
   // Phelim Birch's lines: "(no.) series with (no.) total maps" for the map sections (owner approval,
   // 18 Dec 2026), and "(no.) series with (no.) total topics and (no.) total tables" for Statistics
@@ -208,7 +235,6 @@ export function resultsHtml(c) {
   // The key to the chip dots sits beside the count (owner, 28 Nov 2026).
   const head = summary ? `<div class="cn-summary-row"><p class="cn-summary cn-summary--count" role="status">${summary}</p>${total && c.section !== 'statistics' ? keyHtml() : ''}</div>` : '';
   return `${toElections}<div data-cn-extras>${c.query ? extrasHtml(c) : ''}</div>
-    ${c.section === 'statistics' ? picksHtml(c) : ''}
     ${head}
     ${c.query ? '' : sectionNotesHtml(c.section)}
     ${empty}
@@ -291,6 +317,17 @@ function subjectHtml(c, { sub, series }, heading = true) {
 }
 
 /**
+ * A row's picture: a series of statistics has its subject's icon (Phelim Birch, Dec 2026; owner, 23
+ * Dec 2026), any other row its small map.
+ * @param {CatalogueNext} c @param {CatalogueRow} s
+ */
+function rowPictureHtml(c, s) {
+  const own = STATISTICS_ICONS[s.id];
+  if (own) return `<span class="cn-thumb-none cn-thumb-none--subject" aria-hidden="true">${icon(own)}</span>`;
+  return s.thumb ? c.thumb(s.thumb) : `<span class="cn-thumb-none" aria-hidden="true">${icon('map')}</span>`;
+}
+
+/**
  * One series. `hit` (optional) marks editions that matched a search or cover a point.
  * @param {CatalogueNext} c
  * @param {CatalogueRow} s
@@ -316,8 +353,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
     isCard(s) ? plural(s.topics.length, 'topic') : !counted && editions.length > 1 ? plural(editions.length, s.arrangement === 'editions' ? 'edition' : 'map') : '',
     local.length ? plural(local.length, 'council map') : '',
   ].filter(Boolean);
-  const allTodo = !drawable || s.members.every((m) => c.rec(m.id).status === 'placeholder');
-  if (allTodo) meta.push('<span class="cn-badge cn-badge--todo">To be added</span>');
+  if (c.withoutMaps(s)) meta.push('<span class="cn-badge cn-badge--todo">To be added</span>');
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // Collapsed, the row names its makers and the people its maps were derived from, in a line or
   // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
@@ -334,10 +370,9 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   // The line wraps word by word (Phelim Birch, 20 Nov 2026); a no-break space keeps each dot on
   // the line of the fact before it.
   const credit = second.length ? `<span class="cn-row__credit"${hover}>${second.map((t, k) => `<span class="cn-row__item">${esc(t)}${k < second.length - 1 ? '<span class="cn-row__dot" aria-hidden="true">&nbsp;·</span>' : ''}</span>`).join(' ')}</span>` : '';
-  // A series of statistics has its icon, and says which statistic a search found in it.
-  const own = STATISTICS_ICONS[s.id];
+  // A series of statistics says which statistic a search found in it.
   const asked = isCard(s) ? askedLabel(c, s) : '';
-  const text = `<span class="cn-row__text"><span class="cn-row__name">${own ? icon(own, 'cn-icon cn-row__icon') : ''}${esc(s.name)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span>${asked ? `<span class="cn-row__asked">${esc(asked)}</span>` : ''}</span>`;
+  const text = `<span class="cn-row__text"><span class="cn-row__name">${esc(s.name)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span>${asked ? `<span class="cn-row__asked">${esc(asked)}</span>` : ''}</span>`;
   // A series with nothing to draw yet is a heading and its list of maps to come: nothing to open.
   const tip = single ? c.mapSummary(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id) : '';
   const title = drawable
@@ -352,7 +387,7 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   const ends = actsOn === 'row' ? rowActionsHtml(c, s) : single ? mapActionsHtml(c, s, /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0])) : '';
   return `<li class="cn-row${open ? ' cn-row--open' : ''}${drawable ? '' : ' cn-row--todo'}" id="cn-row-${esc(s.id)}" data-cn-series="${esc(s.id)}" style="--c:${s.color || FALLBACK}">
     <span class="cn-row__stripe" aria-hidden="true"></span>
-    <span class="cn-row__thumb">${s.thumb ? c.thumb(s.thumb) : `<span class="cn-thumb-none" aria-hidden="true">${icon('map')}</span>`}</span>
+    <span class="cn-row__thumb">${rowPictureHtml(c, s)}</span>
     ${title}
     ${ends ? `<span class="cn-row__end" role="group" aria-label="${esc(s.name)}: actions">${ends}</span>` : ''}
     ${chips ? `<div class="cn-chips" role="group" aria-label="${esc(s.name)}: ${isCard(s) ? 'topics' : s.arrangement === 'editions' ? 'editions' : 'maps'}">${chipsHtml(c, s, single ? [] : editions, hit)}</div>` : ''}

@@ -68,10 +68,10 @@ test('change maps, other ages and new questions share the card of their topic, a
 
 test('a curated card names its subject and takes in the topics of other censuses; a row it took in redirects', () => {
   const src = source();
-  src.subjects[1].cards = [{ topic: 'people', name: 'Population', with: ['homes'], words: ['inhabitants'], pick: 'People' }];
+  src.subjects[1].cards = [{ topic: 'people', name: 'Population', with: ['homes'], words: ['inhabitants'] }];
   const out = withTopics(src, [people, stat('a', 'homes', { year: 1911 })]);
   const card = out.series.find((s) => s.id === 'census-statistics-people');
-  assert.deepEqual([card.name, card.members, card.aliases, card.pick], ['Population', ['p', 'a'], ['inhabitants'], 'People']);
+  assert.deepEqual([card.name, card.members, card.aliases], ['Population', ['p', 'a'], ['inhabitants']]);
   assert.equal(card.at.a[4], 'Label of homes');
   assert.deepEqual(out.seriesRedirects, { 'census-statistics-homes': 'census-statistics-people' });
 });
@@ -126,7 +126,7 @@ const planned = () => {
   const src = source();
   src.series.push({ id: 'census-statistics-flats', name: 'Homes: flats', subject: 'census-statistics', arrangement: 'set', members: ['f'] });
   src.subjects[1].categories = [{ id: 'census', name: 'Census' }, { id: 'other', name: 'Other' }];
-  src.subjects[1].cards = [{ topic: 'travel', name: 'Travel', pick: 'Commuting', words: ['bus'] }];
+  src.subjects[1].cards = [{ topic: 'travel', name: 'Travel', words: ['bus'] }];
   src.subjects[1].themes = [
     { id: 'census-housing', category: 'census', name: 'Housing', themes: ['housing', 'travel'], statistics: [{ name: 'Travel', rows: ['census-statistics-travel'] }, { id: 'census-statistics-homes-all', name: 'Homes', rows: ['census-statistics-homes', 'census-statistics-flats'] }] },
     { id: 'census-people', category: 'census', name: 'Residents of a place', themes: ['population'], statistics: [{ name: 'Residents', rows: ['census-statistics-people'] }] },
@@ -139,7 +139,7 @@ test('a series of several topics is one row, and each topic and old row leads to
   const out = withStatistics(planned(), PLANNED);
   const row = out.series.find((s) => s.id === 'statistics-census-housing');
   assert.deepEqual([row.name, row.members, row.scope, row.scopes], ['Housing', ['t', 'a', 'f'], 'Ireland', ['Northern Ireland', 'Republic of Ireland']]);
-  assert.deepEqual(row.topics.map((t) => [t.id, t.name, t.from, t.pick]), [['census-statistics-travel', 'Travel', 0, 'Commuting'], ['census-statistics-homes-all', 'Homes', 1, undefined]]);
+  assert.deepEqual(row.topics.map((t) => [t.id, t.name, t.from]), [['census-statistics-travel', 'Travel', 0], ['census-statistics-homes-all', 'Homes', 1]]);
   assert.deepEqual(row.topics[0].aliases, ['bus']);
   // The measures run on from one topic to the next; an old measure row's links open on its measure.
   assert.deepEqual([row.measures, row.measure], [['Travel', 'Homes', 'Flats'], { t: 0, a: 1, f: 2 }]);

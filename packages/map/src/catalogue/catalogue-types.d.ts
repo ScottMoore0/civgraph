@@ -158,8 +158,6 @@ export interface CatalogueTopic {
   from: number;
   /** Its name with the place that sets it apart from a topic of the same name in another series. */
   fullName?: string;
-  /** Its name in the quick picks, if it is one. */
-  pick?: string;
   /** The words and the old names a search finds it by. */
   aliases?: string[];
   alt?: string[];
