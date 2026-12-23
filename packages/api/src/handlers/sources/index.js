@@ -5,6 +5,8 @@
  *   GET /_api/sources?q=<text>&limit=N           -> { sources, total }
  *   GET /_api/sources?provider=A&provider=B      -> filtered
  *   GET /_api/sources?category=&publicationStatus=
+ *   GET /_api/sources?section=<path>&kind=books|tables|sources  -> a section of the catalogue, a kind
+ *       (packages/loader/src/source-sections.mjs; the sections are /_api/find?view=sections)
  *   GET /_api/sources?slug=<slug>&view=detail    -> { item } the full record (was details/source-shards)
  *
  * An election's source under a retired election or contest slug (election-source-<old>,
@@ -40,7 +42,7 @@ const sources = browseIndexHandler({
   facetsTable: 'sources_facets',
   key: 'sources',
   // Bump on RESPONSE SHAPE changes, not data changes: it is part of the edge cache key.
-  version: 'sources-3',
+  version: 'sources-4',
   views: { detail },
   csv: [
     ['Title', (r) => r['title']],
@@ -55,6 +57,7 @@ const sources = browseIndexHandler({
     publicationStatus: 'publication_status',
     license: 'license',
   },
+  groups: { section: 'section', kind: 'kind' },
   sorts: {
     date: 'date',
     title: 'title_norm',

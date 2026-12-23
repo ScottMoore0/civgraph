@@ -1268,7 +1268,7 @@ export interface SourcesRecordAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/sources (): A page of sources, searched, filtered and sorted */
+/** GET /api/v1/sources (): A page of sources, searched, filtered (provider, category, license, publicationStatus; section, a section of the catalogue as find?view=sections gives them; kind, books, tables or sources) and sorted */
 export interface SourcesListAnswer {
   sources: {
     id: string;
@@ -1804,6 +1804,34 @@ export interface LayersErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/find (view=sections): The sections of the catalogue with their headings, each with how many maps, elections and sources it holds; the kinds of source; and the section and kind each old category of the sources list went to */
+export interface FindSectionsAnswer {
+  schemaVersion: number;
+  sections: {
+    path: string;
+    name: string;
+    counts: {
+      [key: string]: number;
+    };
+    headings: unknown[];
+    [key: string]: unknown;
+  }[];
+  kinds: {
+    id: string;
+    name: string;
+    count: number;
+    [key: string]: unknown;
+  }[];
+  categories: {
+    [key: string]: {
+      section: string;
+      kind: string;
+      [key: string]: unknown;
+    };
+  };
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/find (view=suggest): Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type */
 export interface FindSuggestAnswer {
   q: string;
@@ -1825,7 +1853,7 @@ export interface FindSuggestAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/find (): Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type */
+/** GET /api/v1/find (): Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, of one section of the catalogue (section) or all, of one kind of source (type=sources with kind=books, tables or sources), with the count of each type */
 export interface FindResultsAnswer {
   q: string;
   total: number;
@@ -1833,6 +1861,8 @@ export interface FindResultsAnswer {
     [key: string]: number;
   };
   type: string | null;
+  section?: string;
+  kind?: string;
   limit: number;
   offset: number;
   items: Array<{
@@ -2615,6 +2645,7 @@ export interface V1Routes {
   };
   find: {
     variants: {
+      sections: FindSectionsAnswer;
       suggest: FindSuggestAnswer;
       results: FindResultsAnswer;
     };

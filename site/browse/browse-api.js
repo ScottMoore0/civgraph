@@ -35,6 +35,16 @@ const RETRY_DELAY_MS = 800;
  */
 
 /**
+ * A section of the catalogue or a heading under it, with how many records of each type it holds.
+ * @typedef {{ path: string, name: string, counts: Record<string, number>, headings: BrowseSection[] }} BrowseSection
+ */
+/**
+ * The answer of /_api/find?view=sections: the sections, the kinds of source, and the section and
+ * kind each category the sources list was filtered by before went to.
+ * @typedef {{ sections: BrowseSection[], kinds: { id: string, name: string, count: number }[], categories: Record<string, { section: string, kind: string }> }} SectionsAnswer
+ */
+
+/**
  * A JSON answer, asked once more on a 5xx or a failed request; a 4xx is final.
  * @param {string} url
  * @param {AbortSignal} [signal]
@@ -58,16 +68,22 @@ export async function requestJson(url, signal) {
 }
 
 /**
- * Records of every type (or one, `type`) whose label or aliases have the words.
- * @param {{ q: string, type?: string, limit?: number, offset?: number }} request
+ * Records of every type (or one, `type`; or one section of the catalogue; or one kind of source)
+ * whose label or aliases have the words.
+ * @param {{ q: string, type?: string, section?: string, kind?: string, limit?: number, offset?: number }} request
  * @param {AbortSignal} [signal]
  * @returns {Promise<FindAnswer>}
  */
-export function findRecords({ q, type = '', limit = 20, offset = 0 }, signal) {
+export function findRecords({ q, type = '', section = '', kind = '', limit = 20, offset = 0 }, signal) {
   const params = new URLSearchParams({ q, limit: String(limit), offset: String(offset) });
   if (type) params.set('type', type);
+  if (section) params.set('section', section);
+  if (kind) params.set('kind', kind);
   return requestJson(`/_api/find?${params}`, signal);
 }
+
+/** The catalogue's sections, as Browse groups and filters by them. @returns {Promise<SectionsAnswer>} */
+export const catalogueSections = () => requestJson('/_api/find?view=sections');
 
 /**
  * The typeahead's records: the first of every type, with each type's count.

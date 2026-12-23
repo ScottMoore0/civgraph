@@ -30,6 +30,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const SERVED = [
   'pkg/config/src/config.js',
   'pkg/core/src/apportionment.mjs',
+  'pkg/core/src/browse-groups.mjs', // the kinds of source, in Browse's search (owner, 23 Dec 2026)
   'pkg/core/src/bye-election.mjs', // the two spellings by body, in the Elections app and Browse (Phelim Birch, 21 Dec 2026)
   'pkg/core/src/contest-outcomes.mjs',
   'pkg/core/src/date-format.mjs',

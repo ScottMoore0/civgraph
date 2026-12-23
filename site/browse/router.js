@@ -29,7 +29,7 @@ import { loadListTotals, renderPortalLanding, setHero, setPortalHero } from './p
 import { initPrintedLabels } from './printed-labels.js';
 import { renderProniRoute, scheduleProniSearch } from './proni.js';
 import {
-  closeSuggestions, moveSuggestion, openSuggestion, renderSearchPage, searchBoxSearches, showSuggestions,
+  changeSearchKind, changeSearchSection, closeSuggestions, fillSearchKinds, moveSuggestion, openSuggestion, renderSearchPage, searchBoxSearches, showSuggestions,
   submitSearchBox, SUGGEST_DELAY_MS, suggestActive, suggestBox, suggestions,
 } from './search.js';
 import { D1_INDEXES, fetchIndexRecord, RECORD_NOT_FOUND, renderServerList } from './server-list.js';
@@ -47,6 +47,7 @@ import { renderDivisionRoute } from './votes.js';
 export async function init() {
   markHome(parseRoute().isHome);
   state.manifest = await loadJson(`${DATA_ROOT}/index.json`);
+  fillSearchKinds();
   bindEvents();
   initPrintedLabels();
   renderContributorPanel();
@@ -126,6 +127,7 @@ function bindEvents() {
     event.preventDefault();
     openSuggestion(String(option.getAttribute('data-suggest-href')));
   });
+  els.searchKind?.addEventListener('change', changeSearchKind);
   els.search?.addEventListener('blur', () => { setTimeout(closeSuggestions, 150); });
 
   // Where the reader had scrolled to, per address, so Back returns them to the same card. Not
@@ -256,6 +258,15 @@ function bindEvents() {
       return;
     }
 
+    // A section of the catalogue, over the sources list or in its contents: filters in place, as the selects do.
+    const sourceSection = event.target.closest('[data-source-section]');
+    if (sourceSection && state.activeType === 'sources' && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      state.sourceFilters['section'] = sourceSection.dataset['sourceSection'] || '';
+      rerenderList();
+      return;
+    }
+
     const clearSourceFilters = event.target.closest('[data-source-clear-filters]');
     if (clearSourceFilters) {
       event.preventDefault();
@@ -304,6 +315,12 @@ function bindEvents() {
   }, { signal: pageLifetime.signal });
 
   document.addEventListener('change', (/** @type {Event} */ rawEvent) => { const event = /** @type {ElementEvent} */ (rawEvent);
+    const searchSection = event.target.closest('[data-search-section]');
+    if (searchSection) {
+      changeSearchSection(searchSection.value || '');
+      return;
+    }
+
     const sourceFilter = event.target.closest('[data-source-filter]');
     if (sourceFilter) {
       const key = sourceFilter.dataset['sourceFilter'];
@@ -456,6 +473,10 @@ function labelSearchBox() {
   const text = listing ? `Filter ${config.label.toLowerCase()}…` : 'Search maps, elections, people…';
   els.search.placeholder = text;
   els.search.setAttribute('aria-label', listing ? `Filter ${config.label.toLowerCase()}` : 'Search all of Browse');
+  // The Kind select is for the search of everything; a list has its own filters.
+  const kind = els.searchKind?.closest('label');
+  if (kind) kind.hidden = !searchBoxSearches();
+  if (els.searchKind && state.activeType !== 'search') els.searchKind.value = '';
 }
 
 /** Whether the parties list shows the ballot-paper labels. */
@@ -503,7 +524,7 @@ function readListControls(type, params) {
  * Write the current list's search, depth, sort and filters into the address without a new
  * history entry, so the list can be bookmarked, shared, reloaded or returned to with Back.
  */
-function syncListAddress() {
+export function syncListAddress() {
   if (state.isHome || state.activeId || pathRouteParts() || !ENTITY_CONFIG[state.activeType]) return;
   const params = new URLSearchParams();
   if (state.query) params.set('q', state.query);
@@ -566,7 +587,7 @@ function firstFilterControl() {
 
 /** @param {Element | null} element */
 function focusKeyFor(element) {
-  for (const attr of ['data-source-filter', 'data-register-filter', 'data-register-sort', 'data-register-direction', 'data-list-filter', 'data-list-sort', 'data-ballot-labels']) {
+  for (const attr of ['data-source-filter', 'data-source-section', 'data-register-filter', 'data-register-sort', 'data-register-direction', 'data-list-filter', 'data-list-sort', 'data-ballot-labels']) {
     if (element?.hasAttribute?.(attr)) return `[${attr}="${CSS.escape(/** @type {string} it has the attribute */ (element.getAttribute(attr)))}"]`;
   }
   return null;
@@ -603,6 +624,19 @@ function addressForRoute(route) {
     return recordAddress(type, id, query);
   }
   return `${pathRouteParts() ? SHELL_PATH : `${location.pathname}${location.search}`}#/${raw}`;
+}
+
+/**
+ * Draw the search page again for a changed filter: its address in place of this one, as a list's
+ * filters do, and the focus left on the control.
+ * @param {string} route  '#/search?...' @param {string} control  a selector of the control
+ */
+export async function changeSearch(route, control) {
+  state.routeParams = new URLSearchParams(route.split('?')[1] || '');
+  history.replaceState(history.state, '', addressForRoute(route));
+  lastRoutedAddress = currentAddress();
+  await renderCurrent();
+  /** @type {HTMLElement | null} */ (document.querySelector(control))?.focus({ preventScroll: true });
 }
 
 /** Whether an address is a record's own page. @param {string} address */

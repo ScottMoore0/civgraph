@@ -100,7 +100,7 @@ test('the records build writes the search index and the lists from the cards', (
   insert('party_cards', { slug: 'sinn-fein', id: 'party:sinn-fein', title: 'Sinn Féin', ord: 0, occurrences: 16016, card: JSON.stringify({ title: 'Sinn Féin', shortName: 'SF', knownAliases: ['Sinn Fein'] }) });
   const { counts } = ingestBrowseLists(/** @type {any} */ (db));
   assert.equal(counts.browse_list_rows, 3);
-  assert.equal(counts.browse_search, 5);
+  assert.equal(counts.browse_search, 6, 'the five records and the sections row');
   const rows = db.prepare('SELECT type, slug, entry, scope, grouping, year_from AS yearFrom, card FROM browse_list_rows ORDER BY type, ord').all();
   assert.deepEqual(rows.map((r) => [r.type, r.slug, r.entry, r.scope, r.yearFrom]), [
     ['elections', 'dail-eireann-1927-09-15', 'election', 'Republic of Ireland', 1927],

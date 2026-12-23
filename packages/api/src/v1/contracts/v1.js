@@ -82,6 +82,8 @@ const ENTITY = obj({ entityId: str, summary: either('object', 'null'), statement
 const MAP = obj({ id: str, name: str, slug: str, category: str });
 // Browse's search and lists (28 Nov 2026): a record found by /_api/find, a row of /_api/lists.
 const FIND_ITEM = obj({ type: str, slug: str, label: str, detail: either('string', 'null'), yearFrom: either('number', 'null'), yearTo: either('number', 'null') });
+// A section of the catalogue, or a heading under it, whose own headings have the same fields (23 Dec 2026).
+const BROWSE_SECTION = obj({ path: str, name: str, counts: dict(num), headings: arr() });
 const LIST_ITEM = obj({ slug: str, title: str }, ['slug', 'title']);
 const LAYER = obj({ id: str, sourceMapId: str, name: str, category: str, renderer: str, geometryType: str });
 // The party fields' meanings (owner, 13 Dec 2026), in the published schemas and OpenAPI document.
@@ -358,7 +360,7 @@ export const CONTRACTS = Object.freeze({
       { name: 'csv', when: { format: 'csv' }, summary: 'The filtered, sorted list of sources as CSV (at most 5,000 rows), each row with its address', contentType: 'text/csv' },
       v('detail', { slug: '*', view: 'detail' }, 'One source\'s full record', obj({ schemaVersion: num, item: object })),
       v('record', { slug: '*' }, 'One source', obj({ source: SOURCE, record: SOURCE })),
-      v('list', {}, 'A page of sources, searched, filtered and sorted', page('sources', SOURCE)),
+      v('list', {}, 'A page of sources, searched, filtered (provider, category, license, publicationStatus; section, a section of the catalogue as find?view=sections gives them; kind, books, tables or sources) and sorted', page('sources', SOURCE)),
     ],
   },
   'register-interests': {
@@ -449,10 +451,12 @@ export const CONTRACTS = Object.freeze({
   find: {
     errors: ERROR,
     variants: [
+      v('sections', { view: 'sections' }, 'The sections of the catalogue with their headings, each with how many maps, elections and sources it holds; the kinds of source; and the section and kind each old category of the sources list went to',
+        obj({ schemaVersion: num, sections: arr(BROWSE_SECTION), kinds: arr(obj({ id: str, name: str, count: num })), categories: dict(obj({ section: str, kind: str })) })),
       v('suggest', { view: 'suggest' }, 'Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type',
         obj({ q: str, total: num, counts: dict(num), limit: num, offset: num, items: arr(FIND_ITEM) })),
-      v('results', {}, 'Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type',
-        obj({ q: str, total: num, counts: dict(num), type: either('string', 'null'), limit: num, offset: num, items: arr(FIND_ITEM) })),
+      v('results', {}, 'Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, of one section of the catalogue (section) or all, of one kind of source (type=sources with kind=books, tables or sources), with the count of each type',
+        obj({ q: str, total: num, counts: dict(num), type: either('string', 'null'), section: str, kind: str, limit: num, offset: num, items: arr(FIND_ITEM) }, ['q', 'total', 'counts', 'type', 'limit', 'offset', 'items'])),
     ],
   },
   lists: {

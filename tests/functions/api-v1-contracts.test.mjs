@@ -456,6 +456,7 @@ async function recordsCases(env) {
       // Browse's search and lists (28 Nov 2026): the fixture's tables answer, empty or not.
       ['find', '?q=belfast', 'results'], ['find', '?q=belfast&type=persons&limit=5', 'results'], ['find', '?q=b', 'results'],
       ['find', '?q=belfast&view=suggest', 'suggest'],
+      ['find', '?view=sections', 'sections'], ['find', '?q=belfast&section=elections', 'results'], ['find', '?q=belfast&type=sources&kind=books', 'results'],
       ['lists', '?type=elections&limit=3', 'page'], ['lists', '?type=elections&limit=3&facets=1&scope=Northern%20Ireland&from=1900&to=2000', 'page'],
       ['lists', '?type=maps&limit=3&facets=1&sort=date', 'page'], ['lists', '?type=maps&format=csv', 'csv'],
       ['catalogue', '', 'document'], ['catalogue', '?visible=1', 'document'], ['catalogue', `?id=${map.id}`, 'record-by-id'],

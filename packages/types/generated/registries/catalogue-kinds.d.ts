@@ -16,5 +16,18 @@ export interface CatalogueKindsRegistry {
     icon: string;
     /** The kind's label in the catalogue's filters; a kind without one is not offered there. */
     filterLabel?: string;
+    /** The section lists its rows straight, with no shelves. */
+    flat?: boolean;
+    /** A shelf's name in this section, by shelf id, where it is not the shelf's own. */
+    shelfNames?: {
+      [key: string]: string;
+    };
+    /** Shelves this section shows as one, by the id the one has. */
+    mergedShelves?: {
+      [key: string]: {
+        name: string;
+        shelves: string[];
+      };
+    };
   }[];
 }

@@ -21,7 +21,19 @@
           "section": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$", "description": "The catalogue section (tab) that shows the kind's series." },
           "sectionLabel": { "type": "string", "minLength": 1 },
           "icon": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
-          "filterLabel": { "type": "string", "minLength": 1, "description": "The kind's label in the catalogue's filters; a kind without one is not offered there." }
+          "filterLabel": { "type": "string", "minLength": 1, "description": "The kind's label in the catalogue's filters; a kind without one is not offered there." },
+          "flat": { "type": "boolean", "description": "The section lists its rows straight, with no shelves." },
+          "shelfNames": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 }, "description": "A shelf's name in this section, by shelf id, where it is not the shelf's own." },
+          "mergedShelves": {
+            "type": "object",
+            "description": "Shelves this section shows as one, by the id the one has.",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["name", "shelves"],
+              "additionalProperties": false,
+              "properties": { "name": { "type": "string", "minLength": 1 }, "shelves": { "type": "array", "minItems": 1, "items": { "type": "string" } } }
+            }
+          }
         }
       }
     }

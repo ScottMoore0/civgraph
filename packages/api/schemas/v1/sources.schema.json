@@ -45,7 +45,7 @@
     {
       "name": "list",
       "when": {},
-      "summary": "A page of sources, searched, filtered and sorted"
+      "summary": "A page of sources, searched, filtered (provider, category, license, publicationStatus; section, a section of the catalogue as find?view=sections gives them; kind, books, tables or sources) and sorted"
     }
   ],
   "anyOf": [
@@ -141,7 +141,7 @@
       ]
     },
     "list": {
-      "description": "A page of sources, searched, filtered and sorted",
+      "description": "A page of sources, searched, filtered (provider, category, license, publicationStatus; section, a section of the catalogue as find?view=sections gives them; kind, books, tables or sources) and sorted",
       "type": "object",
       "properties": {
         "sources": {

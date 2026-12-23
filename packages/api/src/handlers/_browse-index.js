@@ -25,6 +25,8 @@ import { cachedJson } from './_records.js';
 import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { CARDS } from '../queries/cards.js';
+import { FIND, GROUPS } from '../queries/browse-lists.js';
+import { groupTermRange, SECTIONS_DOC_ID } from '@civgraph/core/browse-groups.mjs';
 import { foldSearchText } from '@civgraph/core/format.js';
 import { toCsv } from '@civgraph/core/csv.mjs';
 import { SITE } from '@civgraph/config';
@@ -43,6 +45,8 @@ import { SITE } from '@civgraph/config';
  * @property {(body: unknown, status?: number) => Response} json the index's JSON answer, cacheable when 200
  */
 
+/** A group of more records than this is a good part of its list (GROUPS.filter `broad`). */
+const BROAD_GROUP = 4000;
 const MAX_LIMIT = 200;
 const DEFAULT_LIMIT = 50;
 /** Most rows a list's CSV holds (format=csv; Browse review phase 1, 28 Nov 2026). */
@@ -83,6 +87,23 @@ const clampLimit = (/** @type {string | null} */ raw) => {
 };
 
 /**
+ * How many records of a type each section and kind holds, from the sections document: one row by its key.
+ * @param {RecordStore} db @param {string} type  the records' type in the search index
+ * @returns {Promise<{ section: Record<string, number>, kind: Record<string, number> } | null>}
+ */
+async function groupSizes(db, type) {
+  const row = /** @type {{ detail: string } | null} */ (await db.first(FIND.sections, [SECTIONS_DOC_ID]));
+  if (!row) return null;
+  /** @typedef {{ path: string, counts: Record<string, number>, headings: Counted[] }} Counted */
+  const document = /** @type {{ sections: Counted[], kinds: { id: string, count: number }[] }} */ (JSON.parse(row.detail));
+  /** @type {Record<string, number>} */
+  const section = {};
+  const walk = (/** @type {Counted[]} */ list) => { for (const s of list) { section[s.path] = s.counts[type] || 0; walk(s.headings); } };
+  walk(document.sections);
+  return { section, kind: Object.fromEntries(document.kinds.map((k) => [k.id, k.count])) };
+}
+
+/**
  * @param {object} options
  * @param {string} options.table   physical table name
  * @param {string} options.key     response key for the collection, e.g. "persons"
@@ -92,6 +113,8 @@ const clampLimit = (/** @type {string | null} */ raw) => {
  *   '|a|b|' (several values per record), matched as LIKE '%|value|%'
  * @param {Record<string,string|{column:string,dir:string}>} [options.sorts] sort key ->
  *   column for ORDER BY (ascending unless ?dir=desc, or the declared dir when none is given)
+ * @param {Record<string, 'section' | 'kind'>} [options.groups] query param -> the group of the search
+ *   index it filters by (packages/core/src/browse-groups.mjs): a catalogue section or a kind, one value
  * @param {((url: URL, bind: (v: unknown) => string, options: {fallback: boolean}) => {param: string, sql: string}[]) | null} [options.where]
  *   extra conditions an entity builds itself (persons: a party, through person_card_parties).
  *   `fallback` is true when the table lacks a column or a side table the list expects (the code
@@ -112,7 +135,7 @@ const clampLimit = (/** @type {string | null} */ raw) => {
  * @returns {import('../types.js').ApiHandler}
  */
 export function browseIndexHandler({
-  table, key, version, filters = {}, listFilters = {}, sorts = {}, where: extraWhere = null, facets = false,
+  table, key, version, filters = {}, listFilters = {}, groups = {}, sorts = {}, where: extraWhere = null, facets = false,
   recordColumn = 'record', aliasTable = `${table}_aliases`, facetsTable = `${table}_facets`, views = {}, csv = null,
 }) {
   const RECORD = recordColumn === 'record' ? 'record' : `${recordColumn} AS record`;
@@ -211,6 +234,17 @@ export function browseIndexHandler({
             applied.push(param);
           }
         }
+        // A section or a kind, by its terms in the search index.
+        const asked = useColumns ? Object.entries(groups).map(([param, group]) => ({ param, group, id: valuesOf(param)[0] || '' })).filter(({ id }) => id) : [];
+        const sizes = asked.length ? await groupSizes(db, key) : null;
+        for (const { param, group, id } of asked) {
+          const range = groupTermRange(group, id);
+          if (range) {
+            const [from, to] = [`${key}:`, `${key};`];
+            where.push(GROUPS.filter([bind(range[0]), bind(range[1])], [bind(from), bind(to), bind(from.length + 1)], (sizes?.[group][id] || 0) > BROAD_GROUP));
+          } else where.push('0');
+          applied.push(param);
+        }
         for (const clause of extraWhere ? extraWhere(url, bind, { fallback: !useColumns }) : []) {
           where.push(clause.sql);
           applied.push(clause.param);
@@ -241,9 +275,11 @@ export function browseIndexHandler({
         // The COUNT runs with the filter binds only; the page adds limit/offset after them,
         // so the two statements deliberately do not share a bind list.
         const pageBinds = [...binds, limit, offset];
+        // One group and nothing else: its size is known already, so its records are not counted again.
+        const known = asked.length === 1 && where.length === 1 ? sizes?.[/** @type {'section' | 'kind'} */ (asked[0]?.group)][asked[0]?.id || ''] : undefined;
         const [rows, total] = /** @type {[CardRow[], { n: number } | null]} */ (await Promise.all([
           db.all(CARDS.page(table, RECORD, clause, orderBy, binds.length), pageBinds),
-          db.first(CARDS.count(table, clause), binds),
+          known === undefined ? db.first(CARDS.count(table, clause), binds) : { n: known },
         ]));
         const records = rows.map(parse).filter(Boolean);
         return {

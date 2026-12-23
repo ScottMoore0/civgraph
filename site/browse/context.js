@@ -102,7 +102,11 @@ export const state = {
   // Catalogue facets, in the shape the /_api/sources filters already accept. Empty string
   // means "All", which is also what the endpoint treats as absent.
   /** @type {Record<string, string>} */
-  sourceFilters: { provider: '', category: '', publicationStatus: '', license: '' },
+  // `section` is a section of the catalogue or a heading under one (sections-view.js), `kind` books,
+  // tables or sources; `category` is an old address's (withoutOldCategory).
+  sourceFilters: { section: '', kind: '', provider: '', category: '', publicationStatus: '', license: '' },
+  /** The catalogue's sections with their counts (/_api/find?view=sections), once loaded. @type {import('./browse-api.js').SectionsAnswer | null} */
+  sections: null,
   // Filters of the lists read from a static index (LIST_FILTERS), per type: { body: 'Dáil Éireann' }.
   /** @type {Record<string, Record<string, string>>} */
   listFilters: {},
@@ -179,6 +183,8 @@ export const els = {
   announcer: byId('announcer'),
   groups: byId('browseGroups'),
   search: /** @type {HTMLInputElement} */ (byId('browseSearch')),
+  /** The search box's Kind select, and the label it is in. */
+  searchKind: /** @type {HTMLSelectElement} */ (byId('browseSearchKind')),
   hero: byId('browseHero'),
   results: byId('browseResults'),
   contributorPanel: byId('contributorPanel'),
