@@ -48,3 +48,14 @@ test('the publish runs the check before it builds, loads or pushes anything', ()
   assert.ok(check < sh.indexOf('node scripts/publish/publish-path.mjs ${REBUILD'));
   assert.match(sh.slice(check, check + 600), /aborted refused; exit 1/);
 });
+
+test('the w63-figures sentences are approved as the owner approved them (23 Dec 2026, item 1b)', () => {
+  const register = JSON.parse(readFileSync(new URL('../../data/owner-wording.json', import.meta.url), 'utf8'));
+  const ids = ['w63-ballot-papers-separate', 'w63-ballot-papers-issued-note', 'w63-ballot-papers-counted-as-one', 'w63-ballot-papers-search-extract'];
+  for (const id of ids) {
+    const item = register.items.find((/** @type {{ id: string }} */ i) => i.id === id);
+    assert.equal(item?.status, 'approved', id);
+    assert.equal(item.approved.on, '2026-12-23');
+    assert.match(item.approved.words, /item 1b/);
+  }
+});
