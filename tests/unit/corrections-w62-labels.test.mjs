@@ -178,3 +178,14 @@ test("Patrick Reilly of Kilnaleck has the Ballyjamesduff rows of 1955 to 1979 th
   assert.ok(lines('person_id_kept_apart.csv').some((l) => l.startsWith(`ie:21822,${key},`)), 'the candidate of 1985 stays apart');
   assert.ok(lines('person_id_confirmed_merges.csv').some((l) => l.startsWith('156572,179980,')), 'one published id');
 });
+
+test('James Brown is one man, and the old address 130993 leads to Patrick Reilly (owner, 23 Dec 2026, item 1e)', () => {
+  const lines = (/** @type {string} */ f) => readFileSync(path.join(ROOT, 'data/elections/persons', f), 'utf8').split(/\r?\n/);
+  assert.ok(lines('person_id_confirmed_merges.csv').some((l) => l.startsWith('10518,103859,James Brown,') && l.includes('item 1e')), 'the Assembly candidate of 1998 joins the Kilroot councillor, with a redirect');
+  assert.ok(!lines('person_id_kept_apart.csv').some((l) => l.includes(',10518,James Brown,')), 'no longer kept apart');
+  assert.ok(lines('person_id_confirmed_merges.csv').some((l) => l.startsWith('156572,130993,Patrick Reilly,') && l.includes('item 1e')));
+  // Every reader of the redirects agrees: the confirmed file, the merge log and the crosswalk.
+  assert.ok(lines('person_id_merges.csv').some((l) => l.startsWith('IE-EI-CROSSWALK,156572,130993,')));
+  assert.ok(!lines('person_id_merges.csv').some((l) => /^[A-Z-]+,100070,130993,/.test(l)));
+  assert.ok(lines('ie-ei-crosswalk.csv').some((l) => l.startsWith('ie:21341,ei:9046,') && l.endsWith(',156572,130993')));
+});

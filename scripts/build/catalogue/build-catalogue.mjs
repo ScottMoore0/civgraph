@@ -41,7 +41,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
-import { currentLabel, fullNames, rowYears } from './row-years.mjs';
+import { currentLabel, editionYears, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
 import { settleCategory, settleDetails } from './map-details.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
@@ -509,10 +509,8 @@ for (const s of source.series) {
   const isUndated = (/** @type {string} */ id) => (Array.isArray(s.undated) ? s.undated.includes(id) : Boolean(s.undated));
   for (const r of recs) if (isUndated(r.id)) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
   if (s.arrangement === 'editions') recs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  // A series spans the years of its editions, not of their versions (the NI part of the 1885
-  // Westminster map is no edition of its own).
-  // filter(Boolean) dropped the nulls
-  const mapYears = recs.filter((r) => !s.variantOf?.[r.id]).map((r) => yearOfDate(r.date));
+  // A series spans the years of its editions, and of a version newer than its map (row-years.mjs).
+  const mapYears = editionYears(recs.map((r) => ({ id: r.id, year: yearOfDate(r.date) })), s.variantOf);
   // The last year of a map of a span of years is in the row's span too. filter(Boolean) dropped the nulls.
   const moreYears = /** @type {number[]} */ (recs.map((r) => yearOfDate(r.dateEnd)).filter(Boolean));
   // A map of a span of years is in every year of it, so the year filter finds it in any of them.
@@ -1022,7 +1020,8 @@ const labelFieldsOf = (id) => {
 for (const s of seriesOut) {
   if (s.topics) continue;
   const row = texts.rows[s.id];
-  const members = [...s.members, ...(s.local || [])];
+  // A local map is a Member without the fields a row's own maps carry (a row name among them).
+  const members = /** @type {Member[]} */ ([...s.members, ...(s.local || [])]);
   // A row whose one list covers several maps keeps it whole, for the row itself.
   if (row?.sources && members.length > 1) { aboutDoc.rows[s.id] = row.sources; s.wholeSources = true; }
   const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
@@ -1035,7 +1034,7 @@ for (const s of seriesOut) {
     const own = heading || (base ? texts.maps[base] : undefined);
     const lists = [...(heading?.details || []).filter((d) => (d.map || m.id) === m.id), ...(base ? texts.maps[base]?.details || [] : []).filter((d) => d.map === m.id),
       ...(row?.details || []).filter((d) => !d.fields['dates'] && (d.map ? d.map === m.id : i === 0))];
-    const { sources = [], further = [], downloads = [] } = listed.maps.get(m.id) || {};
+    const { sources = [], further = [], downloads = [], ours } = listed.maps.get(m.id) || {};
     /** @type {import('./map-details.mjs').DetailsOut | undefined} */
     let details;
     if (lists[0]) {
@@ -1044,7 +1043,7 @@ for (const s of seriesOut) {
       const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (record), resolveLicence);
       const settled = settleDetails(lists[0], {
         id: m.id,
-        name: m.label === s.name ? s.fullName || s.name : `${s.fullName || s.name}, ${m.label}`,
+        name: m.label === s.name ? m.rowName || s.fullName || s.name : `${m.rowName || s.fullName || s.name}, ${m.label}`,
         date: rec.date,
         provider: rec.provider || [],
         section: trail,
@@ -1058,10 +1057,10 @@ for (const s of seriesOut) {
       details = settled.details;
       detailDifferences.push(...settled.differences);
     }
-    if (!own && !sources.length && !details) return;
+    if (!own && !sources.length && !downloads.length && !details) return;
     aboutDoc.maps[m.id] = {
       ...(own ? /** @type {object} */ (describedBy({ text: own.text, ...(own.refs ? { refs: own.refs } : {}) })) : { text: [] }),
-      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(details ? { details } : {}),
+      ...(sources.length ? { sources } : {}), ...(further.length ? { further } : {}), ...(downloads.length ? { downloads } : {}), ...(ours ? { ours } : {}), ...(details ? { details } : {}),
     };
   });
 }

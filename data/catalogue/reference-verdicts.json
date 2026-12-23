@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu), keep (shown under Further sources). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json.",
+ "about": "What becomes of each of our own references (maps.json) on a map that has sources of Phelim Birch's: repeat (one of theirs, numbered `of`, is the same source; not shown), download (a file; in the Download menu; on a map with none of theirs too, owner 23 Dec 2026, item 1h), keep (shown under Further sources). Judged on 23 Dec 2026 (owner: \"Do this\"). Read by scripts/lib/map-sources.mjs; the catalogue check fails on a reference with no verdict, so none is dropped unseen. The references themselves stay in maps.json.",
  "verdicts": [
   {
    "map": "admin-areas-1969-04-01",
@@ -7577,6 +7577,167 @@
    "verdict": "repeat",
    "of": "1",
    "reason": "the same address"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/ec1526bc-ffe0-4368-a9e7-a36a105079d9/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.geojson",
+   "label": "District Electoral Areas 1993 — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/a754fdff-31e5-4cce-a0fc-77127574b1f7/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.kml",
+   "label": "District Electoral Areas 1993 — KML download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/9d94a8d9-f159-49a1-99f4-8cd47827aee8/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.zip",
+   "label": "District Electoral Areas 1993 — ZIP download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "deas-1993",
+   "url": "https://admin.opendatani.gov.uk/dataset/455169ba-19c9-473b-ab2c-52108a2525b5/resource/b56f5599-30c9-4acf-8e89-e793c3a7c23d/download/osni_open_data_largescale_boundaries_district_electoral_areas_1993.csv",
+   "label": "District Electoral Areas 1993 — CSV download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "nuts-2-all-ireland",
+   "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/NUTS2_(BMW___SE).zip",
+   "label": "NUTS2 (BMW + SE) — NUTS2_(BMW___SE).zip download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://admin.opendatani.gov.uk/dataset/2b45ee6a-2c7a-4729-b6dc-0eb0b0361cc7/resource/49f7a199-6790-413a-a209-f4e077b5eab2/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2008.geojson",
+   "label": "Parliamentary Constituencies 2008 — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://admin.opendatani.gov.uk/dataset/2b45ee6a-2c7a-4729-b6dc-0eb0b0361cc7/resource/0113327e-35ee-44a5-9863-e7064cafe83c/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2008.kml",
+   "label": "Parliamentary Constituencies 2008 — KML download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://admin.opendatani.gov.uk/dataset/2b45ee6a-2c7a-4729-b6dc-0eb0b0361cc7/resource/654f87c5-e7a1-4e59-a39a-2eb358384808/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2008.zip",
+   "label": "Parliamentary Constituencies 2008 — ZIP download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2008",
+   "url": "https://admin.opendatani.gov.uk/dataset/2b45ee6a-2c7a-4729-b6dc-0eb0b0361cc7/resource/c9eb6ca9-278a-408a-b677-1f6bf80a85ab/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2008.csv",
+   "label": "Parliamentary Constituencies 2008 — CSV download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2023",
+   "url": "https://admin.opendatani.gov.uk/dataset/a407c67a-6bc2-499d-b3a9-55f88e40bf9b/resource/7554488a-4b65-49bd-86f8-89d0fa24c2a5/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2023.geojson",
+   "label": "Parliamentary Constituencies 2023 — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2023",
+   "url": "https://admin.opendatani.gov.uk/dataset/a407c67a-6bc2-499d-b3a9-55f88e40bf9b/resource/29255098-7f6e-4cca-835c-0d80d9b8c897/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2023.kml",
+   "label": "Parliamentary Constituencies 2023 — KML download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2023",
+   "url": "https://admin.opendatani.gov.uk/dataset/a407c67a-6bc2-499d-b3a9-55f88e40bf9b/resource/85d28657-bd79-4bba-b440-891a4452edd6/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2023.zip",
+   "label": "Parliamentary Constituencies 2023 — ZIP download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "pc-2023",
+   "url": "https://admin.opendatani.gov.uk/dataset/a407c67a-6bc2-499d-b3a9-55f88e40bf9b/resource/13e63bf9-854f-4f44-8f1b-11086172ec0b/download/osni_open_data_largescale_boundaries_parliamentary_constituencies_2023.csv",
+   "label": "Parliamentary Constituencies 2023 — CSV download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "peacelines",
+   "url": "https://www.nisra.gov.uk/files/nisra/publications/ESRI-Peacelines.zip",
+   "label": "Peacelines — ESRI Shapefile (ZIP) download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "peacelines",
+   "url": "https://www.nisra.gov.uk/files/nisra/publications/Mapinfo-Peacelines.zip",
+   "label": "Peacelines — MapInfo (ZIP) download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-airports",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/d9caefb25af842f4a583c65ecd70cf1a/geojson?layers=0",
+   "label": "Airports — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-hvd-water-points",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/6f863f6e4bdc4b65850c3976688fd0eb/geojson?layers=7",
+   "label": "water points — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-mountains",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/f6597f7119d344efa2aa9716e193c9c0/geojson?layers=0",
+   "label": "Mountains — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-nuts2-boundaries-ungeneralised",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/92690b30f9c64fb382ee478ab89fada4/geojson?layers=0",
+   "label": "NUTS2 Boundaries Ungeneralised — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-nuts3-boundaries-generalised-20m",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/f16ac3ba641d47789c8ae12d65a1b9ae/geojson?layers=0",
+   "label": "NUTS3 Boundaries Generalised 20m — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-rail-network",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/cef400fb8edb496886e3dab535ef1344/geojson?layers=0",
+   "label": "Rail Network — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-road-rail-intersections",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/848e8326a4844d94bebe4049f3f78025/geojson?layers=0",
+   "label": "Road & Rail Intersections — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
+  },
+  {
+   "map": "tailte-settlements-generalised-20m",
+   "url": "https://data-osi.opendata.arcgis.com/api/download/v1/items/7936f206e10a4260ab6fe7891a7021c1/geojson?layers=0",
+   "label": "Settlements Generalised 20m — GeoJSON download",
+   "verdict": "download",
+   "reason": "a file of the data, not a source"
   }
  ]
 }
