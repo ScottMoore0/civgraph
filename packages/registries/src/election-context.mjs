@@ -1,7 +1,8 @@
 /**
  * The election-context registry (data/registries/election-context.json): the facts the Elections
  * app shows beside the results (Elections benchmark improvements, approved 29 Nov 2026): the blocks
- * members designate into, the governments formed and the official result volumes. (Candidates'
+ * members designate into, the governments formed, the official result volumes and the sections of
+ * books the site gives in full. (Candidates'
  * leaflets moved to the records, by contest, on 4 Dec 2026: data/elections/election-literature.json.) Pure.
  */
 
@@ -32,6 +33,8 @@ export function checkElectionContext(registry) {
   }
   const volumes = registry.resultVolumes.map((v) => v.election);
   for (const key of new Set(volumes)) if (volumes.filter((v) => v === key).length > 1) errors.push(`resultVolumes: election ${key} is given twice`);
+  const texts = registry.sourceTexts.flatMap((t) => [t.id, t.path]);
+  for (const name of new Set(texts)) if (texts.filter((t) => t === name).length > 1) errors.push(`sourceTexts: ${name} is given twice`);
   for (const d of registry.sittingMembers.departures) {
     const twice = registry.sittingMembers.departures.filter((x) => x.body === d.body && x.personId === d.personId && x.left === d.left).length > 1;
     if (twice) errors.push(`sittingMembers.departures: ${d.name} (${d.personId}) leaves ${d.body} twice on ${d.left}`);
@@ -53,6 +56,7 @@ export function browserElectionContext(registry) {
     designations: structuredClone(registry.designations),
     governments: structuredClone(registry.governments),
     resultVolumes: Object.fromEntries(registry.resultVolumes.map(({ election, title, publisher, url }) => [election, { title, publisher, url }])),
+    sourceTexts: registry.sourceTexts.map(({ id, path, title, pages, links }) => ({ id, path, title, pages, links: structuredClone(links) })),
   };
 }
 

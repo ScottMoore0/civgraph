@@ -15,6 +15,8 @@ import { appUrl, esc, fmtDate, fmtInt } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
 import { controlTable, downloadText } from '../lib/tables.js';
 import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
+import { sourceTextsHtml } from '../lib/links-out.js';
+import { sourceTextsFor } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { mountPartyStrength, partyStrengthFrame } from './party-strength.js';
 
 const BASE = '/elections/control/';
@@ -65,6 +67,7 @@ export async function render(root, route, ctx) {
       ${timelineTable(council, table)}
       ${partyStrengthFrame()}
       ${preds.map((p) => `<section class="el-ctl-pred"><h2>${esc(TEXT.predecessors)}: <a href="${BASE}?council=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h2><figure class="cg-chart el-ctl-figure">${controlChart(p, table.parties)}</figure></section>`).join('')}
+      ${sourceTextsHtml(sourceTextsFor({ bodySlug: council.body, from: first, to: last }))}
       ${notes}`;
     root.querySelector('#cc-csv')?.addEventListener('click', () => { downloadText(`civgraph-council-control-${council.id}.csv`, councilCsv(council, table.parties)); }, listen);
     root.querySelector('#cc-council')?.addEventListener('change', (e) => {

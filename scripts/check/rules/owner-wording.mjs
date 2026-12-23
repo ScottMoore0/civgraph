@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wordingList, wordingRefusals } from '@civgraph/core/owner-wording.mjs';
 import { parseStringFile } from '../../i18n/string-files.mjs';
+import { sourceTextHtml } from '../../lib/source-text-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const REGISTER = 'data/owner-wording.json';
@@ -44,6 +45,12 @@ function textAt(place) {
     let value = entries.get(String(id));
     for (const step of String(field).split('.')) value = value && typeof value === 'object' ? /** @type {Record<string, unknown>} */ (value)[step] : undefined;
     return typeof value === 'string' ? value : null;
+  }
+  if (kind === 'source-text') {
+    // source-text:<file of data/texts, without .md>:<the start of the note>: Civgraph's words in square brackets.
+    const [file, ...start] = rest;
+    const text = readFileSync(path.join(ROOT, 'data/texts', `${file}.md`), 'utf8');
+    return sourceTextHtml(text).notes.find((n) => n.startsWith(start.join(':'))) ?? null;
   }
   return null;
 }

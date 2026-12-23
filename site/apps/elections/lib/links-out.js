@@ -4,6 +4,7 @@
  * literature an archive holds (Irish Election Literature): a contest's items with the candidates each
  * is for, and an election's items about the election as a whole, read with the contest's or election's
  * citations (view=citations, field literature; w40-leaflets, 4 Dec 2026). Links only, never copies.
+ * And the sections of books the site itself gives in full (sourceTexts of the same registry, 23 Dec 2026).
  * Pure: unit test elections-app-improve.test.mjs.
  */
 import { esc, fmtDate } from './format.js';
@@ -15,6 +16,8 @@ export const LINKS_TEXT = Object.freeze({
   literatureHeading: 'Election literature',
   literatureLead: 'Links to Irish Election Literature (irishelectionliterature.com), which holds these items. Civgraph keeps no copy.',
   posted: 'posted',
+  sourceTexts: 'Read in full',
+  sourceTextPages: 'pages {pages}',
 });
 
 /**
@@ -42,4 +45,16 @@ export function literatureHtml(items) {
   };
   return `<h3>${esc(LINKS_TEXT.literatureHeading)}</h3><p class="el-muted">${esc(LINKS_TEXT.literatureLead)}</p>`
     + `<ul class="el-literature">${list.map(row).join('')}</ul>`;
+}
+
+/**
+ * The book sections the site gives in full that describe a body at this time, each linked, with its
+ * pages. '' for none.
+ * @param {ReadonlyArray<import('../../../pkg/registries/src/browser/election-context-facts.mjs').SourceText>} texts
+ * @returns {string}
+ */
+export function sourceTextsHtml(texts) {
+  if (!texts.length) return '';
+  return `<div data-source-texts><h3>${esc(LINKS_TEXT.sourceTexts)}</h3><ul class="cg-citations">`
+    + `${texts.map((t) => `<li><a href="${esc(t.path)}">${esc(t.title)}</a> <span class="el-muted">${esc(LINKS_TEXT.sourceTextPages.replace('{pages}', t.pages))}</span></li>`).join('')}</ul></div>`;
 }

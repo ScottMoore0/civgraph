@@ -55,6 +55,8 @@ const PAGES = [
   'site/pages/contact.html',
   'site/pages/report.html',
   'site/pages/submit.html',
+  'site/pages/ulster-year-book-1962.html',
+  'site/pages/ulster-year-book-1973.html',
   'site/pages/privacy.html',
   'site/pages/downloads.html',
   'site/pages/accessibility.html',
