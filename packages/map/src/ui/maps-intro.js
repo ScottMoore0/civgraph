@@ -4,6 +4,7 @@
  * close button hides it, and a reader who has closed it does not see it again on this browser.
  * Unit test maps-intro.test.mjs.
  */
+import { setHidden } from '../state-helpers.mjs';
 
 /** The browser's record that the reader closed it. */
 export const MAPS_INTRO_KEY = 'civgraph.mapsIntro.hidden';
@@ -21,9 +22,9 @@ export function setupMapsIntro(doc, storage, signal) {
   const intro = doc.getElementById('mapsIntro');
   if (!intro) return false;
   const read = () => { try { return storage?.getItem(MAPS_INTRO_KEY) === '1'; } catch { return false; } };
-  if (read()) { intro.hidden = true; return false; }
+  if (read()) { setHidden(intro, true); return false; }
   doc.getElementById('mapsIntroClose')?.addEventListener('click', () => {
-    intro.hidden = true;
+    setHidden(intro, true);
     try { storage?.setItem(MAPS_INTRO_KEY, '1'); } catch { /* a private window: closed for this visit only */ }
     doc.getElementById('searchInput')?.focus();
   }, signal ? { signal } : undefined);

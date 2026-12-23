@@ -98,5 +98,8 @@ test('a county electoral division whose 1901 area was not that of 1911 (Lucan) s
   await expect(page.locator('#featureInfoContent')).toContainText('1901 area');
   await expect(page.locator('#featureInfoContent')).toContainText('Not the same as this division: in 1901 it held Lucan, Clonsilla, Blanchardstown and Palmerstown');
   await expect(page.locator('#featureInfoContent')).not.toContainText(/Area_1901|Divisions_in_1901|\bchanged\b/);
+  // The county councillors map is left out (owner, 23 Dec 2026, item 1a); the number still shows here.
+  await expect(page.locator('#featureInfoContent')).toContainText('County councillors');
+  await expect(page.locator('#featureInfoContent')).toContainText('Electors per councillor');
   await shot(page, '1901-electors-ced-lucan-changed-desktop-light.png');
 });

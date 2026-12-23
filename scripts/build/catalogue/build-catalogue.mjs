@@ -1020,7 +1020,8 @@ const labelFieldsOf = (id) => {
 for (const s of seriesOut) {
   if (s.topics) continue;
   const row = texts.rows[s.id];
-  const members = [...s.members, ...(s.local || [])];
+  // A local map is a Member without the fields a row's own maps carry (a row name among them).
+  const members = /** @type {Member[]} */ ([...s.members, ...(s.local || [])]);
   // A row whose one list covers several maps keeps it whole, for the row itself.
   if (row?.sources && members.length > 1) { aboutDoc.rows[s.id] = row.sources; s.wholeSources = true; }
   const trail = [sectionLabelOfKind(s.kind), source.shelves.find((x) => x.id === s.shelf)?.name || '', s.fullName || s.name].join(' › ');
