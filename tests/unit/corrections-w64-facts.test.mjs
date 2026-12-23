@@ -1,0 +1,52 @@
+// The local papers of 1964 (owner approval of 23 Dec 2026, stream w64-facts): Enniskillen Borough of 20 May, two votes,
+// names and turnout; the Derrysteaton by-election of August. And the people split or joined on a second source.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import { applySourceCheckedFixes } from '../../scripts/build/election-manifest/corrections.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const text = (/** @type {string} */ f) => readFileSync(path.join(ROOT, f), 'utf8');
+const S = 'data/elections-source/data/elections/';
+
+test('Enniskillen Borough 1964: the votes and turnout both local papers give, the names as the Telegraph printed them kept', () => {
+  const fills = JSON.parse(text('data/elections/ni-local/forename-fills.json')).fills;
+  /** @type {Record<string, [string, string, string, Record<string, string>]>} */
+  const want = {
+    'east-ward': ['1061', '859', '4', { 'F. W. Hart': 'Frederick', 'J. H. Kerr': 'James' }],
+    'north-ward': ['1197', '659', '7', { 'J. Lunny': 'James' }],
+    'south-ward': ['692', '567', '3', { 'C. Patterson': 'Charles', 'T. Irvine': 'Thompson' }],
+  };
+  for (const [ward, [electorate, poll, spoiled, names]] of Object.entries(want)) {
+    const file = `${S}enniskillen-borough-council/1964-05-20/${ward}.json`;
+    const raw = applySourceCheckedFixes(path.join(ROOT, file), JSON.parse(text(file)));
+    const info = raw.Constituency.countInfo;
+    assert.deepEqual([info.Total_Electorate, info.Total_Poll, info.Spoiled], [electorate, poll, spoiled], ward);
+    for (const [name, first] of Object.entries(names)) assert.equal(fills[file][name].first, first, name);
+    assert.equal(fills[file]['C. Patterson']?.initialIs, undefined, 'Charles Patterson, not Irvine Charles');
+    if (ward !== 'east-ward') continue;
+    const row = (/** @type {string} */ n) => raw.Constituency.countGroup.find((/** @type {any} */ r) => r.candidateName === n);
+    assert.deepEqual([row('F. W. Hart').Candidate_First_Pref_Votes, row('F. W. Hart').Name_As_Printed], ['690.00', 'P. W. Hart (U.)']);
+    assert.equal(row('George Crawford').Candidate_First_Pref_Votes, '685.00');
+  }
+});
+
+test('the Derrysteaton by-election records what the notice prints: the member, no votes', () => {
+  const j = JSON.parse(text(`${S}lisnaskea-rural-district-council/1964-08-04/derrysteaton.json`));
+  const [row, ...others] = j.Constituency.countGroup;
+  assert.deepEqual([others.length, row.candidateName, row.Status, row.Candidate_First_Pref_Votes, row.Party_Name, row.unopposed], [0, 'Thomas Edward McPhillips', 'Elected', '', '', undefined]);
+});
+
+test('the people settled on a second source: one man split, four joined, and the unsettled pairs left alone', () => {
+  const { entities } = JSON.parse(text('data/elections/persons/person_registry.json'));
+  const by = new Map(entities.map((/** @type {any} */ e) => [e.personId, e]));
+  for (const [keep, drop] of [[3349, 108150], [102948, 104757], [69729, 100371], [102555, 105187]]) {
+    assert.ok(by.has(keep) && !by.has(drop), `${drop} answers with ${keep}`);
+    assert.ok(by.get(keep).mergedFrom.includes(drop));
+  }
+  const hunters = entities.filter((/** @type {any} */ e) => e.displayName === 'Andrew Hunter');
+  assert.deepEqual(hunters.map((/** @type {any} */ e) => e.firstYear).sort(), [2001, 2003]);
+  for (const id of [102713, 103003, 10518, 103859]) assert.ok(by.has(id), `${id} waits for a source or the owner`);
+});
