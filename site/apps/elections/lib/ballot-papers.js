@@ -140,8 +140,9 @@ export function ballotPapersHtml(stats, f, file) {
       source: sourceLine(sourceHtml(stats.source, f, [fill(T.page, { page: turnout.page })]), stats.licence, '', f),
     }, f));
   }
-  if (rejected && rejected.rows.length === 1) {
-    out.push(rejectedList({ .../** @type {ContestRejected} */ (rejected.rows[0]), of: rejected.of, page: rejected.page }, stats.source, stats.licence, also, f));
+  const only = rejected && rejected.rows.length === 1 ? rejected.rows[0] : undefined;
+  if (rejected && only) {
+    out.push(rejectedList({ ...only, of: rejected.of, page: rejected.page }, stats.source, stats.licence, also, f));
   } else if (rejected) {
     out.push(tableSection({
       id: 'rejected', heading: T.rejectedHeading, file: `${file}-rejected-ballot-papers`, notes: [],

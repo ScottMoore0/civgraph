@@ -86,7 +86,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     // the Elections app notes it on that contest (site/apps/elections/lib/limits.js).
     if (rawResult?.['losersNotPrinted'] === true) result['losersNotPrinted'] = true;
     // The contest's rejected ballot papers by reason and its postal and proxy votes, where held.
-    const ballotPapers = contestBallotPapers(BALLOT_PAPERS_BY_ELECTION.get(key), result.constituency);
+    const ballotPapers = contestBallotPapers(BALLOT_PAPERS_BY_ELECTION.get(key), result.constituency || constituency);
     if (ballotPapers) result['ballotPapers'] = ballotPapers;
     applyLifespanEvidence(entry, result);
     attachOfficialPersonIds(key, result, constituency);
