@@ -52,6 +52,18 @@ print(json.dumps([
   if (out) assert.deepEqual(out, [[], ['gap over 15 years'], ['across the border'], []]);
 });
 
+test('PJR-02b the same ward within six years is enough by itself; another ward, another council or seven years are not', (t) => {
+  const out = runPython(t, `${PRELUDE}
+def s(y, ward='south ward', council='X'):
+    return {**c(y, 'Down'), 'seat': ('newry-urban-district-council', council, ward)}
+r = p.Reader()
+def seat(key, ward):
+    return r.contest({'key': key, 'date': '1946-01-01'}, {'constituency': ward})['seat']
+print(json.dumps([why(s(1946), s(1952)), why(s(1946), s(1953)), why(s(1946), s(1949, 'west ward')), why(s(1946), s(1949, council='Y')),
+  seat('newry-urban-district-council__1946-09-18', 'South Ward') == seat('newry-urban-district-council-aldermen__1949-05-18', 'South  Ward')]))`);
+  if (out) assert.deepEqual(out, [[], ['one fact: area'], ['one fact: area'], ['one fact: area'], true]);
+});
+
 test('PJR-03 the two Patrick Reillys fail, and a councillor returned five times passes as a chain', (t) => {
   const out = runPython(t, `${PRELUDE}
 reilly = [c(1955, 'Cavan', 'fianna-fail', side='S'), c(1960, 'Cavan', 'fianna-fail', side='S'), c(1985, 'Fermanagh', 'sinn-fein')]

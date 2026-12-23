@@ -3,7 +3,9 @@
 Two candidacies are one person on the strength of the name AND two further facts: the same area (a county in
 common), the same party, or a shared outside id (an ElectionsIreland, IrelandElection or official register id,
 or the Wikidata item that holds it). A gap of more than 15 years between them, or a move across the border
-since 1922, goes to a person to check whatever else they share. Until this rule a Cavan councillor of 1955-60
+since 1922, goes to a person to check whatever else they share. The same ward or constituency of the same body
+within six years is enough by itself (owner, the same night: "Let the same ward within six years count as
+enough"): a councillor returned again in a round that prints no party. Until this rule a Cavan councillor of 1955-60
 was joined to a Fermanagh candidate of 1985 because both were Patrick Reilly.
 
 It is tested on the result, not on each script that joins: a person's candidacies must hang together through
@@ -32,6 +34,7 @@ import argparse, collections, csv, glob, json, os, re, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 MAX_GAP = 15
+SAME_SEAT_YEARS = 6
 BORDER_SINCE = 1922
 FACTS_NEEDED = 2
 FIELDS = ['person_id', 'name', 'reason', 'facts', 'gap', 'a', 'b']
@@ -116,7 +119,8 @@ def judge(a, b):
     facts = facts_of_link(a, b)
     gap = abs(a['year'] - b['year'])
     why = []
-    if len(facts) < FACTS_NEEDED:
+    same_seat = bool(a.get('seat')) and a['seat'] == b.get('seat') and gap <= SAME_SEAT_YEARS
+    if len(facts) < FACTS_NEEDED and not same_seat:
         why.append(f'one fact: {facts[0]}' if facts else 'name only')
     if gap > MAX_GAP:
         why.append(f'gap over {MAX_GAP} years')
@@ -181,7 +185,9 @@ class Reader:
         council = self.council_of(result.get('sourceFile')) if body == 'ireland-local' else ''
         area = self.places.of(body, constituency, council, str(result.get('localBody') or ''))
         return {'year': int(year) if year.isdigit() else 0, 'election': election, 'place': f'{election}|{constituency}',
-                'area': area, 'side': self.places.side(body, area)}
+                'area': area, 'side': self.places.side(body, area),
+                # A ward's aldermen and councillors sit for one ward. The council tells apart two wards of one name.
+                'seat': (re.sub(r'-aldermen$', '', body), str(result.get('localBody') or council), plain(constituency)) if constituency else None}
 
     def candidacy(self, contest, c):
         ids = set(c.get('officialPersonIds') or [])
