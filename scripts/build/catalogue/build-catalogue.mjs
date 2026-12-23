@@ -41,7 +41,7 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
 import { labelDashes } from './label-dashes.mjs';
-import { currentLabel, fullNames, rowYears } from './row-years.mjs';
+import { currentLabel, editionYears, fullNames, rowYears } from './row-years.mjs';
 import { withStatistics } from './statistics.mjs';
 import { settleCategory, settleDetails } from './map-details.mjs';
 import { mapSources } from '../../lib/map-sources.mjs';
@@ -509,10 +509,8 @@ for (const s of source.series) {
   const isUndated = (/** @type {string} */ id) => (Array.isArray(s.undated) ? s.undated.includes(id) : Boolean(s.undated));
   for (const r of recs) if (isUndated(r.id)) { r.date = ''; /** @type {MapOut} */ (out.maps[r.id]).date = ''; }
   if (s.arrangement === 'editions') recs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  // A series spans the years of its editions, not of their versions (the NI part of the 1885
-  // Westminster map is no edition of its own).
-  // filter(Boolean) dropped the nulls
-  const mapYears = recs.filter((r) => !s.variantOf?.[r.id]).map((r) => yearOfDate(r.date));
+  // A series spans the years of its editions, and of a version newer than its map (row-years.mjs).
+  const mapYears = editionYears(recs.map((r) => ({ id: r.id, year: yearOfDate(r.date) })), s.variantOf);
   // The last year of a map of a span of years is in the row's span too. filter(Boolean) dropped the nulls.
   const moreYears = /** @type {number[]} */ (recs.map((r) => yearOfDate(r.dateEnd)).filter(Boolean));
   // A map of a span of years is in every year of it, so the year filter finds it in any of them.

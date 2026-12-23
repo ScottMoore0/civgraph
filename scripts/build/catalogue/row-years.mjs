@@ -36,6 +36,27 @@ export function rowYears({ maps, more = [], todo = [], range, current = false })
 }
 
 /**
+ * The years of a row's maps that count towards its span: every map that is no version of another
+ * (a series spans the years of its editions, not of their versions: the NI part of the 1885
+ * Westminster map, a large-scale or ungeneralised drawing), and a version newer than the map it
+ * is a version of, which is a later edition kept beside the old one (the April 2026 bus stops
+ * beside January 2018; owner's catalogue fault list, 23 Dec 2026). A version of the same year, or
+ * whose parent has no date, is left out.
+ * @param {Array<{ id: string, year: number | null }>} maps  the row's maps and their years
+ * @param {Record<string, string>} [variantOf]  version id -> the map it is a version of
+ * @returns {Array<number | null>}
+ */
+export function editionYears(maps, variantOf = {}) {
+  const yearOf = new Map(maps.map((m) => [m.id, m.year]));
+  return maps.filter((m) => {
+    const parent = variantOf[m.id];
+    if (!parent) return true;
+    const own = m.year, of = yearOf.get(parent);
+    return Boolean(own && of && own > of);
+  }).map((m) => m.year);
+}
+
+/**
  * A label of a map still in force: "2019" reads "2019 (current)".
  * @param {string} label
  * @param {boolean} current
