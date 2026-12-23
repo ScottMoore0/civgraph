@@ -1235,6 +1235,487 @@
                             },
                             "statisticsOnly": {
                               "type": "boolean"
+                            },
+                            "ballotPaperStatistics": {
+                              "type": "object",
+                              "properties": {
+                                "source": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "publisher": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "archiveUrl": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "date": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "page": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "searchExtract": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "title",
+                                    "publisher",
+                                    "url",
+                                    "archiveUrl",
+                                    "date",
+                                    "page",
+                                    "searchExtract"
+                                  ]
+                                },
+                                "alsoIn": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "publisher": {
+                                        "type": "string"
+                                      },
+                                      "url": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "archiveUrl": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "date": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "page": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "searchExtract": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "title",
+                                      "publisher",
+                                      "url",
+                                      "archiveUrl",
+                                      "date",
+                                      "page",
+                                      "searchExtract"
+                                    ]
+                                  }
+                                },
+                                "electorateNote": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "licence": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "url"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "rejected": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "page": {
+                                          "type": "string"
+                                        },
+                                        "of": {
+                                          "enum": [
+                                            "candidate",
+                                            "question"
+                                          ]
+                                        },
+                                        "rows": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "officialMark": {
+                                                "type": "number"
+                                              },
+                                              "moreThanOne": {
+                                                "type": "number"
+                                              },
+                                              "identifiable": {
+                                                "type": "number"
+                                              },
+                                              "uncertain": {
+                                                "type": "number"
+                                              },
+                                              "total": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "officialMark",
+                                              "moreThanOne",
+                                              "identifiable",
+                                              "uncertain",
+                                              "total"
+                                            ]
+                                          }
+                                        },
+                                        "total": {
+                                          "type": "object",
+                                          "properties": {
+                                            "officialMark": {
+                                              "type": "number"
+                                            },
+                                            "moreThanOne": {
+                                              "type": "number"
+                                            },
+                                            "identifiable": {
+                                              "type": "number"
+                                            },
+                                            "uncertain": {
+                                              "type": "number"
+                                            },
+                                            "total": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "officialMark",
+                                            "moreThanOne",
+                                            "identifiable",
+                                            "uncertain",
+                                            "total"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "page",
+                                        "of",
+                                        "rows",
+                                        "total"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "postal": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "page": {
+                                          "type": "string"
+                                        },
+                                        "pageOfPdf": {
+                                          "type": "boolean"
+                                        },
+                                        "regulation": {
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        },
+                                        "columns": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "proxies": {
+                                          "type": "boolean"
+                                        },
+                                        "proxyPage": {
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
+                                        },
+                                        "rows": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "issued": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "replacements": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "returnedTooLateToReplace": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "receivedInTime": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "receivedLate": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "undelivered": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "notReceived": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "counted": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "envelopesRejected": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              },
+                                              "proxies": {
+                                                "type": [
+                                                  "number",
+                                                  "null"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ]
+                                          }
+                                        },
+                                        "total": {
+                                          "type": "object",
+                                          "properties": {
+                                            "issued": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "replacements": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "returnedTooLateToReplace": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "receivedInTime": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "receivedLate": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "undelivered": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "notReceived": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "counted": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "envelopesRejected": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            },
+                                            "proxies": {
+                                              "type": [
+                                                "number",
+                                                "null"
+                                              ]
+                                            }
+                                          },
+                                          "required": []
+                                        }
+                                      },
+                                      "required": [
+                                        "page",
+                                        "pageOfPdf",
+                                        "regulation",
+                                        "columns",
+                                        "proxies",
+                                        "proxyPage",
+                                        "rows",
+                                        "total"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "turnout": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "page": {
+                                          "type": "string"
+                                        },
+                                        "rows": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "electorate": {
+                                                "type": "number"
+                                              },
+                                              "votesCast": {
+                                                "type": "number"
+                                              },
+                                              "turnoutPct": {
+                                                "type": "number"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "electorate",
+                                              "votesCast",
+                                              "turnoutPct"
+                                            ]
+                                          }
+                                        },
+                                        "total": {
+                                          "type": "object",
+                                          "properties": {
+                                            "electorate": {
+                                              "type": "number"
+                                            },
+                                            "votesCast": {
+                                              "type": "number"
+                                            },
+                                            "turnoutPct": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "electorate",
+                                            "votesCast",
+                                            "turnoutPct"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "page",
+                                        "rows",
+                                        "total"
+                                      ]
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "source",
+                                "alsoIn",
+                                "electorateNote",
+                                "licence",
+                                "rejected",
+                                "postal",
+                                "turnout"
+                              ]
                             }
                           },
                           "required": [
@@ -3299,7 +3780,7 @@
                       "properties": {
                         "constituency": {
                           "type": "object",
-                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
+                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for."
                         },
                         "feature": {
                           "type": [
@@ -3335,7 +3816,7 @@
                       "properties": {
                         "constituency": {
                           "type": "object",
-                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
+                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for."
                         },
                         "feature": {
                           "type": [
@@ -3371,7 +3852,7 @@
                       "properties": {
                         "constituency": {
                           "type": "object",
-                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026."
+                          "description": "The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for."
                         },
                         "feature": {
                           "type": [
