@@ -17,6 +17,7 @@
  *   /elections/data/[?key=]                  the open data: downloads (CC BY 4.0) and the API (owner O-A)
  *   /elections/lookup/[?q=|?place=]          a place's constituencies and winners over time (owner O-B)
  *   /elections/records/                      closest results and records (benchmark improvement 10)
+ *   /elections/voters-religion/              religion of borough voters, 1832-84 (owner, 23 Dec 2026)
  *   /elections/area/<contest-slug>/[?body=]  every contest held under one name
  *   /elections/person/<person-slug>/         a person's candidacies across bodies
  *   /elections/polls/                        polls and projections        } not public (owner, 29 Nov
@@ -27,7 +28,7 @@ import { currentElectionKey } from './election-date-renames.mjs';
 import { retiredRoundTarget } from './election-slug-aliases.js';
 
 export const BASES = ['/elections', '/apps/elections'];
-export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup', 'records', 'polls'];
+export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup', 'records', 'voters-religion', 'polls'];
 /** The query parameters that name an election: the tools' e, vs, a and b, the data page's key. */
 const ELECTION_PARAMS = ['e', 'vs', 'a', 'b', 'key'];
 
@@ -99,6 +100,7 @@ export const TOOL_TITLES = Object.freeze({
   data: 'Data and API',
   lookup: 'Look up a place',
   records: 'Closest results and records',
+  'voters-religion': 'Religion of borough voters, 1832–84',
   polls: 'Polls and projections',
 });
 

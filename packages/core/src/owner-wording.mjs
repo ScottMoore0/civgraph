@@ -11,6 +11,7 @@
  *   i18n:<key>                       a keyed line of data/i18n/strings/*.txt (its English)
  *   data-entry:<id>:<field>          a field of a statistic (data/database/data-entries/*.json),
  *                                    a dotted path for a nested one (cellText.Join.same)
+ *   electorate-note:<id>:<field>     a field of a note in data/elections/electorate-notes.json
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  */

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "about": "The religion of the electors of Irish parliamentary boroughs, 1832-84, as K. T. Hoppen prints it (owner approval of 23 Dec 2026, item 4; stream w64-elections). Percentages only: nobody is named. approx marks a figure he prints with 'c.' (about). population is the Protestant share of the borough's people at the nearest census, which he gives from 1861 only. area is the constituency's slug on the site. Read by site/apps/elections/lib/voters-religion.js; test elections-app-voters-religion.test.mjs.",
+  "source": {
+    "author": "K. Theodore Hoppen",
+    "title": "Elections, Politics, and Society in Ireland 1832–1885",
+    "publisher": "Oxford: Clarendon Press",
+    "year": 1984
+  },
+  "boroughs": [
+    {
+      "borough": "Clonmel",
+      "area": "clonmel",
+      "year": 1832,
+      "protestant": 35.4,
+      "page": "37"
+    },
+    {
+      "borough": "Kilkenny",
+      "area": "kilkenny-city",
+      "year": 1832,
+      "protestant": 12.5,
+      "page": "37"
+    },
+    {
+      "borough": "Portarlington",
+      "area": "portarlington",
+      "year": 1835,
+      "protestant": 60.9,
+      "page": "37"
+    },
+    {
+      "borough": "Athlone",
+      "area": "athlone",
+      "year": 1835,
+      "protestant": 40.2,
+      "page": "37"
+    },
+    {
+      "borough": "Tralee",
+      "area": "tralee",
+      "year": 1835,
+      "protestant": 35.3,
+      "page": "37"
+    },
+    {
+      "borough": "Dublin",
+      "area": "dublin-city",
+      "year": 1842,
+      "protestant": 53,
+      "approx": true,
+      "page": "37"
+    },
+    {
+      "borough": "Kinsale",
+      "area": "kinsale",
+      "year": 1847,
+      "protestant": 50,
+      "approx": true,
+      "page": "37"
+    },
+    {
+      "borough": "Athlone",
+      "area": "athlone",
+      "year": 1852,
+      "protestant": 36.5,
+      "page": "37"
+    },
+    {
+      "borough": "Limerick",
+      "area": "limerick-city",
+      "year": 1852,
+      "protestant": 28.5,
+      "page": "37"
+    },
+    {
+      "borough": "New Ross",
+      "area": "new-ross",
+      "year": 1852,
+      "protestant": 30.7,
+      "page": "37"
+    },
+    {
+      "borough": "Sligo",
+      "area": "sligo",
+      "year": 1852,
+      "protestant": 48.8,
+      "page": "290"
+    },
+    {
+      "borough": "Waterford",
+      "area": "waterford-city",
+      "year": 1852,
+      "protestant": 43.7,
+      "page": "37"
+    },
+    {
+      "borough": "Youghal",
+      "area": "youghal",
+      "year": 1852,
+      "protestant": 34.9,
+      "page": "37"
+    },
+    {
+      "borough": "Dundalk",
+      "area": "dundalk",
+      "year": 1859,
+      "protestant": 35.5,
+      "population": 17.5,
+      "page": "37"
+    },
+    {
+      "borough": "Sligo",
+      "area": "sligo",
+      "year": 1859,
+      "protestant": 52.6,
+      "population": 21.7,
+      "page": "37"
+    },
+    {
+      "borough": "Bandon",
+      "area": "bandon",
+      "year": 1863,
+      "protestant": 70.0,
+      "population": 30.3,
+      "page": "37"
+    },
+    {
+      "borough": "Kinsale",
+      "area": "kinsale",
+      "year": 1863,
+      "protestant": 45.3,
+      "population": 17.7,
+      "page": "37"
+    },
+    {
+      "borough": "Sligo",
+      "area": "sligo",
+      "year": 1868,
+      "protestant": 50.2,
+      "page": "290"
+    },
+    {
+      "borough": "Limerick",
+      "area": "limerick-city",
+      "year": 1869,
+      "protestant": 33,
+      "approx": true,
+      "population": 10.1,
+      "page": "37"
+    },
+    {
+      "borough": "Cork",
+      "area": "cork-city",
+      "year": 1884,
+      "protestant": 30,
+      "approx": true,
+      "population": 13.8,
+      "page": "37"
+    }
+  ],
+  "denominations": [
+    {
+      "borough": "Londonderry",
+      "area": "londonderry-city",
+      "year": 1868,
+      "page": "268–9",
+      "shares": {
+        "catholic": 40.4,
+        "presbyterian": 37.2,
+        "episcopalian": 22.4
+      }
+    },
+    {
+      "borough": "Belfast",
+      "area": "belfast",
+      "year": 1868,
+      "page": "318",
+      "shares": {
+        "catholic": 17.4
+      }
+    }
+  ]
+}
