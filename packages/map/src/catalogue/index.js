@@ -31,7 +31,7 @@ import { catalogueLoadFailureText } from '../app/load-failure-text.mjs';
 import { compositeChildIds } from '../map-relations.mjs';
 import { icon, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, FLAT_SECTIONS, STATISTICS_ICONS, categoryShelfId, shelfLook } from './icons.js';
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
-import { esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
+import { plural, esc, yearOf, mapDate, shortProvider, inkOn, span } from './util.js';
 import { accessedOn, citations } from '../../../core/src/citation-styles.mjs';
 import { compactRowCreditLine, creditLine, derivedFromLines, rowCreditLine } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
@@ -708,8 +708,11 @@ export class CatalogueNext {
     if (!this.query) return '';
     const n = this.tabCounts();
     const others = /** @type {Array<[string, string, number]>} */ ([.../** @type {Array<[string, string, string]>} */ (SECTIONS).map(([id, , label]) => [id, label.toLowerCase(), n[id]]), ['elections', 'elections', n['elections']]]).filter(([id, , k]) => id !== this.openSection && k);
-    if (!others.length) return '';
-    return ` ${others.map(([id, label, k]) => `<button type="button" class="cn-link" data-cn-tab="${id}">${siteNumber(k)} in ${label}</button>`).join(', ')} match it.`;
+    const link = (/** @type {string} */ id, /** @type {string} */ text) => `<button type="button" class="cn-link" data-cn-tab="${id}">${text}</button>`;
+    const found = others.length ? ` ${others.map(([id, label, k]) => link(id, `${siteNumber(k)} in ${label}`)).join(', ')} match it.` : '';
+    // A category with no maps counts for no maps on its tab, so it is named apart (owner, 23 Dec 2026).
+    const bare = /** @type {Array<[string, string, string]>} */ (SECTIONS).map(([id, kind, label]) => /** @type {[string, string, number]} */ ([id, label.toLowerCase(), this.data.series.filter((s) => s.kind === kind && this.searchHits?.has(s.id) && this.withoutMaps(s)).length])).filter(([id, , k]) => id !== this.openSection && k);
+    return `${found}${bare.length ? ` ${bare.map(([id, label, k]) => link(id, `${plural(k, 'category', 'categories')} in ${label}`)).join(', ')} found with no maps yet.` : ''}`;
   }
 
   /* ================================================================ data helpers (used by the views) */

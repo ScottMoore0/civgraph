@@ -708,6 +708,11 @@ test('W63b a search finds a category with no maps and says it has none; a link o
   await expect(row(page, id)).toBeVisible();
   await expect(row(page, id).locator('.cn-badge--todo')).toHaveText('To be added');
   await expect(pane(page).locator('.cn-summary--count')).toContainText('1 category found with no maps yet.');
+  // From another section, which has nothing for it, the way across.
+  await pane(page).locator('[data-cn-tab="places"]').click();
+  await expect(pane(page).locator('.cn-empty')).toContainText('1 category in boundaries found with no maps yet.');
+  await pane(page).locator('.cn-empty [data-cn-tab="boundaries"]').click();
+  await expect(row(page, id)).toBeVisible();
   await page.locator('#searchInput').fill('');
   await expect(row(page, id)).toHaveCount(0);
   // Its address, and one of its maps' (from Browse): the row, with the maps to come; the others stay out.
