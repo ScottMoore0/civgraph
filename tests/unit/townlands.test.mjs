@@ -1,0 +1,73 @@
+// The Townlands page (site/pages/townlands.html) and the statistics of the printed townland and parish tables
+// (data/database/data-entries/history-townlands.json). The fixture is three townlands of Kildare: Ardree, whose books of
+// 1851 and 1891 cover part of its ground or stand under a total that does not add up, and the two Abbeylands.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { parseCsv } from '@civgraph/core/csv.mjs';
+import { REPO_ROOT } from '@civgraph/config/node';
+import {
+  TABLES, YEARS, censusLines, change, findTownlands, landLines, readState, readTownlandKey, sourcePages, stateSearch, townlandKey,
+} from '../../site/assets/pages/js/townlands-model.js';
+
+const read = (file) => readFileSync(path.join(REPO_ROOT, file), 'utf8');
+const [people, houses, land, about] = TABLES.map((table) => parseCsv(read(`tests/fixtures/townlands/kildare-${table}.csv`)).rows);
+const of = (rows, id) => rows.find((row) => row.Id === id);
+const entries = JSON.parse(read('data/database/data-entries/history-townlands.json')).dataEntries;
+
+test('a townland has one key, and the address keeps it', () => {
+  assert.equal(townlandKey('kildare', '5201'), 'tl-kildare-5201');
+  assert.deepEqual(readTownlandKey('tl-kildare-5201'), { county: 'kildare', id: '5201' });
+  for (const bad of ['tl-kildare', 'tl-Kildare-1', 'pc-BT9', 'tl-kildare-5201.0', null]) assert.equal(readTownlandKey(bad), null);
+  assert.deepEqual(readState('?t=tl-kildare-5201'), { county: 'kildare', id: '5201', q: '' });
+  assert.deepEqual(readState('?county=Kildare&q=abb'), { county: 'kildare', id: '', q: 'abb' });
+  assert.deepEqual(readState('?county=../x'), { county: '', id: '', q: '' });
+  for (const state of [{ county: 'kildare', id: '5201', q: '' }, { county: 'kildare', id: '', q: 'abb' }, { county: '', id: '', q: '' }]) assert.deepEqual(readState(stateSearch(state)), state);
+});
+
+test('a name is found from its first letters, then from any of them', () => {
+  assert.deepEqual(findTownlands(people, 'abbey').map((row) => row.Parish), ['Castledermot', 'Clane']);
+  assert.deepEqual(findTownlands(people, 'dree').map((row) => row.Geography), ['Ardree']);
+  assert.equal(findTownlands(people, '').length, 3);
+  assert.deepEqual(findTownlands(people, 'zz'), []);
+});
+
+test('figures no check confirms are marked, and no change is drawn from them', () => {
+  const lines = censusLines(of(people, '5201'), of(houses, '5201'), of(about, '5201'));
+  assert.deepEqual(lines.map((l) => l.year), YEARS);
+  assert.deepEqual(lines.filter((l) => l.persons.unclear).map((l) => l.year), [1841, 1851, 1861, 1871]);
+  assert.equal(lines.at(-1).persons.value, 173);
+  assert.equal(lines.at(-1).males.value + lines.at(-1).females.value, 173);
+  assert.equal(lines[2].males.value, null, 'no sexes were printed by townland for 1861');
+  assert.equal(change(of(people, '5201'), 1841, 1851), null);
+  assert.equal(change(of(people, '31345'), 1841, 1851), 5.6);
+  const area = landLines(of(land, '5201'));
+  assert.ok(area.find((l) => l.year === 1851).acres.unclear, 'the book of 1851 has 477 of its 800 acres');
+  assert.equal(area.find((l) => l.year === 1851).perAcre, null);
+  assert.ok(!area.find((l) => l.year === 1901).acres.unclear);
+});
+
+test('every figure has the page of its book', () => {
+  const county = { name: 'Kildare', map: 'kildare-townlands', books: { 1851: { title: 'Census of Ireland 1851, County Kildare', url: 'https://example.org/a.pdf' } } };
+  const pages = sourcePages(of(about, '5201'), county);
+  assert.deepEqual(pages.map((p) => p.book), ['1851', '1891', '1901', '1911']);
+  assert.deepEqual(pages[0].pages, [{ page: '13', url: 'https://example.org/a.pdf#page=13' }]);
+  assert.equal(pages[2].pages[0].url, '', 'a book with no copy online has no link');
+});
+
+test('the statistics: 32 counties each, one table a county, and columns the tables have', () => {
+  const townlands = entries.filter((e) => e.areaType === 'Townland');
+  const parishes = entries.filter((e) => e.areaType === 'Civil parish');
+  assert.equal(townlands.length, 19);
+  assert.equal(parishes.length, 12);
+  const header = Object.fromEntries(TABLES.map((table) => [table, Object.keys(parseCsv(read(`tests/fixtures/townlands/kildare-${table}.csv`)).rows[0])]));
+  for (const entry of townlands) {
+    assert.equal(entry.parts.length, 32, entry.id);
+    assert.equal(new Set(entry.parts.map((p) => p.csv)).size, 32, entry.id);
+    for (const part of entry.parts) assert.equal(part.joinKey, /antrim|armagh|down|fermanagh|londonderry|tyrone/.test(part.geography) ? 'TOWNLAND_ID' : 'OBJECTID', part.geography);
+    const table = /-(people|houses|land)\.csv$/.exec(entry.csv)[1];
+    for (const column of [entry.valueColumn, ...entry.tableColumns]) assert.ok(header[table].includes(column), `${entry.id}: no column ${column}`);
+    assert.match(entry.noFigureNote, /could not confirm/, entry.id);
+  }
+});

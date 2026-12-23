@@ -190,6 +190,13 @@ createServer(async (req, res) => {
     // Label-point files (packages/maps-pipeline/src/tiles/label-points.mjs) are built into the
     // local map mirror before they are uploaded: a local copy answers first, so the map can be
     // looked at here with them before the data origin has them.
+    // So are the statistics' tables of data/census/derived/ (gitignored, staged for the data origin).
+    if (method === 'GET' && p.startsWith('/_r/data/census/derived/')) {
+      const table = path.join(ROOT, p.slice(4));
+      if (path.resolve(table).startsWith(path.join(ROOT, 'data', 'census', 'derived')) && existsSync(table)) {
+        return send(res, 200, readFileSync(table, 'utf8'), table.endsWith('.json') ? TYPES['.json'] : 'text/csv');
+      }
+    }
     if (method === 'GET' && p.startsWith('/_r/data/maps/labels/')) {
       const mirrored = path.join(ROOT, p.slice(4));
       if (path.resolve(mirrored).startsWith(path.join(ROOT, 'data', 'maps', 'labels')) && existsSync(mirrored)) {
