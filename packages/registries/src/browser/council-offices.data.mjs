@@ -13,9 +13,9 @@ export default {
    "id": "chair-armagh",
    "name": "Chairman of Armagh District Council",
    "kind": "council-chair",
-   "records": 4,
+   "records": 6,
    "first": 1981,
-   "last": 1995
+   "last": 1998
   },
   {
    "id": "deputy-mayor-armagh",
@@ -79,7 +79,7 @@ export default {
    "id": "chair-cookstown",
    "name": "Chairman of Cookstown District Council",
    "kind": "council-chair",
-   "records": 4,
+   "records": 6,
    "first": 1985,
    "last": 2007
   },
@@ -129,7 +129,7 @@ export default {
    "id": "chair-down",
    "name": "Chairman of Down District Council",
    "kind": "council-chair",
-   "records": 6,
+   "records": 8,
    "first": 1974,
    "last": 2007
   },
@@ -213,9 +213,9 @@ export default {
    "id": "chair-dungannon",
    "name": "Chairman of Dungannon District Council",
    "kind": "council-chair",
-   "records": 1,
+   "records": 3,
    "first": 1991,
-   "last": 1991
+   "last": 1998
   },
   {
    "id": "deputy-mayor-dungannon",
@@ -279,7 +279,7 @@ export default {
    "id": "chair-fermanagh",
    "name": "Chairman of Fermanagh District Council",
    "kind": "council-chair",
-   "records": 6,
+   "records": 7,
    "first": 1975,
    "last": 2007
   },
@@ -337,7 +337,7 @@ export default {
    "id": "chair-magherafelt",
    "name": "Chairman of Magherafelt District Council",
    "kind": "council-chair",
-   "records": 5,
+   "records": 6,
    "first": 1977,
    "last": 2007
   },
@@ -387,7 +387,7 @@ export default {
    "id": "chair-newry-and-mourne",
    "name": "Chairman of Newry and Mourne District Council",
    "kind": "council-chair",
-   "records": 5,
+   "records": 6,
    "first": 1982,
    "last": 2004
   },
@@ -485,7 +485,7 @@ export default {
    "id": "chair-omagh",
    "name": "Chairman of Omagh District Council",
    "kind": "council-chair",
-   "records": 4,
+   "records": 5,
    "first": 1997,
    "last": 2007
   },
@@ -551,7 +551,7 @@ export default {
    "id": "chair-strabane",
    "name": "Chairman of Strabane District Council",
    "kind": "council-chair",
-   "records": 5,
+   "records": 7,
    "first": 1988,
    "last": 2007
   },
@@ -704,6 +704,14 @@ export default {
    "last": 2007
   },
   {
+   "id": "chair-antrim",
+   "name": "Chairman of Antrim Borough Council",
+   "kind": "council-chair",
+   "records": 1,
+   "first": 1998,
+   "last": 1998
+  },
+  {
    "id": "deputy-mayor-antrim",
    "name": "Deputy Mayor of Antrim",
    "kind": "deputy-mayor",
@@ -757,7 +765,7 @@ export default {
    "id": "mayor-castlereagh",
    "name": "Mayor of Castlereagh",
    "kind": "mayor",
-   "records": 7,
+   "records": 9,
    "first": 1986,
    "last": 2007
   },
@@ -855,7 +863,7 @@ export default {
    "id": "mayor-craigavon",
    "name": "Mayor of Craigavon",
    "kind": "mayor",
-   "records": 6,
+   "records": 7,
    "first": 1981,
    "last": 2007
   },
@@ -921,7 +929,7 @@ export default {
    "id": "mayor-derry",
    "name": "Mayor of Derry",
    "kind": "mayor",
-   "records": 9,
+   "records": 10,
    "first": 1974,
    "last": 2007
   },
@@ -995,7 +1003,7 @@ export default {
    "id": "mayor-lisburn",
    "name": "Mayor of Lisburn",
    "kind": "mayor",
-   "records": 6,
+   "records": 8,
    "first": 1987,
    "last": 2007
   },
@@ -1071,7 +1079,7 @@ export default {
    "id": "mayor-ards",
    "name": "Mayor of Ards",
    "kind": "mayor",
-   "records": 4,
+   "records": 6,
    "first": 1987,
    "last": 2007
   },
@@ -1137,7 +1145,7 @@ export default {
    "id": "mayor-ballymena",
    "name": "Mayor of Ballymena",
    "kind": "mayor",
-   "records": 5,
+   "records": 6,
    "first": 1993,
    "last": 2007
   },
@@ -1219,7 +1227,7 @@ export default {
    "id": "mayor-ballymoney",
    "name": "Mayor of Ballymoney",
    "kind": "mayor",
-   "records": 3,
+   "records": 4,
    "first": 1993,
    "last": 2007
   },
@@ -1255,7 +1263,7 @@ export default {
    "id": "mayor-carrickfergus",
    "name": "Mayor of Carrickfergus",
    "kind": "mayor",
-   "records": 6,
+   "records": 7,
    "first": 1981,
    "last": 2007
   },
@@ -1361,7 +1369,7 @@ export default {
    "id": "mayor-coleraine",
    "name": "Mayor of Coleraine",
    "kind": "mayor",
-   "records": 4,
+   "records": 5,
    "first": 1977,
    "last": 2007
   },
@@ -1427,7 +1435,7 @@ export default {
    "id": "mayor-larne",
    "name": "Mayor of Larne",
    "kind": "mayor",
-   "records": 5,
+   "records": 6,
    "first": 1977,
    "last": 2007
   },
@@ -1493,7 +1501,7 @@ export default {
    "id": "mayor-limavady",
    "name": "Mayor of Limavady",
    "kind": "mayor",
-   "records": 4,
+   "records": 6,
    "first": 1993,
    "last": 2007
   },
@@ -1561,7 +1569,7 @@ export default {
    "id": "mayor-newtownabbey",
    "name": "Mayor of Newtownabbey",
    "kind": "mayor",
-   "records": 4,
+   "records": 5,
    "first": 1983,
    "last": 2007
   },
@@ -1635,7 +1643,7 @@ export default {
    "id": "mayor-north-down",
    "name": "Mayor of North Down",
    "kind": "mayor",
-   "records": 4,
+   "records": 6,
    "first": 1979,
    "last": 2007
   },
@@ -1711,8 +1719,8 @@ export default {
    "id": "chair-banbridge",
    "name": "Chairman of Banbridge District Council",
    "kind": "council-chair",
-   "records": 3,
-   "first": 2002,
+   "records": 5,
+   "first": 1997,
    "last": 2007
   },
   {
@@ -1777,8 +1785,8 @@ export default {
    "id": "chair-moyle",
    "name": "Chairman of Moyle District Council",
    "kind": "council-chair",
-   "records": 3,
-   "first": 2002,
+   "records": 5,
+   "first": 1997,
    "last": 2007
   },
   {
