@@ -296481,17 +296481,45 @@
           "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
           "url": "https://www.ark.ac.uk/elections/flg77.htm",
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Local Government Election Results 1977, Lisburn Area B (declaration sheet: W. G. Bleakes \"O. Un.\")",
+          "publisher": "Electoral Office for Northern Ireland (via the Internet Archive)",
+          "url": "https://web.archive.org/web/20170401112642id_/http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "News Letter, 5 May 1977, p. 6: nominations, \"William George Bleakes (Off. Un.)\"",
+          "publisher": "Belfast News-Letter (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BNL19770505.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast Telegraph, 5 May 1977, p. 7: nominations, \"William George Bleakes (Off. U)\"",
+          "publisher": "Belfast Telegraph (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770505.1.7",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
+        },
+        {
+          "title": "Belfast Telegraph, 20 May 1977, p. 13: first count, \"W. G. Bleakes (Off U) 606\"",
+          "publisher": "Belfast Telegraph (Irish Newspaper Archives, search extract)",
+          "url": "https://irishnewsarchive.com/?a=d&d=BTG19770520.1.13",
+          "kind": "newspaper",
+          "accessed": "2026-12-23"
         }
       ],
-      "reason": "William Bleakes and John Curry were United Ulster Unionist Party candidates, not UUP: ARK labels them UUUP. Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats (2 in Lisburn), which Civgraph had counted as UUP; with these labels every council's UUP and UUUP seats agree with the book.",
+      "reason": "John Curry was a United Ulster Unionist Party candidate, not UUP: ARK labels him UUUP. William Bleakes was an Official Unionist: the Electoral Office's declaration sheet, the News Letter and the Belfast Telegraph all say so. ARK has him as UUUP, and Elliott and Flackes's 1977 table (p. 545) gives the UUUP 12 seats, 2 of them in Lisburn; without him it has 11, 1 in Lisburn, and the UUP has 177 where the book has 176.",
       "category": "party-labels",
       "operations": [
         {
           "op": "candidate",
           "name": "William Bleakes",
           "set": {
-            "Party_Name": "UUUP",
-            "Party_As_Printed": "UUUP/UUUC"
+            "Party_Name": "UUP",
+            "Party_As_Printed": "O. Un."
           }
         },
         {
@@ -296502,6 +296530,9 @@
             "Party_As_Printed": "UUUP/UUUC"
           }
         }
+      ],
+      "alsoBatches": [
+        "w64-facts-2026-12-23"
       ]
     },
     {

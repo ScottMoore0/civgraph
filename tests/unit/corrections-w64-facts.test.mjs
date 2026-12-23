@@ -64,3 +64,8 @@ const candidate = (file, name) => {
 test('Elizabeth Seawright stood in 1993 as the sheet prints (owner approval of 23 Dec 2026)', () => {
   assert.deepEqual([...candidate('local-government/1993-05-19/court.json', 'Elizabeth Seawright')], ['Protestant Unionist | Protestant Unionist']);
 });
+
+test('William Bleakes stood in 1977 as an Official Unionist, John Curry for the UUUP (owner approval of 23 Dec 2026)', () => {
+  assert.deepEqual([...candidate('local-government/1977-05-18/lisburn-area-b.json', 'William Bleakes')], ['UUP | O. Un.']);
+  assert.equal([...candidate('local-government/1977-05-18/lisburn-area-b.json', 'John Curry')][0]?.split(' | ')[0], 'UUUP');
+});
