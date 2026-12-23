@@ -8910,109 +8910,6 @@
       "detailUrl": "/render/metadata/layer-details-test2/catholic-dublin-parishes-vector.json"
     },
     {
-      "id": "catholic-fermanagh-parishes-vector",
-      "sourceMapId": "catholic-fermanagh-parishes",
-      "name": "Catholic Parishes (Fermanagh)",
-      "category": "Built Environment",
-      "group": "Built Environment",
-      "provider": [
-        "Land & Property Services (OSNI)",
-        "Northern Ireland Place-Name Project"
-      ],
-      "date": null,
-      "dateAdded": null,
-      "dateEffective": null,
-      "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/Catholic_Parishes_Fermanagh_2026-12-23.fgb with GDAL MVT output.",
-      "sourceType": "pmtiles",
-      "geometryType": "polygon",
-      "renderer": "maplibre",
-      "status": "converted",
-      "bounds": [
-        [
-          54.1133133,
-          -8.1577429
-        ],
-        [
-          54.6105334,
-          -7.1414225
-        ]
-      ],
-      "minzoom": 0,
-      "maxzoom": 12,
-      "sourceLayer": "catholic_fermanagh_parishes",
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/catholic-fermanagh-parishes-vector-2026-12-23.pmtiles",
-      "tiles": "/render/tiles/generated/catholic-fermanagh-parishes/{z}/{x}/{y}.pbf",
-      "tilesFallback": "/render/tiles/generated/catholic-fermanagh-parishes/{z}/{x}/{y}.pbf",
-      "tilePackage": {
-        "serving": "cdn",
-        "localPath": "render/pmtiles/generated/catholic-fermanagh-parishes-vector-2026-12-23.pmtiles"
-      },
-      "metadataUrl": "/render/tiles/generated/catholic-fermanagh-parishes/metadata.json",
-      "style": {
-        "color": "#9C27B0",
-        "fillColor": "#9C27B0",
-        "fillOpacity": 0.18,
-        "weight": 2
-      },
-      "labelProperty": "name",
-      "labelPropertyFallbacks": [],
-      "labelMinZoom": 0,
-      "labelMaxZoom": null,
-      "labelStyle": {
-        "color": "#9C27B0",
-        "hoverColor": "#ff7a1a",
-        "selectedColor": "#111827",
-        "haloColor": "#ffffff",
-        "haloWidth": 1.2,
-        "haloBlur": 0,
-        "fontSize": 12,
-        "fontWeight": "bold",
-        "maxWidth": 14,
-        "lineHeight": 1.25
-      },
-      "promoteId": "name",
-      "idProperty": "name",
-      "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_Fermanagh_2026-12-23.fgb",
-      "sourceDatasetLayer": "Catholic_Parishes_Fermanagh_2026-12-23",
-      "numericProperties": [
-        "townlands",
-        "area_km2"
-      ],
-      "categoricalProperties": [
-        "name"
-      ],
-      "popupProperties": [
-        "name",
-        "county",
-        "diocese",
-        "townlands",
-        "area_km2"
-      ],
-      "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_Fermanagh_2026-12-23.fgb",
-        "bytes": 913298,
-        "files": 126,
-        "pbfFiles": 125,
-        "maxTileBytes": 22088
-      },
-      "keywords": [
-        "catholic",
-        "parishes",
-        "fermanagh",
-        "clogher",
-        "religion",
-        "ecclesiastical",
-        "church",
-        "Catholic Parishes (Fermanagh)",
-        "Built Environment",
-        "maplibre",
-        "vector tiles"
-      ],
-      "detailUrl": "/render/metadata/layer-details-test2/catholic-fermanagh-parishes-vector.json"
-    },
-    {
       "id": "cavan-townlands-vector",
       "sourceMapId": "cavan-townlands",
       "name": "Townlands 1844",
@@ -146850,8 +146747,8 @@
       "featureIdMode": "unique"
     }
   ],
-  "publicMapCount": 943,
+  "publicMapCount": 942,
   "generatedFrom": "render/metadata/maps-test.json",
   "detailIndex": true,
-  "detailLayerCount": 1362
+  "detailLayerCount": 1361
 }
