@@ -12,7 +12,7 @@ import { dateText } from '@civgraph/core/format.js';
  * @typedef {{
  *   id: string, council: string, body: string, kind: string, reference: string, start: string, end: string,
  *   publisher: string, publisherPage: string, internetArchiveItem: string, licence: string, permission: string,
- *   rightsState?: string, rightsAsked?: string, files: MinuteBookFile[]
+ *   rightsState?: string, rightsAsked?: string, secondAddress?: { reason: string, owner: string }, files: MinuteBookFile[]
  * }} MinuteBook  a volume of the registry
  */
 

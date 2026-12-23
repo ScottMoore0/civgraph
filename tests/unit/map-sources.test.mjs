@@ -58,6 +58,30 @@ test('no reference is dropped unseen: a missing, empty, misplaced or wrong verdi
   assert.match(run({ verdicts: [...VERDICTS, { map: 'c2', label: 'Only ours', verdict: 'keep', reason: 'x' }] }).problems.join('\n'), /c2: a verdict on "Only ours"/);
 });
 
+test('a map with none of theirs: a file of ours goes to the Download menu, and the rest stay its sources (owner, 23 Dec 2026, item 1h)', () => {
+  const ours = { c2: [{ label: 'A page', url: 'https://x/p' }, { label: 'A file', url: 'https://x/p.zip' }] };
+  const verdicts = [...VERDICTS, { map: 'c2', url: 'https://x/p.zip', label: 'A file', verdict: /** @type {const} */ ('download'), reason: 'a file of the data, not a source' }];
+  const { maps, problems } = run({ references: (/** @type {string} */ id) => (/** @type {any} */ (ours))[id] || refs[id] || [], verdicts });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(maps.get('c2')?.downloads, [{ label: 'A file', url: 'https://x/p.zip' }]);
+  assert.deepEqual(maps.get('c2')?.ours, [{ label: 'A page', url: 'https://x/p' }]);
+  assert.deepEqual(maps.get('c2')?.sources, []);
+  assert.deepEqual(combinedReferences(/** @type {any} */ (maps.get('c2')), ours.c2, () => null), [{ label: 'A page', url: 'https://x/p' }]);
+  // A keep or repeat verdict on such a map means nothing, and is a problem.
+  assert.match(run({ references: (/** @type {string} */ id) => (/** @type {any} */ (ours))[id] || refs[id] || [], verdicts: [...VERDICTS, { map: 'c2', url: 'https://x/p', label: 'A page', verdict: 'keep', reason: 'x' }] }).problems.join('\n'), /c2: a verdict on "A page"/);
+});
+
+test('the committed data: the 23 file links of the 13 maps with none of theirs are in their Download menus, not their sources', () => {
+  const about = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8')).maps;
+  const ids = ['deas-1993', 'nuts-2-all-ireland', 'pc-2008', 'pc-2023', 'peacelines', 'tailte-airports', 'tailte-hvd-water-points', 'tailte-mountains', 'tailte-nuts2-boundaries-ungeneralised', 'tailte-nuts3-boundaries-generalised-20m', 'tailte-rail-network', 'tailte-road-rail-intersections', 'tailte-settlements-generalised-20m'];
+  assert.equal(ids.reduce((n, id) => n + (about[id]?.downloads?.length || 0), 0), 23);
+  for (const id of ids) {
+    assert.ok(!about[id].sources?.length, `${id} has none of theirs`);
+    const files = new Set(about[id].downloads.map((/** @type {any} */ d) => d.url));
+    assert.ok(!(about[id].ours || []).some((/** @type {any} */ r) => files.has(r.url)), `${id}: no file is left under its sources`);
+  }
+});
+
 test('the committed verdicts: every reference of ours is shown, in the Download menu, or repeats one of theirs; none is lost', () => {
   const { verdicts } = JSON.parse(readFileSync('data/catalogue/reference-verdicts.json', 'utf8'));
   const about = JSON.parse(readFileSync('data/catalogue/map-about.json', 'utf8')).maps;

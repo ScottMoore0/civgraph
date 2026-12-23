@@ -127,7 +127,11 @@ test('M05 one list of sources: theirs, then ours that add something; our own alo
   expect(about[alone]?.sources).toBeUndefined();
   await page.evaluate((x) => window.uiController.showCatalogueDetailView(x), alone);
   await expect(box.locator('.catalogue-detail__section-title')).toHaveText(['Sources']);
-  await expect(box.locator('.catalogue-detail__ref')).toHaveCount(references(alone).length);
+  // Its links to the publisher's files are in the Download menu (owner, 23 Dec 2026, item 1h), the rest here.
+  const files = new Set((about[alone]?.downloads || []).map((/** @type {{ url: string }} */ d) => d.url));
+  expect(files.size).toBeGreaterThan(0);
+  await expect(box.locator('.catalogue-detail__ref')).toHaveCount(references(alone).filter((r) => !files.has(r.url)).length);
+  await expect(box).not.toContainText(/GeoJSON download|KML download/);
 });
 
 test('M06 a version of a map shows only its own sources and details; the opened row has the whole list', async ({ page }) => {

@@ -14,7 +14,9 @@
  * data/catalogue/reference-verdicts.json, with a reason: `repeat` (one of theirs is the same source),
  * `download` (a link to a file, which goes to the Download menu) or `keep` (it adds something). A
  * reference with no verdict is a problem the catalogue check fails on, so none is dropped unseen;
- * until it has one it is kept.
+ * until it has one it is kept. On a map with none of theirs, only a `download` verdict means
+ * anything: that file goes to the Download menu, and the rest of ours stay its sources (`ours`;
+ * owner, 23 Dec 2026, item 1h: "move 23 download links").
  */
 
 /** @typedef {{ text: string, url?: string }} Segment */
@@ -27,7 +29,7 @@
 /** @typedef {{ id: string, members: Member[], local?: Member[] }} Row */
 /** One of their details lists (scripts/build/catalogue/map-details.mjs). @typedef {{ label?: string, map?: string, fields: Record<string, string | Segment[]> }} DetailList */
 /** @typedef {{ text?: unknown[], refs?: unknown, by?: string, links?: { label: string, url: string }[], sources?: SourceGroup[], details?: DetailList[] }} Description */
-/** @typedef {{ sources: SourceGroup[], further: Reference[], downloads: Reference[], base?: string }} MapSources */
+/** `ours`: on a map with none of theirs whose files went to the Download menu, the references it still shows as its sources. @typedef {{ sources: SourceGroup[], further: Reference[], downloads: Reference[], ours?: Reference[], base?: string }} MapSources */
 
 /** The key a reference is known by: its address, else its words. @param {Reference} r */
 export const referenceKey = (r) => (r.url || '').trim() || (r.label || '').trim();
@@ -91,10 +93,25 @@ export function mapSources({ rows, descriptions, references, verdicts }) {
           if (v.verdict === 'download' && r.url) out.downloads.push(r);
         }
       }
-      if (groups.length || out.base) maps.set(m.id, out);
+      if (!groups.length && !out.base) {
+        // None of theirs: ours are its sources, but a publisher's file goes to the Download menu.
+        const files = (byMap.get(m.id) || []).filter((v) => v.verdict === 'download');
+        const kept = refs.filter((r) => {
+          const v = files.find((x) => !used.has(x) && referenceKey(x) === referenceKey(r));
+          if (!v) return true;
+          used.add(v);
+          if (!v.reason) problems.push(`${m.id}: the verdict on "${r.label || r.url}" gives no reason`);
+          if (!r.url) { problems.push(`${m.id}: "${r.label}" is said to be a download and has no address`); return true; }
+          out.downloads.push(r);
+          return false;
+        });
+        if (out.downloads.length) maps.set(m.id, { ...out, ours: kept });
+        continue;
+      }
+      maps.set(m.id, out);
     }
   }
-  for (const v of verdicts) if (!used.has(v)) problems.push(`${v.map}: a verdict on "${v.label || v.url}", which is not a reference of a map with sources of Phelim Birch's`);
+  for (const v of verdicts) if (!used.has(v)) problems.push(`${v.map}: a verdict on "${v.label || v.url}", which is not a reference of a map with sources of Phelim Birch's (on a map with none, only a download verdict on one of its references)`);
   return { maps, shared, problems };
 }
 
@@ -105,14 +122,15 @@ const wordsOf = (text) => (typeof text === 'string' ? text : text.map((s) => s.t
  * The same one list for a record that keeps its references flat (Browse and the API's map records):
  * Phelim Birch's sources in their order, each in their words with its first link, then ours that add
  * something, marked `further`. A map with none of theirs keeps its own references as they are.
- * @param {{ sources?: SourceGroup[], further?: Reference[] } | undefined} about the map's part of map-about.json
+ * @param {{ sources?: SourceGroup[], further?: Reference[], ours?: Reference[] } | undefined} about the map's part of map-about.json
  * @param {Reference[]} references the map's own references
  * @param {(id: string) => string | null} mapUrl where a source that is another Civgraph map leads
  * @returns {(Reference & { further?: true })[]}
  */
 export function combinedReferences(about, references, mapUrl) {
   const theirs = (about?.sources || []).flatMap((g) => g.items.map((item) => ({ item, label: g.label && (about?.sources || []).length > 1 ? `${g.label}: ` : '' })));
-  if (!theirs.length) return references;
+  // None of theirs: ours, less the files that went to the Download menu.
+  if (!theirs.length) return about?.ours || references;
   /** @type {Set<string>} */
   const seen = new Set();
   return [

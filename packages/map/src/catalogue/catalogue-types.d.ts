@@ -80,6 +80,8 @@ export interface CatalogueMapAbout extends CatalogueAbout {
   further?: CatalogueReference[];
   /** links of ours to files of the data: in the Download menu */
   downloads?: CatalogueReference[];
+  /** on a map with none of Phelim Birch's sources whose files are in the Download menu: the rest of ours, its sources */
+  ours?: CatalogueReference[];
   details?: CatalogueMapDetails;
 }
 

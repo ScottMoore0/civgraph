@@ -152,6 +152,10 @@ test('one list of sources: theirs, then ours that add something; ours alone, num
   assert.doesNotMatch(both, /Ours &amp; more/, 'only what the verdicts keep');
   assert.doesNotMatch(mapSourcesHtml({ sources: [{ items: [{ n: '1', text: 'Theirs' }] }] }, ours), /Further sources/);
   assert.equal(mapSourcesHtml(undefined, []), '');
+  // A map with none of theirs whose files went to the Download menu lists the rest (owner, 23 Dec 2026, item 1h).
+  const moved = mapSourcesHtml({ downloads: [{ label: 'A file', url: 'https://x.ie/a.zip' }], ours: [{ label: 'A book' }] }, [...ours, { label: 'A file', url: 'https://x.ie/a.zip' }]);
+  assert.match(moved, /\[1\]<\/span> A book/);
+  assert.doesNotMatch(moved, /a\.zip|Ours &amp; more/);
 });
 
 test('the details list\'s facts: only those it settles, each escaped, the licence linked', () => {

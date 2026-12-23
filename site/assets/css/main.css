@@ -1941,6 +1941,50 @@ button.catalogue-flat__toc-toplink {
   padding-top: 10px;
 }
 
+/* The Maps page's introduction (Phelim Birch's closeable header; owner, 23 Dec 2026): above the
+   search row, scrolling away with the list, gone for good once closed. It takes the pane's top
+   padding that the sticky shell takes when it is first. */
+.maps-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.maps-intro[hidden] {
+  display: none;
+}
+.maps-intro__text {
+  flex: 1;
+  margin: 0;
+}
+.maps-intro__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.maps-intro__close:hover,
+.maps-intro__close:focus-visible {
+  color: var(--color-text);
+  background: var(--color-surface-elevated);
+}
+.maps-intro:not([hidden]) + .catalogue-sticky-shell {
+  margin-top: 0;
+}
+
 /* ===CRITICAL-END=== marker for scripts/bundle.mjs critical-CSS split.
    Everything above this is inlined in index.html so first paint doesn't
    wait on a stylesheet. Everything below loads async via media=print/onload. */
