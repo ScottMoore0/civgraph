@@ -1,19 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T00:37:06.749Z",
+  "generatedAt": "2026-12-23T10:51:46.422Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
-    "assets": 988,
-    "ok": 988,
+    "assets": 989,
+    "ok": 989,
     "failed": 0
   },
   "scopedRun": {
     "ids": [
-      "env-noise-agglomeration-lden-vector",
-      "env-noise-major-roads-lden-vector"
+      "translink-bus-stops-2026-vector"
     ],
-    "checked": 2
+    "checked": 1
   },
   "results": [
     {
@@ -13073,6 +13072,20 @@
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
       "cacheStatus": "DYNAMIC",
       "checkedAt": "2026-12-22T00:51:38.049Z"
+    },
+    {
+      "layerId": "translink-bus-stops-2026-vector",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+      "ok": true,
+      "status": 206,
+      "bodyBytes": 16,
+      "acceptRanges": "bytes",
+      "contentLength": "16",
+      "contentRange": "bytes 0-15/10910468",
+      "accessControlAllowOrigin": "https://civgraph.net",
+      "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T10:51:46.074Z"
     }
   ]
 }

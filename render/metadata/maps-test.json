@@ -220920,9 +220920,11 @@
         "serving": "cdn",
         "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
         "r2Key": "data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
-        "localUrl": "/render/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles"
+        "localUrl": "/render/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-23T10:51:46.422Z"
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles"
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/translink-bus-stops-2026-vector-2026-12-23.pmtiles",
+      "tilesFallback": "/render/tiles/generated/translink-bus-stops-2026/{z}/{x}/{y}.pbf"
     },
     {
       "id": "translink-metro-glider-routes-vector",
