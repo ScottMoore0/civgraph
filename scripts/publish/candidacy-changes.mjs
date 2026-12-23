@@ -146,7 +146,7 @@ export function readSide(file) {
       FROM candidacies k JOIN contests t ON t.election_key = k.election_key AND t.seq = k.contest_seq
       WHERE k.person_id IS NOT NULL ORDER BY k.election_key, k.contest_seq, k.ord`).all()
       .map((r) => ({ person: text(r['person']), election: text(r['election']), contest: text(r['contest']), name: text(r['name']), party: text(r['party']) }));
-    const names = new Map(db.prepare('SELECT person_id, name FROM persons').all().map((r) => /** @type {[string, string]} */ ([text(r['person_id']), text(r['name'])])));
+    const names = new Map(db.prepare('SELECT person_id, display_name AS name FROM persons').all().map((r) => /** @type {[string, string]} */ ([text(r['person_id']), text(r['name'])])));
     const merges = new Map(db.prepare('SELECT drop_id, keep_id FROM person_merges').all().map((r) => /** @type {[string, string]} */ ([text(r['drop_id']), text(r['keep_id'])])));
     return { candidacies, names, merges };
   } finally {
