@@ -199,6 +199,7 @@
    "name": "Ecclesiastical Areas",
    "kind": "Boundary",
    "series": [
+    "ecclesiastical-areas-catholic-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes",
     "ecclesiastical-areas-catholic-dioceses-and-parishes--ireland"
    ],
@@ -4781,6 +4782,17 @@
    }
   },
   {
+   "id": "ecclesiastical-areas-catholic-parishes",
+   "name": "Catholic Parishes",
+   "subject": "ecclesiastical-areas",
+   "scope": "Ireland",
+   "arrangement": "set",
+   "members": [
+    "catholic-parishes"
+   ],
+   "undated": true
+  },
+  {
    "id": "ecclesiastical-areas-catholic-dioceses-and-parishes",
    "name": "Catholic Parishes (Dublin)",
    "subject": "ecclesiastical-areas",
@@ -8438,6 +8450,11 @@
   {
    "id": "roi-1971-1979-population-change-ded",
    "by": "Scott Moore (approved in chat 23 Dec 2026, item 15, the census tables of 1926 to 1981: \"Finish and publish, then.\"; not viewed)",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "catholic-parishes",
+   "by": "Scott Moore (in chat 23 Dec 2026, on the Catholic parishes: \"Use the library's\"; not viewed)",
    "date": "2026-12-23"
   }
  ],

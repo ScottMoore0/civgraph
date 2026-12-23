@@ -14678,7 +14678,7 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "CSO"
+        "National Library of Ireland"
       ],
       "description": "",
       "renderer": "maplibre",
@@ -14707,12 +14707,17 @@
       },
       "references": [
         {
-          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
-          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+          "label": "National Library of Ireland, Catholic Parish Registers Geodata (data.gov.ie)",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
         },
         {
-          "label": "Catholic Dioceses — Diocese.zip",
-          "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
         }
       ],
       "sourceDownloads": [
@@ -14721,12 +14726,12 @@
           "file": "render/source-cache/vector-intake/catholic-dioceses.fgb"
         },
         {
-          "label": "Diocese.zip",
-          "url": "https://www.cso.ie/en/media/csoie/census/census2011boundaryfiles/Diocese.zip"
+          "label": "dioceses.geojson",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/dioceses.geojson"
         }
       ],
       "sourceCredits": [
-        "CSO"
+        "National Library of Ireland"
       ],
       "keywords": [
         "catholic",
@@ -14852,7 +14857,8 @@
       },
       "promoteId": "diocese",
       "idProperty": "diocese",
-      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/catholic-dioceses-vector.labels.geojson"
+      "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/catholic-dioceses-vector.labels.geojson",
+      "license": "CC BY 4.0"
     },
     {
       "id": "catholic-dublin-parishes-vector",
@@ -15125,6 +15131,146 @@
       },
       "promoteId": "GEOG_ID",
       "idProperty": "GEOG_ID"
+    },
+    {
+      "id": "catholic-parishes-vector",
+      "sourceMapId": "catholic-parishes",
+      "name": "Catholic Parishes",
+      "category": "Built Environment",
+      "group": "Built Environment",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "National Library of Ireland"
+      ],
+      "description": "",
+      "renderer": "maplibre",
+      "sourceType": "pmtiles",
+      "geometryType": "polygon",
+      "tiles": "/render/tiles/generated/catholic-parishes/{z}/{x}/{y}.pbf",
+      "tilesFallback": "/render/tiles/generated/catholic-parishes/{z}/{x}/{y}.pbf",
+      "metadataUrl": "/render/tiles/generated/catholic-parishes/metadata.json",
+      "sourceLayer": "catholic_parishes",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        [
+          51.4198971,
+          -10.6186598
+        ],
+        [
+          55.3828938,
+          -5.4327688
+        ]
+      ],
+      "style": {
+        "color": "#9C27B0",
+        "fillColor": "#9C27B0",
+        "fillOpacity": 0.18,
+        "weight": 2
+      },
+      "references": [
+        {
+          "label": "National Library of Ireland, Catholic Parish Registers Geodata (data.gov.ie)",
+          "url": "https://data.gov.ie/dataset/catholic-parish-registers-geodata",
+          "note": "The Library gives no date for the boundaries; the registers they were drawn for run \"up to 1880\". It says: \"Special thanks should go to John Grenham (https://www.johngrenham.com/) whose assistance throughout the project was invaluable. Some of the data in this set is derived from the Ordinance Survey Ireland Statutory Boundaries dataset https://data-osi.opendata.arcgis.com/datasets/nuts3-osi-national-statutory-boundaries-generalised-20m which is released under the CC-BY license.\""
+        },
+        {
+          "label": "National Library of Ireland, parish_registers_geo_data (Bitbucket)",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data"
+        },
+        {
+          "label": "Catholic Parish Registers at the NLI",
+          "url": "https://registers.nli.ie/"
+        }
+      ],
+      "sourceDownloads": [
+        {
+          "label": "Source file used for /test conversion",
+          "file": "render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb"
+        },
+        {
+          "label": "parishes_ecc.geojson",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/parishes_ecc.geojson"
+        },
+        {
+          "label": "city_parishes.geojson",
+          "url": "https://bitbucket.org/nlireland/parish_registers_geo_data/raw/a4045a18df43fc9f38ad43549445b029ee192fac/city_parishes.geojson"
+        }
+      ],
+      "sourceCredits": [
+        "National Library of Ireland"
+      ],
+      "keywords": [
+        "catholic",
+        "parishes",
+        "diocese",
+        "parish registers",
+        "religion",
+        "ecclesiastical",
+        "church",
+        "all ireland",
+        "national library of ireland",
+        "Catholic Parishes",
+        "Built Environment",
+        "maplibre",
+        "vector tiles"
+      ],
+      "labelProperty": "name",
+      "labelPropertyFallbacks": [],
+      "labelMinZoom": 0,
+      "labelMaxZoom": null,
+      "labelStyle": {
+        "color": "#9C27B0",
+        "hoverColor": "#ff7a1a",
+        "selectedColor": "#111827",
+        "haloColor": "#ffffff",
+        "haloWidth": 1.2,
+        "haloBlur": 0,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "maxWidth": 14,
+        "lineHeight": 1.25
+      },
+      "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb",
+      "sourceDatasetLayer": "Catholic_Parishes_NLI_2026-12-23",
+      "popupProperties": [
+        "name",
+        "diocese",
+        "county",
+        "parishes_within"
+      ],
+      "numericProperties": [],
+      "categoricalProperties": [
+        "diocese",
+        "county"
+      ],
+      "status": "converted",
+      "notes": "Generated from render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb with GDAL MVT output.",
+      "promoteId": "area_id",
+      "idProperty": "area_id",
+      "license": "CC BY 4.0",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+      "tilePackage": {
+        "preferred": true,
+        "localPath": "render/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+        "url": "/render/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+        "bytes": 3849445,
+        "maxGithubBytes": 99614720,
+        "generatedAt": "2026-12-23T23:13:32.000Z",
+        "fallback": "/render/tiles/generated/catholic-parishes/{z}/{x}/{y}.pbf",
+        "sourceSha256": "8c3b613cc8e0f3b093121f59215dc9b4915194c5b64ea7581c68c794395af3c9",
+        "serving": "cdn",
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles",
+        "localUrl": "/render/pmtiles/generated/catholic-parishes-vector-2026-12-23.pmtiles"
+      },
+      "generatedFrom": {
+        "pipeline": "build-test-pmtiles",
+        "sourceFile": "render/source-cache/vector-intake/Catholic_Parishes_NLI_2026-12-23.fgb",
+        "bytes": 6415344
+      }
     },
     {
       "id": "cavan-townlands-vector",
@@ -300088,5 +300234,5 @@
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/nuts-3-1981-1992-vector.labels.geojson"
     }
   ],
-  "publicMapCount": 942
+  "publicMapCount": 943
 }
