@@ -1,0 +1,150 @@
+// @ts-check
+/**
+ * Which sources of the holdings list (scripts/lib/holdings.mjs) have a second copy, worked out from
+ * where their copies are and never typed (owner, 23 Dec 2026: 21 typed answers were wrong). A second
+ * copy is on a different disk: two files on one disk count as one.
+ *
+ * What has to be covered is each location that holds something of ours (an `original` or a `part`;
+ * the `copy` itself where a row has nothing else). It is covered by a `copy` elsewhere, or by a
+ * snapshot of its drive that has it. Two originals never cover each other: rows use the role for
+ * different files of one source. A copy covers the whole row unless its `copyOf` says which paths.
+ *
+ * Also the plan of a second copy for a row that lacks one (scripts/build/holdings-copy.mjs makes it).
+ */
+import path from 'node:path';
+import { DRIVE_STORES, norm } from './holdings.mjs';
+
+/** @typedef {import('./holdings.mjs').Master} Master */
+/** @typedef {import('./holdings.mjs').Source} Source */
+/** @typedef {import('./holdings.mjs').Location} Location */
+/**
+ * `lastMatched`: the oldest of the days its covered places last matched by checksum; null when one
+ * was never checked. `single`: the places with no second copy.
+ * @typedef {{ status: 'yes' | 'part' | 'no' | 'not-held', lastMatched: string | null, single: string[] }} SecondCopy
+ */
+
+/** Where second copies go: a folder for each source, and the manifests. */
+export const COPY_ROOT = 'H:/civgraph-second-copies';
+/** A folder no tool enters. */
+export const isRestricted = (/** @type {string} */ name) => /restricted/i.test(name);
+
+/** The disk or service a location is on: a drive letter (each letter is a disk of its own), else its store. @param {Location} l */
+const placeOf = (l) => (/^[a-z]:/i.test(l.path) && l.store !== 'google-drive' ? l.path.slice(0, 1).toUpperCase() : l.store);
+
+/**
+ * Where a path is inside a snapshot, or null when it is not in what was copied.
+ * @param {string} p @param {import('./holdings.mjs').Snapshot} snapshot
+ */
+function inSnapshot(p, snapshot) {
+  const of = norm(snapshot.of);
+  if (norm(p) !== of && !norm(p).startsWith(`${of}/`)) return null;
+  return `${snapshot.at.replace(/[\\/]+$/, '')}/${p.replace(/\\/g, '/').slice(of.length).replace(/^\/+/, '')}`;
+}
+
+/**
+ * @param {Source} source
+ * @param {Pick<Master, 'snapshots'>} master
+ * @param {(p: string) => boolean} exists
+ * @returns {SecondCopy}
+ */
+export function secondCopy(source, master, exists) {
+  // What D1 serves is built from the sources: it is neither one nor a copy of one.
+  const held = source.locations.filter((l) => l.role !== 'derived' && l.store !== 'd1');
+  const copies = held.filter((l) => l.role === 'copy');
+  const own = held.filter((l) => l.role !== 'copy');
+  const items = own.length ? own : copies;
+  if (!items.length) return { status: 'not-held', lastMatched: null, single: [] };
+  /** @type {string[]} */
+  const single = [];
+  /** @type {(string | null)[]} */
+  const matched = [];
+  for (const item of items) {
+    /** @type {(string | null)[]} */
+    const covers = copies.filter((c) => c !== item && placeOf(c) !== placeOf(item) && (!c.copyOf || c.copyOf.includes(item.path))).map((c) => c.verified ?? null);
+    for (const s of master.snapshots ?? []) {
+      const at = inSnapshot(item.path, s);
+      if (at && placeOf(item) !== at.slice(0, 1).toUpperCase() && exists(at)) covers.push(s.date);
+    }
+    if (covers.length) matched.push(covers.reduce((a, b) => ((b ?? '') > (a ?? '') ? b : a)));
+    else single.push(item.path);
+  }
+  const lastMatched = matched.length && matched.every((d) => d !== null) ? /** @type {string} */ ([...matched].sort()[0]) : null;
+  return { status: single.length ? (matched.length ? 'part' : 'no') : 'yes', lastMatched, single };
+}
+
+/**
+ * Every source's answer, by id.
+ * @param {Master} master @param {(p: string) => boolean} exists
+ * @returns {Map<string, SecondCopy>}
+ */
+export const secondCopies = (master, exists) => new Map(master.sources.map((s) => [s.id, secondCopy(s, master, exists)]));
+
+/**
+ * The sources at risk: they cannot be had again, wholly or in part, and some or all of what we hold
+ * is in one place.
+ * @param {Master} master @param {(p: string) => boolean} exists
+ * @returns {string[]}
+ */
+export function atRisk(master, exists) {
+  return master.sources.flatMap((s) => {
+    if (s.replaceable !== 'no' && s.replaceable !== 'part') return [];
+    const { status, single } = secondCopy(s, master, exists);
+    if (!single.length) return [];
+    return [`${s.id} (${s.replaceable === 'no' ? 'cannot' : 'can only partly'} be had again; ${status === 'no' ? 'one copy' : `one copy of ${single.length} of its places`}: ${single.slice(0, 3).join(', ')}${single.length > 3 ? ', ...' : ''})`];
+  });
+}
+
+/**
+ * What a second copy of a row on H: takes: each place on a drive that has none, and where it goes,
+ * which is `<root>/<id>/<its own name>`, with its drive and folder named when two would be the same.
+ * `elsewhere`: single places this tool cannot copy (R2, the Internet Archive, Google Drive).
+ * @param {Source} source @param {Master} master @param {(p: string) => boolean} exists
+ * @param {string} [root]
+ * @returns {{ jobs: { from: string, to: string, bytes: number | null, files: number | null }[], elsewhere: string[], refused: string[] }}
+ */
+export function copyPlan(source, master, exists, root = COPY_ROOT) {
+  const { single } = secondCopy(source, master, exists);
+  const offLimits = master.folders.filter((f) => f.class === 'off-limits').map((f) => norm(f.path));
+  /** @type {{ from: string, to: string, bytes: number | null, files: number | null }[]} */
+  const jobs = [];
+  /** @type {string[]} */
+  const elsewhere = [];
+  /** @type {string[]} */
+  const refused = [];
+  const names = new Map();
+  const inside = (/** @type {string} */ p) => single.some((o) => norm(p).startsWith(`${norm(o)}/`));
+  for (const from of single) {
+    if (inside(from)) continue; // goes with the folder it is in
+    const l = /** @type {Location} */ (source.locations.find((x) => x.path === from));
+    if (!DRIVE_STORES.includes(l.store) || l.store === 'google-drive' || placeOf(l) === root.slice(0, 1).toUpperCase()) { elsewhere.push(from); continue; }
+    const at = norm(from);
+    if (from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || at.includes('core-doi-downloads')) { refused.push(from); continue; }
+    const base = path.posix.basename(from.replace(/\\/g, '/').replace(/\/+$/, ''));
+    const clash = names.has(base.toLowerCase());
+    const name = clash ? from.replace(/\\/g, '/').replace(/\/+$/, '').replace(':', '').split('/').join('__') : base;
+    names.set(name.toLowerCase(), from);
+    jobs.push({ from, to: `${root}/${source.id}/${name}`, bytes: l.bytes, files: l.files });
+  }
+  return { jobs, elsewhere, refused };
+}
+
+/**
+ * The row with a finished copy recorded: the location of its folder on H:, added or brought up to
+ * date. `copyOf` lists what is in it unless that is the whole row.
+ * @param {Source} source
+ * @param {{ at: string, from: string[], files: number, bytes: number, date: string }} done
+ * @returns {Source}
+ */
+export function withCopy(source, { at, from, files, bytes, date }) {
+  const before = source.locations.find((l) => norm(l.path) === norm(at));
+  const covered = [...new Set([...(before?.copyOf ?? []), ...from])];
+  const own = source.locations.filter((l) => l.role !== 'copy' && l.role !== 'derived').map((l) => l.path);
+  const whole = Boolean(before && !before.copyOf) || own.every((p) => covered.includes(p));
+  /** @type {Location} */
+  const row = {
+    store: at.slice(0, 1).toUpperCase(), path: at, files, bytes, measured: date, role: 'copy', verified: date,
+    ...(whole ? {} : { copyOf: covered }),
+    note: `second copy; every file checked by SHA-256 on ${date} (manifest in _manifests beside it)`,
+  };
+  return { ...source, locations: before ? source.locations.map((l) => (l === before ? row : l)) : [...source.locations, row] };
+}
