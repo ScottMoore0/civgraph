@@ -378,3 +378,47 @@ export function keepSources(groups, named) {
   }
   return { groups: out, linked, unlinked };
 }
+
+/**
+ * A details list as descriptions.json keeps it: its fields as he wrote them, with the version of the
+ * map it stands under ("Fingal") and that version's map.
+ * @typedef {{ label?: string, map?: string, fields: Partial<Record<import('./descriptions-docx.mjs').DetailField, string | Segment[]>> }} KeptDetails
+ */
+
+/**
+ * His details lists as descriptions.json keeps them. A field with nothing after it is left out.
+ * @param {import('./descriptions-docx.mjs').DetailList[]} lists
+ * @returns {KeptDetails[]}
+ */
+export function keepDetails(lists) {
+  return lists.map((d) => ({
+    ...(d.label ? { label: d.label } : {}),
+    fields: Object.fromEntries(d.fields.filter((f) => plain(f.segments).trim()).map((f) => [f.name, keepParagraph(f.segments.map((s, i, all) => (i === all.length - 1 && !s.url ? { ...s, text: s.text.trimEnd() } : s)))])),
+  }));
+}
+
+/**
+ * A version of a map or of a row, by the label his list for it has: `in` is the map (or row) under
+ * whose heading the list stands, `label` his words in brackets ('' for the list with none), `map` the
+ * version's own map, and `how` what makes that certain.
+ * @typedef {{ in: string, label: string, map: string, how: string }} VersionGroup
+ */
+
+/** The map a labelled list is for. @param {VersionGroup[]} groups @param {string} id @param {string} label @returns {string | undefined} */
+export const versionOf = (groups, id, label) => groups.find((g) => g.in === id && g.label === label)?.map;
+
+/**
+ * Every source list and details list with the map it is for (`map`), where the hand list says. The
+ * words are untouched.
+ * @template {{ sources?: (KeptGroup & { map?: string })[], details?: KeptDetails[] }} T
+ * @param {Record<string, T>} entries
+ * @param {(id: string, label: string) => string | undefined} version
+ * @returns {Record<string, T>}
+ */
+export function withVersions(entries, version) {
+  const mark = (/** @type {string} */ id, /** @type {any[]} */ lists) => lists.map(({ map: _was, ...g }) => {
+    const map = version(id, g.label || '');
+    return map ? { ...(g.label ? { label: g.label } : {}), map, ...g } : g;
+  });
+  return Object.fromEntries(Object.entries(entries).map(([id, d]) => [id, d.sources || d.details ? { ...d, ...(d.sources ? { sources: mark(id, d.sources) } : {}), ...(d.details ? { details: mark(id, d.details) } : {}) } : d]));
+}
