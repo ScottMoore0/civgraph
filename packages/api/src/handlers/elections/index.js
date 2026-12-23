@@ -246,6 +246,15 @@ async function electionKeyFor(db, value) {
   return row?.key || null;
 }
 
+/**
+ * Index rows by date, then key, as the queries order them (binary, as SQLite compares text).
+ * @param {Array<Record<string, unknown>>} rows
+ */
+export function byDateThenKey(rows) {
+  const cmp = (/** @type {unknown} */ a, /** @type {unknown} */ b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0);
+  return rows.slice().sort((a, b) => cmp(a['date'], b['date']) || cmp(a['key'], b['key']));
+}
+
 /** @param {ApiContext} context */
 async function handle(context) {
   const url = new URL(context.request.url);
@@ -271,12 +280,14 @@ async function handle(context) {
     if (view) return await handleView(db, view, url);
 
     // Index: every election, or those for one body. Ordered by date then key: 76 dates are
-    // shared by several elections.
+    // shared by several elections. The elections held as party totals only are in it too, marked
+    // (queries/elections.js PARTY_TOTALS_COLS): they have a card but no r_elections row.
     if (!key) {
-      const results = body
-        ? await db.all(ELECTIONS_API.indexOfBody, [body])
-        : await db.all(ELECTIONS_API.index);
-      return json({ elections: results || [], count: (results || []).length });
+      const [records, totalsOnly] = await Promise.all(body
+        ? [db.all(ELECTIONS_API.indexOfBody, [body]), db.all(ELECTIONS_API.partyTotalsIndexOfBody, [body])]
+        : [db.all(ELECTIONS_API.index), db.all(ELECTIONS_API.partyTotalsIndex)]);
+      const results = byDateThenKey([...(records || []), ...(totalsOnly || [])]);
+      return json({ elections: results, count: results.length });
     }
 
     // A constituency by its Browse slug (contest=) or by name.

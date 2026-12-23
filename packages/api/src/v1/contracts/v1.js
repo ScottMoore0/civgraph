@@ -113,6 +113,10 @@ const numOrNull = either('number', 'null');
 const ELECTION_ROW = obj({
   key: str, body: str, bodySlug: str, displayTitle: str, date: str, year: num,
   kind: strOrNull, contestType: strOrNull, votingSystem: strOrNull, contestStatus: strOrNull, layerId: strOrNull,
+  // Added 23 Dec 2026 (w62-1901-cork): an election held as party totals only (the Cork
+  // Corporation's polls of 1929-1967) is listed with partyTotalsOnly 1 and countedWith, the round
+  // of the Irish local elections held the same day (null on a day of its own).
+  partyTotalsOnly: num, countedWith: strOrNull,
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
 // localGroup added 22 Dec 2026 (w62-1901-cork): a party-totals row whose label is kept as printed, matched to no party.

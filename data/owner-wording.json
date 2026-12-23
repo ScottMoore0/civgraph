@@ -4,92 +4,147 @@
  "items": [
   {
    "id": "cork-party-totals-notice",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.notice"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Only the party totals are on file for this election: the seats each party won, its candidates and its first preferences. Civgraph holds no candidates' names or contests for it.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-description",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.description"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "The seats, candidates and first preferences of each party at the {year} {body} election, held as party totals only.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-subtitle",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.subtitle"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Party totals only: {seats} seats",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-labels-as-printed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.labels_as_printed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Where our name for a party differs from the source's, the printed label is beside it. Groups in dark grey are not matched to a party.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-sums",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.sums"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "The parties' first preferences add to {sum}; the source prints a valid poll of {printed}.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-date-probable",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.date_probable"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "The polling day comes from one newspaper group only.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-date-in-source",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.date_in_source"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "The source gives the date as {date}.",
+    "words": "I approve"
+   }
   },
   {
    "id": "cork-party-totals-same-day",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "i18n:elections.party_totals.same_day"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Held on the polling day of the {round}, and counted with it in the site's elections figure.",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-ded-legend-note",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-local-government-electors-ded:legendNote",
     "data-entry:ireland-1901-rateable-valuation-ded:legendNote",
     "data-entry:ireland-1901-valuation-per-elector-ded:legendNote",
     "data-entry:ireland-1901-district-councillors-ded:legendNote",
     "data-entry:ireland-1901-poor-law-guardians-ded:legendNote"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Figures from the 1901 return of local government electors, drawn on the divisions of 1910-11, as no map of 1901 exists. A 1901 division that was later split shows its whole figures on each part; the table marks these, and which are probable or uncertain. Corrected figures are shown, with the printed figure in the table. Thurles rural district, Newbrook, Kilbarry and Waterford Rural are shown as printed, though they have unusually few electors for their population.",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-ded-electors-per-100-legend-note",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:legendNote"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Figures from the 1901 return of local government electors, drawn on the divisions of 1910-11, as no map of 1901 exists. A 1901 division that was later split shows its whole figures on each part; the table marks these, and which are probable or uncertain. Corrected figures are shown, with the printed figure in the table. Thurles rural district, Newbrook, Kilbarry and Waterford Rural are shown as printed, though they have unusually few electors for their population. Fourteen areas have no 1901 population and are blank.",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-ced-legend-note",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-local-government-electors-ced:legendNote",
     "data-entry:ireland-1901-rateable-valuation-ced:legendNote",
     "data-entry:ireland-1901-valuation-per-elector-ced:legendNote",
     "data-entry:ireland-1901-county-councillors-ced:legendNote",
     "data-entry:ireland-1901-electors-per-county-councillor-ced:legendNote"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Figures from the 1901 return of local government electors, drawn on the county electoral divisions of 1911. Four divisions of the return are not on that map and are not shown: Drumcondra, Howth, New Kilmainham and Drumdaff. Finnea's valuation is corrected, with the printed figure in the table.",
+    "words": "I approve"
+   }
   },
   {
    "id": "1901-details-join-same",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Join.same",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Join.same",
@@ -97,11 +152,16 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Join.same",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Join.same",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Join.same"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Same as this division",
+    "words": "I approve these"
+   }
   },
   {
    "id": "1901-details-join-union",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Join.union",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Join.union",
@@ -109,11 +169,16 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Join.union",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Join.union",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Join.union"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "This division and {Joined_with}, joined (proved)",
+    "words": "I approve these"
+   }
   },
   {
    "id": "1901-details-join-union-probable",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Join.union-probable",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Join.union-probable",
@@ -121,11 +186,16 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Join.union-probable",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Join.union-probable",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Join.union-probable"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "This division and {Joined_with}, joined (probable)",
+    "words": "I approve these"
+   }
   },
   {
    "id": "1901-details-join-uncertain",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Join.uncertain",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Join.uncertain",
@@ -133,7 +203,12 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Join.uncertain",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Join.uncertain",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Join.uncertain"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "This division and {Joined_with}, joined (uncertain)",
+    "words": "I approve these"
+   }
   },
   {
    "id": "1901-details-join-together",
@@ -149,7 +224,7 @@
   },
   {
    "id": "1901-details-note-as-printed",
-   "status": "draft",
+   "status": "approved",
    "at": [
     "data-entry:ireland-1901-electors-per-100-people-ded:cellText.Flag.as printed",
     "data-entry:ireland-1901-local-government-electors-ded:cellText.Flag.as printed",
@@ -157,7 +232,12 @@
     "data-entry:ireland-1901-valuation-per-elector-ded:cellText.Flag.as printed",
     "data-entry:ireland-1901-district-councillors-ded:cellText.Flag.as printed",
     "data-entry:ireland-1901-poor-law-guardians-ded:cellText.Flag.as printed"
-   ]
+   ],
+   "approved": {
+    "on": "2026-12-23",
+    "text": "Figure as printed; unusually low",
+    "words": "I approve these"
+   }
   }
  ]
 }

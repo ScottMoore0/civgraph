@@ -67,4 +67,22 @@ test.describe('Elections: the Cork Corporation, party totals only', () => {
     await expect(page.locator('#el-contests, [data-contest-row]')).toHaveCount(0);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'cork-1929-browse-desktop-light.png'), fullPage: true });
   });
+
+  test("the body's page lists its 14 elections; the home page lists the body under Local government", async ({ page }) => {
+    for (const [name, size] of SIZES) {
+      await page.setViewportSize(size);
+      await page.goto('/elections/body/cork-corporation/', { timeout: 120_000 });
+      await expect(page).toHaveTitle(/^Cork Corporation/);
+      await expect(page.getByRole('heading', { level: 1, name: 'Cork Corporation' })).toBeVisible({ timeout: 60_000 });
+      await expect(page.getByText('14 elections, 1929–1967.')).toBeVisible();
+      await expect(page.locator('a[href="/elections/cork-corporation-1929-03-20/"]')).toHaveText(/1929 Cork Corporation election/);
+      await expect(page.locator('a[href="/elections/cork-corporation-1967-06-28/"]')).toHaveText(/1967 Cork Corporation election/);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `cork-body-${name}-light.png`), fullPage: true });
+    }
+    await page.setViewportSize(SIZES[0][1]);
+    await page.goto('/elections/');
+    const local = page.locator('section[aria-label="Local government"]');
+    await expect(local.locator('tr', { hasText: 'Cork Corporation' })).toContainText('1929–1967');
+    await expect(local.locator('tr', { hasText: 'Cork Corporation' }).locator('td.num').first()).toHaveText('14');
+  });
 });

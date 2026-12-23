@@ -3398,6 +3398,15 @@
                   "string",
                   "null"
                 ]
+              },
+              "partyTotalsOnly": {
+                "type": "number"
+              },
+              "countedWith": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -3471,6 +3480,15 @@
                 ]
               },
               "layerId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "partyTotalsOnly": {
+                "type": "number"
+              },
+              "countedWith": {
                 "type": [
                   "string",
                   "null"

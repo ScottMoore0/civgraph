@@ -207,13 +207,17 @@ export function niLocalGroupScopeNote(year, rounds = []) {
 
 /**
  * The key an election is listed and counted under: a pre-1973 council poll's year (its round,
- * niLocalGroupKey), anything else its own key. The headline "elections" figure counts these keys
- * once each (scripts/build/build-site-stats.mjs; owner, 13 Dec 2026: a round is one election).
+ * niLocalGroupKey); an election held as party totals only on a polling day of the Irish local
+ * elections, that round (its countedWith; the elections index, owner 22 Dec 2026); anything else
+ * its own key. The headline "elections" figure counts these keys once each
+ * (scripts/build/build-site-stats.mjs; owner, 13 Dec 2026: a round is one election).
  * @param {ElectionRecord | null} [entry]
  * @returns {string}
  */
 export function countedElectionKey(entry) {
   if (isNiLocalCouncilRound(entry)) return niLocalGroupKey(String(entry?.date).slice(0, 4));
+  const countedWith = /** @type {Record<string, unknown> | null | undefined} */ (entry)?.['countedWith'];
+  if (typeof countedWith === 'string' && countedWith) return countedWith;
   return String(entry?.key || '');
 }
 

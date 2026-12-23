@@ -68,6 +68,15 @@ test('the counting rule: a poll on a day of its own is one election; one on an I
   assert.equal(electionTypeCounts(countedElections(counted)).generalElections, 8);
 });
 
+test('the elections index rows count the same way: a row countedWith a round is that round', () => {
+  // The Elections app's index lists all 14 polls (queries/elections.js PARTY_TOTALS_COLS), each
+  // marked countedWith its same-day round or null; its home figure must agree with the site's.
+  const heads = [...bundleKeys].map((key) => ({ key, bodySlug: key.split('__')[0], date: key.split('__')[1], kind: 'general', contestType: 'election' }));
+  const rows = doc.rounds.map((/** @type {{ key: string, date: string, sameDayRound?: string }} */ r) => ({ key: r.key, bodySlug: 'cork-corporation', date: r.date, kind: 'general', contestType: 'election', countedWith: r.sameDayRound || null }));
+  assert.equal(rows.length, 14);
+  assert.equal(countedElections([...heads, ...rows]).length, countedElections([...heads, ...countedPartyTotalsRounds(doc)]).length);
+});
+
 test('a key or slug of a party-totals body is known as one', () => {
   assert.equal(isPartyTotalsKey('cork-corporation__1929-03-20'), true);
   assert.equal(isPartyTotalsKey('cork-corporation-1929-03-20'), true);

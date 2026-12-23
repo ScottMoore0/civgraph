@@ -801,6 +801,8 @@ export interface ElectionsIndexOfBodyAnswer {
     votingSystem?: string | null;
     contestStatus?: string | null;
     layerId?: string | null;
+    partyTotalsOnly?: number;
+    countedWith?: string | null;
     [key: string]: unknown;
   }>;
   count: number;
@@ -821,6 +823,8 @@ export interface ElectionsIndexAnswer {
     votingSystem?: string | null;
     contestStatus?: string | null;
     layerId?: string | null;
+    partyTotalsOnly?: number;
+    countedWith?: string | null;
     [key: string]: unknown;
   }>;
   count: number;
