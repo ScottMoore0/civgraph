@@ -147,6 +147,9 @@ export const STATISTICS_ICONS = {
   'flooding-and-coastal-risk-extreme-sea-levels': 'droplets',
   'geophysics-and-geochemical-survey-tellus-rural-soil': 'mountain',
   'municipal-services-and-utilities-authorised-waste-sites': 'building',
+  // The 1901 return of local government electors (w62-1901-cork) has no drawing of its own yet: it
+  // takes the icon of Government & Administration, where the local government boundaries are.
+  'census-statistics-local-government-electors-1901': 'landmark',
 };
 
 /** Each category of the Statistics section (Census, Other), as a shelf: its icon. @type {Record<string, string>} */
