@@ -8,7 +8,7 @@ import { escapeHtml } from '../pkg/core/src/html.js';
 import { filterPanelHtml } from './filter-panel.js';
 import { electionKindLabels } from '../pkg/registries/src/browser/election-type-names.mjs';
 import { jurisdictions } from '../pkg/registries/src/browser/jurisdiction-names.mjs';
-import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParams, pageStatus } from './list-view.js';
+import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParams, pageStatus, searchKindValue } from './list-view.js';
 
 /** @typedef {import('./list-view.js').ListAddress} ListAddress */
 /** @typedef {import('./browse-api.js').ListAnswer} ListAnswer */
@@ -172,15 +172,26 @@ export function listPagerHtml(type, address, answer, fmt, csvHref) {
  * (its own search; its count is not known before it is opened).
  * @param {string} q @param {string} current @param {Record<string, number>} counts
  * @param {{ type: string, label: string }[]} types  every type in the site's order
- * @param {Formats} fmt @param {(search: { q: string, type: string, page: number }) => string} route
+ * @param {Formats} fmt @param {(search: import('./list-view.js').SearchAddress) => string} route
+ * @param {string} [section]  the catalogue section the search is limited to, which the tabs keep
  */
-export function searchTabsHtml(q, current, counts, types, fmt, route) {
+export function searchTabsHtml(q, current, counts, types, fmt, route, section = '') {
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const tab = (/** @type {string} */ type, /** @type {string} */ label, /** @type {number | null} */ n) =>
-    `<li><a class="cg-tabs__tab" href="${attr(route({ q, type, page: 1 }))}" data-browse-link${current === type ? ' aria-current="true"' : ''}>${escapeHtml(label)}${n === null ? '' : ` <small>${escapeHtml(fmt.number(n))}</small>`}</a></li>`;
+    `<li><a class="cg-tabs__tab" href="${attr(route({ q, type, section, page: 1 }))}" data-browse-link${current === type ? ' aria-current="true"' : ''}>${escapeHtml(label)}${n === null ? '' : ` <small>${escapeHtml(fmt.number(n))}</small>`}</a></li>`;
   return `<ul class="cg-tabs__list browse-search-tabs" aria-label="Kinds of record">${tab('', 'All', total)}${types
     .filter((t) => t.type === 'proni' || counts[t.type] || current === t.type)
     .map((t) => tab(t.type, t.label, t.type === 'proni' ? null : counts[t.type] || 0)).join('')}</ul>`;
+}
+
+/**
+ * The options of the search box's Kind select: every type of record in the site's order, with the
+ * kinds of source (Books, Tables, Sources) indented under theirs.
+ * @param {{ type: string, label: string }[]} types @param {readonly (readonly [string, string])[]} sourceKinds  [id, name]
+ */
+export function searchKindOptions(types, sourceKinds) {
+  const option = (/** @type {string} */ value, /** @type {string} */ label, indent = '') => `<option value="${attr(value)}">${indent}${escapeHtml(label)}</option>`;
+  return `${option('', 'All')}${types.map(({ type, label }) => option(type, label) + (type === 'sources' ? sourceKinds.map(([kind, name]) => option(searchKindValue({ type, kind }), name, '\u00a0\u00a0')).join('') : '')).join('')}`;
 }
 
 /**

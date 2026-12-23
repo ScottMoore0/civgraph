@@ -10,6 +10,7 @@ A plain HTML/CSS/JS page. No framework, no bundler; the browser loads
 | `index.html` | The unscoped page at `/browse/` |
 | `browse.js` | All the behaviour: list views, filters, facets, detail records |
 | `browse.css` | The app's own styling; tables, pagers, tabs and button groups come from `/assets/ui/components.css`, linked before it |
+| `sections-view.js` | The catalogue's sections (Boundaries, Places, Statistics...): the Books / Tables / Sources list's groups and the search page's Section filter, from `/_api/find?view=sections` |
 | `filter-panel.js` | The bar over a list: its filters (behind a "Filters" button on a phone), the record count, Clear |
 
 ## Three entry points, one application
@@ -59,6 +60,14 @@ and slug maps are split by a hash of the key (`lookupBucket`, FNV-1a, the same f
 `browse.js`, `scripts/build/build-browse-indexes.mjs` and `scripts/build/graph/build-semantic-graph.mjs`
 — they must agree), so a page reads about 300 KB instead of 56 MB. The lookup's `version`
 goes on every graph URL, because the graph is served with a day's `max-age`.
+
+**The sources list is grouped by the Maps page's sections** (owner, 23 Dec 2026). The records build
+reads the sections, headings and names from `data/catalogue/catalogue.json` and
+`data/registries/catalogue-kinds.json`, and places each record by its map, its election or the rules of
+`data/catalogue/source-sections.json` (`packages/loader/src/source-sections.mjs`). A record's place and kind
+(Books, Tables, Sources) are terms of the search index, so `/_api/find` and `/_api/sources` filter by
+`section=` and `kind=`. An old `?f.category=` address opens the group that took its place, or the same
+records where no one group did.
 
 ## Where the data comes from
 

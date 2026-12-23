@@ -53,6 +53,95 @@ test('the index page searches everything: suggestions as you type, the search pa
   expect(seen.errors).toEqual([]);
 });
 
+// The search filter and the sources list by the catalogue's sections (Phelim Birch's requests; owner, 23 Dec 2026).
+test('the search box is limited to one kind: its suggestions, the search page, and back by its address', async ({ page }) => {
+  const seen = watch(page);
+  await page.goto(`${BASE}/browse/`);
+  const box = page.locator('#browseSearch');
+  const kind = page.getByLabel('Kind', { exact: true });
+  await expect(kind).toBeVisible();
+  expect(await kind.locator('option').count()).toBeGreaterThan(12);
+  await kind.selectOption({ label: 'Maps' });
+  await box.fill('ward');
+  const groups = page.locator('#browseSuggest .browse-suggest__group');
+  await expect(groups).toHaveText(['Map'], { timeout: 15_000 });
+  // By keyboard: the select is the next stop after the box, and the next suggestions are of its new kind.
+  await box.press('Tab');
+  await expect(kind).toBeFocused();
+  await kind.selectOption('sources/tables');
+  await expect(page.locator('#browseSuggest')).toBeHidden();
+  await box.press('End');
+  await box.pressSequentially('s');
+  await expect(groups).toHaveText(['Source'], { timeout: 15_000 });
+  await box.press('Backspace');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/#\/search\?q=ward&type=sources&kind=tables$/);
+  await expect(page.locator('.browse-result').first()).toBeVisible({ timeout: 15_000 });
+  await page.reload();
+  await expect(kind).toHaveValue('sources/tables');
+  // On the search page a new kind searches at once and keeps the focus.
+  await kind.selectOption('persons');
+  await expect(page).toHaveURL(/#\/search\?q=ward&type=persons$/);
+  await expect(page.locator('.browse-search-tabs [aria-current="true"]')).toContainText('Persons');
+  await expect(kind).toBeFocused();
+  // A list has filters of its own.
+  await page.goto(`${BASE}/browse/#/elections`);
+  await expect(kind).toBeHidden();
+  expect(seen.errors).toEqual([]);
+});
+
+test('a search is narrowed to a section of the catalogue, and the tabs keep it', async ({ page }) => {
+  const seen = watch(page);
+  await page.goto(`${BASE}/browse/#/search?q=ward`);
+  const section = page.getByLabel('Section', { exact: true });
+  await expect(section).toBeVisible({ timeout: 15_000 });
+  await section.selectOption('boundaries');
+  await expect(page).toHaveURL(/section=boundaries/);
+  await expect(section).toHaveValue('boundaries');
+  await expect(section).toBeFocused();
+  await expect(page.locator('.browse-search-tabs')).not.toContainText('Persons');
+  await page.locator('.browse-search-tabs a', { hasText: 'Maps' }).click();
+  await expect(page).toHaveURL(/type=maps&section=boundaries/);
+  await expect(page.locator('.browse-result__kind').first()).toHaveText('Map');
+  expect(seen.errors).toEqual([]);
+});
+
+test('Books / Tables / Sources is grouped by the sections of the catalogue', async ({ page, request }) => {
+  const seen = watch(page);
+  const { sections } = await (await request.get(`${BASE}/_api/find?view=sections`)).json();
+  const held = sections.filter((s) => s.counts.sources);
+  await page.goto(`${BASE}/browse/#/sources`);
+  // The contents: every section of the data, with its headings.
+  await expect(page.locator('.browse-sections h2 a > span:first-child')).toHaveText(held.map((s) => s.name), { timeout: 20_000 });
+  await expect(page.locator('.browse-filter--chips a')).toHaveCount(held.length + 1);
+  await page.locator('.browse-sections a', { hasText: 'Life Expectancy' }).click();
+  await expect(page).toHaveURL(/f\.section=statistics%2Fother%2F/);
+  await expect(page.locator('.browse-controls__status')).toContainText('Statistics › Other › Life Expectancy');
+  await expect(page.locator('.browse-sections')).toHaveCount(0);
+  await expect(page.locator('.browse-filter--chips [aria-current="true"]')).toContainText('Statistics');
+  // A section's button, then a kind; both in the address, and Clear takes both away.
+  await page.locator('.browse-filter--chips a', { hasText: 'Boundaries' }).click();
+  await expect(page.locator('.browse-filter--chips [aria-current="true"]')).toBeFocused();
+  await page.getByLabel('Type', { exact: true }).selectOption('books');
+  await expect(page).toHaveURL(/f\.section=boundaries&f\.kind=books/);
+  await expect(page.locator('.browse-card').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page).toHaveURL(/#\/sources$/);
+  await expect(page.locator('.browse-sections')).toBeVisible();
+  expect(seen.errors).toEqual([]);
+});
+
+test('an old category of the sources list opens its new group, or the same records where it has none', async ({ page }) => {
+  await page.goto(`${BASE}/browse/#/sources?f.category=Books`);
+  await expect(page).toHaveURL(/#\/sources\?f\.kind=books$/, { timeout: 20_000 });
+  await page.goto(`${BASE}/browse/#/sources?f.category=Census%20sources`);
+  await expect(page).toHaveURL(/#\/sources\?f\.section=statistics%2Fcensus$/, { timeout: 20_000 });
+  await page.goto(`${BASE}/browse/#/sources?f.category=${encodeURIComponent('Statistics (NISRA)')}`);
+  await expect(page.locator('.browse-controls__status')).toContainText('Statistics (NISRA)', { timeout: 20_000 });
+  await expect(page.locator('.browse-card__meta').first()).toContainText('Statistics (NISRA)');
+  await expect(page).toHaveURL(/f\.category=/);
+});
+
 test('an address with words opens the search page for them', async ({ page }) => {
   await page.goto(`${BASE}/browse/?q=cork%20borough`);
   await expect(page).toHaveURL(/#\/search\?q=cork\+borough$/);
@@ -200,9 +289,9 @@ test.describe('on a phone', () => {
     await expect(row).toBeVisible({ timeout: 20_000 });
     expect((await row.boundingBox())?.height).toBeLessThan(110);
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const address of ['', '#/elections', '#/persons', '#/maps']) {
+    for (const address of ['', '#/elections', '#/persons', '#/maps', '#/sources', '#/sources?f.section=statistics', '#/search?q=ward&section=boundaries']) {
       await page.goto(`${BASE}/browse/${address}`);
-      await expect(page.locator('.browse-portal-section, .browse-grid, .browse-list-table').first()).toBeVisible({ timeout: 20_000 });
+      await expect(page.locator('.browse-portal-section, .browse-grid, .browse-list-table, .browse-results-list').first()).toBeVisible({ timeout: 20_000 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), address).toBeLessThanOrEqual(0);
     }
   });

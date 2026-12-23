@@ -1,6 +1,6 @@
 // Browse's lists paged from D1 (/_api index answers): records, pages, facets, the list as CSV; moved
 // verbatim from browse.js (refactor R8c, 5 Dec 2026).
-import { PARTY_NAMES_URL, indexFacetsUrl, indexUrl, recordUrl } from './browse-api.js';
+import { catalogueSections, PARTY_NAMES_URL, indexFacetsUrl, indexUrl, recordUrl } from './browse-api.js';
 import { els, ENTITY_CONFIG, LIST_PAGE_SIZE, state } from './context.js';
 import { loadJson, loadJsonRetry } from './data.js';
 import {
@@ -8,7 +8,8 @@ import {
   renderListFilterControls, renderSourceControls,
 } from './lists.js';
 import { renderRegisterInterestControls } from './register-interests.js';
-import { renderLoadFailed, renderSeq } from './router.js';
+import { renderLoadFailed, renderSeq, syncListAddress } from './router.js';
+import { sourceDirectoryHtml, withoutOldCategory } from './sections-view.js';
 import { escapeAttr, formatNumber, normalizeArray } from './util.js';
 /**
  * @typedef {import('./browse-types.js').EntityConfig} EntityConfig
@@ -108,6 +109,15 @@ async function fetchIndexFacets(type) {
 }
 
 /**
+ * The catalogue's sections, asked once; without them (the request failed, or a database from before
+ * them) the lists and the search work as they did, with no sections to choose.
+ */
+export async function loadSections() {
+  try { state.sections ||= await catalogueSections(); } catch { /* no sections to choose */ }
+  return state.sections;
+}
+
+/**
  * Render a listing from D1 rather than from a loaded index.
  *
  * Pages ACCUMULATE: "Show more" fetches the next page and appends, so the rendered list
@@ -126,7 +136,16 @@ export async function renderServerList(type, { append = false } = {}) {
   const token = renderSeq;
   if (!append) els.results.innerHTML = '<div class="browse-loading">Loading browse data...</div>';
   const personFacets = isPersons ? await loadPersonFacets() : null;
+  const sections = isSources ? await loadSections() : null;
   if (token !== renderSeq) return;
+  // An address with an old category (?f.category=Tables) becomes that of the group that took its place.
+  if (sections) {
+    const filters = withoutOldCategory(state.sourceFilters, sections.categories);
+    if (filters !== state.sourceFilters) {
+      state.sourceFilters = /** @type {typeof state.sourceFilters} */ (filters);
+      syncListAddress();
+    }
+  }
   const personSort = isPersons ? listSortOption('persons') : null;
   const request = {
     query: state.query,
@@ -183,7 +202,8 @@ export async function renderServerList(type, { append = false } = {}) {
   const status = listCountText(page.total, unfiltered);
   els.results.innerHTML = `
     ${isRegister ? renderRegisterInterestControls(null, status, facets) : ''}
-    ${isSources ? renderSourceControls(status, facets) : ''}
+    ${isSources ? renderSourceControls(status, facets, sections) : ''}
+    ${isSources && !state.query && !Object.values(state.sourceFilters).some(Boolean) ? sourceDirectoryHtml(sections, formatNumber) : ''}
     ${isPersons ? renderListFilterControls('persons', null, status, personFacets?.facets || {}) : ''}
     <div class="browse-grid">${items.map((item) => renderCard(type, item, config)).join('')}</div>
     ${more}

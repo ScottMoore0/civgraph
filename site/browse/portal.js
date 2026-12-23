@@ -11,6 +11,8 @@ import {
 } from './head.js';
 import { readerTitle } from './lists.js';
 import { renderGroups } from './router.js';
+import { sectionCount } from './sections-view.js';
+import { loadSections } from './server-list.js';
 import { escapeAttr, formatNumber } from './util.js';
 /**
  * @typedef {import('./browse-types.js').BrowseItem} BrowseItem
@@ -74,8 +76,8 @@ const MAPS_PAGE = '<a href="/maps/">Maps</a> page';
 /** @type {{ id: string, title: string, href: string, count: boolean, html: string }[]} */
 const PHELIM_SECTIONS = [
   { id: 'maps', title: 'Maps', href: '#/maps', count: true, html: `Our collection of maps. Alternatively, you can view this collection on our ${MAPS_PAGE}.` },
-  // No list of statistical tables yet: his section opens the sources' Tables filter, without a count.
-  { id: 'tables', title: 'Statistical Tables', href: '#/sources?f.category=Tables', count: false, html: `Our collection of statistical tables. Alternatively, you can visualise this collection on our ${MAPS_PAGE}.` },
+  // His section opens the tables of the sources list's Statistics section, without a count.
+  { id: 'tables', title: 'Statistical Tables', href: '#/sources?f.section=statistics&f.kind=tables', count: false, html: `Our collection of statistical tables. Alternatively, you can visualise this collection on our ${MAPS_PAGE}.` },
   { id: 'elections', title: 'Elections', href: '#/elections', count: true, html: `Our collection of election and referendum data. Alternatively, you can visualise this collection on our ${MAPS_PAGE}.` },
   { id: 'parties', title: 'Political parties', href: '#/parties', count: true, html: 'Our profiles of Ireland’s political parties and labels.' },
   { id: 'persons', title: 'Persons', href: '#/persons', count: true, html: 'Our profiles of election candidates and government officials.' },
@@ -99,6 +101,8 @@ function renderPhelimSection(section) {
 
 /** The lists' counts in the rail and the directory, from the lists themselves (Browse review A2: the rail said 27,928 elections, the list 26,517). */
 export async function loadListTotals() {
+  // /catalogue/'s directory links the sources' sections.
+  if (state.isHome && inSection('sources') && SECTION_LAYER && await loadSections() && state.isHome) renderPortalLanding();
   try {
     const answers = await Promise.all(Object.keys(LIST_VIEWS).map((type) => listPage(listApiQuery(type, { ...parseListAddress(type, new URLSearchParams(), slugify), size: 50 }), pageLifetime.signal)));
     state.listTotals = Object.fromEntries(answers.map((answer) => [answer.type, answer.total]));
@@ -209,7 +213,9 @@ function allPortalSections() {
       count: counts['sources'],
       summary: 'Books, tables, datasets, map source files, downloads, references, and provider records.',
       columns: [
-        { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.category': 'Books' })], ['Tables', portalLink('sources', { 'f.category': 'Tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })], ['Election sources', portalLink('sources', { 'f.category': 'Election sources' })]] },
+        { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.kind': 'books' })], ['Tables', portalLink('sources', { 'f.kind': 'tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })]] },
+        // The catalogue's sections, once they are loaded (loadListTotals).
+        { heading: 'Section', links: (state.sections?.sections || []).filter((s) => sectionCount(s, 'sources')).map((s) => [s.name, portalLink('sources', { 'f.section': s.path })]) },
         { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })], ['All publishers', '/browse/publishers/']] }
       ]
     },
@@ -233,7 +239,7 @@ function renderPortalSection(section) {
     <section id="portal-${escapeAttr(section.id)}" class="browse-portal-section">
       <h2><a href="${escapeAttr(section.href)}" data-browse-link><span>${escapeHtml(section.title)}</span> <span class="browse-count">${formatNumber(count)}</span></a></h2>
       <p>${escapeHtml(section.summary)}</p>
-      ${section.columns.length ? `<div class="browse-portal-links">${section.columns.map((column) => `
+      ${section.columns.length ? `<div class="browse-portal-links">${section.columns.filter((column) => column.links.length).map((column) => `
         <div>
           <h3>${escapeHtml(column.heading)}</h3>
           <ul>${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}</ul>

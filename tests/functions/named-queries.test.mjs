@@ -71,6 +71,7 @@ const BUILDER_SAMPLES = {
   'elections.ELECTION_CARDS.listCount': [['WHERE list_card IS NOT NULL']],
   'browse-lists.FIND.page': [[[['?3', '?4']], null, '?5', '?6'], [[['?3', '?4'], ['?5', '?6']], '?7', '?8', '?9']],
   'browse-lists.FIND.counts': [[[['?1', '?2']]], [[['?1', '?2'], ['?3', '?4']]]],
+  'browse-lists.GROUPS.filter': [[['?1', '?2'], ['?3', '?4', '?5'], false], [['?1', '?2'], ['?3', '?4', '?5'], true]],
   'browse-lists.LISTS.page': [['', 'ord, slug', 1], [' AND scope IN (?2) AND year_to >= ?3', 'date IS NULL, date DESC, ord, slug', 3]],
   'browse-lists.LISTS.count': [[''], [' AND search_norm LIKE ?2']],
   'browse-lists.LISTS.facet': [['scope', 'scope', ''], ['body_slug', 'body', ' AND kind IN (?2)']],
@@ -118,6 +119,7 @@ const FRAGMENTS = {
   'elections.ELECTION_CARDS.bodyFilter': 'SELECT 1 FROM election_cards WHERE ',
   'elections.ELECTION_CARDS.decadeFilter': 'SELECT 1 FROM election_cards WHERE ',
   'elections.ELECTION_CARDS.wordFilter': 'SELECT 1 FROM election_cards WHERE ',
+  'browse-lists.GROUPS.filter': 'SELECT 1 FROM sources WHERE ',
   'cards.PERSONS.partyFilter': 'SELECT 1 FROM person_cards WHERE ',
   'cards.PERSONS.partyFilterFromCards': 'SELECT 1 FROM person_cards WHERE ',
 };

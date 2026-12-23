@@ -11,7 +11,8 @@
 
 /**
  * The records with every one of `words` words (each a pair of placeholders, its range's low and
- * high ends), optionally of one type.
+ * high ends), optionally of one type. A catalogue section is one more such range: the terms of a
+ * section are the prefixes of its headings' (packages/core/src/browse-groups.mjs).
  * @param {string[][]} words  [[lo, hi], ...] placeholders, e.g. [['?3', '?4']]
  * @param {string | null} type  the type's placeholder, or null for every type
  */
@@ -30,9 +31,23 @@ export const FIND = Object.freeze({
     `SELECT d.type, d.slug, d.label, d.detail, d.year_from AS yearFrom, d.year_to AS yearTo FROM browse_search d
      WHERE ${hits(words, type)}
      ORDER BY (d.label_norm = ?1) DESC, (d.label_norm LIKE ?2) DESC, d.boost DESC, d.ord LIMIT ${limit} OFFSET ${offset}`,
+  /** [the sections row's id] -> { detail }: the sections document, one row by its key */
+  sections: 'SELECT detail FROM browse_search WHERE doc_id = ?1',
   /** [...word ranges] -> { type, n }: how many records of each type have the words */
   counts: (/** @type {string[][]} */ words) =>
     `SELECT d.type, COUNT(*) AS n FROM browse_search d WHERE ${hits(words, null)} GROUP BY d.type ORDER BY d.type`,
+});
+
+export const GROUPS = Object.freeze({
+  /**
+   * A filter clause for an index list: the records of `type` whose section or kind terms fall in a
+   * range (placeholders of its low and high ends, and of the type's prefix, its end and its length
+   * plus one). The terms are read on browse_search_terms' own key. `broad`: the group holds a good
+   * part of the list, so the list is walked in its order and tested ('+' keeps the slug index out),
+   * which stops at the page's last row; else the group's records are fetched by slug.
+   */
+  filter: (/** @type {[string, string]} */ [lo, hi], /** @type {[string, string, string]} */ [from, to, cut], /** @type {boolean} */ broad) =>
+    `${broad ? '+' : ''}slug IN (SELECT substr(doc_id, ${cut}) FROM browse_search_terms WHERE term >= ${lo} AND term < ${hi} AND doc_id >= ${from} AND doc_id < ${to})`,
 });
 
 export const LISTS = Object.freeze({

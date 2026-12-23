@@ -7,6 +7,7 @@
  * An address written before (?f.body=Dáil Éireann, ?f.decade=1990s, ?f.results=elections,
  * ?f.category=Townlands, ?shown=400) still opens the list it named.
  */
+import { searchHasSections } from './sections-view.js';
 
 /**
  * A filter of a list: its parameter, its label, and how it is drawn (chips: the catalogue's
@@ -236,21 +237,41 @@ export function activeFilterCount(type, address) {
 }
 
 /**
- * The search page's state (#/search?q=...&type=persons&page=2) and back.
+ * A search: its words, the type of record it is limited to ('' for every type), the kind of source
+ * (books, tables, sources) where that type is sources, the section of the catalogue, and the page.
+ * @typedef {{ q: string, type: string, kind?: string, section?: string, page: number }} SearchAddress
+ */
+
+/**
+ * The search page's state (#/search?q=...&type=sources&kind=books&section=statistics&page=2) and back.
  * @param {URLSearchParams} params
- * @returns {{ q: string, type: string, page: number }}
+ * @returns {SearchAddress}
  */
 export function parseSearchAddress(params) {
-  return { q: (params.get('q') || '').trim(), type: (params.get('type') || '').trim(), page: Math.max(1, Math.floor(Number(params.get('page')) || 1)) };
+  const type = (params.get('type') || '').trim();
+  const kind = type === 'sources' ? (params.get('kind') || '').trim() : '';
+  const section = searchHasSections(type) ? (params.get('section') || '').trim() : '';
+  return { q: (params.get('q') || '').trim(), type, ...(kind ? { kind } : {}), ...(section ? { section } : {}), page: Math.max(1, Math.floor(Number(params.get('page')) || 1)) };
+}
+
+/** What the search box's Kind select holds for a search: its type, with the kind of source after a '/'. @param {{ type: string, kind?: string }} search */
+export const searchKindValue = ({ type, kind }) => (kind ? `${type}/${kind}` : type);
+/** The type and kind of a value of that select. @param {string} value @returns {{ type: string, kind: string }} */
+export function searchKindOf(value) {
+  const [type = '', kind = ''] = value.split('/');
+  return { type, kind };
 }
 
 /**
- * @param {{ q: string, type: string, page: number }} search
+ * A search's route. A kind of source and a section are left out where the type has none.
+ * @param {SearchAddress} search
  * @returns {string} the route, '#/search?...'
  */
-export function searchRoute({ q, type, page }) {
+export function searchRoute({ q, type, kind, section, page }) {
   const params = new URLSearchParams({ q });
   if (type) params.set('type', type);
+  if (kind && type === 'sources') params.set('kind', kind);
+  if (section && searchHasSections(type)) params.set('section', section);
   if (page > 1) params.set('page', String(page));
   return `#/search?${params}`;
 }

@@ -2769,6 +2769,111 @@ p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space
   border-radius: var(--radius-lg);
 }
 
+/* The Kind select beside the box: under it in the sidebar, on its line where there is room. */
+.browse-search-bar {
+  margin-bottom: var(--space-2);
+}
+
+.browse-search-kind {
+  display: flex;
+}
+
+.browse-search-kind[hidden] {
+  display: none;
+}
+
+.browse-search-kind select {
+  flex: 1 1 auto;
+}
+
+[data-browse-home] .browse-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-width: 64rem;
+  margin: 0;
+}
+
+[data-browse-home] .browse-search-bar .browse-search.cg-search {
+  flex: 1 1 18rem;
+}
+
+[data-browse-home] .browse-search-kind select {
+  width: 14rem;
+}
+
+/* The contents of the sources list (sections-view.js): the catalogue's sections, each with its headings. */
+.browse-sections {
+  columns: 26rem 2;
+  column-gap: var(--space-6);
+  margin-bottom: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.browse-sections__block {
+  margin-bottom: var(--space-3);
+  break-inside: avoid;
+}
+
+.browse-sections a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.browse-sections a:hover > span:first-child,
+.browse-sections a:focus-visible > span:first-child {
+  text-decoration: underline;
+}
+
+.browse-sections h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+
+.browse-sections h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.browse-sections__row + .browse-sections__row {
+  margin-top: var(--space-2);
+}
+
+.browse-sections ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.browse-search-section select {
+  width: 16rem;
+}
+
+@media (max-width: 600px) {
+  [data-browse-home] .browse-search-kind,
+  .browse-search-section .browse-filter {
+    display: flex;
+    flex: 1 1 100%;
+  }
+
+  [data-browse-home] .browse-search-kind select {
+    width: auto;
+  }
+
+  .browse-search-section select {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
 .browse-suggest {
   position: absolute;
   top: 100%;

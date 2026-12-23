@@ -9,6 +9,7 @@ import { filterPanelHtml } from './filter-panel.js';
 import { renderThumbnail } from './maps.js';
 import { renderRegisterInterestList } from './register-interests.js';
 import { ballotLabelsShown } from './router.js';
+import { headingTrail, sourceSectionControls } from './sections-view.js';
 import {
   cleanStatus, escapeAttr, filterItems, formatDate, formatNumber, metaForItem, normalizeArray,
   publicationStatusLabel, renderMeta, statusLabel, summaryForItem,
@@ -21,13 +22,12 @@ import {
  * @typedef {import('./browse-types.js').Json} Json
  */
 
-// The Catalogue's facet bar. Each key is already a filter the /_api/sources endpoint
+// The Catalogue's facet bar, after its sections and kinds (sections-view.js). Each key is already a filter the /_api/sources endpoint
 // accepts and a key in its precomputed facets blob, so adding one here is a server change
 // (a column and a facet in packages/loader/src/browse-columns.mjs) plus a line below -- never a
 // scan of the 40,553 records in the browser, which is what this listing used to do.
 const SOURCE_FILTERS = [
   { key: 'provider', label: 'Publisher' },
-  { key: 'category', label: 'Category' },
   { key: 'license', label: 'Licence' },
   { key: 'publicationStatus', label: 'Publication status' },
 ];
@@ -259,14 +259,14 @@ export const filterPanelOpen = () => state.filterPanel.state() === 'open';
  * @param {number} count
  */
 export function announceList(config, count) {
-  const key = `${config.label}|${state.query}|${JSON.stringify(state.listFilters[state.activeType] || {})}|${count}`;
+  const key = `${config.label}|${state.query}|${JSON.stringify(state.activeType === 'sources' ? state.sourceFilters : state.listFilters[state.activeType] || {})}|${count}`;
   if (state.lastListAnnouncement === key) return;
   state.lastListAnnouncement = key;
   announce(`${config.label}: ${formatNumber(count)} ${count === 1 ? 'record' : 'records'}${state.query ? ` matching ${state.query}` : ''}.`);
 }
 
 /**
- * The Catalogue facet bar, in the shape every open-data portal uses: publisher, category,
+ * The Catalogue facet bar: the sections of the catalogue and the kinds of source, then publisher,
  * licence and status, each a single select over values precomputed server-side.
  *
  * Options come from `/_api/sources?facets=1`, never from the rendered page: a filter built
@@ -274,9 +274,10 @@ export function announceList(config, count) {
  * later in the 40,553.
  * @param {string} status  the list's count
  * @param {Record<string, Json> | null | undefined} facets
+ * @param {import('./browse-api.js').SectionsAnswer | null} [sections]
  */
-export function renderSourceControls(status, facets) {
-  const active = SOURCE_FILTERS.filter((f) => state.sourceFilters[f.key]).length;
+export function renderSourceControls(status, facets, sections = null) {
+  const active = Object.values(state.sourceFilters).filter(Boolean).length;
   const selects = SOURCE_FILTERS.map((filter) => {
     const options = Array.isArray(facets?.[filter.key]) ? facets[filter.key] : [];
     if (!options.length) return '';
@@ -292,7 +293,9 @@ export function renderSourceControls(status, facets) {
     `;
   }).join('');
   return filterPanelHtml({
-    label: 'Catalogue filters', fields: selects, status, active, clear: active ? 'data-source-clear-filters' : '', open: filterPanelOpen(),
+    // The count names the heading in full, and an old address's category, which has no select of its own.
+    label: 'Catalogue filters', fields: `${sourceSectionControls(sections, state.sourceFilters, formatNumber, state.query)}${selects}`,
+    status: [headingTrail(sections?.sections || [], state.sourceFilters['section'] || ''), state.sourceFilters['category'], status].filter(Boolean).join(': '), active, clear: active ? 'data-source-clear-filters' : '', open: filterPanelOpen(),
   });
 }
 

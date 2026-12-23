@@ -2,13 +2,16 @@
 // Dec 2026).
 import { settle, SUGGESTIONS } from './state-machines.js';
 import { escapeHtml } from '../pkg/core/src/html.js';
+import { SOURCE_KINDS } from '../pkg/core/src/browse-groups.mjs';
 import { findRecords, suggestRecords } from './browse-api.js';
-import { parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
-import { foundRecordHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
+import { parseSearchAddress, searchKindOf, searchKindValue, searchRoute, suggestionGroups } from './list-view.js';
+import { foundRecordHtml, searchKindOptions, searchTabsHtml, suggestionsHtml } from './list-render.js';
+import { searchHasSections, searchSectionHtml } from './sections-view.js';
+import { loadSections } from './server-list.js';
 import { announce, els, ENTITY_CONFIG, sectionTypes, state } from './context.js';
 import { sectionName, setDocumentHead } from './head.js';
 import { fetchProniSearch, PRONI_SEARCH_LIMIT, proniResultRow } from './proni.js';
-import { ENTITY_TYPES, FORMATS, navigateTo, newViewSignal, renderLoadFailed, renderSeq } from './router.js';
+import { changeSearch, ENTITY_TYPES, FORMATS, navigateTo, newViewSignal, renderLoadFailed, renderSeq } from './router.js';
 import { countText, escapeAttr, formatNumber, normalizeArray } from './util.js';
 /**
  * @typedef {import('./browse-types.js').BrowseItem} BrowseItem
@@ -17,6 +20,8 @@ import { countText, escapeAttr, formatNumber, normalizeArray } from './util.js';
 
 // How long the typeahead waits after a key before it asks (Browse review C.5: about 150 ms).
 export const SUGGEST_DELAY_MS = 150;
+/** How many suggestions a search limited to one kind shows. */
+const SUGGESTIONS_OF_A_KIND = 8;
 
 /** What a kind of record is called on the search page and in the typeahead. @param {string} type */
 function kindLabel(type) {
@@ -44,6 +49,7 @@ export async function renderSearchPage() {
   const search = parseSearchAddress(state.routeParams || new URLSearchParams());
   state.query = search.q;
   if (els.search && document.activeElement !== els.search) els.search.value = search.q;
+  if (els.searchKind) els.searchKind.value = searchKindValue(search);
   els.hero.innerHTML = `
     <h1 class="browse-title">${search.q ? `Search: “${escapeHtml(search.q)}”` : 'Search'}</h1>`;
   setDocumentHead({ title: `${search.q ? `${search.q} – ` : ''}Search – ${sectionName()} – Civgraph` });
@@ -71,13 +77,14 @@ export async function renderSearchPage() {
   /** @type {import('./browse-api.js').FindAnswer} */
   let answer;
   try {
-    answer = await findRecords({ q: search.q, type: search.type, limit: SEARCH_PAGE_SIZE, offset: (search.page - 1) * SEARCH_PAGE_SIZE }, signal);
+    answer = await findRecords({ q: search.q, type: search.type, section: search.section || '', kind: search.kind || '', limit: SEARCH_PAGE_SIZE, offset: (search.page - 1) * SEARCH_PAGE_SIZE }, signal);
   } catch (error) {
     if (token !== renderSeq || signal.aborted) return;
     console.warn('Browse search failed.', error);
     renderLoadFailed({ label: 'Search', singular: 'Search', index: '', detailDir: null, layer: 'data' });
     return;
   }
+  const sections = searchHasSections(search.type) ? await loadSections() : null;
   if (token !== renderSeq) return;
   const pages = Math.max(1, Math.ceil(answer.total / SEARCH_PAGE_SIZE));
   const pageLink = (/** @type {number} */ page, /** @type {string} */ rel, /** @type {string} */ text) => `<a href="${escapeAttr(searchRoute({ ...search, page }))}" rel="${rel}" data-browse-link>${escapeHtml(text)}</a>`;
@@ -85,7 +92,8 @@ export async function renderSearchPage() {
     ? `${formatNumber((search.page - 1) * SEARCH_PAGE_SIZE + 1)}–${formatNumber(Math.min(answer.total, search.page * SEARCH_PAGE_SIZE))} of ${countText(answer.total, 'record')}`
     : `No records match “${search.q}”${search.type ? ` among the ${kindLabel(search.type).toLowerCase()} records` : ''}.`;
   els.results.innerHTML = `
-    ${searchTabsHtml(search.q, search.type, answer.counts, searchTypes(), FORMATS, searchRoute)}
+    ${searchTabsHtml(search.q, search.type, answer.counts, searchTypes(), FORMATS, searchRoute, search.section)}
+    ${searchSectionHtml(sections, search.type, search.section || '')}
     ${answer.items.length ? `<ol class="browse-results-list" start="${(search.page - 1) * SEARCH_PAGE_SIZE + 1}">${answer.items.map((item) => foundRecordHtml(item, kindLabel(item.type), FORMATS)).join('')}</ol>` : ''}
     <nav class="cg-pager" aria-label="Pages of results">
       <p class="cg-pager__status" role="status">${escapeHtml(status)}</p>
@@ -121,23 +129,52 @@ export function closeSuggestions() {
   els.search?.removeAttribute('aria-activedescendant');
 }
 
+/** What the box's Kind select is set to: a type of record and, for sources, their kind. */
+const chosenKind = () => searchKindOf(els.searchKind?.value || '');
+
+/** Fill the box's Kind select (Phelim Birch's request; owner approval, 23 Dec 2026). */
+export function fillSearchKinds() {
+  if (els.searchKind) els.searchKind.innerHTML = searchKindOptions(searchTypes(), SOURCE_KINDS);
+}
+
+/**
+ * The Kind select's change: on the search page the same words among the kind chosen, and the
+ * section with them where that kind has sections. Elsewhere the next suggestions and Enter follow it:
+ * the box is not in use, so nothing opens under it.
+ */
+export function changeSearchKind() {
+  const q = els.search?.value.trim() || '';
+  if (state.activeType !== 'search') { closeSuggestions(); return; }
+  const { section = '' } = parseSearchAddress(state.routeParams || new URLSearchParams());
+  changeSearch(searchRoute({ q: q || state.query, ...chosenKind(), section, page: 1 }), '#browseSearchKind');
+}
+
+/** The Section select's change: the same search in the section chosen. @param {string} section */
+export function changeSearchSection(section) {
+  const search = parseSearchAddress(state.routeParams || new URLSearchParams());
+  changeSearch(searchRoute({ ...search, section, page: 1 }), '[data-search-section]');
+}
+
 /** @param {string} q */
 export async function showSuggestions(q) {
   suggestRun.abort();
   suggestRun = new AbortController();
   const { signal } = suggestRun;
   if (!suggestBox || q.replace(/\s+/g, '').length < 2) { closeSuggestions(); return; }
+  const kind = chosenKind();
   /** @type {import('./browse-api.js').FindAnswer} */
   let answer;
   try {
-    answer = await suggestRecords(q, signal);
+    // PRONI's catalogue has no suggestions: its search is its own.
+    answer = kind.type === 'proni' ? { q, total: 0, counts: {}, limit: 0, offset: 0, items: [] }
+      : kind.type ? await findRecords({ q, ...kind, limit: SUGGESTIONS_OF_A_KIND }, signal) : await suggestRecords(q, signal);
   } catch {
     if (!signal.aborted) closeSuggestions();
     return;
   }
   if (signal.aborted || els.search?.value.trim() !== q) return;
   suggestActive = -1;
-  suggestBox.innerHTML = suggestionsHtml(q, suggestionGroups(answer.items), kindLabel, FORMATS, searchRoute({ q, type: '', page: 1 }));
+  suggestBox.innerHTML = suggestionsHtml(q, suggestionGroups(answer.items, kind.type ? { perType: SUGGESTIONS_OF_A_KIND } : {}), kindLabel, FORMATS, searchRoute({ q, ...kind, page: 1 }));
   settle(suggestions, 'open');
   suggestBox.hidden = false;
   els.search?.setAttribute('aria-expanded', 'true');
@@ -167,5 +204,5 @@ export function submitSearchBox() {
   const chosen = suggestActive >= 0 ? suggestBox?.querySelectorAll('[role="option"]')[suggestActive] : null;
   if (chosen) { openSuggestion(String(chosen.getAttribute('data-suggest-href'))); return; }
   if (q.replace(/\s+/g, '').length < 2) return;
-  openSuggestion(searchRoute({ q, type: '', page: 1 }));
+  openSuggestion(searchRoute({ q, ...chosenKind(), page: 1 }));
 }
