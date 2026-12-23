@@ -1,7 +1,7 @@
 // The local papers of 1964 (owner approval of 23 Dec 2026, stream w64-facts): Enniskillen Borough of 20 May, two votes,
 // names and turnout; the Derrysteaton by-election of August. And the people split or joined on a second source.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -37,6 +37,17 @@ test('the Derrysteaton by-election records what the notice prints: the member, n
   const j = JSON.parse(text(`${S}lisnaskea-rural-district-council/1964-08-04/derrysteaton.json`));
   const [row, ...others] = j.Constituency.countGroup;
   assert.deepEqual([others.length, row.candidateName, row.Status, row.Candidate_First_Pref_Votes, row.Party_Name, row.unopposed], [0, 'Thomas Edward McPhillips', 'Elected', '', '', undefined]);
+});
+
+test('every council election with a results file is in the elections index, so the site shows it', () => {
+  // Derrysteaton's file was first added without its line in the index, and the build left it out without a word.
+  /** @type {{ slug: string, dates: { date: string, constituencies: string[] }[] }[]} */
+  const bodies = JSON.parse(text('data/elections-source/data/elections_index.json')).bodies;
+  const indexed = new Set(bodies.flatMap((b) => b.dates.map((d) => `${b.slug}/${d.date}`)));
+  const missing = readdirSync(path.join(ROOT, S)).filter((b) => /-(council|commissioners|aldermen)$/.test(b))
+    .flatMap((b) => readdirSync(path.join(ROOT, S, b)).filter((d) => /^\d{4}/.test(d)).map((d) => `${b}/${d}`)).filter((k) => !indexed.has(k));
+  assert.deepEqual(missing, []);
+  assert.ok(indexed.has('lisnaskea-rural-district-council/1964-08-04'));
 });
 
 test('the people settled on a second source: one man split, four joined, and the unsettled pairs left alone', () => {
