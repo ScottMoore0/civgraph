@@ -27,8 +27,9 @@ import glob
 import json
 import os
 import re
-import sqlite3
 import unicodedata
+
+from journal_offices_evidence import open_sqlite_handle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -160,7 +161,7 @@ class Contests:
     """The contests of a records build, read only."""
 
     def __init__(self, path):
-        self.db = sqlite3.connect('file:' + path.replace('\\', '/') + '?mode=ro', uri=True)
+        self.db = open_sqlite_handle(path, read_only=True)
         self.by_key = {}
 
     def of(self, key):
