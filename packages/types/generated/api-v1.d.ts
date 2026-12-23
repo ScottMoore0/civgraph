@@ -293,6 +293,110 @@ export interface ElectionsDetailAnswer {
       [key: string]: unknown;
     };
     statisticsOnly?: boolean;
+    ballotPaperStatistics?: {
+      source: {
+        title: string;
+        publisher: string;
+        url: string | null;
+        archiveUrl: string | null;
+        date: string | null;
+        page: string | null;
+        searchExtract: boolean;
+        [key: string]: unknown;
+      };
+      alsoIn: Array<{
+        title: string;
+        publisher: string;
+        url: string | null;
+        archiveUrl: string | null;
+        date: string | null;
+        page: string | null;
+        searchExtract: boolean;
+        [key: string]: unknown;
+      }>;
+      electorateNote: string | null;
+      licence: ({
+        name: string;
+        url: string;
+        [key: string]: unknown;
+      } | null);
+      rejected: ({
+        page: string;
+        of: "candidate" | "question";
+        rows: {
+          name: string;
+          officialMark: number;
+          moreThanOne: number;
+          identifiable: number;
+          uncertain: number;
+          total: number;
+          [key: string]: unknown;
+        }[];
+        total: {
+          officialMark: number;
+          moreThanOne: number;
+          identifiable: number;
+          uncertain: number;
+          total: number;
+          [key: string]: unknown;
+        };
+        [key: string]: unknown;
+      } | null);
+      postal: ({
+        page: string;
+        pageOfPdf: boolean;
+        regulation: string | null;
+        columns: string[];
+        proxies: boolean;
+        proxyPage: string | null;
+        rows: Array<{
+          name: string;
+          issued?: number | null;
+          replacements?: number | null;
+          returnedTooLateToReplace?: number | null;
+          receivedInTime?: number | null;
+          receivedLate?: number | null;
+          undelivered?: number | null;
+          notReceived?: number | null;
+          counted?: number | null;
+          envelopesRejected?: number | null;
+          proxies?: number | null;
+          [key: string]: unknown;
+        }>;
+        total: {
+          issued?: number | null;
+          replacements?: number | null;
+          returnedTooLateToReplace?: number | null;
+          receivedInTime?: number | null;
+          receivedLate?: number | null;
+          undelivered?: number | null;
+          notReceived?: number | null;
+          counted?: number | null;
+          envelopesRejected?: number | null;
+          proxies?: number | null;
+          [key: string]: unknown;
+        };
+        [key: string]: unknown;
+      } | null);
+      turnout: ({
+        page: string;
+        rows: {
+          name: string;
+          electorate: number;
+          votesCast: number;
+          turnoutPct: number;
+          [key: string]: unknown;
+        }[];
+        total: {
+          electorate: number;
+          votesCast: number;
+          turnoutPct: number;
+          [key: string]: unknown;
+        };
+        [key: string]: unknown;
+      } | null);
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -809,7 +913,7 @@ export interface ElectionsIndexAnswer {
 
 /** GET /api/v1/elections (key=<given> contest=<given>): One contest found by its Browse slug: candidates and counts */
 export interface ElectionsContestBySlugAnswer {
-  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for. */
   constituency: {
     [key: string]: unknown;
   };
@@ -826,7 +930,7 @@ export interface ElectionsContestBySlugAnswer {
 
 /** GET /api/v1/elections (key=<given> constituencyName=<given>): One contest found by its name */
 export interface ElectionsContestByNameAnswer {
-  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for. */
   constituency: {
     [key: string]: unknown;
   };
@@ -843,7 +947,7 @@ export interface ElectionsContestByNameAnswer {
 
 /** GET /api/v1/elections (key=<given> constituency=<given>): One contest by its sequence number */
 export interface ElectionsContestAnswer {
-  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. */
+  /** The contest's result. winnerParty: The winning party: the party with the most seats (in a one-seat contest, the party of the candidate elected). One party always: where parties are level on seats, the one whose elected had the most votes (first preferences under STV), then the first by name where no votes are held; tiedParties lists them all. leadingParty: The leading party: the party with the most votes (first-preference votes under STV). tiedParties: The parties level on most seats (a tie), most votes first; null when there is no tie. Added 13 Dec 2026. ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for. */
   constituency: {
     [key: string]: unknown;
   };

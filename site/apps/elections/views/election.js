@@ -4,7 +4,7 @@
  * Browse detail (party summary, totals, contests) and summary (one row per contest); the
  * previous election's detail for the change.
  */
-import { bodyElections, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
+import { bodyElections, contestResult, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
 import { ROI_LOCAL_BODY_SLUG, isRoiStaggeredRound } from '../../../pkg/core/src/roi-local-years.mjs';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
@@ -21,6 +21,8 @@ import { transfersOpen } from '../lib/stv.js';
 import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
+import { recallPetitionHtml } from './recall-petition.js';
+import { ballotPapersHtml } from '../lib/ballot-papers.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
@@ -96,6 +98,8 @@ export async function render(root, route, ctx) {
   const after = pos >= 0 && pos < sameBody.length - 1 ? /** @type {(typeof sameBody)[number]} */ (sameBody[pos + 1]) : null;
   // A referendum has options, not parties or seats: its own template (views/referendum.js).
   if (detail.contestType === 'referendum') return renderReferendum(root, { detail, summary, before, after, slugsByName: contestSlugs(detail.resultEntries || []) });
+  // A recall petition is signed, not voted in: its one constituency's figures (views/recall-petition.js).
+  if (detail.contestType === 'recall-petition') return renderRecallPetition(root, detail);
 
   const parties = (detail.partySummary || []).filter((p) => p.party);
   // Core's one rule (packages/core/src/unopposed.mjs): polled, returned unopposed, or votes not recorded.
@@ -217,6 +221,7 @@ export async function render(root, route, ctx) {
       </table></div>
     </section>
     ${areaResultsFrame(detail)}
+    ${ballotPapersHtml(detail.ballotPaperStatistics, { esc, fmtInt, fmtPct, fmtDate }, file)}
     ${stvTransfers ? electionStvHtml(transfersOpen(route.query)) : ''}
     ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
@@ -236,6 +241,23 @@ export async function render(root, route, ctx) {
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);
+  return detail.title;
+}
+
+/**
+ * A recall petition's page: its one constituency's figures, with the election's references.
+ * @param {HTMLElement} root
+ * @param {import('../lib/api.js').ElectionDetail} detail
+ * @returns {Promise<string>}
+ */
+async function renderRecallPetition(root, detail) {
+  const [name, slugs] = [...contestSlugs(detail.resultEntries || [])][0] || ['', []];
+  const { constituency } = await contestResult(detail.key, slugs[0] || '');
+  const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('');
+  const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
+      <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
+      ${slugs[0] ? `<p><a href="${appUrl.contest(detail.key, slugs[0])}#el-sources">${esc(name)}</a></p>` : ''}</section>`;
+  root.innerHTML = recallPetitionHtml({ detail, petition: /** @type {import('./recall-petition.js').RecallPetition} */ (constituency?.['recallPetition'] || {}), name, onContest: false, sources });
   return detail.title;
 }
 

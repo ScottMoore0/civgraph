@@ -26,10 +26,10 @@ export const POSTAL_COLUMNS = Object.freeze(/** @type {const} */ ([
  * @typedef {Partial<Record<PostalColumn, number | null>>} PostalFigures
  * @typedef {{ title: string, publisher: string, url?: string, archiveUrl?: string, date?: string, page?: string, seenAs?: string }} StatisticsSource
  * @typedef {{ page: string, of?: 'candidate' | 'question', areas: Array<{ name: string } & RejectedFigures>, printedTotal: RejectedFigures, internalNote?: string }} RejectedRound
- * @typedef {{ page: string, pageOf?: 'pdf', columns: PostalColumn[], areas: Array<{ name: string } & PostalFigures>, printedTotal: PostalFigures, internalNote?: string }} PostalRound
+ * @typedef {{ page: string, pageOf?: 'pdf', regulation?: string, columns: PostalColumn[], areas: Array<{ name: string } & PostalFigures>, printedTotal: PostalFigures, internalNote?: string }} PostalRound
  * @typedef {{ page: string, areas: Array<{ name: string, proxies: number }>, printedTotal: number }} ProxyRound
  * @typedef {{ page: string, file: string }} TurnoutRound  the file's rows are the figures (constituency, electorate, votes_cast, turnout_pct)
- * @typedef {{ election: string, source: StatisticsSource, alsoIn?: StatisticsSource[], rejected?: RejectedRound, postal?: PostalRound, proxy?: ProxyRound, turnout?: TurnoutRound }} StatisticsRound
+ * @typedef {{ election: string, electorateNote?: string, source: StatisticsSource, alsoIn?: StatisticsSource[], rejected?: RejectedRound, postal?: PostalRound, proxy?: ProxyRound, turnout?: TurnoutRound }} StatisticsRound
  * @typedef {{ licence: { name: string, url: string }, rounds: StatisticsRound[] }} StatisticsDocument
  *
  * @typedef {{ constituency: string, electorate?: number | null, votes_cast?: number | null, turnout_pct?: number | null }} TurnoutFileRow
@@ -38,14 +38,16 @@ export const POSTAL_COLUMNS = Object.freeze(/** @type {const} */ ([
  * @typedef {object} BallotPaperStatistics  an election's tables
  * @property {SourceLine} source
  * @property {SourceLine[]} alsoIn
+ * @property {string | null} electorateNote  where the election's electorate comes from, and another figure in print
  * @property {{ name: string, url: string } | null} licence  of the figures; null where the source is not the Electoral Office's
  * @property {{ page: string, of: 'candidate' | 'question', rows: Array<{ name: string } & RejectedFigures>, total: RejectedFigures } | null} rejected
- * @property {{ page: string, pageOfPdf: boolean, columns: PostalColumn[], proxies: boolean, proxyPage: string | null, rows: Array<{ name: string, proxies: number | null } & PostalFigures>, total: PostalFigures & { proxies: number | null } } | null} postal
+ * `regulation`: the number of the postal voting regulation the booklet names in two column heads.
+ * @property {{ page: string, pageOfPdf: boolean, regulation: string | null, columns: PostalColumn[], proxies: boolean, proxyPage: string | null, rows: Array<{ name: string, proxies: number | null } & PostalFigures>, total: PostalFigures & { proxies: number | null } } | null} postal
  * @property {{ page: string, rows: Array<{ name: string, electorate: number, votesCast: number, turnoutPct: number }>, total: { electorate: number, votesCast: number, turnoutPct: number } } | null} turnout
  *
  * @typedef {object} ContestBallotPapers  one contest's own figures
  * @property {(RejectedFigures & { of: 'candidate' | 'question', page: string }) | null} rejected
- * @property {(PostalFigures & { proxies: number | null, page: string }) | null} postal
+ * @property {(PostalFigures & { proxies: number | null, page: string, regulation: string | null }) | null} postal
  * @property {SourceLine} source
  */
 
@@ -81,13 +83,14 @@ export function statisticsOf(round, licence, turnoutRows = null) {
   return {
     source: sourceLine(round.source),
     alsoIn: (round.alsoIn || []).map(sourceLine),
+    electorateNote: round.electorateNote ?? null,
     licence: round.source.publisher === 'Electoral Office for Northern Ireland' ? licence : null,
     rejected: rejected ? {
       page: rejected.page, of: rejected.of || 'candidate',
       rows: rejected.areas.map((a) => ({ name: a.name, ...rejectedOf(a) })), total: rejectedOf(rejected.printedTotal),
     } : null,
     postal: postal ? {
-      page: postal.page, pageOfPdf: postal.pageOf === 'pdf', columns: postal.columns, proxies: Boolean(proxy), proxyPage: proxy?.page ?? null,
+      page: postal.page, pageOfPdf: postal.pageOf === 'pdf', regulation: postal.regulation ?? null, columns: postal.columns, proxies: Boolean(proxy), proxyPage: proxy?.page ?? null,
       rows: postal.areas.map((a) => ({ name: a.name, ...postalOf(a, postal.columns), proxies: proxies.get(a.name) ?? null })),
       total: { ...postalOf(postal.printedTotal, postal.columns), proxies: proxy?.printedTotal ?? null },
     } : null,
@@ -123,7 +126,7 @@ export function contestBallotPapers(stats, name) {
   const { name: _p, ...postalFigures } = postal || { name };
   return {
     rejected: rejected && stats.rejected ? { .../** @type {RejectedFigures} */ (rejectedFigures), of: stats.rejected.of, page: stats.rejected.page } : null,
-    postal: postal && stats.postal ? { .../** @type {PostalFigures & { proxies: number | null }} */ (postalFigures), page: stats.postal.page } : null,
+    postal: postal && stats.postal ? { .../** @type {PostalFigures & { proxies: number | null }} */ (postalFigures), page: stats.postal.page, regulation: stats.postal.regulation } : null,
     source: stats.source,
   };
 }

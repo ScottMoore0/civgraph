@@ -8,6 +8,7 @@
 import { hbars } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDate, fmtInt, fmtPct } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
+import { ballotPapersHtml } from '../lib/ballot-papers.js';
 import { REFERENDUM_WORDS as W, referendumAreas, referendumOptions, referendumTotals, resultWords } from '../lib/referendum.js';
 
 /**
@@ -57,6 +58,7 @@ export function renderReferendum(root, { detail, summary, before, after, slugsBy
       <dt>${esc(W.turnout)}</dt><dd>${esc(turnout)}</dd>
       <dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</dd>
     </dl>
+    ${electorateNoteHtml(detail)}
     <section aria-labelledby="el-ref-result"><h2 id="el-ref-result">${esc(W.result)}</h2>
       <div class="el-grid">
         <div class="cg-table-wrap"><table class="cg-table el-ref-options">
@@ -74,6 +76,7 @@ export function renderReferendum(root, { detail, summary, before, after, slugsBy
         <tbody>${areaRows}</tbody>
       </table></div>
     </section>` : ''}
+    ${ballotPapersHtml(detail.ballotPaperStatistics, { esc, fmtInt, fmtPct, fmtDate }, electionSlug(key))}
     <section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       <p>${esc(W.sourcesNote)}</p>
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
@@ -86,10 +89,10 @@ export function renderReferendum(root, { detail, summary, before, after, slugsBy
  * poll and turnout, each option's votes and share, and its result in words; no seats, no
  * candidates. Called by views/contest.js for a referendum, with the page's sources section.
  * @param {{ detail: import('../lib/api.js').ElectionDetail, contest: Record<string, unknown>,
- *   rows: Array<{ name: string, party: string, colour: string, firstPrefs: number | null }>, sources: string }} data
+ *   rows: Array<{ name: string, party: string, colour: string, firstPrefs: number | null }>, ballotPapers?: string, sources: string }} data
  * @returns {string} the page's HTML
  */
-export function referendumContestHtml({ detail, contest: c, rows, sources }) {
+export function referendumContestHtml({ detail, contest: c, rows, ballotPapers = '', sources }) {
   const name = String(c['name'] || c['constituency'] || '');
   const valid = Number(c['validPoll'] ?? c['totalVotes']) || rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) || null;
   const options = referendumOptions(rows.map((r) => ({ party: r.name || r.party, votes: r.firstPrefs, share: r.firstPrefs !== null && valid ? (100 * r.firstPrefs) / valid : null, colour: r.colour })));
@@ -114,11 +117,19 @@ export function referendumContestHtml({ detail, contest: c, rows, sources }) {
     </header>
     ${words ? `<p class="cg-notice el-ref-result" data-result>${esc(words)}</p>` : ''}
     <dl class="cg-facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${electorateNoteHtml(detail)}
     <section aria-labelledby="el-result"><h2 id="el-result">${esc(W.result)}</h2>
       <div class="cg-table-wrap"><table class="cg-table el-ref-options">
         <thead><tr><th scope="col">${esc(W.option)}</th><th scope="col" class="num">${esc(W.votes)}</th><th scope="col" class="num">${esc(W.share)}</th></tr></thead>
         <tbody>${options.map((o) => `<tr><th scope="row">${partyChip(o.option, o.colour)}</th><td class="num">${fmtInt(o.votes)}</td><td class="num">${fmtPct(o.share)}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>
+    ${ballotPapers}
     ${sources}`;
+}
+
+/** Where the electorate comes from, with another figure in print, for a vote counted as one. @param {import('../lib/api.js').ElectionDetail} detail */
+function electorateNoteHtml(detail) {
+  const note = detail.ballotPaperStatistics?.electorateNote;
+  return note ? `<p class="el-muted" data-electorate-note>${esc(note)}</p>` : '';
 }

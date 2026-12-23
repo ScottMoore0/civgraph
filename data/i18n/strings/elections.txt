@@ -1171,3 +1171,65 @@ parliamentary constituencies ¦ ¦
 @elections.council_statistics.no_election_year No election this year: {councils}. ¦ ¦
 @elections.council_statistics.unfiled Not shown on any polling day, as their day is not proved by two sources: {councils}. ¦ ¦
 @elections.council_statistics.held {council} is not shown on any polling day: {note}. ¦ ¦
+
+# Rejected ballot papers, postal and proxy votes (site/apps/elections/lib/ballot-papers.js, w63-figures).
+# The column names are the Electoral Office booklets' own terms. {regulation} and {page} are numbers;
+# {source} and {sources} name documents.
+@elections.ballot_papers.rejected_heading Rejected ballot papers ¦ ¦
+@elections.ballot_papers.postal_heading Postal and proxy votes ¦ ¦
+@elections.ballot_papers.postal_only_heading Postal votes ¦ ¦
+@elections.ballot_papers.turnout_heading Turnout by constituency ¦ ¦
+@elections.ballot_papers.constituency Constituency ¦ ¦
+@elections.ballot_papers.total Total ¦ ¦
+@elections.ballot_papers.reason Reason ¦ ¦
+@elections.ballot_papers.papers Ballot papers ¦ ¦
+@elections.ballot_papers.number Number ¦ ¦
+@elections.ballot_papers.official_mark Want of official mark ¦ ¦
+@elections.ballot_papers.more_than_one_candidate Voting for more than one candidate ¦ ¦
+@elections.ballot_papers.more_than_one_question Voting for more than one question ¦ ¦
+@elections.ballot_papers.identifiable Writing or mark by which voter could be identified ¦ ¦
+@elections.ballot_papers.uncertain Unmarked or void for uncertainty ¦ ¦
+@elections.ballot_papers.issued Postal ballot papers issued ¦ ¦
+@elections.ballot_papers.replacements Issued under Regulation {regulation}(2) ¦ ¦
+@elections.ballot_papers.returned_too_late_to_replace Returned too late for another ballot paper to be issued ¦ ¦
+@elections.ballot_papers.received_in_time Received before the close of the poll ¦ ¦
+@elections.ballot_papers.received_late Received after the close of the poll ¦ ¦
+@elections.ballot_papers.undelivered Returned as undelivered ¦ ¦
+@elections.ballot_papers.not_received Not received ¦ ¦
+@elections.ballot_papers.counted Included in the count of ballot papers ¦ ¦
+@elections.ballot_papers.envelopes_rejected Covering envelope or its contents marked “rejected” ¦ ¦
+@elections.ballot_papers.proxies Proxy votes ¦ ¦
+@elections.ballot_papers.electorate Electorate ¦ ¦
+@elections.ballot_papers.votes_polled Total votes polled ¦ ¦
+@elections.ballot_papers.turnout Turnout ¦ ¦
+@elections.ballot_papers.separate Postal and proxy votes are separate: a proxy votes for another elector, and is not in the postal figures. ¦ ¦
+@elections.ballot_papers.issued_note Papers issued are not votes: some came back late, undelivered or not at all, and some were rejected. ¦ ¦
+@elections.ballot_papers.counted_as_one The votes were counted for Northern Ireland as a whole, so there are no Yes and No figures for the constituencies. ¦ ¦
+@elections.ballot_papers.source Source: {source} ¦ ¦
+@elections.ballot_papers.page p. {page} ¦ ¦
+@elections.ballot_papers.pdf_page page {page} of the PDF ¦ ¦
+@elections.ballot_papers.proxy_page proxy votes, p. {page} ¦ ¦
+@elections.ballot_papers.also_in Also in: {sources} ¦ ¦
+@elections.ballot_papers.search_extract page seen only in a newspaper archive’s search extract ¦ ¦
+@elections.ballot_papers.archived_copy archived copy ¦ ¦
+@elections.ballot_papers.licence Licence ¦ ¦
+
+# A recall petition's page (site/apps/elections/views/recall-petition.js, w63-figures). {from} and {to} are dates.
+@elections.recall_petition.petition Recall petition ¦ ¦
+@elections.recall_petition.member Member of Parliament ¦ ¦
+@elections.recall_petition.period Signing period ¦ ¦
+@elections.recall_petition.between {from} to {to} ¦ ¦
+@elections.recall_petition.notice Notice of outcome ¦ ¦
+@elections.recall_petition.eligible Electors eligible to sign the petition ¦ ¦
+@elections.recall_petition.signatures Signatures ¦ ¦
+@elections.recall_petition.signatures_pct Signatures as a percentage of electors ¦ ¦
+@elections.recall_petition.needed Signatures needed ¦ ¦
+@elections.recall_petition.successful Petition successful ¦ ¦
+@elections.recall_petition.yes Yes ¦ ¦
+@elections.recall_petition.no No ¦ ¦
+@elections.recall_petition.rejected Rejected signing sheets ¦ ¦
+@elections.recall_petition.reason Reason ¦ ¦
+@elections.recall_petition.sheets Signing sheets ¦ ¦
+@elections.recall_petition.official_mark No official mark ¦ ¦
+@elections.recall_petition.uncertain Unmarked or void for uncertainty ¦ ¦
+@elections.recall_petition.total Total ¦ ¦

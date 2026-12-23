@@ -153,9 +153,9 @@ const POSTAL_FIGURES = {
 const TURNOUT_FIGURES = { electorate: num, votesCast: num, turnoutPct: num };
 /** A Northern Ireland election's rejected ballot papers, postal and proxy votes (BallotPaperStatistics), as its source prints them. */
 const BALLOT_PAPER_STATISTICS = obj({
-  source: STATISTICS_SOURCE, alsoIn: arr(STATISTICS_SOURCE), licence: orNull(obj({ name: str, url: str })),
+  source: STATISTICS_SOURCE, alsoIn: arr(STATISTICS_SOURCE), electorateNote: strOrNull, licence: orNull(obj({ name: str, url: str })),
   rejected: orNull(obj({ page: str, of: { enum: ['candidate', 'question'] }, rows: arr(obj({ name: str, ...REJECTED_FIGURES })), total: obj(REJECTED_FIGURES) })),
-  postal: orNull(obj({ page: str, pageOfPdf: bool, columns: arr(str), proxies: bool, proxyPage: strOrNull, rows: arr(obj({ name: str, ...POSTAL_FIGURES }, ['name'])), total: obj(POSTAL_FIGURES, []) })),
+  postal: orNull(obj({ page: str, pageOfPdf: bool, regulation: strOrNull, columns: arr(str), proxies: bool, proxyPage: strOrNull, rows: arr(obj({ name: str, ...POSTAL_FIGURES }, ['name'])), total: obj(POSTAL_FIGURES, []) })),
   turnout: orNull(obj({ page: str, rows: arr(obj({ name: str, ...TURNOUT_FIGURES })), total: obj(TURNOUT_FIGURES) })),
 });
 /** An election's Browse detail item, at the fields its pages read. */
