@@ -30,6 +30,8 @@ export const RECORD_PAGE_QUERIES = Object.freeze({
   contestCounts: `SELECT candidacy_ord AS ord, count_number AS countNumber, total_votes AS totalVotes, transfers FROM ${T.counts} WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY count_number, candidacy_ord`,
   /** [slug] -> { detail }: a register entry's whole record (its interests and sources) */
   registerDetail: 'SELECT detail FROM register_entries WHERE slug = ?1 LIMIT 1',
+  /** [slug] -> { detail }: a source's whole record (its references, downloads, facts and related records) */
+  sourceDetail: 'SELECT detail FROM sources WHERE slug = ?1 LIMIT 1',
   /** [slug] -> { profile }: a party's profile (its history, leaders, lineage, seats and votes by body, sources) */
   partyProfile: 'SELECT profile FROM party_cards WHERE slug = ?1',
 });

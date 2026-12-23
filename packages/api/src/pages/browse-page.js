@@ -67,6 +67,7 @@ import { loadElectionPage, loadPersonContestSources, loadPersonLiterature } from
 import { loadEntity, loadEntityList } from './entity.js';
 import { NO_LINKS, loadRecordLinks } from './links.js';
 import { loadRegisterInterestPage } from './register-interest.js';
+import { loadSourcePage } from './source.js';
 import { loadPartyProfile } from './party.js';
 import { RESULTS_PER_PAGE, VOTES_PER_PAGE, loadPersonDivisionVotes, loadPersonResults, loadPersonVotes } from './person.js';
 import { renderPersonResultsPage } from '@civgraph/ui/templates/records/person-results.js';
@@ -908,6 +909,11 @@ export function browsePageHandler(type) {
         // A register entry's interests and sources are in its detail row, not its card.
         if (record && type === 'register-interests' && db) {
           record = await loadRegisterInterestPage(/** @type {D1Database} */ (db), /** @type {BrowseRecord} */ (record)).catch(() => record);
+        }
+        // A source's references, downloads, Internet Archive link and related records are in its
+        // detail row too: its card caps the related records at five and keeps only counts.
+        if (record && type === 'sources' && db) {
+          record = await loadSourcePage(/** @type {D1Database} */ (db), /** @type {BrowseRecord} */ (record)).catch(() => record);
         }
       } else {
         found = await lookupBrowseRecord(context.env, type, slug);

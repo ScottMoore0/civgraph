@@ -118,6 +118,14 @@ transaction(sqlite, () => {
   // An election's source page, under the borough slug its 1920 round moved to.
   const BANGOR_SOURCE = { slug: 'election-source-bangor-borough-council-1920-01-15', id: 'election-source:bangor-borough-council__1920-01-15', title: '1920 Bangor Urban District Council election sources' };
   new TableWriter(sqlite, 'sources').add({ slug: BANGOR_SOURCE.slug, id: BANGOR_SOURCE.id, title: BANGOR_SOURCE.title, ord: 0, card: JSON.stringify(BANGOR_SOURCE) });
+  // A list of council minute books and one of its books (w63-combined, 23 Dec 2026): the page is
+  // rendered from the detail row, not the card, which caps related records at five and keeps only
+  // counts of the downloads.
+  const BOOKS = Array.from({ length: 7 }, (_, i) => ({ kind: 'browse-source', id: `council-minutes-book-${i + 1}`, title: `Minute book ${i + 1}`, group: i < 4 ? 'Limerick County Council' : 'Loughrea Town Commissioners' }));
+  const LIST = { id: 'council-minutes:list', slug: 'council-minute-books', type: 'council-minute-book-list', title: 'Council minute books', category: 'Council minute books' };
+  new TableWriter(sqlite, 'sources').add({ slug: LIST.slug, id: LIST.id, title: LIST.title, ord: 1, card: JSON.stringify({ ...LIST, relatedRecords: BOOKS.slice(0, 5) }), detail: JSON.stringify({ ...LIST, relatedRecords: BOOKS }) });
+  const BOOK = { id: 'council-minutes:book-7', slug: 'council-minutes-book-7', type: 'council-minute-book', title: 'Loughrea Town Commissioners minute book LTC/1/16', category: 'Council minute books', url: 'https://www.gaillimh.ie/archives', parentTitle: 'Council minute books', parentSlug: 'council-minute-books' };
+  new TableWriter(sqlite, 'sources').add({ slug: BOOK.slug, id: BOOK.id, title: BOOK.title, ord: 2, card: JSON.stringify({ ...BOOK, downloadCount: 1 }), detail: JSON.stringify({ ...BOOK, archiveItemUrl: 'https://archive.org/details/civgraph-council-minutes-book-7', downloads: [{ label: 'Whole volume', url: 'https://archive.org/download/civgraph-council-minutes-book-7/book-7.pdf', type: 'PDF', size: 19490707 }] }) });
   // A councillor elected with no label printed.
   const SHIELS = { id: '146903', slug: 'robert-william-shiels-146903', title: 'Robert William Shiels', name: 'Robert William Shiels', parties: [{ name: 'No label', count: 2 }], constituencies: [{ name: 'Maghera', count: 2 }], totals: { stood: 2, elected: 2 }, firstYear: 1949, lastYear: 1952 };
   new TableWriter(sqlite, 'person_cards').add({ slug: SHIELS.slug, id: SHIELS.id, title: SHIELS.title, title_norm: 'robert william shiels', key_norm: 'robert-william-shiels', search_norm: 'robert william shiels', ord: 1, card: JSON.stringify(SHIELS) });
@@ -355,6 +363,15 @@ check('types: the sitemap and the pages route the same types',
   check('page: an office answers 200 with its title, from D1', office.status === 200 && titleOf(await office.text()) === 'Chair of the Alliance Party – Office – Civgraph', String(office.status));
   const noOffice = await get('offices', '/browse/offices/no-such-office');
   check('page: an absent office answers 404', noOffice.status === 404, String(noOffice.status));
+
+  // A source page shows its full record: every related record (the card holds five), its
+  // downloads with their size, and its Internet Archive item (w63-combined, 23 Dec 2026).
+  const books = await (await get('sources', '/browse/sources/council-minute-books')).text();
+  check('page: a source lists every related record, not the card\'s five', [1, 2, 3, 4, 5, 6, 7].every((n) => books.includes(`/browse/sources/council-minutes-book-${n}"`)), String((books.match(/council-minutes-book-\d/g) || []).length));
+  check('page: a source groups its related records', books.includes('<h3>Limerick County Council</h3>') && books.includes('<h3>Loughrea Town Commissioners</h3>'));
+  const book = await (await get('sources', '/browse/sources/council-minutes-book-7')).text();
+  check('page: a source links its Internet Archive item', book.includes('href="https://archive.org/details/civgraph-council-minutes-book-7"') && /Internet Archive/.test(book));
+  check('page: a source links its file, labelled, with its size', book.includes('href="https://archive.org/download/civgraph-council-minutes-book-7/book-7.pdf"') && book.includes('Whole volume') && />19 MB</.test(book), (book.match(/id="downloads"[\s\S]{0,900}/) || [''])[0].replace(/<[^>]+>/g, ' ').slice(0, 300));
 
   // Link previews (QA 2026-11-11, H1): every record type's page carries the whole share set,
   // for the record, not /browse/'s, and the shell's own tags are not left behind. An election's

@@ -3,9 +3,8 @@
  * the entry's full record, register_entries.detail (its interests' texts and sources), which its
  * card (the list's summary) does not hold. Read once per page; templates never query.
  */
-import { parseJson } from '../handlers/_records.js';
-import { asStore } from '@civgraph/storage/d1.js';
 import { RECORD_PAGE_QUERIES } from '../queries/record-pages.js';
+import { withDetail } from './record-detail.js';
 
 /**
  * The entry's full record merged over its card (the card's fields kept where the full record has
@@ -15,14 +14,6 @@ import { RECORD_PAGE_QUERIES } from '../queries/record-pages.js';
  * @param {T} card  the entry's card, as the page found it (its slug is the canonical one)
  * @returns {Promise<T & Record<string, unknown>>}
  */
-export async function loadRegisterInterestPage(source, card) {
-  const slug = typeof card?.['slug'] === 'string' ? card['slug'] : '';
-  if (!slug) return card;
-  try {
-    const row = await asStore(source).first(RECORD_PAGE_QUERIES.registerDetail, [slug]);
-    const detail = /** @type {Record<string, unknown> | null} */ (parseJson(row?.['detail'] ?? null));
-    return detail && typeof detail === 'object' ? { ...card, ...detail, slug } : card;
-  } catch {
-    return card;
-  }
+export function loadRegisterInterestPage(source, card) {
+  return withDetail(source, card, RECORD_PAGE_QUERIES.registerDetail);
 }
