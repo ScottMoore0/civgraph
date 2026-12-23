@@ -36,6 +36,9 @@ test.describe('Elections: rejected ballot papers, postal and proxy votes, and th
     await expect(postal.locator('[data-ballot-total] td').first()).toHaveText('31,104');
     await expect(postal.locator('[data-ballot-total] td').last()).toHaveText('10,015');
     await expect(postal.locator('a[download]')).toHaveAttribute('download', `${WESTMINSTER}-2001-06-07-postal-votes.csv`);
+    // The booklets' long column names wrap, so no column is out of sight on a desktop screen.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const section of [rejected, postal]) expect(await section.locator('.cg-table-wrap').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     await shots(page, 'westminster-2001');
     await page.setViewportSize({ width: 375, height: 812 });
     expect(await fits(page)).toBe(true);
@@ -78,6 +81,7 @@ test.describe('Elections: rejected ballot papers, postal and proxy votes, and th
     for (const text of ['08 Aug 2018 to 19 Sep 2018', '20 Sep 2018', '7,099', '75,428', '7,543']) await expect(facts).toContainText(text);
     await expect(page.locator('[data-rejected-sheets] tbody tr').last()).toContainText('14');
     await expect(page.locator('main')).not.toContainText(/7,090|29 Aug/);
+    await expect(page.locator('#el-sources ~ ol')).toContainText('Public Notice of Outcome of Petition');
     await shots(page, 'petition-2018');
     await page.goto(`/elections/${WESTMINSTER}-2018-09-19/north-antrim/`);
     await expect(page.locator('[data-recall-petition]')).toContainText('7,099');

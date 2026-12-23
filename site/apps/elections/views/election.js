@@ -4,7 +4,7 @@
  * Browse detail (party summary, totals, contests) and summary (one row per contest); the
  * previous election's detail for the change.
  */
-import { bodyElections, contestResult, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
+import { bodyElections, contestCitations, contestResult, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
 import { ROI_LOCAL_BODY_SLUG, isRoiStaggeredRound } from '../../../pkg/core/src/roi-local-years.mjs';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
@@ -32,6 +32,7 @@ import { electedGenderFrame, mountElectedGender } from './elected-gender.js';
 import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 import { COUNCIL_STATS_TEXT, councilStatisticsHtml } from '../lib/council-statistics.js';
+import { sourcesLead, strongestFirst } from '../lib/source-words.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -253,10 +254,14 @@ export async function render(root, route, ctx) {
 async function renderRecallPetition(root, detail) {
   const [name, slugs] = [...contestSlugs(detail.resultEntries || [])][0] || ['', []];
   const { constituency } = await contestResult(detail.key, slugs[0] || '');
+  // Its one constituency's sources (the Petition Officer's notice) are the petition's own, so they are
+  // listed here as they are there, ahead of the election-level references.
+  const [{ citation }, cites] = await Promise.all([import('./contest.js'), contestCitations(detail.key, Number(constituency?.['seq'])).catch(() => ({ citations: [] }))]);
+  const own = strongestFirst((cites.citations || []).map((c) => ({ ...c, checked: c.checked === 1, check: c.checkNote ?? null })));
   const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a></li>`).join('');
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
-      <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
-      ${slugs[0] ? `<p><a href="${appUrl.contest(detail.key, slugs[0])}#el-sources">${esc(name)}</a></p>` : ''}</section>`;
+      ${own.length ? `<p>${esc(sourcesLead(own))}</p><ol class="cg-citations el-cites">${own.map(citation).join('')}</ol>` : ''}
+      ${refs || !own.length ? `<ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>` : ''}</section>`;
   root.innerHTML = recallPetitionHtml({ detail, petition: /** @type {import('./recall-petition.js').RecallPetition} */ (constituency?.['recallPetition'] || {}), name, onContest: false, sources });
   return detail.title;
 }

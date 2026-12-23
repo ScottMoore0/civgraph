@@ -358,3 +358,8 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-strength__table .cg-party { gap: var(--space-1); }
   .el-strength__item figcaption { font-size: var(--text-xs); overflow-wrap: anywhere; }
 }
+/* Rejected ballot papers, postal and proxy votes (lib/ballot-papers.js): the booklets' column names are
+   long, so they wrap and the whole table fits a desktop window; below that it scrolls in its frame. */
+.el-ballot-papers thead th { white-space: normal; vertical-align: bottom; hyphens: manual; }
+@media (min-width: 60rem) { .el-ballot-papers tbody th, .el-ballot-papers tfoot th { white-space: nowrap; } }
+@media (max-width: 59.99rem) { .cg-table--sticky-first.el-ballot-papers thead th.num { min-width: 6.5rem; } }
