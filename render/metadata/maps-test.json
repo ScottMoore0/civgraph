@@ -116339,10 +116339,34 @@
         ]
       ],
       "style": {
-        "color": "#4F46E5",
-        "fillColor": "#818CF8",
-        "fillOpacity": 0.18,
-        "weight": 2
+        "color": "#9E0142",
+        "fillColor": "#FB6A00",
+        "fillOpacity": 0.6,
+        "weight": 0.5,
+        "fillColorExpression": [
+          "match",
+          [
+            "to-number",
+            [
+              "get",
+              "gridcode"
+            ],
+            0
+          ],
+          54,
+          "#FFF176",
+          59,
+          "#FFB300",
+          64,
+          "#FB6A00",
+          69,
+          "#E31A1C",
+          74,
+          "#9E0142",
+          1000,
+          "#5E3C99",
+          "#cccccc"
+        ]
       },
       "references": [
         {
@@ -116353,7 +116377,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/env-noise-agglomeration-lden.fgb"
+          "file": "render/source-cache/vector-intake/env-noise-agglomeration-lden-r3-2026-12-23.fgb"
         }
       ],
       "sourceCredits": [
@@ -116390,44 +116414,93 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/env-noise-agglomeration-lden.fgb",
+      "sourceFile": "render/source-cache/vector-intake/env-noise-agglomeration-lden-r3-2026-12-23.fgb",
       "sourceDatasetLayer": "env-noise-agglomeration-lden",
       "popupProperties": [
+        "noise_band",
         "gridcode"
       ],
       "numericProperties": [
         "gridcode"
       ],
-      "categoricalProperties": [],
-      "categoricalValues": {},
+      "categoricalProperties": [
+        "noise_band"
+      ],
+      "categoricalValues": {
+        "noise_band": [
+          "50–54 dB",
+          "55–59 dB",
+          "60–64 dB",
+          "65–69 dB",
+          "70–74 dB",
+          "75 dB and above"
+        ]
+      },
       "status": "converted",
       "notes": "Generated from render/source-cache/vector-intake/env-noise-agglomeration-lden.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/env-noise-agglomeration-lden.fgb",
-        "bytes": 12445625,
+        "sourceFile": "render/source-cache/vector-intake/env-noise-agglomeration-lden-r3-2026-12-23.fgb",
+        "bytes": 9132542,
         "files": 57,
         "pbfFiles": 56,
-        "maxTileBytes": 1788585
+        "maxTileBytes": 1251828
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
       "tilesFallback": "/render/tiles/generated/env-noise-agglomeration-lden/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
-        "bytes": 4423855,
+        "localPath": "render/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
+        "url": "/render/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
+        "bytes": 4554731,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-23T00:29:17.000Z",
         "fallback": "/render/tiles/generated/env-noise-agglomeration-lden/{z}/{x}/{y}.pbf",
+        "sourceSha256": "a6699efe0190ad9fbc31712ef057cffc6bc77b62f66dc9473b7f242a240131ea",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/env-noise-agglomeration-lden-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles",
+        "localUrl": "/render/pmtiles/generated/env-noise-agglomeration-lden-vector-2026-12-23.pmtiles"
       },
       "promoteId": "civ_fid",
-      "idProperty": "civ_fid"
+      "idProperty": "civ_fid",
+      "legend": {
+        "title": "Lden (day-evening-night noise level), 5 dB bands",
+        "property": "gridcode",
+        "type": "categorical",
+        "items": [
+          {
+            "value": 54,
+            "label": "50–54 dB",
+            "color": "#FFF176"
+          },
+          {
+            "value": 59,
+            "label": "55–59 dB",
+            "color": "#FFB300"
+          },
+          {
+            "value": 64,
+            "label": "60–64 dB",
+            "color": "#FB6A00"
+          },
+          {
+            "value": 69,
+            "label": "65–69 dB",
+            "color": "#E31A1C"
+          },
+          {
+            "value": 74,
+            "label": "70–74 dB",
+            "color": "#9E0142"
+          },
+          {
+            "value": 1000,
+            "label": "75 dB and above",
+            "color": "#5E3C99"
+          }
+        ]
+      }
     },
     {
       "id": "env-noise-major-rail-lden-vector",
@@ -116461,10 +116534,34 @@
         ]
       ],
       "style": {
-        "color": "#4F46E5",
-        "fillColor": "#818CF8",
-        "fillOpacity": 0.18,
-        "weight": 2
+        "color": "#9E0142",
+        "fillColor": "#FB6A00",
+        "fillOpacity": 0.6,
+        "weight": 0.5,
+        "fillColorExpression": [
+          "match",
+          [
+            "to-number",
+            [
+              "get",
+              "gridcode"
+            ],
+            0
+          ],
+          54,
+          "#FFF176",
+          59,
+          "#FFB300",
+          64,
+          "#FB6A00",
+          69,
+          "#E31A1C",
+          74,
+          "#9E0142",
+          1000,
+          "#5E3C99",
+          "#cccccc"
+        ]
       },
       "references": [
         {
@@ -116550,7 +116647,44 @@
         "byteRangeVerifiedAt": "2026-10-30T14:33:05.280Z"
       },
       "promoteId": "civ_fid",
-      "idProperty": "civ_fid"
+      "idProperty": "civ_fid",
+      "legend": {
+        "title": "Lden (day-evening-night noise level), 5 dB bands",
+        "property": "gridcode",
+        "type": "categorical",
+        "items": [
+          {
+            "value": 54,
+            "label": "50–54 dB",
+            "color": "#FFF176"
+          },
+          {
+            "value": 59,
+            "label": "55–59 dB",
+            "color": "#FFB300"
+          },
+          {
+            "value": 64,
+            "label": "60–64 dB",
+            "color": "#FB6A00"
+          },
+          {
+            "value": 69,
+            "label": "65–69 dB",
+            "color": "#E31A1C"
+          },
+          {
+            "value": 74,
+            "label": "70–74 dB",
+            "color": "#9E0142"
+          },
+          {
+            "value": 1000,
+            "label": "75 dB and above",
+            "color": "#5E3C99"
+          }
+        ]
+      }
     },
     {
       "id": "env-noise-major-roads-lden-vector",
@@ -116584,10 +116718,34 @@
         ]
       ],
       "style": {
-        "color": "#4F46E5",
-        "fillColor": "#818CF8",
-        "fillOpacity": 0.18,
-        "weight": 2
+        "color": "#9E0142",
+        "fillColor": "#FB6A00",
+        "fillOpacity": 0.6,
+        "weight": 0.5,
+        "fillColorExpression": [
+          "match",
+          [
+            "to-number",
+            [
+              "get",
+              "gridcode"
+            ],
+            0
+          ],
+          54,
+          "#FFF176",
+          59,
+          "#FFB300",
+          64,
+          "#FB6A00",
+          69,
+          "#E31A1C",
+          74,
+          "#9E0142",
+          1000,
+          "#5E3C99",
+          "#cccccc"
+        ]
       },
       "references": [
         {
@@ -116598,7 +116756,7 @@
       "sourceDownloads": [
         {
           "label": "Source file used for /test conversion",
-          "file": "render/source-cache/vector-intake/env-noise-major-roads-lden.fgb"
+          "file": "render/source-cache/vector-intake/env-noise-major-roads-lden-r3-2026-12-23.fgb"
         }
       ],
       "sourceCredits": [
@@ -116635,44 +116793,93 @@
         "maxWidth": 14,
         "lineHeight": 1.25
       },
-      "sourceFile": "render/source-cache/vector-intake/env-noise-major-roads-lden.fgb",
+      "sourceFile": "render/source-cache/vector-intake/env-noise-major-roads-lden-r3-2026-12-23.fgb",
       "sourceDatasetLayer": "env-noise-major-roads-lden",
       "popupProperties": [
+        "noise_band",
         "gridcode"
       ],
       "numericProperties": [
         "gridcode"
       ],
-      "categoricalProperties": [],
-      "categoricalValues": {},
+      "categoricalProperties": [
+        "noise_band"
+      ],
+      "categoricalValues": {
+        "noise_band": [
+          "50–54 dB",
+          "55–59 dB",
+          "60–64 dB",
+          "65–69 dB",
+          "70–74 dB",
+          "75 dB and above"
+        ]
+      },
       "status": "converted",
       "notes": "Generated from render/source-cache/vector-intake/env-noise-major-roads-lden.fgb with GDAL MVT output.",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
-        "sourceFile": "render/source-cache/vector-intake/env-noise-major-roads-lden.fgb",
-        "bytes": 33325275,
+        "sourceFile": "render/source-cache/vector-intake/env-noise-major-roads-lden-r3-2026-12-23.fgb",
+        "bytes": 19581587,
         "files": 355,
         "pbfFiles": 354,
-        "maxTileBytes": 1494755
+        "maxTileBytes": 1253696
       },
-      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
+      "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
       "tilesFallback": "/render/tiles/generated/env-noise-major-roads-lden/{z}/{x}/{y}.pbf",
       "tilePackage": {
         "preferred": true,
-        "localPath": "render/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
-        "url": "/render/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
-        "bytes": 11994031,
+        "localPath": "render/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
+        "url": "/render/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
+        "bytes": 10577248,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-12-23T00:31:17.000Z",
         "fallback": "/render/tiles/generated/env-noise-major-roads-lden/{z}/{x}/{y}.pbf",
+        "sourceSha256": "feea6c598ca98d2f004ee0277e0c80e8da8a418ec2fb3206beb5cffefc796fb2",
         "serving": "cdn",
-        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
-        "r2Key": "data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
-        "localUrl": "/render/pmtiles/generated/env-noise-major-roads-lden-vector-test.pmtiles",
-        "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
+        "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
+        "r2Key": "data/maps/test/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles",
+        "localUrl": "/render/pmtiles/generated/env-noise-major-roads-lden-vector-2026-12-23.pmtiles"
       },
       "promoteId": "civ_fid",
-      "idProperty": "civ_fid"
+      "idProperty": "civ_fid",
+      "legend": {
+        "title": "Lden (day-evening-night noise level), 5 dB bands",
+        "property": "gridcode",
+        "type": "categorical",
+        "items": [
+          {
+            "value": 54,
+            "label": "50–54 dB",
+            "color": "#FFF176"
+          },
+          {
+            "value": 59,
+            "label": "55–59 dB",
+            "color": "#FFB300"
+          },
+          {
+            "value": 64,
+            "label": "60–64 dB",
+            "color": "#FB6A00"
+          },
+          {
+            "value": 69,
+            "label": "65–69 dB",
+            "color": "#E31A1C"
+          },
+          {
+            "value": 74,
+            "label": "70–74 dB",
+            "color": "#9E0142"
+          },
+          {
+            "value": 1000,
+            "label": "75 dB and above",
+            "color": "#5E3C99"
+          }
+        ]
+      }
     },
     {
       "id": "eoni-polling-stations-vector",
@@ -206337,7 +206544,8 @@
       "dateAdded": null,
       "dateEffective": null,
       "provider": [
-        "Scott Moore"
+        "Scott Moore",
+        "Parlconst.org"
       ],
       "description": "Same as the 1920 Parliamentary Constituencies map. Used in the 1921 and 1925 Parliament of Northern Ireland elections.",
       "renderer": "maplibre",

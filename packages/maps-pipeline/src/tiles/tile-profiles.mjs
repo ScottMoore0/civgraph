@@ -217,6 +217,16 @@ export function getTileProfile(id = '') {
       note: 'Cycle infrastructure segments: id and type up to z9, the full record (with its KML table) from z10.'
     };
   }
+  if (key.includes('env-noise-')) {
+    return {
+      maxSize: '3000000',
+      maxFeatures: '3000000',
+      simplification: '6',
+      simplificationMaxZoom: '10',
+      lowZoomAttributeCutoff,
+      note: 'Noise contours (up to 141,000 bands along roads): simplified up to z10 so the low zooms fit the tile budget; full detail at z11-12.'
+    };
+  }
   if (key.includes('transport-carriageway-defects')) {
     return {
       maxSize: '3000000',
