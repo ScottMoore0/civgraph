@@ -28,6 +28,7 @@
 import { CENSUS_NO_DATA_FILL, CENSUS_RAMPS, MAP_COLOURS } from './views/colours.mjs';
 
 import { siteNumber } from '../../core/src/format.js';
+export { parseCsv } from '../../core/src/csv.mjs';
 import { roundTo, statisticClasses } from './statistic-classes.mjs';
 
 /** @typedef {{ name: string, short: string, url: string }} Licence */
@@ -131,39 +132,6 @@ export function rampSample(rampName, t) {
   const i = Math.floor(x);
   if (i >= stops.length - 1) return stops[stops.length - 1];
   return lerpHex(/** @type {string} */ (stops[i]), /** @type {string} */ (stops[i + 1]), x - i);
-}
-
-/**
- * RFC 4180 enough for these files: quoted cells, doubled quotes, CRLF or LF.
- * @param {unknown} text
- */
-export function parseCsv(text) {
-  /** @type {string[][]} */
-  const records = [];
-  /** @type {string[]} */
-  let row = [];
-  let cell = '';
-  let quoted = false;
-  const src = String(text || '').replace(/^﻿/, '');
-  for (let i = 0; i < src.length; i += 1) {
-    const c = src[i];
-    if (quoted) {
-      if (c === '"' && src[i + 1] === '"') { cell += '"'; i += 1; } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
-    else if (c === '\n' || c === '\r') {
-      if (c === '\r' && src[i + 1] === '\n') i += 1;
-      row.push(cell); cell = '';
-      if (row.some((v) => v !== '')) records.push(row);
-      row = [];
-    } else cell += c;
-  }
-  row.push(cell);
-  if (row.some((v) => v !== '')) records.push(row);
-  const header = records.shift() || [];
-  const rows = records.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])));
-  return { header, rows };
 }
 
 /** @param {unknown} raw */

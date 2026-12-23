@@ -32,7 +32,9 @@ const SERVED = [
   'pkg/core/src/apportionment.mjs',
   'pkg/core/src/browse-groups.mjs', // the kinds of source, in Browse's search (owner, 23 Dec 2026)
   'pkg/core/src/bye-election.mjs', // the two spellings by body, in the Elections app and Browse (Phelim Birch, 21 Dec 2026)
+  'pkg/core/src/census-returns.mjs', // the 1901 and 1911 census returns, shared by the Townlands page and the map app (w64-returns)
   'pkg/core/src/contest-outcomes.mjs',
+  'pkg/core/src/csv.mjs', // the Townlands page reads its census tables (w64-returns)
   'pkg/core/src/date-format.mjs',
   'pkg/core/src/election-date-renames.mjs',
   'pkg/core/src/election-domain.mjs',
@@ -65,6 +67,7 @@ const SERVED = [
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/ni-local-groups.mjs', // the council rounds: the Elections app counts and finds them as the site does (w53-council-rounds)
   'pkg/map/src/renderer/basemap.mjs',
+  'pkg/map/src/views/census-returns.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
   'pkg/registries/src/browser/colour-palettes.mjs',
