@@ -54,7 +54,7 @@ import { mainCheckout } from '../dev/worktree/lib.mjs';
 /** @typedef {{ path: string, class: string, note: string, bytes?: number | null, files?: number | null }} Folder */
 /**
  * @typedef {{
- *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string,
+ *   schemaVersion: number, asOf: string, description?: string, staleAfterDays: number, copyTo?: string, copyRoot?: string,
  *   ledger?: { asOf: string, description: string, policy: string, liveStores: Record<string, unknown> },
  *   roots: Root[], folders: Folder[], snapshots?: Snapshot[], sources: Source[]
  * }} Master
@@ -69,8 +69,9 @@ export const DRIVE_STORES = [...DRIVES, 'google-drive'];
 /** How each store is named in the public ledger: a drive is only ever 'local'. @type {Record<string, string>} */
 const PUBLIC_WHERE = { ...Object.fromEntries(DRIVE_STORES.map((d) => [d, 'local'])), r2: 'r2', 'internet-archive': 'internet-archive', d1: 'd1' };
 
-/** The folder the master list is in on the owner's machine, or null outside a git checkout. */
+/** The folder the master list is in on the owner's machine (or CIVGRAPH_HOLDINGS_DIR, for a trial on a made-up list), or null outside a git checkout. */
 export function masterDir() {
+  if (process.env['CIVGRAPH_HOLDINGS_DIR']) return process.env['CIVGRAPH_HOLDINGS_DIR'];
   try { return path.join(mainCheckout(), '.claude', 'holdings'); } catch { return null; }
 }
 

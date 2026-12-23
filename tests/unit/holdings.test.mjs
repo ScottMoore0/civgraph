@@ -122,6 +122,7 @@ test('a list with no rows, or a row that is not one, is reported without stoppin
 });
 
 const nothing = () => false;
+const ROOT = 'H:/second-copies';
 const of = (locations, master = {}, exists = nothing) => secondCopy(row('x', { locations }), master, exists);
 
 test('two files on one disk are one copy; a copy on another disk is a second one, with its date', () => {
@@ -157,23 +158,25 @@ test('a source that cannot be had again and has one copy is flagged; one that ca
 test('what a second copy takes: the single places on disks, never the off-limits ones', () => {
   const master = { ...list(), folders: [{ path: 'E:/keep-out', class: 'off-limits', note: '' }] };
   const source = row('x', { locations: [at('C', 'C:/one/data'), at('E', 'E:/two/data'), at('C', 'C:/one/data/part', 'part'), at('E', 'E:/keep-out/y'), at('E', 'E:/RESTRICTED - no/z'), at('r2', 'data/x/'), at('H', 'H:/work/x')] });
-  const plan = copyPlan(source, master, nothing);
-  assert.deepEqual(plan.jobs.map((j) => j.to), ['H:/civgraph-second-copies/x/data', 'H:/civgraph-second-copies/x/E__two__data']);
+  const plan = copyPlan(source, master, nothing, ROOT);
+  assert.deepEqual(plan.jobs.map((j) => j.to), [`${ROOT}/x/data`, `${ROOT}/x/E__two__data`]);
   assert.deepEqual(plan.refused, ['E:/keep-out/y', 'E:/RESTRICTED - no/z']);
   const shared = ['C:/', 'C:/Users/me', 'C:/Users/me/Downloads/', 'C:/Users/me/OneDrive/Desktop'];
-  assert.deepEqual(copyPlan(row('y', { locations: shared.map((p) => at('C', p)) }), master, nothing).refused, ['C:/'], 'the widest one holds the rest');
-  for (const p of shared) assert.deepEqual(copyPlan(row('y', { locations: [at('C', p)] }), master, nothing).refused, [p]);
-  assert.equal(copyPlan(row('y', { locations: [at('C', 'C:/Users/me/Downloads/one.pdf')] }), master, nothing).jobs.length, 1);
+  assert.deepEqual(copyPlan(row('y', { locations: shared.map((p) => at('C', p)) }), master, nothing, ROOT).refused, ['C:/'], 'the widest one holds the rest');
+  for (const p of shared) assert.deepEqual(copyPlan(row('y', { locations: [at('C', p)] }), master, nothing, ROOT).refused, [p]);
+  assert.equal(copyPlan(row('y', { locations: [at('C', 'C:/Users/me/Downloads/one.pdf')] }), master, nothing, ROOT).jobs.length, 1);
   assert.deepEqual(plan.elsewhere, ['data/x/', 'H:/work/x']);
 });
 
 test('a finished copy is recorded on its row once, and says what it covers', () => {
   const source = row('x', { locations: [at('C', 'C:/a'), at('E', 'E:/b')] });
-  const done = { at: 'H:/civgraph-second-copies/x', files: 3, bytes: 30, date: '2026-12-23' };
+  const done = { at: `${ROOT}/x`, files: 3, bytes: 30, date: '2026-12-23' };
   const first = withCopy(source, { ...done, from: ['C:/a'] });
   assert.deepEqual(first.locations[2].copyOf, ['C:/a']);
   const both = withCopy(first, { ...done, from: ['E:/b'] });
   assert.equal(both.locations.length, 3);
   assert.equal(both.locations[2].copyOf, undefined, 'the whole row now');
+  assert.deepEqual(copyPlan(both, list(), nothing, ROOT).jobs, [], 'nothing lacks a copy');
+  assert.deepEqual(copyPlan(both, list(), nothing, ROOT, { again: true }).jobs.map((j) => j.to), [`${ROOT}/x/a`, `${ROOT}/x/b`], 'asked for again, to take what is new');
   assert.deepEqual(secondCopy(both, {}, nothing), { status: 'yes', lastMatched: '2026-12-23', single: [] });
 });

@@ -23,8 +23,6 @@ import { DRIVE_STORES, norm } from './holdings.mjs';
  * @typedef {{ status: 'yes' | 'part' | 'no' | 'not-held', lastMatched: string | null, single: string[] }} SecondCopy
  */
 
-/** Where second copies go: a folder for each source, and the manifests. */
-export const COPY_ROOT = 'H:/civgraph-second-copies';
 /** A drive, a home folder or its Downloads, Desktop or Documents: far more than the source a row means. */
 const TOO_BROAD = /^[a-z]:(\/users\/[^/]+(\/onedrive[^/]*)?(\/(downloads|desktop|documents))?)?$/;
 /** A folder no tool enters. */
@@ -97,16 +95,21 @@ export function atRisk(master, exists) {
 }
 
 /**
- * What a second copy of a row on H: takes: each place on a drive that has none, and where it goes,
- * which is `<root>/<id>/<its own name>`, with its drive and folder named when two would be the same.
+ * What a second copy of a row takes: each place on a drive that has none, and those the row's copy
+ * under `root` already holds (`again`: so that files added since are taken too). Each goes to
+ * `<root>/<id>/<its own name>`, with its drive and folder named when an earlier place has that name.
  * `elsewhere`: single places this tool cannot copy (R2, the Internet Archive, Google Drive).
  * `refused`: places off limits, and shared folders such as Downloads, whose files the row must name.
  * @param {Source} source @param {Master} master @param {(p: string) => boolean} exists
- * @param {string} [root]
+ * @param {string} root the folder the copies are in (the list's `copyRoot`), on another drive
+ * @param {{ again?: boolean }} [options]
  * @returns {{ jobs: { from: string, to: string, bytes: number | null, files: number | null }[], elsewhere: string[], refused: string[] }}
  */
-export function copyPlan(source, master, exists, root = COPY_ROOT) {
+export function copyPlan(source, master, exists, root, { again = false } = {}) {
   const { single } = secondCopy(source, master, exists);
+  const own = source.locations.filter((l) => l.role !== 'derived' && l.role !== 'copy').map((l) => l.path);
+  const ours = again ? source.locations.find((l) => norm(l.path) === norm(`${root}/${source.id}`)) : undefined;
+  const wanted = new Set([...single, ...(ours ? ours.copyOf ?? own : [])]);
   const offLimits = master.folders.filter((f) => f.class === 'off-limits').map((f) => norm(f.path));
   /** @type {{ from: string, to: string, bytes: number | null, files: number | null }[]} */
   const jobs = [];
@@ -114,25 +117,27 @@ export function copyPlan(source, master, exists, root = COPY_ROOT) {
   const elsewhere = [];
   /** @type {string[]} */
   const refused = [];
+  /** @type {Map<string, string>} */
   const names = new Map();
-  const inside = (/** @type {string} */ p) => single.some((o) => norm(p).startsWith(`${norm(o)}/`));
-  for (const from of single) {
+  for (const p of own) {
+    const whole = p.replace(/\\/g, '/').replace(/\/+$/, '');
+    const base = path.posix.basename(whole);
+    names.set(p, [...names.values()].some((n) => n.toLowerCase() === base.toLowerCase()) ? whole.replace(':', '').split('/').join('__') : base);
+  }
+  const inside = (/** @type {string} */ p) => [...wanted].some((o) => norm(p).startsWith(`${norm(o)}/`));
+  for (const from of wanted) {
     if (inside(from)) continue; // goes with the folder it is in
     const l = /** @type {Location} */ (source.locations.find((x) => x.path === from));
     if (!DRIVE_STORES.includes(l.store) || l.store === 'google-drive' || placeOf(l) === root.slice(0, 1).toUpperCase()) { elsewhere.push(from); continue; }
     const at = norm(from);
     if (TOO_BROAD.test(at) || from.split(/[\\/]/).some(isRestricted) || offLimits.some((o) => at === o || at.startsWith(`${o}/`) || o.startsWith(`${at}/`)) || at.includes('core-doi-downloads')) { refused.push(from); continue; }
-    const base = path.posix.basename(from.replace(/\\/g, '/').replace(/\/+$/, ''));
-    const clash = names.has(base.toLowerCase());
-    const name = clash ? from.replace(/\\/g, '/').replace(/\/+$/, '').replace(':', '').split('/').join('__') : base;
-    names.set(name.toLowerCase(), from);
-    jobs.push({ from, to: `${root}/${source.id}/${name}`, bytes: l.bytes, files: l.files });
+    jobs.push({ from, to: `${root}/${source.id}/${names.get(from) ?? path.posix.basename(at)}`, bytes: l.bytes, files: l.files });
   }
   return { jobs, elsewhere, refused };
 }
 
 /**
- * The row with a finished copy recorded: the location of its folder on H:, added or brought up to
+ * The row with a finished copy recorded: the location of its folder, added or brought up to
  * date. `copyOf` lists what is in it unless that is the whole row.
  * @param {Source} source
  * @param {{ at: string, from: string[], files: number, bytes: number, date: string }} done

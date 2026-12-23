@@ -8,17 +8,19 @@
  *
  *   npm run holdings:copy                               what has no second copy, and its size
  *   npm run holdings:copy -- --ids a,b [--measure]      the same for some; --measure counts the files
- *   npm run holdings:copy -- --ids a,b --yes            copy them
+ *   npm run holdings:copy -- --ids a,b --yes            copy them, or add what is new since the last copy
  *   npm run holdings:copy -- --ids a,b --verify         read the copies again against their manifests
  *   ... --record                                        and write the date into the list (backed up first)
- *   ... --root E:/civgraph-second-copies                for a source whose only copy is on H:
+ *   ... --root <folder>                                 for a source whose only copy is on the usual drive
+ *
+ * The copies go to the list's `copyRoot`, a folder for each source, with the manifests in _manifests.
  *
  * A folder on R2, the Internet Archive or Google Drive is listed but not copied: this reads disks.
  */
 import { copyFileSync, existsSync, readFileSync, renameSync, statfsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { MASTER_FILE, masterDir, readMaster, soundPart } from '../lib/holdings.mjs';
-import { COPY_ROOT, atRisk, copyPlan, withCopy } from '../lib/second-copies.mjs';
+import { atRisk, copyPlan, withCopy } from '../lib/second-copies.mjs';
 import { copyAll, listFiles, verifyAll } from '../lib/verified-copy.mjs';
 
 const argv = process.argv.slice(2);
@@ -30,17 +32,17 @@ const has = (/** @type {string} */ flag) => argv.includes(flag);
 const stop = (why) => { console.error(`FAIL: ${why}`); process.exit(2); };
 
 const ids = valueOf('--ids').split(',').map((s) => s.trim()).filter(Boolean);
-const root = (valueOf('--root') || COPY_ROOT).replace(/\\/g, '/').replace(/\/+$/, '');
 if (unknown.length) stop(`unknown argument ${unknown.join(' ')}`);
 if (has('--ids') && !ids.length) stop('--ids was given with no ids');
 if ((has('--yes') || has('--verify')) && !ids.length) stop('--yes and --verify need --ids');
 if (has('--yes') && has('--verify')) stop('--yes or --verify, not both');
 if (has('--record') && !has('--yes') && !has('--verify')) stop('--record goes with --yes or --verify');
-if (!/^[A-Z]:\/civgraph-second-copies$/i.test(root)) stop('--root must be <drive>:/civgraph-second-copies');
 
 const held = readMaster();
 if (!held) { console.log('holdings-copy: no master list on this machine; nothing to copy'); process.exit(0); }
 const { sound, broken } = soundPart(held.master);
+const root = (valueOf('--root') || sound.copyRoot || '').replace(/\\/g, '/').replace(/\/+$/, '');
+if (!/^[A-Z]:\/(.*\/)?[^/]*second-copies$/i.test(root)) stop('the list has no copyRoot, or --root is not a folder called ...second-copies');
 for (const b of broken) console.log(`note: ${b.id} is a broken row (npm run holdings:check); left out`);
 const missing = ids.filter((id) => !sound.sources.some((s) => s.id === id));
 if (missing.length) stop(`not in the list: ${missing.join(', ')}`);
@@ -88,7 +90,7 @@ let unsized = 0;
 /** @type {string[]} */
 const elsewhereAll = [];
 for (const s of chosen) {
-  const { jobs, elsewhere, refused } = copyPlan(s, sound, existsSync, root);
+  const { jobs, elsewhere, refused } = copyPlan(s, sound, existsSync, root, { again: ids.length > 0 });
   elsewhereAll.push(...elsewhere.map((p) => `${s.id}: ${p}`));
   for (const p of refused) console.log(`${s.id}: ${p} is never copied: it is off limits, or a shared folder whose files the row should name`);
   if (!jobs.length) { if (ids.length) console.log(`${s.id}: nothing to copy to ${root}`); continue; }
@@ -113,7 +115,7 @@ for (const s of chosen) {
   else if (has('--record')) record(s.id, { from: jobs.map((j) => j.from), files: done.files, bytes: done.bytes });
 }
 if (!has('--yes')) {
-  console.log(`\n${gb(total)} to copy${unsized ? `, and ${unsized} places whose size is not recorded` : ''}. Nothing was written.`);
+  console.log(`\n${gb(total)} to copy${ids.length ? ' or check' : ''}${unsized ? `, and ${unsized} places whose size is not recorded` : ''}. Nothing was written.`);
   if (elsewhereAll.length) console.log(`One copy, and not on a disk this can read to ${root}:\n  ${elsewhereAll.join('\n  ')}`);
   const risk = atRisk(sound, existsSync);
   if (!ids.length) console.log(`${risk.length} sources cannot wholly be had again and lack a second copy:\n  ${risk.join('\n  ')}`);

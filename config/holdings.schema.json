@@ -10,6 +10,7 @@
   "description": { "type": "string" },
   "staleAfterDays": { "type": "integer", "minimum": 1 },
   "copyTo": { "type": "string" },
+  "copyRoot": { "type": "string", "description": "Where second copies go: a folder for each source, and the manifests (npm run holdings:copy)" },
   "ledger": { "type": "object" },
   "roots": {
    "type": "array",
