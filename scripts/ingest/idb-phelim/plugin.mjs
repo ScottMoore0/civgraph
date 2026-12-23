@@ -32,6 +32,8 @@ export default definePlugin({
     townlands: { default: 'data/maps/townlands/Townlands_Dublin.fgb', description: 'the Dublin townland layer (Tailte Eireann)' },
     phelim1921: { description: "Phelim's '1921 10 01 ROI.fgb' (Drive, 24 Oct 2026)" },
     reviewDir: { description: 'folder outside the repo for the Drogheda review candidates' },
+    munsterDownload: { description: "Phelim's EDs_Munster_pre_2019.fgb (the Munster EDs 1986-97 download, one row a piece)" },
+    munsterIds: { description: 'CSV of civ_fid, ENGLISH, GAEILGE, CONTAE, COUNTY, PROVINCE read from the published Munster EDs archive (one list serves the three years)' },
   },
   helpers: ['descriptions-docx.mjs', 'map-description-match.mjs', 'source-credits.mjs', 'source-links.mjs'],
   steps: {
@@ -61,6 +63,21 @@ export default definePlugin({
         '--townlands', '{input:townlands}', '--phelim-1921', '{input:phelim1921}', '--review-dir', '{input:reviewDir}'],
       outputs: ['data/maps/electoral-divisions/Leinster1926EDs_2026-12-09.fgb', 'render/source-cache/vector-intake/eds-leinster-1926-2026-12-09.fgb'],
       needs: ['data/maps/electoral-divisions/Leinster1926EDs.fgb', 'render/source-cache/vector-intake/eds-leinster-1926-area-ids-2026-12-08.fgb'],
+    },
+    'munster-eds-1986-areas': {
+      title: 'Write the Munster EDs 1986 tile source, one row an area, separating Cullen, Clonea and Bealanageary (owner, 23 Dec 2026, item 1d): 1,182 areas, the old ids kept',
+      argv: ['python', 'scripts/ingest/idb-phelim/munster_eds_1986_97_areas.py', '--download', '{input:munsterDownload}', '--ids', '{input:munsterIds}',
+        '--out', '{out:render/source-cache/vector-intake/eds-munster-1986-2026-12-23.fgb}', '--layer', 'eds-munster-1986-2026-12-23'],
+    },
+    'munster-eds-1994-areas': {
+      title: 'Write the Munster EDs 1994 tile source, one row an area, separating Cullen, Clonea and Bealanageary (owner, 23 Dec 2026, item 1d): 1,182 areas, the old ids kept',
+      argv: ['python', 'scripts/ingest/idb-phelim/munster_eds_1986_97_areas.py', '--download', '{input:munsterDownload}', '--ids', '{input:munsterIds}',
+        '--out', '{out:render/source-cache/vector-intake/eds-munster-1994-2026-12-23.fgb}', '--layer', 'eds-munster-1994-2026-12-23'],
+    },
+    'munster-eds-1997-areas': {
+      title: 'Write the Munster EDs 1997 tile source, one row an area, separating Cullen, Clonea and Bealanageary (owner, 23 Dec 2026, item 1d): 1,182 areas, the old ids kept',
+      argv: ['python', 'scripts/ingest/idb-phelim/munster_eds_1986_97_areas.py', '--download', '{input:munsterDownload}', '--ids', '{input:munsterIds}',
+        '--out', '{out:render/source-cache/vector-intake/eds-munster-1997-2026-12-23.fgb}', '--layer', 'eds-munster-1997-2026-12-23'],
     },
   },
 });

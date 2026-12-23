@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MAPS_INTRO_KEY, setupMapsIntro } from '../../packages/map/src/ui/maps-intro.js';
+import { MAPS_INTRO_KEY, setupMapsIntro } from '@civgraph/map/ui/maps-intro.js';
 
 const PHELIM = 'This is our collection of maps organised by format and category. Use the search bar below to search the entire collection or browse/filter the categories below that. Each map has a description and details page to find more information, and series of chronological maps have a comparison tool to view changes made over time. The section on the right is for viewing maps, and you can view as many as you want simultaneously.';
 
