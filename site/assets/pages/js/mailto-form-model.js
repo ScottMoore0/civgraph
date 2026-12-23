@@ -13,13 +13,13 @@
  */
 
 /**
- * A field's label as the message names it: the label without its "(required)" or "(optional)"
- * marker, which is for the reader of the form, not of the message.
+ * A field's label as the message names it: the label without the "*" that marks a required
+ * field, which is for the reader of the form, not of the message.
  * @param {string} label
  * @returns {string}
  */
 export function answerLabel(label) {
-  return String(label).replace(/\s+/g, ' ').replace(/\s*\((required|optional)\)\s*/gi, ' ').trim();
+  return String(label).replace(/\s+/g, ' ').trim().replace(/\*$/, '').trim();
 }
 
 /**

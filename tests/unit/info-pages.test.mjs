@@ -8,18 +8,18 @@ import { footer } from '@civgraph/ui/templates/shell.js';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { TOP_LEVEL_PAGES } from '../../scripts/build/build-sitemap.mjs';
 
-// The information pages (Privacy, Licence, How to cite, Downloads) are drafts until the owner
+// The information pages (Privacy, Downloads) are drafts until the owner
 // makes each public: a page's `live` flag decides its noindex line, its banner, its footer link
-// and its sitemap entry. Licence and How to cite went live on 24 Nov 2026.
+// and its sitemap entry. Licence and How to cite, live from 24 Nov 2026, are sections of About now.
 
 const NOINDEX = '<meta name="robots" content="noindex">';
 /** A link to one information page, by its extensionless address (/pages/privacy) or with .html. */
 const linkTo = (/** @type {string} */ p) => new RegExp(`href="${p.replace(/\//g, '\/')}(\.html)?(#[^"]*)?"`);
 
-// Licence was the fourth until 18 Dec 2026, when it became a section of About (owner approval).
-test('the three pages, each with both draft regions', () => {
+// Licence was one until 18 Dec 2026 and How to cite until 23 Dec 2026, when each became a section of About (owner approvals).
+test('the two pages, each with both draft regions', () => {
   assert.deepEqual(INFO_PAGES.map((p) => p.file).sort(),
-    ['site/pages/cite.html', 'site/pages/downloads.html', 'site/pages/privacy.html']);
+    ['site/pages/downloads.html', 'site/pages/privacy.html']);
   for (const p of INFO_PAGES) {
     const html = readFileSync(p.file, 'utf8');
     assert.match(html, /<!-- site:draft-head -->[\s\S]*?<!-- \/site:draft-head -->/, `${p.file}: no site:draft-head region`);
@@ -29,9 +29,8 @@ test('the three pages, each with both draft regions', () => {
   }
 });
 
-test('the owner\'s decision of 24 Nov 2026: Licence and How to cite are public, Downloads and Privacy are drafts', () => {
-  assert.deepEqual(livePages().map((p) => p.path).sort(), ['/pages/cite']);
-  assert.ok(isLiveInfoPage('site/pages/cite.html'));
+test('Downloads and Privacy are drafts; no information page is public', () => {
+  assert.deepEqual(livePages().map((p) => p.path), []);
   assert.ok(!isLiveInfoPage('site/pages/privacy.html'));
   assert.ok(!isLiveInfoPage('site/pages/about.html'), 'a page that is not an information page is not one');
 });
@@ -67,10 +66,19 @@ test('the committed pages, footer and sitemap agree with each page\'s flag', () 
   assert.match(html, /© Civgraph contributors · <a href="\/pages\/about#licence">Licence<\/a>/);
 });
 
-test('About links the live How to cite page and holds the Licence section', () => {
+test('About holds the Citation and Licensing sections; the old addresses of both pages lead there, and nothing links them', () => {
   const about = readFileSync('site/pages/about.html', 'utf8');
-  for (const p of livePages()) assert.match(about, linkTo(p.path), `About should link ${p.path}`);
-  assert.match(about, /<section id="licence"/);
+  assert.match(about, /<section id="citation"/);
+  assert.match(about, /<section id="licensing"/);
+  // The site's own links to the licence keep their anchor.
+  assert.match(about, /<h2 id="licence">Licensing<\/h2>/);
+  const redirects = readFileSync('site/_redirects', 'utf8');
+  for (const [from, to] of [['cite', 'citation'], ['licence', 'licence']]) {
+    for (const end of ['', '/', '.html']) assert.match(redirects, new RegExp(`^/pages/${from}${end.replace('.', '\\.')}\\s+/pages/about#${to}\\s+301$`, 'm'), `/pages/${from}${end}`);
+  }
+  const html = toHtmlString(footer());
+  assert.match(html, /<a href="\/pages\/report">Report a mistake<\/a>/);
+  assert.doesNotMatch(html, /How to cite|\/pages\/cite/);
 });
 
 test('no public page links a draft information page (the live ones included; drafts may link each other)', () => {

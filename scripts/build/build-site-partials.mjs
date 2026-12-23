@@ -66,7 +66,7 @@ const SITE_PAGE = ['site:head', 'site:header', 'site:support-modal', 'site:foote
 // so they share a body region too. Without that, splitting the section would have produced
 // three copies of the shell to keep in step -- the failure this mechanism exists to prevent.
 const BROWSE_PAGE = [...SITE_PAGE, 'site:browse-shell'];
-// The information pages (Privacy, Licence, How to cite, Downloads) also carry the draft regions:
+// The information pages (Privacy, Downloads) also carry the draft regions:
 // a noindex line in the head and a banner in the body while the page's `live` flag is false
 // (packages/ui/src/templates/info-pages.js), both empty once it is true.
 const INFO_PAGE = [...SITE_PAGE, 'site:draft-head', 'site:draft-banner'];
@@ -100,9 +100,9 @@ const PAGES = new Map([
   // Phelim Birch's two forms (owner approval 18 Dec 2026): their button opens a pre-filled email.
   ['site/pages/report.html', SITE_PAGE],
   ['site/pages/submit.html', SITE_PAGE],
-  // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy, Licence, How to cite
+  // Information pages drafted 11 Nov 2026 (launch stream `pages`): Privacy
   // and Downloads. Each is unlinked and noindex until its `live` flag (info-pages.js) is set;
-  // Licence and How to cite went live on 24 Nov 2026.
+  // Licence and How to cite, live from 24 Nov 2026, are sections of About now.
   ...INFO_PAGES.map((p) => /** @type {[string, string[]]} */ ([p.file, INFO_PAGE])),
   // The accessibility statement (13 Nov 2026): a draft for the owner, noindex and unlinked until he publishes it.
   ['site/pages/accessibility.html', SITE_PAGE],

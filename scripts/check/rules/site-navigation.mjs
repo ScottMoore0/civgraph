@@ -56,7 +56,6 @@ const PAGES = [
   'site/pages/report.html',
   'site/pages/submit.html',
   'site/pages/privacy.html',
-  'site/pages/cite.html',
   'site/pages/downloads.html',
   'site/pages/accessibility.html',
   // The 404 joined the shared shell on 7 Nov 2026 (site-shell stream).

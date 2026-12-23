@@ -1,5 +1,5 @@
 /**
- * The information pages: Privacy, How to cite and Downloads (site/pages/*.html).
+ * The information pages: Privacy and Downloads (site/pages/*.html).
  *
  * They were drafted on 11 Nov 2026 and are held back until the owner approves them, page by
  * page. Each page's `live` flag below decides everything that makes it public:
@@ -10,9 +10,9 @@
  *   live: true   the noindex line and the banner are gone, the footer links it, and the
  *                sitemap lists it.
  *
- * Licence and How to cite went live on 24 Nov 2026 (owner); Downloads and Privacy are drafts. On
- * 18 Dec 2026 the Licence page became a section of About (owner approval), so it is no longer one
- * of these pages; /pages/licence redirects to /pages/about#licence.
+ * Licence and How to cite went live on 24 Nov 2026 (owner); Downloads and Privacy are drafts. Licence
+ * became a section of About on 18 Dec 2026 and How to cite on 23 Dec 2026 (owner approvals), so neither
+ * is one of these pages now; /pages/licence and /pages/cite redirect to their sections.
  *
  * To put another page live: set its flag, then run
  *   node scripts/build/build-site-partials.mjs   (pages: noindex and banner out, footer links in)
@@ -34,7 +34,6 @@ import { dateText } from '@civgraph/core/format.js';
 /** The pages, in footer order, each with the owner's decision whether it is public. */
 export const INFO_PAGES = /** @type {readonly Readonly<InfoPage>[]} */ (Object.freeze([
   Object.freeze({ file: 'site/pages/downloads.html', path: '/pages/downloads', label: 'Downloads', live: false }),
-  Object.freeze({ file: 'site/pages/cite.html', path: '/pages/cite', label: 'How to cite', live: true }),
   Object.freeze({ file: 'site/pages/privacy.html', path: '/pages/privacy', label: 'Privacy', live: false }),
 ]));
 
@@ -45,7 +44,7 @@ export function livePages(pages = INFO_PAGES) {
 
 /**
  * Whether the page in this file is a live information page (false for any other file).
- * @param {string} file  repository path, as in INFO_PAGES (site/pages/cite.html)
+ * @param {string} file  repository path, as in INFO_PAGES (site/pages/privacy.html)
  */
 export function isLiveInfoPage(file, pages = INFO_PAGES) {
   return pages.some((p) => p.file === file && p.live);

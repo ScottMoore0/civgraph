@@ -119,7 +119,7 @@ export const RIGHTS = {
   },
   'own-work': {
     title: 'Civgraph\'s own work and contributed work',
-    may: 'CC BY 4.0, unless the map or record names another licence: see "Civgraph\'s own work" and "Where a record says otherwise" above.',
+    may: 'CC BY 4.0, unless the map or record names another licence.',
     credit: 'Civgraph (civgraph.net) and its named contributors.',
   },
 };
