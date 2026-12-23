@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { repoPath } from '@civgraph/config/node';
+import { OLD_PMTILES_PREFIX } from '@civgraph/core/layer-renames.mjs';
 
 const YEARS = ['1986', '1994', '1997'];
 const AREAS = 1182;
@@ -38,7 +39,7 @@ test('the layers read the rebuilt tiles and label points, under new keys', () =>
     assert.ok(layer, year);
     assert.equal(layer.promoteId, 'civ_fid');
     assert.match(layer.tileUrl, new RegExp(`/eds-munster-${year}-vector-2026-12-23\\.pmtiles$`));
-    assert.equal(layer.tilePackage.r2Key, `data/maps/test/pmtiles/generated/eds-munster-${year}-vector-2026-12-23.pmtiles`);
+    assert.equal(layer.tilePackage.r2Key, `${OLD_PMTILES_PREFIX}eds-munster-${year}-vector-2026-12-23.pmtiles`);
     assert.match(layer.labelPointsUrl, new RegExp(`/eds-munster-${year}-vector-2026-12-23\\.labels\\.geojson$`));
   }
 });
