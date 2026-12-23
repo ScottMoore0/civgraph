@@ -235,6 +235,14 @@ export const CATALOGUE_CSS = `
 .cn-about__list { list-style: none; margin: 0; padding: 0; }
 .cn-about__list li { margin: 0 0 3px; padding-left: 2.4em; text-indent: -2.4em; }
 .cn-about__num { color: var(--cn-muted, var(--color-text-muted)); }
+/* The Details page's one list of sources: theirs and ours in one size, the links in one colour. */
+[data-map-sources] h3.catalogue-detail__section-title { margin: 0 0 6px; }
+[data-map-sources] h3.catalogue-detail__section-title:not(:first-child) { margin-top: 14px; }
+[data-map-sources] .cn-about__sources { margin: 0; }
+[data-map-sources] .catalogue-detail__ref { font-size: 12.5px; }
+[data-map-sources] a { color: var(--link); overflow-wrap: anywhere; }
+.cn-row-sources { margin: 0 0 8px; font-size: 13px; }
+.cn-row-sources > summary { cursor: pointer; font-weight: 600; }
 .cn-about--map { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cn-line, var(--color-border)); }
 .cn-about__loading { margin: 8px 0 0; font-size: 12.5px; color: var(--cn-muted, var(--color-text-muted)); }
 /* A map's own description, at the head of its facts in the opened row (view-maps.js mapDescriptionHtml). */

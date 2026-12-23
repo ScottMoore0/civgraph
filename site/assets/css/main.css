@@ -1547,7 +1547,7 @@ button.catalogue-flat__toc-toplink {
 }
 
 .catalogue-detail__ref a {
-  color: var(--color-link, var(--map-ink-11));
+  color: var(--link);
   text-decoration: none;
 }
 
@@ -1556,18 +1556,17 @@ button.catalogue-flat__toc-toplink {
 }
 
 .catalogue-detail__ref-num {
-  color: var(--color-link, var(--map-ink-11));
-  font-weight: 600;
+  color: var(--text-muted);
   margin-right: 2px;
 }
 
 .catalogue-detail__ref-note {
-  color: var(--color-text-secondary, var(--map-ink-13));
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .catalogue-detail__ref-accessed {
-  color: var(--color-text-secondary, var(--map-ink-13));
+  color: var(--text-muted);
   font-size: var(--text-xs);
 }
 
