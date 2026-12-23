@@ -48,7 +48,8 @@ const KIND_LABELS = {
   'party-general-secretary': 'Party general secretary', 'party-chief-whip': 'Party chief whip', 'party-secretary': 'Party secretary',
   'party-group-leader': 'Leader of a party group', 'nominated-member': 'Nominated member',
   member: 'Member', 'chief-secretary': 'Chief secretary', 'opposition-spokesperson': 'Opposition spokesperson',
-  viceroy: 'Viceroy', judge: 'Judge', official: 'Office of state',
+  viceroy: 'Viceroy', judge: 'Judge', official: 'Office of state', 'department-head': 'Head of a department',
+  'chief-executive': 'Chief executive', 'church-leader': 'Church leader', 'party-officer': 'Party officer',
 };
 /** @type {Record<string, string>} */
 const JURISDICTIONS = { 'northern-ireland': 'Northern Ireland', ireland: 'Ireland', 'united-kingdom': 'United Kingdom', europe: 'Europe' };
