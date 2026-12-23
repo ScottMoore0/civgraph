@@ -3,7 +3,7 @@
 // fields follow where it has them (Phelim Birch, 23 Dec 2026: St. Peter's, Cork, on a Paddy
 // Matthews map did not list its label's field).
 //
-//   node --test tests/unit/feature-property-rows.test.mjs
+//   node --test feature-property-rows.test.mjs (in the unit tests folder)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';

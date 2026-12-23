@@ -207,7 +207,7 @@ export class FeatureInfoMethods {
             const filteredProps = panelPropertyRows(props, {
                 english: [labelFields.english, ...(Array.isArray(mapConfig?.labelPropertyFallbacks) ? mapConfig.labelPropertyFallbacks : [])],
                 irish: labelFields.irish || irishField || '',
-                ulsterScots: ulsterScotsField(mapConfig, props)
+                ulsterScots: ulsterScotsField(/** @type {{ popupProperties?: unknown, categoricalProperties?: unknown } | undefined} */ (/** @type {unknown} */ (mapConfig)), props)
             });
 
             if (filteredProps.length > 0) {

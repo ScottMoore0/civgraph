@@ -24,18 +24,26 @@ const ROOT = resolve(process.cwd());
 const argValue = (/** @type {string} */ name) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] || '' : ''; };
 const ONLY = new Set(argValue('--ids').split(',').map((s) => s.trim()).filter(Boolean));
 
-/** @type {{ layers: Array<Record<string, any>> }} */
+/**
+ * @typedef {{ id: string, sourceType?: string, tileUrl?: string, aliasOf?: string, cloneOf?: string,
+ *   aliasTargetLayerId?: string, sourceMapId?: string }} TiledLayer
+ * @typedef {{ id: string, files?: { fgb?: unknown } }} CatalogueEntry
+ */
+/** @type {{ layers: TiledLayer[] }} */
 const metadata = readJson(resolve(ROOT, 'render/metadata/maps-test.json'));
-/** @type {{ maps: Array<Record<string, any>> }} */
+/** @type {{ maps: Array<CatalogueEntry & { variants?: CatalogueEntry[] }> }} */
 const catalogue = readJson(resolve(ROOT, 'data/database/maps.json'));
 /** @type {{ layers: Record<string, string> }} */
 const known = readJson(resolve(ROOT, 'config/tile-download-mismatches.json'));
 
 /** The FlatGeobuf download of each map and variant, by id. */
+/** @type {Map<string, string>} */
 const downloads = new Map();
 for (const map of catalogue.maps) {
-  if (typeof map.files?.fgb === 'string') downloads.set(map.id, map.files.fgb);
-  for (const variant of map.variants || []) if (typeof variant.files?.fgb === 'string') downloads.set(variant.id, variant.files.fgb);
+  for (const entry of [map, ...(map.variants || [])]) {
+    const fgb = entry.files?.fgb;
+    if (typeof fgb === 'string') downloads.set(entry.id, fgb);
+  }
 }
 
 /** @param {string} url @param {number} start @param {number} end inclusive */
@@ -87,10 +95,10 @@ async function worker() {
     if (!fgb) { counted.noDownload += 1; continue; }
     const download = fgb.startsWith('http') ? fgb : `${SITE.dataOrigin}/${fgb.replace(/^\/+/, '')}`;
     try {
-      const [tiles, file] = await Promise.all([tileSide(layer.tileUrl), fgbSide(download)]);
+      const [tiles, file] = await Promise.all([tileSide(String(layer.tileUrl)), fgbSide(download)]);
       counted.compared += 1;
       const faults = compareTilesWithDownload({ tiles, download: file });
-      if (faults.length) failures.push({ layer: layer.id, download, tiles: layer.tileUrl, faults });
+      if (faults.length) failures.push({ layer: layer.id, download, tiles: String(layer.tileUrl), faults });
     } catch (error) {
       counted.unreadable += 1;
       unreadable.push({ layer: layer.id, error: String(/** @type {Error} */ (error)?.message || error) });

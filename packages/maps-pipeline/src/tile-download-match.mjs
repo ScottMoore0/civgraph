@@ -76,7 +76,7 @@ export function readPmtilesHeader(header) {
     extent: [e7(102), e7(106), e7(110), e7(114)],
     metadataOffset: Number(view.getBigUint64(24, true)),
     metadataLength: Number(view.getBigUint64(32, true)),
-    compression: header[97]
+    compression: header[97] ?? 0
   };
 }
 
@@ -86,17 +86,18 @@ export function readPmtilesHeader(header) {
  * @returns {number | null}
  */
 export function tilestatsCount(metadata) {
-  /** @type {any} */
-  let doc = metadata;
+  /** @type {{ json?: unknown, tilestats?: { layers?: unknown } } | null} */
+  let doc = metadata && typeof metadata === 'object' ? /** @type {{ json?: unknown }} */ (metadata) : null;
   if (doc && typeof doc.json === 'string') {
     try { doc = { ...doc, ...JSON.parse(doc.json) }; } catch { return null; }
   }
   const layers = doc?.tilestats?.layers;
   if (!Array.isArray(layers) || !layers.length) return null;
   let total = 0;
-  for (const layer of layers) {
-    if (!Number.isFinite(layer?.count)) return null;
-    total += Number(layer.count);
+  for (const layer of /** @type {Array<{ count?: unknown } | null>} */ (layers)) {
+    const count = Number(layer?.count);
+    if (!Number.isFinite(count)) return null;
+    total += count;
   }
   return total;
 }
@@ -108,7 +109,7 @@ export function tilestatsCount(metadata) {
  */
 export function extentGap(a, b) {
   const span = Math.max(a[2] - a[0], a[3] - a[1], b[2] - b[0], b[3] - b[1], 1e-9);
-  return Math.max(...a.map((value, i) => Math.abs(value - b[i]))) / span;
+  return Math.max(...a.map((value, i) => Math.abs(value - (b[i] ?? value)))) / span;
 }
 
 /**

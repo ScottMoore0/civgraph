@@ -56,19 +56,20 @@ export function ulsterScotsField(layer, props = {}) {
  * @returns {PropertyRow[]}
  */
 export function panelPropertyRows(props, labelFields) {
-  const present = (/** @type {unknown} */ value) => value !== null && value !== undefined && value !== '' && typeof value !== 'object';
+  // Unlike present() in the UI templates' parts, false is listed (a field can say no) and objects are not.
+  const listable = (/** @type {unknown} */ value) => value !== null && value !== undefined && value !== '' && typeof value !== 'object';
   /** @type {PropertyRow[]} */
   const rows = [];
   const listed = new Set();
   const englishKeys = Array.isArray(labelFields.english) ? labelFields.english : [labelFields.english];
-  const english = englishKeys.find((key) => typeof key === 'string' && key && present(props[key]));
+  const english = englishKeys.find((key) => typeof key === 'string' && key && listable(props[key]));
   for (const [lang, key] of /** @type {Array<['en' | 'ga' | 'sco', string | undefined]>} */ ([['en', english], ['ga', labelFields.irish], ['sco', labelFields.ulsterScots]])) {
-    if (!key || listed.has(key) || !present(props[key])) continue;
+    if (!key || listed.has(key) || !listable(props[key])) continue;
     listed.add(key);
     rows.push({ key, value: props[key], label: lang });
   }
   for (const [key, value] of Object.entries(props)) {
-    if (listed.has(key) || PANEL_EXCLUDED_KEYS.includes(key) || isInternalKey(key, value) || !present(value)) continue;
+    if (listed.has(key) || PANEL_EXCLUDED_KEYS.includes(key) || isInternalKey(key, value) || !listable(value)) continue;
     rows.push({ key, value });
   }
   return rows;

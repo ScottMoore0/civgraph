@@ -3,7 +3,7 @@
 // the fault it was written for: until 23 Dec 2026 the Belfast Agglomeration noise map drew a
 // 7-area Belfast City Airport contour while its download held the 70,419 areas of the agglomeration.
 //
-//   node --test tests/unit/tile-download-match.test.mjs
+//   node --test tile-download-match.test.mjs (in the unit tests folder)
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compareTilesWithDownload, fgbHeaderLength, readFgbHeader, readPmtilesHeader, tilestatsCount } from '@civgraph/maps-pipeline/tile-download-match.mjs';

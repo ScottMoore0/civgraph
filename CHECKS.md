@@ -126,8 +126,15 @@ whose inputs fell outside a filter never ran (the `docs/**` gap, closed 2026-09-
   stale mirror stops the builders that read it (the timeline changes of 21 Nov 2026 were built from
   twelve stale files). `--root <checkout>` reads another checkout's mirror (a worktree has none).
 - `verify:public` needs no credentials. It runs the CDN byte-range check
-  (`verify:test:pmtiles-cdn`), `verify:proxies`, `verify:deploy` and `verify:browser`
-  (production-parity specs with `--retries 2`, `scripts/publish/verify-browser.mjs`).
+  (`verify:test:pmtiles-cdn`), `verify:tiles-match-downloads`, `verify:proxies`, `verify:deploy`
+  and `verify:browser` (production-parity specs with `--retries 2`, `scripts/publish/verify-browser.mjs`).
+- `verify:tiles-match-downloads` (`scripts/publish/verify-tiles-match-downloads.mjs`, the comparison in
+  `packages/maps-pipeline/src/tile-download-match.mjs`) reads each tiled layer's PMTiles header and
+  metadata and its FlatGeobuf download's header, a few kilobytes each, and fails when the feature
+  count or the extent disagree, unless the layer is listed with a reason in
+  `config/tile-download-mismatches.json`. It also fails on a listed layer that now matches, so the
+  list only shrinks. It came from the noise maps of 23 Dec 2026, which drew one airport contour from
+  a file that was not their download.
 - The publish script (`scripts/publish/publish.sh`) runs its own bounded records verify.
 - `records:verify:safe -- --remote` (`packages/loader/src/safe-verify.mjs`) checks the live D1
   without hurting live traffic. It runs the cheap checks first: the dataset rows and a schema

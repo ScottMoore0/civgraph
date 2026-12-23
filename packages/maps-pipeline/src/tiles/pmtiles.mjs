@@ -850,7 +850,10 @@ function unique(values) {
   return [...new Set(values.filter(Boolean))];
 }
 
-/** @param {string} sourceMapId */
+/**
+ * @param {string} sourceMapId
+ * @returns {string[]}
+ */
 function getSourceQueryOptions(sourceMapId) {
   // No layer needs a query now. dcc-dcc-public-cycle-parking-stands had one, which kept only the 192
   // stands published with longitude and latitude swapped; its download of 23 Dec 2026 places them all.
