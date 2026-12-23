@@ -31,3 +31,16 @@ test('Martina Gibney, Dublin South-Central 1994, is the candidate of 1992', () =
   const joins = readFileSync(path.join(ROOT, 'data/elections/persons/person_id_confirmed_merges.csv'), 'utf8');
   assert.match(joins, /^112351,134655,Martina Gibney,/m);
 });
+
+test('the 1973 border poll cites the Ulster Year Book, page 26, for the electorate it already holds', () => {
+  const file = 'northern-ireland-referendum/1973-03-08-border-poll/northern-ireland.json';
+  const held = JSON.parse(readFileSync(path.join(ROOT, 'data/elections-source/data/elections', file), 'utf8')).meta.electorate;
+  const { records } = JSON.parse(readFileSync(path.join(ROOT, 'data/elections/web-checked-sources.json'), 'utf8'));
+  const cited = records.filter((/** @type {{ file: string, title: string }} */ r) => r.file === file && r.title.startsWith('The Ulster Year Book'));
+  assert.equal(cited.length, 1);
+  assert.match(cited[0].title, /1973 .*p\. 26$/);
+  assert.deepEqual([cited[0].compared, cited[0].disagreements], [['electorate'], []]);
+  // The page as the site prints it, so the citation cannot drift from the figure or the book.
+  const page = readFileSync(path.join(ROOT, 'data/texts/ulster-year-book-1973-government.md'), 'utf8');
+  assert.match(page, new RegExp(`\\| Total \\| ${held.toLocaleString('en-GB')} \\|`));
+});
