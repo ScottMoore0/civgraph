@@ -185,6 +185,7 @@
     "check:asset-refs": "node scripts/check/rules/asset-references.mjs",
     "check:r2-parity": "node scripts/publish/verify-r2-parity.mjs",
     "verify:map-mirror": "node scripts/publish/verify-map-mirror.mjs",
+    "verify:tiles-match-downloads": "node scripts/publish/verify-tiles-match-downloads.mjs",
     "build:notices": "node scripts/build/notices.mjs",
     "check:notices": "node scripts/build/notices.mjs --check",
     "check:book-files": "node scripts/check/rules/book-files.mjs",
@@ -233,7 +234,7 @@
     "test:elections-unit": "node --test tests/elections/party-as-printed.test.mjs tests/elections/party-label-regions.test.mjs tests/elections/party-label-occupations.test.mjs tests/elections/party-label-pre1973-councils.test.mjs tests/elections/party-label-pre1973-council-fills.test.mjs tests/elections/ni-council-rounds-1920.test.mjs tests/elections/election-provenance-slim.test.mjs tests/elections/ni-local-grouped.test.mjs tests/elections/source-checked-stage-totals.test.mjs tests/elections/oireachtas-count-sheets.test.mjs tests/elections/ni-referendum-turnout.test.mjs",
     "check:facts": "node scripts/check/rules/facts-model.mjs",
     "test:facts": "node --test tests/facts/*.test.mjs",
-    "verify:public": "npm run build:test:cdn-manifest && npm run verify:test:pmtiles-cdn && npm run verify:proxies && npm run verify:deploy && npm run verify:browser",
+    "verify:public": "npm run build:test:cdn-manifest && npm run verify:test:pmtiles-cdn && npm run verify:tiles-match-downloads && npm run verify:proxies && npm run verify:deploy && npm run verify:browser",
     "verify:browser": "node scripts/publish/verify-browser.mjs"
   },
   "devDependencies": {
