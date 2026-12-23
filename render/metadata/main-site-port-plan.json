@@ -40480,6 +40480,61 @@
       "unsupportedReason": null
     },
     {
+      "sourceMapId": "catholic-fermanagh-parishes",
+      "cloneOf": null,
+      "parentId": null,
+      "name": "Catholic Parishes (Fermanagh)",
+      "category": "Built Environment",
+      "categoryId": "built-environment",
+      "group": "Built Environment",
+      "date": null,
+      "dateAdded": null,
+      "dateEffective": null,
+      "provider": [
+        "Land & Property Services (OSNI)",
+        "Northern Ireland Place-Name Project"
+      ],
+      "description": null,
+      "sourceCredits": [
+        "Land & Property Services (OSNI)",
+        "Northern Ireland Place-Name Project"
+      ],
+      "conversionStatus": "converted",
+      "recommendedTarget": "mvt-or-pmtiles",
+      "testLayerId": "catholic-fermanagh-parishes-vector",
+      "aliasTargetLayerId": null,
+      "bounds": [
+        [
+          54.1133133,
+          -8.1577429
+        ],
+        [
+          54.6105334,
+          -7.1414225
+        ]
+      ],
+      "style": {
+        "color": "#9C27B0",
+        "fillColor": null,
+        "fillOpacity": null,
+        "weight": 2
+      },
+      "sourceFiles": [
+        {
+          "kind": "fgb",
+          "file": "https://data.civgraph.net/data/maps/built-environment/Catholic_Parishes_Fermanagh_2026-12-23.fgb"
+        }
+      ],
+      "references": [
+        {
+          "label": "OSNI townlands, parishes and baronies file, with the Northern Ireland Place-Name Project's Catholic parishes"
+        }
+      ],
+      "sourceDownloads": [],
+      "variants": 0,
+      "unsupportedReason": null
+    },
+    {
       "sourceMapId": "catholic-dioceses",
       "cloneOf": null,
       "parentId": null,
