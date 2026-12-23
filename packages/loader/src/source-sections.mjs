@@ -29,7 +29,8 @@ import { GROUP_TERM_PREFIXES } from '@civgraph/core/browse-groups.mjs';
  */
 /** A rule's conditions. @typedef {{ type?: string, category?: string, publisher?: string, keyword?: string, title?: string, not?: string }} Conditions */
 /** @typedef {Conditions & { to: string, themes?: string }} Rule */
-/** data/catalogue/source-sections.json. @typedef {{ types: { books: Conditions, tables: Conditions }, themes: Record<string, Rule[]>, rules: Rule[] }} SectionRules */
+/** Headings Browse alone has, under a heading of the catalogue's (its path), after its own. @typedef {Record<string, { id: string, name: string }[]>} BrowseHeadings */
+/** data/catalogue/source-sections.json. @typedef {{ types: { books: Conditions, tables: Conditions }, themes: Record<string, Rule[]>, browseHeadings?: BrowseHeadings, rules: Rule[] }} SectionRules */
 /** A record of the sources list. @typedef {{ type?: unknown, category?: unknown, provider?: unknown, keywords?: unknown, title?: unknown }} SourceRecord */
 
 /** The last section: the records none of the catalogue's sections holds. */
@@ -73,13 +74,17 @@ function seriesPlaces(catalogue, kinds) {
 
 /**
  * The sections with their headings in the catalogue's order, then Elections with its groups of
- * bodies, then Other; and the place of every map the catalogue holds.
+ * bodies, then Other; and the place of every map the catalogue holds. Browse's own headings
+ * (source-sections.json browseHeadings; owner, 23 Dec 2026, item 1i) follow the catalogue's under
+ * the heading they name; one under a heading the catalogue no longer has is left out, and the
+ * source-sections test fails on it.
  * @param {CatalogueParts} catalogue
  * @param {CatalogueKind[]} kinds
  * @param {string[]} electionGroups  the groups' names, in order
+ * @param {BrowseHeadings} [browseHeadings]
  * @returns {{ sections: Heading[], ofMap: Map<string, string> }}
  */
-export function catalogueSections(catalogue, kinds, electionGroups) {
+export function catalogueSections(catalogue, kinds, electionGroups, browseHeadings = {}) {
   const places = seriesPlaces(catalogue, kinds);
   /** @type {Heading[]} */
   const sections = kinds.map((kind) => ({ path: kind.section, name: kind.sectionLabel, headings: [] }));
@@ -102,6 +107,13 @@ export function catalogueSections(catalogue, kinds, electionGroups) {
       level = heading.headings;
     });
   }
+  for (const [under, added] of Object.entries(browseHeadings)) {
+    const heading = findHeading(sections, under);
+    for (const { id, name } of heading ? added : []) {
+      const path = pathOf([under, id]);
+      if (!heading?.headings.some((h) => h.path === path)) heading?.headings.push({ path, name, headings: [] });
+    }
+  }
   sections.push({ path: ELECTIONS, name: 'Elections', headings: electionGroups.map((name) => ({ path: electionPath(name), name, headings: [] })) });
   sections.push({ path: OTHER, name: 'Other', headings: [] });
   /** @type {Map<string, string>} */
@@ -112,6 +124,16 @@ export function catalogueSections(catalogue, kinds, electionGroups) {
     for (const member of [...(series.members || []), ...(series.todo || [])]) if (!ofMap.has(member.id)) ofMap.set(member.id, pathOf(place.map(([id]) => id)));
   }
   return { sections, ofMap };
+}
+
+/** The heading of a path among `sections`, at any depth. @param {Heading[]} sections @param {string} path @returns {Heading | undefined} */
+export function findHeading(sections, path) {
+  for (const s of sections) {
+    if (s.path === path) return s;
+    const under = path.startsWith(`${s.path}/`) ? findHeading(s.headings, path) : undefined;
+    if (under) return under;
+  }
+  return undefined;
 }
 
 /** The path of a group of election bodies (Elections itself without one). @param {string | null | undefined} group */

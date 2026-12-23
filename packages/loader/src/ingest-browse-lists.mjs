@@ -158,8 +158,9 @@ export function ingestBrowseLists(db, { root = REPO_ROOT } = {}) {
 
   // The catalogue's sections, which a source is grouped by and a search is filtered by.
   const kindsRegistry = /** @type {{ kinds: import('./source-sections.mjs').CatalogueKind[] }} */ (/** @type {unknown} */ (loadRegistry('catalogue-kinds', { root })));
-  const { sections, ofMap } = catalogueSections(catalogue, kindsRegistry.kinds, homeGroups.order);
-  const placer = sourcePlacer(/** @type {import('./source-sections.mjs').SectionRules} */ (readJson(path.join(root, 'data', 'catalogue', 'source-sections.json'))));
+  const sectionRules = /** @type {import('./source-sections.mjs').SectionRules} */ (readJson(path.join(root, 'data', 'catalogue', 'source-sections.json')));
+  const { sections, ofMap } = catalogueSections(catalogue, kindsRegistry.kinds, homeGroups.order, sectionRules.browseHeadings);
+  const placer = sourcePlacer(sectionRules);
   /** An election's group by its slug, for its source. @type {Map<string, string | null>} */
   const electionGroup = new Map();
   /** Where each category's sources went: its paths, kinds and how many. @type {Map<string, { paths: Set<string>, kinds: Set<string>, n: number }>} */
