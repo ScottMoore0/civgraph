@@ -12,7 +12,7 @@ import { databaseValueErrors } from '@civgraph/registries/database.mjs';
 import { sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { buildSources } from '../../scripts/build/browse-indexes/sources.mjs';
 import { councilMinuteBookSources, minuteBookTitle } from '../../scripts/build/browse-indexes/council-minute-books.mjs';
-import { buildRegistry } from '../../scripts/ingest/council-minutes/build-registry.mjs';
+import { buildRegistry, PERMISSION } from '../../scripts/ingest/council-minutes/build-registry.mjs';
 
 /** @typedef {import('../../scripts/build/browse-indexes/council-minute-books.mjs').MinuteBook} MinuteBook */
 
@@ -39,6 +39,33 @@ test('minute books: a blank licence is allowed only while the volume says it awa
   assert.ok(errorsOf([{ ...plain, licence: 'CC BY 4.0' }]).some((e) => e.includes('a blank licence or permission needs rightsState')), 'one of the two is not enough');
   assert.deepEqual(errorsOf([{ ...plain, licence: 'CC BY 4.0', permission: 'Limerick Archives' }]), []);
   assert.ok(errorsOf([book({ id: 'a-1', licence: 'CC BY 4.0' })]).some((e) => e.includes('awaits the owner\'s wording but has a licence')));
+});
+
+test('minute books: an item at another address needs the reason and the owner\'s words on the row (owner, 23 Dec 2026, item 1f)', () => {
+  const second = { reason: 'Its first upload is hidden', owner: '"Do this."' };
+  assert.deepEqual(errorsOf([book({ id: 'a-1', internetArchiveItem: 'civgraph-council-minutes-a-1955-1959', secondAddress: second })]), []);
+  assert.ok(errorsOf([book({ id: 'a-1', internetArchiveItem: 'civgraph-council-minutes-a-1955-1959' })]).some((e) => e.includes('not named after it')), 'any other mismatch still fails');
+  assert.ok(errorsOf([book({ id: 'a-1', secondAddress: second })]).some((e) => e.includes('records a second address, but its item is named after it')));
+  assert.ok(errorsOf([book({ id: 'a-1', internetArchiveItem: 'civgraph-council-minutes-a-x', secondAddress: { reason: 'x', owner: ' ' } })]).some((e) => e.includes("the owner's words")));
+  assert.ok(errorsOf([book({ id: 'a-1', internetArchiveItem: 'civgraph-council-minutes-a-x', secondAddress: /** @type {never} */ ({ reason: 'x' }) })]).length > 0, 'the schema wants both');
+});
+
+test('minute books: the permission alone is given while only the licence awaits the owner (item 1g)', () => {
+  const only = book({ id: 'a-1', permission: PERMISSION, rightsState: 'licence-awaiting-owner' });
+  assert.deepEqual(errorsOf([only]), []);
+  assert.ok(errorsOf([{ ...only, permission: '' }]).some((e) => e.includes('only its licence awaits the owner')));
+  assert.ok(errorsOf([{ ...only, licence: 'CC BY 4.0' }]).some((e) => e.includes('only its licence awaits the owner')));
+  const record = recordsOf([only]).find((r) => r.type === 'council-minute-book');
+  const page = String(sourceBody(/** @type {import('@civgraph/ui/templates/records/source.js').SourceRecord} */ (record)).body);
+  assert.match(page, /Permission<\/dt><dd[^>]*>Published with the permission of the archive that holds it\.</);
+  assert.doesNotMatch(page, /<dt[^>]*>Licence</, 'no licence is invented');
+});
+
+test('minute books: every volume of the committed registry carries the approved permission line', () => {
+  const registry = /** @type {{ volumes: MinuteBook[] }} */ (JSON.parse(readFileSync(path.join(REPO_ROOT, 'data/database/council-minute-books.json'), 'utf8')));
+  assert.equal(PERMISSION, 'Published with the permission of the archive that holds it.');
+  for (const volume of registry.volumes) assert.equal(volume.permission, PERMISSION, volume.id);
+  assert.deepEqual(errorsOf(registry.volumes), []);
 });
 
 test('minute books: ids, item and file names, and dates are held to each other', () => {
@@ -95,7 +122,14 @@ test('minute books: the registry takes only volumes that are wholly up, and keep
   const { rightsState, rightsAsked, ...given } = { ...first.volumes[0], licence: 'L', permission: 'P' };
   assert.ok(rightsState && rightsAsked);
   const again = buildRegistry(volumes, [row('a', 'a.pdf'), row('c', 'c.pdf')], { volumes: [given] });
-  assert.deepEqual(again.volumes.map((v) => [v.id, v.licence, v.rightsState]), [['a', 'L', undefined], ['c', '', 'awaiting-owner']]);
+  // A volume new to the registry takes the owner's permission line (23 Dec 2026, item 1g); its licence awaits him.
+  assert.deepEqual(again.volumes.map((v) => [v.id, v.licence, v.permission, v.rightsState]), [['a', 'L', 'P', undefined], ['c', '', PERMISSION, 'licence-awaiting-owner']]);
+  assert.deepEqual(databaseValueErrors('council-minute-books', again, { root: REPO_ROOT }), []);
+  // A second address he approved is kept when the registry is written again (item 1f).
+  const second = { reason: 'Uploaded again', owner: 'I approve' };
+  const moved = buildRegistry([{ ...volumes[1], identifier: 'civgraph-council-minutes-a-again' }], [{ ...row('a', 'a.pdf'), identifier: 'civgraph-council-minutes-a-again' }], { volumes: [{ ...given, secondAddress: second }] });
+  assert.deepEqual(moved.volumes[0]?.secondAddress, second);
+  assert.deepEqual(databaseValueErrors('council-minute-books', moved, { root: REPO_ROOT }), []);
 });
 
 test('minute books: the committed registry makes one titled record a volume', () => {

@@ -4,7 +4,7 @@
  * (volumes.json) and the manifest of what the Internet Archive reports (manifest.jsonl). Only a
  * volume whose every file is there with the MD5 we sent is written, so the site never links a file
  * that is not up. Run again as the upload goes on: volumes are only added, and a licence,
- * permission or rights state already in the registry is kept.
+ * permission, rights state or recorded second address already in the registry is kept.
  *
  *   node scripts/ingest/council-minutes/build-registry.mjs <volumes.json> <manifest.jsonl>
  */
@@ -13,7 +13,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const REGISTRY = 'data/database/council-minute-books.json';
-const ABOUT = 'Minute books of councils in the Republic of Ireland, scanned by their archives, with copies on the Internet Archive. The licence and permission are blank until the owner gives the wording.';
+/** The permission line, the owner's words (23 Dec 2026, item 1g: "I approve"), for every volume. */
+export const PERMISSION = 'Published with the permission of the archive that holds it.';
+const ABOUT = 'Minute books of councils in the Republic of Ireland, scanned by their archives, with copies on the Internet Archive. The permission line is the owner\'s, approved word for word on 23 Dec 2026 (item 1g); the licence is blank until he gives it.';
 
 /**
  * @typedef {{ name: string, pages: number, bytes: number, md5: string }} UploadFile
@@ -39,10 +41,12 @@ export function buildRegistry(volumes, manifest, held = {}, asked = '2026-12-22'
     if (files.some((file) => !file.verified)) continue;
     const old = before.get(volume.id);
     const rights = old ? { licence: old.licence, permission: old.permission, ...(old.rightsState ? { rightsState: old.rightsState, rightsAsked: old.rightsAsked } : {}) }
-      : { licence: '', permission: '', rightsState: 'awaiting-owner', rightsAsked: asked };
+      : { licence: '', permission: PERMISSION, rightsState: 'licence-awaiting-owner', rightsAsked: asked };
     out.push({
       id: volume.id, council: volume.council, body: volume.body, kind: volume.kind, reference: volume.reference, start: volume.start, end: volume.end,
-      publisher: volume.publisher, publisherPage: volume.page, internetArchiveItem: volume.identifier, ...rights, files,
+      publisher: volume.publisher, publisherPage: volume.page, internetArchiveItem: volume.identifier, ...rights,
+      // A second address the owner approved, with its reason, is kept (owner, 23 Dec 2026, item 1f).
+      ...(old?.secondAddress ? { secondAddress: old.secondAddress } : {}), files,
     });
   }
   return { schemaVersion: 1, about: ABOUT, volumes: out.sort((a, b) => (a.id < b.id ? -1 : 1)) };

@@ -102,8 +102,13 @@ function checkRawSourceDocuments(data) {
 
 /**
  * Council minute books: one id a volume, its Internet Archive item and files named after it, its dates
- * in order. The licence and permission are both blank only while the volume says it awaits the
- * owner's wording, with the day he was asked; once he gives it, both are filled and the state goes.
+ * in order. An item at another address is allowed only where the volume records it (secondAddress:
+ * the reason and the owner's words; owner, 23 Dec 2026, item 1f: Loughrea 1955-59 was uploaded
+ * again under a new address); any other mismatch fails, and so does a secondAddress on a volume
+ * whose item is named after it. The licence and permission are both blank while the volume says
+ * it awaits the owner's wording (rightsState awaiting-owner), with the day he was asked; the
+ * permission alone is given while it says only the licence awaits him (licence-awaiting-owner;
+ * owner, 23 Dec 2026, item 1g); once he gives both, both are filled and the state goes.
  * @param {JsonObject} data
  */
 function checkCouncilMinuteBooks(data) {
@@ -111,13 +116,19 @@ function checkCouncilMinuteBooks(data) {
   for (const volume of itemsOf(data, 'volumes')) {
     const id = String(volume['id']);
     const at = `council-minute-books: ${id}`;
-    if (volume['internetArchiveItem'] !== `civgraph-council-minutes-${id}`) errors.push(`${at}: its Internet Archive item is not named after it`);
+    const named = volume['internetArchiveItem'] === `civgraph-council-minutes-${id}`;
+    const second = /** @type {JsonObject | undefined} */ (volume['secondAddress']);
+    if (!named && !second) errors.push(`${at}: its Internet Archive item is not named after it`);
+    if (named && second) errors.push(`${at}: records a second address, but its item is named after it`);
+    if (second && !(String(second['reason'] || '').trim() && String(second['owner'] || '').trim())) errors.push(`${at}: a second address needs its reason and the owner's words`);
     if (String(volume['start']) > String(volume['end'])) errors.push(`${at}: starts after it ends`);
-    const blank = [volume['licence'], volume['permission']].filter((value) => !String(value).trim()).length;
-    const awaiting = volume['rightsState'] === 'awaiting-owner';
-    if (awaiting !== ('rightsAsked' in volume)) errors.push(`${at}: rightsState and rightsAsked go together`);
-    if (awaiting && blank !== 2) errors.push(`${at}: awaits the owner's wording but has a licence or permission`);
-    if (!awaiting && blank) errors.push(`${at}: a blank licence or permission needs rightsState awaiting-owner`);
+    const licenceBlank = !String(volume['licence']).trim();
+    const permissionBlank = !String(volume['permission']).trim();
+    const state = volume['rightsState'];
+    if ((state !== undefined) !== ('rightsAsked' in volume)) errors.push(`${at}: rightsState and rightsAsked go together`);
+    if (state === 'awaiting-owner' && (!licenceBlank || !permissionBlank)) errors.push(`${at}: awaits the owner's wording but has a licence or permission`);
+    if (state === 'licence-awaiting-owner' && (!licenceBlank || permissionBlank)) errors.push(`${at}: only its licence awaits the owner, so it has a permission and no licence`);
+    if (state === undefined && (licenceBlank || permissionBlank)) errors.push(`${at}: a blank licence or permission needs rightsState awaiting-owner`);
     const files = itemsOf(volume, 'files');
     files.forEach((file, i) => {
       const name = files.length === 1 ? `${id}.pdf` : `${id}-part-${String(i + 1).padStart(2, '0')}.pdf`;
