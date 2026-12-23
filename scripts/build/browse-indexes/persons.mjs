@@ -15,7 +15,7 @@ import { personReferenceNames } from '../../lib/person-reference-names.mjs';
 import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../../lib/person-address-ledger.mjs';
 import { isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
-import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../../lib/facts-model.mjs';
+import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel, tenureTitle } from '../../lib/facts-model.mjs';
 import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
 import { ROOT, GENERATED_AT, PERSON_RELATED_LIMIT } from './context.mjs';
 import { cleanText, normalizeArray, formatYearRange, compactJoin, compactObject, slugify, normalizeName, mainElectionLayerId, interactiveLayerUrl, extractCandidates, candidateShare, mapToSortedArray } from './records.mjs';

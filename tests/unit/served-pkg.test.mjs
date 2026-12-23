@@ -70,6 +70,9 @@ const SERVED = [
   'pkg/registries/src/browser/colour-palettes.mjs',
   'pkg/registries/src/browser/colours.data.mjs',
   'pkg/registries/src/browser/colours.mjs',
+  'pkg/registries/src/browser/council-offices-facts.mjs', // a council's offices in Browse, on its control page (w64-yearbooks, owner 23 Dec 2026)
+  'pkg/registries/src/browser/council-offices.data.mjs',
+  'pkg/registries/src/browser/council-offices.mjs',
   'pkg/registries/src/browser/councils.data.mjs',
   'pkg/registries/src/browser/councils.mjs',
   'pkg/registries/src/browser/count-rules.mjs',

@@ -145,11 +145,14 @@ export async function loadPersonFacets() {
  * @param {boolean} shown
  */
 export function councilCommitteesNote(count, shown) {
-  const committees = `council ${count === 1 ? 'committee' : 'committees'}`;
+  const n = formatNumber(count);
+  const text = shown
+    ? (count === 1 ? `Including ${n} council committee, listed last.` : `Including ${n} council committees, listed last.`)
+    : (count === 1 ? `${n} council committee is not listed.` : `${n} council committees are not listed.`);
   return `
     <p class="browse-description browse-labels-note">
-      ${shown ? `Including ${formatNumber(count)} ${committees}, listed last.` : `${formatNumber(count)} ${committees} not listed.`}
-      <button type="button" class="browse-btn browse-btn--small" data-council-committees aria-pressed="${shown}">${shown ? 'Hide' : 'Show'} council committees</button>
+      ${text}
+      <button type="button" class="browse-btn browse-btn--small" data-council-committees aria-pressed="${shown}">${shown ? 'Hide council committees' : 'Show council committees'}</button>
     </p>`;
 }
 
