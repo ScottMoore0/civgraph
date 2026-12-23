@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 179979,
+ "idHighWater": 179980,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -57,8 +57,8 @@
    "fix-john-carson-ballymena"
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
-  "crossSystemMerges": 1059,
-  "sameNameLeftSplit": 3051
+  "crossSystemMerges": 1058,
+  "sameNameLeftSplit": 3052
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -62336,19 +62336,23 @@
     "oireachtas:William-Norton.D.1926-02-18",
     "wikidata:Q2580143"
    ],
-   "candidacies": 14,
-   "contests": 14,
+   "candidacies": 15,
+   "contests": 15,
    "firstYear": 1926,
    "lastYear": 1961,
    "bodies": [
-    "dail-eireann"
+    "dail-eireann",
+    "ireland-local"
    ],
    "parties": [
     "Irish Labour"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:1545)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    179897
+   ]
   },
   {
    "id": "p100054",
@@ -100627,8 +100631,8 @@
     "local-government"
    ],
    "parties": [
-    "Independent",
-    "UUP"
+    "UUP",
+    "Unionist Unity"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -102417,7 +102421,8 @@
    ],
    "parties": [
     "Independent",
-    "UUP"
+    "UUP",
+    "Unionist Unity"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -141702,8 +141707,8 @@
     "local-government"
    ],
    "parties": [
-    "Independent",
-    "UUP"
+    "UUP",
+    "Unionist Unity"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -213906,26 +213911,24 @@
     "patrick reilly"
    ],
    "sourceIds": [
-    "Patrick Reilly||Ballyjamesduff 1955-1960",
     "T1320088750"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1955,
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1985,
    "lastYear": 1985,
    "bodies": [
-    "ireland-local",
     "local-government"
    ],
    "parties": [
-    "Clann na Poblachta",
     "Sinn Féin"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p106530",
@@ -214069,7 +214072,7 @@
     "omagh-rural-district-council"
    ],
    "parties": [
-    "Independent"
+    "Unionist Unity"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -214098,7 +214101,7 @@
     "local-government"
    ],
    "parties": [
-    "Independent"
+    "Unionist Unity"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -660665,7 +660668,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21822)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p132373",
@@ -660694,7 +660698,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21823)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p132374",
@@ -1008564,7 +1008569,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:10038)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p155099",
@@ -1051027,7 +1051033,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21824)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p157001",
@@ -1136110,35 +1136117,6 @@
    "provisional": true
   },
   {
-   "id": "p179897",
-   "personId": 179897,
-   "displayName": "William Norton",
-   "aliases": [
-    "William Norton"
-   ],
-   "matchKeys": [
-    "william norton"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:10596"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1960,
-   "lastYear": 1960,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Irish Labour"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:10596)",
-   "provisional": true
-  },
-  {
    "id": "p179898",
    "personId": 179898,
    "displayName": "Patrick Frayne",
@@ -1138524,6 +1138502,36 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:9986)",
    "provisional": true
+  },
+  {
+   "id": "p179980",
+   "personId": 179980,
+   "displayName": "Patrick Reilly",
+   "aliases": [
+    "Patrick Reilly"
+   ],
+   "matchKeys": [
+    "patrick reilly"
+   ],
+   "sourceIds": [
+    "Patrick Reilly||Ballyjamesduff 1955-1960"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1955,
+   "lastYear": 1960,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Clann na Poblachta"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",

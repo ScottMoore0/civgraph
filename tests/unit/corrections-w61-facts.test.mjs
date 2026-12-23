@@ -128,12 +128,12 @@ test('the thirteen Labour addresses that are the same party open that party', ()
   for (const kept of ['community-labour', 'upper-bann-labour', 'foyle-labour', 'labour-foyle-c-l-p', 'east-belfast-labour']) assert.equal(resolver.resolve(kept.replaceAll('-', ' ')).id === 'labour-coalition', false, kept);
 });
 
-test('the 1974 electorates take the figure two official sources give, and stay where they do not agree', () => {
+test('the 1974 electorates take the figure two official sources give, and the results book where they do not agree', () => {
   /** @type {Record<string, number>} */
   const want = {
     ennis: 18428, tuam: 19717, 'carrick-on-shannon': 5878, castleblaney: 7051, monaghan: 10191, dungarvan: 9327, kilmacthomas: 7051, ballymote: 9144, rathkeale: 10928, // changed
     kilmallock: 10227, newcastle: 12777, // the book agrees with the figure held
-    bruff: 11340, sligo: 15371, gorey: 13252, 'new-ross': 13680, wexford: 15964, // three sources, three figures
+    bruff: 11241, sligo: 15682, gorey: 13469, 'new-ross': 14068, wexford: 16804, // the book, on the owner's decision of 22 Dec 2026: three sources gave three figures
   };
   const dir = path.join(ROOT, ELECTIONS, 'ireland-local', '1974-06-18');
   for (const [slug, electorate] of Object.entries(want)) {
@@ -168,4 +168,22 @@ test('two party labels of 1960 are the newspapers\', not IrelandElection.com\'s'
   assert.equal(party('castlebar', 'Michael Fadden'), 'Clann na Talmhan');
   assert.equal(party('ballyjamesduff', "Patrick O'Reilly"), 'Fine Gael');
   assert.equal(party('ballyjamesduff', 'Patrick Reilly'), 'Clann na Poblachta');
+});
+
+test('Unionist Unity is a description of five unionists of 1973, each with the wording printed, apart from the nationalist Unity', () => {
+  const want = { 'fermanagh-area-a': { 'Jack Leahy': 'Un. Unity', 'Samuel Hutchinson': 'Un. Unity' }, 'omagh-area-a': { 'Cecil Anderson': 'Unity Un.' }, 'omagh-area-b': { 'Joseph Anderson': 'Unity Un.', 'Fred Giboney': 'Unity Col.' } };
+  for (const [area, printed] of Object.entries(want)) {
+    const rows = rowsOf(contestOf(`local-government/1973-05-30/${area}`));
+    for (const [name, label] of Object.entries(printed)) {
+      const mine = rows.filter((/** @type {any} */ r) => nameOf(r) === name);
+      assert.ok(mine.length, name);
+      for (const r of mine) assert.deepEqual([r.Party_Name, r.Party_As_Printed], ['Unionist Unity', label], name);
+    }
+  }
+  const at = (/** @type {string} */ label) => resolver.resolve(label, { body: 'local-government', bodyGroup: null, date: '1973-05-30' }).id;
+  assert.equal(at('Unionist Unity'), 'unionist-unity');
+  assert.equal(at('Unity (Northern Ireland)'), 'unity');
+  assert.equal(at('Unity'), 'unity');
+  const entity = json('data/elections/parties/party_registry.json').entities.find((/** @type {any} */ e) => e.id === 'unionist-unity');
+  assert.equal(entity.type, 'independent-label'); // a ballot description, not an organisation
 });
