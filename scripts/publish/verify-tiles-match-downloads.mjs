@@ -15,6 +15,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SITE } from '@civgraph/config/node';
 import { compareTilesWithDownload, fgbHeaderLength, readFgbHeader, readPmtilesHeader, tilestatsCount } from '@civgraph/maps-pipeline/tile-download-match.mjs';
+import { fgbDownloads } from '@civgraph/maps-pipeline/source-download.mjs';
 import { assertKnownFlags } from '@civgraph/maps-pipeline/safe-artefact-write.mjs';
 import { readFileSync } from 'node:fs';
 const readJson = (/** @type {string} */ path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -27,24 +28,15 @@ const ONLY = new Set(argValue('--ids').split(',').map((s) => s.trim()).filter(Bo
 /**
  * @typedef {{ id: string, sourceType?: string, tileUrl?: string, aliasOf?: string, cloneOf?: string,
  *   aliasTargetLayerId?: string, sourceMapId?: string }} TiledLayer
- * @typedef {{ id: string, files?: { fgb?: unknown } }} CatalogueEntry
  */
 /** @type {{ layers: TiledLayer[] }} */
 const metadata = readJson(resolve(ROOT, 'render/metadata/maps-test.json'));
-/** @type {{ maps: Array<CatalogueEntry & { variants?: CatalogueEntry[] }> }} */
+/** @type {{ maps: import('@civgraph/maps-pipeline/source-download.mjs').CatalogueEntry[] }} */
 const catalogue = readJson(resolve(ROOT, 'data/database/maps.json'));
 /** @type {{ layers: Record<string, string> }} */
 const known = readJson(resolve(ROOT, 'config/tile-download-mismatches.json'));
 
-/** The FlatGeobuf download of each map and variant, by id. */
-/** @type {Map<string, string>} */
-const downloads = new Map();
-for (const map of catalogue.maps) {
-  for (const entry of [map, ...(map.variants || [])]) {
-    const fgb = entry.files?.fgb;
-    if (typeof fgb === 'string') downloads.set(entry.id, fgb);
-  }
-}
+const downloads = fgbDownloads(catalogue, SITE.dataOrigin);
 
 /** @param {string} url @param {number} start @param {number} end inclusive */
 async function range(url, start, end) {
@@ -91,9 +83,8 @@ const queue = [...layers];
 async function worker() {
   for (let layer = queue.shift(); layer; layer = queue.shift()) {
     if (layer.aliasOf || layer.cloneOf || layer.aliasTargetLayerId) { counted.reused += 1; continue; }
-    const fgb = downloads.get(String(layer.sourceMapId || ''));
-    if (!fgb) { counted.noDownload += 1; continue; }
-    const download = fgb.startsWith('http') ? fgb : `${SITE.dataOrigin}/${fgb.replace(/^\/+/, '')}`;
+    const download = downloads.get(String(layer.sourceMapId || ''));
+    if (!download) { counted.noDownload += 1; continue; }
     try {
       const [tiles, file] = await Promise.all([tileSide(String(layer.tileUrl)), fgbSide(download)]);
       counted.compared += 1;

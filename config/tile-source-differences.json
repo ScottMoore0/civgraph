@@ -1,0 +1,249 @@
+{
+ "_note": "Tile sources that are not the byte-for-byte download of their map, and why (owner, 23 Dec 2026). The tile build (packages/maps-pipeline/src/source-download.mjs) refuses any other source, and refuses these if the file changes: `source` is the SHA-256 of the one file accepted. Each was compared with its download, area by area, on 23 Dec 2026. A new entry needs a reason; take one off when its map is drawn from the download.",
+ "layers": {
+  "admin-areas-1930-04-01-vector": {
+   "source": "911f11105cf5ece9ac68671bce5184adfd2139d9c183ed9dadcaba39774a3bf3",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "catholic-dublin-parishes-vector": {
+   "source": "04f082b09cad9809f98c5221ebb82005608598919ceb0e418e0908ce5bca4222",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "civil-parishes-connacht-vector": {
+   "source": "41342e1249e5646a9bc86864d3b99798c83116c1ef53061d1c79c7fda729588c",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "civil-parishes-ulster-vector": {
+   "source": "ff184c2742acc73d9c5003c900f5e151187f466497a9acb37ca04f87721fe80c",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "civil-parishes-vector": {
+   "source": "5388fdee11e69a31de8c2e787fbaa929ae006b58f714d8a6d942716cd6f1d246",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "cork-townlands-vector": {
+   "source": "d1e7ba0fefdfcc1ccc42c25b086b583a0fb17bd0df50959e853d5098362f0f7f",
+   "why": "The same areas and text as the download; the file was written again when Irish names were restored (data/database/label-text-repairs.json)."
+  },
+  "counties-county-boroughs-1915-vector": {
+   "source": "2d8691c6dff1820e8ebb95b964043a82b7f860022e25cca946489593f78ccb8b",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "dail-1959-vector": {
+   "source": "1b453a7ec95fbb3c0e1e5285ebff57270306ac2a83100791a43114d4f9c2d97d",
+   "why": "The same areas and columns as the download; the file was written another time."
+  },
+  "dcc-dublin-canvas-public-art-vector": {
+   "source": "0d06485eb78e1ea11022d15fa4e388b8ba2f1e5eceb89f1c076327eb2379c7d7",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "dcc-parking-meters-location-tariffs-and-zones-in-dublin-city-vector": {
+   "source": "56715414c4014c6ca0f01ad92be528fb5711311149280b56499353874dd7feb9",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "dcc-public-toilets-vector": {
+   "source": "676d7cf517e8c2f74fb60069d3d1b61d9ad493170858518c3bf0642ae9c1b58a",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "deas-1972-vector": {
+   "source": "70ba72712ef5f444aa8e7227eac10f85015b37896ca728b1ad2ca50855059194",
+   "why": "The same areas as the download. Three names differ (Armagh Area D and Limavady Area C are blank, Dungannon C and D are both D); the map's label repairs put them right as it draws."
+  },
+  "ded-1921-05-03-vector": {
+   "source": "43a19c337a70ca3f739e4eab3165f4718491f93f94d66b9fa09e57ad0675e908",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-connacht-1911-vector": {
+   "source": "5fd92eaf7915c881f6fd349b9ed6cda2bea84556e655ff96c0632cbb22942af7",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "eds-connacht-1926-vector": {
+   "source": "6a09c327d593cc92f259894f7ef4d5c753278b70ce749003ff6a856890434558",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "eds-connacht-1986-vector": {
+   "source": "32e1c1937823217893032295a910ec053eb9efe66457c65c058bbad0a6104ae2",
+   "why": "The same areas as the download to within rounding, with the same names; the source keeps the publisher's extra columns (AREA, ED_ID, GUID and others) and lacks WARDORDED."
+  },
+  "eds-connacht-1994-vector": {
+   "source": "32e1c1937823217893032295a910ec053eb9efe66457c65c058bbad0a6104ae2",
+   "why": "The same areas as the download to within rounding, with the same names; the source keeps the publisher's extra columns (AREA, ED_ID, GUID and others) and lacks WARDORDED."
+  },
+  "eds-connacht-1997-vector": {
+   "source": "32e1c1937823217893032295a910ec053eb9efe66457c65c058bbad0a6104ae2",
+   "why": "The same areas as the download to within rounding, with the same names; the source keeps the publisher's extra columns (AREA, ED_ID, GUID and others) and lacks WARDORDED."
+  },
+  "eds-connacht-2019-vector": {
+   "source": "32e1c1937823217893032295a910ec053eb9efe66457c65c058bbad0a6104ae2",
+   "why": "The same areas as the download to within rounding, with the same names; the source keeps the publisher's extra columns (AREA, ED_ID, GUID and others) and lacks WARDORDED."
+  },
+  "eds-leinster-1911-vector": {
+   "source": "abd24e06946672b170c0248b7d5849ad662e3c03fcb0b7d8e8913bc081c463c5",
+   "why": "By design: Wicklow Urban's three ward pieces are one division (owner, 17 Dec 2026), as config/tile-download-mismatches.json says; area_id is added."
+  },
+  "eds-leinster-1926-vector": {
+   "source": "b20755cadc3b1eb24c2dd5c32bd5e7e5b4087fa7185579a448aa1b2cb0e9d0e1",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "eds-munster-1986-vector": {
+   "source": "2dd1cdbeb10b70353d088ac870c762d00b872c164634e85e312a59969486bef1",
+   "why": "By design: the pieces of one division are joined (1,182 areas from the download's 1,200 rows), as config/tile-download-mismatches.json says; civ_fid is added."
+  },
+  "eds-munster-1994-vector": {
+   "source": "c31e6fb78b7b16b9705b7a43dbbfb7a228f2818c39e656fb2aa1d7cc5d34b937",
+   "why": "By design: the pieces of one division are joined (1,182 areas from the download's 1,200 rows), as config/tile-download-mismatches.json says; civ_fid is added."
+  },
+  "eds-munster-1997-vector": {
+   "source": "62c07b8cafa885a2793288cb0e790e124d0e6b5bee9c7d2ffed96070b96449ce",
+   "why": "By design: the pieces of one division are joined (1,182 areas from the download's 1,200 rows), as config/tile-download-mismatches.json says; civ_fid is added."
+  },
+  "eds-roi-1921-connacht-vector": {
+   "source": "293accc32d74fe4cec53eda1e8f5db52f65b4b57af5504d1f93c5fcc4756ea23",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "eds-roi-1921-leinster-vector": {
+   "source": "49f32fb844287582a09c5e8656badd42259a29325f725295a2e4ca4c66e7e67a",
+   "why": "By design: Wicklow Urban's three ward pieces are one division (owner, 17 Dec 2026), as config/tile-download-mismatches.json says; area_id is added."
+  },
+  "eds-ulster-1912-vector": {
+   "source": "5fb9e33d9e3dd0760a746a8d2473a854747eb0dc4ec5be43383db065b366219a",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-ulster-1913-vector": {
+   "source": "94ad568d2f10a137b1fcc4e673058e727f96fdd1e514033019886c91ee5163e4",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-ulster-1914-vector": {
+   "source": "5b54c422e5b79d9854f614e64bb81df89039ab9a03e0f5e858bf303285cd6580",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-ulster-1915-vector": {
+   "source": "7c65353cb052aac14a8e190b7d26604077fd785d803f0e0da2646e4679b13386",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-ulster-1916-vector": {
+   "source": "f65dc65ea36057f9073230e5b4bc7598eb179475dc60d1a850768b5fa5690ae7",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "eds-ulster-1921-nine-county-vector": {
+   "source": "b2d5babc3afe3203594605db826b258626d368e474f9662d4aae724a5300e06a",
+   "why": "The same areas as the download; one Irish name (Dún Braoin) is written with composed accents (data/database/label-text-repairs.json)."
+  },
+  "env-noise-agglomeration-lden-vector": {
+   "source": "a6699efe0190ad9fbc31712ef057cffc6bc77b62f66dc9473b7f242a240131ea",
+   "why": "The same areas as the download, with a column added that names each noise band."
+  },
+  "env-noise-major-roads-lden-vector": {
+   "source": "feea6c598ca98d2f004ee0277e0c80e8da8a418ec2fb3206beb5cffefc796fb2",
+   "why": "The same areas as the download, with a column added that names each noise band."
+  },
+  "habitat-deciduous-woodland-vector": {
+   "source": "539b9db23bae22843f4952abc65b9b427d241268ef857dac985931a02a945494",
+   "why": "By design: the merged, simplified file (lod1) made from the download, as config/tile-download-mismatches.json says."
+  },
+  "habitat-wetland-grouped-vector": {
+   "source": "e1c27040310334799ca8de72fb3d49dcf9e56baab1e40940215cbe414f107023",
+   "why": "By design: the merged, simplified file (lod1) made from the download, as config/tile-download-mismatches.json says."
+  },
+  "lgd-1972-vector": {
+   "source": "589f5ea4748781863c8797f56a2823467c5329111db2174a34275f9d86213e8b",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "local-authorities-1994-vector": {
+   "source": "733abded5d2f25331ced617b7cd54558f2bbc4a8c694e9f0f07adcb4dbb7ebd6",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "local-authorities-2002-vector": {
+   "source": "ce9e7e5ab321bba2ad24437f2eecd35b2958a42a46b6e11c4d9541fdff706572",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "local-authorities-2008-vector": {
+   "source": "6b5d04ebc67a0c8fe80e887e55f81e43947f7348ce0766ae39957139799d3d71",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "nuts-2-all-ireland-vector": {
+   "source": "1582deaa9a0ee9b9f8066632e473b7164a971e5700a1235b875a19ef4bee8e35",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "nuts-2-roi-vector": {
+   "source": "7de1a498fd9e04557f66558bdab79f7c7fa73c055bcbb0a56a3bcf6be5aee628",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "nuts-3-vector": {
+   "source": "56d3eebb206893eefe81d4366ee1a59288e3d8cb3d545b018456ae3ae52e01f4",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "pc-1885-ireland-vector": {
+   "source": "86e65cb1b4b55c2bb40aeed2327293b25c376ce334a4ec34af5b7d0d66fefc8e",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "pc-1918-vector": {
+   "source": "2be8df1aa243166f58735f8badc5740d3f1f9ec205c9eb8fdc0cb5ec1c29cf3a",
+   "why": "The same areas and columns as the download; the file was written another time."
+  },
+  "pc-1920-vector": {
+   "source": "9ef2892287523c086a862eb7aff9c63bf18ce3f86404e07f8fa8188f64a11127",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "pc-1948-vector": {
+   "source": "c835b2fc49e3418475f0c5cc6b5ced2bb4451c374c1ee2fdf3ab637ecf8f455f",
+   "why": "The same areas and columns as the download; the file was written another time."
+  },
+  "roi-gaeltacht-areas-vector": {
+   "source": "70bb5e03f77288d89926558fa0ba8de3134053deef0eda13307dab3b45389d0f",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "roi-legal-towns-and-cities-vector": {
+   "source": "adfd48193d4ab9893ec987f6bc4e66fdb165e52243bc4215b1258043fe450497",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "roi-settlements-2011-vector": {
+   "source": "72fb51506962e49c7ba26705f69a5ca43695f91d6a542fbd4ae30f001c4f850c",
+   "why": "The same areas and columns as the download, as GeoJSON."
+  },
+  "sligo-townlands-vector": {
+   "source": "774ddcba0ef85e12b969cfd3297e1e69080ced8ede833790ce88fb8e8ceedbe8",
+   "why": "The same areas and columns as the download, with area_id added: one id for each area, for the map to select by."
+  },
+  "stormont-1920-vector": {
+   "source": "ef4576306c874daf75ddcf275fef46de44439588fba8b2c6c9b875c891588bf0",
+   "why": "The same nine areas and names as the download; their ids are whole numbers (2121, not 2121.0)."
+  },
+  "stormont-1929-vector": {
+   "source": "b9fdf86f859bbd6bccbf0068ef0a4b46f131905113cfbb1ee1e6410b586238ad",
+   "why": "The same 48 areas and columns as the download, with two added: ibc1967_electorate and ibc1967_population."
+  },
+  "townlands-cities-and-islands-vector": {
+   "source": "590a3bf379e8c8ebb8c84f8faf5c6862ab20561cb4f36b8269a116fd99730d91",
+   "why": "The same areas and text as the download; the file was written again when Irish names were restored (data/database/label-text-repairs.json)."
+  },
+  "translink-bus-stops-2024-vector": {
+   "source": "191ab1e57ad5b8c9cc120cc591cb4af01dc6e5da1ffb33081df99ed01a336132",
+   "why": "The same places as the download; letters it lost to the replacement character are restored (data/database/label-text-repairs.json)."
+  },
+  "wq-rwq-alkalinity-vector": {
+   "source": "74db9ad7c8d6582eefa10022dae225deb26eb50de945b543d8455487174c0953",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "wq-rwq-ammonia-vector": {
+   "source": "75a2fdce50a9a7a55a57635fb5b5f69ebc4d06432b70c4bd08d746601417c303",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "wq-rwq-conductivity-vector": {
+   "source": "d8ceb47d585efdb0bfc19f6783d0903731c11a57e61c19d12d3c62f2ba4e4960",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "wq-rwq-dissolved-copper-vector": {
+   "source": "35da2903d859d81adab937c32eaccd4e9e6250dd7c41fb44ca25f3bdba27059a",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "wq-rwq-dissolved-zinc-vector": {
+   "source": "90f98656fba7d7b17c199dd04d5f105f6cca00542832efc1b7071630b2a2a67b",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  },
+  "wq-rwq-soluble-phosphorus-vector": {
+   "source": "1b8dba1571c2d5f6d79435843f1616b47a7af53d3f556bb4007b412246545610",
+   "why": "The same sites, places and values as the download, in Irish Grid metres instead of degrees and in another order; src/tiles/source-srs.mjs gives the build the grid."
+  }
+ }
+}
