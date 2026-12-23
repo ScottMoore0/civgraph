@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:35:58.951Z",
+  "generatedAt": "2026-12-23T15:03:59.169Z",
   "rangeRequest": "bytes=0-15",
   "origin": "https://civgraph.net",
   "totals": {
@@ -10,13 +10,11 @@
   },
   "scopedRun": {
     "ids": [
-      "local-authorities-2024-vector",
-      "wards-1993-50k-vector",
-      "gsni-mineral-resources-vector",
-      "oda-map-01068-cork-city-zoning-development-plan-2022-2028-vector",
-      "dcc-dcc-public-cycle-parking-stands-vector"
+      "eds-munster-1986-vector",
+      "eds-munster-1994-vector",
+      "eds-munster-1997-vector"
     ],
-    "checked": 5
+    "checked": 3
   },
   "results": [
     {
@@ -4056,29 +4054,31 @@
     },
     {
       "layerId": "eds-munster-1986-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1986-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1986-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3130338",
+      "contentRange": "bytes 0-15/7275666",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T15:03:58.108Z"
     },
     {
       "layerId": "eds-munster-1994-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1994-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1994-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3130314",
+      "contentRange": "bytes 0-15/7275597",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T15:03:58.593Z"
     },
     {
       "layerId": "eds-munster-1996-vector",
@@ -4095,16 +4095,17 @@
     },
     {
       "layerId": "eds-munster-1997-vector",
-      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1997-vector-test.pmtiles",
+      "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/eds-munster-1997-vector-2026-12-23.pmtiles",
       "ok": true,
       "status": 206,
       "bodyBytes": 16,
       "acceptRanges": "bytes",
       "contentLength": "16",
-      "contentRange": "bytes 0-15/3130341",
+      "contentRange": "bytes 0-15/7275630",
       "accessControlAllowOrigin": "https://civgraph.net",
       "accessControlExposeHeaders": "Accept-Ranges,Content-Length,Content-Range,ETag",
-      "cacheStatus": "DYNAMIC"
+      "cacheStatus": "DYNAMIC",
+      "checkedAt": "2026-12-23T15:03:58.982Z"
     },
     {
       "layerId": "eds-munster-2006-vector",
