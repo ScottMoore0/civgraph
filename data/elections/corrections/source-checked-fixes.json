@@ -97,6 +97,7 @@
     "w61-council-areas-2026-12-22": "Sixteen council electoral areas of 1934, 1955 and 1960 that were held because IrelandElection.com's figures did not add up, settled from newspapers of the time (owner approval of 22 Dec 2026). The contest files keep IrelandElection.com's figures; each correction here names its papers, and with it the first preferences equal the valid poll and the winners the seats.",
     "w62-facts-2026-12-22": "The owner's answers of 22 Dec 2026 (third message): five unionists of the 1973 council elections under the label Unionist Unity, each printed wording kept; and five electorates of June 1974 from the Department of Local Government's results book.",
     "w62-labels-2026-12-22": "Council elections of 1973 to 1997: 70 candidates whose fuller label had been cut to Independent. The official declaration sheet prints it, and ARK, a newspaper or Wikipedia gives the same. Each printed wording is kept.",
+    "w62-reilly-2026-12-23": "The owner's decision of 23 Dec 2026: the council candidacies of 1974 and 1979 at Ballyjamesduff held under Patrick O'Reilly, T.D., are Patrick Reilly's, of Kilnaleck.",
     "w58-records-2026-12-17": "Records proved wrong or incomplete by the w58-records research of 17 Dec 2026 (owner approval of 17 Dec 2026): the 1996 Forum list candidates who carried the person number of another, older man (seven, each proved two men by a birth or death date or the record of the man named; four given numbers of their own, 179001-179004, three joined to the man already on file); and the polling day of 32 more contested Irish seats of January 1910, each confirmed by two independent sources (Walker's table and a newspaper's list of that day's polls; standing approval of 3 Dec 2026). Facts and citations only.",
     "w58-electors-1900-1910-2026-12-17": "The number of electors on the register in every Irish seat at the general elections of 1900, 1906, January 1910 and December 1910, for the contests that held none: read from the page images of the four House of Commons returns of election charges (H.C. 1901 (352); 1906 (302); 1910 (299); 1911 (272)), each cited to its printed page. The readings add up to each return's printed county and borough totals (1906 counties: one short of the printed total, not found); the two 1910 returns print the same register and were read apart and agree; no contest has more votes than electors. The 171 seats where Civgraph already held a figure all agree and are not changed. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only; the scans (CC BY-NC-ND 3.0) are not republished.",
     "w58-sligo-1835-2026-12-17": "County Sligo, general election of January 1835: 804 electors registered, as the return of 1836 (H.C. 1836 (227), p. 8) and Walker's Parliamentary Election Results in Ireland (p. 76) both print; the 694 shown before is the borough of Sligo's figure on the same page. Owner approval of 17 Dec 2026 (stream w58-papers). Facts and citations only.",
@@ -6955,7 +6956,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=168&constitid=112&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 6654, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 6654, and 6 elected for 6 seats. The Clann na Poblachta member elected is Patrick Reilly of Kilnaleck, whom the Anglo-Celt names as the council's new Vice-Chairman, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com prints his name as Patrick O'Reilly.",
       "category": "gap-fill",
       "operations": [
         {
@@ -6973,7 +6974,7 @@
             },
             {
               "name": "Danny Brady",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 803,
               "counts": [
                 803
@@ -6983,7 +6984,7 @@
             },
             {
               "name": "Seamus Lynch",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 647,
               "counts": [
                 647
@@ -7013,7 +7014,7 @@
             },
             {
               "name": "Daniel McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 596,
               "counts": [
                 596
@@ -7043,7 +7044,7 @@
             },
             {
               "name": "John Lovett",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 454,
               "counts": [
                 454
@@ -7053,7 +7054,7 @@
             },
             {
               "name": "Tony Fox",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 447,
               "counts": [
                 447
@@ -7107,6 +7108,26 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 6746
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick O'Reilly",
+          "set": {
+            "name": "Patrick Reilly",
+            "nameAsPrinted": "Patrick O'Reilly"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-reilly-2026-12-23"
+      ],
+      "additionalSources": [
+        {
+          "title": "The Anglo-Celt, 5 July 1974, p. 11 (\"Mr. Patrick Reilly (C. na P.) was elected Vice-Chairman\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ACT19740705.1.11",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ]
     },
@@ -23812,7 +23833,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=112&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6734, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6734, and 6 elected for 6 seats. The Independent candidate was an outgoing member for the area, the man elected in 1974: Patrick Reilly of Kilnaleck, not Patrick O'Reilly, the former T.D. for Cavan. IrelandElection.com and the Anglo-Celt print his name as O'Reilly.",
       "category": "gap-fill",
       "operations": [
         {
@@ -23820,7 +23841,7 @@
           "candidates": [
             {
               "name": "Danny Brady",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 977,
               "counts": [
                 977
@@ -23860,7 +23881,7 @@
             },
             {
               "name": "Seamus Lynch",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 631,
               "counts": [
                 631
@@ -23890,7 +23911,7 @@
             },
             {
               "name": "John Lovett",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 558,
               "counts": [
                 558
@@ -23900,7 +23921,7 @@
             },
             {
               "name": "Daniel McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 553,
               "counts": [
                 553
@@ -23939,6 +23960,33 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 6825
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick O'Reilly",
+          "set": {
+            "name": "Patrick Reilly",
+            "nameAsPrinted": "Patrick O'Reilly"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "w62-reilly-2026-12-23"
+      ],
+      "additionalSources": [
+        {
+          "title": "The Anglo-Celt, 8 June 1979, p. 6 (the outgoing members, \"Mr. P. O'Reilly (Ind.)\", and the candidates)",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ACT19790608.1.6",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
+        },
+        {
+          "title": "The Anglo-Celt, 18 May 1979, p. 1 (photograph of the outgoing council, \"P. O'Reilly (Kilnaleck)\")",
+          "publisher": "Irish Newspaper Archives (search-result snippet, no sign-in)",
+          "url": "https://irishnewsarchive.com/?a=d&d=ACT19790518.1.1",
+          "kind": "newspaper",
+          "accessed": "2026-12-22"
         }
       ]
     },
