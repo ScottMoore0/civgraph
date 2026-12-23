@@ -27,6 +27,13 @@ test('every statistic names columns its CSV has, and says how boundaries were tr
   }
 });
 
+test('the catalogue names the areas of each statistic', () => {
+  // A type it does not name leaves the map's Area choice blank.
+  const { subjects } = JSON.parse(read('data/catalogue/catalogue.source.json'));
+  const named = new Set(subjects.flatMap((/** @type {{ areas?: { type: string }[] }} */ s) => (s.areas || []).map((a) => a.type)));
+  assert.deepEqual([...new Set(entries.map((e) => e.areaType))].filter((type) => !named.has(type)), []);
+});
+
 for (const [year, [drawn, off]] of Object.entries(DRAWN)) {
   test(`DEDs of ${year}: the totals of the census, and every one on its map once`, () => {
     const rows = rowsOf(year);
