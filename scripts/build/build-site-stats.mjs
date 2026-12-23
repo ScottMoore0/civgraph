@@ -41,11 +41,17 @@
  *                      catalogue shows, each drawn on a boundary map.
  *   maps to be added   (opt-in, the About page) the maps the catalogue lists as still to
  *                      be added and does not show as maps.
- *   elections          (opt-in, the About page) the elections as listed: each election file
- *                      once, except that the pre-1973 council polls of one calendar year are
- *                      one election, their round (owner, 13 Dec 2026: "Northern Ireland local
- *                      elections 1949", 81 polls, counts once). Until then this was the number
- *                      of election files (2,754 on 13 Dec 2026). The rule is
+ *   elections          (opt-in, the About page) an election is counted when Civgraph holds who
+ *                      won its seats, by candidate or by party (owner, 22 Dec 2026). So: each
+ *                      election file once, except that the pre-1973 council polls of one
+ *                      calendar year are one election, their round (owner, 13 Dec 2026:
+ *                      "Northern Ireland local elections 1949", 81 polls, counts once); and each
+ *                      election held as party totals only (data/elections/party-totals/*.json,
+ *                      the Cork Corporation's polls of 1929-1967) that fell on a day of its own,
+ *                      one on a polling day of the Irish local elections being counted with that
+ *                      day (countedPartyTotalsRounds, packages/core/src/party-totals.mjs). The
+ *                      statistics-only polling days hold no winners and are not counted. Until
+ *                      13 Dec 2026 this was the number of election files (2,754). The rule is
  *                      countedElections (packages/map/src/ni-local-groups.mjs), which also
  *                      gives each entry's kind and contest type for the split below.
  *   general elections, by-elections, recall petitions
@@ -81,6 +87,7 @@ import { BROWSE_DIR, ELECTION_BUNDLE_DIR, GRAPH_DIR } from '@civgraph/loader/pat
 import { catalogueMapIds, catalogueStatisticIds, catalogueToBeAddedIds } from '@civgraph/map/public-map.mjs';
 import { countedElections, isNiLocalCouncilRound } from '@civgraph/map/ni-local-groups.mjs';
 import { electionTypeCounts } from '@civgraph/core/election-type-counts.mjs';
+import { PARTY_TOTALS_BODIES, countedPartyTotalsRounds, partyTotalsFile } from '@civgraph/core/party-totals.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/database/site-stats.json');
@@ -153,9 +160,14 @@ for (const file of readdirSync(electionDirFull).filter((f) => f.endsWith('.json'
 }
 if (electionFiles === 0) fail(`${ELECTION_DIR} holds no election files.`);
 // The elections as listed: a round of pre-1973 council polls is one (owner, 13 Dec 2026).
-const electionEntries = countedElections(electionHeads);
+// The elections held as party totals only (owner, 22 Dec 2026, w62-1901-cork): Civgraph holds who
+// won their seats, by party, so each is an election, except one on a polling day of the Irish local
+// elections already counted (core party-totals.mjs countedPartyTotalsRounds). No contests or
+// candidacies: they add to the elections figure alone.
+const partyTotalsRounds = PARTY_TOTALS_BODIES.flatMap((body) => countedPartyTotalsRounds(readJson(partyTotalsFile(body))));
+const electionEntries = countedElections([...electionHeads, ...partyTotalsRounds]);
 const roundPolls = electionHeads.filter((head) => isNiLocalCouncilRound(head)).length;
-const rounds = electionEntries.length - (electionFiles - roundPolls);
+const rounds = electionEntries.length - partyTotalsRounds.length - (electionFiles - roundPolls);
 // The elections by type (owner, 13 Dec 2026): of the same entries the elections figure counts.
 /** @type {import('@civgraph/core/election-type-counts.mjs').ElectionTypeCounts} */
 let electionTypes;
@@ -265,7 +277,7 @@ const PROVENANCE = {
   candidates: 'data/browse/person-shards/*.json :: items with totals.stood > 0 (the people with a candidacy; not the registered office-holders)',
   scannedBooks: 'data/database/books.json :: books[]',
   cataloguedSources: 'data/browse/sources.json :: total',
-  elections: `${ELECTION_DIR}/*.json :: ${electionFiles} files, each calendar year's pre-1973 council polls counted once, as their round (countedElections, packages/map/src/ni-local-groups.mjs); by type: ${electionTypes.generalElections} general, ${electionTypes.byElections} by-elections, ${electionTypes.recallPetitions} recall petitions, ${Object.entries(electionTypes.others).map(([type, n]) => `${n} ${type}`).join(', ') || 'nothing else'}`,
+  elections: `${ELECTION_DIR}/*.json :: ${electionFiles} files, each calendar year's pre-1973 council polls counted once, as their round (countedElections, packages/map/src/ni-local-groups.mjs); and ${partyTotalsRounds.length} elections held as party totals only, on days of their own (data/elections/party-totals/*.json, countedPartyTotalsRounds); by type: ${electionTypes.generalElections} general, ${electionTypes.byElections} by-elections, ${electionTypes.recallPetitions} recall petitions, ${Object.entries(electionTypes.others).map(([type, n]) => `${n} ${type}`).join(', ') || 'nothing else'}`,
   generalElections: `${ELECTION_DIR}/*.json :: the elections as listed (a round one), contestType "election", kind "general" (electionTypeCounts, packages/core/src/election-type-counts.mjs)`,
   byElections: `${ELECTION_DIR}/*.json :: contestType "election", kind "by-election" (electionTypeCounts)`,
   recallPetitions: `${ELECTION_DIR}/*.json :: contestType "recall-petition" (electionTypeCounts)`,
@@ -405,7 +417,7 @@ console.log('Site stats');
 for (const [key, value] of Object.entries(stats)) {
   console.log(`  ${/** @type {string} */ (LABELS[key]).padEnd(20)} ${fmt(value).padStart(8)}   ${PROVENANCE[key]}`);
 }
-console.log(`\n  elections: ${fmt(electionFiles)} files; ${fmt(roundPolls)} council polls counted as ${fmt(rounds)} rounds; ${fmt(electionEntries.length)} as listed (by type above)`);
+console.log(`\n  elections: ${fmt(electionFiles)} files; ${fmt(roundPolls)} council polls counted as ${fmt(rounds)} rounds; ${fmt(partyTotalsRounds.length)} held as party totals; ${fmt(electionEntries.length)} as listed (by type above)`);
 console.log(unchanged
   ? `\nUnchanged; ${path.relative(ROOT, OUT)} left as it is.`
   : `\nWrote ${path.relative(ROOT, OUT)}`);

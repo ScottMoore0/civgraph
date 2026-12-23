@@ -362,6 +362,30 @@ test("countedElections counts a year's council polls once, as their round, throu
   } finally { db.close(); }
 });
 
+test('countedElections and generalElections add the elections held as party totals on days of their own', async () => {
+  // w62-1901-cork (owner, 22 Dec 2026): an election is counted when Civgraph holds who won its
+  // seats, by candidate or by party. A party-totals card has no r_elections row; one on an Irish
+  // local elections day (partyTotals.sameDayRound) is counted with that day.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { STATS } = await import(pathToFileURL(path.join(QUERIES, 'stats.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['r_elections', 'election_cards']) db.exec(createTableSql(TABLE[name]));
+    db.prepare("INSERT INTO r_elections (key, slug, body_slug, date, contest_type, kind, ord, meta, row_hash, row_hash_n) VALUES (?, ?, ?, ?, 'election', 'general', 0, '{}', 'h', 0)")
+      .run('ireland-local__1942-08-19', 'ireland-local__1942-08-19', 'ireland-local', '1942-08-19');
+    const card = db.prepare("INSERT INTO election_cards (slug, key, body_slug, ord, card, row_hash, row_hash_n) VALUES (?, ?, 'cork-corporation', 0, ?, 'h', 0)");
+    card.run('cork-corporation-1929-03-20', 'cork-corporation__1929-03-20', JSON.stringify({ partyTotalsOnly: true, partyTotals: {} }));
+    card.run('cork-corporation-1942-08-19', 'cork-corporation__1942-08-19', JSON.stringify({ partyTotalsOnly: true, partyTotals: { sameDayRound: 'ireland-local__1942-08-19' } }));
+    const n = (/** @type {string} */ name) => db.prepare(STATS[name]).get()?.n;
+    assert.equal(n('elections'), 1);
+    assert.equal(n('countedElections'), 2);
+    assert.equal(n('generalElections'), 2);
+    const plan = db.prepare(`EXPLAIN QUERY PLAN ${STATS.countedElections}`).all().map((r) => String(r.detail)).join(' ');
+    assert.match(plan, /election_cards_body/);
+  } finally { db.close(); }
+});
+
 test('the Browse entity and link queries prepare on their tables as the schema writes them', async () => {
   // Over the schema, not the local build: a build from before migration 0008 lacks the tables.
   const { DatabaseSync } = await import('node:sqlite');

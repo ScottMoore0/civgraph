@@ -14,7 +14,7 @@ import { ensureUniqueSlugs, normalizeArray, compactObject, slugify } from './bro
 import { readJson, writeJson } from './browse-indexes/json-io.mjs';
 import { readThumbnailManifest } from './browse-indexes/thumbnails.mjs';
 import { buildMaps, buildMapClassInfo } from './browse-indexes/maps.mjs';
-import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness, readCouncilStatistics, readBallotPaperStatistics, buildStatisticsOnlyRounds } from './browse-indexes/elections.mjs';
+import { buildElections, buildNiLocalGroupRecords, applyElectionReaderFixes, readElectionDetails, buildElectionResultSubEntries, applyGazetteElectionExtras, applyRoundCompleteness, readCouncilStatistics, readBallotPaperStatistics, buildStatisticsOnlyRounds, buildPartyTotalsRounds } from './browse-indexes/elections.mjs';
 import { buildFeatureGroups } from './browse-indexes/features.mjs';
 import { buildParties, addListFacets } from './browse-indexes/parties.mjs';
 import { buildPersons } from './browse-indexes/persons.mjs';
@@ -119,7 +119,9 @@ function main() {
   const statisticsOnlyRounds = buildStatisticsOnlyRounds(statisticsDays, councilStatistics);
   // Rejected ballot papers, and postal and proxy votes, on the detail only.
   const ballotPaperStatistics = readBallotPaperStatistics(parentElections);
-  elections = [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds, ...electionResultEntries];
+  // The elections held as party totals only, under their own body (owner, 22 Dec 2026, w62-1901-cork).
+  const partyTotalsRounds = buildPartyTotalsRounds();
+  elections = [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds, ...partyTotalsRounds, ...electionResultEntries];
   applyGazetteElectionExtras(parentElections, electionResultEntries);
   applyRoundCompleteness(parentElections, electionResultEntries);
   const featureGroups = buildFeatureGroups(spatialIndex, maps, parentElections);
@@ -245,7 +247,7 @@ function main() {
       ? rawDataEntriesById.get(record.id)
       : rawMapsById.get(/** @type {string} */ (record.id))   // a map record has its id
   }));
-  writeDetailFiles('elections', [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds], (record) => ({
+  writeDetailFiles('elections', [...parentElections, ...niLocalGroupRecords, ...statisticsOnlyRounds, ...partyTotalsRounds], (record) => ({
     councilStatistics: councilStatistics.get(/** @type {string} */ (record.key)),
     ballotPaperStatistics: ballotPaperStatistics.get(/** @type {string} */ (record.key)),
     rawMetadata: compactObject({

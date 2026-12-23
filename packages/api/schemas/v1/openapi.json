@@ -868,6 +868,9 @@
                                     "items": {
                                       "type": "string"
                                     }
+                                  },
+                                  "localGroup": {
+                                    "type": "boolean"
                                   }
                                 },
                                 "required": [
@@ -1716,6 +1719,66 @@
                                 "postal",
                                 "turnout"
                               ]
+                            },
+                            "partyTotalsOnly": {
+                              "type": "boolean"
+                            },
+                            "partyTotals": {
+                              "type": "object",
+                              "properties": {
+                                "electorate": {
+                                  "type": "number"
+                                },
+                                "validPoll": {
+                                  "type": "number"
+                                },
+                                "partySum": {
+                                  "type": "number"
+                                },
+                                "seats": {
+                                  "type": "number"
+                                },
+                                "dateStatus": {
+                                  "enum": [
+                                    "settled",
+                                    "probable"
+                                  ]
+                                },
+                                "dateInSource": {
+                                  "type": "string"
+                                },
+                                "sameDayRound": {
+                                  "type": "string"
+                                },
+                                "page": {
+                                  "type": "number"
+                                },
+                                "department": {
+                                  "type": "object",
+                                  "properties": {
+                                    "electorate": {
+                                      "type": "number"
+                                    },
+                                    "poll": {
+                                      "type": "number"
+                                    },
+                                    "validPoll": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": []
+                                }
+                              },
+                              "required": [
+                                "electorate",
+                                "validPoll",
+                                "partySum",
+                                "seats",
+                                "dateStatus"
+                              ]
+                            },
+                            "nextKey": {
+                              "type": "string"
                             }
                           },
                           "required": [
@@ -3674,6 +3737,15 @@
                                   "string",
                                   "null"
                                 ]
+                              },
+                              "partyTotalsOnly": {
+                                "type": "number"
+                              },
+                              "countedWith": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
@@ -3748,6 +3820,15 @@
                                 ]
                               },
                               "layerId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "partyTotalsOnly": {
+                                "type": "number"
+                              },
+                              "countedWith": {
                                 "type": [
                                   "string",
                                   "null"

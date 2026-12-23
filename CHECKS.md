@@ -197,6 +197,11 @@ These run only when someone names them. They are not part of any gate.
   against `src/libs/elections-app-vendor.json`; `test:unit` holds the same), and
   `check:elections-go-public` (`docs/tasks/elections-go-public.patch` still applies; run it before
   the owner's go-public review, not in a tier, since other work moves its context).
+- **The owner's wording (22 Dec 2026, w62-1901-cork).** `check:owner-wording`
+  (`scripts/check/rules/owner-wording.mjs`) fails while any text in `data/owner-wording.json` is a
+  draft the owner has not approved, or has changed since he approved it; `--list` prints them.
+  `scripts/publish/publish.sh` runs it before anything else and aborts on a refusal. Not in a tier:
+  a branch carries drafts for him to see in place, and the tiers must still pass on it.
 
 ## Retired
 

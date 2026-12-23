@@ -120,7 +120,8 @@
 /**
  * An election, an overall result or a contest as Browse writes it (elections.json), and the
  * year entries of the pre-1973 Northern Ireland council rounds, and the statistics-only polling
- * days of the Republic's 1934, 1955 and 1960 local elections.
+ * days of the Republic's 1934, 1955 and 1960 local elections, and the elections held as party
+ * totals only (packages/core/src/party-totals.mjs).
  * @typedef {{
  *   id?: string, key?: string, slug?: string, type?: string, entryKind?: string,
  *   title?: string, body?: string, bodySlug?: string, bodyGroup?: string | null, date?: string | null, year?: number, decade?: string,
@@ -141,7 +142,8 @@
  *   localElectoralAreas?: { total: number | null },
  *   councils?: object[], roundKeys?: (string | undefined)[], scopeNote?: string,
  *   roundFigures?: { polls: number, contests: number, unopposed: number, candidacies: number, seats: number },
- *   statisticsOnly?: boolean
+ *   statisticsOnly?: boolean,
+ *   partyTotalsOnly?: boolean, partyTotals?: object, nextKey?: string | null
  * }} BrowseElection
  */
 /**

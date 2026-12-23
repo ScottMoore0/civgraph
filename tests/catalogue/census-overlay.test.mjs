@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  classCounts, classIndexFor, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
+  classCounts, classIndexFor, fillCellText, fillColorExpression, joinRows, LICENCES, licenceFor, NO_DATA_FILL,
   overlayClasses, overlayFigures, overlayPartId, overlayParts, parseCsv, parseOverlayPartId, statisticFor, statisticNotes, statisticUnit
 } from '@civgraph/map/census-overlay.mjs';
 
@@ -76,9 +76,23 @@ test('the details give the value, the count and the total it is a share of', () 
   assert.equal(households.summary, '9,966 of 59,460 households');
 });
 
-test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures joined with CSO figures and Phelim Birch’s are CC BY 4.0', () => {
+test('a coded cell reads as its entry says, its column under the entry\'s label (the 1901 return, w62-1901-cork)', () => {
+  const entry = byId('ireland-1901-electors-per-100-people-ded');
+  const s = statisticFor(entry, { Geography: 'Rathfarnham', civ_fid: '338', Divisions_1901: 'Rathfarnham', Join: 'union-probable', Joined_with: 'Terenure', Valuation_pounds: '24398', Electors_per_100: '18.3', Flag: '' });
+  assert.deepEqual(s.other.map((o) => [o.label, o.text]), [['Division in 1901', 'Rathfarnham'], ['1901 area', 'This division and Terenure, joined (probable)'], ['Valuation (£)', '24,398']]);
+  const alone = statisticFor(entry, { Geography: 'Dungannon', civ_fid: '1', Join: 'together', Joined_with: '', Flag: 'as printed' });
+  assert.deepEqual(alone.other.map((o) => o.text), ['Several 1901 divisions, joined', 'Figure as printed; unusually low']);
+  assert.equal(fillCellText('A[ and {B}]', { B: 'x' }), 'A and x');
+});
+
+test('licences: the Northern Ireland bodies are OGL v3; Pobal, the CSO, figures joined with CSO figures and Phelim Birch’s are CC BY 4.0; the 1901 return is public domain', () => {
   const ccby = new Set(['Pobal', 'CSO', 'Phelim Birch']);
-  for (const e of entries) assert.equal(licenceFor(e).short, [e.provider].flat().some((p) => ccby.has(p)) ? 'CC BY 4.0' : 'OGL v3.0', e.id);
+  // The Local Government Board's return of 1901, a parliamentary paper (w62-1901-cork; the licence is for the owner to confirm).
+  const publicDomain = new Set(['Local Government Board for Ireland']);
+  for (const e of entries) {
+    const providers = [e.provider].flat();
+    assert.equal(licenceFor(e).short, providers.some((p) => publicDomain.has(p)) ? 'Public domain' : providers.some((p) => ccby.has(p)) ? 'CC BY 4.0' : 'OGL v3.0', e.id);
+  }
   assert.equal(licenceFor({ source: { title: 'CSO Census 2022, table F1001' } }), LICENCES.ccby);
   assert.equal(licenceFor({ source: { title: 'NISRA Census 2021' } }), LICENCES.ogl);
 });

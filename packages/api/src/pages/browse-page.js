@@ -361,7 +361,8 @@ export async function lookupGroupedYear(source, slug) {
 }
 
 /**
- * A polling day of 1934, 1955 or 1960 held only as council statistics (stream w52-local-stat-dates):
+ * A polling day of 1934, 1955 or 1960 held only as council statistics (stream w52-local-stat-dates),
+ * or an election held only as party totals (the Cork Corporation's, w62-1901-cork):
  * an election card and detail with no r_elections row and no contests. Its head only: there is no
  * server-rendered election page for it (no electionKey), so Browse serves its shell, and the
  * Elections app's page shows the council table. Null when there is no such day.

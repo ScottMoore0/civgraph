@@ -115,9 +115,14 @@ const numOrNull = either('number', 'null');
 const ELECTION_ROW = obj({
   key: str, body: str, bodySlug: str, displayTitle: str, date: str, year: num,
   kind: strOrNull, contestType: strOrNull, votingSystem: strOrNull, contestStatus: strOrNull, layerId: strOrNull,
+  // Added 23 Dec 2026 (w62-1901-cork): an election held as party totals only (the Cork
+  // Corporation's polls of 1929-1967) is listed with partyTotalsOnly 1 and countedWith, the round
+  // of the Irish local elections held the same day (null on a day of its own).
+  partyTotalsOnly: num, countedWith: strOrNull,
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
-const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str) }, ['party', 'seats', 'stood', 'votes', 'colour']);
+// localGroup added 22 Dec 2026 (w62-1901-cork): a party-totals row whose label is kept as printed, matched to no party.
+const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str), localGroup: bool }, ['party', 'seats', 'stood', 'votes', 'colour']);
 /** A council's row of the Department of Housing's statistics (packages/core/src/council-statistics.mjs CouncilRow). */
 const COUNCIL_ROW = obj({
   name: str, electorate: numOrNull, votesCast: numOrNull, poll: numOrNull, turnoutPct: numOrNull,
@@ -185,6 +190,18 @@ const ELECTION_DETAIL = obj({
   // Added 23 Dec 2026 (w63-figures): rejected ballot papers by reason, postal and proxy votes, and
   // the 1998 referendum's electorate and poll by constituency (packages/core/src/ballot-paper-statistics.mjs).
   ballotPaperStatistics: BALLOT_PAPER_STATISTICS,
+  // Added 22 Dec 2026 (w62-1901-cork): an election held as party totals only (the Cork
+  // Corporation's polls of 1929-1967; packages/core/src/party-totals.mjs): the party rows are its
+  // partySummary; no contests or candidates are on file. partyTotals gives the figures as printed,
+  // how the date stands, the source's own date where it differs, the Irish local elections round
+  // of the same day, and the Department of Housing's figures where it has them. nextKey: the
+  // body's next election.
+  partyTotalsOnly: bool,
+  partyTotals: obj({
+    electorate: num, validPoll: num, partySum: num, seats: num, dateStatus: { enum: ['settled', 'probable'] },
+    dateInSource: str, sameDayRound: str, page: num, department: obj({ electorate: num, poll: num, validPoll: num }, []),
+  }, ['electorate', 'validPoll', 'partySum', 'seats', 'dateStatus']),
+  nextKey: str,
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are

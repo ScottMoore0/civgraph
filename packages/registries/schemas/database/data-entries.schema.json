@@ -79,6 +79,8 @@
         "references": { "type": "array", "items": { "type": "object" } },
         "legendNote": { "$ref": "#/$defs/text" },
         "noFigureNote": { "$ref": "#/$defs/text" },
+        "columnLabels": { "type": "object", "description": "The details pane's label for a table column, where the column's own name is not for readers (w62-1901-cork).", "additionalProperties": { "$ref": "#/$defs/text" } },
+        "cellText": { "type": "object", "description": "The details pane's text for a column's coded value: column -> value -> text, where {Column} is another cell of the row and [ ... ] is left out when a cell in it is blank (w62-1901-cork).", "additionalProperties": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } } },
         "date": { "$ref": "#/$defs/text" },
         "hidden": { "type": "boolean" },
         "topic": { "$ref": "#/$defs/slug", "description": "Shared across years, areas and jurisdictions only where the question and its definition match." },

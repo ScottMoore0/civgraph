@@ -1396,6 +1396,30 @@
        ]
       }
      ]
+    },
+    {
+     "id": "other-local-government",
+     "category": "other",
+     "name": "Local Government",
+     "themes": [
+      "local-government"
+     ],
+     "statistics": [
+      {
+       "id": "census-statistics-local-government-electors-1901",
+       "name": "Local Government Electors, 1901",
+       "rows": [
+        "census-statistics-local-government-electors",
+        "census-statistics-local-government-electors-per-100",
+        "census-statistics-rateable-valuation-1901",
+        "census-statistics-valuation-per-elector-1901",
+        "census-statistics-district-councillors-1901",
+        "census-statistics-poor-law-guardians-1901",
+        "census-statistics-county-councillors-1901",
+        "census-statistics-electors-per-county-councillor-1901"
+       ]
+      }
+     ]
     }
    ],
    "cards": [
@@ -2229,6 +2253,64 @@
       "education",
       "no GCSEs"
      ]
+    },
+    {
+     "topic": "local-government-electors",
+     "words": [
+      "electorate",
+      "voters",
+      "franchise",
+      "register"
+     ]
+    },
+    {
+     "topic": "local-government-electors-per-100",
+     "words": [
+      "electorate",
+      "franchise"
+     ]
+    },
+    {
+     "topic": "rateable-valuation-1901",
+     "words": [
+      "rates",
+      "valuation",
+      "poor law valuation"
+     ]
+    },
+    {
+     "topic": "valuation-per-elector-1901",
+     "words": [
+      "rates",
+      "valuation"
+     ]
+    },
+    {
+     "topic": "district-councillors-1901",
+     "words": [
+      "rural district council",
+      "urban district council"
+     ]
+    },
+    {
+     "topic": "poor-law-guardians-1901",
+     "words": [
+      "board of guardians",
+      "poor law union"
+     ]
+    },
+    {
+     "topic": "county-councillors-1901",
+     "words": [
+      "county council"
+     ]
+    },
+    {
+     "topic": "electors-per-county-councillor-1901",
+     "words": [
+      "representation",
+      "county council"
+     ]
     }
    ],
    "areas": [
@@ -2375,6 +2457,12 @@
      "name": "Electoral division",
      "official": "CSO Electoral Divisions 2022",
      "size": 3
+    },
+    {
+     "type": "CED 1911",
+     "name": "County electoral division",
+     "official": "County Electoral Divisions 1911",
+     "size": 2
     },
     {
      "type": "DED 1911",

@@ -33,6 +33,8 @@ import { mountOutgoing, outgoingFrame } from './outgoing.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 import { COUNCIL_STATS_TEXT, councilStatisticsHtml } from '../lib/council-statistics.js';
 import { sourcesLead, strongestFirst } from '../lib/source-words.js';
+import { isPartyTotalsKey } from '../../../pkg/core/src/party-totals.mjs';
+import { renderPartyTotals } from './party-totals.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -80,10 +82,18 @@ export async function render(root, route, ctx) {
   // detail says it is not, so the page makes no request that answers 404. Every other election asks
   // for both at once.
   const staggered = isRoiStaggeredRound({ bodySlug: ROI_LOCAL_BODY_SLUG, date: STAGGERED_DAY.exec(slug)?.[1] || '' });
-  const summaryRead = staggered ? null : electionSummary(slug);
+  // An election held as party totals only has no summary either (core party-totals.mjs).
+  const partyTotals = isPartyTotalsKey(slug);
+  const summaryRead = staggered || partyTotals ? null : electionSummary(slug);
   summaryRead?.catch(() => {});
   const [detail, literature] = await Promise.all([electionDetail(slug), electionLiterature(slug).catch(() => [])]);
   if (detail.statisticsOnly) return renderStatisticsOnly(root, detail);
+  if (detail.partyTotalsOnly) {
+    // The Irish local elections round of the same day, by its title, for the note that links it.
+    const same = detail.partyTotals?.sameDayRound;
+    const sameDetail = same ? await electionDetail(same).catch(() => null) : null;
+    return renderPartyTotals(root, detail, { roundTitle: (k) => (sameDetail && k === same ? sameDetail.title : k) });
+  }
   const summary = await (summaryRead || electionSummary(slug));
   const index = await bodyElections(detail.bodySlug);
   const key = detail.key;

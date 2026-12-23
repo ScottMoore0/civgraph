@@ -6,6 +6,7 @@
  * replace. Parameters are numbered (?1, ?2) and passed as arrays to the RecordStore.
  */
 import { T } from './tables.js';
+import { PARTY_TOTALS_BODIES } from '@civgraph/core/party-totals.mjs';
 
 export const ELECTIONS = Object.freeze({
   /** [key] -> { key, slug, compact, meta } */
@@ -25,6 +26,23 @@ export const ELECTIONS = Object.freeze({
 });
 
 // ---------------------------------------------------------------- the elections API (/_api/elections)
+
+/**
+ * The elections held as party totals only (the Cork Corporation's polls of 1929-1967; owner,
+ * 22-23 Dec 2026, w62-1901-cork; packages/core/src/party-totals.mjs) have a card but no
+ * r_elections row. The index lists them with the columns of ELECTION_COLS, no map or count sheet,
+ * plus partyTotalsOnly and countedWith: the round of the Irish local elections held the same day,
+ * which they are counted with (countedElections, packages/map/src/ni-local-groups.mjs). Found by
+ * body through election_cards_body.
+ */
+const PARTY_TOTALS_CARDS = `body_slug IN (${PARTY_TOTALS_BODIES.map((b) => `'${b}'`).join(', ')}) AND entry_kind = 'election'
+      AND json_extract(card, '$.partyTotalsOnly') = 1`;
+const PARTY_TOTALS_COLS =
+  "key, body, body_slug AS bodySlug, NULL AS bodyGroup, title AS displayTitle, "
+  + "json_extract(card, '$.contestType') AS contestType, kind, json_extract(card, '$.votingSystem') AS votingSystem, "
+  + "NULL AS contestStatus, date, json_extract(card, '$.year') AS year, NULL AS sourceMapId, "
+  + 'NULL AS layerId, NULL AS labelProperty, 0 AS candidateRowsExpected, 0 AS transferDataExpected, '
+  + "1 AS partyTotalsOnly, json_extract(card, '$.partyTotals.sameDayRound') AS countedWith";
 
 const ELECTION_COLS =
   'key, body, body_slug AS bodySlug, body_group AS bodyGroup, display_title AS displayTitle, '
@@ -123,6 +141,10 @@ export const ELECTIONS_API = Object.freeze({
   index: `SELECT ${ELECTION_COLS} FROM ${T.elections} ORDER BY date, key`,
   /** [bodySlug] -> the election columns of one body's elections */
   indexOfBody: `SELECT ${ELECTION_COLS} FROM ${T.elections} WHERE body_slug = ?1 ORDER BY date, key`,
+  /** [] -> the elections held as party totals only, as index rows (PARTY_TOTALS_COLS) */
+  partyTotalsIndex: `SELECT ${PARTY_TOTALS_COLS} FROM election_cards WHERE ${PARTY_TOTALS_CARDS} ORDER BY date, key`,
+  /** [bodySlug] -> those of one body */
+  partyTotalsIndexOfBody: `SELECT ${PARTY_TOTALS_COLS} FROM election_cards WHERE ${PARTY_TOTALS_CARDS} AND body_slug = ?1 ORDER BY date, key`,
   /** [key, contestSlug] -> { seq } */
   contestBySlug: 'SELECT seq FROM contests WHERE election_key = ?1 AND slug = ?2 ORDER BY seq LIMIT 1',
   /** [key] -> { seq, name } */
@@ -130,7 +152,8 @@ export const ELECTIONS_API = Object.freeze({
   /** [key, contestSlug] -> { name }: a contest's name by its slug (the Elections app's page titles) */
   contestNameBySlug: 'SELECT name FROM contests WHERE election_key = ?1 AND slug = ?2 ORDER BY seq LIMIT 1',
   /** [bodySlug] -> { body }: a body's name */
-  bodyName: `SELECT body FROM ${T.elections} WHERE body_slug = ?1 AND body IS NOT NULL ORDER BY date DESC, key LIMIT 1`,
+  bodyName: `SELECT COALESCE((SELECT body FROM ${T.elections} WHERE body_slug = ?1 AND body IS NOT NULL ORDER BY date DESC, key LIMIT 1),
+      (SELECT body FROM election_cards WHERE ${PARTY_TOTALS_CARDS} AND body_slug = ?1 AND body IS NOT NULL ORDER BY date DESC, key LIMIT 1)) AS body`,
   /** [contestSlug] -> { name }: an area page's name, its latest contest's (as area-history names it) */
   areaName: `SELECT k.name FROM contests k JOIN ${T.elections} e ON e.key = k.election_key WHERE k.slug = ?1 ORDER BY e.date DESC, k.election_key DESC LIMIT 1`,
   /** [key, seq] -> the contest columns and meta */

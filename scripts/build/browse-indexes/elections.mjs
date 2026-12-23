@@ -14,6 +14,11 @@ import { statisticsByElection } from '@civgraph/core/ballot-paper-statistics.mjs
 import { dateText } from '@civgraph/core/format.js';
 import { spellByeElection } from '@civgraph/core/bye-election.mjs';
 import { roiLocalDayTitle } from '@civgraph/core/roi-local-years.mjs';
+import { PARTY_TOTALS_BODIES, partyTotalsFile, partyTotalsRecords } from '@civgraph/core/party-totals.mjs';
+import { partyColourForId } from '@civgraph/core/election-domain.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { parseStringFile } from '../../i18n/string-files.mjs';
 import { thumbnailForCandidates } from './thumbnails.mjs';
 import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
 /** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
@@ -609,4 +614,44 @@ export function buildStatisticsOnlyRounds(days, byKey) {
       browseUrl: `/browse/elections/${encodeURIComponent(key)}`
     });
   }).sort((a, b) => compareElectionsNewestFirst(a, b));
+}
+
+/**
+ * The keyed English texts of the Elections strings file (data/i18n/strings/elections.txt), for
+ * the texts a Browse record carries: the drafts the owner approves (data/owner-wording.json).
+ * @returns {Map<string, string>}
+ */
+function electionStrings() {
+  const text = readFileSync(`${ROOT}/data/i18n/strings/elections.txt`, 'utf8');
+  const { rows } = parseStringFile(text, { where: 'data/i18n/strings/elections.txt', languages: ['en', 'ga', 'sco'], source: 'en' });
+  return new Map(rows.filter((row) => row.key).map((row) => [/** @type {string} */ (row.key), row.text['en'] || '']));
+}
+
+/**
+ * The elections held as party totals only (packages/core/src/party-totals.mjs; owner, 22 Dec
+ * 2026, w62-1901-cork): one Browse election record a poll, under its own body, with the party
+ * rows and no contests. A missing file is no rounds.
+ * @returns {BrowseElection[]}
+ */
+export function buildPartyTotalsRounds() {
+  const files = PARTY_TOTALS_BODIES.map((body) => partyTotalsFile(body)).filter((file) => existsSync(`${ROOT}/${file}`));
+  if (!files.length) return [];
+  const resolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+  const strings = electionStrings();
+  const text = (/** @type {string} */ key) => {
+    const value = strings.get(key);
+    if (!value) throw new Error(`data/i18n/strings/elections.txt has no @${key}`);
+    return value;
+  };
+  const fill = (/** @type {string} */ key, /** @type {Record<string, string | number>} */ values) => text(key).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+  return files.flatMap((file) => {
+    const doc = /** @type {import('@civgraph/core/party-totals.mjs').PartyTotalsDocument} */ (readJson(file, { rounds: [] }));
+    return /** @type {BrowseElection[]} */ (/** @type {unknown} */ (partyTotalsRecords(doc, {
+      resolve: (label, context) => resolver.resolve(label, context),
+      colourOf: (id) => partyColourForId(id),
+      title: (year) => fill('elections.party_totals.title', { year, body: doc.body.name }),
+      subtitle: (seats) => fill('elections.party_totals.subtitle', { seats }),
+      description: (year) => fill('elections.party_totals.description', { year, body: doc.body.name }),
+    })));
+  }).sort((a, b) => compareElectionsNewestFirst({ date: String(a.date || ''), key: String(a.key || '') }, { date: String(b.date || ''), key: String(b.key || '') }));
 }

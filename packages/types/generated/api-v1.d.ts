@@ -205,6 +205,7 @@ export interface ElectionsDetailAnswer {
       unopposedSeats?: number;
       partyId?: string;
       labels?: string[];
+      localGroup?: boolean;
       [key: string]: unknown;
     }>;
     totals?: {
@@ -397,6 +398,25 @@ export interface ElectionsDetailAnswer {
       } | null);
       [key: string]: unknown;
     };
+    partyTotalsOnly?: boolean;
+    partyTotals?: {
+      electorate: number;
+      validPoll: number;
+      partySum: number;
+      seats: number;
+      dateStatus: "settled" | "probable";
+      dateInSource?: string;
+      sameDayRound?: string;
+      page?: number;
+      department?: {
+        electorate?: number;
+        poll?: number;
+        validPoll?: number;
+        [key: string]: unknown;
+      };
+      [key: string]: unknown;
+    };
+    nextKey?: string;
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -885,6 +905,8 @@ export interface ElectionsIndexOfBodyAnswer {
     votingSystem?: string | null;
     contestStatus?: string | null;
     layerId?: string | null;
+    partyTotalsOnly?: number;
+    countedWith?: string | null;
     [key: string]: unknown;
   }>;
   count: number;
@@ -905,6 +927,8 @@ export interface ElectionsIndexAnswer {
     votingSystem?: string | null;
     contestStatus?: string | null;
     layerId?: string | null;
+    partyTotalsOnly?: number;
+    countedWith?: string | null;
     [key: string]: unknown;
   }>;
   count: number;
