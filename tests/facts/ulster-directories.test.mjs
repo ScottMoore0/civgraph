@@ -37,7 +37,7 @@ test('each county has one Lord Lieutenant at a time, and Antrim none in the dire
 });
 
 test('people: joined on two facts besides the name, with the evidence; the rest registered from 912001', () => {
-  assert.equal(persons.length, 770);
+  assert.equal(persons.length, 729);
   const holders = new Set(tenures.map((t) => t.personId));
   for (const p of persons) assert.ok(holders.has(p.personId), p.displayName);
   for (const t of tenures) {
@@ -47,6 +47,11 @@ test('people: joined on two facts besides the name, with the evidence; the rest 
   // two of one name are two people: William Ewart and his son, the later baronet and member for Belfast (123086)
   assert.ok(tenures.some((t) => t.personId === '123086' && t.officeId === 'mayor-belfast-corporation' && t.startBy === '1859'));
   assert.ok(tenures.some((t) => nameOf.get(t.personId) === 'William Ewart' && t.startBy === '1843'));
+  // the owner's answer (23 Dec 2026): the same ward and the same full name are one man: Francis Curley, St. Anne's, 1899-1900 and 1914
+  assert.ok(tenures.some((t) => t.personId === '134826' && t.officeId === 'councillor-belfast-corporation' && t.startBy === '1892'));
+  // checked and kept apart: James Aiken, chairman of Newry No. 2, died in August 1900; the councillor of 1914 is another
+  assert.ok(tenures.some((t) => nameOf.get(t.personId) === 'James Aiken'));
+  assert.ok(!tenures.some((t) => t.personId === '135853'));
 });
 
 test('no address, no occupation and no title of courtesy reaches the site', () => {

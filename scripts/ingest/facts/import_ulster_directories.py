@@ -12,8 +12,9 @@ of an unbroken run of the directories read. A directory between two that leaves 
 second tenure. A high sheriff and a mayor have the year the directory prints for them.
 
 Who is joined to whom. A person Civgraph holds is used only where the name and two further facts agree (the area and
-the same office, title or seat; owner, 23 Dec 2026). Everyone else is registered from 912001. The likely pairs that
-rest on one fact are in the stream's report for the owner, not joined here.
+the same office, title, seat or residence; owner, 23 Dec 2026). The same ward and the same full name are enough by his
+answer of the same day, within 15 years. Everyone else is registered from 912001. The pairs that rest on one fact are in
+the stream's report, not joined here.
 
 Input (outside the repository):
   --rows   the people and tenures the w64-directories stream prepared (import.json)
@@ -130,6 +131,8 @@ def main():
         if r['note']:
             t['note'] = r['note']
         t['matchedBy'] = f'the person Civgraph holds: {p["how"]}' if p['id'] else 'registered by this step: no person Civgraph holds agrees by name and two further facts'
+        if p.get('same'):
+            t['matchedBy'] += f'; one man in lists apart: {p["same"]}'
         t['citations'] = [citation(c) for c in r['cites']]
         t['id'] = tenure_id(t, taken)
         tenures.append(t)
