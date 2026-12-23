@@ -9,8 +9,8 @@
  "counts": {
   "names": 34235,
   "tokens": 8417,
-  "attestations": 41084,
-  "namesSharedBySeveralPersons": 4413,
+  "attestations": 41085,
+  "namesSharedBySeveralPersons": 4414,
   "namesWithNoKnownPerson": 28
  },
  "names": [
@@ -23827,7 +23827,8 @@
    ],
    "candidacies": 2,
    "persons": [
-    30141
+    30141,
+    179981
    ],
    "firstYear": 2001,
    "lastYear": 2003,
@@ -23837,7 +23838,8 @@
    ],
    "parties": [
     "DUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-andrew-isaac-crothers",
@@ -28156,7 +28158,7 @@
    ],
    "candidacies": 1,
    "persons": [
-    105187
+    102555
    ],
    "firstYear": 2014,
    "lastYear": 2014,
@@ -29976,7 +29978,7 @@
    ],
    "candidacies": 6,
    "persons": [
-    100371
+    69729
    ],
    "firstYear": 2001,
    "lastYear": 2023,
@@ -74464,7 +74466,7 @@
    ],
    "candidacies": 1,
    "persons": [
-    108150
+    3349
    ],
    "firstYear": 2005,
    "lastYear": 2005,
@@ -177137,6 +177139,26 @@
    "parties": []
   },
   {
+   "id": "n-f-w-hart",
+   "string": "F. W. Hart",
+   "normalised": "f w hart",
+   "tokens": [
+    "Hart"
+   ],
+   "candidacies": 1,
+   "persons": [
+    141953
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "enniskillen-borough-council"
+   ],
+   "parties": [
+    "UUP"
+   ]
+  },
+  {
    "id": "n-f-w-malley",
    "string": "F. W. Malley",
    "normalised": "f w malley",
@@ -278619,7 +278641,7 @@
    ],
    "candidacies": 1,
    "persons": [
-    104757
+    102948
    ],
    "firstYear": 2014,
    "lastYear": 2014,
@@ -497648,26 +497670,6 @@
    ],
    "parties": [
     "Fianna Fáil"
-   ]
-  },
-  {
-   "id": "n-p-w-hart",
-   "string": "P. W. Hart",
-   "normalised": "p w hart",
-   "tokens": [
-    "Hart"
-   ],
-   "candidacies": 1,
-   "persons": [
-    141953
-   ],
-   "firstYear": 1964,
-   "lastYear": 1964,
-   "bodies": [
-    "enniskillen-borough-council"
-   ],
-   "parties": [
-    "UUP"
    ]
   },
   {
@@ -738530,7 +738532,7 @@
    "token": "Andrew",
    "names": 197,
    "candidacies": 455,
-   "persons": 219,
+   "persons": 220,
    "kind": "word",
    "identifying": false
   },
@@ -738692,7 +738694,7 @@
    "token": "Fitzgerald",
    "names": 93,
    "candidacies": 342,
-   "persons": 110,
+   "persons": 109,
    "kind": "word",
    "identifying": false
   },
@@ -739331,7 +739333,7 @@
    "token": "Crawford",
    "names": 76,
    "candidacies": 178,
-   "persons": 79,
+   "persons": 78,
    "kind": "word",
    "identifying": false
   },
@@ -739592,7 +739594,7 @@
    "token": "Marie",
    "names": 85,
    "candidacies": 154,
-   "persons": 83,
+   "persons": 82,
    "kind": "word",
    "identifying": false
   },
@@ -739709,7 +739711,7 @@
    "token": "Hunter",
    "names": 51,
    "candidacies": 145,
-   "persons": 56,
+   "persons": 57,
    "kind": "word",
    "identifying": false
   },
@@ -739934,7 +739936,7 @@
    "token": "Ann",
    "names": 67,
    "candidacies": 132,
-   "persons": 70,
+   "persons": 69,
    "kind": "word",
    "identifying": false
   },
@@ -740411,7 +740413,7 @@
    "token": "Cathal",
    "names": 41,
    "candidacies": 108,
-   "persons": 49,
+   "persons": 48,
    "kind": "word",
    "identifying": false
   },
@@ -741689,7 +741691,7 @@
    "token": "Forde",
    "names": 30,
    "candidacies": 74,
-   "persons": 34,
+   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -826535,11 +826537,20 @@
   {
    "nameId": "n-andrew-hunter",
    "personId": 30141,
-   "candidacies": 2,
+   "candidacies": 1,
    "firstYear": 2001,
+   "lastYear": 2001,
+   "bodies": [
+    "local-government"
+   ]
+  },
+  {
+   "nameId": "n-andrew-hunter",
+   "personId": 179981,
+   "candidacies": 1,
+   "firstYear": 2003,
    "lastYear": 2003,
    "bodies": [
-    "local-government",
     "northern-ireland-assembly"
    ]
   },
@@ -828797,7 +828808,7 @@
   },
   {
    "nameId": "n-ann-marie-fitzgerald",
-   "personId": 105187,
+   "personId": 102555,
    "candidacies": 1,
    "firstYear": 2014,
    "lastYear": 2014,
@@ -829687,7 +829698,7 @@
   },
   {
    "nameId": "n-anne-forde",
-   "personId": 100371,
+   "personId": 69729,
    "candidacies": 6,
    "firstYear": 2001,
    "lastYear": 2023,
@@ -852772,7 +852783,7 @@
   },
   {
    "nameId": "n-cathal-hasson",
-   "personId": 108150,
+   "personId": 3349,
    "candidacies": 1,
    "firstYear": 2005,
    "lastYear": 2005,
@@ -907009,6 +907020,16 @@
    "lastYear": 1946,
    "bodies": [
     "banbridge-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-f-w-hart",
+   "personId": 141953,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "enniskillen-borough-council"
    ]
   },
   {
@@ -962566,7 +962587,7 @@
   },
   {
    "nameId": "n-jackie-crawford",
-   "personId": 104757,
+   "personId": 102948,
    "candidacies": 1,
    "firstYear": 2014,
    "lastYear": 2014,
@@ -1093464,16 +1093485,6 @@
    "lastYear": 1942,
    "bodies": [
     "ireland-local"
-   ]
-  },
-  {
-   "nameId": "n-p-w-hart",
-   "personId": 141953,
-   "candidacies": 1,
-   "firstYear": 1964,
-   "lastYear": 1964,
-   "bodies": [
-    "enniskillen-borough-council"
    ]
   },
   {

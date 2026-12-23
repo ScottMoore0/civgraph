@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 179980,
+ "idHighWater": 179981,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -57,8 +57,8 @@
    "fix-john-carson-ballymena"
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
-  "crossSystemMerges": 1058,
-  "sameNameLeftSplit": 3052
+  "crossSystemMerges": 1057,
+  "sameNameLeftSplit": 3053
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -1860,13 +1860,16 @@
    "personId": 3349,
    "displayName": "Cathal Ó hOisín",
    "aliases": [
-    "Cathal Ó hOisín"
+    "Cathal Ó hOisín",
+    "Cathal Hasson"
    ],
    "matchKeys": [
+    "cathal hasson",
     "cathal o hoisin"
    ],
    "sourceIds": [
-    "3349"
+    "3349",
+    "T4112139528"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [
@@ -1874,9 +1877,9 @@
     "niassembly:291",
     "wikidata:Q5052072"
    ],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 2010,
+   "candidacies": 6,
+   "contests": 6,
+   "firstYear": 2005,
    "lastYear": 2019,
    "bodies": [
     "house-of-commons-of-the-united-kingdom",
@@ -1888,7 +1891,10 @@
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    108150
+   ]
   },
   {
    "id": "p3352",
@@ -19458,25 +19464,24 @@
     "andrew hunter"
    ],
    "sourceIds": [
-    "30141",
     "T1665107518"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 1,
+   "contests": 1,
    "firstYear": 2001,
-   "lastYear": 2003,
+   "lastYear": 2001,
    "bodies": [
-    "local-government",
-    "northern-ireland-assembly"
+    "local-government"
    ],
    "parties": [
     "DUP"
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
-   "provisional": false
+   "provisional": false,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p30353",
@@ -43455,23 +43460,30 @@
   {
    "id": "p69729",
    "personId": 69729,
-   "displayName": "Elizabeth Forde",
+   "displayName": "Anne Forde",
    "aliases": [
-    "Elizabeth Forde"
+    "Elizabeth Forde",
+    "Anne Forde"
    ],
    "matchKeys": [
+    "anne forde",
     "elizabeth forde"
    ],
    "sourceIds": [
-    "69729"
+    "2375945262",
+    "69729",
+    "T2375945262"
    ],
    "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2007,
-   "lastYear": 2007,
+   "officialPersonIds": [
+    "democracyclub:69423"
+   ],
+   "candidacies": 7,
+   "contests": 7,
+   "firstYear": 2001,
+   "lastYear": 2023,
    "bodies": [
+    "local-government",
     "northern-ireland-assembly"
    ],
    "parties": [
@@ -43479,7 +43491,10 @@
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    100371
+   ]
   },
   {
    "id": "p69753",
@@ -71367,38 +71382,6 @@
     "DUP",
     "Independent",
     "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p100371",
-   "personId": 100371,
-   "displayName": "Anne Forde",
-   "aliases": [
-    "Anne Forde"
-   ],
-   "matchKeys": [
-    "anne forde"
-   ],
-   "sourceIds": [
-    "2375945262",
-    "T2375945262"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [
-    "democracyclub:69423"
-   ],
-   "candidacies": 6,
-   "contests": 6,
-   "firstYear": 2001,
-   "lastYear": 2023,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "DUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -131391,6 +131374,7 @@
    "displayName": "Anne Marie Fitzgerald",
    "aliases": [
     "Anne Marie Fitzgerald",
+    "Ann Marie Fitzgerald",
     "Ann-Marie Fitzgerald"
    ],
    "matchKeys": [
@@ -131400,14 +131384,15 @@
    "sourceIds": [
     "1840649202",
     "2418164784",
+    "3326464861",
     "T1840649202"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [
     "democracyclub:68877"
    ],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 2011,
    "lastYear": 2023,
    "bodies": [
@@ -131419,7 +131404,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "mergedFrom": [
+    105187
+   ]
   },
   {
    "id": "p102556",
@@ -142586,22 +142574,25 @@
   {
    "id": "p102948",
    "personId": 102948,
-   "displayName": "John Crawford",
+   "displayName": "Jackie Crawford",
    "aliases": [
+    "Jackie Crawford",
     "John Crawford"
    ],
    "matchKeys": [
+    "jackie crawford",
     "john crawford"
    ],
    "sourceIds": [
+    "2111777146",
     "T4208249599"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 2005,
-   "lastYear": 2011,
+   "lastYear": 2014,
    "bodies": [
     "local-government"
    ],
@@ -142611,7 +142602,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    104757
+   ]
   },
   {
    "id": "p102949",
@@ -185944,35 +185938,6 @@
    "provisional": true
   },
   {
-   "id": "p104757",
-   "personId": 104757,
-   "displayName": "Jackie Crawford",
-   "aliases": [
-    "Jackie Crawford"
-   ],
-   "matchKeys": [
-    "jackie crawford"
-   ],
-   "sourceIds": [
-    "2111777146"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2014,
-   "lastYear": 2014,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p104760",
    "personId": 104760,
    "displayName": "Andrew McCracken",
@@ -194215,35 +194180,6 @@
    ],
    "parties": [
     "Aontú"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p105187",
-   "personId": 105187,
-   "displayName": "Ann Marie Fitzgerald",
-   "aliases": [
-    "Ann Marie Fitzgerald"
-   ],
-   "matchKeys": [
-    "ann marie fitzgerald"
-   ],
-   "sourceIds": [
-    "3326464861"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2014,
-   "lastYear": 2014,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "Sinn Féin"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -259946,35 +259882,6 @@
    ],
    "parties": [
     "Alliance"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p108150",
-   "personId": 108150,
-   "displayName": "Cathal Hasson",
-   "aliases": [
-    "Cathal Hasson"
-   ],
-   "matchKeys": [
-    "cathal hasson"
-   ],
-   "sourceIds": [
-    "T4112139528"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2005,
-   "lastYear": 2005,
-   "bodies": [
-    "local-government"
-   ],
-   "parties": [
-    "Sinn Féin"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -840719,12 +840626,12 @@
   {
    "id": "p141953",
    "personId": 141953,
-   "displayName": "P. W. Hart",
+   "displayName": "F. W. Hart",
    "aliases": [
-    "P. W. Hart"
+    "F. W. Hart"
    ],
    "matchKeys": [
-    "p w hart"
+    "f w hart"
    ],
    "sourceIds": [
     "P. W. Hart|UUP"
@@ -1138527,6 +1138434,36 @@
    "provisional": true
   },
   {
+   "id": "p179981",
+   "personId": 179981,
+   "displayName": "Andrew Hunter",
+   "aliases": [
+    "Andrew Hunter"
+   ],
+   "matchKeys": [
+    "andrew hunter"
+   ],
+   "sourceIds": [
+    "30141"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2003,
+   "lastYear": 2003,
+   "bodies": [
+    "northern-ireland-assembly"
+   ],
+   "parties": [
+    "DUP"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
    "id": "p900001",
    "personId": 900001,
    "displayName": "Peter Brooke",
@@ -1178053,9 +1177990,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 336,
+  "mergedIds": 340,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 234,
+   "WIKIPEDIA-BIOGRAPHY": 238,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 98,
