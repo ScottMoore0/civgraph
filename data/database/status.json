@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T13:34:54.781Z",
+  "generatedAt": "2026-12-23T16:25:51.187Z",
   "description": "Progress of Civgraph's sources, elections and maps, as shown on /pages/status.html. Each total states its basis. Built by scripts/build/build-status.mjs; generatedAt is when a figure last changed.",
   "figures": {
     "sources": [
@@ -2771,8 +2771,8 @@
         "id": "people-and-places",
         "name": "People & Places",
         "totals": {
-          "known": 1902,
-          "complete": 1902,
+          "known": 1900,
+          "complete": 1900,
           "partial": 0,
           "notDrawn": 0,
           "versions": 4
@@ -2974,21 +2974,6 @@
             "versions": 0
           },
           {
-            "id": "census-statistics-local-government-electors-1901",
-            "name": "Local Government",
-            "scope": "Ireland",
-            "shelf": "people-and-places",
-            "years": [
-              1901,
-              1901
-            ],
-            "known": 11,
-            "complete": 11,
-            "partial": 0,
-            "notDrawn": 0,
-            "versions": 0
-          },
-          {
             "id": "statistics-other-education",
             "name": "Education",
             "scope": "Ireland",
@@ -3023,6 +3008,21 @@
             "years": [
               2015,
               2026
+            ],
+            "known": 9,
+            "complete": 9,
+            "partial": 0,
+            "notDrawn": 0,
+            "versions": 0
+          },
+          {
+            "id": "census-statistics-local-government-electors-1901",
+            "name": "Local Government",
+            "scope": "Ireland",
+            "shelf": "people-and-places",
+            "years": [
+              1901,
+              1901
             ],
             "known": 9,
             "complete": 9,
@@ -3851,11 +3851,11 @@
           {
             "id": "rail-and-public-transport-bus",
             "name": "Bus Routes & Stops",
-            "scope": "Ireland",
+            "scope": "Northern Ireland",
             "shelf": "transport",
             "years": [
               2018,
-              2025
+              2026
             ],
             "known": 3,
             "complete": 3,

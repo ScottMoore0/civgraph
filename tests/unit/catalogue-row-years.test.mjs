@@ -5,7 +5,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { currentLabel, fullNames, rowYears } from '../../scripts/build/catalogue/row-years.mjs';
+import { currentLabel, editionYears, fullNames, rowYears } from '../../scripts/build/catalogue/row-years.mjs';
 import { mapTitle, rowCitation, shownCount, rowSpan } from '@civgraph/map/catalogue/row-model.mjs';
 import { mapDate } from '@civgraph/map/catalogue/util.js';
 
@@ -13,6 +13,26 @@ test('a row has a span only when every one of its maps is dated', () => {
   assert.deepEqual(rowYears({ maps: [2019, 2014, 2009] }), { years: [2009, 2019] });
   assert.deepEqual(rowYears({ maps: [2016, null] }), {});
   assert.deepEqual(rowYears({ maps: [] }), {});
+});
+
+test('a version newer than its map is in the span; a version of the same year or of no date is not', () => {
+  // The bus stops of April 2026 beside those of January 2018: the row reads 2018–2026, not 2018–2025.
+  const bus = [{ id: 'stops-2018', year: 2018 }, { id: 'stops-2026', year: 2026 }, { id: 'routes', year: 2025 }];
+  assert.deepEqual(rowYears({ maps: editionYears(bus, { 'stops-2026': 'stops-2018' }) }), { years: [2018, 2026] });
+  // A large-scale drawing of the same year, and one whose map has no date, add nothing.
+  assert.deepEqual(editionYears([{ id: 'pc-2008', year: 2008 }, { id: 'pc-50k', year: 2008 }], { 'pc-50k': 'pc-2008' }), [2008]);
+  assert.deepEqual(editionYears([{ id: 'gsi', year: null }, { id: 'gsi-150k', year: 2021 }], { 'gsi-150k': 'gsi' }), [null]);
+  assert.deepEqual(editionYears([{ id: 'ni', year: 1885 }, { id: 'ni-part', year: null }], { 'ni-part': 'ni' }), [1885]);
+});
+
+test('the Bus Routes & Stops row runs to its newest edition, 2026 (built catalogue)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const catalogue = JSON.parse(readFileSync(new URL('../../data/catalogue/catalogue.json', import.meta.url), 'utf8'));
+  const bus = catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === 'rail-and-public-transport-bus');
+  assert.deepEqual(bus.years, [2018, 2026]);
+  // Phelim Birch, 4 Dec 2026: "NI only category". Its stops reach a few places over the border
+  // (about 70 of 17,628 in 2026), so the row is Northern Ireland's, not all-island.
+  assert.equal(bus.scope, 'Northern Ireland');
 });
 
 test('maps still to be added are not in the span, unless the row has no map yet', () => {

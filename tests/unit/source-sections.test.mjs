@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { groupTermRange, SECTIONS_DOC_ID } from '@civgraph/core/browse-groups.mjs';
 import { searchTerms } from '@civgraph/core/format.js';
-import { allPaths, catalogueSections, commonPath, electionPath, groupTerms, rulePaths, sourcePlacer } from '@civgraph/loader/source-sections.mjs';
+import { allPaths, catalogueSections, commonPath, electionPath, findHeading, groupTerms, rulePaths, sourcePlacer } from '@civgraph/loader/source-sections.mjs';
 import { ingestBrowseLists } from '@civgraph/loader/ingest-browse-lists.mjs';
 import { FLAT_SECTIONS, MERGED_SHELVES } from '@civgraph/map/catalogue/icons.js';
 import { shelfName } from '@civgraph/map/catalogue/view-maps.js';
@@ -26,7 +26,7 @@ const catalogue = read('data/catalogue/catalogue.json');
 const kinds = read('data/registries/catalogue-kinds.json').kinds;
 const homeGroups = read('data/registries/election-bodies.json').groups.electionsHome;
 const rules = read('data/catalogue/source-sections.json');
-const { sections, ofMap } = catalogueSections(catalogue, kinds, homeGroups.order);
+const { sections, ofMap } = catalogueSections(catalogue, kinds, homeGroups.order, rules.browseHeadings);
 
 test('the sections are the catalogue’s own, in its order, with its headings and names', () => {
   assert.deepEqual(sections.map((s) => s.name), [...kinds.map((/** @type {{ sectionLabel: string }} */ k) => k.sectionLabel), 'Elections', 'Other']);
@@ -38,6 +38,14 @@ test('the sections are the catalogue’s own, in its order, with its headings an
   const statistics = sections.find((s) => s.path === 'statistics');
   const categories = catalogue.subjects.flatMap((/** @type {{ categories?: unknown[] }} */ s) => s.categories || []);
   assert.deepEqual(statistics?.headings.map((h) => h.name), categories.map((/** @type {{ name: string }} */ c) => c.name));
+});
+
+test('Browse has four headings of its own under Statistics > Other, after the catalogue\'s (owner, 23 Dec 2026, item 1i)', () => {
+  const other = findHeading(sections, 'statistics/other');
+  const names = other?.headings.map((h) => h.name) || [];
+  assert.deepEqual(names.slice(-4), ['Economy & Trade', 'Agriculture', 'Labour Market', 'Weather']);
+  assert.ok(names.length > 4, 'the catalogue\'s own headings are kept, first');
+  assert.deepEqual(catalogueSections(catalogue, kinds, homeGroups.order, { 'no/such': [{ id: 'x', name: 'X' }] }).sections.map((s) => s.name), sections.map((s) => s.name), 'none under a heading that is not there');
 });
 
 test('every section and heading the rules name is in the catalogue', () => {
@@ -58,9 +66,19 @@ test('the rules place records by what they are', () => {
   const at = (/** @type {string} */ category, /** @type {string} */ provider, /** @type {string} */ title, /** @type {string[]} */ keywords = []) => placer.section({ category, provider: [provider], title, keywords });
   assert.equal(at('Tables', 'CSO', '2002 Private Households in Permanent Housing Units', ['census-statistical']), 'statistics/census/statistics-census-housing');
   assert.equal(at('Statistics (NISRA)', 'NISRA', 'Weekly deaths - Week ending 7 January 2022'), 'statistics/other/statistics-other-births-deaths');
-  assert.equal(at('Statistics (NISRA)', 'NISRA', 'Labour Force Survey tables – March 2019'), 'statistics/other');
+  // Browse's own headings under Statistics > Other (owner, 23 Dec 2026, item 1i).
+  assert.equal(at('Statistics (NISRA)', 'NISRA', 'Labour Force Survey tables – March 2019'), 'statistics/other/labour-market');
+  assert.equal(at('Statistics (NISRA)', 'NISRA', 'Quarterly Employment Survey Bulletin linked tables December 2025'), 'statistics/other/labour-market');
+  assert.equal(at('Tables', 'CSO', 'Food and Drink (NACE 10-12) Sequence of Accounts'), 'statistics/other/economy-and-trade');
+  assert.equal(at('Tables', 'CSO', 'Exports of goods by country'), 'statistics/other/economy-and-trade');
+  assert.equal(at('Tables', 'CSO', 'Livestock numbers in June'), 'statistics/other/agriculture');
+  assert.equal(at('Open data (data.gov.ie)', 'Met Éireann', 'Markree Castle Climate Data'), 'statistics/other/weather');
+  assert.equal(at('Statistics (NISRA)', 'NISRA', 'Weekly deaths - Week ending 14 January 2022'), 'statistics/other/statistics-other-births-deaths', 'the catalogue\'s own headings come first');
+  assert.equal(at('Statistics (NISRA)', 'NISRA', 'AD|ARC 2011 information session slides'), 'statistics/other', 'what none fits stays under Other');
+  assert.equal(at('Registers of interests', 'Assembly', 'Register of members\' interests 2020'), 'other', 'registers, debates and Acts stay under Other');
+  assert.equal(at('Legislation', '', 'Local Government Act (Northern Ireland) 1972 exports'), 'other');
   assert.equal(at('Statistics (NISRA)', 'NISRA', 'Statistics Advisory Committee Minutes 14 Sept 2011'), 'other');
-  assert.equal(at('Open data (data.gov.ie)', 'Met Éireann', 'Ballintra G.S. Rainfall Data'), 'statistics/other');
+  assert.equal(at('Open data (data.gov.ie)', 'Met Éireann', 'Ballintra G.S. Rainfall Data'), 'statistics/other/weather');
   assert.equal(at('Open data (Open Data NI)', 'Land & Property Services', 'OSNI OpenData - Parliamentary Constituencies 2008 - Belfast East'), 'boundaries/elections-and-representation');
   assert.equal(at('Local authority planning/property/open-data layers', 'Belfast City Council', 'Belfast Trees'), 'places/environment-and-land-use');
   assert.equal(at('Internet Archive raster maps', 'Internet Archive', 'Banbridge ward map 1992'), 'historic');
