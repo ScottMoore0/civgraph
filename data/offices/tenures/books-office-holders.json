@@ -3,81 +3,6 @@
  "description": "Tenures of offices in Ireland, north and south, from the Northern Ireland Yearbook 2003, 2004 and 2008 (all but the councils), the Ulster Year Book 1960-62 and 1973 and the Irish Almanac and Yearbook of Facts 1997, 1998 and 1999. A book shows who was in post; only ministers have a year of appointment, and an end only where the note says how it was found. Written by scripts/ingest/facts/import_books_offices.py (w64-yearbooks, owner approvals of 23 Dec 2026).",
  "tenures": [
   {
-   "id": "alliance-chair:67951:by-2002",
-   "personId": "67951",
-   "officeId": "alliance-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 87",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "87",
-     "citation": "Northern Ireland Yearbook 2003, p. 87",
-     "fact": "niy2003-p87@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    }
-   ]
-  },
-  {
-   "id": "alliance-chair:21242:by-2004",
-   "personId": "21242",
-   "officeId": "alliance-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 65",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "65",
-     "citation": "Northern Ireland Yearbook 2004, p. 65",
-     "fact": "niy2004-p65@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "alliance-chair:100612:by-2007",
-   "personId": "100612",
-   "officeId": "alliance-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 63",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "63",
-     "citation": "Northern Ireland Yearbook 2008, p. 63",
-     "fact": "niy2008-p63@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
    "id": "alliance-deputy-leader:34365:by-2002",
    "personId": "34365",
    "officeId": "alliance-deputy-leader",
@@ -89,7 +14,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -125,7 +50,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -156,67 +81,6 @@
      "citation": "Northern Ireland Yearbook 2008, p. 63",
      "fact": "niy2008-p63@w64-yearbooks",
      "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
-   "id": "alliance-president:102315:by-2007",
-   "personId": "102315",
-   "officeId": "alliance-president",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 63",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "63",
-     "citation": "Northern Ireland Yearbook 2008, p. 63",
-     "fact": "niy2008-p63@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
-   "id": "alliance-secretary:22825:by-2002",
-   "personId": "22825",
-   "officeId": "alliance-secretary",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "stillInPostOn": "2003",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 87",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "87",
-     "citation": "Northern Ireland Yearbook 2003, p. 87",
-     "fact": "niy2003-p87@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    },
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 65",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "65",
-     "citation": "Northern Ireland Yearbook 2004, p. 65",
-     "fact": "niy2004-p65@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
     }
    ]
   },
@@ -3130,52 +2994,6 @@
    "ended": null,
    "matchedBy": "registered by this step: no one Civgraph holds has this name with a second fact",
    "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 287",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "287",
-     "citation": "Northern Ireland Yearbook 2004, p. 287",
-     "fact": "niy2004-p287@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "chair-ni-craigavon-area-hospital-group-hss-trust:102556:by-2002",
-   "personId": "102556",
-   "officeId": "chair-ni-craigavon-area-hospital-group-hss-trust",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "stillInPostOn": "2003",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "named as chair of Craigavon Hospitals Trust (2003 edition, p. 76); councillor for Craigavon Central",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 265",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "265",
-     "citation": "Northern Ireland Yearbook 2003, p. 265",
-     "fact": "niy2003-p265@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    },
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 191",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "191",
-     "citation": "Northern Ireland Yearbook 2004, p. 191",
-     "fact": "niy2004-p191@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    },
     {
      "kind": "book",
      "title": "Northern Ireland Yearbook 2004, p. 287",
@@ -6348,31 +6166,6 @@
      "page": "186",
      "citation": "Northern Ireland Yearbook 2008, p. 186",
      "fact": "niy2008-p186@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
-   "id": "chief-commissioner-ni-human-rights-commission:3378:by-2007",
-   "personId": "3378",
-   "officeId": "chief-commissioner-ni-human-rights-commission",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "printed as Professor in this post and as Prof for the Assembly member (2003 edition, p. 66); left the Assembly in 2003",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 189",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "189",
-     "citation": "Northern Ireland Yearbook 2008, p. 189",
-     "fact": "niy2008-p189@w64-yearbooks",
      "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
     }
    ]
@@ -12834,31 +12627,6 @@
    ]
   },
   {
-   "id": "civic-forum-member:102556:by-2002",
-   "personId": "102556",
-   "officeId": "civic-forum-member",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "named as chair of Craigavon Hospitals Trust (2003 edition, p. 76); councillor for Craigavon Central",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 76",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "76",
-     "citation": "Northern Ireland Yearbook 2003, p. 76",
-     "fact": "niy2003-p76@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    }
-   ]
-  },
-  {
    "id": "civic-forum-member:44673:by-2002",
    "personId": "44673",
    "officeId": "civic-forum-member",
@@ -14034,56 +13802,6 @@
    ]
   },
   {
-   "id": "conservatives-ni-chair:44309:by-2004",
-   "personId": "44309",
-   "officeId": "conservatives-ni-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 67",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "67",
-     "citation": "Northern Ireland Yearbook 2004, p. 67",
-     "fact": "niy2004-p67@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "conservatives-ni-chair:51134:by-2007",
-   "personId": "51134",
-   "officeId": "conservatives-ni-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 64",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "64",
-     "citation": "Northern Ireland Yearbook 2008, p. 64",
-     "fact": "niy2008-p64@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
    "id": "director-general-ni-office-for-the-regulation-of-electricity-and-gas:910110:by-2002",
    "personId": "910110",
    "officeId": "director-general-ni-office-for-the-regulation-of-electricity-and-gas",
@@ -14512,68 +14230,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 86",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "86",
-     "citation": "Northern Ireland Yearbook 2003, p. 86",
-     "fact": "niy2003-p86@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    },
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 58",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "58",
-     "citation": "Northern Ireland Yearbook 2008, p. 58",
-     "fact": "niy2008-p58@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
-   "id": "dup-chief-executive:100384:by-2007",
-   "personId": "100384",
-   "officeId": "dup-chief-executive",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 58",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "58",
-     "citation": "Northern Ireland Yearbook 2008, p. 58",
-     "fact": "niy2008-p58@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
-   "id": "dup-president:93966:by-2002",
-   "personId": "93966",
-   "officeId": "dup-president",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "stillInPostOn": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36137,7 +35794,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "NI Unionist Party candidate, Strangford, 2001 and 2003",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36209,7 +35866,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36380,56 +36037,6 @@
    ]
   },
   {
-   "id": "president-ni-local-government-association:100270:by-2002",
-   "personId": "100270",
-   "officeId": "president-ni-local-government-association",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "printed as Cllr Mrs E Johnston; the only woman councillor of the name and initial, elected in 2001",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 217",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "217",
-     "citation": "Northern Ireland Yearbook 2003, p. 217",
-     "fact": "niy2003-p217@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    }
-   ]
-  },
-  {
-   "id": "president-ni-local-government-association:78627:by-2007",
-   "personId": "78627",
-   "officeId": "president-ni-local-government-association",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "printed as a councillor; the only councillor of the name, elected in 2005",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 215",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "215",
-     "citation": "Northern Ireland Yearbook 2008, p. 215",
-     "fact": "niy2008-p215@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
    "id": "principal-ni-st-marys-university-college:910177:by-2002",
    "personId": "910177",
    "officeId": "principal-ni-st-marys-university-college",
@@ -36455,31 +36062,6 @@
    ]
   },
   {
-   "id": "pup-chair:95738:by-2002",
-   "personId": "95738",
-   "officeId": "pup-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 87",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "87",
-     "citation": "Northern Ireland Yearbook 2003, p. 87",
-     "fact": "niy2003-p87@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    }
-   ]
-  },
-  {
    "id": "sdlp-chair:59752:by-2002",
    "personId": "59752",
    "officeId": "sdlp-chair",
@@ -36491,7 +36073,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36526,7 +36108,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "already in this post on Civgraph",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36552,7 +36134,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36587,7 +36169,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36613,7 +36195,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "the book calls him MP/MLA; SDLP, Foyle, deputy First Minister on Civgraph",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36658,7 +36240,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36745,7 +36327,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36765,31 +36347,6 @@
      "page": "66",
      "citation": "Northern Ireland Yearbook 2004, p. 66",
      "fact": "niy2004-p66@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "uup-assistant-treasurer:51903:by-2004",
-   "personId": "51903",
-   "officeId": "uup-assistant-treasurer",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 62",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "62",
-     "citation": "Northern Ireland Yearbook 2004, p. 62",
-     "fact": "niy2004-p62@w64-yearbooks",
      "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
     }
    ]
@@ -36830,7 +36387,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36845,42 +36402,6 @@
    ]
   },
   {
-   "id": "uup-executive-chair:36578:by-2002",
-   "personId": "36578",
-   "officeId": "uup-executive-chair",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2002",
-   "stillInPostOn": "2003",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "UUP candidate for Fermanagh and South Tyrone on 2001-06-07, the only UUP James Cooper of the time",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2003, p. 85",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "85",
-     "citation": "Northern Ireland Yearbook 2003, p. 85",
-     "fact": "niy2003-p85@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2002."
-    },
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 62",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "62",
-     "citation": "Northern Ireland Yearbook 2004, p. 62",
-     "fact": "niy2004-p62@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
    "id": "uup-honorary-secretary:68780:by-2004",
    "personId": "68780",
    "officeId": "uup-honorary-secretary",
@@ -36891,7 +36412,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36931,31 +36452,6 @@
    ]
   },
   {
-   "id": "uup-honorary-secretary:98905:by-2004",
-   "personId": "98905",
-   "officeId": "uup-honorary-secretary",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 62",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "62",
-     "citation": "Northern Ireland Yearbook 2004, p. 62",
-     "fact": "niy2004-p62@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
    "id": "uup-president:66012:by-2002",
    "personId": "66012",
    "officeId": "uup-president",
@@ -36967,7 +36463,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "the book calls him MP; UUP MP for Belfast South",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -36992,31 +36488,6 @@
    ]
   },
   {
-   "id": "uup-treasurer:70670:by-2007",
-   "personId": "70670",
-   "officeId": "uup-treasurer",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2007",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "the only UUP Maginnis; councillor for Dungannon Town and Clogher Valley",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2008, p. 61",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "61",
-     "citation": "Northern Ireland Yearbook 2008, p. 61",
-     "fact": "niy2008-p61@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as late 2007."
-    }
-   ]
-  },
-  {
    "id": "uup-vice-president:24489:by-2004",
    "personId": "24489",
    "officeId": "uup-vice-president",
@@ -37027,7 +36498,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -37052,32 +36523,7 @@
    "endPrecision": null,
    "began": null,
    "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 62",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "62",
-     "citation": "Northern Ireland Yearbook 2004, p. 62",
-     "fact": "niy2004-p62@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "uup-vice-president:70670:by-2004",
-   "personId": "70670",
-   "officeId": "uup-vice-president",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "the only UUP Maginnis; councillor for Dungannon Town and Clogher Valley",
+   "matchedBy": "party, and the seat the book prints after the name",
    "citations": [
     {
      "kind": "book",
@@ -37103,56 +36549,6 @@
    "began": null,
    "ended": null,
    "matchedBy": "registered by this step: no one Civgraph holds has this name with a second fact",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 67",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "67",
-     "citation": "Northern Ireland Yearbook 2004, p. 67",
-     "fact": "niy2004-p67@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "workers-party-general-secretary:25342:by-2004",
-   "personId": "25342",
-   "officeId": "workers-party-general-secretary",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Northern Ireland Yearbook 2004, p. 67",
-     "publisher": "bmf Publishing",
-     "url": null,
-     "page": "67",
-     "citation": "Northern Ireland Yearbook 2004, p. 67",
-     "fact": "niy2004-p67@w64-yearbooks",
-     "readerNote": "The book does not date its lists. Civgraph reads them as 2003–04."
-    }
-   ]
-  },
-  {
-   "id": "workers-party-northern-ireland-secretary:12905:by-2004",
-   "personId": "12905",
-   "officeId": "workers-party-northern-ireland-secretary",
-   "start": null,
-   "startPrecision": null,
-   "startBy": "2004",
-   "end": null,
-   "endPrecision": null,
-   "began": null,
-   "ended": null,
-   "matchedBy": "same name, same party, a Northern Ireland candidate 1993-2012, one person only",
    "citations": [
     {
      "kind": "book",

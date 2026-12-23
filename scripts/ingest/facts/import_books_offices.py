@@ -8,7 +8,7 @@ and the members of the Assembly's committees, the Civic Forum and the Policing B
 (stream w64-yearbooks). Facts only: no text of the books is held.
 
 The rows are prepared outside the repository, one file for all the books, so a person named in two of them is one person.
-A name joins a person Civgraph holds, or another entry, only on two facts besides the name; an entry with fewer is left out
+A name joins a person Civgraph holds only on two facts besides the name (the joining rule of 23 Dec 2026: a place, a party, an outside id; here also the seat the book prints); an entry with fewer is left out
 and listed there. A book shows a person in post on a date Civgraph reads from it (startBy); only a minister's year of
 appointment, and an end found as its note says, are dates of the term itself.
 
