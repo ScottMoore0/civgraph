@@ -1,7 +1,7 @@
 // Browse's page context: the record types (ENTITY_CONFIG), the section this page is scoped to, the
 // shared state, the page's elements and the path-route rule; moved verbatim from browse.js (refactor
 // R8c, 5 Dec 2026).
-import { BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, FILTER_PANEL, ROUTER } from './state-machines.js';
+import { BALLOT_LABELS, COUNCIL_COMMITTEES, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, FILTER_PANEL, ROUTER } from './state-machines.js';
 import { PARTIES_URL, electionDetailUrl, partyUrl } from './browse-api.js';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 /**
@@ -112,6 +112,7 @@ export const state = {
   listFilters: {},
   // Parties: whether the one-off ballot-paper labels are listed (?labels=1).
   ballotLabels: BALLOT_LABELS.start(),
+  councilCommittees: COUNCIL_COMMITTEES.start(),
   // A list's filters behind their button on a phone (filter-panel.js).
   filterPanel: FILTER_PANEL.start(),
   // Sort order of the People and Parties lists (LIST_SORTS key; '' is the list's own order).

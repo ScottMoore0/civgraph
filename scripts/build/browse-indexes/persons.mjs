@@ -570,7 +570,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     !life.source || life.source === 'Wikidata' ? wikidataLifeSource(life.qid, field, null) : { [`${field}Source`]: life.source });
   let withOfficial = 0;
   // A citation as the person page shows it: the work and page, and the link where there is one.
-  const shortCitation = (/** @type {{ title?: string, url?: string | null, page?: string | number | null }} */ c) => compactObject({ title: c.title, url: c.url || undefined, page: c.page || undefined });
+  const shortCitation = (/** @type {{ title?: string, url?: string | null, page?: string | number | null, readerNote?: string }} */ c) => compactObject({ title: c.title, url: c.url || undefined, page: c.page || undefined, note: c.readerNote || undefined });
   const personOffices = (/** @type {string | number} */ personId) => (factsIndex.tenuresByPerson.get(String(personId)) || []).map((t) => {
     // an office or institution the model lacks: every field reads as missing (and an office with no
     // institution finds none)
@@ -578,7 +578,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const institution = factsIndex.institutionById.get(/** @type {string} */ (office.institution)) || /** @type {Partial<import('../../lib/facts-model.mjs').Institution>} */ ({});
     return compactObject({
       officeSlug: t.officeId,
-      office: office.name || t.officeId,
+      office: tenureTitle(office.name || t.officeId, t),
       institution: institution.name,
       start: t.start, end: t.end,
       held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),

@@ -25,8 +25,9 @@ test('Hay was Mayor of Derry from the annual meeting of 1 June 1992', () => {
 test('Derry 1998: Joe Millar mayor and Lynn Fleming deputy from 1 June; no one else is guessed', () => {
   assert.equal(tenure('mayor-derry:100394:1998-06-01').start, '1998-06-01');
   assert.equal(tenure('deputy-mayor-derry:26684:1998-06-01').start, '1998-06-01');
-  // Mildred Garfield (101545) never held the deputy mayoralty.
-  assert.deepEqual(byPerson(model.tenures, '101545'), []);
+  // Mildred Garfield (101545) was not deputy then; the Northern Ireland Yearbook 2004 (p. 226) has her in that post.
+  assert.deepEqual(byPerson(model.tenures, '101545').filter((t) => t.officeId.startsWith('deputy-mayor') && (t.start || t.startBy) < '2002'), []);
+  assert.equal(tenure('deputy-mayor-derry:101545:by-2004').startBy, '2004');
 });
 
 test('Gorman chaired the Forum from its first sitting, interim then permanent', () => {

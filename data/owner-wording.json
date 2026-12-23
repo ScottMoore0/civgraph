@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt) or data-entry:<id>:<field>. The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md.",
+ "about": "Wording written for the owner's approval (his rule: no AI prose on the site). Each item is a DRAFT until he approves it in chat; then its status becomes \"approved\" with approved.on (the day), approved.text (the text exactly as approved) and approved.words (his words). The build carries a draft so it can be seen in place; scripts/check/rules/owner-wording.mjs (run by scripts/publish/publish.sh, and npm run check:owner-wording) refuses the publish while any item is a draft or has changed since approval (packages/core/src/owner-wording.mjs). An item's places (at): i18n:<key> (data/i18n/strings/*.txt), data-entry:<id>:<field> or facts-text:<file>:<key> (data/facts/<file>.json, the words an import writes for readers). The drafts of w62-1901-cork (22 Dec 2026) are set out for him in D:\\civgraph-intake\\wave61-2026-12-22\\reports\\w62-1901-cork-wording.md.",
  "items": [
   {
    "id": "cork-party-totals-notice",
@@ -318,6 +318,41 @@
    "status": "draft",
    "at": [
     "i18n:elections.ballot_papers.search_extract"
+   ]
+  },
+  {
+   "id": "w64-yearbooks-source-note-2003",
+   "status": "draft",
+   "at": [
+    "facts-text:ni-yearbooks-wording:source_note_2003"
+   ]
+  },
+  {
+   "id": "w64-yearbooks-source-note-2004",
+   "status": "draft",
+   "at": [
+    "facts-text:ni-yearbooks-wording:source_note_2004"
+   ]
+  },
+  {
+   "id": "w64-yearbooks-source-note-2008",
+   "status": "draft",
+   "at": [
+    "facts-text:ni-yearbooks-wording:source_note_2008"
+   ]
+  },
+  {
+   "id": "w64-yearbooks-member-note",
+   "status": "draft",
+   "at": [
+    "facts-text:ni-yearbooks-wording:member_note"
+   ]
+  },
+  {
+   "id": "w64-council-offices-heading",
+   "status": "draft",
+   "at": [
+    "i18n:elections.council_offices.heading"
    ]
   }
  ]

@@ -11,6 +11,8 @@
  *   i18n:<key>                       a keyed line of data/i18n/strings/*.txt (its English)
  *   data-entry:<id>:<field>          a field of a statistic (data/database/data-entries/*.json),
  *                                    a dotted path for a nested one (cellText.Join.same)
+ *   facts-text:<file>:<key>          a text of data/facts/<file>.json, which an import writes into the
+ *                                    facts it loads (the Northern Ireland Yearbooks' source notes)
  * Every place of one item must hold the same text. An approved item keeps the text he approved
  * (`approved.text`) and the day (`approved.on`), from his words in chat.
  */

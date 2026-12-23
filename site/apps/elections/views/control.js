@@ -15,6 +15,7 @@ import { appUrl, esc, fmtDate, fmtInt } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
 import { controlTable, downloadText } from '../lib/tables.js';
 import { spellByeElection } from '../../../pkg/core/src/bye-election.mjs';
+import { councilOfficesFrame, mountCouncilOffices } from './council-offices.js';
 import { mountPartyStrength, partyStrengthFrame } from './party-strength.js';
 
 const BASE = '/elections/control/';
@@ -64,6 +65,7 @@ export async function render(root, route, ctx) {
       <p><button type="button" class="cg-button" id="cc-csv">${esc(TEXT.csv)}</button></p>
       ${timelineTable(council, table)}
       ${partyStrengthFrame()}
+      ${councilOfficesFrame()}
       ${preds.map((p) => `<section class="el-ctl-pred"><h2>${esc(TEXT.predecessors)}: <a href="${BASE}?council=${encodeURIComponent(p.id)}">${esc(p.name)}</a></h2><figure class="cg-chart el-ctl-figure">${controlChart(p, table.parties)}</figure></section>`).join('')}
       ${notes}`;
     root.querySelector('#cc-csv')?.addEventListener('click', () => { downloadText(`civgraph-council-control-${council.id}.csv`, councilCsv(council, table.parties)); }, listen);
@@ -73,6 +75,8 @@ export async function render(root, route, ctx) {
     }, listen);
     // The party strength between elections the cited tables print (w59-seats, owner 18 Dec 2026).
     void mountPartyStrength(root, { council: council.id }, ctx);
+    // The council's mayor, deputy, chief executive and committees in Browse (w64-yearbooks, owner 23 Dec 2026).
+    void mountCouncilOffices(root, council.id, ctx);
     return `${council.name}: ${TEXT.ccTitle}`;
   }
 

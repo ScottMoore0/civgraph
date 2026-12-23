@@ -14,10 +14,10 @@ import { backlinkGroups } from './links.js';
 
 /**
  * The office_cards.detail fields this page reads (every one may be absent).
- * @typedef {{ title?: string, url?: string, page?: string }} OfficeCitation
+ * @typedef {{ title?: string, url?: string, page?: string, note?: string }} OfficeCitation
  * @typedef {{ relation?: 'from' | 'to', name?: string, officeSlug?: string, date?: string, citations?: OfficeCitation[] }} OfficeRename
- * @typedef {{ personSlug?: string, name?: string, start?: string, end?: string, held?: string, note?: string,
- *   began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
+ * @typedef {{ personSlug?: string, name?: string, role?: string, start?: string, startBy?: string, end?: string, held?: string,
+ *   inPostBy?: string, stillInPost?: string, note?: string, began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
  * @typedef {object} OfficeRecord
  * @property {string} [slug]
  * @property {string} [title]
@@ -43,12 +43,12 @@ const BEGAN = Object.freeze(/** @type {Record<string, string>} */ ({ elected: 'e
 const ENDED = Object.freeze(/** @type {Record<string, string>} */ ({ resigned: 'resigned', dismissed: 'dismissed', died: 'died in office', 'term-ended': 'term ended', defeated: 'defeated', 'office-abolished': 'office abolished' }));
 
 /**
- * The holders oldest first (by start, else end), the undated last in their order.
+ * The holders oldest first (by start or the date in post by, else end), the undated last in their order.
  * @param {readonly OfficeHolder[] | null | undefined} holders
  * @returns {OfficeHolder[]}
  */
 export function holdersByDate(holders) {
-  const key = (/** @type {OfficeHolder} */ h) => String(h.start || h.end || '');
+  const key = (/** @type {OfficeHolder} */ h) => String(h.start || h.startBy || h.end || '');
   return (holders || []).map((h, i) => ({ h, i }))
     .sort((a, b) => {
       const ka = key(a.h);
@@ -66,7 +66,7 @@ export function officeBody(record, { canonical, links } = {}) {
   const title = record.title || record.slug || '';
   const refs = createRefs();
   const holders = holdersByDate(record.holders);
-  const holderRefs = holders.map((h) => (h.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
+  const holderRefs = holders.map((h) => (h.citations || []).map((c) => refs.cite({ label: c.title, url: c.url, note: c.note })));
   const renames = record.renames || [];
   const renameRefs = renames.map((r) => (r.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
   for (const s of record.sources || []) refs.cite({ label: s.title, url: s.url });
@@ -93,9 +93,10 @@ export function officeBody(record, { canonical, links } = {}) {
     cards: true,
     columns: [{ label: 'Holder', rowHeader: true }, { label: 'From', className: 'cg-table__nowrap' }, { label: 'To' }, { label: 'Began / ended' }, { label: 'Source' }],
     rows: holders.map((h, i) => [
-      person(h),
-      h.start ? dateText(h.start) : '',
-      html`${h.end ? dateText(h.end) : ''}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,
+      html`${person(h)}${h.role ? html` <span class="cg-muted">(${h.role.toLowerCase()})</span>` : ''}`,
+      // A source that shows only who was in post gives no start or end: "in post by 2002", "Still in post in 2007".
+      h.start ? dateText(h.start) : h.inPostBy || '',
+      html`${h.end ? dateText(h.end) : h.stillInPost || ''}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,
       [BEGAN[h.began || ''] || h.began, ENDED[h.ended || ''] || h.ended].filter(Boolean).join('; '),
       refMarks(holderRefs[i]),
     ]),

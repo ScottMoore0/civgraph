@@ -50,7 +50,7 @@ import { bodyNameOfKey, bodySlugOfKey, oldestFirst, constituencyPath, ownIndexSo
  * @property {number | null} [share]
  * @property {string} [interactiveUrl]
  * @typedef {{ kind?: string, text?: string }} PersonNote
- * @typedef {{ title?: string, url?: string, page?: string }} FactCitation  a citation of the facts model
+ * @typedef {{ title?: string, url?: string, page?: string, note?: string }} FactCitation  a citation of the facts model
  * @typedef {{ officeSlug?: string, office?: string, institution?: string, start?: string, end?: string, held?: string,
  *   note?: string, began?: string, ended?: string, citations?: FactCitation[] }} PersonOffice  one of record.offices
  * @typedef {{ kind?: string, title?: string, body?: string, start?: string, end?: string, held?: string, ended?: string,
@@ -199,7 +199,7 @@ const HONOUR_KINDS = Object.freeze(/** @type {Record<string, string>} */ ({ peer
  * @param {Refs} refs
  * @param {readonly FactCitation[] | null | undefined} list
  */
-const citeAll = (refs, list) => (list || []).map((c) => refs.cite({ label: c.title, url: c.url }));
+const citeAll = (refs, list) => (list || []).map((c) => refs.cite({ label: c.title, url: c.url, note: c.note }));
 
 /** "1978 – 1983", else the start and end years. @param {{ held?: string, start?: string, end?: string }} row */
 const heldText = (row) => row.held || yearSpan(leadingYear(row.start), leadingYear(row.end)) || '';

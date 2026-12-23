@@ -163,7 +163,7 @@ export function renderOfficeHoldersPanel(item) {
   const names = normalizeArray(item['nameHistory']);
   const sources = normalizeArray(item['sources']);
   return renderSimpleTable('Holders', ['Holder', 'Held', 'Began / ended', 'Source'], normalizeArray(item['holders']), (row) => [
-    personRecordLink(row['personSlug'], row['name']),
+    `${personRecordLink(row['personSlug'], row['name'])}${row['role'] ? ` <small class="browse-muted">(${escapeHtml(String(row['role']).toLowerCase())})</small>` : ''}`,
     heldHtml(row),
     tenureHowHtml(row),
     factCitations(row['citations'])

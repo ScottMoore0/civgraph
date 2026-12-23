@@ -69,6 +69,9 @@ export const SUBMISSION_STATUS_CLASS = Object.freeze({
 /** UI-L. The parties list's one-off ballot-paper labels (?labels=1). */
 export const BALLOT_LABELS = defineToggle('browse ballot labels', ['hidden', 'shown']);
 
+/** UI-L. The offices list's council committees (?committees=1). */
+export const COUNCIL_COMMITTEES = defineToggle('browse council committees', ['hidden', 'shown']);
+
 /**
  * UI-L. The inline contributor editor under a record (#contributorEditor, hidden in the markup):
  * shown by showInlineEditor, hidden by closeInlineEditor; its `hidden` attribute follows this.

@@ -1,0 +1,10 @@
+{
+ "schemaVersion": 1,
+ "description": "The words the Northern Ireland Yearbooks import (scripts/ingest/facts/import_ni_yearbooks.py) writes for readers: the note under each citation, and the note on a council member the last election did not elect. Each is an item of data/owner-wording.json, a draft until the owner approves it.",
+ "texts": {
+  "source_note_2003": "The book does not date its council pages. Civgraph reads them as late 2002, in the council year 2002–03.",
+  "source_note_2004": "The book does not date its council pages. Civgraph reads them as the council year 2003–04.",
+  "source_note_2008": "The book does not date its council pages. Civgraph reads them as late 2007, in the council year 2007–08.",
+  "member_note": "{area} electoral area. Not elected at the {year} council election; the book does not say how the seat was filled."
+ }
+}

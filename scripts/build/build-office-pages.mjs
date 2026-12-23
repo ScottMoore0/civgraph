@@ -14,7 +14,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
+import { TENURE_ROLES, browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
 import { renamesOfOffice } from '@civgraph/registries/offices.mjs';
 
@@ -41,7 +41,8 @@ const KIND_LABELS = {
   minister: 'Minister', 'minister-of-state': 'Minister of state', 'junior-minister': 'Junior minister', 'secretary-of-state': 'Secretary of state',
   'chief-whip': 'Chief whip', 'leader-of-house': 'Leader of the house', speaker: 'Speaker', 'deputy-speaker': 'Deputy speaker',
   'presiding-officer': 'Presiding officer', 'law-officer': 'Law officer', chair: 'Chair', 'civil-service-head': 'Head of the civil service',
-  commissioner: 'Commissioner', mayor: 'Mayor', 'deputy-mayor': 'Deputy mayor', 'council-chair': 'Council chair', 'high-sheriff': 'High sheriff',
+  commissioner: 'Commissioner', mayor: 'Mayor', 'deputy-mayor': 'Deputy mayor', 'council-chair': 'Council chair', 'council-vice-chair': 'Council vice-chair',
+  'council-committee': 'Council committee', 'council-chief-executive': 'Council chief executive', 'high-sheriff': 'High sheriff',
   councillor: 'Council seat', 'party-leader': 'Party leader', 'party-deputy-leader': 'Party deputy leader', 'party-president': 'Party president',
   'party-vice-president': 'Party vice-president', 'party-chair': 'Party chair', 'party-vice-chair': 'Party vice-chair',
   'party-general-secretary': 'Party general secretary', 'party-chief-whip': 'Party chief whip', 'party-secretary': 'Party secretary',
@@ -86,11 +87,13 @@ function main() {
       const p = persons.get(String(t.personId));
       if (!p) missingPeople += 1;
       return compact({
-        personSlug: p?.slug, name: p?.title || p?.name || `person ${t.personId}`,
-        start: t.start, end: t.end, held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),
+        personSlug: p?.slug, name: p?.title || p?.name || `person ${t.personId}`, role: t.role ? TENURE_ROLES[t.role] : undefined,
+        start: t.start, startBy: t.startBy, end: t.end,
+        // the two halves of `held` where the source gives no start or no end, for the page's From and To columns
+        inPostBy: t.start ? undefined : formatSpan(null, null, { startBy: t.startBy }), stillInPost: t.end ? undefined : formatSpan(null, null, { stillInPostOn: t.stillInPostOn }), held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),
         // a null began or ended reads BEGAN['null'] or ENDED['null'], which is undefined, and compact() drops it
         began: BEGAN[/** @type {string} */ (t.began)], ended: ENDED[/** @type {string} */ (t.ended)], contestKey: t.contest, note: t.note,
-        citations: (t.citations || []).map((c) => compact({ title: c.title, url: c.url })),
+        citations: (t.citations || []).map((c) => compact({ title: c.title, url: c.url, note: c.readerNote })),
       });
     });
     const years = tenures.flatMap((t) => [t.start || t.startBy, t.end || t.stillInPostOn]).filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
@@ -103,6 +106,8 @@ function main() {
       title: office.name,
       subtitle: [institution.name, `${holders.length} holder record${holders.length === 1 ? '' : 's'}`, firstYear ? (firstYear === lastYear ? `${firstYear}` : `${firstYear}–${lastYear}`) : null].filter(Boolean).join(' / '),
       institution: institution.name,
+      // a council's committees wait behind a button of the offices list (site/browse/lists.js)
+      councilCommittee: office.kind === 'council-committee' || undefined,
       jurisdiction: JURISDICTIONS[office.jurisdiction] || office.jurisdiction,
       kind: KIND_LABELS[office.kind] || office.kind,
       party: partySlug ? partyTitle(partySlug) : undefined,

@@ -959,3 +959,21 @@ test('person: the gender a source gives, cited, and the portrait with its credit
   const none = String(personBody({ name: 'No Gender', slug: 'x-2' }, {}).body);
   assert.ok(!none.includes('<dt>Gender</dt>') && !none.includes('cg-portrait'));
 });
+
+test('an office whose source shows only who was in post: no start or end, the post on a committee, and the source\'s note (w64-yearbooks)', () => {
+  const record = {
+    slug: 'council-committee-example-planning', title: 'Planning Committee (Example Council)', institution: 'Example Council', kind: 'Council committee',
+    holders: [
+      { personSlug: 'b', name: 'B', role: 'Vice-chair', startBy: '2004', held: 'in post by 2004', inPostBy: 'in post by 2004', citations: [{ title: 'Yearbook 2004, p. 1', note: 'A note.' }] },
+      { personSlug: 'a', name: 'A', role: 'Chair', startBy: '2002', held: 'in post by 2002; still in post in 2003', inPostBy: 'in post by 2002', stillInPost: 'Still in post in 2003', citations: [{ title: 'Yearbook 2003, p. 1' }] },
+      { personSlug: 'c', name: 'C', start: '1999', end: '2001' },
+    ],
+  };
+  assert.deepEqual(holdersByDate(record.holders).map((h) => h.name), ['C', 'A', 'B']);
+  const body = render(officeBody(record, { canonical: CANONICAL }));
+  assert.match(body, /\(chair\)/);
+  assert.match(body, /\(vice-chair\)/);
+  assert.match(body, /in post by 2002/);
+  assert.match(body, /Still in post in 2003/);
+  assert.match(body, /Yearbook 2004, p\. 1 – A note\./);
+});
