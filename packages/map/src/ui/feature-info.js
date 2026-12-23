@@ -8,6 +8,8 @@
 import dataService from '../data-service.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { labelFieldsForDetails } from '../renderer/labels.js';
+import { panelPropertyRows, ulsterScotsField } from './feature-property-rows.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('geojson').Geometry} Geometry */
@@ -199,25 +201,14 @@ export class FeatureInfoMethods {
                 html += `<div class="feature-info__export"><button type="button" class="btn btn--sm btn--outline feature-info__export-btn" data-map-id="${this.escapeHtml(mapConfig.id)}" data-feature-index="${featureIndex}" data-feature-name="${this.escapeHtml(primaryName === 'Unnamed Feature' ? '' : primaryName)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-export-label>Download locator map (SVG)</span></button></div>`;
             }
 
-            // Render all properties in a collapsible table
-            const excludeKeys = ['Name', 'name', 'NAME', 'Area', 'area', 'AREA',
-                'Perimeter', 'perimeter', 'PERIMETER', 'geometry',
-                'minElev_m', 'maxElev_m', 'meanElev_m', 'minElev_ft', 'maxElev_ft', 'meanElev_ft'];
-            // Row ids the tiles carry for the renderer (civ_fid, OBJECTID, FID, a numeric id)
-            // and GIS bookkeeping fields mean nothing to a reader: "civ_fid 35.00" was the
-            // first line of the properties a reader opened.
-            /** @param {string} key @param {unknown} value */
-            const internalKey = (key, value) =>
-                /^(civ_fid|area_id|fid|objectid(_\d+)?|ogc_fid|shape_{1,2}(area|length|leng)|globalid|st_area\(shape\)|st_length\(shape\))$/i.test(key)
-                || (key === 'id' && (typeof value === 'number' || /^\d+$/.test(String(value))));
-            const filteredProps = Object.entries(props)
-                .filter(([key, value]) =>
-                    !excludeKeys.includes(key) &&
-                    !internalKey(key, value) &&
-                    value !== null &&
-                    value !== undefined &&
-                    value !== ''
-                );
+            // Render all properties in a collapsible table: the fields the map's labels come from
+            // first, in English, Irish and Ulster-Scots where it has them (feature-property-rows.mjs).
+            const labelFields = labelFieldsForDetails(/** @type {import('../renderer/labels.js').RendererLayer} */ (/** @type {unknown} */ (mapConfig || {})));
+            const filteredProps = panelPropertyRows(props, {
+                english: [labelFields.english, ...(Array.isArray(mapConfig?.labelPropertyFallbacks) ? mapConfig.labelPropertyFallbacks : [])],
+                irish: labelFields.irish || irishField || '',
+                ulsterScots: ulsterScotsField(mapConfig, props)
+            });
 
             if (filteredProps.length > 0) {
                 html += `
@@ -226,7 +217,7 @@ export class FeatureInfoMethods {
                         <div class="feature-info__properties">
                 `;
 
-                filteredProps.forEach(([key, value]) => {
+                filteredProps.forEach(({ key, value, label }) => {
                     // Whole numbers as whole numbers: a count or a code read as "19.00".
                     const displayValue = typeof value === 'number'
                         ? (Number.isInteger(value)
@@ -234,7 +225,8 @@ export class FeatureInfoMethods {
                             ? (Math.abs(value) >= 10000 ? siteNumber(value) : String(value))
                             : this.formatNumber(value))
                         : this.escapeHtml(String(value));
-                    html += `<div class="feature-info__property">
+                    const lang = label ? ` data-label-field="${label}"` : '';
+                    html += `<div class="feature-info__property${label ? ' feature-info__property--label' : ''}"${lang}>
                         <span class="feature-info__key">${this.escapeHtml(key)}</span>
                         <span class="feature-info__value">${displayValue}</span>
                     </div>`;
