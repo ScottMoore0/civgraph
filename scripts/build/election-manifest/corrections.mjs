@@ -14,6 +14,7 @@ import { printedGeneration } from '@civgraph/core/name-suffixes.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
 import { petitionsByContest } from '@civgraph/core/election-petitions.mjs';
+import { statisticsByElection } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { ROOT, ELECTION_ROOT, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
 import { normalizeName, parseNumber, readJson, slash, wikipediaElectorateSource } from './records.mjs';
 /** @typedef {import('./types.mjs').SourceRow} SourceRow */
@@ -581,6 +582,10 @@ const BALLOT_DESCRIPTIONS = path.join(ROOT, 'data', 'elections', 'ballot-descrip
 // 30 Nov 2026; packages/core/src/election-petitions.mjs), keyed by contest file.
 const WESTMINSTER_PETITIONS = path.join(ROOT, 'data', 'elections', 'westminster-petitions.json');
 export const PETITIONS_BY_CONTEST = petitionsByContest(existsSync(WESTMINSTER_PETITIONS) ? JSON.parse(readFileSync(WESTMINSTER_PETITIONS, 'utf8')) : null);
+// Rejected ballot papers by reason, and postal and proxy votes, by election
+// (packages/core/src/ballot-paper-statistics.mjs): each contest carries its own figures.
+const BALLOT_PAPER_STATISTICS = path.join(ROOT, 'data', 'elections', 'ballot-paper-statistics.json');
+export const BALLOT_PAPERS_BY_ELECTION = statisticsByElection(existsSync(BALLOT_PAPER_STATISTICS) ? readJson(BALLOT_PAPER_STATISTICS) : { licence: { name: '', url: '' }, rounds: [] });
 /** @type {Map<string, { candidates?: Record<string, string> }>} */
 const ballotDescriptionIndex = new Map(
   Object.entries(existsSync(BALLOT_DESCRIPTIONS) ? readJson(BALLOT_DESCRIPTIONS).contests || {} : {})

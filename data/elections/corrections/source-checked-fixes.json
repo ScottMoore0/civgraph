@@ -105,7 +105,8 @@
     "w59-stooks-smith-2026-12-18": "Figures of 1826-1841 where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and a second independent source agree against the figure shown: the electorates of six seats at the general election of 1841 (Walker's Parliamentary Election Results in Ireland 1801-1922 prints the same), and the number of people who voted at Cork city in December 1826, Galway in 1832 and Dungarvan in May 1835 (the returns of 1829 and 1836 print the same). Read by eye from the 1842 edition and Walker's printed pages. Owner brief of 18 Dec 2026 (stream w59-papers); standing approval for facts two independent sources agree on.",
     "w59-papers-doubts-2026-12-18": "A doubt left open by w57/w58-papers settled by two independent sources: County Dublin's electorate at the general election of 1835 is 2,132 in both the return of 1836 (H.C. 1836 (227)) and Walker's volume, not the 2,478 shown (Stooks Smith's figure, carried by Wikipedia). Also corrects the Walker page cited for County Sligo 1835 (printed p. 60; p. 76 was the scan's page). Owner brief of 18 Dec 2026 (stream w59-papers).",
     "w59-papers-owner-2026-12-18": "Two of the w59-papers questions the owner answered yes on 18 Dec 2026: John Henry North's votes at Dublin University in 1830 are 16, as H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) and the History of Parliament both print (Walker prints 13; this reverses the owner's October choice of Walker's figure), with the 79 who voted; and the candidate at Monaghan in 1826 is Walter Tyler, as Stooks Smith and the return of 1829 print (Walker prints Taylor).",
-    "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers)."
+    "w59-stooks-smith-voted-2026-12-18": "The number of people who voted at one-seat contests of 1818-1841, where H. S. Smith's Register of Parliamentary Contested Elections (2nd edn, 1842) prints a number voted that equals the votes shown (each voter had one vote). Read by eye from the 1842 edition. Owner yes of 18 Dec 2026 (stream w59-papers).",
+    "w63-figures-2026-12-23": "The privaterep figures the owner approved on 23 Dec 2026: the 1998 Agreement referendum's electorate from the Electoral Office's booklet, the 2018 North Antrim recall petition from its official notice, and where the 1973 border poll's electorate comes from (stream w63-figures)."
   },
   "records": [
     {
@@ -469658,6 +469659,87 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "308"
+        }
+      ]
+    },
+    {
+      "batch": "w63-figures-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-referendum/1998-05-22-belfast-agreement/northern-ireland.json",
+      "source": {
+        "title": "Northern Ireland Referendum, 22 May 1998: Results and Statistics, p. 7",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/20170401111957/http://www.eoni.org.uk/getmedia/d8b00103-b195-4611-9987-1d8740729cd9/ni_referendum_election_results_1998",
+        "original": "http://www.eoni.org.uk/getmedia/d8b00103-b195-4611-9987-1d8740729cd9/ni_referendum_election_results_1998",
+        "accessed": "2026-12-23"
+      },
+      "additionalSources": [
+        {
+          "title": "Referendum in Northern Ireland and Republic of Ireland, 22 May 1998",
+          "publisher": "CAIN, Ulster University",
+          "url": "https://cain.ulster.ac.uk/issues/politics/election/ref1998.htm",
+          "accessed": "2026-12-23",
+          "note": "Gives 1,175,403 electors and a turnout of 80.98%, which is the valid votes over that electorate; its chronology gives 81.10%, the booklet's figure."
+        },
+        {
+          "title": "Referendum result, 25 May 1998, p. 37",
+          "publisher": "Irish Examiner",
+          "accessed": "2026-12-23",
+          "note": "Gives 1,175,403 electors. Page reference from the Irish Newspaper Archives search extract; the page itself was not read."
+        }
+      ],
+      "reason": "The electorate was 1,175,741, as the Electoral Office's results booklet gives: its 18 constituency figures add up to it. The record had 1,175,403, which some press reports after the count and the CAIN archive give.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 1175741
+        }
+      ]
+    },
+    {
+      "batch": "w63-figures-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-referendum/1973-03-08-border-poll/northern-ireland.json",
+      "sourceNote": "The electorate of 1,030,084 is as the CAIN archive gives it, from the Irish Times of 1973. Newspapers at the time gave about 1,030,000.",
+      "internalNote": "Checked 23 Dec 2026 (w63-figures): 1,029,544 is on Wikipedia only, added 13 Nov 2022 citing ARK, which does not give it; ARK's 425,828 non-voters fits 1,030,084. The about 1,030,000 is the Irish Independent, 10 March 1973, p. 1, and the Munster Express, 16 March 1973, p. 9, both read in the Irish Newspaper Archives search extracts. The official return was not found.",
+      "operations": []
+    },
+    {
+      "batch": "w63-figures-2026-12-23",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/2018-09-19/north-antrim.json",
+      "source": {
+        "title": "Recall Petition 2018: Public Notice of Outcome of Petition, 20 September 2018",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/20180920123336/http://www.eoni.org.uk/getmedia/d669051f-31ae-48fa-80d6-2612ae4511ea/Recall-Petition-Public-notice-of-outcome-of-petition-Current",
+        "original": "http://www.eoni.org.uk/getmedia/d669051f-31ae-48fa-80d6-2612ae4511ea/Recall-Petition-Public-notice-of-outcome-of-petition-Current",
+        "accessed": "2026-12-23"
+      },
+      "reason": "The Petition Officer's notice gives 7,099 valid signatures and 14 rejected signing sheets, all of them unmarked or void for uncertainty. The record had a total of 7,090, worked out from the rounded 9.4%.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 7099
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 7113
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 14
+        },
+        {
+          "op": "set",
+          "path": "recallPetition.rejectedSheets",
+          "value": {
+            "officialMark": 0,
+            "uncertain": 14,
+            "total": 14
+          }
         }
       ]
     }

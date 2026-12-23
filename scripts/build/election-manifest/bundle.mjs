@@ -9,13 +9,14 @@ import { bracketedResultFile, seatTypeResultFile } from '../../lib/election-resu
 import { applySubPanels } from '../../lib/candidate-sub-panels.mjs';
 import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
 import { petitionNote } from '@civgraph/core/election-petitions.mjs';
+import { contestBallotPapers } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { ELECTION_TYPES, ROOT, ELECTION_ROOT } from './context.mjs';
 import { resultsInPapers } from './paper-values.mjs';
 import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './records.mjs';
 import { nameKeys } from './name-keys.mjs';
 import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
 import { loadOrBuildAnchorIndex, findAnchorForMatch, isSyntheticNonGeographicResult, syntheticNonGeographicMatch } from './anchors.mjs';
-import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, applyBallotDescriptions, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
+import { roundCompleteness, electionSourceAliasFile, applyNiLocalValidPollCorrection, applyWalkerCorrections, rawForTotals, stampCandidateParties, applyPartyLabelInterpretations, fillReplacedImport, applySourceCheckedFixes, PETITIONS_BY_CONTEST, BALLOT_PAPERS_BY_ELECTION, applyBallotDescriptions, applyPrintedNames, subPanels, repairShiftedUnopposedRows } from './corrections.mjs';
 import { enrichDailResultWithOfficialData, enrichDailResultWithWikipediaCounts } from './dail.mjs';
 import { attachOfficialPersonIds, applyLifespanEvidence } from './persons.mjs';
 import { classifyElection, classifyElectionResult, markUnopposedReturns, contestNotes, formatElectionSubtitle, modeAvailable, electionKey } from './classify.mjs';
@@ -84,6 +85,9 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     // A contest file whose source printed only the members elected says so (losersNotPrinted: true);
     // the Elections app notes it on that contest (site/apps/elections/lib/limits.js).
     if (rawResult?.['losersNotPrinted'] === true) result['losersNotPrinted'] = true;
+    // The contest's rejected ballot papers by reason and its postal and proxy votes, where held.
+    const ballotPapers = contestBallotPapers(BALLOT_PAPERS_BY_ELECTION.get(key), result.constituency);
+    if (ballotPapers) result['ballotPapers'] = ballotPapers;
     applyLifespanEvidence(entry, result);
     attachOfficialPersonIds(key, result, constituency);
     const resultMetadata = classifyElectionResult(entry, result, electionMetadata);

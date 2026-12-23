@@ -10,6 +10,7 @@ import { readJson } from './json-io.mjs';
 import { readRoundCompleteness } from '../../lib/round-completeness.mjs';
 import { readElectionAbouts } from '../../lib/election-about.mjs';
 import { councilStatisticsByElection, pollDayRounds } from '@civgraph/core/council-statistics.mjs';
+import { statisticsByElection } from '@civgraph/core/ballot-paper-statistics.mjs';
 import { dateText } from '@civgraph/core/format.js';
 import { spellByeElection } from '@civgraph/core/bye-election.mjs';
 import { roiLocalDayTitle } from '@civgraph/core/roi-local-years.mjs';
@@ -543,6 +544,24 @@ export function readCouncilStatistics(parents) {
     if (!keys.has(day.key)) days.push({ key: day.key, date: day.date, year: day.year });
   }
   return { byKey, days };
+}
+
+/**
+ * Rejected ballot papers by reason, postal and proxy votes, and the 1998 referendum's electorate
+ * and poll by constituency (data/elections/ballot-paper-statistics.json): each election's tables,
+ * by election key, for its Browse detail (ballotPaperStatistics), which the Elections app's pages
+ * show. A round whose key has no Browse election is warned about and left out.
+ * @param {BrowseElection[]} parents
+ */
+export function readBallotPaperStatistics(parents) {
+  const doc = /** @type {import('@civgraph/core/ballot-paper-statistics.mjs').StatisticsDocument} */ (readJson('data/elections/ballot-paper-statistics.json', { licence: { name: '', url: '' }, rounds: [] }));
+  const byKey = statisticsByElection(doc, (file) => /** @type {{ rows?: import('@civgraph/core/ballot-paper-statistics.mjs').TurnoutFileRow[] }} */ (readJson(file, {})).rows || null);
+  const keys = new Set(parents.map((parent) => parent.key));
+  for (const key of [...byKey.keys()].filter((k) => !keys.has(k))) {
+    console.warn(`Ballot paper statistics with no Browse election: ${key}`);
+    byKey.delete(key);
+  }
+  return byKey;
 }
 
 /**

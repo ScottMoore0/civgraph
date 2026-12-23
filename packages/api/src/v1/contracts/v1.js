@@ -97,7 +97,7 @@ const tiedParties = noted('tiedParties', { type: ['array', 'null'], items: { typ
 const CONTEST = obj({
   // The contest's result (its fields come and go, as a record does); its party fields described
   // (13 Dec 2026), tiedParties among them.
-  constituency: { ...object, description: `The contest's result. winnerParty: ${PARTY_FIELD_NOTES.winnerParty} leadingParty: ${PARTY_FIELD_NOTES.leadingParty} tiedParties: ${PARTY_FIELD_NOTES.tiedParties}` },
+  constituency: { ...object, description: `The contest's result. winnerParty: ${PARTY_FIELD_NOTES.winnerParty} leadingParty: ${PARTY_FIELD_NOTES.leadingParty} tiedParties: ${PARTY_FIELD_NOTES.tiedParties} ballotPapers: rejected ballot papers by reason, and postal and proxy votes, at the Northern Ireland contests the Electoral Office's booklets give them for.` },
   feature: either('object', 'null'), candidates: arr(), counts: arr(), animationPayload: either('object', 'null'),
 });
 
@@ -141,6 +141,23 @@ const COUNCIL_STATISTICS = obj({
     held: arr(obj({ council: str, note: str })),
   }),
 }, ['year', 'publisher', 'title', 'where', 'url', 'licence', 'licenceUrl', 'pollBasis', 'turnoutBasis', 'votesCast', 'groups', 'totals', 'notes']);
+/** @param {object} schema */
+const orNull = (schema) => ({ anyOf: [schema, { type: 'null' }] });
+/** A source line of the ballot paper statistics; searchExtract: the page was read in a newspaper archive's search extract only. */
+const STATISTICS_SOURCE = obj({ title: str, publisher: str, url: strOrNull, archiveUrl: strOrNull, date: strOrNull, page: strOrNull, searchExtract: bool });
+const REJECTED_FIGURES = { officialMark: num, moreThanOne: num, identifiable: num, uncertain: num, total: num };
+const POSTAL_FIGURES = {
+  issued: numOrNull, replacements: numOrNull, returnedTooLateToReplace: numOrNull, receivedInTime: numOrNull, receivedLate: numOrNull,
+  undelivered: numOrNull, notReceived: numOrNull, counted: numOrNull, envelopesRejected: numOrNull, proxies: numOrNull,
+};
+const TURNOUT_FIGURES = { electorate: num, votesCast: num, turnoutPct: num };
+/** A Northern Ireland election's rejected ballot papers, postal and proxy votes (BallotPaperStatistics), as its source prints them. */
+const BALLOT_PAPER_STATISTICS = obj({
+  source: STATISTICS_SOURCE, alsoIn: arr(STATISTICS_SOURCE), licence: orNull(obj({ name: str, url: str })),
+  rejected: orNull(obj({ page: str, of: { enum: ['candidate', 'question'] }, rows: arr(obj({ name: str, ...REJECTED_FIGURES })), total: obj(REJECTED_FIGURES) })),
+  postal: orNull(obj({ page: str, pageOfPdf: bool, columns: arr(str), proxies: bool, proxyPage: strOrNull, rows: arr(obj({ name: str, ...POSTAL_FIGURES }, ['name'])), total: obj(POSTAL_FIGURES, []) })),
+  turnout: orNull(obj({ page: str, rows: arr(obj({ name: str, ...TURNOUT_FIGURES })), total: obj(TURNOUT_FIGURES) })),
+});
 /** An election's Browse detail item, at the fields its pages read. */
 const ELECTION_DETAIL = obj({
   key: str, slug: str, title: str, body: str, bodySlug: str, date: str, year: num, contestType: str,
@@ -163,6 +180,9 @@ const ELECTION_DETAIL = obj({
   // Added 10 Dec 2026 (w52-local-stat-dates): a polling day held as council statistics only, with
   // no contests, candidates or seats on file.
   statisticsOnly: bool,
+  // Added 23 Dec 2026 (w63-figures): rejected ballot papers by reason, postal and proxy votes, and
+  // the 1998 referendum's electorate and poll by constituency (packages/core/src/ballot-paper-statistics.mjs).
+  ballotPaperStatistics: BALLOT_PAPER_STATISTICS,
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are

@@ -32,6 +32,10 @@ export const RENAMED_ELECTION_DATES = [
   // The local government referendum was held with them (Local Elections, 1999, Volume 1, p. vii;
   // owner approval, 8 Dec 2026). A referendum's date carries its topic.
   ['ireland-referendum', '1999-06-10-recognition-for-local-government', '1999-06-11-recognition-for-local-government', 'referendum-ireland'],
+  // The North Antrim recall petition was filed under 29 August 2018, the middle of its signing
+  // period; it closed on 19 September 2018 (the Petition Officer's notice of its outcome, 20
+  // September 2018; owner, 23 Dec 2026).
+  ['house-of-commons-of-the-united-kingdom', '2018-08-29', '2018-09-19'],
 ];
 
 /**

@@ -177,3 +177,17 @@ test('a retired round in a map address opens its one by-election, or names the l
   assert.equal(retiredRoundListInParams(kept), null);
   assert.equal(retiredRoundListInParams(new URLSearchParams({ electionBody: 'Belfast County Borough Council', electionDate: '1971' })), null);
 });
+
+test('the 2018 North Antrim recall petition moved to 19 September: old map links and share links open it', () => {
+  const params = renameElectionDatesInParams(new URLSearchParams({
+    election: 'house-of-commons-of-the-united-kingdom:2018-08-29:north-antrim',
+    entity: 'house-of-commons-of-the-united-kingdom__2018-08-29',
+    layers: 'election-house-of-commons-of-the-united-kingdom-2018-08-29',
+    electionBody: 'House of Commons of the United Kingdom',
+    electionDate: '2018-08-29'
+  }));
+  assert.equal(params.get('election'), 'house-of-commons-of-the-united-kingdom:2018-09-19:north-antrim');
+  assert.equal(params.get('entity'), 'house-of-commons-of-the-united-kingdom__2018-09-19');
+  assert.equal(params.get('layers'), 'election-house-of-commons-of-the-united-kingdom-2018-09-19');
+  assert.equal(params.get('electionDate'), '2018-09-19');
+});

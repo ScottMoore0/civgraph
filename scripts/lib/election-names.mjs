@@ -382,7 +382,7 @@ export function isElectionByElectionScope({ body = '', bodyGroup = null, date = 
   if (isPartyInternalBody({ body, bodySlug })) return false;
   if (
     specialType === 'recall-petition'
-    || (normalizedBody === 'house of commons of the united kingdom' && String(date || '').slice(0, 10) === '2018-08-29')
+    || (normalizedBody === 'house of commons of the united kingdom' && String(date || '').slice(0, 10) === '2018-09-19')
   ) {
     return false;
   }
@@ -535,7 +535,7 @@ export function canonicalElectionTitle({
   }
   const normalizedBody = normalizeName(body);
   const inferredSpecialType = specialType
-    || (normalizedBody === 'house of commons of the united kingdom' && String(date || '').slice(0, 10) === '2018-08-29' ? 'recall-petition' : null);
+    || (normalizedBody === 'house of commons of the united kingdom' && String(date || '').slice(0, 10) === '2018-09-19' ? 'recall-petition' : null);
   const names = electionConstituencyNames(constituencies);
   const byElection = isElectionByElectionScope({ body, bodyGroup, date, constituencies, specialType: inferredSpecialType });
 
