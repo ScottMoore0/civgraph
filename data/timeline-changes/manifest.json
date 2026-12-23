@@ -1375,18 +1375,18 @@
    "fromDate": "1969-04-02",
    "toDate": "1972-07-17",
    "kind": "changes",
-   "count": 603,
-   "text": "603 changes (22 renames), 518,698 ha in all. 177 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "count": 602,
+   "text": "602 changes (22 renames), 519,346 ha in all. 177 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 0.4,
    "path": "data/timeline-changes/ded-1969-04-02__wards-1972.json",
-   "bytes": 2361632,
-   "signature": "f99ae52a51495cdf",
+   "bytes": 2361868,
+   "signature": "5848111de3c53bc4",
    "fromSources": [
     "render/source-cache/vector-intake/ded-1969-04-02.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/wards-1972.fgb"
+    "render/source-cache/vector-intake/wards-1972-2026-12-23.fgb"
    ],
    "renamed": 22
   },
@@ -1400,14 +1400,14 @@
    "toDate": "1985-05-15",
    "kind": "changes",
    "count": 480,
-   "text": "480 changes (35 renames), 163,756 ha in all.",
+   "text": "480 changes (35 renames), 163,775 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.8,
    "path": "data/timeline-changes/wards-1972__wards-1984.json",
-   "bytes": 999975,
-   "signature": "525f84feecf77295",
+   "bytes": 1000197,
+   "signature": "207313ffadaecaad",
    "fromSources": [
-    "render/source-cache/vector-intake/wards-1972.fgb"
+    "render/source-cache/vector-intake/wards-1972-2026-12-23.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/wards-1984.fgb"
@@ -2807,20 +2807,20 @@
    "fromMapId": "county-ed-1969-04-02",
    "toMapId": "deas-1972",
    "fromDate": "1969-04-02",
-   "toDate": "1972-01-01",
+   "toDate": "1973-03-27",
    "kind": "changes",
    "count": 108,
-   "text": "108 changes (9 renames), 498,097 ha in all. 45 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "text": "108 changes (9 renames), 498,097 ha in all. 46 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 0.0,
    "path": "data/timeline-changes/county-ed-1969-04-02__deas-1972.json",
-   "bytes": 1360448,
-   "signature": "a099d6589a811a68",
+   "bytes": 1362008,
+   "signature": "0286e49f45934a80",
    "fromSources": [
     "render/source-cache/vector-intake/county-ed-1969-04-01.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/deas-1972.fgb"
+    "render/source-cache/vector-intake/deas-1972-2026-12-23.fgb"
    ],
    "renamed": 9
   },
@@ -2830,23 +2830,23 @@
    "column": null,
    "fromMapId": "deas-1972",
    "toMapId": "deas-1984",
-   "fromDate": "1972-01-01",
-   "toDate": "1984-01-01",
+   "fromDate": "1973-03-27",
+   "toDate": "1985-05-15",
    "kind": "changes",
-   "count": 170,
-   "text": "170 changes (60 renames), 241,975 ha in all.",
+   "count": 171,
+   "text": "171 changes (61 renames), 241,977 ha in all.",
    "redrawn": false,
    "meanShiftM": 0.0,
    "path": "data/timeline-changes/deas-1972__deas-1984.json",
-   "bytes": 1112589,
-   "signature": "a84a38b8ab45c7e0",
+   "bytes": 1117667,
+   "signature": "818e76c677e7462e",
    "fromSources": [
-    "render/source-cache/vector-intake/deas-1972.fgb"
+    "render/source-cache/vector-intake/deas-1972-2026-12-23.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/deas-1984.fgb"
    ],
-   "renamed": 60
+   "renamed": 61
   },
   {
    "id": "deas-1984__deas-1993",
@@ -4242,17 +4242,17 @@
    "toDate": "1973-10-01",
    "kind": "changes",
    "count": 22,
-   "text": "22 changes, 204,071 ha in all. 13 units are drawn in one edition only (a change of coverage) and are not compared.",
+   "text": "22 changes, 204,072 ha in all. 13 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
    "meanShiftM": 1.1,
    "path": "data/timeline-changes/admin-areas-1969-04-02__lgd-1972.json",
-   "bytes": 255663,
-   "signature": "a65517a6a7fafc79",
+   "bytes": 255709,
+   "signature": "49156f1e1066a065",
    "fromSources": [
     "render/source-cache/vector-intake/admin-areas-1969-04-02.fgb"
    ],
    "toSources": [
-    "render/source-cache/vector-intake/lgd-1972-area-ids-2026-12-15.fgb"
+    "render/source-cache/vector-intake/lgd-1972-2026-12-23.fgb"
    ],
    "labelVariants": {
     "type word": 8
@@ -4273,10 +4273,10 @@
    "redrawn": false,
    "meanShiftM": 0.2,
    "path": "data/timeline-changes/lgd-1972__lgd-1984.json",
-   "bytes": 33486,
-   "signature": "df459af0420d7244",
+   "bytes": 33400,
+   "signature": "7fc377f6d11ded2b",
    "fromSources": [
-    "render/source-cache/vector-intake/lgd-1972-area-ids-2026-12-15.fgb"
+    "render/source-cache/vector-intake/lgd-1972-2026-12-23.fgb"
    ],
    "toSources": [
     "render/source-cache/vector-intake/lgd-1984.fgb"
