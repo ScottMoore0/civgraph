@@ -168538,7 +168538,8 @@
         "serving": "cdn",
         "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
         "r2Key": "data/maps/test/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
-        "localUrl": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles"
+        "localUrl": "/render/pmtiles/generated/oda-map-00302-planning-register-vector-2026-12-22.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-23T00:21:46.627Z"
       },
       "popupProperties": [
         "REF",
@@ -168554,7 +168555,7 @@
       "categoricalProperties": [],
       "promoteId": "OBJECTID",
       "idProperty": "OBJECTID",
-      "tilesFallback": null,
+      "tilesFallback": "/render/tiles/generated/oda-map-00302-planning-register/{z}/{x}/{y}.pbf",
       "generatedFrom": {
         "pipeline": "build-test-vector-batch",
         "sourceFile": "render/source-cache/vector-intake/oda-map-00302-planning-register-names-2026-12-22.fgb",
@@ -206499,7 +206500,8 @@
         "serving": "cdn",
         "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles",
         "r2Key": "data/maps/test/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles",
-        "localUrl": "/render/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles"
+        "localUrl": "/render/pmtiles/generated/stormont-1920-vector-2026-12-22.pmtiles",
+        "byteRangeVerifiedAt": "2026-12-23T00:21:46.627Z"
       },
       "labelPointsUrl": "https://data.civgraph.net/data/maps/labels/stormont-1920-vector-pc1920v2-2026-12-22.labels.geojson",
       "featureIdRedirects": {
