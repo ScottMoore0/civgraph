@@ -25264,39 +25264,6 @@
       ]
     },
     {
-      "id": "catholic-fermanagh-parishes",
-      "name": "Catholic Parishes (Fermanagh)",
-      "slug": "catholic-fermanagh-parishes",
-      "category": "built-environment",
-      "provider": [
-        "Land & Property Services (OSNI)",
-        "Northern Ireland Place-Name Project"
-      ],
-      "files": {
-        "fgb": "https://data.civgraph.net/data/maps/built-environment/Catholic_Parishes_Fermanagh_2026-12-23.fgb"
-      },
-      "style": {
-        "color": "#9C27B0",
-        "weight": 2
-      },
-      "keywords": [
-        "catholic",
-        "parishes",
-        "fermanagh",
-        "clogher",
-        "religion",
-        "ecclesiastical",
-        "church"
-      ],
-      "labelProperty": "name",
-      "references": [
-        {
-          "label": "OSNI townlands, parishes and baronies file, with the Northern Ireland Place-Name Project's Catholic parishes",
-          "note": "The townlands and their Catholic parishes are the CATH_PARIS field of Townland_Parish_Barony.shp, matched to townlands by the Northern Ireland Place-Name Project; the file gives a parish to 1,727 townlands, 1,725 of them in Fermanagh, and none in the part of the county in the diocese of Kilmore. This map joins 1,660 of them into 14 parishes; 67 with no usable name, or lying apart inside another parish, are left out. OSNI supplied the file on request from Mapping.Helpdesk@finance-ni.gov.uk, who commented as follows: \"The Parish and Baronies dataset was created in 2007 based on the existing Townlands dataset combined with NISRA data for a specific project. While it was originally envisaged that the dataset would be released as an additional OSNI product for public supply, it proved difficult to verify the exact townlands making up parishes due to conflicts within source material. The data was developed to a state that was fit-for-purpose at the time, however, OSNI was unable to fully QA the product and so was not considered to be at a sufficient standard to add to our product catalogue. As customers enquired after the dataset, as a goodwill gesture, we agreed to share it on request, with the understanding that it is not an official product and so we could not stand over its accuracy or completeness. For the same reason, there is no documentation or analysis of the data to support it. Therefore, the only additional information we can provide you with is what we have observed from our own review of the data: there are topographical errors, such as sliver polygons, missing attribution and additional fields that could be cleansed out if desired.\""
-        }
-      ]
-    },
-    {
       "id": "catholic-dublin-parishes",
       "name": "Catholic Parishes (Dublin)",
       "slug": "catholic-dublin-parishes",

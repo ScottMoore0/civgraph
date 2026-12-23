@@ -3,7 +3,7 @@ Writes data/database/data-entries/history-deds.json.
 
 The CSVs are read from the printed tables (Volume 1, Table 11; Table 12 in 1981) of the CSO's scanned reports, which have
 no digital edition by DED. Every district's DEDs add to its printed total and every county's to the CSO's table F1001
-(persons, males and females); tests/unit/history-ded-statistics.test.mjs holds the totals. fid_<province> is the DED's
+(persons, males and females); history-ded-statistics.test.mjs holds the totals. fid_<province> is the DED's
 row in that province's map file, which is civ_fid in its tiles; a figure the book gives for several DEDs together is
 on a row for each. A row with no fid is an area added to a town that no map draws. Area_from is Map where the book
 prints no area (Dublin City in 1971, Limerick City in 1956). Page is the printed page.
@@ -54,7 +54,7 @@ def source(year, report):
 
 def where(year, geography, files):
     return {'geography': geography, 'csv': f'data/census/derived/roi-{year}-ded.csv', 'joinKey': 'civ_fid', 'areaType': f'DED {year}', 'jurisdiction': 'roi', 'provider': 'CSO',
-            'table': f'{year} Volume 1, Table {12 if year == 1981 else 11}',
+            'table': f'{year} Volume 1 Table {12 if year == 1981 else 11}',
             'parts': [{'geography': f'eds-{province}-{file}', 'csvKeyColumn': f'fid_{province}'} for province, file in zip(PROVINCES, files)]}
 
 
